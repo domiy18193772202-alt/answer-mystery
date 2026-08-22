@@ -1,0 +1,137 @@
+'use client';
+
+import type { ReactNode } from 'react';
+import { useId } from 'react';
+
+export function StatusChip({
+  children,
+  tone = 'neutral',
+}: {
+  children: ReactNode;
+  tone?: 'neutral' | 'success' | 'warning' | 'accent';
+}) {
+  return <span className={`status-chip status-chip--${tone}`}>{children}</span>;
+}
+
+export function PageHeader({
+  eyebrow,
+  title,
+  description,
+  actions,
+}: {
+  eyebrow: string;
+  title: string;
+  description: string;
+  actions?: ReactNode;
+}) {
+  return (
+    <header className="page-header">
+      <div>
+        <p>{eyebrow}</p>
+        <h1>{title}</h1>
+        <span>{description}</span>
+      </div>
+      {actions ? <div className="page-header__actions">{actions}</div> : null}
+    </header>
+  );
+}
+
+export function DimensionSlider({
+  label,
+  value,
+  onChange,
+  min = 0,
+  max = 100,
+  description,
+  signed = false,
+}: {
+  label: string;
+  value: number;
+  onChange: (value: number) => void;
+  min?: number;
+  max?: number;
+  description?: string;
+  signed?: boolean;
+}) {
+  const id = useId();
+  const formattedValue = signed && value > 0 ? `+${value}` : String(value);
+
+  return (
+    <div className="dimension-control">
+      <div className="dimension-control__label">
+        <label htmlFor={id}>{label}</label>
+        <output htmlFor={id}>{formattedValue}</output>
+      </div>
+      {description ? <p id={`${id}-description`}>{description}</p> : null}
+      <input
+        aria-describedby={description ? `${id}-description` : undefined}
+        id={id}
+        max={max}
+        min={min}
+        onInput={(event) => onChange(Number(event.currentTarget.value))}
+        type="range"
+        value={value}
+      />
+      <div aria-hidden="true" className="dimension-control__limits">
+        <span>{min}</span>
+        {signed ? <span>0</span> : null}
+        <span>{max > 0 && signed ? `+${max}` : max}</span>
+      </div>
+    </div>
+  );
+}
+
+export function SegmentedControl<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: T;
+  options: Array<{ label: string; value: T }>;
+  onChange: (value: T) => void;
+}) {
+  return (
+    <div aria-label={label} className="segmented-control" role="group">
+      {options.map((option) => (
+        <button
+          aria-pressed={value === option.value}
+          className={value === option.value ? 'is-selected' : undefined}
+          key={option.value}
+          onClick={() => onChange(option.value)}
+          type="button"
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function EditorTabs<T extends string>({
+  value,
+  options,
+  onChange,
+}: {
+  value: T;
+  options: Array<{ label: string; value: T }>;
+  onChange: (value: T) => void;
+}) {
+  return (
+    <div aria-label="编辑面板" className="editor-tabs" role="tablist">
+      {options.map((option) => (
+        <button
+          aria-selected={value === option.value}
+          className={value === option.value ? 'is-selected' : undefined}
+          key={option.value}
+          onClick={() => onChange(option.value)}
+          role="tab"
+          type="button"
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+}

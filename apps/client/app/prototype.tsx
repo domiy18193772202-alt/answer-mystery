@@ -1,7 +1,6 @@
 'use client';
 
 import {
-  ArchiveSurface,
   BottomNavigation,
   ChoiceButton,
   Eyebrow,
@@ -11,7 +10,6 @@ import {
   QuestionCard,
   SecondaryCTA,
   SharePreview,
-  StageCard,
   SurfaceBezel,
   TestMeta,
   TraitRow,
@@ -186,19 +184,24 @@ function HomeScreen({
           </WorldHero>
 
           <div className="home-context">
-            <ArchiveSurface eyebrow="我的当前秘境" title="你的画像正在变得清晰">
+            <section className="home-stage-brief">
+              <Eyebrow>我的当前秘境 / 画像完整度</Eyebrow>
+              <h2>你的画像正在变得清晰</h2>
               <div className="stage-summary">
                 <p>长期判断反复出现，风险姿态仍在形成。</p>
-                <strong>69%</strong>
+                <strong aria-label="画像完整度 69%">69%</strong>
               </div>
-            </ArchiveSurface>
+              <div aria-hidden="true" className="stage-summary__line">
+                <span />
+              </div>
+            </section>
 
-            <SurfaceBezel className="continue-card">
+            <section className="continue-card home-continue">
               <Eyebrow>继续探索</Eyebrow>
               <h2>完成另一个世界，补全你的选择轮廓</h2>
               <p>不是重做一次测试，而是从新的语境里看见同一个你。</p>
               <SecondaryCTA onClick={() => onNavigate('/worlds')}>查看全部世界</SecondaryCTA>
-            </SurfaceBezel>
+            </section>
           </div>
         </div>
 
@@ -322,7 +325,7 @@ function TestIntroScreen({
             <h1>别寻找正确答案。</h1>
             <p>你要留下的，是第一反应里真实的取舍。</p>
           </div>
-          <SurfaceBezel className="intro-notes">
+          <section className="intro-notes">
             <ol>
               <li>
                 <span>01</span>
@@ -340,10 +343,17 @@ function TestIntroScreen({
                 <p>身份会回到“我的秘境”。</p>
               </li>
             </ol>
+            <TestMeta
+              items={[
+                { label: '体验题数', value: '4 道' },
+                { label: '预计时间', value: '约 3 分钟' },
+                { label: '完成之后', value: '写入本地档案' },
+              ]}
+            />
             <PrimaryCTA onClick={onStart} trail="开始">
               我准备好了
             </PrimaryCTA>
-          </SurfaceBezel>
+          </section>
         </div>
       </main>
     </div>
@@ -390,6 +400,7 @@ function QuestionScreen({
         <QuestionCard
           context={question.context}
           eyebrow={question.eyebrow}
+          key={index}
           onKeyDown={handleChoiceKeys}
           title={question.title}
         >
@@ -497,18 +508,26 @@ function ResultScreen({
     <div className="page-frame result-page">
       <Topbar meta="RESULT / 01" onHome={onHome} />
       <main id="main-content">
-        <IdentityHero
-          eyebrow="你的三国身份"
-          image={RESULT_IMAGE}
-          imageAlt="诸葛亮边光层叠半剪影，五官隐藏，羽扇与高冠清晰"
-          name="诸葛亮"
-          score={87}
-          statement="不是最先出手的人，却总在看更远的局。"
-        />
-        <div className="result-layout">
-          <section className="result-story">
-            <Eyebrow>IDENTITY TRACE / 本次人格痕迹</Eyebrow>
-            <TraitRow traits={RESULT_TRAITS} />
+        <section aria-label="01 Identity / 身份" className="result-identity-chapter">
+          <span className="result-chapter-label">01 / IDENTITY</span>
+          <IdentityHero
+            eyebrow="你的三国身份"
+            image={RESULT_IMAGE}
+            imageAlt="诸葛亮边光层叠半剪影，五官隐藏，羽扇与高冠清晰"
+            name="诸葛亮"
+            score={87}
+            statement="不是最先出手的人，却总在看更远的局。"
+          />
+        </section>
+        <div className="result-chapters">
+          <section className="result-chapter result-chapter--why">
+            <div className="result-chapter__heading">
+              <span>02</span>
+              <div>
+                <Eyebrow>WHY / 为什么是这个身份</Eyebrow>
+                <h2>你不是在猜答案，而是在持续组织局面。</h2>
+              </div>
+            </div>
             <div className="reason-list">
               <article>
                 <span>01</span>
@@ -527,41 +546,76 @@ function ResultScreen({
               </article>
             </div>
           </section>
-          <aside className="result-aside">
-            <ArchiveSurface eyebrow="简化人格痕迹" title="你如何组织复杂局面">
-              <dl className="trace-list">
-                <div>
-                  <dt>长期视角</dt>
-                  <dd>
-                    <meter max="100" value="88">
-                      88%
-                    </meter>
-                    <span>88</span>
-                  </dd>
-                </div>
-                <div>
-                  <dt>行动克制</dt>
-                  <dd>
-                    <meter max="100" value="81">
-                      81%
-                    </meter>
-                    <span>81</span>
-                  </dd>
-                </div>
-                <div>
-                  <dt>结构判断</dt>
-                  <dd>
-                    <meter max="100" value="86">
-                      86%
-                    </meter>
-                    <span>86</span>
-                  </dd>
-                </div>
-              </dl>
-            </ArchiveSurface>
-            <ArchiveSurface eyebrow="本次新发现" title="高压情境下，你会先组织人，再组织资源。">
-              <p className="discovery-note">这条痕迹会与未来世界的选择继续互相验证。</p>
-            </ArchiveSurface>
+
+          <section className="result-chapter result-chapter--traits">
+            <div className="result-chapter__heading">
+              <span>03</span>
+              <div>
+                <Eyebrow>TRAITS / 身份特征</Eyebrow>
+                <h2>远见、克制、谋略与长期判断</h2>
+              </div>
+            </div>
+            <TraitRow traits={RESULT_TRAITS} />
+          </section>
+
+          <section className="result-chapter result-chapter--attempt">
+            <div className="result-chapter__heading">
+              <span>04</span>
+              <div>
+                <Eyebrow>IDENTITY TRACE / 本次人格痕迹</Eyebrow>
+                <h2>你如何组织复杂局面</h2>
+              </div>
+            </div>
+            <dl className="trace-list">
+              <div>
+                <dt>长期视角</dt>
+                <dd>
+                  <meter max="100" value="88">
+                    88%
+                  </meter>
+                  <span>88</span>
+                </dd>
+              </div>
+              <div>
+                <dt>行动克制</dt>
+                <dd>
+                  <meter max="100" value="81">
+                    81%
+                  </meter>
+                  <span>81</span>
+                </dd>
+              </div>
+              <div>
+                <dt>结构判断</dt>
+                <dd>
+                  <meter max="100" value="86">
+                    86%
+                  </meter>
+                  <span>86</span>
+                </dd>
+              </div>
+            </dl>
+          </section>
+
+          <section className="result-chapter result-chapter--archive">
+            <div className="result-chapter__heading">
+              <span>05</span>
+              <div>
+                <Eyebrow>ARCHIVE UPDATE / 档案更新</Eyebrow>
+                <h2>高压情境下，你会先组织人，再组织资源。</h2>
+              </div>
+            </div>
+            <p className="discovery-note">这条痕迹会与未来世界的选择继续互相验证。</p>
+          </section>
+
+          <section className="result-chapter result-chapter--next">
+            <div className="result-chapter__heading">
+              <span>06</span>
+              <div>
+                <Eyebrow>WHAT NEXT / 接下来</Eyebrow>
+                <h2>保存这次身份，或把它带给朋友。</h2>
+              </div>
+            </div>
             <div className="result-actions">
               <PrimaryCTA onClick={onSave} trail="保存">
                 保存到我的秘境
@@ -576,10 +630,17 @@ function ResultScreen({
                 {recordOpen ? '收起本次记录' : '查看本次记录'}
               </button>
             </div>
-          </aside>
+          </section>
         </div>
         {recordOpen ? (
-          <ArchiveSurface className="record-panel" eyebrow="本次记录" title="四次选择留下的线索">
+          <section className="record-panel result-chapter">
+            <div className="result-chapter__heading">
+              <span>07</span>
+              <div>
+                <Eyebrow>本次记录 / ANSWER RECORD</Eyebrow>
+                <h2>四次选择留下的线索</h2>
+              </div>
+            </div>
             <ol>
               {answerRecord.map((answer, index) => (
                 <li data-answer-code={answer.code} key={`${index}-${answer.code}`}>
@@ -594,7 +655,7 @@ function ResultScreen({
                 </li>
               ))}
             </ol>
-          </ArchiveSurface>
+          </section>
         ) : null}
       </main>
     </div>
@@ -676,30 +737,58 @@ function MysteryScreen({
           </p>
         ) : null}
         <div className="mystery-layout">
-          <StageCard
-            items={[
-              { world: '三国', state: '已确认', trait: '长期判断', accent: WORLDS.sanguo.accent },
-              { world: '希腊', state: '已确认', trait: '克制表达', accent: WORLDS.greek.accent },
-              { world: 'RPG', state: '形成中', trait: '未知应对', accent: WORLDS.rpg.accent },
-              { world: '仍待补全', state: '未明确', trait: '风险姿态', accent: '#6e685f' },
-            ]}
-            score={69}
-          />
+          <section className="mystery-world-composition" aria-label="多个世界共同形成的当前画像">
+            <div className="mystery-world-composition__core">
+              <span>CURRENT STAGE</span>
+              <strong aria-label="画像完整度 69%">69%</strong>
+              <p>三个世界信号，正在汇成同一张画像。</p>
+            </div>
+            {(Object.values(WORLDS) as World[]).map((world) => (
+              <article
+                className={`mystery-world-fragment mystery-world-fragment--${world.id}`}
+                key={world.id}
+              >
+                <div
+                  aria-label={world.imageAlt}
+                  className="mystery-world-fragment__image"
+                  role="img"
+                  style={{ backgroundImage: `url(${world.image})` }}
+                />
+                <div>
+                  <span>{world.shortTitle}</span>
+                  <strong>
+                    {world.id === 'sanguo'
+                      ? '长期判断'
+                      : world.id === 'greek'
+                        ? '克制表达'
+                        : '未知应对'}
+                  </strong>
+                  <small>{world.id === 'rpg' ? '形成中' : '已确认'}</small>
+                </div>
+              </article>
+            ))}
+          </section>
           <div className="mystery-traits">
-            <ArchiveSurface eyebrow="稳定特征" title="反复出现的选择方式">
+            <section className="mystery-trait-section mystery-trait-section--stable">
+              <Eyebrow>稳定特征 / REPEATED SIGNALS</Eyebrow>
+              <h2>反复出现的选择方式</h2>
               <ul className="large-traits">
                 <li>长期判断</li>
                 <li>克制行动</li>
                 <li>结构化谋略</li>
               </ul>
-            </ArchiveSurface>
+            </section>
             <div className="forming-grid">
-              <ArchiveSurface eyebrow="正在形成" title="在压力下如何分配信任">
+              <section className="mystery-trait-section">
+                <Eyebrow>正在形成</Eyebrow>
+                <h2>在压力下如何分配信任</h2>
                 <p>还需要新的世界情境继续验证。</p>
-              </ArchiveSurface>
-              <ArchiveSurface eyebrow="尚不明确" title="面对未知时会冒多大风险">
+              </section>
+              <section className="mystery-trait-section">
+                <Eyebrow>尚不明确</Eyebrow>
+                <h2>面对未知时会冒多大风险</h2>
                 <p>RPG 世界会补上这一块。</p>
-              </ArchiveSurface>
+              </section>
             </div>
           </div>
         </div>
@@ -712,7 +801,11 @@ function MysteryScreen({
             <span>本次新确认 +6%</span>
           </div>
           <button className="identity-row" onClick={() => window.history.back()} type="button">
-            <span className="identity-row__accent" />
+            <span
+              aria-hidden="true"
+              className="identity-row__accent"
+              style={{ backgroundImage: `url(${RESULT_IMAGE})` }}
+            />
             <span>
               <strong>诸葛亮 · 87%</strong>
               <small>三国秘境 · 今天</small>
@@ -720,15 +813,21 @@ function MysteryScreen({
             <span>查看记录</span>
           </button>
         </section>
-        <SurfaceBezel className="next-world-card">
-          <div>
+        <section className="next-world-card">
+          <div
+            aria-label={WORLDS.rpg.imageAlt}
+            className="next-world-card__image"
+            role="img"
+            style={{ backgroundImage: `url(${WORLDS.rpg.image})` }}
+          />
+          <div className="next-world-card__copy">
             <Eyebrow>下一次，用新世界补全画像</Eyebrow>
             <h2>进入 RPG · 看你如何面对未知</h2>
+            <PrimaryCTA onClick={onWorlds} trail="进入">
+              继续探索
+            </PrimaryCTA>
           </div>
-          <PrimaryCTA onClick={onWorlds} trail="进入">
-            继续探索
-          </PrimaryCTA>
-        </SurfaceBezel>
+        </section>
       </main>
     </div>
   );
@@ -764,7 +863,9 @@ function CollectionScreen({ onHome, onWorlds }: { onHome: () => void; onWorlds: 
             </div>
           </article>
           <div className="collection-summary">
-            <ArchiveSurface eyebrow="探索进度" title="1 个世界已留下身份线索">
+            <section className="collection-ledger">
+              <Eyebrow>探索进度 / ARCHIVE LEDGER</Eyebrow>
+              <h2>1 个世界已留下身份线索</h2>
               <dl className="collection-stats">
                 <div>
                   <dt>已获得身份</dt>
@@ -779,15 +880,21 @@ function CollectionScreen({ onHome, onWorlds }: { onHome: () => void; onWorlds: 
                   <dd>三国秘境</dd>
                 </div>
               </dl>
-            </ArchiveSurface>
-            <ArchiveSurface
-              className="collection-unrevealed"
-              eyebrow="未揭晓身份"
-              title="新的身份仍在门后"
-            >
-              <p>继续完成世界后，下一位身份会在这里显现。</p>
-              <SecondaryCTA onClick={onWorlds}>去发现世界</SecondaryCTA>
-            </ArchiveSurface>
+            </section>
+            <section className="collection-unrevealed">
+              <div
+                aria-label={WORLDS.greek.imageAlt}
+                className="collection-unrevealed__image"
+                role="img"
+                style={{ backgroundImage: `url(${WORLDS.greek.image})` }}
+              />
+              <div className="collection-unrevealed__copy">
+                <Eyebrow>未揭晓身份</Eyebrow>
+                <h2>新的身份仍在门后</h2>
+                <p>继续完成世界后，下一位身份会在这里显现。</p>
+                <SecondaryCTA onClick={onWorlds}>去发现世界</SecondaryCTA>
+              </div>
+            </section>
           </div>
         </div>
       </main>
