@@ -2,5 +2,14 @@
   "name": "@answer-mystery/personality-engine",
   "version": "0.0.0",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./fixture": "./fixtures/three-kingdoms.ts"
+  },
+  "scripts": {
+    "typecheck": "pnpm --dir ../.. exec tsc --noEmit -p packages/personality-engine/tsconfig.json",
+    "test": "pnpm --dir ../.. exec vitest run tests/personality-engine-scoring.test.ts tests/personality-engine-validation.test.ts tests/personality-engine-determinism.test.ts tests/personality-engine-simulator.test.ts tests/personality-engine-performance.test.ts tests/personality-engine-correctness.test.ts"
+  }
 }
