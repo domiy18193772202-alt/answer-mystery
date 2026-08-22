@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import '../../../packages/ui/src/tokens.css';
+import './globals.css';
 
 export const metadata: Metadata = {
-  title: '答案秘境',
-  description: '答案秘境 V1 客户端工程入口',
+  title: '答案秘境｜回响门庭',
+  description: '不同世界，正在拼出此刻的你。答案秘境 Gate 1B Client Core Prototype。',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=390, height=844">
+    <title>答案秘境｜诸葛亮半剪影身份揭晓</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ink: #10110f;
+        --raised: #242520;
+        --bone: #f1ece3;
+        --bone-muted: #c9c1b4;
+        --gold: #b9985c;
+        --sanguo: #a94736;
+        --line: rgba(241, 236, 227, 0.15);
+        --serif: "Noto Serif SC", serif;
+        --sans: "Noto Sans SC", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 390px;
+        height: 844px;
+        overflow: hidden;
+        background: var(--ink);
+      }
+
+      body {
+        color: var(--bone);
+        font-family: var(--sans);
+        font-synthesis: none;
+      }
+
+      #root {
+        position: relative;
+        width: 390px;
+        height: 844px;
+        overflow: hidden;
+        background: var(--ink);
+      }
+
+      .portrait-mask {
+        position: absolute;
+        inset: 0 0 auto 170px;
+        z-index: 0;
+        width: 220px;
+        height: 430px;
+        overflow: hidden;
+        clip-path: inset(0 0 0 0);
+      }
+
+      .portrait-mask img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 58% center;
+        transform-origin: 62% 44%;
+      }
+
+      .portrait-mask::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, #10110f 0%, rgba(16, 17, 15, 0.22) 40%, rgba(16, 17, 15, 0) 72%),
+          linear-gradient(0deg, #10110f 0%, rgba(16, 17, 15, 0) 38%);
+      }
+
+      .threshold-line {
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        left: 170px;
+        width: 1px;
+        height: 430px;
+        background: rgba(185, 152, 92, 0.5);
+        transform-origin: top;
+      }
+
+      .world-light {
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        left: 170px;
+        width: 2px;
+        height: 430px;
+        background: rgba(209, 177, 116, 0.82);
+        box-shadow: 0 0 14px rgba(185, 152, 92, 0.28);
+        transform-origin: top;
+        pointer-events: none;
+      }
+
+      .layer-wash {
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        left: 170px;
+        width: 220px;
+        height: 430px;
+        background: linear-gradient(90deg, rgba(185, 152, 92, 0), rgba(221, 192, 135, 0.16), rgba(185, 152, 92, 0));
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .scene-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        width: 100%;
+        height: 100%;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 28px;
+      }
+
+      .brand {
+        font-family: var(--serif);
+        font-size: 23px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .sequence {
+        padding: 4px 6px;
+        background: rgba(16, 17, 15, 0.88);
+        color: var(--bone);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.15em;
+      }
+
+      .kicker {
+        margin-top: 38px;
+        color: #c96f5f;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+      }
+
+      .identity {
+        margin-top: 10px;
+        width: 210px;
+        font-family: var(--serif);
+        font-size: 50px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+
+      .identity-note {
+        margin-top: 28px;
+        width: 172px;
+        color: var(--bone-muted);
+        font-family: var(--serif);
+        font-size: 15px;
+        line-height: 1.9;
+      }
+
+      .score-row {
+        display: flex;
+        align-items: flex-end;
+        gap: 16px;
+        margin-top: 30px;
+        height: 68px;
+      }
+
+      .score {
+        color: var(--gold);
+        font-family: var(--serif);
+        font-size: 68px;
+        font-variant-numeric: tabular-nums;
+        font-weight: 500;
+        line-height: 0.82;
+        letter-spacing: -0.06em;
+      }
+
+      .score-unit {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding-bottom: 1px;
+        color: var(--bone-muted);
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+
+      .score-rule {
+        margin-top: 22px;
+        width: 164px;
+        height: 2px;
+        background: var(--gold);
+        transform-origin: left;
+      }
+
+      .trace {
+        margin-top: 50px;
+      }
+
+      .section-label {
+        color: var(--gold);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+      }
+
+      .traits {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 16px;
+        padding-bottom: 13px;
+        border-bottom: 1px solid var(--line);
+        font-family: var(--serif);
+        font-size: 16px;
+      }
+
+      .interpretation {
+        margin-top: 14px;
+        color: #aaa397;
+        font-size: 12px;
+        line-height: 1.75;
+      }
+
+      .insight-card {
+        margin-top: 18px;
+        min-height: 76px;
+        padding: 15px 16px;
+        border-radius: 17px;
+        background: var(--bone);
+        color: var(--ink);
+      }
+
+      .insight-label {
+        color: var(--sanguo);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+      }
+
+      .insight-card p {
+        margin-top: 9px;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .save-card {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 22px;
+        min-height: 56px;
+        padding: 0 14px 0 16px;
+        overflow: hidden;
+        border-radius: 17px;
+        background: var(--bone);
+        color: var(--ink);
+      }
+
+      .save-copy {
+        position: relative;
+        z-index: 2;
+        min-width: 174px;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .save-copy-final {
+        position: absolute;
+        inset: 0 auto auto 0;
+        opacity: 0;
+      }
+
+      .save-mark {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        background: rgba(169, 71, 54, 0.1);
+        color: #9e4131;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .save-mark span {
+        grid-area: 1 / 1;
+      }
+
+      .save-mark-final {
+        color: #405b43;
+        opacity: 0;
+      }
+
+      .saved-fill {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        background: #ded7ca;
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+
+      .archive-confirmation {
+        position: absolute;
+        z-index: 3;
+        right: 20px;
+        bottom: 21px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--gold);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        opacity: 0;
+      }
+
+      .archive-confirmation::before {
+        content: "";
+        width: 18px;
+        height: 1px;
+        background: var(--gold);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .portrait-mask,
+        .portrait-mask img,
+        .threshold-line,
+        .world-light,
+        .layer-wash,
+        .score-rule,
+        .saved-fill,
+        .archive-confirmation {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main data-hf-id="hf-x4so" id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="390" data-height="844" aria-label="答案秘境诸葛亮半剪影身份揭晓动效">
+      <div data-hf-id="hf-0bkr" class="portrait-mask" id="portrait-mask" aria-hidden="true">
+        <img data-hf-id="hf-j5yq" id="portrait" src="assets/zhuge-liang-luminous-relief.png" alt="">
+      </div>
+      <div data-hf-id="hf-fehv" class="threshold-line" id="threshold-line" aria-hidden="true"></div>
+      <div data-hf-id="hf-f2wl" class="world-light" id="world-light" aria-hidden="true"></div>
+      <div data-hf-id="hf-f2lw" class="layer-wash" id="layer-wash" aria-hidden="true"></div>
+
+      <div data-hf-id="hf-cn5c" class="scene-content">
+        <header data-hf-id="hf-6f4s" class="topbar">
+          <div data-hf-id="hf-uumx" class="brand" id="brand">答案秘境</div>
+          <div data-hf-id="hf-13th" class="sequence" id="sequence">RESULT / 01</div>
+        </header>
+
+        <p data-hf-id="hf-si0b" class="kicker" id="kicker">你的三国身份</p>
+        <h1 data-hf-id="hf-t4s5" class="identity" id="identity">诸葛亮</h1>
+        <p data-hf-id="hf-lv08" class="identity-note" id="identity-note">不是最先出手的人，<br data-hf-id="hf-x5px">却总在看更远的局。</p>
+
+        <div data-hf-id="hf-jogw" class="score-row" id="score-row">
+          <div data-hf-id="hf-bewz" class="score" id="score">87</div>
+          <div data-hf-id="hf-ja91" class="score-unit"><span data-hf-id="hf-nccs">%</span><span data-hf-id="hf-2elm">契合度</span></div>
+        </div>
+        <div data-hf-id="hf-39dy" class="score-rule" id="score-rule"></div>
+
+        <section data-hf-id="hf-fa9x" class="trace" aria-label="身份线索">
+          <h2 data-hf-id="hf-38eg" class="section-label" id="trace-label">IDENTITY TRACE / 本次人格痕迹</h2>
+          <div data-hf-id="hf-vh1e" class="traits" id="traits">
+            <span data-hf-id="hf-1fqq">远见</span><span data-hf-id="hf-uu60">克制</span><span data-hf-id="hf-fwrl">谋略</span><span data-hf-id="hf-cqro">长期判断</span>
+          </div>
+          <p data-hf-id="hf-mscp" class="interpretation" id="interpretation">
+            在信息不完整时，你更愿意先建立秩序，再寻找胜机。
+          </p>
+        </section>
+
+        <section data-hf-id="hf-hjrl" class="insight-card" id="insight-card" aria-label="本次新发现">
+          <h2 data-hf-id="hf-lrak" class="insight-label">本次新发现</h2>
+          <p data-hf-id="hf-jcee">高压情境下，你会先组织人，再组织资源。</p>
+        </section>
+
+        <div data-hf-id="hf-fkw2" class="save-card" id="save-card" aria-label="保存到我的秘境">
+          <div data-hf-id="hf-ff23" class="saved-fill" id="saved-fill" aria-hidden="true"></div>
+          <span data-hf-id="hf-csp8" class="save-copy">
+            <span data-hf-id="hf-rii1" id="save-copy-initial" data-layout-allow-overlap>保存到我的秘境</span>
+            <span data-hf-id="hf-zz4v" class="save-copy-final" id="save-copy-final" data-layout-allow-overlap>已保存至我的秘境</span>
+          </span>
+          <span data-hf-id="hf-y4js" class="save-mark">
+            <span data-hf-id="hf-i1uz" id="save-mark-initial">保存</span>
+            <span data-hf-id="hf-33eh" class="save-mark-final" id="save-mark-final">已存</span>
+          </span>
+        </div>
+      </div>
+
+      <p data-hf-id="hf-ykk8" class="archive-confirmation" id="archive-confirmation">身份已归入我的秘境</p>
+    </main>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+
+      const reduceMotion = new URLSearchParams(window.location.search).get("motion") === "reduced";
+      const tl = gsap.timeline({ paused: true });
+
+      if (reduceMotion) {
+        gsap.set("#archive-confirmation", { opacity: 1 });
+        gsap.set("#saved-fill", { scaleX: 1 });
+        gsap.set(["#world-light", "#layer-wash"], { opacity: 0 });
+        gsap.set(["#save-copy-initial", "#save-mark-initial"], { opacity: 0 });
+        gsap.set(["#save-copy-final", "#save-mark-final"], { opacity: 1 });
+      } else {
+        tl.from("#portrait-mask", { clipPath: "inset(0 59% 0 41%)", duration: 1.1, ease: "power3.out" }, 0.18)
+          .from("#portrait", { scale: 1.065, opacity: 0.34, duration: 1.62, ease: "sine.out" }, 0.22)
+          .from("#threshold-line", { scaleY: 0, opacity: 0, duration: 0.72, ease: "expo.out" }, 0.28)
+          .from("#world-light", { scaleY: 0, opacity: 0, duration: 0.74, ease: "expo.out" }, 0.22)
+          .fromTo("#layer-wash", { opacity: 0, x: -54 }, { opacity: 0.72, x: 34, duration: 0.82, ease: "power2.out" }, 0.34)
+          .to("#layer-wash", { opacity: 0, duration: 0.36, ease: "sine.in" }, 1.16)
+          .to("#world-light", { opacity: 0.18, duration: 0.52, ease: "sine.out" }, 1.02)
+          .from("#brand", { opacity: 0, x: -12, duration: 0.38, ease: "power2.out" }, 0.34)
+          .from("#sequence", { opacity: 0, x: 12, duration: 0.34, ease: "power1.out" }, 0.48)
+          .from("#kicker", { opacity: 0, x: -16, duration: 0.3, ease: "power4.out" }, 0.62)
+          .from("#identity", { opacity: 0, y: 6, scale: 0.96, transformOrigin: "left center", duration: 0.68, ease: "expo.out" }, 0.72)
+          .from("#identity-note", { opacity: 0, y: 12, duration: 0.52, ease: "sine.out" }, 1.06)
+          .from("#score-row", { opacity: 0, x: -18, duration: 0.42, ease: "power3.out" }, 1.24)
+          .from("#score-rule", { scaleX: 0, duration: 0.62, ease: "expo.out" }, 1.48)
+          .from("#trace-label", { opacity: 0, y: 8, duration: 0.32, ease: "power1.out" }, 1.82)
+          .from("#traits span", { opacity: 0, y: 10, duration: 0.34, stagger: 0.075, ease: "power2.out" }, 1.94)
+          .from("#interpretation", { opacity: 0, duration: 0.56, ease: "sine.out" }, 2.2)
+          .from("#insight-card", { opacity: 0, y: 18, duration: 0.58, ease: "power3.out" }, 2.52)
+          .from("#save-card", { opacity: 0, y: 24, duration: 0.66, ease: "expo.out" }, 3.08)
+          .to("#saved-fill", { scaleX: 1, duration: 0.74, ease: "power2.inOut" }, 4.14)
+          .to(["#save-copy-initial", "#save-mark-initial"], { opacity: 0, duration: 0.16, ease: "power1.in" }, 4.42)
+          .fromTo(["#save-copy-final", "#save-mark-final"], { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "power2.out" }, 4.5)
+          .fromTo("#archive-confirmation", { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 4.66);
+      }
+
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>
