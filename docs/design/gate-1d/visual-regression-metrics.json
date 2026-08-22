@@ -1,0 +1,222 @@
+[
+  {
+    "same_dimensions": true,
+    "reference_dimensions": [
+      375,
+      812
+    ],
+    "current_dimensions": [
+      375,
+      812
+    ],
+    "pixel_exact": true,
+    "changed_pixels": 0,
+    "changed_pixel_ratio": 0.0,
+    "mean_absolute_channel_delta": 0.0,
+    "difference_bbox": null,
+    "surface": "client",
+    "file": "01-client-home-mobile.png",
+    "reference_sha256": "6b26cbb27365da9f4bc1a5b9548a3d9576bb9278d774716d8a63324e69594da2",
+    "current_sha256": "6b26cbb27365da9f4bc1a5b9548a3d9576bb9278d774716d8a63324e69594da2"
+  },
+  {
+    "same_dimensions": true,
+    "reference_dimensions": [
+      375,
+      812
+    ],
+    "current_dimensions": [
+      375,
+      812
+    ],
+    "pixel_exact": true,
+    "changed_pixels": 0,
+    "changed_pixel_ratio": 0.0,
+    "mean_absolute_channel_delta": 0.0,
+    "difference_bbox": null,
+    "surface": "client",
+    "file": "03-client-question-mobile.png",
+    "reference_sha256": "2336f1e04ccf6b66f3bc39fee8606f0e538b18a32cab2d5ec9c551f0efa97374",
+    "current_sha256": "2336f1e04ccf6b66f3bc39fee8606f0e538b18a32cab2d5ec9c551f0efa97374"
+  },
+  {
+    "same_dimensions": true,
+    "reference_dimensions": [
+      375,
+      812
+    ],
+    "current_dimensions": [
+      375,
+      812
+    ],
+    "pixel_exact": true,
+    "changed_pixels": 0,
+    "changed_pixel_ratio": 0.0,
+    "mean_absolute_channel_delta": 0.0,
+    "difference_bbox": null,
+    "surface": "client",
+    "file": "04-client-result-mobile.png",
+    "reference_sha256": "d6b958ad9afb061fb184c5ef3f0080fbdbcb285a3bc19415e0d592da90495790",
+    "current_sha256": "d6b958ad9afb061fb184c5ef3f0080fbdbcb285a3bc19415e0d592da90495790"
+  },
+  {
+    "same_dimensions": true,
+    "reference_dimensions": [
+      375,
+      812
+    ],
+    "current_dimensions": [
+      375,
+      812
+    ],
+    "pixel_exact": true,
+    "changed_pixels": 0,
+    "changed_pixel_ratio": 0.0,
+    "mean_absolute_channel_delta": 0.0,
+    "difference_bbox": null,
+    "surface": "client",
+    "file": "05-client-my-mystery-mobile.png",
+    "reference_sha256": "fb674a77cc234f5908685863922040da05b69595222b25e7f87ffe48d5586c02",
+    "current_sha256": "fb674a77cc234f5908685863922040da05b69595222b25e7f87ffe48d5586c02"
+  },
+  {
+    "same_dimensions": true,
+    "reference_dimensions": [
+      1425,
+      891
+    ],
+    "current_dimensions": [
+      1425,
+      891
+    ],
+    "pixel_exact": true,
+    "changed_pixels": 0,
+    "changed_pixel_ratio": 0.0,
+    "mean_absolute_channel_delta": 0.0,
+    "difference_bbox": null,
+    "surface": "client",
+    "file": "07-client-home-desktop.png",
+    "reference_sha256": "74be3bb896322e3aca26dde0cb4f3783436f26ce6f32230f7ad6748b7fe97a23",
+    "current_sha256": "74be3bb896322e3aca26dde0cb4f3783436f26ce6f32230f7ad6748b7fe97a23"
+  },
+  {
+    "same_dimensions": true,
+    "reference_dimensions": [
+      1425,
+      891
+    ],
+    "current_dimensions": [
+      1425,
+      891
+    ],
+    "pixel_exact": true,
+    "changed_pixels": 0,
+    "changed_pixel_ratio": 0.0,
+    "mean_absolute_channel_delta": 0.0,
+    "difference_bbox": null,
+    "surface": "client",
+    "file": "08-client-result-desktop.png",
+    "reference_sha256": "755f1e45562c100dcad73db702f40e269e069bb411ef6add5b43c557bf89de8b",
+    "current_sha256": "755f1e45562c100dcad73db702f40e269e069bb411ef6add5b43c557bf89de8b"
+  },
+  {
+    "same_dimensions": true,
+    "reference_dimensions": [
+      1440,
+      900
+    ],
+    "current_dimensions": [
+      1440,
+      900
+    ],
+    "pixel_exact": true,
+    "changed_pixels": 0,
+    "changed_pixel_ratio": 0.0,
+    "mean_absolute_channel_delta": 0.0,
+    "difference_bbox": null,
+    "surface": "studio",
+    "file": "09-studio-overview-1440.png",
+    "reference_sha256": "17e1fc27bc17da7b66734b789c9936c08bca7ff19e7a65a8788910016ac54110",
+    "current_sha256": "17e1fc27bc17da7b66734b789c9936c08bca7ff19e7a65a8788910016ac54110"
+  },
+  {
+    "same_dimensions": true,
+    "reference_dimensions": [
+      1425,
+      891
+    ],
+    "current_dimensions": [
+      1425,
+      891
+    ],
+    "pixel_exact": true,
+    "changed_pixels": 0,
+    "changed_pixel_ratio": 0.0,
+    "mean_absolute_channel_delta": 0.0,
+    "difference_bbox": null,
+    "surface": "studio",
+    "file": "10-studio-editor-1440.png",
+    "reference_sha256": "43e4abdd98e8613ba2cf7a656dd06db831dc41f5d7369e924bbdd8c0767af20f",
+    "current_sha256": "43e4abdd98e8613ba2cf7a656dd06db831dc41f5d7369e924bbdd8c0767af20f"
+  },
+  {
+    "same_dimensions": true,
+    "reference_dimensions": [
+      1425,
+      891
+    ],
+    "current_dimensions": [
+      1425,
+      891
+    ],
+    "pixel_exact": true,
+    "changed_pixels": 0,
+    "changed_pixel_ratio": 0.0,
+    "mean_absolute_channel_delta": 0.0,
+    "difference_bbox": null,
+    "surface": "studio",
+    "file": "11-studio-character-1440.png",
+    "reference_sha256": "dc61d0169c0567c2a65096caa6b4019d15c3f9757461f8a04fbe31728a1dd5f7",
+    "current_sha256": "dc61d0169c0567c2a65096caa6b4019d15c3f9757461f8a04fbe31728a1dd5f7"
+  },
+  {
+    "same_dimensions": true,
+    "reference_dimensions": [
+      1425,
+      891
+    ],
+    "current_dimensions": [
+      1425,
+      891
+    ],
+    "pixel_exact": true,
+    "changed_pixels": 0,
+    "changed_pixel_ratio": 0.0,
+    "mean_absolute_channel_delta": 0.0,
+    "difference_bbox": null,
+    "surface": "studio",
+    "file": "12-studio-simulator-1440.png",
+    "reference_sha256": "ec6bcb8a87842ba3173a2501ddffc8173035b77d92e6a6a65da92ac3b56498c8",
+    "current_sha256": "ec6bcb8a87842ba3173a2501ddffc8173035b77d92e6a6a65da92ac3b56498c8"
+  },
+  {
+    "same_dimensions": true,
+    "reference_dimensions": [
+      1009,
+      757
+    ],
+    "current_dimensions": [
+      1009,
+      757
+    ],
+    "pixel_exact": true,
+    "changed_pixels": 0,
+    "changed_pixel_ratio": 0.0,
+    "mean_absolute_channel_delta": 0.0,
+    "difference_bbox": null,
+    "surface": "studio",
+    "file": "13-studio-editor-1024.png",
+    "reference_sha256": "2f2af29e705a968137dd30a22cc21279ef170fa5934328fbb939ba3a7f890710",
+    "current_sha256": "2f2af29e705a968137dd30a22cc21279ef170fa5934328fbb939ba3a7f890710"
+  }
+]

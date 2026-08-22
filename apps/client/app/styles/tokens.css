@@ -1,0 +1,139 @@
+:root {
+  color-scheme: dark;
+
+  /* Client immersive and archive surfaces */
+  --color-immersive-bg: #10110f;
+  --color-immersive-surface: #171814;
+  --color-immersive-raised: #242520;
+  --color-archive-bg: #f1ece3;
+  --color-archive-surface: #f8f4ec;
+  --color-text-on-dark: #f4eee5;
+  --color-text-on-light: #1b1c19;
+  --color-muted-on-dark: #aaa397;
+  --color-muted-on-light: #625e56;
+  --color-hairline-dark: rgb(255 255 255 / 12%);
+  --color-hairline-light: rgb(26 27 24 / 13%);
+  --color-success: #5f7c68;
+  --color-warning: #a3763c;
+  --color-error: #a94e42;
+  --color-info: #4b6d79;
+
+  /* Client world accents by surface */
+  --world-sanguo-accent-on-dark: #c65d4a;
+  --world-greek-accent-on-light: #4a7177;
+  --world-rpg-accent-on-light: #61688d;
+  --world-accent-on-dark: var(--world-sanguo-accent-on-dark);
+  --world-accent-on-light: var(--world-sanguo-accent);
+  --world-accent: var(--world-accent-on-dark);
+
+  /* Client editorial typography */
+  --font-world-display: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', STSong, SimSun, serif;
+  --font-size-caption: 0.75rem;
+  --font-size-body: 0.9375rem;
+  --font-size-section: clamp(1.125rem, 1rem + 0.55vw, 1.5rem);
+  --font-size-page: clamp(2rem, 1.35rem + 2.6vw, 4.25rem);
+  --font-size-world: clamp(2.4rem, 1.65rem + 3.8vw, 6.8rem);
+  --font-size-metric: clamp(4.5rem, 3.25rem + 5vw, 9rem);
+  --line-tight: 1.12;
+  --line-body: 1.72;
+  --tracking-eyebrow: 0.15em;
+
+  /* Client spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --page-gutter: clamp(1rem, 3vw, 3.5rem);
+
+  /* Client radius, border, and shadow */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.375rem;
+  --radius-xl: 2rem;
+  --radius-pill: 999px;
+  --border-hairline-dark: 1px solid var(--color-hairline-dark);
+  --border-hairline-light: 1px solid var(--color-hairline-light);
+  --shadow-ambient-dark: 0 1.5rem 3.5rem rgb(0 0 0 / 24%);
+  --shadow-ambient-light: 0 1.5rem 3.5rem rgb(53 45 34 / 10%);
+  --shadow-inset-dark: inset 0 1px 0 rgb(255 255 255 / 7%);
+  --shadow-inset-light: inset 0 1px 0 rgb(255 255 255 / 65%);
+
+  /* Client layout documentation */
+  --grid-mobile-columns: 4;
+  --grid-desktop-columns: 12;
+  --breakpoint-small-mobile: 360px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1200px;
+  --breakpoint-review-wide: 1440px;
+
+  /* Client motion */
+  --motion-fast: 180ms;
+  --motion-standard: 520ms;
+  --motion-slow: 760ms;
+  --motion-enter-world: 920ms;
+  --motion-result-reveal: 4400ms;
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Client z-index */
+  --z-base: 0;
+  --z-content: 10;
+  --z-nav: 30;
+  --z-transition: 60;
+  --z-dialog: 90;
+}
+
+.world--sanguo {
+  --world-accent-on-dark: var(--world-sanguo-accent-on-dark);
+  --world-accent-on-light: var(--world-sanguo-accent);
+  --world-accent: var(--world-accent-on-dark);
+}
+
+.world--greek {
+  --world-accent-on-dark: var(--world-greek-accent);
+  --world-accent-on-light: var(--world-greek-accent-on-light);
+  --world-accent: var(--world-accent-on-dark);
+}
+
+.world--rpg {
+  --world-accent-on-dark: var(--world-rpg-accent);
+  --world-accent-on-light: var(--world-rpg-accent-on-light);
+  --world-accent: var(--world-accent-on-dark);
+}
+
+.theme-archive {
+  --world-accent: var(--world-accent-on-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 1ms;
+    --motion-standard: 1ms;
+    --motion-slow: 1ms;
+    --motion-enter-world: 120ms;
+    --motion-result-reveal: 120ms;
+  }
+}
+
+.motion-full {
+  --motion-fast: 180ms;
+  --motion-standard: 520ms;
+  --motion-slow: 760ms;
+  --motion-enter-world: 920ms;
+  --motion-result-reveal: 4400ms;
+}
+
+.motion-reduced {
+  --motion-fast: 1ms;
+  --motion-standard: 1ms;
+  --motion-slow: 1ms;
+  --motion-enter-world: 120ms;
+  --motion-result-reveal: 120ms;
+}

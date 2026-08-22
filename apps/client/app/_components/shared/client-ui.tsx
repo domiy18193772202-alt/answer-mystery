@@ -1,6 +1,8 @@
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 
-export type NavigationId = 'explore' | 'discover' | 'collection' | 'mine';
+import type { NavigationId } from '../client-contract';
+
+export type { NavigationId } from '../client-contract';
 
 type ActionProps = {
   children: ReactNode;
