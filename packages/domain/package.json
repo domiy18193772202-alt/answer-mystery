@@ -2,5 +2,14 @@
   "name": "@answer-mystery/domain",
   "version": "0.0.0",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./three-kingdoms": "./src/three-kingdoms/index.ts"
+  },
+  "scripts": {
+    "typecheck": "pnpm --dir ../.. exec tsc --noEmit -p packages/domain/tsconfig.json",
+    "test": "pnpm --dir ../.. exec vitest run tests/gate-3a-three-kingdoms.test.ts"
+  }
 }

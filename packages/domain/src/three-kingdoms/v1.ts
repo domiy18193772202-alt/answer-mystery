@@ -1,0 +1,1012 @@
+import type {
+  ThreeKingdomsCharacterCandidate,
+  ThreeKingdomsPublishedTestCandidate,
+} from './contracts';
+import { THREE_KINGDOMS_LOCAL_DIMENSIONS } from './contracts';
+
+export const THREE_KINGDOMS_V1_VERSIONS = {
+  worldId: 'three-kingdoms',
+  testId: 'three-kingdoms-who-are-you',
+  testVersion: 'three-kingdoms-test-v1-candidate',
+  modelVersion: 'three-kingdoms-model-v1-candidate',
+  resultTemplateVersion: 'three-kingdoms-basic-result-v1-candidate',
+} as const;
+
+function character(
+  candidate: Omit<ThreeKingdomsCharacterCandidate, 'modelVersion'>,
+): ThreeKingdomsCharacterCandidate {
+  return { ...candidate, modelVersion: THREE_KINGDOMS_V1_VERSIONS.modelVersion };
+}
+
+export const THREE_KINGDOMS_V1_CANDIDATE = {
+  status: 'CANDIDATE_FOR_HUMAN_CONTENT_MODEL_REVIEW',
+  versions: THREE_KINGDOMS_V1_VERSIONS,
+  world: {
+    displayName: '三国秘境',
+    description: '烽火、盟约与人心交错的乱世选择场。你不需要熟悉三国历史，只需决定此刻会怎样应对。',
+    entertainmentDisclaimer:
+      '这是基于本次情境选择的趣味角色匹配，不是历史人物的客观人格定论，也不是心理测评。',
+  },
+  test: {
+    displayName: '你在三国会是谁？',
+    introduction: '十二次乱世抉择，将勾勒你此刻更接近哪一种三国行事方式。',
+    localDimensions: THREE_KINGDOMS_LOCAL_DIMENSIONS,
+    dimensionWeights: {
+      socialEnergy: 0.95,
+      exploration: 1,
+      decisionWarmth: 1,
+      structure: 1.05,
+      risk: 1.05,
+      dominance: 1.05,
+      principle: 1,
+      stress: 1,
+      strategyVsForce: 1.15,
+      benevolenceVsUtility: 1.1,
+    },
+    questions: [
+      {
+        questionId: 'tk-v1-q01-border-fire',
+        scene: '夜半烽火骤起。斥候只带回半封染血军报，城外敌军人数不明，百姓正涌向城门。',
+        prompt: '你会先下哪一道命令？',
+        required: true,
+        questionWeight: 1.15,
+        options: [
+          {
+            optionId: 'tk-v1-q01-a',
+            text: '闭门整队，增派斥候，把敌情拼完整再动。',
+            effects: [
+              { dimensionId: 'risk', effect: -16 },
+              { dimensionId: 'structure', effect: 18 },
+              { dimensionId: 'stress', effect: 12 },
+              { dimensionId: 'strategyVsForce', effect: 14 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q01-b',
+            text: '派轻骑试探敌锋，同时留主力守住城门。',
+            effects: [
+              { dimensionId: 'risk', effect: 8 },
+              { dimensionId: 'structure', effect: 4 },
+              { dimensionId: 'stress', effect: 8 },
+              { dimensionId: 'strategyVsForce', effect: 16 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q01-c',
+            text: '趁敌军立足未稳，立刻率主力迎头截击。',
+            effects: [
+              { dimensionId: 'risk', effect: 18 },
+              { dimensionId: 'structure', effect: -8 },
+              { dimensionId: 'stress', effect: 4 },
+              { dimensionId: 'strategyVsForce', effect: -18 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q01-d',
+            text: '先疏散百姓，暂让外围，以空间换取判断时间。',
+            effects: [
+              { dimensionId: 'risk', effect: -10 },
+              { dimensionId: 'structure', effect: 10 },
+              { dimensionId: 'stress', effect: 16 },
+              { dimensionId: 'strategyVsForce', effect: 6 },
+            ],
+          },
+        ],
+      },
+      {
+        questionId: 'tk-v1-q02-alliance-table',
+        scene: '邻郡使者在席间提出结盟，却要你先交出一批紧缺军粮。席上众人都在等你的态度。',
+        prompt: '你会怎样接住这次谈判？',
+        required: true,
+        questionWeight: 1,
+        options: [
+          {
+            optionId: 'tk-v1-q02-a',
+            text: '先以礼相待，谈共同困局，再慢慢落到条件。',
+            effects: [
+              { dimensionId: 'socialEnergy', effect: 16 },
+              { dimensionId: 'decisionWarmth', effect: 18 },
+              { dimensionId: 'dominance', effect: -6 },
+              { dimensionId: 'benevolenceVsUtility', effect: -12 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q02-b',
+            text: '接受结盟，但把粮草、援军与期限逐条交换。',
+            effects: [
+              { dimensionId: 'socialEnergy', effect: 8 },
+              { dimensionId: 'decisionWarmth', effect: -4 },
+              { dimensionId: 'dominance', effect: 6 },
+              { dimensionId: 'benevolenceVsUtility', effect: 18 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q02-c',
+            text: '当席拒绝，让对方先证明结盟的诚意。',
+            effects: [
+              { dimensionId: 'socialEnergy', effect: 6 },
+              { dimensionId: 'decisionWarmth', effect: -14 },
+              { dimensionId: 'dominance', effect: 18 },
+              { dimensionId: 'benevolenceVsUtility', effect: 4 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q02-d',
+            text: '不急着表态，私下探清对方真正的退路。',
+            effects: [
+              { dimensionId: 'socialEnergy', effect: -12 },
+              { dimensionId: 'decisionWarmth', effect: 4 },
+              { dimensionId: 'dominance', effect: -8 },
+              { dimensionId: 'benevolenceVsUtility', effect: 12 },
+            ],
+          },
+        ],
+      },
+      {
+        questionId: 'tk-v1-q03-empty-granary',
+        scene: '秋粮未到，库中只够支撑二十日。城中百姓、守军和前线都在等同一批粮。',
+        prompt: '你会如何分配？',
+        required: true,
+        questionWeight: 1.1,
+        options: [
+          {
+            optionId: 'tk-v1-q03-a',
+            text: '公开存量，军民按定额一起缩减。',
+            effects: [
+              { dimensionId: 'structure', effect: 16 },
+              { dimensionId: 'principle', effect: 16 },
+              { dimensionId: 'benevolenceVsUtility', effect: -16 },
+              { dimensionId: 'stress', effect: 8 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q03-b',
+            text: '优先保前线战力，后方另寻替代粮源。',
+            effects: [
+              { dimensionId: 'structure', effect: 12 },
+              { dimensionId: 'principle', effect: -6 },
+              { dimensionId: 'benevolenceVsUtility', effect: 18 },
+              { dimensionId: 'stress', effect: 10 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q03-c',
+            text: '向本地大族借粮，立下日后偿还的凭据。',
+            effects: [
+              { dimensionId: 'structure', effect: 6 },
+              { dimensionId: 'principle', effect: 8 },
+              { dimensionId: 'benevolenceVsUtility', effect: 4 },
+              { dimensionId: 'stress', effect: -4 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q03-d',
+            text: '先开仓稳住人心，边发边找新的补给办法。',
+            effects: [
+              { dimensionId: 'structure', effect: -10 },
+              { dimensionId: 'principle', effect: 12 },
+              { dimensionId: 'benevolenceVsUtility', effect: -10 },
+              { dimensionId: 'stress', effect: 4 },
+            ],
+          },
+        ],
+      },
+      {
+        questionId: 'tk-v1-q04-wrong-order',
+        scene: '主公刚下了一道可能让全军陷入险地的命令。军令尚未传出，但帐中已有不同声音。',
+        prompt: '你会怎么做？',
+        required: true,
+        questionWeight: 1.1,
+        options: [
+          {
+            optionId: 'tk-v1-q04-a',
+            text: '私下直陈风险，并带上一套可替代的方案。',
+            effects: [
+              { dimensionId: 'dominance', effect: 4 },
+              { dimensionId: 'principle', effect: 14 },
+              { dimensionId: 'decisionWarmth', effect: 10 },
+              { dimensionId: 'strategyVsForce', effect: 18 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q04-b',
+            text: '当众拦下军令，先阻止错误继续扩大。',
+            effects: [
+              { dimensionId: 'dominance', effect: 18 },
+              { dimensionId: 'principle', effect: 18 },
+              { dimensionId: 'decisionWarmth', effect: -10 },
+              { dimensionId: 'strategyVsForce', effect: 4 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q04-c',
+            text: '先照令执行，同时暗中布置退路和补救。',
+            effects: [
+              { dimensionId: 'dominance', effect: -6 },
+              { dimensionId: 'principle', effect: -8 },
+              { dimensionId: 'decisionWarmth', effect: -4 },
+              { dimensionId: 'strategyVsForce', effect: 16 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q04-d',
+            text: '联合几位可信将领，一起把主公劝回来。',
+            effects: [
+              { dimensionId: 'dominance', effect: 8 },
+              { dimensionId: 'principle', effect: 10 },
+              { dimensionId: 'decisionWarmth', effect: 16 },
+              { dimensionId: 'strategyVsForce', effect: 8 },
+            ],
+          },
+        ],
+      },
+      {
+        questionId: 'tk-v1-q05-generals-at-odds',
+        scene: '两名主将积怨爆发，双方亲兵也开始对峙。明日便要出征，任何偏袒都可能留下裂痕。',
+        prompt: '你会怎样压住这场冲突？',
+        required: true,
+        questionWeight: 1,
+        options: [
+          {
+            optionId: 'tk-v1-q05-a',
+            text: '分别听完双方，再当面找出都能接受的台阶。',
+            effects: [
+              { dimensionId: 'socialEnergy', effect: 12 },
+              { dimensionId: 'dominance', effect: 4 },
+              { dimensionId: 'decisionWarmth', effect: 18 },
+              { dimensionId: 'structure', effect: 10 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q05-b',
+            text: '立下军中边界，按职责与证据立即裁定。',
+            effects: [
+              { dimensionId: 'socialEnergy', effect: 4 },
+              { dimensionId: 'dominance', effect: 14 },
+              { dimensionId: 'decisionWarmth', effect: -4 },
+              { dimensionId: 'structure', effect: 18 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q05-c',
+            text: '把下一战的关键任务交给两人，用结果重新排位。',
+            effects: [
+              { dimensionId: 'socialEnergy', effect: -4 },
+              { dimensionId: 'dominance', effect: 10 },
+              { dimensionId: 'decisionWarmth', effect: -10 },
+              { dimensionId: 'structure', effect: -6 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q05-d',
+            text: '让两人共同负责一件急务，先把矛盾转向外部目标。',
+            effects: [
+              { dimensionId: 'socialEnergy', effect: 16 },
+              { dimensionId: 'dominance', effect: 6 },
+              { dimensionId: 'decisionWarmth', effect: 8 },
+              { dimensionId: 'structure', effect: 4 },
+            ],
+          },
+        ],
+      },
+      {
+        questionId: 'tk-v1-q06-unfamiliar-talent',
+        scene: '一名来降的小吏献上精妙城防图，却无人能为他的来历担保。你正缺一个能破局的人。',
+        prompt: '你会怎样用他？',
+        required: true,
+        questionWeight: 0.95,
+        options: [
+          {
+            optionId: 'tk-v1-q06-a',
+            text: '给一项可控的小任务，用结果换取更大信任。',
+            effects: [
+              { dimensionId: 'exploration', effect: 14 },
+              { dimensionId: 'structure', effect: 16 },
+              { dimensionId: 'dominance', effect: 4 },
+              { dimensionId: 'risk', effect: -6 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q06-b',
+            text: '局势不等人，直接让他参与最关键的布防。',
+            effects: [
+              { dimensionId: 'exploration', effect: 20 },
+              { dimensionId: 'structure', effect: -4 },
+              { dimensionId: 'dominance', effect: 8 },
+              { dimensionId: 'risk', effect: 18 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q06-c',
+            text: '留在身边做参议，再请老将与他互相校验。',
+            effects: [
+              { dimensionId: 'exploration', effect: 8 },
+              { dimensionId: 'structure', effect: 12 },
+              { dimensionId: 'dominance', effect: -4 },
+              { dimensionId: 'risk', effect: -10 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q06-d',
+            text: '婉拒这次冒险，继续从熟悉的人中挑选。',
+            effects: [
+              { dimensionId: 'exploration', effect: -16 },
+              { dimensionId: 'structure', effect: 14 },
+              { dimensionId: 'dominance', effect: 10 },
+              { dimensionId: 'risk', effect: -18 },
+            ],
+          },
+        ],
+      },
+      {
+        questionId: 'tk-v1-q07-besieged-pass',
+        scene: '山口被围，援军最快也要三日。你可以守住承诺，也可以保住这支日后仍有用的兵。',
+        prompt: '你会选择哪条路？',
+        required: true,
+        questionWeight: 1.2,
+        options: [
+          {
+            optionId: 'tk-v1-q07-a',
+            text: '趁夜集中精锐，猛攻敌军尚未合拢的侧翼，强行突围。',
+            effects: [
+              { dimensionId: 'risk', effect: 18 },
+              { dimensionId: 'stress', effect: 8 },
+              { dimensionId: 'strategyVsForce', effect: -8 },
+              { dimensionId: 'principle', effect: 4 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q07-b',
+            text: '虚张援军将至，诱敌移阵后分批撤出。',
+            effects: [
+              { dimensionId: 'risk', effect: 8 },
+              { dimensionId: 'stress', effect: 14 },
+              { dimensionId: 'strategyVsForce', effect: 20 },
+              { dimensionId: 'principle', effect: -6 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q07-c',
+            text: '守到约定时刻，亲自留在最危险的一段城墙。',
+            effects: [
+              { dimensionId: 'risk', effect: 12 },
+              { dimensionId: 'stress', effect: 16 },
+              { dimensionId: 'strategyVsForce', effect: -4 },
+              { dimensionId: 'principle', effect: 18 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q07-d',
+            text: '主动放弃山口，保存兵力去守下一道要地。',
+            effects: [
+              { dimensionId: 'risk', effect: -10 },
+              { dimensionId: 'stress', effect: 12 },
+              { dimensionId: 'strategyVsForce', effect: 14 },
+              { dimensionId: 'principle', effect: -12 },
+            ],
+          },
+        ],
+      },
+      {
+        questionId: 'tk-v1-q08-conflicting-intelligence',
+        scene:
+          '三路情报互相矛盾：有人说敌军空营，有人说伏兵已到，还有一人迟迟未归。战机可能只剩半日。',
+        prompt: '你会如何判断？',
+        required: true,
+        questionWeight: 1.1,
+        options: [
+          {
+            optionId: 'tk-v1-q08-a',
+            text: '按住全军，先把来源、时间与路线逐一对齐。',
+            effects: [
+              { dimensionId: 'exploration', effect: -8 },
+              { dimensionId: 'risk', effect: -16 },
+              { dimensionId: 'structure', effect: 18 },
+              { dimensionId: 'strategyVsForce', effect: 12 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q08-b',
+            text: '分出多组斥候，同时验证几条可能的路线。',
+            effects: [
+              { dimensionId: 'exploration', effect: 14 },
+              { dimensionId: 'risk', effect: 4 },
+              { dimensionId: 'structure', effect: 12 },
+              { dimensionId: 'strategyVsForce', effect: 18 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q08-c',
+            text: '战机稍纵即逝，先攻空营传闻指向的薄弱处。',
+            effects: [
+              { dimensionId: 'exploration', effect: 18 },
+              { dimensionId: 'risk', effect: 18 },
+              { dimensionId: 'structure', effect: -10 },
+              { dimensionId: 'strategyVsForce', effect: 4 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q08-d',
+            text: '故意放出假军令，看哪一路敌情先发生变化。',
+            effects: [
+              { dimensionId: 'exploration', effect: 10 },
+              { dimensionId: 'risk', effect: 10 },
+              { dimensionId: 'structure', effect: 4 },
+              { dimensionId: 'strategyVsForce', effect: 20 },
+            ],
+          },
+        ],
+      },
+      {
+        questionId: 'tk-v1-q09-temporary-seal',
+        scene: '主公远征前把军政大印交给你，只说“急事可自行处置”。权力突然变大，边界却没有写清。',
+        prompt: '你会怎样使用这枚印？',
+        required: true,
+        questionWeight: 1.05,
+        options: [
+          {
+            optionId: 'tk-v1-q09-a',
+            text: '重大决定先召集众人商议，再由你承担结果。',
+            effects: [
+              { dimensionId: 'dominance', effect: -6 },
+              { dimensionId: 'principle', effect: 10 },
+              { dimensionId: 'decisionWarmth', effect: 16 },
+              { dimensionId: 'benevolenceVsUtility', effect: -10 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q09-b',
+            text: '战时先统一号令，待局势稳定再交还权力。',
+            effects: [
+              { dimensionId: 'dominance', effect: 18 },
+              { dimensionId: 'principle', effect: 4 },
+              { dimensionId: 'decisionWarmth', effect: -8 },
+              { dimensionId: 'benevolenceVsUtility', effect: 16 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q09-c',
+            text: '先公布权限、期限和记档方式，再开始处置。',
+            effects: [
+              { dimensionId: 'dominance', effect: 6 },
+              { dimensionId: 'principle', effect: 20 },
+              { dimensionId: 'decisionWarmth', effect: 8 },
+              { dimensionId: 'benevolenceVsUtility', effect: -4 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q09-d',
+            text: '借此调动地方大族，用利益迅速换来协力。',
+            effects: [
+              { dimensionId: 'dominance', effect: 12 },
+              { dimensionId: 'principle', effect: -10 },
+              { dimensionId: 'decisionWarmth', effect: 4 },
+              { dimensionId: 'benevolenceVsUtility', effect: 18 },
+            ],
+          },
+        ],
+      },
+      {
+        questionId: 'tk-v1-q10-promised-reinforcements',
+        scene: '你答应三日内援助盟友，但自己的后方忽然出现骚动。两边都在等你的兵。',
+        prompt: '你会怎样处理这份承诺？',
+        required: true,
+        questionWeight: 1.1,
+        options: [
+          {
+            optionId: 'tk-v1-q10-a',
+            text: '按原约出兵，后方风险由自己承担。',
+            effects: [
+              { dimensionId: 'principle', effect: 20 },
+              { dimensionId: 'risk', effect: 12 },
+              { dimensionId: 'benevolenceVsUtility', effect: -14 },
+              { dimensionId: 'structure', effect: 6 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q10-b',
+            text: '先派一半援军，并把真实困境告诉盟友。',
+            effects: [
+              { dimensionId: 'principle', effect: 8 },
+              { dimensionId: 'risk', effect: 4 },
+              { dimensionId: 'benevolenceVsUtility', effect: 6 },
+              { dimensionId: 'structure', effect: 14 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q10-c',
+            text: '先稳住后方，承诺等局势明朗后补偿盟友。',
+            effects: [
+              { dimensionId: 'principle', effect: -10 },
+              { dimensionId: 'risk', effect: -12 },
+              { dimensionId: 'benevolenceVsUtility', effect: 18 },
+              { dimensionId: 'structure', effect: 10 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q10-d',
+            text: '另找一支友军接替，并用物资补足兵力差额。',
+            effects: [
+              { dimensionId: 'principle', effect: 12 },
+              { dimensionId: 'risk', effect: 6 },
+              { dimensionId: 'benevolenceVsUtility', effect: 12 },
+              { dimensionId: 'structure', effect: 16 },
+            ],
+          },
+        ],
+      },
+      {
+        questionId: 'tk-v1-q11-after-defeat',
+        scene: '一场准备已久的战役仍以惨败收场。营中流言四起，下一次追击可能天亮就到。',
+        prompt: '你会先做什么？',
+        required: true,
+        questionWeight: 1.15,
+        options: [
+          {
+            optionId: 'tk-v1-q11-a',
+            text: '召集核心将领，只复盘事实与眼前还能做的事。',
+            effects: [
+              { dimensionId: 'stress', effect: 18 },
+              { dimensionId: 'socialEnergy', effect: 10 },
+              { dimensionId: 'exploration', effect: 8 },
+              { dimensionId: 'dominance', effect: 4 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q11-b',
+            text: '公开承担责任，先让全军知道号令仍然有效。',
+            effects: [
+              { dimensionId: 'stress', effect: 16 },
+              { dimensionId: 'socialEnergy', effect: 18 },
+              { dimensionId: 'exploration', effect: -4 },
+              { dimensionId: 'dominance', effect: 10 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q11-c',
+            text: '立刻更换部署和将领，用新打法抢回主动。',
+            effects: [
+              { dimensionId: 'stress', effect: 8 },
+              { dimensionId: 'socialEnergy', effect: -4 },
+              { dimensionId: 'exploration', effect: 18 },
+              { dimensionId: 'dominance', effect: 18 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q11-d',
+            text: '暂时独处，把失败拆清楚后再回到众人面前。',
+            effects: [
+              { dimensionId: 'stress', effect: 10 },
+              { dimensionId: 'socialEnergy', effect: -16 },
+              { dimensionId: 'exploration', effect: 12 },
+              { dimensionId: 'dominance', effect: -8 },
+            ],
+          },
+        ],
+      },
+      {
+        questionId: 'tk-v1-q12-unknown-valley',
+        scene: '商旅传来消息：一条无人熟悉的山谷也许能直达富庶腹地，也可能只是诱敌的传闻。',
+        prompt: '你会怎样面对这个新机会？',
+        required: true,
+        questionWeight: 1,
+        options: [
+          {
+            optionId: 'tk-v1-q12-a',
+            text: '借商旅与当地人铺开耳目，先画出完整路线。',
+            effects: [
+              { dimensionId: 'exploration', effect: 14 },
+              { dimensionId: 'risk', effect: -4 },
+              { dimensionId: 'strategyVsForce', effect: 16 },
+              { dimensionId: 'socialEnergy', effect: 12 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q12-b',
+            text: '亲率轻军抢先进入，机会要在别人反应前拿住。',
+            effects: [
+              { dimensionId: 'exploration', effect: 20 },
+              { dimensionId: 'risk', effect: 18 },
+              { dimensionId: 'strategyVsForce', effect: 4 },
+              { dimensionId: 'socialEnergy', effect: 6 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q12-c',
+            text: '先在图上推演补给与伏击点，等更多迹象出现。',
+            effects: [
+              { dimensionId: 'exploration', effect: 6 },
+              { dimensionId: 'risk', effect: -12 },
+              { dimensionId: 'strategyVsForce', effect: 20 },
+              { dimensionId: 'socialEnergy', effect: -10 },
+            ],
+          },
+          {
+            optionId: 'tk-v1-q12-d',
+            text: '邀请盟友先探，你保留一支随时接应的力量。',
+            effects: [
+              { dimensionId: 'exploration', effect: -4 },
+              { dimensionId: 'risk', effect: -8 },
+              { dimensionId: 'strategyVsForce', effect: 10 },
+              { dimensionId: 'socialEnergy', effect: 14 },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  characters: [
+    character({
+      characterId: 'zhuge-liang',
+      displayName: '诸葛亮',
+      globalVector: {
+        socialEnergy: 38,
+        exploration: 70,
+        decisionWarmth: 58,
+        structure: 82,
+        risk: 32,
+        dominance: 59,
+        principle: 78,
+        stress: 84,
+      },
+      localVector: { strategyVsForce: 92, benevolenceVsUtility: 34 },
+      modelRationale: {
+        structure: '较高：这版模型强调先拆局、排步骤，再让行动进入可控节奏。',
+        risk: '较低：更偏向用信息、预案与时机降低不必要的正面风险。',
+        dominance: '中等偏高：能推动全局，但更常通过方案而不是声势建立主导。',
+        strategyVsForce: '显著偏谋略：倾向改变条件、制造选择，而不是只靠正面力量。',
+        benevolenceVsUtility: '偏仁义一侧：会权衡现实，但不把关系与承诺只看成筹码。',
+      },
+      basicResult: {
+        fourKeywords: ['洞察全局', '谋定后动', '秩序感', '逆风沉着'],
+        oneLineResult: '在这次乱世选择里，你更接近先看全局、再稳稳落子的诸葛亮。',
+        threeReasons: [
+          '你倾向先辨信息与约束，再决定落子。',
+          '面对压力，你更愿意用秩序和预案守住局面。',
+          '比起正面压迫，你更常借谋略改变胜负条件。',
+        ],
+      },
+    }),
+    character({
+      characterId: 'cao-cao',
+      displayName: '曹操',
+      globalVector: {
+        socialEnergy: 70,
+        exploration: 78,
+        decisionWarmth: 38,
+        structure: 73,
+        risk: 68,
+        dominance: 88,
+        principle: 42,
+        stress: 76,
+      },
+      localVector: { strategyVsForce: 75, benevolenceVsUtility: 86 },
+      modelRationale: {
+        structure: '较高：善于把复杂局势迅速变成可执行的组织与次序。',
+        risk: '较高：愿意为先手和机会承担经过判断的风险。',
+        dominance: '很高：更习惯统一方向、集中资源并承担最终决断。',
+        strategyVsForce: '偏谋略：重视布局、用人和时机，力量服务于整体意图。',
+        benevolenceVsUtility: '明显偏功利：在这版娱乐模型里，结果与局势效用常优先于情面。',
+      },
+      basicResult: {
+        fourKeywords: ['主动破局', '敢担风险', '用人务实', '掌控节奏'],
+        oneLineResult: '在这次乱世选择里，你更接近敢抓先手、也敢承担代价的曹操。',
+        threeReasons: [
+          '你常把机会窗口看得比完美条件更重要。',
+          '你愿意集中权力和资源，让局势快速转向。',
+          '面对人情与结果的拉扯，你更重视可兑现的行动。',
+        ],
+      },
+    }),
+    character({
+      characterId: 'liu-bei',
+      displayName: '刘备',
+      globalVector: {
+        socialEnergy: 78,
+        exploration: 57,
+        decisionWarmth: 88,
+        structure: 61,
+        risk: 48,
+        dominance: 70,
+        principle: 86,
+        stress: 68,
+      },
+      localVector: { strategyVsForce: 58, benevolenceVsUtility: 18 },
+      modelRationale: {
+        structure: '中等偏高：需要秩序，但也会为人和局势留下转圜空间。',
+        risk: '中等：既不回避关键险局，也不把冒险本身当成价值。',
+        dominance: '较高：能聚拢方向，不过主导方式更偏共情和关系承诺。',
+        strategyVsForce: '略偏谋略：会借势与用人，同时保留亲自承担的行动面。',
+        benevolenceVsUtility: '明显偏仁义：更看重人心、承诺和共同承担。',
+      },
+      basicResult: {
+        fourKeywords: ['聚拢人心', '温厚决断', '守信取义', '共担风雨'],
+        oneLineResult: '在这次乱世选择里，你更接近以人心聚势、在承诺中前行的刘备。',
+        threeReasons: [
+          '你做决定时，会认真计算他人将承担什么。',
+          '你更愿意通过信任与共同目标建立号召力。',
+          '现实再紧迫，你仍会给承诺和原则留下位置。',
+        ],
+      },
+    }),
+    character({
+      characterId: 'sun-quan',
+      displayName: '孙权',
+      globalVector: {
+        socialEnergy: 72,
+        exploration: 52,
+        decisionWarmth: 68,
+        structure: 82,
+        risk: 38,
+        dominance: 66,
+        principle: 70,
+        stress: 86,
+      },
+      localVector: { strategyVsForce: 60, benevolenceVsUtility: 38 },
+      modelRationale: {
+        structure: '很高：倾向维护可持续的组织节奏与稳定基盘，而不是只追逐一时锋芒。',
+        risk: '较低：会用可控试探寻找机会，并为基盘和退路保留余地。',
+        dominance: '较高：能够定方向，但通常愿意吸收多方力量。',
+        strategyVsForce: '略偏谋略：更常通过平衡、配置和长期位置建立优势。',
+        benevolenceVsUtility: '略偏仁义：重视关系与承诺，同时以能否守住整体为边界。',
+      },
+      basicResult: {
+        fourKeywords: ['稳健统筹', '平衡各方', '守成有变', '耐压持久'],
+        oneLineResult: '在这次乱世选择里，你更接近守住基盘、同时耐心扩张的孙权。',
+        threeReasons: [
+          '你不会轻易押上全部筹码，也不会错过可控机会。',
+          '你擅长在不同立场之间维持可以继续合作的平衡。',
+          '压力越长，你越重视组织韧性与后续空间。',
+        ],
+      },
+    }),
+    character({
+      characterId: 'zhou-yu',
+      displayName: '周瑜',
+      globalVector: {
+        socialEnergy: 72,
+        exploration: 74,
+        decisionWarmth: 55,
+        structure: 76,
+        risk: 64,
+        dominance: 79,
+        principle: 69,
+        stress: 67,
+      },
+      localVector: { strategyVsForce: 82, benevolenceVsUtility: 45 },
+      modelRationale: {
+        structure: '较高：进取并不等于凌乱，行动通常建立在清晰部署之上。',
+        risk: '较高：愿意在判断成熟后把握决定性的窗口。',
+        dominance: '较高：倾向鲜明地带领团队，把复杂意图变成一致行动。',
+        strategyVsForce: '明显偏谋略：重视战场设计、节奏和对手预期。',
+        benevolenceVsUtility: '略偏仁义：看重关系与名分，但仍保留现实调度能力。',
+      },
+      basicResult: {
+        fourKeywords: ['锐意谋局', '自信领军', '进取果断', '兼顾章法'],
+        oneLineResult: '在这次乱世选择里，你更接近既敢推进、又讲究全局章法的周瑜。',
+        threeReasons: [
+          '你愿意为清晰判断抓住稍纵即逝的窗口。',
+          '你既看重部署，也愿意站到前方统一节奏。',
+          '你更喜欢用局势设计取胜，而不是等待答案出现。',
+        ],
+      },
+    }),
+    character({
+      characterId: 'guo-jia',
+      displayName: '郭嘉',
+      globalVector: {
+        socialEnergy: 55,
+        exploration: 88,
+        decisionWarmth: 48,
+        structure: 58,
+        risk: 72,
+        dominance: 52,
+        principle: 50,
+        stress: 73,
+      },
+      localVector: { strategyVsForce: 94, benevolenceVsUtility: 65 },
+      modelRationale: {
+        structure: '居中：保留必要框架，但不愿让既定程序压住新的判断。',
+        risk: '较高：面对不完整信息，也愿意押注最有解释力的趋势。',
+        dominance: '居中：影响力更多来自洞察和建议，而非持续控制他人。',
+        strategyVsForce: '极偏谋略：习惯从人心、时机和连锁反应寻找突破。',
+        benevolenceVsUtility: '偏功利：模型更强调局势效果和取舍效率。',
+      },
+      basicResult: {
+        fourKeywords: ['奇策洞察', '敢试未知', '灵活轻装', '冷静拆局'],
+        oneLineResult: '在这次乱世选择里，你更接近从不完整线索中看见破口的郭嘉。',
+        threeReasons: [
+          '你对未知局势保持好奇，也敢形成自己的判断。',
+          '你不太依赖固定流程，更看重当下最关键的变量。',
+          '你常用一条巧妙路径，替代成本更高的正面消耗。',
+        ],
+      },
+    }),
+    character({
+      characterId: 'sima-yi',
+      displayName: '司马懿',
+      globalVector: {
+        socialEnergy: 34,
+        exploration: 64,
+        decisionWarmth: 34,
+        structure: 86,
+        risk: 27,
+        dominance: 70,
+        principle: 52,
+        stress: 92,
+      },
+      localVector: { strategyVsForce: 90, benevolenceVsUtility: 80 },
+      modelRationale: {
+        structure: '很高：偏好长线秩序、信息积累和可控的行动窗口。',
+        risk: '较低：更愿意等待风险收益真正转向，而不是被局势催促。',
+        dominance: '较高：主导欲并不外放，但会持续争取关键控制点。',
+        strategyVsForce: '显著偏谋略：善用等待、试探和后手改变局面。',
+        benevolenceVsUtility: '明显偏功利：在模型中更重视长期安全与现实结果。',
+      },
+      basicResult: {
+        fourKeywords: ['隐忍观势', '风险克制', '长线布局', '高压稳定'],
+        oneLineResult: '在这次乱世选择里，你更接近不被催促、只在关键时刻落子的司马懿。',
+        threeReasons: [
+          '你能容忍暂时的不利，以换取更确定的机会。',
+          '你习惯把风险、退路和控制点一起放进计划。',
+          '外部压力越强，你越倾向收敛情绪并观察全局。',
+        ],
+      },
+    }),
+    character({
+      characterId: 'zhao-yun',
+      displayName: '赵云',
+      globalVector: {
+        socialEnergy: 48,
+        exploration: 55,
+        decisionWarmth: 70,
+        structure: 74,
+        risk: 58,
+        dominance: 57,
+        principle: 88,
+        stress: 86,
+      },
+      localVector: { strategyVsForce: 42, benevolenceVsUtility: 23 },
+      modelRationale: {
+        structure: '较高：临阵行动仍重视职责、路线和队伍完整。',
+        risk: '中等偏高：关键时刻敢进险地，但不是为了逞强。',
+        dominance: '中等：可以独当一面，同时不需要持续占据中心。',
+        strategyVsForce: '略偏武勇：更愿意亲自解决危险，但行动仍有判断和节制。',
+        benevolenceVsUtility: '明显偏仁义：保护、责任和承诺常高于短期收益。',
+      },
+      basicResult: {
+        fourKeywords: ['临危可靠', '有勇有序', '重诺护人', '克制担当'],
+        oneLineResult: '在这次乱世选择里，你更接近身处险局仍可靠克制的赵云。',
+        threeReasons: [
+          '你愿意走进风险，但通常有明确要保护的人或目标。',
+          '你在压力中仍重视秩序和职责，不轻易失去节奏。',
+          '你不靠夸张声势证明自己，更看重把事情稳稳带回来。',
+        ],
+      },
+    }),
+    character({
+      characterId: 'guan-yu',
+      displayName: '关羽',
+      globalVector: {
+        socialEnergy: 53,
+        exploration: 40,
+        decisionWarmth: 65,
+        structure: 78,
+        risk: 56,
+        dominance: 72,
+        principle: 95,
+        stress: 74,
+      },
+      localVector: { strategyVsForce: 35, benevolenceVsUtility: 17 },
+      modelRationale: {
+        structure: '较高：重视名分、秩序和一以贯之的行为标准。',
+        risk: '中等偏高：若承诺与原则在前，会承担直接风险。',
+        dominance: '较高：立场鲜明，也愿意凭个人担当稳住局面。',
+        strategyVsForce: '偏武勇：更信任正面承担与清晰行动，而非层层试探。',
+        benevolenceVsUtility: '强烈偏仁义：情义、信誉和自我要求高于便利取舍。',
+      },
+      basicResult: {
+        fourKeywords: ['信义为先', '锋芒坚定', '守诺担当', '直面险局'],
+        oneLineResult: '在这次乱世选择里，你更接近把信义立在行动之前的关羽。',
+        threeReasons: [
+          '你不喜欢让承诺随着局势轻易改变。',
+          '需要有人承担时，你更可能站到清晰而直接的位置。',
+          '你看重行为是否配得上自己的标准，而不只看眼前得失。',
+        ],
+      },
+    }),
+    character({
+      characterId: 'zhang-fei',
+      displayName: '张飞',
+      globalVector: {
+        socialEnergy: 86,
+        exploration: 54,
+        decisionWarmth: 62,
+        structure: 30,
+        risk: 88,
+        dominance: 90,
+        principle: 72,
+        stress: 38,
+      },
+      localVector: { strategyVsForce: 12, benevolenceVsUtility: 28 },
+      modelRationale: {
+        structure: '较低：更相信临阵反应和直接行动，不耐过多程序。',
+        risk: '很高：遇到威胁时倾向迎上去，用行动夺回主动。',
+        dominance: '很高：表达直接、存在感强，容易迅速形成现场中心。',
+        strategyVsForce: '显著偏武勇：习惯用气势、速度与正面压力解决问题。',
+        benevolenceVsUtility: '偏仁义：情感立场鲜明，常为自己认定的人直接出手。',
+      },
+      basicResult: {
+        fourKeywords: ['直烈果敢', '先声夺势', '护短重情', '临阵冲锋'],
+        oneLineResult: '在这次乱世选择里，你更接近先把气势打出去的张飞。',
+        threeReasons: [
+          '你面对威胁时更容易进入行动，而不是长时间观望。',
+          '你表达立场直接，也愿意为亲近的人迅速承担。',
+          '复杂规则未必能说服你，清楚的目标与现场判断更重要。',
+        ],
+      },
+    }),
+    character({
+      characterId: 'lv-bu',
+      displayName: '吕布',
+      globalVector: {
+        socialEnergy: 66,
+        exploration: 67,
+        decisionWarmth: 42,
+        structure: 25,
+        risk: 94,
+        dominance: 91,
+        principle: 27,
+        stress: 35,
+      },
+      localVector: { strategyVsForce: 8, benevolenceVsUtility: 72 },
+      modelRationale: {
+        structure: '很低：更依靠个人能力和即时判断，不愿被长期框架束缚。',
+        risk: '极高：倾向抓住眼前最强的突破口，接受高波动后果。',
+        dominance: '很高：追求直接掌控和个人决定权。',
+        strategyVsForce: '极偏武勇：模型强调正面力量、速度和个人锋芒。',
+        benevolenceVsUtility: '偏功利：关系与选择更容易随当前利益和局势变化。',
+      },
+      basicResult: {
+        fourKeywords: ['极致锋芒', '冒险破阵', '强势自主', '当机立断'],
+        oneLineResult: '在这次乱世选择里，你更接近相信锋芒本身就能打开局面的吕布。',
+        threeReasons: [
+          '你对高风险机会的容忍度明显高于等待。',
+          '你更相信个人行动与即时优势，而不是复杂组织。',
+          '当规则限制突破时，你容易选择先掌握主动再谈后果。',
+        ],
+      },
+    }),
+    character({
+      characterId: 'xun-yu',
+      displayName: '荀彧',
+      globalVector: {
+        socialEnergy: 50,
+        exploration: 60,
+        decisionWarmth: 67,
+        structure: 88,
+        risk: 24,
+        dominance: 47,
+        principle: 91,
+        stress: 79,
+      },
+      localVector: { strategyVsForce: 84, benevolenceVsUtility: 31 },
+      modelRationale: {
+        structure: '很高：更重视制度、后方与长期可持续的秩序。',
+        risk: '较低：倾向避免让短期机会破坏根基。',
+        dominance: '中等偏低：影响更常来自判断、进谏和组织，而不是强压。',
+        strategyVsForce: '明显偏谋略：重视全局配置、长期名分和间接影响。',
+        benevolenceVsUtility: '偏仁义：现实能力服务于较稳定的原则和公共秩序。',
+      },
+      basicResult: {
+        fourKeywords: ['守序持正', '全局内政', '温和进谏', '审慎谋远'],
+        oneLineResult: '在这次乱世选择里，你更接近先稳住根基、再谋长远的荀彧。',
+        threeReasons: [
+          '你重视规则、资源和承诺能否长期维持。',
+          '你更愿意用建议与组织影响局面，而不是争夺舞台。',
+          '面对诱人的短期机会，你常先检查它会不会伤到根基。',
+        ],
+      },
+    }),
+  ],
+} satisfies ThreeKingdomsPublishedTestCandidate;
