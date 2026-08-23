@@ -2,5 +2,15 @@
   "name": "@answer-mystery/schemas",
   "version": "0.0.0",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "pnpm --dir ../.. exec tsc --noEmit -p packages/schemas/tsconfig.json"
+  },
+  "dependencies": {
+    "@answer-mystery/domain": "workspace:*"
+  }
 }

@@ -6,6 +6,7 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
+    "./cloud-identity": "./src/cloud-identity/index.ts",
     "./three-kingdoms": "./src/three-kingdoms/index.ts"
   },
   "scripts": {

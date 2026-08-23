@@ -81,7 +81,14 @@ importers:
 
   packages/config: {}
 
-  packages/database: {}
+  packages/database:
+    dependencies:
+      '@answer-mystery/domain':
+        specifier: workspace:*
+        version: link:../domain
+      '@answer-mystery/schemas':
+        specifier: workspace:*
+        version: link:../schemas
 
   packages/domain: {}
 
@@ -91,7 +98,11 @@ importers:
 
   packages/referrals: {}
 
-  packages/schemas: {}
+  packages/schemas:
+    dependencies:
+      '@answer-mystery/domain':
+        specifier: workspace:*
+        version: link:../domain
 
   packages/ui: {}
 
