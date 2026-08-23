@@ -40,13 +40,13 @@ export const WORLDS: Record<WorldId, World> = {
     index: 'WORLD 01 / THREE KINGDOMS',
     title: '三国秘境',
     shortTitle: '三国',
-    question: '当所有人都在等你决定，你会先守住什么？',
+    question: '你在三国会是谁？',
     description: '在乱世里，看你如何判断、组织与承担。',
     image: `${ASSET_ROOT}/world-three-kingdoms-threshold.png`,
     imageAlt: '从三国城门望向远处山川与城池，一位人物站在门槛前',
     accent: '#b44837',
-    questionCount: '4 道演示题',
-    duration: '约 3 分钟',
+    questionCount: '12 道正式题',
+    duration: '约 4 分钟',
     status: '主线世界',
   },
   greek: {
@@ -61,9 +61,9 @@ export const WORLDS: Record<WorldId, World> = {
     image: `${ASSET_ROOT}/world-greek-threshold.png`,
     imageAlt: '爱琴海边的石质神殿门庭，一位人物望向远方岛屿',
     accent: '#5b868c',
-    questionCount: '12 道正式题',
-    duration: '约 4 分钟',
-    status: '下一世界',
+    questionCount: '内容筹备中',
+    duration: '开放时间待定',
+    status: '暂未开放',
   },
   rpg: {
     id: 'rpg',
@@ -77,14 +77,30 @@ export const WORLDS: Record<WorldId, World> = {
     image: `${ASSET_ROOT}/world-rpg-threshold.png`,
     imageAlt: '月色下的幻想世界门庭与远方城堡，一位旅者站在门前',
     accent: '#7f86aa',
-    questionCount: '16 道正式题',
-    duration: '约 6 分钟',
-    status: '形成中',
+    questionCount: '内容筹备中',
+    duration: '开放时间待定',
+    status: '暂未开放',
   },
 };
 
 export const RESULT_IMAGE = `${ASSET_ROOT}/zhuge-liang-luminous-relief.png`;
 export const RESULT_TRAITS = ['远见', '克制', '谋略', '长期判断'];
+
+const RESULT_VISUALS: Readonly<Record<string, { image: string; imageAlt: string }>> = {
+  'zhuge-liang': {
+    image: RESULT_IMAGE,
+    imageAlt: '诸葛亮边光层叠半剪影，羽扇与高冠形成清晰轮廓',
+  },
+};
+
+export function resultVisualFor(characterId: string, displayName: string) {
+  return (
+    RESULT_VISUALS[characterId] ?? {
+      image: WORLDS.sanguo.image,
+      imageAlt: `${displayName}的三国身份结果，使用三国门庭视觉作为中性背景`,
+    }
+  );
+}
 
 export function screenFromPath(path: string): ScreenId {
   if (path.startsWith('/my-mystery')) return 'mystery';

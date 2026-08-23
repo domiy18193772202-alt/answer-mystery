@@ -3,6 +3,7 @@
 import { Eyebrow, PrimaryCTA, TestMeta, Wordmark, WorldCard } from '../shared/client-ui';
 import { BackButton, Topbar } from '../navigation/client-chrome';
 import { WORLDS, type World, type WorldId } from '../client-contract';
+import { FORMAL_THREE_KINGDOMS_CONTENT } from '../../_lib/three-kingdoms-integration';
 
 export function WorldEntryScreen({
   world,
@@ -18,6 +19,10 @@ export function WorldEntryScreen({
   onUnavailable: () => void;
 }) {
   const available = world.id === 'sanguo';
+  const testName = available ? FORMAL_THREE_KINGDOMS_CONTENT.test.displayName : world.question;
+  const description = available
+    ? FORMAL_THREE_KINGDOMS_CONTENT.test.introduction
+    : world.description;
 
   return (
     <main className="world-entry" id="main-content">
@@ -40,14 +45,14 @@ export function WorldEntryScreen({
       <section className="world-entry__brief">
         <div>
           <Eyebrow>测试 · 选择中的你</Eyebrow>
-          <h2>{world.question}</h2>
-          <p>{world.description} 没有知识问答，也没有标准答案。</p>
+          <h2>{testName}</h2>
+          <p>{description} 没有知识问答，也没有标准答案。</p>
         </div>
         <TestMeta
           items={[
             { label: '题数', value: world.questionCount },
             { label: '时间', value: world.duration },
-            { label: '记录', value: '完成后可保存' },
+            { label: '记录', value: available ? '当前会话暂存' : '尚未开放' },
           ]}
         />
         <div className="world-entry__action">
@@ -59,7 +64,7 @@ export function WorldEntryScreen({
           </PrimaryCTA>
           <p>
             {available
-              ? '完成后获得基础身份，并可把这次发现保存到我的秘境。'
+              ? '无需登录。完成后由正式模型计算基础身份，答案只暂存在当前浏览器会话。'
               : '该世界使用同一套导航、测试、身份与档案结构；正式内容暂未开放。'}
           </p>
         </div>

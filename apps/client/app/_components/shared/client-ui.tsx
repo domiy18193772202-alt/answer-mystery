@@ -278,7 +278,7 @@ export function ChoiceButton({
 }: {
   code: string;
   title: string;
-  description: string;
+  description?: string;
   selected: boolean;
   onClick: () => void;
   id: string;
@@ -295,7 +295,7 @@ export function ChoiceButton({
       <span className="choice-button__code">{code}</span>
       <span className="choice-button__copy">
         <strong>{title}</strong>
-        <span>{description}</span>
+        {description ? <span>{description}</span> : null}
       </span>
       <span className="choice-button__state">{selected ? '已选择' : '选择'}</span>
     </button>
@@ -344,7 +344,7 @@ export function IdentityHero({
   );
 }
 
-export function TraitRow({ traits }: { traits: string[] }) {
+export function TraitRow({ traits }: { traits: readonly string[] }) {
   return (
     <ul aria-label="身份关键词" className="trait-row">
       {traits.map((trait) => (

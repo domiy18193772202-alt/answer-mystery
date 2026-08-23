@@ -1,7 +1,11 @@
 'use client';
 
+import type { AnswerInput } from '@answer-mystery/personality-engine';
 import { useCallback, useEffect, useRef } from 'react';
-import { buildAnswerRecord } from '../../answer-record';
+import {
+  buildThreeKingdomsAnswerRecord,
+  type ThreeKingdomsGuestResult,
+} from '../../_lib/three-kingdoms-integration';
 import {
   Eyebrow,
   IdentityHero,
@@ -11,17 +15,20 @@ import {
   SurfaceBezel,
   TraitRow,
 } from '../shared/client-ui';
-import { BackButton, Topbar } from '../navigation/client-chrome';
-import { RESULT_IMAGE, RESULT_TRAITS } from '../client-contract';
+import { Topbar, BackButton } from '../navigation/client-chrome';
+import { RESULT_IMAGE, RESULT_TRAITS, resultVisualFor } from '../client-contract';
 
 export function ResultRevealScreen({
+  result,
   reducedMotion,
   onComplete,
 }: {
+  result: ThreeKingdomsGuestResult;
   reducedMotion: boolean;
   onComplete: () => void;
 }) {
   const completed = useRef(false);
+  const visual = resultVisualFor(result.characterId, result.displayName);
 
   const finish = useCallback(() => {
     if (completed.current) return;
@@ -37,29 +44,25 @@ export function ResultRevealScreen({
   return (
     <main className="reveal-screen" id="main-content">
       <div
-        aria-label="诸葛亮边光层叠半剪影，羽扇与高冠形成清晰轮廓"
+        aria-label={visual.imageAlt}
         className="reveal-screen__image"
         role="img"
-        style={{ backgroundImage: `url(${RESULT_IMAGE})` }}
+        style={{ backgroundImage: `url(${visual.image})` }}
       />
       <div className="reveal-screen__gate" />
       <div className="reveal-screen__copy">
         <p className="reveal-screen__wordmark">答案秘境</p>
-        <Eyebrow>你的三国身份</Eyebrow>
-        <h1>诸葛亮</h1>
-        <p>
-          不是最先出手的人，
-          <br />
-          却总在看更远的局。
-        </p>
+        <Eyebrow>你在三国最接近</Eyebrow>
+        <h1>{result.displayName}</h1>
+        <p>{result.oneLineResult}</p>
         <div className="reveal-screen__score">
-          <strong>87</strong>
+          <strong>{result.displaySimilarity}</strong>
           <span>
             %<br />
             契合度
           </span>
         </div>
-        <TraitRow traits={RESULT_TRAITS} />
+        <TraitRow traits={result.fourKeywords} />
       </div>
       <button className="reveal-screen__skip" onClick={finish} type="button">
         点击提前查看完整结果
@@ -70,20 +73,19 @@ export function ResultRevealScreen({
 
 export function ResultScreen({
   answers,
+  result,
   recordOpen,
   onToggleRecord,
-  onSave,
-  onShare,
   onHome,
 }: {
-  answers: Array<number | null>;
+  answers: readonly AnswerInput[];
+  result: ThreeKingdomsGuestResult;
   recordOpen: boolean;
   onToggleRecord: () => void;
-  onSave: () => void;
-  onShare: () => void;
   onHome: () => void;
 }) {
-  const answerRecord = buildAnswerRecord(answers);
+  const answerRecord = buildThreeKingdomsAnswerRecord(answers);
+  const visual = resultVisualFor(result.characterId, result.displayName);
 
   return (
     <div className="page-frame result-page">
@@ -92,12 +94,12 @@ export function ResultScreen({
         <section aria-label="01 Identity / 身份" className="result-identity-chapter">
           <span className="result-chapter-label">01 / IDENTITY</span>
           <IdentityHero
-            eyebrow="你的三国身份"
-            image={RESULT_IMAGE}
-            imageAlt="诸葛亮边光层叠半剪影，五官隐藏，羽扇与高冠清晰"
-            name="诸葛亮"
-            score={87}
-            statement="不是最先出手的人，却总在看更远的局。"
+            eyebrow="你在三国最接近"
+            image={visual.image}
+            imageAlt={visual.imageAlt}
+            name={result.displayName}
+            score={result.displaySimilarity}
+            statement={result.oneLineResult}
           />
         </section>
         <div className="result-chapters">
@@ -106,25 +108,16 @@ export function ResultScreen({
               <span>02</span>
               <div>
                 <Eyebrow>WHY / 为什么是这个身份</Eyebrow>
-                <h2>你不是在猜答案，而是在持续组织局面。</h2>
+                <h2>你的十二次取舍，汇成了这三条线索。</h2>
               </div>
             </div>
             <div className="reason-list">
-              <article>
-                <span>01</span>
-                <h2>你会先建立秩序，再寻找胜机。</h2>
-                <p>信息不完整时，你更愿意减少不确定，而不是用速度替代判断。</p>
-              </article>
-              <article>
-                <span>02</span>
-                <h2>你在意下一步，也在意下一阶段。</h2>
-                <p>你的选择会保留资源和关系，不轻易透支未来。</p>
-              </article>
-              <article>
-                <span>03</span>
-                <h2>真正的压力，会让你的结构感更清晰。</h2>
-                <p>越是复杂的局面，你越倾向重新界定目标与边界。</p>
-              </article>
+              {result.threeReasons.map((reason, index) => (
+                <article key={reason}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <h2>{reason}</h2>
+                </article>
+              ))}
             </div>
           </section>
 
@@ -132,76 +125,36 @@ export function ResultScreen({
             <div className="result-chapter__heading">
               <span>03</span>
               <div>
-                <Eyebrow>TRAITS / 身份特征</Eyebrow>
-                <h2>远见、克制、谋略与长期判断</h2>
+                <Eyebrow>TRAITS / 身份关键词</Eyebrow>
+                <h2>{result.fourKeywords.join('、')}</h2>
               </div>
             </div>
-            <TraitRow traits={RESULT_TRAITS} />
-          </section>
-
-          <section className="result-chapter result-chapter--attempt">
-            <div className="result-chapter__heading">
-              <span>04</span>
-              <div>
-                <Eyebrow>IDENTITY TRACE / 本次人格痕迹</Eyebrow>
-                <h2>你如何组织复杂局面</h2>
-              </div>
-            </div>
-            <dl className="trace-list">
-              <div>
-                <dt>长期视角</dt>
-                <dd>
-                  <meter max="100" value="88">
-                    88%
-                  </meter>
-                  <span>88</span>
-                </dd>
-              </div>
-              <div>
-                <dt>行动克制</dt>
-                <dd>
-                  <meter max="100" value="81">
-                    81%
-                  </meter>
-                  <span>81</span>
-                </dd>
-              </div>
-              <div>
-                <dt>结构判断</dt>
-                <dd>
-                  <meter max="100" value="86">
-                    86%
-                  </meter>
-                  <span>86</span>
-                </dd>
-              </div>
-            </dl>
+            <TraitRow traits={result.fourKeywords} />
           </section>
 
           <section className="result-chapter result-chapter--archive">
             <div className="result-chapter__heading">
-              <span>05</span>
+              <span>04</span>
               <div>
-                <Eyebrow>ARCHIVE UPDATE / 档案更新</Eyebrow>
-                <h2>高压情境下，你会先组织人，再组织资源。</h2>
+                <Eyebrow>LOCAL RECORD / 本地记录</Eyebrow>
+                <h2>本次答案仅暂存在当前浏览器会话。</h2>
               </div>
             </div>
-            <p className="discovery-note">这条痕迹会与未来世界的选择继续互相验证。</p>
+            <p className="discovery-note">
+              刷新结果页时，会使用保存的十二道答案重新运行正式模型；没有云端账号或云端保存。
+            </p>
           </section>
 
           <section className="result-chapter result-chapter--next">
             <div className="result-chapter__heading">
-              <span>06</span>
+              <span>05</span>
               <div>
                 <Eyebrow>WHAT NEXT / 接下来</Eyebrow>
-                <h2>保存这次身份，或把它带给朋友。</h2>
+                <h2>查看本次选择，或回到入口继续探索。</h2>
               </div>
             </div>
             <div className="result-actions">
-              <PrimaryCTA onClick={onSave} trail="保存">
-                保存到我的秘境
-              </PrimaryCTA>
-              <SecondaryCTA onClick={onShare}>分享这个身份</SecondaryCTA>
+              <SecondaryCTA onClick={onHome}>返回首页</SecondaryCTA>
               <button
                 aria-expanded={recordOpen}
                 className="text-action"
@@ -216,28 +169,56 @@ export function ResultScreen({
         {recordOpen ? (
           <section className="record-panel result-chapter">
             <div className="result-chapter__heading">
-              <span>07</span>
+              <span>06</span>
               <div>
                 <Eyebrow>本次记录 / ANSWER RECORD</Eyebrow>
-                <h2>四次选择留下的线索</h2>
+                <h2>十二次选择留下的线索</h2>
               </div>
             </div>
             <ol>
               {answerRecord.map((answer, index) => (
-                <li data-answer-code={answer.code} key={`${index}-${answer.code}`}>
+                <li data-answer-code={answer.code} key={answer.questionId}>
                   <span>{String(index + 1).padStart(2, '0')}</span>
                   <div>
                     <strong>
                       <span className="record-answer-code">{answer.code}</span>
-                      {answer.title}
+                      {answer.question}
                     </strong>
-                    <p>{answer.description}</p>
+                    <p>{answer.option}</p>
                   </div>
                 </li>
               ))}
             </ol>
           </section>
         ) : null}
+      </main>
+    </div>
+  );
+}
+
+export function ResultUnavailableScreen({
+  onRestart,
+  onHome,
+}: {
+  onRestart: () => void;
+  onHome: () => void;
+}) {
+  return (
+    <div className="page-frame intro-page">
+      <Topbar meta="LOCAL ATTEMPT" onHome={onHome} />
+      <main id="main-content">
+        <div className="intro-layout">
+          <div className="intro-copy">
+            <Eyebrow>本地答题记录不可用</Eyebrow>
+            <h1>需要重新完成十二道选择。</h1>
+            <p>记录可能已过期、损坏，或不属于当前测试版本；旧数据不会被错误恢复。</p>
+          </div>
+          <section className="intro-notes">
+            <PrimaryCTA onClick={onRestart} trail="重新开始">
+              返回测试介绍
+            </PrimaryCTA>
+          </section>
+        </div>
       </main>
     </div>
   );

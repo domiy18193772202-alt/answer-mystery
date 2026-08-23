@@ -86,6 +86,7 @@
   .choice-button[aria-pressed='true'] {
     border-color: var(--world-accent);
     background: color-mix(in srgb, var(--world-accent) 14%, var(--color-immersive-surface));
+    color: var(--color-text-on-dark);
     box-shadow: inset 3px 0 0 var(--world-accent);
   }
 

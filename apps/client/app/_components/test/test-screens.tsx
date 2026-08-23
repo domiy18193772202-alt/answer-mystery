@@ -1,7 +1,7 @@
 'use client';
 
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
-import { QUESTIONS } from '../../answer-record';
+import { FORMAL_THREE_KINGDOMS_CONTENT } from '../../_lib/three-kingdoms-integration';
 import {
   ChoiceButton,
   Eyebrow,
@@ -17,10 +17,12 @@ export function TestIntroScreen({
   onBack,
   onStart,
   onHome,
+  ready,
 }: {
   onBack: () => void;
   onStart: () => void;
   onHome: () => void;
+  ready: boolean;
 }) {
   return (
     <div className="page-frame intro-page">
@@ -29,9 +31,9 @@ export function TestIntroScreen({
         <BackButton label="返回世界" onClick={onBack} />
         <div className="intro-layout">
           <div className="intro-copy">
-            <Eyebrow>进入之前</Eyebrow>
-            <h1>别寻找正确答案。</h1>
-            <p>你要留下的，是第一反应里真实的取舍。</p>
+            <Eyebrow>{FORMAL_THREE_KINGDOMS_CONTENT.world.displayName} / 进入之前</Eyebrow>
+            <h1>{FORMAL_THREE_KINGDOMS_CONTENT.test.displayName}</h1>
+            <p>{FORMAL_THREE_KINGDOMS_CONTENT.test.introduction}</p>
           </div>
           <section className="intro-notes">
             <ol>
@@ -47,18 +49,18 @@ export function TestIntroScreen({
               </li>
               <li>
                 <span>03</span>
-                <strong>完成后形成记录</strong>
-                <p>身份会回到“我的秘境”。</p>
+                <strong>完成后形成本地结果</strong>
+                <p>答案只暂存在当前浏览器会话，可用于刷新恢复。</p>
               </li>
             </ol>
             <TestMeta
               items={[
-                { label: '体验题数', value: '4 道' },
-                { label: '预计时间', value: '约 3 分钟' },
-                { label: '完成之后', value: '写入本地档案' },
+                { label: '正式题数', value: '12 道' },
+                { label: '预计时间', value: '约 4 分钟' },
+                { label: '保存范围', value: '仅当前浏览器' },
               ]}
             />
-            <PrimaryCTA onClick={onStart} trail="开始">
+            <PrimaryCTA disabled={!ready} onClick={onStart} trail="开始">
               我准备好了
             </PrimaryCTA>
           </section>
@@ -70,29 +72,30 @@ export function TestIntroScreen({
 
 export function QuestionScreen({
   index,
-  selected,
+  selectedOptionId,
   onSelect,
   onPrevious,
   onNext,
   onBack,
 }: {
   index: number;
-  selected: number | null;
-  onSelect: (choice: number) => void;
+  selectedOptionId?: string;
+  onSelect: (optionId: string) => void;
   onPrevious: () => void;
   onNext: () => void;
   onBack: () => void;
 }) {
-  const question = QUESTIONS[index];
-  const isLast = index === QUESTIONS.length - 1;
+  const question = FORMAL_THREE_KINGDOMS_CONTENT.test.questions[index];
+  const isLast = index === FORMAL_THREE_KINGDOMS_CONTENT.test.questions.length - 1;
 
   const handleChoiceKeys = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (!['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(event.key)) return;
     event.preventDefault();
     const direction = event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1 : -1;
-    const current = selected ?? (direction > 0 ? -1 : 0);
-    const next = (current + direction + question.choices.length) % question.choices.length;
-    onSelect(next);
+    const selected = question.options.findIndex((option) => option.optionId === selectedOptionId);
+    const current = selected >= 0 ? selected : direction > 0 ? -1 : 0;
+    const next = (current + direction + question.options.length) % question.options.length;
+    onSelect(question.options[next].optionId);
     document.getElementById(`choice-${index}-${next}`)?.focus();
   };
 
@@ -101,26 +104,29 @@ export function QuestionScreen({
       <header className="question-header">
         <BackButton label="退出" onClick={onBack} />
         <span>三国秘境</span>
-        <Progress current={index + 1} label="探索进度" total={QUESTIONS.length} />
+        <Progress
+          current={index + 1}
+          label="探索进度"
+          total={FORMAL_THREE_KINGDOMS_CONTENT.test.questions.length}
+        />
       </header>
       <main id="main-content">
         <div className="question-atmosphere" aria-hidden="true" />
         <QuestionCard
-          context={question.context}
-          eyebrow={question.eyebrow}
+          context={question.scene}
+          eyebrow={`乱世抉择 / ${String(index + 1).padStart(2, '0')}`}
           key={index}
           onKeyDown={handleChoiceKeys}
-          title={question.title}
+          title={question.prompt}
         >
-          {question.choices.map((choice, choiceIndex) => (
+          {question.options.map((option, optionIndex) => (
             <ChoiceButton
-              code={choice.code}
-              description={choice.description}
-              id={`choice-${index}-${choiceIndex}`}
-              key={choice.code}
-              onClick={() => onSelect(choiceIndex)}
-              selected={selected === choiceIndex}
-              title={choice.title}
+              code={String.fromCharCode(65 + optionIndex)}
+              id={`choice-${index}-${optionIndex}`}
+              key={option.optionId}
+              onClick={() => onSelect(option.optionId)}
+              selected={selectedOptionId === option.optionId}
+              title={option.text}
             />
           ))}
         </QuestionCard>
@@ -129,7 +135,7 @@ export function QuestionScreen({
             上一题
           </SecondaryCTA>
           <PrimaryCTA
-            disabled={selected === null}
+            disabled={!selectedOptionId}
             onClick={onNext}
             trail={isLast ? '揭晓' : '继续'}
           >

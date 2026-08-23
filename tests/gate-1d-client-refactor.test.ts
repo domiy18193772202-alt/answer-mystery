@@ -103,7 +103,7 @@ describe('Gate 1D Client refactor contract', () => {
     expect(prototype).not.toContain('function HomeScreen');
     expect(prototype).not.toContain('function ResultScreen');
     expect(resultScreens).toContain('WHY / 为什么是这个身份');
-    expect(resultScreens).toContain('ARCHIVE UPDATE / 档案更新');
+    expect(resultScreens).toContain('LOCAL RECORD / 本地记录');
     expect(resultScreens).toContain('WHAT NEXT / 接下来');
     expect(
       existsSync(join(clientRoot, '_components', 'collection', 'collection-screen.tsx')),
