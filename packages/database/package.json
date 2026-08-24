@@ -8,10 +8,15 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "typecheck": "pnpm --dir ../.. exec tsc --noEmit -p packages/database/tsconfig.json"
+    "typecheck": "pnpm --dir ../.. exec tsc --noEmit -p packages/database/tsconfig.json",
+    "db:migrate": "node scripts/migrate.mjs",
+    "db:check": "node scripts/check.mjs",
+    "db:test:reset": "node scripts/guarded-reset.mjs"
   },
   "dependencies": {
     "@answer-mystery/domain": "workspace:*",
-    "@answer-mystery/schemas": "workspace:*"
+    "@answer-mystery/schemas": "workspace:*",
+    "drizzle-orm": "0.45.2",
+    "postgres": "3.4.9"
   }
 }

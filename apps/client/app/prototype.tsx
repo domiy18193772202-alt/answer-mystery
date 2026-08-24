@@ -5,7 +5,6 @@ import { MysteryScreen } from './_components/archive/mystery-screen';
 import { CollectionScreen } from './_components/collection/collection-screen';
 import {
   activeNavigationForScreen,
-  ASSET_ROOT,
   isArchiveScreen,
   NAVIGATION_PATHS,
   screenFromPath,
@@ -117,10 +116,16 @@ export default function Prototype({
 
       const nextWorld = WORLDS[worldFromPath(nextPath)];
       setTransitionWorld(nextWorld);
-      const duration = reducedMotion ? 120 : 920;
-      transitionTimer.current = window.setTimeout(() => {
-        commitNavigation(nextPath);
+      if (transitionTimer.current !== null) window.clearTimeout(transitionTimer.current);
+      commitNavigation(nextPath);
+      if (reducedMotion) {
         setTransitionWorld(null);
+        return;
+      }
+      const duration = 1150;
+      transitionTimer.current = window.setTimeout(() => {
+        setTransitionWorld(null);
+        transitionTimer.current = null;
       }, duration);
     },
     [commitNavigation, reducedMotion],
@@ -138,36 +143,56 @@ export default function Prototype({
 
   const activeNavigation = useMemo(() => activeNavigationForScreen(screen), [screen]);
 
-  const nextQuestion = () => {
+  const leaveQuestion = useCallback(async () => {
+    if (reducedMotion) return;
+    const questionCard = document.querySelector<HTMLElement>('.question-card');
+    if (!questionCard) return;
+    const animation = questionCard.animate(
+      [
+        { opacity: 1, transform: 'translateY(0)' },
+        { opacity: 0, transform: 'translateY(-6px)' },
+      ],
+      { duration: 90, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' },
+    );
+    try {
+      await animation.finished;
+    } catch {
+      // Navigation remains safe if the visual transition is interrupted.
+    } finally {
+      animation.cancel();
+    }
+  }, [reducedMotion]);
+
+  const nextQuestion = async () => {
     if (!quiz.selectedOptionId) return;
     const currentIndex = quiz.attempt.currentQuestionIndex;
     if (currentIndex < FORMAL_THREE_KINGDOMS_CONTENT.test.questions.length - 1) {
       const nextIndex = currentIndex + 1;
+      await leaveQuestion();
       quiz.moveToQuestion(nextIndex);
       commitNavigation(`/test/question/${nextIndex + 1}`);
       window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
-    if (quiz.result) navigate('/result/reveal');
+    if (await quiz.complete()) navigate('/result/reveal');
   };
 
-  const previousQuestion = () => {
+  const previousQuestion = async () => {
     const currentIndex = quiz.attempt.currentQuestionIndex;
     if (currentIndex === 0) return;
     const previousIndex = currentIndex - 1;
+    await leaveQuestion();
     quiz.moveToQuestion(previousIndex);
     commitNavigation(`/test/question/${previousIndex + 1}`);
   };
 
   const goToResult = useCallback(() => commitNavigation('/result'), [commitNavigation]);
-
-  const downloadShareImage = () => {
-    const link = document.createElement('a');
-    link.href = `${ASSET_ROOT}/share-result-optimized.png`;
-    link.download = 'answer-mystery-zhuge-liang-87.png';
-    link.click();
-    setLiveMessage('分享图片已开始保存。');
-  };
+  const retake = quiz.retake;
+  const startRetake = useCallback(() => {
+    void retake().then((questionIndex) => {
+      if (questionIndex !== null) navigate(`/test/question/${questionIndex + 1}`);
+    });
+  }, [navigate, retake]);
 
   let content;
   if (screen === 'home') {
@@ -179,7 +204,7 @@ export default function Prototype({
         onHome={() => navigate('/')}
         onStart={() => navigate('/test/intro')}
         onUnavailable={() => {
-          setLiveMessage(`${world.title}使用同一套 Client Core；本 Gate 仅开放三国正式测试。`);
+          setLiveMessage(`${world.title}尚在筹备中；当前可完整探索三国秘境。`);
           navigate('/worlds');
         }}
         world={world}
@@ -192,10 +217,17 @@ export default function Prototype({
         onHome={() => navigate('/')}
         onStart={() => {
           setWorldId('sanguo');
-          const questionIndex = quiz.begin();
-          navigate(`/test/question/${questionIndex + 1}`);
+          void quiz.begin().then((questionIndex) => {
+            if (questionIndex !== null) navigate(`/test/question/${questionIndex + 1}`);
+          });
         }}
         ready={quiz.ready}
+        starting={quiz.starting}
+        error={
+          quiz.runtimeError?.kind === 'session' || quiz.runtimeError?.kind === 'load'
+            ? quiz.runtimeError.message
+            : null
+        }
       />
     );
   } else if (screen === 'question') {
@@ -207,6 +239,13 @@ export default function Prototype({
         onPrevious={previousQuestion}
         onSelect={quiz.selectCurrentAnswer}
         selectedOptionId={quiz.selectedOptionId}
+        saving={quiz.saving || quiz.completing}
+        error={
+          quiz.runtimeError?.kind === 'save' || quiz.runtimeError?.kind === 'complete'
+            ? quiz.runtimeError.message
+            : null
+        }
+        onRetry={quiz.runtimeError?.kind === 'save' ? quiz.retryAnswer : undefined}
       />
     );
   } else if (screen === 'reveal') {
@@ -233,6 +272,15 @@ export default function Prototype({
           onToggleRecord={() => setRecordOpen((current) => !current)}
           recordOpen={recordOpen}
           result={quiz.result}
+          onSave={() => void quiz.saveToMystery()}
+          onMystery={() => navigate('/my-mystery')}
+          onCollection={() => navigate('/collection')}
+          onRetake={startRetake}
+          saved={quiz.saved}
+          claiming={quiz.claiming}
+          claimedFromGuest={quiz.claimedFromGuest}
+          claimError={quiz.claimError}
+          mockAuthEnabled={process.env.NODE_ENV !== 'production'}
         />
       ) : quiz.ready ? (
         <ResultUnavailableScreen
@@ -241,22 +289,28 @@ export default function Prototype({
         />
       ) : null;
   } else if (screen === 'share') {
-    content = (
-      <ShareScreen
-        onBack={() => navigate('/result')}
-        onDownload={downloadShareImage}
-        onHome={() => navigate('/')}
-        onSharePlaceholder={() =>
-          setLiveMessage('真实微信分享将在后续 Gate 接入；本 Prototype 不请求权限。')
-        }
-      />
-    );
+    content =
+      quiz.ready && quiz.result ? (
+        <ShareScreen
+          onBack={() => navigate('/result')}
+          onHome={() => navigate('/')}
+          onSharePlaceholder={() =>
+            setLiveMessage('分享功能尚未开放；当前页面不会请求外部应用权限。')
+          }
+          result={quiz.result}
+        />
+      ) : quiz.ready ? (
+        <ResultUnavailableScreen
+          onHome={() => navigate('/')}
+          onRestart={() => navigate('/test/intro')}
+        />
+      ) : null;
   } else if (screen === 'mystery') {
     content = (
       <MysteryScreen
         onHome={() => navigate('/')}
+        onRetake={startRetake}
         onWorlds={() => navigate('/worlds')}
-        saved={false}
       />
     );
   } else if (screen === 'collection') {

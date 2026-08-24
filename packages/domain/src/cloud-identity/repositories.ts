@@ -4,6 +4,7 @@ import type {
   AnonymousIdentityStatus,
   Answer,
   AuthIdentity,
+  AuthSessionCredential,
   AuthProvider,
   GuestSessionCredential,
   IdentityClaim,
@@ -19,12 +20,15 @@ import type {
 export interface AnonymousIdentityRepository {
   create(identity: AnonymousIdentity): Promise<AnonymousIdentity>;
   findById(id: AnonymousIdentityId): Promise<AnonymousIdentity | undefined>;
+  findByIdForUpdate(id: AnonymousIdentityId): Promise<AnonymousIdentity | undefined>;
+  findByStatus(status: AnonymousIdentityStatus): Promise<readonly AnonymousIdentity[]>;
   setStatus(id: AnonymousIdentityId, status: AnonymousIdentityStatus): Promise<AnonymousIdentity>;
 }
 
 export interface UserRepository {
   create(user: User): Promise<User>;
   findById(id: UserId): Promise<User | undefined>;
+  findByIdForUpdate(id: UserId): Promise<User | undefined>;
 }
 
 export interface AuthIdentityRepository {
@@ -38,11 +42,28 @@ export interface AuthIdentityRepository {
 
 export interface GuestSessionCredentialRepository {
   create(credential: GuestSessionCredential): Promise<GuestSessionCredential>;
+  findById(id: string): Promise<GuestSessionCredential | undefined>;
+  findByIdForUpdate(id: string): Promise<GuestSessionCredential | undefined>;
   findByTokenHash(tokenHash: string): Promise<GuestSessionCredential | undefined>;
+  findByAnonymousIdentity(
+    anonymousIdentityId: AnonymousIdentityId,
+  ): Promise<readonly GuestSessionCredential[]>;
+  findExpiredBefore(before: Instant): Promise<readonly GuestSessionCredential[]>;
+  findRevokedBefore(before: Instant): Promise<readonly GuestSessionCredential[]>;
+  markUsed(id: string, lastUsedAt: Instant): Promise<GuestSessionCredential>;
+  revoke(id: string, revokedAt: Instant): Promise<GuestSessionCredential>;
   revokeByAnonymousIdentity(
     anonymousIdentityId: AnonymousIdentityId,
     revokedAt: Instant,
   ): Promise<readonly GuestSessionCredential[]>;
+  deleteRevoked(id: string): Promise<GuestSessionCredential>;
+}
+
+export interface AuthSessionCredentialRepository {
+  create(credential: AuthSessionCredential): Promise<AuthSessionCredential>;
+  findById(id: string): Promise<AuthSessionCredential | undefined>;
+  findByTokenHash(tokenHash: string): Promise<AuthSessionCredential | undefined>;
+  revoke(id: string, revokedAt: Instant): Promise<AuthSessionCredential>;
 }
 
 export interface TransferAttemptOwnershipInput {
@@ -55,10 +76,15 @@ export interface TransferAttemptOwnershipInput {
 export interface TestAttemptRepository {
   create(attempt: TestAttempt): Promise<TestAttempt>;
   findById(id: TestAttemptId): Promise<TestAttempt | undefined>;
+  findByIdForUpdate(id: TestAttemptId): Promise<TestAttempt | undefined>;
   updateInProgress(attempt: TestAttempt): Promise<TestAttempt>;
   complete(id: TestAttemptId, completedAt: Instant): Promise<TestAttempt>;
   findByAnonymousOwner(id: AnonymousIdentityId): Promise<readonly TestAttempt[]>;
+  findByAnonymousOwnerForUpdate(id: AnonymousIdentityId): Promise<readonly TestAttempt[]>;
   findByUserOwner(id: UserId): Promise<readonly TestAttempt[]>;
+  findStaleAnonymousInProgress(before: Instant): Promise<readonly TestAttempt[]>;
+  findCompletedAnonymousBefore(before: Instant): Promise<readonly TestAttempt[]>;
+  deleteAnonymousInProgress(id: TestAttemptId): Promise<TestAttempt>;
   transferAnonymousOwnership(input: TransferAttemptOwnershipInput): Promise<TestAttempt>;
 }
 
@@ -76,6 +102,7 @@ export interface AnswerRepository {
 export interface ResultSnapshotRepository {
   append(snapshot: ResultSnapshot): Promise<ResultSnapshot>;
   findByAttemptId(attemptId: TestAttemptId): Promise<readonly ResultSnapshot[]>;
+  findByAttemptIds(attemptIds: readonly TestAttemptId[]): Promise<readonly ResultSnapshot[]>;
 }
 
 export interface CanonicalIdentityClaimResult {
@@ -99,18 +126,43 @@ export interface CloudIdentityRepositories {
   readonly users: UserRepository;
   readonly authIdentities: AuthIdentityRepository;
   readonly guestSessionCredentials: GuestSessionCredentialRepository;
+  readonly authSessionCredentials: AuthSessionCredentialRepository;
   readonly testAttempts: TestAttemptRepository;
   readonly answers: AnswerRepository;
   readonly resultSnapshots: ResultSnapshotRepository;
   readonly identityClaims: IdentityClaimRepository;
 }
 
+/**
+ * Application-facing transaction boundary. The current in-memory adapter provides
+ * deterministic, serialized single-process rollback semantics. A future database
+ * adapter must map this boundary to a real database transaction.
+ */
+export interface CloudIdentityUnitOfWork {
+  run<T>(work: (repositories: CloudIdentityRepositories) => Promise<T>): Promise<T>;
+}
+
 export interface ClaimTransactionRepositories {
   readonly anonymousIdentities: AnonymousIdentityRepository;
   readonly users: UserRepository;
   readonly guestSessionCredentials: GuestSessionCredentialRepository;
+  readonly authSessionCredentials: AuthSessionCredentialRepository;
   readonly testAttempts: TestAttemptRepository;
   readonly identityClaims: IdentityClaimRepository;
+}
+
+export type CloudIdentityRepositoryErrorCode = 'PERSISTENCE_UNAVAILABLE' | 'TRANSACTION_RETRYABLE';
+
+export class CloudIdentityRepositoryError extends Error {
+  readonly code: CloudIdentityRepositoryErrorCode;
+  readonly retryable: boolean;
+
+  constructor(code: CloudIdentityRepositoryErrorCode, message: string) {
+    super(message);
+    this.name = 'CloudIdentityRepositoryError';
+    this.code = code;
+    this.retryable = code === 'TRANSACTION_RETRYABLE';
+  }
 }
 
 export interface ClaimTransactionBoundary {

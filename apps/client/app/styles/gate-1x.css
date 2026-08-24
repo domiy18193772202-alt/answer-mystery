@@ -67,7 +67,7 @@
   }
 
   .question-card {
-    animation: gate-question-enter 320ms var(--ease-emphasized) both;
+    animation: gate-question-enter 170ms var(--ease-emphasized) both;
   }
 
   .choice-button {
@@ -412,7 +412,7 @@
   @keyframes gate-question-enter {
     from {
       opacity: 0;
-      transform: translateY(0.75rem);
+      transform: translateY(8px);
     }
 
     to {

@@ -1,9 +1,9 @@
 'use client';
 
-import type { AnswerInput } from '@answer-mystery/personality-engine';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import {
   buildThreeKingdomsAnswerRecord,
+  type ThreeKingdomsAnswerInput,
   type ThreeKingdomsGuestResult,
 } from '../../_lib/three-kingdoms-integration';
 import {
@@ -16,7 +16,22 @@ import {
   TraitRow,
 } from '../shared/client-ui';
 import { Topbar, BackButton } from '../navigation/client-chrome';
-import { RESULT_IMAGE, RESULT_TRAITS, resultVisualFor } from '../client-contract';
+import { resultVisualFor } from '../client-contract';
+
+const RESULT_PARTICLES = [
+  { x: 21, y: 34, size: 2, delay: 0 },
+  { x: 32, y: 24, size: 3, delay: 90 },
+  { x: 45, y: 41, size: 2, delay: 180 },
+  { x: 56, y: 29, size: 2, delay: 60 },
+  { x: 66, y: 46, size: 3, delay: 240 },
+  { x: 74, y: 35, size: 2, delay: 130 },
+  { x: 27, y: 61, size: 2, delay: 280 },
+  { x: 39, y: 70, size: 3, delay: 150 },
+  { x: 51, y: 58, size: 2, delay: 340 },
+  { x: 62, y: 67, size: 2, delay: 220 },
+  { x: 72, y: 57, size: 3, delay: 310 },
+  { x: 81, y: 71, size: 2, delay: 190 },
+] as const;
 
 export function ResultRevealScreen({
   result,
@@ -29,6 +44,8 @@ export function ResultRevealScreen({
 }) {
   const completed = useRef(false);
   const visual = resultVisualFor(result.characterId, result.displayName);
+  const [displayScore, setDisplayScore] = useState(0);
+  const [particlesVisible, setParticlesVisible] = useState(!reducedMotion);
 
   const finish = useCallback(() => {
     if (completed.current) return;
@@ -37,9 +54,50 @@ export function ResultRevealScreen({
   }, [onComplete]);
 
   useEffect(() => {
-    const timeout = window.setTimeout(finish, reducedMotion ? 140 : 4400);
+    const timeout = window.setTimeout(finish, reducedMotion ? 1 : 2150);
     return () => window.clearTimeout(timeout);
   }, [finish, reducedMotion]);
+
+  useEffect(() => {
+    const target = result.displaySimilarity;
+    if (reducedMotion) {
+      const reducedSync = window.setTimeout(() => {
+        setDisplayScore(target);
+        setParticlesVisible(false);
+      }, 0);
+      return () => window.clearTimeout(reducedSync);
+    }
+
+    const precision = String(target).split('.')[1]?.length ?? 0;
+    let animationFrame: number | null = null;
+    let startedAt: number | null = null;
+    const particleStart = window.setTimeout(() => setParticlesVisible(true), 0);
+
+    const scoreDelay = window.setTimeout(() => {
+      setDisplayScore(0);
+      const tick = (timestamp: number) => {
+        startedAt ??= timestamp;
+        const progress = Math.min((timestamp - startedAt) / 720, 1);
+        const eased = 1 - (1 - progress) ** 3;
+        setDisplayScore(Number((target * eased).toFixed(precision)));
+        if (progress < 1) {
+          animationFrame = window.requestAnimationFrame(tick);
+        } else {
+          setDisplayScore(target);
+          animationFrame = null;
+        }
+      };
+      animationFrame = window.requestAnimationFrame(tick);
+    }, 610);
+    const particleCleanup = window.setTimeout(() => setParticlesVisible(false), 1700);
+
+    return () => {
+      window.clearTimeout(scoreDelay);
+      window.clearTimeout(particleStart);
+      window.clearTimeout(particleCleanup);
+      if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
+    };
+  }, [reducedMotion, result.displaySimilarity]);
 
   return (
     <main className="reveal-screen" id="main-content">
@@ -50,13 +108,46 @@ export function ResultRevealScreen({
         style={{ backgroundImage: `url(${visual.image})` }}
       />
       <div className="reveal-screen__gate" />
+      {particlesVisible ? (
+        <div aria-hidden="true" className="reveal-screen__particles">
+          {RESULT_PARTICLES.map((particle, index) => (
+            <span
+              key={`${particle.x}-${particle.y}`}
+              style={
+                {
+                  '--particle-delay': `${particle.delay}ms`,
+                  '--particle-size': `${particle.size}px`,
+                  '--particle-x': `${particle.x}%`,
+                  '--particle-y': `${particle.y}%`,
+                  '--particle-drift': `${index % 2 === 0 ? -1 : 1}rem`,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </div>
+      ) : null}
       <div className="reveal-screen__copy">
         <p className="reveal-screen__wordmark">答案秘境</p>
         <Eyebrow>你在三国最接近</Eyebrow>
-        <h1>{result.displayName}</h1>
+        <h1 aria-label={result.displayName} className="reveal-screen__name">
+          {Array.from(result.displayName).map((character, index) => (
+            <span
+              aria-hidden="true"
+              key={`${character}-${index}`}
+              style={{ '--character-index': index } as CSSProperties}
+            >
+              {character}
+            </span>
+          ))}
+        </h1>
         <p>{result.oneLineResult}</p>
         <div className="reveal-screen__score">
-          <strong>{result.displaySimilarity}</strong>
+          <strong aria-label={`契合度 ${result.displaySimilarity}%`}>
+            <span className="reveal-screen__score-animated">{displayScore}</span>
+            <span aria-hidden="true" className="reveal-screen__score-reduced">
+              {result.displaySimilarity}
+            </span>
+          </strong>
           <span>
             %<br />
             契合度
@@ -65,7 +156,7 @@ export function ResultRevealScreen({
         <TraitRow traits={result.fourKeywords} />
       </div>
       <button className="reveal-screen__skip" onClick={finish} type="button">
-        点击提前查看完整结果
+        立即查看完整结果
       </button>
     </main>
   );
@@ -77,12 +168,30 @@ export function ResultScreen({
   recordOpen,
   onToggleRecord,
   onHome,
+  onSave,
+  onMystery,
+  onCollection,
+  onRetake,
+  saved,
+  claiming,
+  claimedFromGuest,
+  claimError,
+  mockAuthEnabled,
 }: {
-  answers: readonly AnswerInput[];
+  answers: readonly ThreeKingdomsAnswerInput[];
   result: ThreeKingdomsGuestResult;
   recordOpen: boolean;
   onToggleRecord: () => void;
   onHome: () => void;
+  onSave: () => void;
+  onMystery: () => void;
+  onCollection: () => void;
+  onRetake: () => void;
+  saved: boolean;
+  claiming: boolean;
+  claimedFromGuest: boolean;
+  claimError: string | null;
+  mockAuthEnabled: boolean;
 }) {
   const answerRecord = buildThreeKingdomsAnswerRecord(answers);
   const visual = resultVisualFor(result.characterId, result.displayName);
@@ -136,12 +245,16 @@ export function ResultScreen({
             <div className="result-chapter__heading">
               <span>04</span>
               <div>
-                <Eyebrow>LOCAL RECORD / 本地记录</Eyebrow>
-                <h2>本次答案仅暂存在当前浏览器会话。</h2>
+                <Eyebrow>{saved ? 'SAVED / 已收入秘境' : 'THIS JOURNEY / 本次探索'}</Eyebrow>
+                <h2>{saved ? '这次探索已收入你的秘境。' : '这次探索暂留在当前会话中。'}</h2>
               </div>
             </div>
             <p className="discovery-note">
-              刷新结果页时，会使用保存的十二道答案重新运行正式模型；没有云端账号或云端保存。
+              {saved
+                ? claimedFromGuest
+                  ? '保存前后的答案、身份与契合度保持不变；你可以在“我的秘境”重新查看这次探索。'
+                  : '这次探索已经保留；你可以在“我的秘境”重新查看它。'
+                : '刷新页面后仍会显示同一份结果；若会话失效，这次未保存的探索将无法找回。'}
             </p>
           </section>
 
@@ -150,10 +263,43 @@ export function ResultScreen({
               <span>05</span>
               <div>
                 <Eyebrow>WHAT NEXT / 接下来</Eyebrow>
-                <h2>查看本次选择，或回到入口继续探索。</h2>
+                <h2>
+                  {saved
+                    ? '已保存到我的秘境；现在可以查看档案、身份图鉴，或新增一次测试。'
+                    : '先看完整结果，再决定是否保存。'}
+                </h2>
               </div>
             </div>
             <div className="result-actions">
+              {mockAuthEnabled ? (
+                <>
+                  <PrimaryCTA
+                    ariaLabel={saved ? '已保存到我的秘境' : '保存到我的秘境'}
+                    disabled={saved || claiming}
+                    onClick={onSave}
+                    trail={saved ? '已保存' : claiming ? '保存中' : '保存'}
+                  >
+                    {saved ? '已保存到我的秘境' : claiming ? '正在收入我的秘境' : '保存到我的秘境'}
+                  </PrimaryCTA>
+                  <p className="runtime-note">
+                    保存后，你可以在“我的秘境”和身份图鉴中查看这次探索。
+                  </p>
+                </>
+              ) : (
+                <p className="runtime-note">保存功能尚未开放；你仍可查看并重新完成本次测试。</p>
+              )}
+              {claimError ? (
+                <p aria-live="polite" className="runtime-message runtime-message--error">
+                  {claimError}
+                </p>
+              ) : null}
+              {saved ? (
+                <>
+                  <SecondaryCTA onClick={onMystery}>查看我的秘境</SecondaryCTA>
+                  <SecondaryCTA onClick={onCollection}>查看身份图鉴</SecondaryCTA>
+                  <SecondaryCTA onClick={onRetake}>再测一次</SecondaryCTA>
+                </>
+              ) : null}
               <SecondaryCTA onClick={onHome}>返回首页</SecondaryCTA>
               <button
                 aria-expanded={recordOpen}
@@ -205,11 +351,11 @@ export function ResultUnavailableScreen({
 }) {
   return (
     <div className="page-frame intro-page">
-      <Topbar meta="LOCAL ATTEMPT" onHome={onHome} />
+      <Topbar meta="EXPLORE AGAIN" onHome={onHome} />
       <main id="main-content">
         <div className="intro-layout">
           <div className="intro-copy">
-            <Eyebrow>本地答题记录不可用</Eyebrow>
+            <Eyebrow>本次探索无法继续</Eyebrow>
             <h1>需要重新完成十二道选择。</h1>
             <p>记录可能已过期、损坏，或不属于当前测试版本；旧数据不会被错误恢复。</p>
           </div>
@@ -226,15 +372,16 @@ export function ResultUnavailableScreen({
 
 export function ShareScreen({
   onBack,
-  onDownload,
   onSharePlaceholder,
   onHome,
+  result,
 }: {
   onBack: () => void;
-  onDownload: () => void;
   onSharePlaceholder: () => void;
   onHome: () => void;
+  result: ThreeKingdomsGuestResult;
 }) {
+  const visual = resultVisualFor(result.characterId, result.displayName);
   return (
     <div className="page-frame share-page">
       <Topbar meta="SHARE PREVIEW" onHome={onHome} />
@@ -249,21 +396,19 @@ export function ShareScreen({
         </div>
         <div className="share-layout">
           <SharePreview
-            image={RESULT_IMAGE}
-            imageAlt="诸葛亮边光层叠半剪影"
-            name="诸葛亮"
-            score={87}
-            traits={RESULT_TRAITS}
+            image={visual.image}
+            imageAlt={visual.imageAlt}
+            name={result.displayName}
+            score={result.displaySimilarity}
+            statement={result.oneLineResult}
+            traits={result.fourKeywords}
           />
           <SurfaceBezel className="share-controls">
             <Eyebrow>预览操作</Eyebrow>
-            <h2>保存后可直接分享</h2>
-            <p>Prototype 生成 1080 × 1440 PNG；真实微信分享将在后续 Gate 接入。</p>
-            <PrimaryCTA onClick={onDownload} trail="PNG">
-              保存图片
-            </PrimaryCTA>
-            <SecondaryCTA onClick={onSharePlaceholder}>打开分享入口（占位）</SecondaryCTA>
-            <small>不会请求微信权限，也不会上传任何数据。</small>
+            <h2>预览沿用本次身份结果</h2>
+            <p>图片导出与分享尚未开放；本页不会替换你的身份或契合度。</p>
+            <SecondaryCTA onClick={onSharePlaceholder}>分享功能尚未开放</SecondaryCTA>
+            <small>不会请求外部应用权限，也不会上传任何数据。</small>
           </SurfaceBezel>
         </div>
       </main>

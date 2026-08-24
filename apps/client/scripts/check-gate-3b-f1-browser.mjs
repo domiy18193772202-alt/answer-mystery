@@ -78,8 +78,8 @@ export async function checkFreshHomeTruthfulness(tab, baseUrl = 'http://localhos
   }
 
   ensure(
-    await playwright.getByText('本地游客体验 / 当前会话', { exact: true }).isVisible(),
-    '本地游客语义不可见',
+    await playwright.getByText('访客体验 / 服务端记录', { exact: true }).isVisible(),
+    '访客服务端记录语义不可见',
   );
   ensure(
     await playwright.getByRole('heading', { name: '尚未建立阶段画像', exact: true }).isVisible(),
@@ -101,8 +101,8 @@ export async function openFirstQuestion(tab, baseUrl = 'http://localhost:3000') 
     waitUntil: 'commit',
   });
   ensure(
-    await playwright.getByText('当前会话暂存', { exact: true }).isVisible(),
-    'World Entry 未显示当前会话暂存',
+    await playwright.getByText('开发服务器记录', { exact: true }).isVisible(),
+    'World Entry 未显示开发服务器记录',
   );
   ensure(
     (await playwright.getByText('完成后可保存', { exact: true }).count()) === 0,

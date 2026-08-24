@@ -59,6 +59,21 @@
       align-items: start;
     }
 
+    .archive-overview {
+      grid-template-columns: minmax(0, 1.45fr) minmax(17rem, 0.55fr);
+      align-items: stretch;
+    }
+
+    .archive-actions {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .archive-actions .primary-cta,
+    .archive-actions .secondary-cta {
+      width: auto;
+      min-width: 13rem;
+    }
+
     .share-heading {
       grid-template-columns: auto 1fr;
       align-items: start;
@@ -153,6 +168,18 @@
     .world-hero {
       min-height: 23rem;
       border-radius: var(--radius-lg);
+    }
+
+    .world-hero__line-field {
+      opacity: 0.16;
+    }
+
+    .world-hero__line-field path {
+      animation: none;
+    }
+
+    .world-hero__line-field svg {
+      transform: none;
     }
 
     .world-hero__content {
@@ -661,6 +688,55 @@
       transform: none;
     }
 
+    .world-hero__image,
+    .reveal-screen__image,
+    .archive-overview__image,
+    .collection-identity__image {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .world-hero__line-field path,
+    .result-page .identity-hero__image,
+    .result-chapter__heading > div,
+    .archive-history__list li,
+    .archive-overview__image,
+    .collection-identity__image,
+    .reveal-screen__name,
+    .reveal-screen__name span {
+      animation: none !important;
+    }
+
+    .world-hero__line-field svg,
+    .result-page .identity-hero__image,
+    .archive-history__list li,
+    .collection-identity__image,
+    .reveal-screen__name span {
+      transform: none !important;
+    }
+
+    .reveal-screen__name,
+    .result-chapter__heading > div {
+      clip-path: none !important;
+      opacity: 1 !important;
+    }
+
+    .reveal-screen__name span {
+      opacity: 1 !important;
+    }
+
+    .reveal-screen__particles {
+      display: none;
+    }
+
+    .reveal-screen__score-animated {
+      display: none;
+    }
+
+    .reveal-screen__score-reduced {
+      display: inline;
+    }
+
     .reveal-screen__gate::before,
     .reveal-screen__gate::after,
     .world-transition__door {
@@ -672,7 +748,6 @@
     .motion-full .reveal-screen__gate::after,
     .motion-full .reveal-screen__wordmark,
     .motion-full .reveal-screen__copy > .eyebrow,
-    .motion-full .reveal-screen__copy h1,
     .motion-full .reveal-screen__copy > p:not(.eyebrow),
     .motion-full .reveal-screen__score,
     .motion-full .reveal-screen .trait-row {
@@ -691,7 +766,6 @@
 
     .motion-full .reveal-screen__wordmark,
     .motion-full .reveal-screen__copy > .eyebrow,
-    .motion-full .reveal-screen__copy h1,
     .motion-full .reveal-screen__copy > p:not(.eyebrow),
     .motion-full .reveal-screen__score,
     .motion-full .reveal-screen .trait-row {
@@ -701,10 +775,6 @@
 
     .motion-full .reveal-screen__copy > .eyebrow {
       animation-delay: 280ms !important;
-    }
-
-    .motion-full .reveal-screen__copy h1 {
-      animation-delay: 480ms !important;
     }
 
     .motion-full .reveal-screen__copy > p:not(.eyebrow) {
@@ -738,5 +808,62 @@
       opacity: 0;
       transform: translateY(1rem);
     }
+  }
+
+  .motion-reduced *,
+  .motion-reduced *::before,
+  .motion-reduced *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+
+  .motion-reduced .world-hero__line-field path,
+  .motion-reduced .result-page .identity-hero__image,
+  .motion-reduced .result-chapter__heading > div,
+  .motion-reduced .archive-history__list li,
+  .motion-reduced .archive-overview__image,
+  .motion-reduced .collection-identity__image,
+  .motion-reduced .reveal-screen__name,
+  .motion-reduced .reveal-screen__name span {
+    animation: none !important;
+  }
+
+  .motion-reduced .world-hero__image,
+  .motion-reduced .reveal-screen__image,
+  .motion-reduced .archive-overview__image,
+  .motion-reduced .collection-identity__image {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .motion-reduced .world-hero__line-field svg,
+  .motion-reduced .result-page .identity-hero__image,
+  .motion-reduced .archive-history__list li,
+  .motion-reduced .collection-identity__image,
+  .motion-reduced .reveal-screen__name span {
+    transform: none !important;
+  }
+
+  .motion-reduced .reveal-screen__name,
+  .motion-reduced .result-chapter__heading > div {
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+
+  .motion-reduced .reveal-screen__name span {
+    opacity: 1 !important;
+  }
+
+  .motion-reduced .reveal-screen__particles {
+    display: none;
+  }
+
+  .motion-reduced .reveal-screen__score-animated {
+    display: none;
+  }
+
+  .motion-reduced .reveal-screen__score-reduced {
+    display: inline;
   }
 }

@@ -52,7 +52,7 @@ export function WorldEntryScreen({
           items={[
             { label: '题数', value: world.questionCount },
             { label: '时间', value: world.duration },
-            { label: '记录', value: available ? '当前会话暂存' : '尚未开放' },
+            { label: '记录', value: available ? '本次会话保留' : '尚未开放' },
           ]}
         />
         <div className="world-entry__action">
@@ -60,12 +60,12 @@ export function WorldEntryScreen({
             onClick={available ? onStart : onUnavailable}
             trail={available ? '进入' : '预览'}
           >
-            {available ? '开始探索' : '查看同一体验核心'}
+            {available ? '开始探索' : '查看世界预告'}
           </PrimaryCTA>
           <p>
             {available
-              ? '无需登录。完成后由正式模型计算基础身份，答案只暂存在当前浏览器会话。'
-              : '该世界使用同一套导航、测试、身份与档案结构；正式内容暂未开放。'}
+              ? '无需登录即可开始。完成十二次选择后，将揭晓与你最接近的三国身份；你也可以随后保存这次探索。'
+              : '这扇门后的正式测试仍在筹备中，当前不会生成身份或探索记录。'}
           </p>
         </div>
       </section>
@@ -87,7 +87,7 @@ export function WorldsScreen({
         <header className="worlds-heading">
           <Eyebrow>同一个入口系统，不同世界气候</Eyebrow>
           <h1>世界正在打开</h1>
-          <p>世界视觉、Accent 与微动效可以变化；导航、排版与操作保持一致。</p>
+          <p>每个世界都有自己的气候与抉择，你的探索方式始终清晰而一致。</p>
         </header>
         <div className="world-card-grid world-card-grid--index">
           {(Object.values(WORLDS) as World[]).map((world, index) => (

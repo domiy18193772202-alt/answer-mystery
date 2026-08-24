@@ -18,11 +18,15 @@ export function TestIntroScreen({
   onStart,
   onHome,
   ready,
+  starting,
+  error,
 }: {
   onBack: () => void;
   onStart: () => void;
   onHome: () => void;
   ready: boolean;
+  starting: boolean;
+  error: string | null;
 }) {
   return (
     <div className="page-frame intro-page">
@@ -49,19 +53,24 @@ export function TestIntroScreen({
               </li>
               <li>
                 <span>03</span>
-                <strong>完成后形成本地结果</strong>
-                <p>答案只暂存在当前浏览器会话，可用于刷新恢复。</p>
+                <strong>完成后留下探索记录</strong>
+                <p>刷新页面后，你仍可继续本次尚未完成的探索。</p>
               </li>
             </ol>
             <TestMeta
               items={[
                 { label: '正式题数', value: '12 道' },
                 { label: '预计时间', value: '约 4 分钟' },
-                { label: '保存范围', value: '仅当前浏览器' },
+                { label: '记录方式', value: '本次会话保留' },
               ]}
             />
-            <PrimaryCTA disabled={!ready} onClick={onStart} trail="开始">
-              我准备好了
+            {error ? (
+              <p aria-live="polite" className="runtime-message runtime-message--error">
+                {error}
+              </p>
+            ) : null}
+            <PrimaryCTA disabled={!ready || starting} onClick={onStart} trail="开始">
+              {starting ? '正在开启秘境' : '我准备好了'}
             </PrimaryCTA>
           </section>
         </div>
@@ -77,6 +86,9 @@ export function QuestionScreen({
   onPrevious,
   onNext,
   onBack,
+  saving,
+  error,
+  onRetry,
 }: {
   index: number;
   selectedOptionId?: string;
@@ -84,6 +96,9 @@ export function QuestionScreen({
   onPrevious: () => void;
   onNext: () => void;
   onBack: () => void;
+  saving: boolean;
+  error: string | null;
+  onRetry?: () => void;
 }) {
   const question = FORMAL_THREE_KINGDOMS_CONTENT.test.questions[index];
   const isLast = index === FORMAL_THREE_KINGDOMS_CONTENT.test.questions.length - 1;
@@ -135,13 +150,23 @@ export function QuestionScreen({
             上一题
           </SecondaryCTA>
           <PrimaryCTA
-            disabled={!selectedOptionId}
+            disabled={!selectedOptionId || saving}
             onClick={onNext}
-            trail={isLast ? '揭晓' : '继续'}
+            trail={saving ? '保存中' : isLast ? '揭晓' : '继续'}
           >
-            {isLast ? '完成这次探索' : '确认这一选择'}
+            {saving ? '正在保存选择' : isLast ? '完成这次探索' : '确认这一选择'}
           </PrimaryCTA>
         </div>
+        {error ? (
+          <div aria-live="polite" className="runtime-recovery">
+            <p className="runtime-message runtime-message--error">{error}</p>
+            {onRetry ? (
+              <button className="text-action" onClick={onRetry} type="button">
+                重试保存这一题
+              </button>
+            ) : null}
+          </div>
+        ) : null}
       </main>
     </div>
   );

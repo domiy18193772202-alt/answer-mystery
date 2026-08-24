@@ -2,13 +2,20 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import {
+  orderCompletePublishedThreeKingdomsAnswers,
+  THREE_KINGDOMS_ENGINE_MODEL,
+} from '../packages/application/src/three-kingdoms';
 import { THREE_KINGDOMS_V1_CANDIDATE } from '../packages/domain/src/three-kingdoms';
-import { validateModel, type AnswerInput } from '../packages/personality-engine/src/index';
+import {
+  rankCharacters,
+  scoreAttempt,
+  validateModel,
+  type AnswerInput,
+} from '../packages/personality-engine/src/index';
 import {
   FORMAL_THREE_KINGDOMS_CONTENT,
-  THREE_KINGDOMS_ENGINE_MODEL,
   buildThreeKingdomsAnswerRecord,
-  calculateThreeKingdomsResult,
 } from '../apps/client/app/_lib/three-kingdoms-integration';
 import {
   createGuestAttempt,
@@ -57,6 +64,38 @@ function answersFor(optionIds: readonly string[]): readonly AnswerInput[] {
     questionId: question.questionId,
     optionId: optionIds[index],
   }));
+}
+
+function calculateThreeKingdomsResult(answers: readonly AnswerInput[]) {
+  const orderedAnswers = orderCompletePublishedThreeKingdomsAnswers(answers);
+  if (!orderedAnswers) return null;
+
+  const score = scoreAttempt({
+    model: THREE_KINGDOMS_ENGINE_MODEL,
+    answers: orderedAnswers,
+    testVersion: FORMAL_THREE_KINGDOMS_CONTENT.versions.testVersion,
+    modelVersion: FORMAL_THREE_KINGDOMS_CONTENT.versions.modelVersion,
+    topN: 5,
+  });
+  const top1 = rankCharacters({
+    model: THREE_KINGDOMS_ENGINE_MODEL,
+    vector: { globalVector: score.globalVector, localVector: score.localVector },
+    topN: 5,
+  })[0];
+  const candidate = FORMAL_THREE_KINGDOMS_CONTENT.characters.find(
+    (character) => character.characterId === top1?.characterId,
+  );
+  if (!top1 || !candidate || score.finalCharacterId !== top1.characterId) return null;
+
+  return {
+    characterId: top1.characterId,
+    displayName: candidate.displayName,
+    similarity: top1.similarity,
+    displaySimilarity: Math.round(top1.similarity * 10) / 10,
+    fourKeywords: candidate.basicResult.fourKeywords,
+    oneLineResult: candidate.basicResult.oneLineResult,
+    threeReasons: candidate.basicResult.threeReasons,
+  };
 }
 
 describe('Gate 3B local guest quiz integration', () => {
@@ -213,13 +252,13 @@ describe('Gate 3B local guest quiz integration', () => {
     expect(prototype).not.toContain("from './answer-record'");
     expect(testScreens).not.toContain('answer-record');
     expect(prototype).toContain('ready={quiz.ready}');
-    expect(testScreens).toContain('disabled={!ready}');
+    expect(testScreens).toContain('disabled={!ready || starting}');
     expect(attemptHook).toContain('if (cancelled) return');
     expect(prototype).not.toMatch(/诸葛亮|87%|Math\.random/);
     expect(realResultScreens).not.toMatch(/诸葛亮|87%/);
-    expect(integration).toContain("from '@answer-mystery/domain/three-kingdoms'");
-    expect(integration).toContain('scoreAttempt(');
-    expect(integration).toContain('rankCharacters(');
+    expect(integration).toContain("from '@answer-mystery/application/three-kingdoms'");
+    expect(integration).not.toContain('scoreAttempt(');
+    expect(integration).not.toContain('rankCharacters(');
     expect(integration).not.toContain('Math.random');
   });
 });

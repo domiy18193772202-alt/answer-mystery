@@ -1,8 +1,86 @@
 'use client';
 
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { Eyebrow, PrimaryCTA, SecondaryCTA, WorldCard, WorldHero } from '../shared/client-ui';
 import { Topbar } from '../navigation/client-chrome';
 import { WORLDS, type WorldId } from '../client-contract';
+
+function HomeFlagship({ onEnter }: { onEnter: () => void }) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const pointerFrameRef = useRef<number | null>(null);
+  const boundsRef = useRef<DOMRect | null>(null);
+  const [ambientActive, setAmbientActive] = useState(false);
+
+  useEffect(() => {
+    const node = wrapperRef.current;
+    if (!node) return;
+
+    let inView = true;
+    const syncActivity = () => setAmbientActive(inView && document.visibilityState === 'visible');
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncActivity();
+    });
+    const resizeObserver = new ResizeObserver(() => {
+      boundsRef.current = node.getBoundingClientRect();
+    });
+    observer.observe(node);
+    resizeObserver.observe(node);
+    document.addEventListener('visibilitychange', syncActivity);
+    syncActivity();
+
+    return () => {
+      observer.disconnect();
+      resizeObserver.disconnect();
+      document.removeEventListener('visibilitychange', syncActivity);
+      if (pointerFrameRef.current !== null) window.cancelAnimationFrame(pointerFrameRef.current);
+    };
+  }, []);
+
+  const moveLineField = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const wrapper = event.currentTarget;
+    const { left, top, width, height } = boundsRef.current ?? wrapper.getBoundingClientRect();
+    const x = ((event.clientX - left) / width - 0.5) * 6;
+    const y = ((event.clientY - top) / height - 0.5) * 4;
+    if (pointerFrameRef.current !== null) window.cancelAnimationFrame(pointerFrameRef.current);
+    pointerFrameRef.current = window.requestAnimationFrame(() => {
+      wrapper.style.setProperty('--ambient-x', `${x.toFixed(2)}px`);
+      wrapper.style.setProperty('--ambient-y', `${y.toFixed(2)}px`);
+      pointerFrameRef.current = null;
+    });
+  };
+
+  const resetLineField = (event: ReactPointerEvent<HTMLDivElement>) => {
+    event.currentTarget.style.setProperty('--ambient-x', '0px');
+    event.currentTarget.style.setProperty('--ambient-y', '0px');
+  };
+
+  return (
+    <div
+      className={`home-flagship-wrap ${ambientActive ? 'is-ambient-active' : ''}`.trim()}
+      onPointerEnter={(event) => {
+        boundsRef.current = event.currentTarget.getBoundingClientRect();
+      }}
+      onPointerLeave={resetLineField}
+      onPointerMove={moveLineField}
+      ref={wrapperRef}
+    >
+      <WorldHero
+        className="home-flagship"
+        eyebrow="FLAGSHIP WORLD · 约 4 分钟"
+        image={WORLDS.sanguo.image}
+        imageAlt={WORLDS.sanguo.imageAlt}
+        prompt="在乱世里，你会把什么留到最后？"
+        title="三国秘境"
+      >
+        <PrimaryCTA onClick={onEnter} trail="进入">
+          进入三国秘境
+        </PrimaryCTA>
+      </WorldHero>
+    </div>
+  );
+}
 
 export function HomeScreen({
   onNavigate,
@@ -16,34 +94,23 @@ export function HomeScreen({
       <Topbar meta="EXPLORE / 01" onHome={() => onNavigate('/')} />
       <main id="main-content">
         <div className="home-layout">
-          <WorldHero
-            className="home-flagship"
-            eyebrow="FLAGSHIP WORLD · 约 4 分钟"
-            image={WORLDS.sanguo.image}
-            imageAlt={WORLDS.sanguo.imageAlt}
-            prompt="在乱世里，你会把什么留到最后？"
-            title="三国秘境"
-          >
-            <PrimaryCTA onClick={() => onNavigate(WORLDS.sanguo.path, true)} trail="进入">
-              进入三国秘境
-            </PrimaryCTA>
-          </WorldHero>
+          <HomeFlagship onEnter={() => onNavigate(WORLDS.sanguo.path, true)} />
 
           <div className="home-context">
             <section className="home-stage-brief">
-              <Eyebrow>本地游客体验 / 当前会话</Eyebrow>
-              <h2>本次体验只生成本地结果</h2>
+              <Eyebrow>访客探索 / 随时开始</Eyebrow>
+              <h2>无需注册即可开始</h2>
               <div className="stage-summary">
-                <p>完成三国首测后，会在当前浏览器会话生成本次结果。</p>
-                <strong aria-label="当前状态：本地游客体验">本地</strong>
+                <p>答题进度会在本次会话中保留；完成后，你可以选择把这次探索收入我的秘境。</p>
+                <strong aria-label="当前状态：访客探索">访客</strong>
               </div>
               <div aria-hidden="true" className="stage-summary__line" />
             </section>
 
             <section className="continue-card home-continue">
               <Eyebrow>长期秘境档案</Eyebrow>
-              <h2>尚未建立阶段画像</h2>
-              <p>登录、云端保存与跨世界画像属于后续 Gate；当前不会写入。</p>
+              <h2>探索轨迹仍待展开</h2>
+              <p>完成更多秘境后，这里会逐步记录你的探索轨迹。</p>
               <SecondaryCTA onClick={() => onNavigate('/worlds')}>查看筹备中的世界</SecondaryCTA>
             </section>
           </div>

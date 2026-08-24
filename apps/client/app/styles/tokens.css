@@ -78,8 +78,8 @@
   --motion-fast: 180ms;
   --motion-standard: 520ms;
   --motion-slow: 760ms;
-  --motion-enter-world: 920ms;
-  --motion-result-reveal: 4400ms;
+  --motion-enter-world: 1150ms;
+  --motion-result-reveal: 2100ms;
   --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Client z-index */
@@ -117,8 +117,8 @@
     --motion-fast: 1ms;
     --motion-standard: 1ms;
     --motion-slow: 1ms;
-    --motion-enter-world: 120ms;
-    --motion-result-reveal: 120ms;
+    --motion-enter-world: 1ms;
+    --motion-result-reveal: 1ms;
   }
 }
 
@@ -126,14 +126,14 @@
   --motion-fast: 180ms;
   --motion-standard: 520ms;
   --motion-slow: 760ms;
-  --motion-enter-world: 920ms;
-  --motion-result-reveal: 4400ms;
+  --motion-enter-world: 1150ms;
+  --motion-result-reveal: 2100ms;
 }
 
 .motion-reduced {
   --motion-fast: 1ms;
   --motion-standard: 1ms;
   --motion-slow: 1ms;
-  --motion-enter-world: 120ms;
-  --motion-result-reveal: 120ms;
+  --motion-enter-world: 1ms;
+  --motion-result-reveal: 1ms;
 }

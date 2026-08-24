@@ -8,6 +8,7 @@ export type AnonymousIdentityId = string;
 export type UserId = string;
 export type AuthIdentityId = string;
 export type GuestSessionId = string;
+export type AuthSessionId = string;
 export type TestAttemptId = string;
 export type AnswerId = string;
 export type ResultSnapshotId = string;
@@ -50,6 +51,17 @@ export interface GuestSessionCredential {
   readonly tokenHashKeyVersion: string;
   readonly createdAt: Instant;
   readonly lastUsedAt: Instant;
+  readonly expiresAt: Instant;
+  readonly revokedAt: Instant | null;
+}
+
+export interface AuthSessionCredential {
+  readonly id: AuthSessionId;
+  readonly userId: UserId;
+  readonly authIdentityId: AuthIdentityId;
+  readonly tokenHash: string;
+  readonly tokenHashKeyVersion: string;
+  readonly createdAt: Instant;
   readonly expiresAt: Instant;
   readonly revokedAt: Instant | null;
 }
@@ -195,6 +207,7 @@ export type CloudIdentityContractErrorCode =
   | 'DUPLICATE_ENTITY_ID'
   | 'DUPLICATE_AUTH_SUBJECT'
   | 'DUPLICATE_TOKEN_HASH'
+  | 'DUPLICATE_AUTH_SESSION_TOKEN_HASH'
   | 'REFERENCE_NOT_FOUND'
   | 'IMMUTABLE_ATTEMPT_FIELD'
   | 'ATTEMPT_NOT_IN_PROGRESS'

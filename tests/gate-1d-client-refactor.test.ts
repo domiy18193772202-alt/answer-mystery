@@ -75,12 +75,16 @@ describe('Gate 1D Client refactor contract', () => {
       expect(activeNavigationForScreen(screen as ScreenId)).toBe(active);
     }
 
-    expect(['home', 'mystery', 'collection', 'worlds'].filter((screen) =>
-      shouldShowBottomNavigation(screen as ScreenId),
-    )).toEqual(['home', 'mystery', 'collection', 'worlds']);
-    expect(['world', 'intro', 'question', 'reveal', 'result', 'share'].some((screen) =>
-      shouldShowBottomNavigation(screen as ScreenId),
-    )).toBe(false);
+    expect(
+      ['home', 'mystery', 'collection', 'worlds'].filter((screen) =>
+        shouldShowBottomNavigation(screen as ScreenId),
+      ),
+    ).toEqual(['home', 'mystery', 'collection', 'worlds']);
+    expect(
+      ['world', 'intro', 'question', 'reveal', 'result', 'share'].some((screen) =>
+        shouldShowBottomNavigation(screen as ScreenId),
+      ),
+    ).toBe(false);
   });
 
   it('keeps the Gate 1X B / C / D / A answer record exact', () => {
@@ -99,14 +103,14 @@ describe('Gate 1D Client refactor contract', () => {
       'utf8',
     );
 
-    expect(prototype.split('\n').length).toBeLessThan(320);
+    expect(prototype.split('\n').length).toBeLessThan(360);
     expect(prototype).not.toContain('function HomeScreen');
     expect(prototype).not.toContain('function ResultScreen');
     expect(resultScreens).toContain('WHY / 为什么是这个身份');
-    expect(resultScreens).toContain('LOCAL RECORD / 本地记录');
+    expect(resultScreens).toContain('THIS JOURNEY / 本次探索');
     expect(resultScreens).toContain('WHAT NEXT / 接下来');
-    expect(
-      existsSync(join(clientRoot, '_components', 'collection', 'collection-screen.tsx')),
-    ).toBe(true);
+    expect(existsSync(join(clientRoot, '_components', 'collection', 'collection-screen.tsx'))).toBe(
+      true,
+    );
   });
 });

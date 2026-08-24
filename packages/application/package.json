@@ -1,0 +1,27 @@
+{
+  "name": "@answer-mystery/application",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./anonymous-attempt": "./src/anonymous-attempt-service.ts",
+    "./anonymous-retention": "./src/anonymous-retention-service.ts",
+    "./guest-session": "./src/guest-session-service.ts",
+    "./identity-claim": "./src/identity-claim-service.ts",
+    "./rate-limit": "./src/rate-limit.ts",
+    "./security-event": "./src/security-event.ts",
+    "./three-kingdoms": "./src/three-kingdoms.ts",
+    "./user-archive": "./src/user-archive-service.ts"
+  },
+  "scripts": {
+    "typecheck": "pnpm --dir ../.. exec tsc --noEmit -p packages/application/tsconfig.json"
+  },
+  "dependencies": {
+    "@answer-mystery/auth": "workspace:*",
+    "@answer-mystery/domain": "workspace:*",
+    "@answer-mystery/personality-engine": "workspace:*",
+    "@answer-mystery/schemas": "workspace:*"
+  }
+}

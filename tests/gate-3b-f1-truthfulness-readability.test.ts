@@ -14,29 +14,31 @@ describe('Gate 3B-F1 truthfulness and readability', () => {
     const home = read('apps/client/app/_components/home/home-screen.tsx');
 
     expect(home).not.toMatch(/69%|画像完整度|你的画像正在变得清晰|长期判断反复出现/);
-    expect(home).toContain('本地游客体验 / 当前会话');
-    expect(home).toContain('本次体验只生成本地结果');
-    expect(home).toContain('尚未建立阶段画像');
-    expect(home).toContain('云端保存与跨世界画像属于后续 Gate');
+    expect(home).toContain('访客探索 / 随时开始');
+    expect(home).toContain('无需注册即可开始');
+    expect(home).toContain('探索轨迹仍待展开');
+    expect(home).toContain('完成更多秘境后，这里会逐步记录你的探索轨迹');
   });
 
-  it('describes Three Kingdoms storage as temporary current-session state', () => {
+  it('describes Three Kingdoms progress as bounded to the current experience', () => {
     const worldScreens = read('apps/client/app/_components/world/world-screens.tsx');
 
     expect(worldScreens).not.toContain("{ label: '记录', value: '完成后可保存' }");
-    expect(worldScreens).toContain("available ? '当前会话暂存' : '尚未开放'");
+    expect(worldScreens).toContain("available ? '本次会话保留' : '尚未开放'");
+    expect(worldScreens).not.toMatch(/开发服务器|Mock Auth|跨设备同步/);
   });
 
-  it('labels the real result as a local record rather than an archive update', () => {
+  it('labels the real result as this journey rather than a fabricated archive update', () => {
     const resultScreens = read('apps/client/app/_components/result/result-screens.tsx');
     const realResultScreens = resultScreens.slice(
       0,
       resultScreens.indexOf('export function ShareScreen'),
     );
 
-    expect(realResultScreens).toContain('LOCAL RECORD / 本地记录');
+    expect(realResultScreens).toContain('THIS JOURNEY / 本次探索');
     expect(realResultScreens).not.toContain('ARCHIVE UPDATE / 档案更新');
-    expect(realResultScreens).toContain('没有云端账号或云端保存');
+    expect(realResultScreens).toContain('若会话失效，这次未保存的探索将无法找回');
+    expect(realResultScreens).not.toMatch(/当前开发账号|ResultSnapshot|Mock Auth|生产云存储/);
   });
 
   it('does not present unavailable future worlds as formal question sets', () => {

@@ -4,8 +4,10 @@ import {
   type AnonymousIdentityId,
   type Answer,
   type AuthIdentity,
+  type AuthSessionCredential,
   type AuthProvider,
   type CloudIdentityRepositories,
+  type CloudIdentityUnitOfWork,
   type GuestSessionCredential,
   type IdentityClaim,
   type ResultSnapshot,
@@ -17,6 +19,7 @@ import {
   anonymousIdentitySchema,
   answerSchema,
   authIdentitySchema,
+  authSessionCredentialSchema,
   guestSessionCredentialSchema,
   identityClaimSchema,
   resultSnapshotV1Schema,
@@ -25,7 +28,34 @@ import {
 } from '@answer-mystery/schemas';
 
 export interface InMemoryCloudIdentityRepositories extends CloudIdentityRepositories {
+  readonly unitOfWork: CloudIdentityUnitOfWork;
   reset(): void;
+}
+
+export type InMemoryCloudIdentityMutation =
+  | 'anonymousIdentities.create'
+  | 'anonymousIdentities.setStatus'
+  | 'users.create'
+  | 'authIdentities.create'
+  | 'authSessionCredentials.create'
+  | 'authSessionCredentials.revoke'
+  | 'guestSessionCredentials.deleteRevoked'
+  | 'testAttempts.deleteAnonymousInProgress'
+  | 'guestSessionCredentials.create'
+  | 'guestSessionCredentials.markUsed'
+  | 'guestSessionCredentials.revoke'
+  | 'guestSessionCredentials.revokeByAnonymousIdentity'
+  | 'testAttempts.create'
+  | 'testAttempts.updateInProgress'
+  | 'testAttempts.complete'
+  | 'testAttempts.transferAnonymousOwnership'
+  | 'answers.create'
+  | 'answers.replaceInProgress'
+  | 'resultSnapshots.append'
+  | 'identityClaims.createCanonical';
+
+export interface InMemoryCloudIdentityOptions {
+  readonly beforeMutation?: (operation: InMemoryCloudIdentityMutation) => void;
 }
 
 function clone<T>(value: T): T {
@@ -74,13 +104,17 @@ const ATTEMPT_UPDATE_IMMUTABLE_FIELDS = [
   'completedAt',
 ] as const satisfies readonly (keyof TestAttempt)[];
 
-export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentityRepositories {
+export function createInMemoryCloudIdentityRepositories(
+  options: InMemoryCloudIdentityOptions = {},
+): InMemoryCloudIdentityRepositories {
   const anonymousIdentities = new Map<string, AnonymousIdentity>();
   const users = new Map<string, User>();
   const authIdentities = new Map<string, AuthIdentity>();
   const authIdentityIdsBySubject = new Map<string, string>();
   const guestSessionCredentials = new Map<string, GuestSessionCredential>();
   const guestSessionIdsByTokenHash = new Map<string, string>();
+  const authSessionCredentials = new Map<string, AuthSessionCredential>();
+  const authSessionIdsByTokenHash = new Map<string, string>();
   const testAttempts = new Map<string, TestAttempt>();
   const answers = new Map<string, Answer>();
   const answerIdsByQuestion = new Map<string, string>();
@@ -95,6 +129,70 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
       readonly requestFingerprint: string;
     }
   >();
+  let transactionTail = Promise.resolve();
+
+  function beforeMutation(operation: InMemoryCloudIdentityMutation): void {
+    options.beforeMutation?.(operation);
+  }
+
+  function snapshotMap<T>(source: Map<string, T>): Map<string, T> {
+    return new Map([...source].map(([key, value]) => [key, clone(value)]));
+  }
+
+  function snapshotStringMap(source: Map<string, string>): Map<string, string> {
+    return new Map(source);
+  }
+
+  function replaceMap<T>(target: Map<string, T>, source: Map<string, T>): void {
+    target.clear();
+    for (const [key, value] of source) target.set(key, clone(value));
+  }
+
+  function replaceStringMap(target: Map<string, string>, source: Map<string, string>): void {
+    target.clear();
+    for (const [key, value] of source) target.set(key, value);
+  }
+
+  function takeSnapshot() {
+    return {
+      anonymousIdentities: snapshotMap(anonymousIdentities),
+      users: snapshotMap(users),
+      authIdentities: snapshotMap(authIdentities),
+      authIdentityIdsBySubject: snapshotStringMap(authIdentityIdsBySubject),
+      guestSessionCredentials: snapshotMap(guestSessionCredentials),
+      guestSessionIdsByTokenHash: snapshotStringMap(guestSessionIdsByTokenHash),
+      authSessionCredentials: snapshotMap(authSessionCredentials),
+      authSessionIdsByTokenHash: snapshotStringMap(authSessionIdsByTokenHash),
+      testAttempts: snapshotMap(testAttempts),
+      answers: snapshotMap(answers),
+      answerIdsByQuestion: snapshotStringMap(answerIdsByQuestion),
+      resultSnapshots: snapshotMap(resultSnapshots),
+      identityClaims: snapshotMap(identityClaims),
+      identityClaimIdsByAnonymousIdentity: snapshotStringMap(identityClaimIdsByAnonymousIdentity),
+      identityClaimRequests: snapshotMap(identityClaimRequests),
+    };
+  }
+
+  function restoreSnapshot(snapshot: ReturnType<typeof takeSnapshot>): void {
+    replaceMap(anonymousIdentities, snapshot.anonymousIdentities);
+    replaceMap(users, snapshot.users);
+    replaceMap(authIdentities, snapshot.authIdentities);
+    replaceStringMap(authIdentityIdsBySubject, snapshot.authIdentityIdsBySubject);
+    replaceMap(guestSessionCredentials, snapshot.guestSessionCredentials);
+    replaceStringMap(guestSessionIdsByTokenHash, snapshot.guestSessionIdsByTokenHash);
+    replaceMap(authSessionCredentials, snapshot.authSessionCredentials);
+    replaceStringMap(authSessionIdsByTokenHash, snapshot.authSessionIdsByTokenHash);
+    replaceMap(testAttempts, snapshot.testAttempts);
+    replaceMap(answers, snapshot.answers);
+    replaceStringMap(answerIdsByQuestion, snapshot.answerIdsByQuestion);
+    replaceMap(resultSnapshots, snapshot.resultSnapshots);
+    replaceMap(identityClaims, snapshot.identityClaims);
+    replaceStringMap(
+      identityClaimIdsByAnonymousIdentity,
+      snapshot.identityClaimIdsByAnonymousIdentity,
+    );
+    replaceMap(identityClaimRequests, snapshot.identityClaimRequests);
+  }
 
   function requireAnonymousIdentity(id: string): AnonymousIdentity {
     const identity = anonymousIdentities.get(id);
@@ -141,11 +239,12 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
     }
   }
 
-  return {
+  const repositories: InMemoryCloudIdentityRepositories = {
     anonymousIdentities: {
       async create(input) {
         const identity = anonymousIdentitySchema.parse(input);
         if (anonymousIdentities.has(identity.id)) duplicateEntity('AnonymousIdentity', identity.id);
+        beforeMutation('anonymousIdentities.create');
         anonymousIdentities.set(identity.id, clone(identity));
         return clone(identity);
       },
@@ -155,9 +254,21 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
         return identity ? clone(identity) : undefined;
       },
 
+      async findByIdForUpdate(id) {
+        const identity = anonymousIdentities.get(id);
+        return identity ? clone(identity) : undefined;
+      },
+
+      async findByStatus(status) {
+        return [...anonymousIdentities.values()]
+          .filter((identity) => identity.status === status)
+          .map(clone);
+      },
+
       async setStatus(id, status) {
         const current = requireAnonymousIdentity(id);
         const updated = anonymousIdentitySchema.parse({ ...current, status });
+        beforeMutation('anonymousIdentities.setStatus');
         anonymousIdentities.set(id, clone(updated));
         return clone(updated);
       },
@@ -167,11 +278,17 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
       async create(input) {
         const user = userSchema.parse(input);
         if (users.has(user.id)) duplicateEntity('User', user.id);
+        beforeMutation('users.create');
         users.set(user.id, clone(user));
         return clone(user);
       },
 
       async findById(id) {
+        const user = users.get(id);
+        return user ? clone(user) : undefined;
+      },
+
+      async findByIdForUpdate(id) {
         const user = users.get(id);
         return user ? clone(user) : undefined;
       },
@@ -191,6 +308,7 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
           );
         }
 
+        beforeMutation('authIdentities.create');
         authIdentities.set(identity.id, clone(identity));
         authIdentityIdsBySubject.set(subjectKey, identity.id);
         return clone(identity);
@@ -224,15 +342,63 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
           );
         }
 
+        beforeMutation('guestSessionCredentials.create');
         guestSessionCredentials.set(credential.id, clone(credential));
         guestSessionIdsByTokenHash.set(credential.tokenHash, credential.id);
         return clone(credential);
+      },
+
+      async findById(id) {
+        const credential = guestSessionCredentials.get(id);
+        return credential ? clone(credential) : undefined;
+      },
+
+      async findByIdForUpdate(id) {
+        const credential = guestSessionCredentials.get(id);
+        return credential ? clone(credential) : undefined;
       },
 
       async findByTokenHash(tokenHash) {
         const credentialId = guestSessionIdsByTokenHash.get(tokenHash);
         if (!credentialId) return undefined;
         return clone(guestSessionCredentials.get(credentialId)!);
+      },
+
+      async findByAnonymousIdentity(anonymousIdentityId) {
+        return [...guestSessionCredentials.values()]
+          .filter((credential) => credential.anonymousIdentityId === anonymousIdentityId)
+          .map(clone);
+      },
+
+      async findExpiredBefore(before) {
+        return [...guestSessionCredentials.values()]
+          .filter((credential) => credential.expiresAt <= before)
+          .map(clone);
+      },
+
+      async findRevokedBefore(before) {
+        return [...guestSessionCredentials.values()]
+          .filter((credential) => credential.revokedAt !== null && credential.revokedAt <= before)
+          .map(clone);
+      },
+
+      async markUsed(id, lastUsedAt) {
+        const current = guestSessionCredentials.get(id);
+        if (!current) missingReference('GuestSessionCredential', id);
+        const updated = guestSessionCredentialSchema.parse({ ...current, lastUsedAt });
+        beforeMutation('guestSessionCredentials.markUsed');
+        guestSessionCredentials.set(id, clone(updated));
+        return clone(updated);
+      },
+
+      async revoke(id, revokedAt) {
+        const current = guestSessionCredentials.get(id);
+        if (!current) missingReference('GuestSessionCredential', id);
+        if (current.revokedAt) return clone(current);
+        const updated = guestSessionCredentialSchema.parse({ ...current, revokedAt });
+        beforeMutation('guestSessionCredentials.revoke');
+        guestSessionCredentials.set(id, clone(updated));
+        return clone(updated);
       },
 
       async revokeByAnonymousIdentity(anonymousIdentityId, revokedAt) {
@@ -244,11 +410,73 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
             continue;
           }
           const updated = guestSessionCredentialSchema.parse({ ...credential, revokedAt });
+          beforeMutation('guestSessionCredentials.revokeByAnonymousIdentity');
           guestSessionCredentials.set(credentialId, clone(updated));
           revoked.push(clone(updated));
         }
 
         return revoked;
+      },
+
+      async deleteRevoked(id) {
+        const credential = guestSessionCredentials.get(id);
+        if (!credential) missingReference('GuestSessionCredential', id);
+        if (credential.revokedAt === null) {
+          throw new CloudIdentityContractError(
+            'IMMUTABLE_ATTEMPT_FIELD',
+            'An active GuestSessionCredential cannot be deleted by retention',
+          );
+        }
+        beforeMutation('guestSessionCredentials.deleteRevoked');
+        guestSessionCredentials.delete(id);
+        guestSessionIdsByTokenHash.delete(credential.tokenHash);
+        return clone(credential);
+      },
+    },
+
+    authSessionCredentials: {
+      async create(input) {
+        const credential = authSessionCredentialSchema.parse(input);
+        if (authSessionCredentials.has(credential.id)) {
+          duplicateEntity('AuthSessionCredential', credential.id);
+        }
+        const user = requireUser(credential.userId);
+        const authIdentity = authIdentities.get(credential.authIdentityId);
+        if (!authIdentity || authIdentity.userId !== user.id) {
+          missingReference('AuthIdentity', credential.authIdentityId);
+        }
+        if (authSessionIdsByTokenHash.has(credential.tokenHash)) {
+          throw new CloudIdentityContractError(
+            'DUPLICATE_AUTH_SESSION_TOKEN_HASH',
+            'An AuthSessionCredential already exists for this token hash',
+          );
+        }
+
+        beforeMutation('authSessionCredentials.create');
+        authSessionCredentials.set(credential.id, clone(credential));
+        authSessionIdsByTokenHash.set(credential.tokenHash, credential.id);
+        return clone(credential);
+      },
+
+      async findById(id) {
+        const credential = authSessionCredentials.get(id);
+        return credential ? clone(credential) : undefined;
+      },
+
+      async findByTokenHash(tokenHash) {
+        const credentialId = authSessionIdsByTokenHash.get(tokenHash);
+        if (!credentialId) return undefined;
+        return clone(authSessionCredentials.get(credentialId)!);
+      },
+
+      async revoke(id, revokedAt) {
+        const current = authSessionCredentials.get(id);
+        if (!current) missingReference('AuthSessionCredential', id);
+        if (current.revokedAt) return clone(current);
+        const updated = authSessionCredentialSchema.parse({ ...current, revokedAt });
+        beforeMutation('authSessionCredentials.revoke');
+        authSessionCredentials.set(id, clone(updated));
+        return clone(updated);
       },
     },
 
@@ -257,11 +485,17 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
         const attempt = testAttemptSchema.parse(input);
         if (testAttempts.has(attempt.id)) duplicateEntity('TestAttempt', attempt.id);
         assertAttemptReferences(attempt);
+        beforeMutation('testAttempts.create');
         testAttempts.set(attempt.id, clone(attempt));
         return clone(attempt);
       },
 
       async findById(id) {
+        const attempt = testAttempts.get(id);
+        return attempt ? clone(attempt) : undefined;
+      },
+
+      async findByIdForUpdate(id) {
         const attempt = testAttempts.get(id);
         return attempt ? clone(attempt) : undefined;
       },
@@ -286,6 +520,7 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
           );
         }
 
+        beforeMutation('testAttempts.updateInProgress');
         testAttempts.set(updated.id, clone(updated));
         return clone(updated);
       },
@@ -304,6 +539,7 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
           status: 'completed',
           completedAt,
         });
+        beforeMutation('testAttempts.complete');
         testAttempts.set(id, clone(completed));
         return clone(completed);
       },
@@ -314,8 +550,56 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
           .map(clone);
       },
 
+      async findByAnonymousOwnerForUpdate(anonymousIdentityId) {
+        return [...testAttempts.values()]
+          .filter((attempt) => attempt.anonymousIdentityId === anonymousIdentityId)
+          .sort((left, right) => left.id.localeCompare(right.id))
+          .map(clone);
+      },
+
       async findByUserOwner(userId) {
         return [...testAttempts.values()].filter((attempt) => attempt.userId === userId).map(clone);
+      },
+
+      async findStaleAnonymousInProgress(before) {
+        return [...testAttempts.values()]
+          .filter(
+            (attempt) =>
+              attempt.status === 'in_progress' &&
+              attempt.anonymousIdentityId !== null &&
+              attempt.startedAt <= before,
+          )
+          .map(clone);
+      },
+
+      async findCompletedAnonymousBefore(before) {
+        return [...testAttempts.values()]
+          .filter(
+            (attempt) =>
+              attempt.status === 'completed' &&
+              attempt.anonymousIdentityId !== null &&
+              attempt.completedAt !== null &&
+              attempt.completedAt <= before,
+          )
+          .map(clone);
+      },
+
+      async deleteAnonymousInProgress(id) {
+        const attempt = requireAttempt(id);
+        if (attempt.status !== 'in_progress' || attempt.anonymousIdentityId === null) {
+          throw new CloudIdentityContractError(
+            'ATTEMPT_NOT_IN_PROGRESS',
+            'Retention can delete only an anonymous in-progress TestAttempt',
+          );
+        }
+        beforeMutation('testAttempts.deleteAnonymousInProgress');
+        for (const [answerId, answer] of answers) {
+          if (answer.attemptId !== id) continue;
+          answers.delete(answerId);
+          answerIdsByQuestion.delete(answerQuestionKey(id, answer.questionId));
+        }
+        testAttempts.delete(id);
+        return clone(attempt);
       },
 
       async transferAnonymousOwnership(input: TransferAttemptOwnershipInput) {
@@ -342,6 +626,7 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
           userId: input.targetUserId,
           ownershipClaimId: input.ownershipClaimId,
         });
+        beforeMutation('testAttempts.transferAnonymousOwnership');
         testAttempts.set(transferred.id, clone(transferred));
         return clone(transferred);
       },
@@ -368,6 +653,7 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
           );
         }
 
+        beforeMutation('answers.create');
         answers.set(answer.id, clone(answer));
         answerIdsByQuestion.set(questionKey, answer.id);
         return clone(answer);
@@ -386,6 +672,7 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
         if (!answerId) missingReference('Answer', `${attemptId}/${questionId}`);
         const current = answers.get(answerId)!;
         const updated = answerSchema.parse({ ...current, optionId, answeredAt });
+        beforeMutation('answers.replaceInProgress');
         answers.set(answerId, clone(updated));
         return clone(updated);
       },
@@ -428,6 +715,7 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
           }
         }
 
+        beforeMutation('resultSnapshots.append');
         resultSnapshots.set(snapshot.id, clone(snapshot));
         return clone(snapshot);
       },
@@ -435,6 +723,13 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
       async findByAttemptId(attemptId) {
         return [...resultSnapshots.values()]
           .filter((snapshot) => snapshot.attemptId === attemptId)
+          .map(clone);
+      },
+
+      async findByAttemptIds(attemptIds) {
+        const ids = new Set(attemptIds);
+        return [...resultSnapshots.values()]
+          .filter((snapshot) => ids.has(snapshot.attemptId))
           .map(clone);
       },
     },
@@ -470,6 +765,7 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
               'The anonymous identity cannot be claimed by this user',
             );
           }
+          beforeMutation('identityClaims.createCanonical');
           identityClaimRequests.set(requestKey, {
             claimId: canonical.id,
             anonymousIdentityId: claim.anonymousIdentityId,
@@ -479,6 +775,7 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
         }
 
         if (identityClaims.has(claim.id)) duplicateEntity('IdentityClaim', claim.id);
+        beforeMutation('identityClaims.createCanonical');
         identityClaims.set(claim.id, clone(claim));
         identityClaimIdsByAnonymousIdentity.set(claim.anonymousIdentityId, claim.id);
         identityClaimRequests.set(requestKey, {
@@ -502,6 +799,27 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
       },
     },
 
+    unitOfWork: {
+      async run<T>(work: (transactionRepositories: CloudIdentityRepositories) => Promise<T>) {
+        let release!: () => void;
+        const previous = transactionTail;
+        transactionTail = new Promise<void>((resolve) => {
+          release = resolve;
+        });
+        await previous;
+
+        const snapshot = takeSnapshot();
+        try {
+          return await work(repositories);
+        } catch (error) {
+          restoreSnapshot(snapshot);
+          throw error;
+        } finally {
+          release();
+        }
+      },
+    },
+
     reset() {
       anonymousIdentities.clear();
       users.clear();
@@ -509,6 +827,8 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
       authIdentityIdsBySubject.clear();
       guestSessionCredentials.clear();
       guestSessionIdsByTokenHash.clear();
+      authSessionCredentials.clear();
+      authSessionIdsByTokenHash.clear();
       testAttempts.clear();
       answers.clear();
       answerIdsByQuestion.clear();
@@ -518,4 +838,6 @@ export function createInMemoryCloudIdentityRepositories(): InMemoryCloudIdentity
       identityClaimRequests.clear();
     },
   };
+
+  return repositories;
 }

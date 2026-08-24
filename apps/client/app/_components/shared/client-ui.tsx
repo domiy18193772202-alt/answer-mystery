@@ -14,6 +14,12 @@ type ActionProps = {
   type?: 'button' | 'submit';
 };
 
+export function activateButtonFromKeyboard(event: KeyboardEvent<HTMLButtonElement>) {
+  if (event.repeat || (event.key !== 'Enter' && event.key !== ' ')) return;
+  event.preventDefault();
+  event.currentTarget.click();
+}
+
 export function PrimaryCTA({
   children,
   onClick,
@@ -29,6 +35,7 @@ export function PrimaryCTA({
       className={`primary-cta ${className}`.trim()}
       disabled={disabled}
       onClick={onClick}
+      onKeyDown={activateButtonFromKeyboard}
       type={type}
     >
       <span>{children}</span>
@@ -53,6 +60,7 @@ export function SecondaryCTA({
       className={`secondary-cta ${className}`.trim()}
       disabled={disabled}
       onClick={onClick}
+      onKeyDown={activateButtonFromKeyboard}
       type={type}
     >
       {children}
@@ -68,7 +76,12 @@ export function Wordmark({
   tone?: 'dark' | 'light';
 }) {
   return (
-    <button className={`wordmark wordmark--${tone}`} onClick={onClick} type="button">
+    <button
+      className={`wordmark wordmark--${tone}`}
+      onClick={onClick}
+      onKeyDown={activateButtonFromKeyboard}
+      type="button"
+    >
       答案秘境
     </button>
   );
@@ -87,15 +100,22 @@ export function BottomNavigation({
     { id: 'collection', label: '图鉴' },
     { id: 'mine', label: '我的' },
   ];
+  const activeIndex = Math.max(
+    0,
+    items.findIndex((item) => item.id === active),
+  );
+  const navigationStyle = { '--active-offset': `${activeIndex * 25}%` } as CSSProperties;
 
   return (
-    <nav aria-label="主导航" className="bottom-navigation">
+    <nav aria-label="主导航" className="bottom-navigation" style={navigationStyle}>
+      <span aria-hidden="true" className="bottom-navigation__indicator" />
       {items.map((item) => (
         <button
           aria-current={active === item.id ? 'page' : undefined}
           className={active === item.id ? 'is-active' : undefined}
           key={item.id}
           onClick={() => onNavigate(item.id)}
+          onKeyDown={activateButtonFromKeyboard}
           type="button"
         >
           <span>{item.label}</span>
@@ -150,6 +170,16 @@ export function WorldHero({
         role="img"
         style={{ backgroundImage: `url(${image})` }}
       />
+      <div aria-hidden="true" className="world-hero__line-field">
+        <svg preserveAspectRatio="none" viewBox="0 0 1000 620">
+          <path d="M-80 105 C 160 10, 300 210, 520 105 S 850 40, 1080 145" />
+          <path d="M-60 175 C 150 80, 330 270, 555 170 S 850 120, 1070 210" />
+          <path d="M-90 250 C 130 150, 340 340, 575 235 S 870 205, 1090 285" />
+          <path d="M-40 330 C 190 235, 350 415, 590 315 S 865 290, 1060 370" />
+          <path d="M-70 410 C 165 320, 385 490, 610 392 S 890 375, 1090 455" />
+          <path d="M-50 490 C 185 405, 390 555, 630 472 S 900 460, 1070 535" />
+        </svg>
+      </div>
       <div className="world-hero__veil" />
       <div className="world-hero__content">
         <Eyebrow>{eyebrow}</Eyebrow>
@@ -188,6 +218,7 @@ export function WorldCard({
     <button
       className={`world-card ${featured ? 'world-card--featured' : ''}`.trim()}
       onClick={onClick}
+      onKeyDown={activateButtonFromKeyboard}
       style={style}
       type="button"
     >
@@ -289,6 +320,7 @@ export function ChoiceButton({
       className={`choice-button ${selected ? 'is-selected' : ''}`.trim()}
       id={id}
       onClick={onClick}
+      onKeyDown={activateButtonFromKeyboard}
       role="radio"
       type="button"
     >
@@ -298,6 +330,7 @@ export function ChoiceButton({
         {description ? <span>{description}</span> : null}
       </span>
       <span className="choice-button__state">{selected ? '已选择' : '选择'}</span>
+      <span aria-hidden="true" className="choice-button__signal" />
     </button>
   );
 }
@@ -414,13 +447,15 @@ export function SharePreview({
   imageAlt,
   name,
   score,
+  statement,
   traits,
 }: {
   image: string;
   imageAlt: string;
   name: string;
   score: number;
-  traits: string[];
+  statement: string;
+  traits: readonly string[];
 }) {
   return (
     <article aria-label={`${name}身份分享卡预览`} className="share-preview">
@@ -443,7 +478,7 @@ export function SharePreview({
           </span>
         </div>
         <TraitRow traits={traits} />
-        <blockquote>“你不急着赢下眼前，而是在为更远的局留下余地。”</blockquote>
+        <blockquote>“{statement}”</blockquote>
       </div>
       <footer>
         <span>不同世界，正在拼出此刻的你</span>

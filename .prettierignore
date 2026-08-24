@@ -6,3 +6,27 @@ node_modules/
 pnpm-lock.yaml
 README.md
 **/next-env.d.ts
+
+# Locked legacy Gate 1 artifacts retain their approved source formatting.
+docs/design/gate-1a-f1/DESIGN_SOURCE.md
+docs/design/gate-1a-f1/motion/result-reveal/index.html
+docs/design/gate-1a-f1/source/embed-assets-openpencil.js
+docs/design/gate-1a-f1/source/export-openpencil-boards.mjs
+docs/design/gate-1a-f1/source/generate-gate-1a-f1-design.mjs
+docs/design/gate-1a-f2/DESIGN_SOURCE.md
+docs/design/gate-1a-f2/motion/result-reveal-silhouette/index.html
+docs/design/gate-1a-f2/source/embed-assets-openpencil.js
+docs/design/gate-1a-f2/source/export-openpencil-boards.mjs
+docs/design/gate-1a-f2/source/generate-gate-1a-f2-comparison-only.mjs
+docs/design/gate-1a-f2/source/generate-gate-1a-f2-design.mjs
+docs/design/gate-1a-f2/source/openpencil-node-polyfill.mjs
+docs/design/gate-1a/source/generate-gate-1a-design.mjs
+docs/design/gate-1b/14-accessibility-review.md
+docs/design/gate-1b/DESIGN_SOURCE.md
+docs/design/gate-1b/design-qa.md
+docs/design/gate-1d/BROWSER_QA.md
+docs/design/gate-1d/REFACTOR_MAP.md
+docs/design/gate-1d/STRUCTURE_AUDIT.md
+docs/design/gate-1d/VISUAL_REGRESSION_QA.md
+docs/design/gate-1d/visual-regression-metrics.json
+tests/gate-1c-studio-prototype.test.ts

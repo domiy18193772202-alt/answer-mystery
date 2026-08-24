@@ -1,24 +1,25 @@
-import type { AnswerInput } from '@answer-mystery/personality-engine';
 import {
   FORMAL_THREE_KINGDOMS_CONTENT,
   isFormalThreeKingdomsAnswer,
+  type ThreeKingdomsAnswerInput,
 } from './three-kingdoms-integration';
 
 export const THREE_KINGDOMS_GUEST_ATTEMPT_STORAGE_KEY =
   'answer-mystery:guest-attempt:three-kingdoms:v1';
 
 export interface GuestAttempt {
+  readonly serverAttemptId?: string;
   readonly testId: string;
   readonly testVersion: string;
   readonly currentQuestionIndex: number;
-  readonly answers: readonly AnswerInput[];
+  readonly answers: readonly ThreeKingdomsAnswerInput[];
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function hasValidAnswers(value: unknown): value is readonly AnswerInput[] {
+function hasValidAnswers(value: unknown): value is readonly ThreeKingdomsAnswerInput[] {
   if (!Array.isArray(value) || value.length > FORMAL_THREE_KINGDOMS_CONTENT.test.questions.length) {
     return false;
   }
@@ -35,6 +36,8 @@ function isGuestAttempt(value: unknown): value is GuestAttempt {
   if (!isRecord(value)) return false;
 
   return (
+    (value.serverAttemptId === undefined ||
+      (typeof value.serverAttemptId === 'string' && value.serverAttemptId.length > 0)) &&
     value.testId === FORMAL_THREE_KINGDOMS_CONTENT.versions.testId &&
     value.testVersion === FORMAL_THREE_KINGDOMS_CONTENT.versions.testVersion &&
     Number.isInteger(value.currentQuestionIndex) &&
@@ -54,9 +57,9 @@ export function createGuestAttempt(): GuestAttempt {
 }
 
 export function guestAnswerForQuestion(
-  answers: readonly AnswerInput[],
+  answers: readonly ThreeKingdomsAnswerInput[],
   questionId: string,
-): AnswerInput | undefined {
+): ThreeKingdomsAnswerInput | undefined {
   return answers.find((answer) => answer.questionId === questionId);
 }
 
@@ -116,6 +119,7 @@ export function restoreGuestAttempt(serialized: string | null): GuestAttempt | n
     const value: unknown = JSON.parse(serialized);
     if (!isGuestAttempt(value)) return null;
     return {
+      ...(value.serverAttemptId ? { serverAttemptId: value.serverAttemptId } : {}),
       testId: value.testId,
       testVersion: value.testVersion,
       currentQuestionIndex: value.currentQuestionIndex,

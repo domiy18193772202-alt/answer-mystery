@@ -8,6 +8,7 @@ import {
   type AnonymousIdentity,
   type Answer,
   type AuthIdentity,
+  type AuthSessionCredential,
   type GuestSessionCredential,
   type IdentityClaim,
   type LocalDimensionScoreV1,
@@ -446,6 +447,28 @@ function parseGuestSessionCredential(input: unknown): GuestSessionCredential {
   };
 }
 
+function parseAuthSessionCredential(input: unknown): AuthSessionCredential {
+  const value = record(input, 'AuthSessionCredential');
+  const createdAt = instant(value.createdAt, 'AuthSessionCredential.createdAt');
+  const expiresAt = instant(value.expiresAt, 'AuthSessionCredential.expiresAt');
+  if (Date.parse(expiresAt) <= Date.parse(createdAt)) {
+    fail('AuthSessionCredential.expiresAt', 'must follow createdAt');
+  }
+  return {
+    id: id(value.id, 'AuthSessionCredential.id'),
+    userId: id(value.userId, 'AuthSessionCredential.userId'),
+    authIdentityId: id(value.authIdentityId, 'AuthSessionCredential.authIdentityId'),
+    tokenHash: nonEmptyString(value.tokenHash, 'AuthSessionCredential.tokenHash'),
+    tokenHashKeyVersion: nonEmptyString(
+      value.tokenHashKeyVersion,
+      'AuthSessionCredential.tokenHashKeyVersion',
+    ),
+    createdAt,
+    expiresAt,
+    revokedAt: nullableInstant(value.revokedAt, 'AuthSessionCredential.revokedAt'),
+  };
+}
+
 function parseTestAttempt(input: unknown): TestAttempt {
   const value = record(input, 'TestAttempt');
   const candidate = {
@@ -595,6 +618,7 @@ export const anonymousIdentitySchema = defineRuntimeSchema(parseAnonymousIdentit
 export const userSchema = defineRuntimeSchema(parseUser);
 export const authIdentitySchema = defineRuntimeSchema(parseAuthIdentity);
 export const guestSessionCredentialSchema = defineRuntimeSchema(parseGuestSessionCredential);
+export const authSessionCredentialSchema = defineRuntimeSchema(parseAuthSessionCredential);
 export const testAttemptSchema = defineRuntimeSchema(parseTestAttempt);
 export const answerSchema = defineRuntimeSchema(parseAnswer);
 export const identityClaimSchema = defineRuntimeSchema(parseIdentityClaim);
