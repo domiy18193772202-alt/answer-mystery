@@ -226,7 +226,19 @@ describePostgres.sequential('Gate 3C MEGA real PostgreSQL integration', () => {
       where table_schema = 'public' and table_type = 'BASE TABLE'
     `;
     const triggers = await sql<{ trigger_name: string }[]>`
-      select distinct trigger_name from information_schema.triggers where trigger_schema = 'public'
+      select distinct trigger_name
+      from information_schema.triggers
+      where trigger_schema = 'public'
+        and trigger_name in (
+          'result_snapshots_immutable',
+          'identity_claims_immutable',
+          'identity_claim_requests_immutable',
+          'answers_completed_attempt_guard',
+          'test_attempts_state_guard',
+          'result_snapshots_insert_guard',
+          'auth_session_credentials_identity_guard',
+          'guest_session_credentials_identity_guard'
+        )
     `;
     expect(tables.map((row) => row.table_name)).toEqual(
       expect.arrayContaining([

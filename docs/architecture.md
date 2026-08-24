@@ -175,6 +175,23 @@ pnpm build
 
 ## Gate 边界
 
-本仓库当前只完成 Gate 0。以下内容明确未实现：正式 VI 与 Design System、人格引擎、三国内容和全链路、数据库、Studio 生产编辑器、增长与商业基础。
+本节最初记录 Gate 0 的路线图；当前仓库已经完成后续 Client、人格引擎、Gate 3C 本地 PostgreSQL 身份/历史链路，以及本文件下方的 Gate 4 Studio 内容与发布架构。真实微信/短信认证、真实支付、云资源与生产部署仍未连接；增长、订单、退款、积分和佣金等后续商业事务也不属于 Gate 4。
 
-Gate 1 必须先使用可用的 Product Design / Figma 设计能力产出并验证客户端与 Studio 的关键原型，再实施正式页面；技术运行证据不能替代人工视觉验收。
+后续视觉 Gate 仍须先产出并验证关键原型，再实施正式页面；技术运行证据与 `SELF_REVIEW` 不能替代人工视觉验收。
+
+## Gate 4 Studio architecture addendum
+
+Gate 4 implements the content and publication portion of the planned architecture with Drizzle, PostgreSQL, and `postgres-js` while preserving all Gate 3C identity and attempt tables.
+
+- `packages/domain/src/studio-authoring` defines ORM-free Draft, immutable published-version, audit, role, permission, and repository contracts.
+- `packages/schemas/src/studio-authoring.ts` owns strict bounded command schemas. Client-supplied role, publication version, and authority state are rejected.
+- `packages/database/src/postgres/studio-repositories.ts` is the only Studio relational adapter. Draft data is normalized across World, Test, Question, Option, dimensions, test-level dimension weights, option weights, characters, vectors, templates, assets, commercial display, admin sessions, audit, and publication tables.
+- `packages/application` owns authorization, canonical import, optimistic authoring, graph validation, seeded simulation, publication transactions, immutable published lookup, and engine conversion.
+- Test revision is the publication graph revision: mutable World fields and shared Character/vector/template changes advance every affected Test inside the same PostgreSQL transaction.
+- Test and Character world ownership is immutable through ordinary updates. PostgreSQL guards require test-character and local-vector relationships to match their Test, Character, World, and local-dimension ownership.
+- Ordinary `EDIT_CONTENT` commands preserve Test lifecycle status. Only `PUBLISH_CONTENT` publication/offline commands can transition `internal`, `published`, or `offline` authority.
+- Publication idempotency persists a semantic request fingerprint, and the immutable Test/Model/Result tuple must share one Test ID, version number, and source Draft revision.
+- `apps/studio` imports application services only through server modules. Browser components call authenticated HTTP boundaries and never import Drizzle, SQL, or secrets.
+- `apps/client/app/api/public/tests/[slug]` reads only immutable published tuples. Current pointer lookups are `no-store`; explicit `?version=N` lookups are durably immutable-cacheable. The existing Gate 3 runtime remains active until full content and scoring parity is proven.
+
+The detailed authority relationship and migration rule are recorded in `docs/gate-4-content-authority.md`.

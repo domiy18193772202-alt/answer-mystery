@@ -151,7 +151,7 @@ export interface ValidationResult {
   readonly issues: readonly ValidationIssue[];
 }
 
-export type SimulationStrategy = 'balanced-random';
+export type SimulationStrategy = 'random_uniform' | 'structured_profiles' | 'balanced-random';
 
 export interface SimulationThresholds {
   readonly lowHitRate: number;
@@ -195,6 +195,24 @@ export interface DeferredSimulatorDiagnostic {
   readonly status: 'NOT_IMPLEMENTED_UNTIL_REAL_ATTEMPT_DATA';
 }
 
+export interface SimulationDimensionCoverage {
+  readonly dimensionId: DimensionId;
+  readonly questionCount: number;
+  readonly optionCount: number;
+  readonly absoluteSignal: number;
+}
+
+export type QuestionContributionCode =
+  'QUESTION_NO_CONTRIBUTION' | 'OPTION_NO_CONTRIBUTION' | 'QUESTION_SINGLE_LOW_WEIGHT_DIMENSION';
+
+export interface SimulationQuestionContribution {
+  readonly code: QuestionContributionCode;
+  readonly questionId: string;
+  readonly optionId?: string;
+  readonly dimensionIds: readonly DimensionId[];
+  readonly message: string;
+}
+
 export interface SimulationResult {
   readonly testVersion: TestVersion;
   readonly modelVersion: ModelVersion;
@@ -207,6 +225,8 @@ export interface SimulationResult {
   readonly optionSelectionCounts: Readonly<Record<string, Readonly<Record<string, number>>>>;
   readonly unreachableCharacters: readonly string[];
   readonly characterPairDistances: readonly CharacterPairDistance[];
+  readonly dimensionCoverage: readonly SimulationDimensionCoverage[];
+  readonly questionContribution: readonly SimulationQuestionContribution[];
   readonly diagnostics: readonly SimulatorDiagnostic[];
   readonly deferredDiagnostics: readonly DeferredSimulatorDiagnostic[];
 }

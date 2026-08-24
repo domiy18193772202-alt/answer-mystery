@@ -393,3 +393,16 @@ Verify the real page at mobile and desktop sizes, not just the DOM:
 - no accidental change to routes, server authority, authentication, persistence, or future-Gate scope.
 
 Technical self-review establishes readiness only. It never implies human visual acceptance or `PASS_LOCKED`.
+
+## 16. Studio design contract — Precision Editorial Workbench
+
+The Gate 4 Studio implementation preserves the approved Gate 1C information architecture and treats it as a production content tool rather than a themed game surface.
+
+- Desktop-first working viewports are 1440×900, 1280×800, and 1024×768. Below the desktop threshold the layout may recommend a larger device, but it must not overflow or collapse into one-character columns.
+- Navigation, hierarchy, tables, Structure Tree, Preview Canvas, Property Inspector, validation findings, publication tuple, history, and audit evidence take priority over decoration.
+- Surfaces use neutral paper/ink tones, hairline borders, restrained green and gold accents, exact alignment, compact radii, and very limited shadow.
+- The Test editor remains a real three-column workbench: left structure, center authorized Draft preview, right properties. Question, option, weight, result, and commercial fields are interactive and database-backed.
+- Draft preview reuses the locked Client visual assets and content hierarchy. It is an authorized editorial preview, never a public draft URL.
+- Saving, conflict, validation, simulation, confirmation, and offline states use readable text, visible focus, `aria-live`, semantic tables, and formal dialogs. Browser `confirm()` and icon-like text glyphs are not used.
+- Motion is limited to selection, panel, button, dialog, save, and simulation-result transitions. Client particles, parallax, cinematic reveals, game-lobby styling, glassmorphism, neon SaaS blue, and decorative ink-wash administration are prohibited.
+- Technical browser proof and `SELF_REVIEW` establish readiness only. Human Studio visual acceptance remains a separate review gate.

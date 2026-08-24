@@ -10,14 +10,13 @@ const sourceFiles = [
   'layout.tsx',
   'page.tsx',
   'globals.css',
+  '[...studioPath]/page.tsx',
+  '_components/studio-application.tsx',
   '_components/studio-shell.tsx',
   '_components/studio-ui.tsx',
-  '_components/test-editor.tsx',
-  '_components/character-model-editor.tsx',
-  '_components/model-simulator.tsx',
-  'tests/three-kingdoms/page.tsx',
-  'characters/zhuge-liang/page.tsx',
-  'simulator/page.tsx',
+  '_components/test-editor-live.tsx',
+  '_components/character-live-views.tsx',
+  '_components/studio-engine-system-views.tsx',
 ];
 
 function readStudioSource(path: string) {
@@ -25,35 +24,35 @@ function readStudioSource(path: string) {
 }
 
 describe('Gate 1C Studio prototype contract', () => {
-  it('provides the four bounded Studio routes', () => {
-    for (const path of [
-      'page.tsx',
-      'tests/three-kingdoms/page.tsx',
-      'characters/zhuge-liang/page.tsx',
-      'simulator/page.tsx',
-    ]) {
-      expect(existsSync(join(studioRoot, path))).toBe(true);
-    }
+  it('preserves the original four Studio entry routes through the live router', () => {
+    expect(existsSync(join(studioRoot, 'page.tsx'))).toBe(true);
+    expect(existsSync(join(studioRoot, '[...studioPath]', 'page.tsx'))).toBe(true);
+
+    const application = readStudioSource('_components/studio-application.tsx');
+    expect(application).toContain("if (pathname === '/') return <OverviewView />");
+    expect(application).toContain("parts[0] === 'tests'");
+    expect(application).toContain("parts[0] === 'characters'");
+    expect(application).toContain("pathname === '/simulator'");
   });
 
-  it('keeps core editor, vector, preview, and simulator interactions explicit', () => {
+  it('keeps core editor, vector, preview, and formal simulator interactions explicit', () => {
     const studioUi = readStudioSource('_components/studio-ui.tsx');
-    const testEditor = readStudioSource('_components/test-editor.tsx');
-    const characterEditor = readStudioSource('_components/character-model-editor.tsx');
-    const simulator = readStudioSource('_components/model-simulator.tsx');
+    const testEditor = readStudioSource('_components/test-editor-live.tsx');
+    const characterEditor = readStudioSource('_components/character-live-views.tsx');
+    const simulator = readStudioSource('_components/studio-engine-system-views.tsx');
 
     expect(studioUi).toContain('onInput={(event) => onChange(Number(event.currentTarget.value))}');
-    expect(testEditor).toContain("setSelectedId(question.id)");
-    expect(testEditor).toContain('PreviewDevice');
-    expect(testEditor).toContain('Dimension Impact');
-    expect(testEditor).toContain('onChange={(value) => updateImpact(index, value)}');
-    expect(characterEditor).toContain('8 维人格向量（本地状态）');
-    expect(characterEditor).toContain('onChange={(value) => updateDimension(dimension.id, value)}');
-    expect(characterEditor).toContain('NO PERSONALITY ENGINE');
-    expect(simulator).toContain('Run Simulation');
-    expect(simulator).toContain("setRunStatus('running')");
-    expect(simulator).toContain("setRunStatus('complete')");
-    expect(simulator).toContain('FIXED PROTOTYPE DATA');
+    expect(testEditor).toContain("setSelection({ kind: 'question', id: question.id })");
+    expect(testEditor).toContain('Preview Canvas');
+    expect(testEditor).toContain('375 × 812');
+    expect(testEditor).toContain("action: 'replaceOptionWeights'");
+    expect(characterEditor).toContain('GLOBAL 8D / READ-ONLY REGISTRY');
+    expect(characterEditor).toContain("action: 'replaceCharacterVectors'");
+    expect(characterEditor).toContain('正式 Personality Engine');
+    expect(simulator).toContain("action: 'simulate'");
+    expect(simulator).toContain('运行正式模拟');
+    expect(simulator).toContain('正式引擎计算中');
+    expect(simulator).toContain('暂无真实行为数据');
   });
 
   it('contains no Google Fonts network dependency', () => {

@@ -9,8 +9,14 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@answer-mystery/application": "workspace:*",
+    "@answer-mystery/database": "workspace:*",
+    "@answer-mystery/domain": "workspace:*",
+    "@answer-mystery/personality-engine": "workspace:*",
+    "@answer-mystery/schemas": "workspace:*",
     "next": "16.3.1",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "zod": "4.4.3"
   }
 }

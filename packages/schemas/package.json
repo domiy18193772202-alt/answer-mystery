@@ -11,6 +11,7 @@
     "typecheck": "pnpm --dir ../.. exec tsc --noEmit -p packages/schemas/tsconfig.json"
   },
   "dependencies": {
-    "@answer-mystery/domain": "workspace:*"
+    "@answer-mystery/domain": "workspace:*",
+    "zod": "4.4.3"
   }
 }

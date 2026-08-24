@@ -1,0 +1,58 @@
+import type { StudioPersistence, StudioUnitOfWork } from '@answer-mystery/domain/studio-authoring';
+import { drizzle } from 'drizzle-orm/postgres-js';
+import postgres, { type Sql } from 'postgres';
+import {
+  createPostgresStudioRepositories,
+  throwStudioPostgresError,
+  type StudioPostgresDatabase,
+} from './studio-repositories';
+import { answerMysterySchema } from './schema';
+
+export interface PostgresStudioOptions {
+  readonly databaseUrl: string;
+  readonly maximumConnections?: number;
+  readonly applicationName?: string;
+}
+
+export function createPostgresStudioPersistence(options: PostgresStudioOptions): StudioPersistence {
+  const client: Sql = postgres(options.databaseUrl, {
+    max: options.maximumConnections ?? 10,
+    idle_timeout: 20,
+    connect_timeout: 5,
+    connection: {
+      application_name: options.applicationName ?? 'answer-mystery-gate4-studio',
+    },
+  });
+  const database = drizzle(client, { schema: answerMysterySchema });
+  const repositories = createPostgresStudioRepositories(database);
+
+  const unitOfWork: StudioUnitOfWork = {
+    async run(work) {
+      try {
+        return await database.transaction(async (transaction) =>
+          work(createPostgresStudioRepositories(transaction as unknown as StudioPostgresDatabase)),
+        );
+      } catch (error) {
+        return throwStudioPostgresError(error);
+      }
+    },
+  };
+
+  return {
+    ...repositories,
+    provider: 'postgres',
+    unitOfWork,
+
+    async ping() {
+      try {
+        await client`select 1`;
+      } catch (error) {
+        return throwStudioPostgresError(error);
+      }
+    },
+
+    async close() {
+      await client.end({ timeout: 5 });
+    },
+  };
+}

@@ -50,12 +50,9 @@ describe('Personality Engine model simulator', () => {
     );
     expect(first.distribution.reduce((sum, entry) => sum + entry.rate, 0)).toBeCloseTo(1, 12);
     expect(first.characterPairDistances).toHaveLength(28);
-    expect(first.deferredDiagnostics).toEqual([
-      {
-        code: 'LOW_QUESTION_CONTRIBUTION',
-        status: 'NOT_IMPLEMENTED_UNTIL_REAL_ATTEMPT_DATA',
-      },
-    ]);
+    expect(first.deferredDiagnostics).toEqual([]);
+    expect(first.dimensionCoverage.length).toBeGreaterThan(0);
+    expect(first.questionContribution).toEqual([]);
   });
 
   it('samples every option approximately uniformly under balanced-random', () => {
@@ -74,6 +71,19 @@ describe('Personality Engine model simulator', () => {
       }
     }
   });
+
+  it.each(['random_uniform', 'structured_profiles'] as const)(
+    'supports deterministic %s simulations',
+    (strategy) => {
+      const input: SimulationInput = {
+        model: THREE_KINGDOMS_ENGINE_TEST_FIXTURE,
+        sampleCount: 1000,
+        seed: 42,
+        strategy,
+      };
+      expect(simulateModel(input)).toEqual(simulateModel(input));
+    },
+  );
 
   it('reports low/high hit rates and character overlap from engine results', () => {
     const engineModel = controlledDistributionModel();

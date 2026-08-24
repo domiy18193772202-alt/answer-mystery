@@ -2,167 +2,124 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import type { ReactNode } from 'react';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
+import { useStudioLive } from './studio-live-context';
 
-type NavigationItem = {
-  label: string;
-  href?: string;
-};
-
-type NavigationSection = {
-  id: string;
-  label?: string;
-  items: NavigationItem[];
-};
-
-const navigation: NavigationSection[] = [
-  { id: 'overview', items: [{ label: '总览', href: '/' }] },
+const navigation = [
+  { section: '工作台', items: [{ label: '总览', href: '/' }] },
   {
-    id: 'content',
-    label: '内容',
+    section: '内容',
     items: [
-      { label: '世界' },
-      { label: '测试', href: '/tests/three-kingdoms' },
-      { label: '题库' },
-      { label: '角色库' },
-      { label: '素材库' },
+      { label: '世界', href: '/worlds' },
+      { label: '测试', href: '/tests' },
+      { label: '题库', href: '/questions' },
+      { label: '角色', href: '/characters' },
+      { label: '素材', href: '/assets' },
     ],
   },
   {
-    id: 'model',
-    label: '人格引擎',
+    section: '人格引擎',
     items: [
-      { label: '人格维度' },
-      { label: '角色模型', href: '/characters/zhuge-liang' },
-      { label: '计分规则' },
-      { label: '阶段引擎' },
-      { label: '模型验证', href: '/simulator' },
+      { label: '维度', href: '/dimensions' },
+      { label: '角色模型', href: '/matrix' },
+      { label: '模型模拟器', href: '/simulator' },
+      { label: '发布验证', href: '/validation' },
     ],
   },
   {
-    id: 'operations',
-    label: '协作与运营',
+    section: '商业',
     items: [
-      { label: '商业' },
-      { label: '用户' },
-      { label: '增长' },
-      { label: '数据' },
-      { label: '运营' },
-      { label: '系统' },
+      { label: '商品配置', href: '/commercial' },
+      { label: '价格配置', href: '/commercial#price' },
     ],
   },
-];
+  { section: '数据', items: [{ label: '真实统计', href: '/data' }] },
+  {
+    section: '系统',
+    items: [
+      { label: '发布记录', href: '/publications' },
+      { label: '审计日志', href: '/audit' },
+    ],
+  },
+] as const;
 
-function isCurrentPath(pathname: string, href: string) {
-  if (href === '/') return pathname === href;
-  return pathname.startsWith(href);
+function active(pathname: string, href: string): boolean {
+  const clean = href.split('#')[0];
+  return clean === '/' ? pathname === '/' : pathname === clean || pathname.startsWith(`${clean}/`);
 }
 
-export function StudioShell({ children }: { children: ReactNode }) {
+export function StudioShell({ children }: { readonly children: ReactNode }) {
   const pathname = usePathname();
-  const [notice, setNotice] = useState('');
-  const [compactSidebar, setCompactSidebar] = useState(false);
-  const [collapsedSections, setCollapsedSections] = useState<Record<string, boolean>>({});
-
-  const toggleSection = (id: string) => {
-    setCollapsedSections((current) => ({ ...current, [id]: !current[id] }));
-  };
+  const { data, status } = useStudioLive();
+  const [compact, setCompact] = useState(false);
 
   return (
-    <div className={`studio-root ${compactSidebar ? 'is-sidebar-compact' : ''}`}>
+    <div className={`studio-root ${compact ? 'is-sidebar-compact' : ''}`}>
       <a className="skip-link" href="#studio-main">
         跳到主要内容
       </a>
-
       <aside className="studio-sidebar">
         <Link className="studio-wordmark" href="/" aria-label="答案秘境 Studio 总览">
           <span>答案秘境</span>
           <strong>STUDIO</strong>
         </Link>
-
         <nav aria-label="Studio 主导航" className="studio-navigation">
-          {navigation.map((section) => {
-            const collapsed = Boolean(collapsedSections[section.id]);
-
-            return (
-              <div className="studio-navigation__section" key={section.id}>
-                {section.label ? (
-                  <button
-                    aria-expanded={!collapsed}
-                    className="studio-navigation__section-toggle"
-                    onClick={() => toggleSection(section.id)}
-                    type="button"
+          {navigation.map((group) => (
+            <div className="studio-navigation__section" key={group.section}>
+              <div className="studio-navigation__section-label">{group.section}</div>
+              <div className="studio-navigation__items">
+                {group.items.map((item) => (
+                  <Link
+                    aria-current={active(pathname, item.href) ? 'page' : undefined}
+                    className={active(pathname, item.href) ? 'is-active' : undefined}
+                    href={item.href}
+                    key={`${group.section}-${item.label}`}
                   >
-                    <span>{section.label}</span>
-                    <small aria-hidden="true">{collapsed ? '+' : '−'}</small>
-                  </button>
-                ) : null}
-                <div className="studio-navigation__items" hidden={collapsed}>
-                  {section.items.map((item) => {
-                    const active = item.href ? isCurrentPath(pathname, item.href) : false;
-
-                    if (item.href) {
-                      return (
-                        <Link
-                          aria-current={active ? 'page' : undefined}
-                          className={active ? 'is-active' : undefined}
-                          href={item.href}
-                          key={item.label}
-                        >
-                          <span>{item.label}</span>
-                          {active ? <small>当前</small> : null}
-                        </Link>
-                      );
-                    }
-
-                    return (
-                      <button
-                        className="is-unavailable"
-                        key={item.label}
-                        onClick={() =>
-                          setNotice(`${item.label}将在后续 Gate 开放；当前保持 Prototype。`)
-                        }
-                        type="button"
-                      >
-                        <span>{item.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+                    <span>{item.label}</span>
+                  </Link>
+                ))}
               </div>
-            );
-          })}
+            </div>
+          ))}
+          <div className="studio-navigation__section">
+            <div className="studio-navigation__section-label">未来能力</div>
+            <button className="is-unavailable" type="button" disabled>
+              增长 · 尚未开放
+            </button>
+            <button className="is-unavailable" type="button" disabled>
+              阶段引擎 · 尚未开放
+            </button>
+          </div>
         </nav>
-
         <div className="studio-sidebar__footer">
-          <span>LOCAL WORKSPACE</span>
-          <strong>Gate 1C Prototype</strong>
+          <span>LOCAL POSTGRESQL</span>
+          <strong>Gate 4 Authoring</strong>
           <button
-            aria-pressed={compactSidebar}
-            onClick={() => setCompactSidebar((current) => !current)}
+            aria-pressed={compact}
+            onClick={() => setCompact((value) => !value)}
             type="button"
           >
-            {compactSidebar ? '展开导航' : '收窄导航'}
+            {compact ? '展开导航' : '收窄导航'}
           </button>
         </div>
       </aside>
-
       <div className="studio-workspace">
         <header className="workspace-chrome">
           <div>
             <span>当前工作空间</span>
-            <strong>国内版 V1</strong>
+            <strong>国内版 V1 · Relational Authoring</strong>
           </div>
           <div className="workspace-chrome__status">
-            {notice ? <span aria-live="polite">{notice}</span> : <span>本地交互原型</span>}
-            <strong>Prototype / Local</strong>
+            <span aria-live="polite" data-state={status.state}>
+              {status.message || '所有统计来自真实数据库'}
+            </span>
+            <strong>
+              {data?.actor.displayName} / {data?.actor.role}
+            </strong>
           </div>
         </header>
-
         <main id="studio-main">{children}</main>
       </div>
-
       <div className="studio-narrow-notice" role="status">
         <strong>答案秘境 Studio 建议使用桌面设备</strong>
         <span>请将窗口宽度调整到 900px 以上，以使用完整编辑工作台。</span>

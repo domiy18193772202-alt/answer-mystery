@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useId } from 'react';
+import { useEffect, useId, useRef } from 'react';
 
 export function StatusChip({
   children,
@@ -132,6 +132,80 @@ export function EditorTabs<T extends string>({
           {option.label}
         </button>
       ))}
+    </div>
+  );
+}
+
+export function StudioDialog({
+  open,
+  title,
+  description,
+  children,
+  onClose,
+}: {
+  readonly open: boolean;
+  readonly title: string;
+  readonly description?: string;
+  readonly children: ReactNode;
+  readonly onClose: () => void;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+  return (
+    <dialog className="studio-dialog" onCancel={onClose} onClose={onClose} ref={ref}>
+      <header>
+        <div>
+          <span>DIALOG</span>
+          <h2>{title}</h2>
+          {description ? <p>{description}</p> : null}
+        </div>
+        <button aria-label="关闭对话框" onClick={onClose} type="button">
+          关闭
+        </button>
+      </header>
+      {children}
+    </dialog>
+  );
+}
+
+export function FormField({
+  label,
+  hint,
+  children,
+}: {
+  readonly label: string;
+  readonly hint?: string;
+  readonly children: ReactNode;
+}) {
+  return (
+    <label className="studio-field">
+      <span>{label}</span>
+      {children}
+      {hint ? <small>{hint}</small> : null}
+    </label>
+  );
+}
+
+export function EmptyState({
+  title,
+  description,
+  action,
+}: {
+  readonly title: string;
+  readonly description: string;
+  readonly action?: ReactNode;
+}) {
+  return (
+    <div className="studio-empty">
+      <span>ZERO STATE</span>
+      <h2>{title}</h2>
+      <p>{description}</p>
+      {action}
     </div>
   );
 }

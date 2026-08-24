@@ -14,6 +14,30 @@ const expectedTables = [
   'test_attempts',
   'answers',
   'result_snapshots',
+  'studio_admin_users',
+  'studio_admin_sessions',
+  'studio_assets',
+  'studio_worlds',
+  'studio_tests',
+  'studio_global_dimensions',
+  'studio_local_dimensions',
+  'studio_test_dimension_weights',
+  'studio_questions',
+  'studio_options',
+  'studio_option_weights',
+  'studio_characters',
+  'studio_test_characters',
+  'studio_character_vectors',
+  'studio_local_character_vectors',
+  'studio_result_templates',
+  'studio_commercial_configs',
+  'studio_canonical_imports',
+  'published_test_versions',
+  'published_model_versions',
+  'published_result_template_versions',
+  'studio_publications',
+  'studio_current_publications',
+  'studio_audit_logs',
 ];
 const expectedTriggers = [
   'answers_completed_attempt_guard',
@@ -24,6 +48,21 @@ const expectedTriggers = [
   'result_snapshots_immutable',
   'result_snapshots_insert_guard',
   'test_attempts_state_guard',
+  'published_test_versions_immutable',
+  'published_model_versions_immutable',
+  'published_result_template_versions_immutable',
+  'studio_publications_immutable',
+  'studio_canonical_imports_immutable',
+  'studio_audit_logs_immutable',
+  'studio_global_dimensions_immutable',
+  'studio_publications_version_tuple_guard',
+  'studio_current_publication_guard',
+  'studio_option_weights_dimension_guard',
+  'studio_test_dimension_weights_dimension_guard',
+  'studio_tests_world_immutable',
+  'studio_characters_world_immutable',
+  'studio_test_characters_world_guard',
+  'studio_local_character_vectors_scope_guard',
 ];
 
 try {
@@ -41,11 +80,13 @@ try {
     order by trigger_name
   `;
   if (tables.length !== expectedTables.length) {
-    throw new Error(`Expected ${expectedTables.length} Gate 3C tables, found ${tables.length}`);
+    throw new Error(
+      `Expected ${expectedTables.length} Answer Mystery tables, found ${tables.length}`,
+    );
   }
   if (triggers.length !== expectedTriggers.length) {
     throw new Error(
-      `Expected ${expectedTriggers.length} Gate 3C triggers, found ${triggers.length}`,
+      `Expected ${expectedTriggers.length} Answer Mystery triggers, found ${triggers.length}`,
     );
   }
   process.stdout.write(

@@ -13,7 +13,13 @@
     "./rate-limit": "./src/rate-limit.ts",
     "./security-event": "./src/security-event.ts",
     "./three-kingdoms": "./src/three-kingdoms.ts",
-    "./user-archive": "./src/user-archive-service.ts"
+    "./user-archive": "./src/user-archive-service.ts",
+    "./studio": "./src/studio-authoring-service.ts",
+    "./studio-auth": "./src/studio-auth-service.ts",
+    "./studio-publication": "./src/studio-publication-service.ts",
+    "./studio-simulation": "./src/studio-simulation-service.ts",
+    "./published-content": "./src/published-content-service.ts",
+    "./three-kingdoms-importer": "./src/three-kingdoms-canonical-importer.ts"
   },
   "scripts": {
     "typecheck": "pnpm --dir ../.. exec tsc --noEmit -p packages/application/tsconfig.json"

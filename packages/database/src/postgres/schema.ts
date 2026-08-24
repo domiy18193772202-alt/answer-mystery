@@ -1,5 +1,6 @@
 import { sql } from 'drizzle-orm';
 import {
+  boolean,
   check,
   doublePrecision,
   index,
@@ -317,4 +318,630 @@ export const gate3cSchema = {
   testAttempts,
   answers,
   resultSnapshots,
+};
+
+export const studioAdminUsers = pgTable(
+  'studio_admin_users',
+  {
+    id: text('id').primaryKey(),
+    displayName: text('display_name').notNull(),
+    role: text('role').notNull(),
+    status: text('status').notNull(),
+    createdAt: utcTimestamp('created_at').notNull(),
+    updatedAt: utcTimestamp('updated_at').notNull(),
+  },
+  (table) => [
+    check(
+      'studio_admin_users_role_check',
+      sql`${table.role} in ('owner', 'admin', 'editor', 'analyst', 'finance', 'support')`,
+    ),
+    check('studio_admin_users_status_check', sql`${table.status} in ('active', 'disabled')`),
+    index('studio_admin_users_status_idx').on(table.status),
+  ],
+);
+
+export const studioAdminSessions = pgTable(
+  'studio_admin_sessions',
+  {
+    id: text('id').primaryKey(),
+    adminUserId: text('admin_user_id')
+      .notNull()
+      .references(() => studioAdminUsers.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    tokenHash: text('token_hash').notNull(),
+    createdAt: utcTimestamp('created_at').notNull(),
+    expiresAt: utcTimestamp('expires_at').notNull(),
+    revokedAt: utcTimestamp('revoked_at'),
+  },
+  (table) => [
+    uniqueIndex('studio_admin_sessions_token_hash_uidx').on(table.tokenHash),
+    index('studio_admin_sessions_user_idx').on(table.adminUserId),
+    index('studio_admin_sessions_expiry_idx').on(table.expiresAt),
+    check('studio_admin_sessions_time_check', sql`${table.expiresAt} > ${table.createdAt}`),
+  ],
+);
+
+export const studioAssets = pgTable(
+  'studio_assets',
+  {
+    id: text('id').primaryKey(),
+    stableKey: text('stable_key').notNull(),
+    kind: text('kind').notNull(),
+    url: text('url').notNull(),
+    alt: text('alt').notNull(),
+    width: integer('width'),
+    height: integer('height'),
+    usage: text('usage').notNull(),
+    createdAt: utcTimestamp('created_at').notNull(),
+    updatedAt: utcTimestamp('updated_at').notNull(),
+    revision: integer('revision').notNull(),
+  },
+  (table) => [
+    uniqueIndex('studio_assets_stable_key_uidx').on(table.stableKey),
+    check(
+      'studio_assets_kind_check',
+      sql`${table.kind} in ('image', 'video', 'audio', 'document')`,
+    ),
+    check(
+      'studio_assets_dimensions_check',
+      sql`(${table.width} is null or ${table.width} > 0) and (${table.height} is null or ${table.height} > 0)`,
+    ),
+    check('studio_assets_revision_check', sql`${table.revision} > 0`),
+  ],
+);
+
+export const studioWorlds = pgTable(
+  'studio_worlds',
+  {
+    id: text('id').primaryKey(),
+    slug: text('slug').notNull(),
+    name: text('name').notNull(),
+    shortDescription: text('short_description').notNull(),
+    longDescription: text('long_description').notNull(),
+    status: text('status').notNull(),
+    themeKey: text('theme_key').notNull(),
+    coverAsset: text('cover_asset'),
+    heroAsset: text('hero_asset'),
+    sortOrder: integer('sort_order').notNull(),
+    createdAt: utcTimestamp('created_at').notNull(),
+    updatedAt: utcTimestamp('updated_at').notNull(),
+    revision: integer('revision').notNull(),
+  },
+  (table) => [
+    uniqueIndex('studio_worlds_slug_uidx').on(table.slug),
+    check('studio_worlds_status_check', sql`${table.status} in ('draft', 'active', 'offline')`),
+    check('studio_worlds_sort_order_check', sql`${table.sortOrder} >= 0`),
+    check('studio_worlds_revision_check', sql`${table.revision} > 0`),
+    index('studio_worlds_status_sort_idx').on(table.status, table.sortOrder),
+  ],
+);
+
+export const studioTests = pgTable(
+  'studio_tests',
+  {
+    id: text('id').primaryKey(),
+    worldId: text('world_id')
+      .notNull()
+      .references(() => studioWorlds.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    slug: text('slug').notNull(),
+    name: text('name').notNull(),
+    subtitle: text('subtitle').notNull(),
+    description: text('description').notNull(),
+    testType: text('test_type').notNull(),
+    status: text('status').notNull(),
+    estimatedMinutes: integer('estimated_minutes').notNull(),
+    coverAsset: text('cover_asset'),
+    heroAsset: text('hero_asset'),
+    locale: text('locale').notNull(),
+    algorithmVersion: text('algorithm_version').notNull(),
+    createdAt: utcTimestamp('created_at').notNull(),
+    updatedAt: utcTimestamp('updated_at').notNull(),
+    revision: integer('revision').notNull(),
+  },
+  (table) => [
+    uniqueIndex('studio_tests_slug_uidx').on(table.slug),
+    uniqueIndex('studio_tests_world_slug_uidx').on(table.worldId, table.slug),
+    check(
+      'studio_tests_type_check',
+      sql`${table.testType} in ('mainline', 'side', 'social', 'stage')`,
+    ),
+    check(
+      'studio_tests_status_check',
+      sql`${table.status} in ('draft', 'internal', 'published', 'offline')`,
+    ),
+    check('studio_tests_minutes_check', sql`${table.estimatedMinutes} > 0`),
+    check('studio_tests_revision_check', sql`${table.revision} > 0`),
+    index('studio_tests_world_status_idx').on(table.worldId, table.status),
+  ],
+);
+
+export const studioGlobalDimensions = pgTable(
+  'studio_global_dimensions',
+  {
+    id: text('id').primaryKey(),
+    label: text('label').notNull(),
+    lowLabel: text('low_label').notNull(),
+    highLabel: text('high_label').notNull(),
+    sortOrder: integer('sort_order').notNull(),
+    readOnly: boolean('read_only').notNull(),
+  },
+  (table) => [
+    check('studio_global_dimensions_order_check', sql`${table.sortOrder} >= 0`),
+    check('studio_global_dimensions_read_only_check', sql`${table.readOnly} = true`),
+    uniqueIndex('studio_global_dimensions_sort_uidx').on(table.sortOrder),
+  ],
+);
+
+export const studioLocalDimensions = pgTable(
+  'studio_local_dimensions',
+  {
+    id: text('id').primaryKey(),
+    testId: text('test_id')
+      .notNull()
+      .references(() => studioTests.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    stableKey: text('stable_key').notNull(),
+    label: text('label').notNull(),
+    lowLabel: text('low_label').notNull(),
+    highLabel: text('high_label').notNull(),
+    modelWeight: doublePrecision('model_weight').notNull(),
+    sortOrder: integer('sort_order').notNull(),
+    createdAt: utcTimestamp('created_at').notNull(),
+    updatedAt: utcTimestamp('updated_at').notNull(),
+    revision: integer('revision').notNull(),
+  },
+  (table) => [
+    uniqueIndex('studio_local_dimensions_test_key_uidx').on(table.testId, table.stableKey),
+    uniqueIndex('studio_local_dimensions_test_order_uidx').on(table.testId, table.sortOrder),
+    check(
+      'studio_local_dimensions_weight_check',
+      sql`${table.modelWeight} >= 0 and ${table.modelWeight} <= 100`,
+    ),
+    check('studio_local_dimensions_revision_check', sql`${table.revision} > 0`),
+  ],
+);
+
+export const studioTestDimensionWeights = pgTable(
+  'studio_test_dimension_weights',
+  {
+    testId: text('test_id')
+      .notNull()
+      .references(() => studioTests.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    dimensionId: text('dimension_id').notNull(),
+    weight: doublePrecision('weight').notNull(),
+    createdAt: utcTimestamp('created_at').notNull(),
+    updatedAt: utcTimestamp('updated_at').notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.testId, table.dimensionId] }),
+    check(
+      'studio_test_dimension_weights_range_check',
+      sql`${table.weight} >= 0 and ${table.weight} <= 100`,
+    ),
+    index('studio_test_dimension_weights_dimension_idx').on(table.dimensionId, table.testId),
+  ],
+);
+
+export const studioQuestions = pgTable(
+  'studio_questions',
+  {
+    id: text('id').primaryKey(),
+    testId: text('test_id')
+      .notNull()
+      .references(() => studioTests.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    stableKey: text('stable_key').notNull(),
+    sortOrder: integer('sort_order').notNull(),
+    type: text('type').notNull(),
+    prompt: text('prompt').notNull(),
+    context: text('context').notNull(),
+    helperText: text('helper_text').notNull(),
+    required: boolean('required').notNull(),
+    questionWeight: doublePrecision('question_weight').notNull(),
+    createdAt: utcTimestamp('created_at').notNull(),
+    updatedAt: utcTimestamp('updated_at').notNull(),
+    revision: integer('revision').notNull(),
+  },
+  (table) => [
+    uniqueIndex('studio_questions_test_key_uidx').on(table.testId, table.stableKey),
+    uniqueIndex('studio_questions_test_order_uidx').on(table.testId, table.sortOrder),
+    check(
+      'studio_questions_type_check',
+      sql`${table.type} in ('single-choice', 'binary', 'slider', 'image-choice', 'ranking', 'multi-select')`,
+    ),
+    check(
+      'studio_questions_weight_check',
+      sql`${table.questionWeight} >= 0 and ${table.questionWeight} <= 100`,
+    ),
+    check('studio_questions_revision_check', sql`${table.revision} > 0`),
+    index('studio_questions_test_order_idx').on(table.testId, table.sortOrder),
+  ],
+);
+
+export const studioOptions = pgTable(
+  'studio_options',
+  {
+    id: text('id').primaryKey(),
+    questionId: text('question_id')
+      .notNull()
+      .references(() => studioQuestions.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    stableKey: text('stable_key').notNull(),
+    sortOrder: integer('sort_order').notNull(),
+    label: text('label').notNull(),
+    description: text('description').notNull(),
+    asset: text('asset'),
+    createdAt: utcTimestamp('created_at').notNull(),
+    updatedAt: utcTimestamp('updated_at').notNull(),
+    revision: integer('revision').notNull(),
+  },
+  (table) => [
+    uniqueIndex('studio_options_question_key_uidx').on(table.questionId, table.stableKey),
+    uniqueIndex('studio_options_question_order_uidx').on(table.questionId, table.sortOrder),
+    check('studio_options_revision_check', sql`${table.revision} > 0`),
+    index('studio_options_question_order_idx').on(table.questionId, table.sortOrder),
+  ],
+);
+
+export const studioOptionWeights = pgTable(
+  'studio_option_weights',
+  {
+    optionId: text('option_id')
+      .notNull()
+      .references(() => studioOptions.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    dimensionId: text('dimension_id').notNull(),
+    weight: doublePrecision('weight').notNull(),
+    createdAt: utcTimestamp('created_at').notNull(),
+    updatedAt: utcTimestamp('updated_at').notNull(),
+  },
+  (table) => [
+    primaryKey({ name: 'studio_option_weights_pk', columns: [table.optionId, table.dimensionId] }),
+    check(
+      'studio_option_weights_range_check',
+      sql`${table.weight} >= -100 and ${table.weight} <= 100`,
+    ),
+    index('studio_option_weights_dimension_idx').on(table.dimensionId),
+  ],
+);
+
+export const studioCharacters = pgTable(
+  'studio_characters',
+  {
+    id: text('id').primaryKey(),
+    worldId: text('world_id')
+      .notNull()
+      .references(() => studioWorlds.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    stableKey: text('stable_key').notNull(),
+    name: text('name').notNull(),
+    shortTitle: text('short_title').notNull(),
+    summary: text('summary').notNull(),
+    keywords: jsonb('keywords').notNull().$type<readonly string[]>(),
+    freeExplanation: text('free_explanation').notNull(),
+    portraitAsset: text('portrait_asset'),
+    shareAsset: text('share_asset'),
+    status: text('status').notNull(),
+    createdAt: utcTimestamp('created_at').notNull(),
+    updatedAt: utcTimestamp('updated_at').notNull(),
+    revision: integer('revision').notNull(),
+  },
+  (table) => [
+    uniqueIndex('studio_characters_world_key_uidx').on(table.worldId, table.stableKey),
+    check('studio_characters_status_check', sql`${table.status} in ('draft', 'active', 'offline')`),
+    check('studio_characters_revision_check', sql`${table.revision} > 0`),
+    index('studio_characters_world_status_idx').on(table.worldId, table.status),
+  ],
+);
+
+export const studioTestCharacters = pgTable(
+  'studio_test_characters',
+  {
+    testId: text('test_id')
+      .notNull()
+      .references(() => studioTests.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    characterId: text('character_id')
+      .notNull()
+      .references(() => studioCharacters.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    sortOrder: integer('sort_order').notNull(),
+  },
+  (table) => [
+    primaryKey({ name: 'studio_test_characters_pk', columns: [table.testId, table.characterId] }),
+    uniqueIndex('studio_test_characters_order_uidx').on(table.testId, table.sortOrder),
+    check('studio_test_characters_order_check', sql`${table.sortOrder} >= 0`),
+  ],
+);
+
+export const studioCharacterVectors = pgTable(
+  'studio_character_vectors',
+  {
+    characterId: text('character_id')
+      .notNull()
+      .references(() => studioCharacters.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    dimensionId: text('dimension_id')
+      .notNull()
+      .references(() => studioGlobalDimensions.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    value: doublePrecision('value').notNull(),
+    updatedAt: utcTimestamp('updated_at').notNull(),
+  },
+  (table) => [
+    primaryKey({
+      name: 'studio_character_vectors_pk',
+      columns: [table.characterId, table.dimensionId],
+    }),
+    check(
+      'studio_character_vectors_value_check',
+      sql`${table.value} >= 0 and ${table.value} <= 100`,
+    ),
+    index('studio_character_vectors_dimension_idx').on(table.dimensionId),
+  ],
+);
+
+export const studioLocalCharacterVectors = pgTable(
+  'studio_local_character_vectors',
+  {
+    characterId: text('character_id')
+      .notNull()
+      .references(() => studioCharacters.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    testId: text('test_id')
+      .notNull()
+      .references(() => studioTests.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    dimensionId: text('dimension_id')
+      .notNull()
+      .references(() => studioLocalDimensions.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    value: doublePrecision('value').notNull(),
+    updatedAt: utcTimestamp('updated_at').notNull(),
+  },
+  (table) => [
+    primaryKey({
+      name: 'studio_local_character_vectors_pk',
+      columns: [table.characterId, table.testId, table.dimensionId],
+    }),
+    check(
+      'studio_local_character_vectors_value_check',
+      sql`${table.value} >= 0 and ${table.value} <= 100`,
+    ),
+    index('studio_local_character_vectors_test_idx').on(table.testId, table.dimensionId),
+  ],
+);
+
+export const studioResultTemplates = pgTable(
+  'studio_result_templates',
+  {
+    id: text('id').primaryKey(),
+    characterId: text('character_id')
+      .notNull()
+      .references(() => studioCharacters.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    locale: text('locale').notNull(),
+    headline: text('headline').notNull(),
+    tagline: text('tagline').notNull(),
+    keywords: jsonb('keywords').notNull().$type<readonly string[]>(),
+    whyLines: jsonb('why_lines').notNull().$type<readonly string[]>(),
+    freeSummary: text('free_summary').notNull(),
+    deepReportPreview: text('deep_report_preview').notNull(),
+    shareLine: text('share_line').notNull(),
+    createdAt: utcTimestamp('created_at').notNull(),
+    updatedAt: utcTimestamp('updated_at').notNull(),
+    revision: integer('revision').notNull(),
+  },
+  (table) => [
+    uniqueIndex('studio_result_templates_character_locale_uidx').on(
+      table.characterId,
+      table.locale,
+    ),
+    check('studio_result_templates_revision_check', sql`${table.revision} > 0`),
+  ],
+);
+
+export const studioCommercialConfigs = pgTable(
+  'studio_commercial_configs',
+  {
+    testId: text('test_id')
+      .primaryKey()
+      .references(() => studioTests.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    freeResultEnabled: boolean('free_result_enabled').notNull(),
+    deepReportEnabled: boolean('deep_report_enabled').notNull(),
+    displayPrice: integer('display_price').notNull(),
+    currency: text('currency').notNull(),
+    paywallTitle: text('paywall_title').notNull(),
+    paywallDescription: text('paywall_description').notNull(),
+    createdAt: utcTimestamp('created_at').notNull(),
+    updatedAt: utcTimestamp('updated_at').notNull(),
+    revision: integer('revision').notNull(),
+  },
+  (table) => [
+    check('studio_commercial_configs_price_check', sql`${table.displayPrice} >= 0`),
+    check('studio_commercial_configs_currency_check', sql`${table.currency} = 'CNY'`),
+    check('studio_commercial_configs_revision_check', sql`${table.revision} > 0`),
+  ],
+);
+
+export const studioCanonicalImports = pgTable(
+  'studio_canonical_imports',
+  {
+    id: text('id').primaryKey(),
+    importer: text('importer').notNull(),
+    sourceHash: text('source_hash').notNull(),
+    provenance: text('provenance').notNull(),
+    worldId: text('world_id')
+      .notNull()
+      .references(() => studioWorlds.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    testId: text('test_id')
+      .notNull()
+      .references(() => studioTests.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    importedAt: utcTimestamp('imported_at').notNull(),
+    importedBy: text('imported_by')
+      .notNull()
+      .references(() => studioAdminUsers.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+  },
+  (table) => [
+    uniqueIndex('studio_canonical_imports_source_hash_uidx').on(table.sourceHash),
+    index('studio_canonical_imports_test_idx').on(table.testId, table.importedAt),
+  ],
+);
+
+export const publishedTestVersions = pgTable(
+  'published_test_versions',
+  {
+    id: text('id').primaryKey(),
+    testId: text('test_id')
+      .notNull()
+      .references(() => studioTests.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    versionNumber: integer('version_number').notNull(),
+    sourceDraftRevision: integer('source_draft_revision').notNull(),
+    snapshot: jsonb('snapshot').notNull().$type<unknown>(),
+    createdAt: utcTimestamp('created_at').notNull(),
+  },
+  (table) => [
+    uniqueIndex('published_test_versions_test_version_uidx').on(table.testId, table.versionNumber),
+    check(
+      'published_test_versions_version_check',
+      sql`${table.versionNumber} > 0 and ${table.sourceDraftRevision} > 0`,
+    ),
+  ],
+);
+
+export const publishedModelVersions = pgTable(
+  'published_model_versions',
+  {
+    id: text('id').primaryKey(),
+    testId: text('test_id')
+      .notNull()
+      .references(() => studioTests.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    versionNumber: integer('version_number').notNull(),
+    sourceDraftRevision: integer('source_draft_revision').notNull(),
+    snapshot: jsonb('snapshot').notNull().$type<unknown>(),
+    createdAt: utcTimestamp('created_at').notNull(),
+  },
+  (table) => [
+    uniqueIndex('published_model_versions_test_version_uidx').on(table.testId, table.versionNumber),
+    check(
+      'published_model_versions_version_check',
+      sql`${table.versionNumber} > 0 and ${table.sourceDraftRevision} > 0`,
+    ),
+  ],
+);
+
+export const publishedResultTemplateVersions = pgTable(
+  'published_result_template_versions',
+  {
+    id: text('id').primaryKey(),
+    testId: text('test_id')
+      .notNull()
+      .references(() => studioTests.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    versionNumber: integer('version_number').notNull(),
+    sourceDraftRevision: integer('source_draft_revision').notNull(),
+    snapshot: jsonb('snapshot').notNull().$type<unknown>(),
+    createdAt: utcTimestamp('created_at').notNull(),
+  },
+  (table) => [
+    uniqueIndex('published_result_template_versions_test_version_uidx').on(
+      table.testId,
+      table.versionNumber,
+    ),
+    check(
+      'published_result_template_versions_version_check',
+      sql`${table.versionNumber} > 0 and ${table.sourceDraftRevision} > 0`,
+    ),
+  ],
+);
+
+export const studioPublications = pgTable(
+  'studio_publications',
+  {
+    id: text('id').primaryKey(),
+    testId: text('test_id')
+      .notNull()
+      .references(() => studioTests.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    versionNumber: integer('version_number').notNull(),
+    testVersionId: text('test_version_id')
+      .notNull()
+      .references(() => publishedTestVersions.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    modelVersionId: text('model_version_id')
+      .notNull()
+      .references(() => publishedModelVersions.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    resultTemplateVersionId: text('result_template_version_id')
+      .notNull()
+      .references(() => publishedResultTemplateVersions.id, {
+        onDelete: 'restrict',
+        onUpdate: 'restrict',
+      }),
+    status: text('status').notNull(),
+    notes: text('notes').notNull(),
+    idempotencyKey: text('idempotency_key').notNull(),
+    requestFingerprint: text('request_fingerprint').notNull(),
+    publishedAt: utcTimestamp('published_at').notNull(),
+    publishedBy: text('published_by')
+      .notNull()
+      .references(() => studioAdminUsers.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+  },
+  (table) => [
+    uniqueIndex('studio_publications_test_version_uidx').on(table.testId, table.versionNumber),
+    uniqueIndex('studio_publications_test_idempotency_uidx').on(table.testId, table.idempotencyKey),
+    check('studio_publications_version_check', sql`${table.versionNumber} > 0`),
+    check('studio_publications_status_check', sql`${table.status} in ('internal', 'published')`),
+    check(
+      'studio_publications_request_fingerprint_check',
+      sql`length(${table.requestFingerprint}) > 0`,
+    ),
+    index('studio_publications_test_published_idx').on(table.testId, table.publishedAt),
+  ],
+);
+
+export const studioCurrentPublications = pgTable('studio_current_publications', {
+  testId: text('test_id')
+    .primaryKey()
+    .references(() => studioTests.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+  publicationId: text('publication_id')
+    .notNull()
+    .references(() => studioPublications.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+  updatedAt: utcTimestamp('updated_at').notNull(),
+});
+
+export const studioAuditLogs = pgTable(
+  'studio_audit_logs',
+  {
+    id: text('id').primaryKey(),
+    actorId: text('actor_id')
+      .notNull()
+      .references(() => studioAdminUsers.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    action: text('action').notNull(),
+    entityType: text('entity_type').notNull(),
+    entityId: text('entity_id').notNull(),
+    before: jsonb('before').$type<unknown>(),
+    after: jsonb('after').$type<unknown>(),
+    reason: text('reason').notNull(),
+    createdAt: utcTimestamp('created_at').notNull(),
+  },
+  (table) => [
+    index('studio_audit_logs_created_idx').on(table.createdAt, table.id),
+    index('studio_audit_logs_entity_idx').on(table.entityType, table.entityId, table.createdAt),
+    index('studio_audit_logs_actor_idx').on(table.actorId, table.createdAt),
+  ],
+);
+
+export const studioSchema = {
+  studioAdminUsers,
+  studioAdminSessions,
+  studioAssets,
+  studioWorlds,
+  studioTests,
+  studioGlobalDimensions,
+  studioLocalDimensions,
+  studioTestDimensionWeights,
+  studioQuestions,
+  studioOptions,
+  studioOptionWeights,
+  studioCharacters,
+  studioTestCharacters,
+  studioCharacterVectors,
+  studioLocalCharacterVectors,
+  studioResultTemplates,
+  studioCommercialConfigs,
+  studioCanonicalImports,
+  publishedTestVersions,
+  publishedModelVersions,
+  publishedResultTemplateVersions,
+  studioPublications,
+  studioCurrentPublications,
+  studioAuditLogs,
+};
+
+export const answerMysterySchema = {
+  ...gate3cSchema,
+  ...studioSchema,
 };

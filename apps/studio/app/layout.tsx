@@ -1,19 +1,16 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { StudioShell } from './_components/studio-shell';
 import './globals.css';
 
 export const metadata: Metadata = {
   title: '答案秘境 Studio',
-  description: '答案秘境 Studio Gate 1C 核心交互原型',
+  description: '答案秘境 Gate 4 Studio 内容生产、模型验证与不可变发布工作台',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="zh-CN">
-      <body>
-        <StudioShell>{children}</StudioShell>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

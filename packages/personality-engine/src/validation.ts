@@ -11,7 +11,10 @@ import {
 import { finiteScaledSum, MAX_SAFE_DIMENSION_WEIGHT } from './numerics';
 
 const DIMENSION_ID_PATTERN = /^[a-z][A-Za-z0-9]*$/;
-const STABLE_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
+// Studio-generated relational IDs use a namespaced `type:value` form. Colons are
+// deliberately allowed so newly-authored content is validated by the same strict
+// engine contract as imported slug-style IDs.
+const STABLE_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._:-]*$/;
 const GLOBAL_DIMENSION_SET = new Set<string>(GLOBAL_DIMENSION_IDS);
 
 export class PersonalityEngineValidationError extends Error {
@@ -872,8 +875,17 @@ export function assertValidSimulationInput(input: unknown): asserts input is Sim
   ) {
     pushIssue(issues, 'INVALID_SEED', 'seed', 'must be an integer between 0 and 4294967295');
   }
-  if (input.strategy !== 'balanced-random') {
-    pushIssue(issues, 'INVALID_SIMULATION_STRATEGY', 'strategy', 'must be balanced-random');
+  if (
+    input.strategy !== 'balanced-random' &&
+    input.strategy !== 'random_uniform' &&
+    input.strategy !== 'structured_profiles'
+  ) {
+    pushIssue(
+      issues,
+      'INVALID_SIMULATION_STRATEGY',
+      'strategy',
+      'must be random_uniform or structured_profiles',
+    );
   }
   if (input.thresholds !== undefined) {
     if (!isRecord(input.thresholds)) {

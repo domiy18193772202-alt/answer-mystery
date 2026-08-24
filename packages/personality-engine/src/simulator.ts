@@ -5,6 +5,8 @@ import {
   type CharacterVector,
   type MatchVectorEntry,
   type SimulationInput,
+  type SimulationDimensionCoverage,
+  type SimulationQuestionContribution,
   type SimulationResult,
   type SimulationThresholds,
   type SimulatorDiagnostic,
@@ -90,6 +92,97 @@ function resolvedThresholds(input: SimulationInput): SimulationThresholds {
   };
 }
 
+function selectOptionIndex(
+  strategy: SimulationInput['strategy'],
+  sampleIndex: number,
+  questionIndex: number,
+  optionCount: number,
+  random: () => number,
+): number {
+  if (strategy === 'structured_profiles') {
+    const profile = sampleIndex % 7;
+    const rotation = Math.floor(random() * optionCount);
+    return (profile + questionIndex + rotation) % optionCount;
+  }
+  return Math.floor(random() * optionCount);
+}
+
+function analyzeQuestionContribution(input: SimulationInput): {
+  readonly dimensionCoverage: readonly SimulationDimensionCoverage[];
+  readonly questionContribution: readonly SimulationQuestionContribution[];
+} {
+  const coverage = new Map<
+    string,
+    { questionIds: Set<string>; optionCount: number; absoluteSignal: number }
+  >();
+  const findings: SimulationQuestionContribution[] = [];
+
+  for (const question of input.model.test.questions) {
+    const dimensions = new Set<string>();
+    let questionSignal = 0;
+    for (const option of question.options) {
+      const nonZeroWeights = option.weights.filter((weight) => weight.effect !== 0);
+      if (nonZeroWeights.length === 0) {
+        findings.push({
+          code: 'OPTION_NO_CONTRIBUTION',
+          questionId: question.questionId,
+          optionId: option.optionId,
+          dimensionIds: [],
+          message: '这个选项没有任何维度贡献。',
+        });
+      }
+      for (const weight of nonZeroWeights) {
+        dimensions.add(weight.dimensionId);
+        questionSignal += Math.abs(weight.effect);
+        const current = coverage.get(weight.dimensionId) ?? {
+          questionIds: new Set<string>(),
+          optionCount: 0,
+          absoluteSignal: 0,
+        };
+        current.questionIds.add(question.questionId);
+        current.optionCount += 1;
+        current.absoluteSignal += Math.abs(weight.effect);
+        coverage.set(weight.dimensionId, current);
+      }
+    }
+    if (questionSignal === 0) {
+      findings.push({
+        code: 'QUESTION_NO_CONTRIBUTION',
+        questionId: question.questionId,
+        dimensionIds: [],
+        message: '这道题不会改变任何维度。',
+      });
+    } else if (dimensions.size === 1) {
+      const [dimensionId] = [...dimensions];
+      const dimensionWeight = input.model.test.dimensionWeights?.[dimensionId] ?? 1;
+      if (dimensionWeight < 0.5) {
+        findings.push({
+          code: 'QUESTION_SINGLE_LOW_WEIGHT_DIMENSION',
+          questionId: question.questionId,
+          dimensionIds: [dimensionId],
+          message: '这道题只影响一个低权重维度。',
+        });
+      }
+    }
+  }
+
+  return {
+    dimensionCoverage: [...coverage.entries()]
+      .map(([dimensionId, value]) => ({
+        dimensionId,
+        questionCount: value.questionIds.size,
+        optionCount: value.optionCount,
+        absoluteSignal: value.absoluteSignal,
+      }))
+      .sort((left, right) => stableCompare(left.dimensionId, right.dimensionId)),
+    questionContribution: findings.sort((left, right) => {
+      const questionOrder = stableCompare(left.questionId, right.questionId);
+      if (questionOrder !== 0) return questionOrder;
+      return stableCompare(left.optionId ?? '', right.optionId ?? '');
+    }),
+  };
+}
+
 function buildDiagnostics(
   distribution: SimulationResult['distribution'],
   pairs: readonly CharacterPairDistance[],
@@ -162,8 +255,14 @@ export function simulateModel(input: SimulationInput): SimulationResult {
   );
 
   for (let sampleIndex = 0; sampleIndex < input.sampleCount; sampleIndex += 1) {
-    const answers: AnswerInput[] = questions.map((question) => {
-      const optionIndex = Math.floor(random() * question.options.length);
+    const answers: AnswerInput[] = questions.map((question, questionIndex) => {
+      const optionIndex = selectOptionIndex(
+        input.strategy,
+        sampleIndex,
+        questionIndex,
+        question.options.length,
+        random,
+      );
       const option = question.options[optionIndex];
       optionSelectionCounts[question.questionId][option.optionId] += 1;
       return { questionId: question.questionId, optionId: option.optionId };
@@ -187,6 +286,7 @@ export function simulateModel(input: SimulationInput): SimulationResult {
     representativeScore.matchVector,
   );
   const thresholds = resolvedThresholds(input);
+  const contribution = analyzeQuestionContribution(input);
 
   return {
     testVersion: input.model.test.testVersion,
@@ -202,12 +302,9 @@ export function simulateModel(input: SimulationInput): SimulationResult {
       .filter((hit) => hit.count === 0)
       .map((hit) => hit.characterId),
     characterPairDistances,
+    dimensionCoverage: contribution.dimensionCoverage,
+    questionContribution: contribution.questionContribution,
     diagnostics: buildDiagnostics(distribution, characterPairDistances, thresholds),
-    deferredDiagnostics: [
-      {
-        code: 'LOW_QUESTION_CONTRIBUTION',
-        status: 'NOT_IMPLEMENTED_UNTIL_REAL_ATTEMPT_DATA',
-      },
-    ],
+    deferredDiagnostics: [],
   };
 }

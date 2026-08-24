@@ -6,12 +6,14 @@ import {
   createGuestSessionService,
   createIdentityClaimService,
   createInMemoryApplicationRateLimiter,
+  PublishedContentService,
   createUserArchiveService,
   NON_PRODUCTION_ANONYMOUS_RETENTION_POLICY,
 } from '@answer-mystery/application';
 import {
   createInMemoryCloudIdentityRepositories,
   createPostgresCloudIdentityPersistence,
+  createPostgresStudioPersistence,
 } from '@answer-mystery/database';
 import { loadServerRuntimeConfig, type ServerRuntimeConfig } from './config';
 
@@ -78,6 +80,14 @@ export function createServerRuntime(
   });
   const archive = createUserArchiveService(repositories.unitOfWork);
   const rateLimiter = createInMemoryApplicationRateLimiter();
+  const publishedPersistence =
+    config.persistenceProvider === 'postgres'
+      ? createPostgresStudioPersistence({
+          databaseUrl: config.databaseUrl!,
+          maximumConnections: 4,
+          applicationName: 'answer-mystery-client-published-content',
+        })
+      : null;
 
   return {
     config,
@@ -89,6 +99,7 @@ export function createServerRuntime(
     retention,
     archive,
     rateLimiter,
+    published: publishedPersistence ? new PublishedContentService(publishedPersistence) : null,
     reset() {
       if ('reset' in repositories) repositories.reset();
       mockAuth?.reset();
@@ -96,6 +107,7 @@ export function createServerRuntime(
     },
     async close() {
       if ('close' in repositories) await repositories.close();
+      await publishedPersistence?.close();
     },
   };
 }

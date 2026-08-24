@@ -7,6 +7,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./cloud-identity": "./src/cloud-identity/index.ts",
+    "./studio-authoring": "./src/studio-authoring/index.ts",
     "./three-kingdoms": "./src/three-kingdoms/index.ts"
   },
   "scripts": {

@@ -1,0 +1,6 @@
+apps/studio/app/_components/character-model-editor.tsx
+apps/studio/app/_components/model-simulator.tsx
+apps/studio/app/_components/test-editor.tsx
+apps/studio/app/characters/zhuge-liang/page.tsx
+apps/studio/app/simulator/page.tsx
+apps/studio/app/tests/three-kingdoms/page.tsx
