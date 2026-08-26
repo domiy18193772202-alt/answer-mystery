@@ -99,6 +99,20 @@ export interface Answer {
   readonly answeredAt: Instant;
 }
 
+/**
+ * New generic-runtime attempts pin an immutable Studio publication tuple here.
+ * Historical Gate 3C attempts deliberately have no row and keep their original
+ * version strings unchanged.
+ */
+export interface AttemptPublicationBinding {
+  readonly attemptId: TestAttemptId;
+  readonly publicationId: string;
+  readonly testVersionId: string;
+  readonly modelVersionId: string;
+  readonly resultTemplateVersionId: string;
+  readonly createdAt: Instant;
+}
+
 export interface RawDimensionScoreV1 {
   readonly dimensionId: string;
   readonly raw: number;
@@ -168,6 +182,17 @@ export interface ResultContentSnapshotV1 {
   readonly fourKeywords: readonly [string, string, string, string];
   readonly oneLineResult: string;
   readonly threeReasons: readonly [string, string, string];
+  readonly worldId?: string;
+  readonly worldSlug?: string;
+  readonly worldName?: string;
+  readonly testId?: string;
+  readonly testSlug?: string;
+  readonly testName?: string;
+  readonly publicationId?: string | null;
+  readonly publicationVersion?: number;
+  readonly characterTitle?: string;
+  readonly shareLine?: string;
+  readonly portraitAsset?: string | null;
 }
 
 export interface ResultSnapshot {
@@ -215,6 +240,7 @@ export type CloudIdentityContractErrorCode =
   | 'DUPLICATE_ANSWER'
   | 'RESULT_VERSION_MISMATCH'
   | 'RESULT_SUPERSEDES_INVALID'
+  | 'PUBLICATION_NOT_CURRENT'
   | 'CLAIM_CONFLICT'
   | 'IDEMPOTENCY_KEY_REUSED';
 

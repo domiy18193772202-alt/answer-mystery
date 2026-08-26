@@ -307,19 +307,6 @@ export const resultSnapshots = pgTable(
   ],
 );
 
-export const gate3cSchema = {
-  anonymousIdentities,
-  users,
-  authIdentities,
-  guestSessionCredentials,
-  authSessionCredentials,
-  identityClaims,
-  identityClaimRequests,
-  testAttempts,
-  answers,
-  resultSnapshots,
-};
-
 export const studioAdminUsers = pgTable(
   'studio_admin_users',
   {
@@ -774,6 +761,36 @@ export const studioCanonicalImports = pgTable(
   ],
 );
 
+export const studioContentPackImports = pgTable(
+  'studio_content_pack_imports',
+  {
+    id: text('id').primaryKey(),
+    packId: text('pack_id').notNull(),
+    packRevision: integer('pack_revision').notNull(),
+    contentHash: text('content_hash').notNull(),
+    worldId: text('world_id')
+      .notNull()
+      .references(() => studioWorlds.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    testId: text('test_id')
+      .notNull()
+      .references(() => studioTests.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    importedAt: utcTimestamp('imported_at').notNull(),
+    importedBy: text('imported_by')
+      .notNull()
+      .references(() => studioAdminUsers.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+  },
+  (table) => [
+    uniqueIndex('studio_content_pack_imports_revision_uidx').on(table.packId, table.packRevision),
+    index('studio_content_pack_imports_pack_idx').on(
+      table.packId,
+      table.packRevision,
+      table.importedAt,
+    ),
+    check('studio_content_pack_imports_revision_check', sql`${table.packRevision} > 0`),
+    check('studio_content_pack_imports_hash_check', sql`length(${table.contentHash}) = 71`),
+  ],
+);
+
 export const publishedTestVersions = pgTable(
   'published_test_versions',
   {
@@ -892,6 +909,34 @@ export const studioCurrentPublications = pgTable('studio_current_publications', 
   updatedAt: utcTimestamp('updated_at').notNull(),
 });
 
+export const attemptPublicationBindings = pgTable(
+  'attempt_publication_bindings',
+  {
+    attemptId: text('attempt_id')
+      .primaryKey()
+      .references(() => testAttempts.id, { onDelete: 'cascade', onUpdate: 'restrict' }),
+    publicationId: text('publication_id')
+      .notNull()
+      .references(() => studioPublications.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    testVersionId: text('test_version_id')
+      .notNull()
+      .references(() => publishedTestVersions.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    modelVersionId: text('model_version_id')
+      .notNull()
+      .references(() => publishedModelVersions.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    resultTemplateVersionId: text('result_template_version_id')
+      .notNull()
+      .references(() => publishedResultTemplateVersions.id, {
+        onDelete: 'restrict',
+        onUpdate: 'restrict',
+      }),
+    createdAt: utcTimestamp('created_at').notNull(),
+  },
+  (table) => [
+    index('attempt_publication_bindings_publication_idx').on(table.publicationId, table.attemptId),
+  ],
+);
+
 export const studioAuditLogs = pgTable(
   'studio_audit_logs',
   {
@@ -933,12 +978,32 @@ export const studioSchema = {
   studioResultTemplates,
   studioCommercialConfigs,
   studioCanonicalImports,
+  studioContentPackImports,
   publishedTestVersions,
   publishedModelVersions,
   publishedResultTemplateVersions,
   studioPublications,
   studioCurrentPublications,
   studioAuditLogs,
+};
+
+export const gate3cSchema = {
+  anonymousIdentities,
+  users,
+  authIdentities,
+  guestSessionCredentials,
+  authSessionCredentials,
+  identityClaims,
+  identityClaimRequests,
+  testAttempts,
+  attemptPublicationBindings,
+  answers,
+  resultSnapshots,
+  publishedTestVersions,
+  publishedModelVersions,
+  publishedResultTemplateVersions,
+  studioPublications,
+  studioCurrentPublications,
 };
 
 export const answerMysterySchema = {

@@ -9,6 +9,7 @@ import {
   type StudioPersistence,
 } from '@answer-mystery/domain/studio-authoring';
 import type { StudioCommandInput } from '@answer-mystery/schemas';
+import { isSafeAssetUrl } from './asset-url-security';
 import { StudioApplicationError } from './studio-errors';
 import { testGraphFromSnapshot } from './studio-graph';
 
@@ -31,18 +32,6 @@ function conflict(entity: string): never {
 
 function notFound(entity: string): never {
   throw new StudioApplicationError('NOT_FOUND', `找不到${entity}。`);
-}
-
-function safeAssetUrl(value: string): boolean {
-  if (value.startsWith('/assets/')) return true;
-  try {
-    const url = new URL(value);
-    return (
-      (url.protocol === 'http:' || url.protocol === 'https:') && !url.username && !url.password
-    );
-  } catch {
-    return false;
-  }
 }
 
 export class StudioAuthoringService {
@@ -804,7 +793,7 @@ export class StudioAuthoringService {
             return updated;
           }
           case 'createAsset': {
-            if (!safeAssetUrl(command.value.url)) {
+            if (!isSafeAssetUrl(command.value.url)) {
               throw new StudioApplicationError(
                 'VALIDATION_FAILED',
                 '素材 URL 仅允许 /assets/、http 或 https。',

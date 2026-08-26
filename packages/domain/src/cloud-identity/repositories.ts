@@ -3,6 +3,7 @@ import type {
   AnonymousIdentityId,
   AnonymousIdentityStatus,
   Answer,
+  AttemptPublicationBinding,
   AuthIdentity,
   AuthSessionCredential,
   AuthProvider,
@@ -99,6 +100,11 @@ export interface AnswerRepository {
   findByAttemptId(attemptId: TestAttemptId): Promise<readonly Answer[]>;
 }
 
+export interface AttemptPublicationBindingRepository {
+  create(binding: AttemptPublicationBinding): Promise<AttemptPublicationBinding>;
+  findByAttemptId(attemptId: TestAttemptId): Promise<AttemptPublicationBinding | undefined>;
+}
+
 export interface ResultSnapshotRepository {
   append(snapshot: ResultSnapshot): Promise<ResultSnapshot>;
   findByAttemptId(attemptId: TestAttemptId): Promise<readonly ResultSnapshot[]>;
@@ -128,6 +134,7 @@ export interface CloudIdentityRepositories {
   readonly guestSessionCredentials: GuestSessionCredentialRepository;
   readonly authSessionCredentials: AuthSessionCredentialRepository;
   readonly testAttempts: TestAttemptRepository;
+  readonly attemptPublicationBindings: AttemptPublicationBindingRepository;
   readonly answers: AnswerRepository;
   readonly resultSnapshots: ResultSnapshotRepository;
   readonly identityClaims: IdentityClaimRepository;

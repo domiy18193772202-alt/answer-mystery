@@ -1,4 +1,6 @@
 export * from './anonymous-attempt-service';
+export * from './attempt-runtime-definition';
+export * from './content-pack-service';
 export * from './anonymous-retention-service';
 export * from './guest-session-service';
 export * from './identity-claim-service';

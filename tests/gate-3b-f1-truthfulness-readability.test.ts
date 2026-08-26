@@ -41,19 +41,34 @@ describe('Gate 3B-F1 truthfulness and readability', () => {
     expect(realResultScreens).not.toMatch(/当前开发账号|ResultSnapshot|Mock Auth|生产云存储/);
   });
 
-  it('does not present unavailable future worlds as formal question sets', () => {
-    const contract = read('apps/client/app/_components/client-contract.ts');
+  it('keeps the published catalog the authority for world availability', () => {
     const home = read('apps/client/app/_components/home/home-screen.tsx');
-    const futureWorldContract = contract.slice(
-      contract.indexOf('greek:'),
+    const catalog = read('apps/client/app/_lib/use-published-catalog.ts');
+    const contract = read('apps/client/app/_components/client-contract.ts');
+
+    // Home renders every card from the runtime catalog, never from hardcoded per-world counts.
+    expect(home).toContain('world.questionCount');
+    expect(home).toContain('world.status');
+    expect(home).not.toMatch(/WORLDS\.(?:greek|rpg)\.questionCount/);
+
+    // Production world list is fetched from the published catalog endpoint with no-store.
+    expect(catalog).toContain("'/api/public/catalog'");
+    expect(catalog).toContain("cache: 'no-store'");
+
+    // The development fallback stays explicit: it never presents unavailable worlds as
+    // formal question sets, and published worlds are not re-declared as "forming" in code.
+    expect(catalog).toContain('available: false');
+    expect(catalog).not.toContain("slug: 'greek'");
+    expect(catalog).not.toMatch(/questionCount: '内容筹备中'/);
+
+    // The still-unreleased RPG world remains an explicit "in preparation" placeholder,
+    // never formatted as a formal question set.
+    const rpgContract = contract.slice(
+      contract.indexOf('rpg:'),
       contract.indexOf('export const RESULT_IMAGE'),
     );
-
-    expect(futureWorldContract).not.toMatch(/(?:12|16) 道正式题/);
-    expect(futureWorldContract.match(/questionCount: '内容筹备中'/g)).toHaveLength(2);
-    expect(home).not.toMatch(/meta="(?:12|16) 题/);
-    expect(home).toContain('WORLDS.greek.questionCount');
-    expect(home).toContain('WORLDS.rpg.questionCount');
+    expect(rpgContract).toContain("questionCount: '内容筹备中'");
+    expect(rpgContract).not.toMatch(/(?:12|16) 道正式题/);
   });
 
   it('uses the existing inverse text token on the dark selected ChoiceButton owner', () => {

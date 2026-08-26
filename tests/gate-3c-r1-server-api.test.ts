@@ -1,4 +1,4 @@
-import { NextRequest } from '../apps/client/node_modules/next/server.js';
+import { NextRequest } from 'next/server';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   cookieSecurityOptions,

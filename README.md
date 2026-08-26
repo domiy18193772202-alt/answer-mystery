@@ -1911,25 +1911,33 @@ ANSWER_MYSTERY_GATE_3=READY_FOR_END_TO_END_REVIEW
 ANSWER_MYSTERY_GATE_4=READY_FOR_STUDIO_REVIEW
 ```
 
-## Gate 5 — Growth + Commerce Foundation
+## Gate 5 — Multi-World Runtime + Content MEGA
 
 交付：
 
-- 邀请
-- 积分
-- 归因
-- 合作推广
-- 佣金账本
-- 商品
-- 订单
-- Mock 支付
-- 会员
-- 风控基础
+- Generic Multi-World Runtime（任意已发布世界通用 Runner）
+- 六个世界：三国 + 山海经 + 西游 + 江湖 + 末日 + 希腊神话
+  - 6 worlds / 6 tests / 72 questions / 288 options / 72 characters
+- Immutable publication version pinning（Start 钉扎 V1，V2 发布后原 Attempt 保持 V1）
+- Offline 语义（阻止新 Start，已钉扎 Attempt 可完成，历史版本可读）
+- Multi-World Collection / My Mystery / Claim
+- Content Pack（Validate / Dry Run / Import / Re-import / Conflict / Export）
+- Studio Content Portfolio（六世界一览 + 10k 模拟 QA）
+- 新世界内容创作指南与版权自审
+
+文档：
+
+```text
+docs/gate-5-multi-world-runtime.md
+docs/content-pack-format.md
+docs/content-authoring-guidelines.md
+docs/runtime-version-pinning.md
+```
 
 状态：
 
 ```text
-ANSWER_MYSTERY_GATE_5=READY_FOR_GROWTH_REVIEW
+ANSWER_MYSTERY_GATE_5=READY_FOR_GATE_5_MULTI_WORLD_RUNTIME_CONTENT_MEGA_REVIEW
 ```
 
 ---

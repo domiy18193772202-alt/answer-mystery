@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import {
   RESULT_SNAPSHOT_SCHEMA_VERSION,
+  CloudIdentityContractError,
   CloudIdentityRepositoryError,
   type AnonymousIdentity,
   type Answer,
@@ -11,6 +12,7 @@ import {
   type TestAttempt,
   type User,
 } from '@answer-mystery/domain/cloud-identity';
+import { StudioRepositoryError } from '@answer-mystery/domain/studio-authoring';
 import {
   GLOBAL_DIMENSION_IDS,
   scoreAttempt,
@@ -18,12 +20,14 @@ import {
 } from '@answer-mystery/personality-engine';
 import { resultSnapshotV1Schema } from '@answer-mystery/schemas';
 import {
-  findPublishedThreeKingdomsCharacter,
-  findPublishedThreeKingdomsQuestion,
-  FORMAL_THREE_KINGDOMS_CONTENT,
-  orderCompletePublishedThreeKingdomsAnswers,
-  resolvePublishedThreeKingdomsV1,
-} from './three-kingdoms';
+  orderedCompleteRuntimeAnswers,
+  publicationBindingForAttempt,
+  resolveCurrentAttemptRuntime,
+  resolvePinnedAttemptRuntime,
+  runtimeQuestion,
+  type AttemptRuntimeDefinition,
+  type PublishedAttemptResolver,
+} from './attempt-runtime-definition';
 
 export type AnonymousAttemptIdKind =
   'anonymousIdentity' | 'testAttempt' | 'answer' | 'resultSnapshot';
@@ -39,6 +43,7 @@ export type AnonymousAttemptApplicationErrorCode =
   | 'INVALID_QUESTION'
   | 'INVALID_OPTION'
   | 'INCOMPLETE_ANSWERS'
+  | 'TEST_NOT_AVAILABLE'
   | 'PUBLISHED_VERSION_UNRESOLVABLE'
   | 'INVALID_ENGINE_RESULT'
   | 'PERSISTENCE_RETRYABLE'
@@ -60,10 +65,12 @@ export interface AnonymousAttemptServiceDependencies {
   readonly now: () => Instant;
   readonly anonymousIdentityExpiresAt: (createdAt: Instant) => Instant;
   readonly nextId: (kind: AnonymousAttemptIdKind) => string;
+  readonly publishedContent?: PublishedAttemptResolver;
 }
 
 export interface StartAnonymousAttemptCommand {
   readonly anonymousIdentityId: string;
+  readonly testSlug?: string;
 }
 
 export type AttemptPrincipal =
@@ -72,6 +79,7 @@ export type AttemptPrincipal =
 
 export interface StartAttemptCommand {
   readonly principal: AttemptPrincipal;
+  readonly testSlug?: string;
 }
 
 export interface SaveAnonymousAnswerCommand {
@@ -123,7 +131,7 @@ export interface AnonymousAttemptService {
   startAnonymousAttempt(command: StartAnonymousAttemptCommand): Promise<TestAttempt>;
   startOrResumeAnonymousAttempt(command: StartAnonymousAttemptCommand): Promise<TestAttempt>;
   findCurrentAnonymousAttempt(
-    command: Pick<StartAnonymousAttemptCommand, 'anonymousIdentityId'>,
+    command: StartAnonymousAttemptCommand,
   ): Promise<AnonymousAttemptWithAnswers | null>;
   saveAnonymousAnswer(command: SaveAnonymousAnswerCommand): Promise<Answer>;
   getAnonymousAttempt(command: GetAnonymousAttemptCommand): Promise<AnonymousAttemptWithAnswers>;
@@ -142,11 +150,38 @@ function applicationFailure(code: AnonymousAttemptApplicationErrorCode, message:
   throw new AnonymousAttemptApplicationError(code, message);
 }
 
+async function retryCurrentPublicationRace<T>(
+  enabled: boolean,
+  operation: () => Promise<T>,
+): Promise<T> {
+  try {
+    return await operation();
+  } catch (error) {
+    if (
+      !enabled ||
+      !(error instanceof AnonymousAttemptApplicationError) ||
+      error.code !== 'TEST_NOT_AVAILABLE'
+    ) {
+      throw error;
+    }
+    // A publication may have advanced after the current tuple was resolved but before the
+    // database binding guard ran. One fresh transaction adopts the new current tuple; a truly
+    // offline test deterministically fails again without weakening the guard.
+    return operation();
+  }
+}
+
 async function repositoryOperation<T>(operation: () => Promise<T>): Promise<T> {
   try {
     return await operation();
   } catch (error) {
     if (error instanceof AnonymousAttemptApplicationError) throw error;
+    if (error instanceof CloudIdentityContractError && error.code === 'PUBLICATION_NOT_CURRENT') {
+      return applicationFailure(
+        'TEST_NOT_AVAILABLE',
+        'The requested test is no longer available for a new Attempt',
+      );
+    }
     if (error instanceof CloudIdentityRepositoryError) {
       return applicationFailure(
         error.retryable ? 'PERSISTENCE_RETRYABLE' : 'PERSISTENCE_UNAVAILABLE',
@@ -160,13 +195,46 @@ async function repositoryOperation<T>(operation: () => Promise<T>): Promise<T> {
   }
 }
 
-function resolvePublishedVersion(attempt: TestAttempt) {
-  const publication = resolvePublishedThreeKingdomsV1(attempt);
+async function publishedOperation<T>(operation: () => Promise<T>): Promise<T> {
+  try {
+    return await operation();
+  } catch (error) {
+    if (error instanceof AnonymousAttemptApplicationError) throw error;
+    if (error instanceof StudioRepositoryError) {
+      return applicationFailure(
+        'PERSISTENCE_UNAVAILABLE',
+        'Published content is temporarily unavailable',
+      );
+    }
+    throw error;
+  }
+}
+
+async function resolvePublishedVersion(
+  attempt: TestAttempt,
+  resolver?: PublishedAttemptResolver,
+): Promise<AttemptRuntimeDefinition> {
+  const publication = await publishedOperation(() =>
+    resolvePinnedAttemptRuntime(attempt, resolver),
+  );
   if (!publication) {
     applicationFailure(
       'PUBLISHED_VERSION_UNRESOLVABLE',
-      'The attempt does not resolve to the published Three Kingdoms V1 artifacts',
+      'The attempt does not resolve to its pinned immutable publication tuple',
     );
+  }
+  return publication;
+}
+
+async function resolveCurrentPublishedVersion(
+  testSlug: string,
+  resolver?: PublishedAttemptResolver,
+): Promise<AttemptRuntimeDefinition> {
+  const publication = await publishedOperation(() =>
+    resolveCurrentAttemptRuntime(testSlug, resolver),
+  );
+  if (!publication) {
+    applicationFailure('TEST_NOT_AVAILABLE', 'The requested test is not currently available');
   }
   return publication;
 }
@@ -183,14 +251,17 @@ function mapResultSnapshot(
   attempt: TestAttempt,
   answers: readonly Answer[],
   score: ScoreResult,
+  definition: AttemptRuntimeDefinition,
   snapshotId: string,
   createdAt: Instant,
 ): ResultSnapshot {
-  const character = findPublishedThreeKingdomsCharacter(score.finalCharacterId);
+  const character = definition.identities.find(
+    (candidate) => candidate.id === score.finalCharacterId,
+  );
   if (!character || score.topMatches[0]?.characterId !== score.finalCharacterId) {
     return applicationFailure(
       'INVALID_ENGINE_RESULT',
-      'Engine result did not resolve to published Three Kingdoms result content',
+      'Engine result did not resolve to the pinned published result content',
     );
   }
 
@@ -267,11 +338,26 @@ function mapResultSnapshot(
     resultContentSnapshot: {
       schemaVersion: RESULT_SNAPSHOT_SCHEMA_VERSION,
       locale: attempt.locale,
-      characterId: character.characterId,
+      characterId: character.id,
       displayName: character.displayName,
-      fourKeywords: character.basicResult.fourKeywords,
-      oneLineResult: character.basicResult.oneLineResult,
-      threeReasons: character.basicResult.threeReasons,
+      fourKeywords: character.fourKeywords,
+      oneLineResult: character.oneLineResult,
+      threeReasons: character.threeReasons,
+      ...(definition.publicationId
+        ? {
+            worldId: definition.world.id,
+            worldSlug: definition.world.slug,
+            worldName: definition.world.name,
+            testId: definition.test.id,
+            testSlug: definition.test.slug,
+            testName: definition.test.name,
+            publicationId: definition.publicationId,
+            publicationVersion: definition.publicationVersion,
+            characterTitle: character.shortTitle,
+            shareLine: character.shareLine,
+            portraitAsset: character.portraitAsset,
+          }
+        : {}),
     },
     supersedesResultSnapshotId: null,
     createdAt,
@@ -318,8 +404,8 @@ export function createAnonymousAttemptService(
   async function createAttempt(
     repositories: CloudIdentityRepositories,
     principal: AttemptPrincipal,
+    definition: AttemptRuntimeDefinition,
   ): Promise<TestAttempt> {
-    const versions = FORMAL_THREE_KINGDOMS_CONTENT.versions;
     const ownership =
       principal.kind === 'anonymous'
         ? {
@@ -332,22 +418,29 @@ export function createAnonymousAttemptService(
             userId: principal.userId,
             originAnonymousIdentityId: null,
           };
-    return repositoryOperation(() =>
+    const startedAt = dependencies.now();
+    const attemptId = dependencies.nextId('testAttempt');
+    const attempt = await repositoryOperation(() =>
       repositories.testAttempts.create({
-        id: dependencies.nextId('testAttempt'),
-        worldId: versions.worldId,
-        testId: versions.testId,
-        testVersion: versions.testVersion,
-        modelVersion: versions.modelVersion,
-        resultTemplateVersion: versions.resultTemplateVersion,
+        id: attemptId,
+        worldId: definition.world.id,
+        testId: definition.test.id,
+        testVersion: definition.testVersionId,
+        modelVersion: definition.modelVersionId,
+        resultTemplateVersion: definition.resultTemplateVersionId,
         ...ownership,
         ownershipClaimId: null,
         status: 'in_progress',
-        locale: 'zh-CN',
-        startedAt: dependencies.now(),
+        locale: definition.test.locale,
+        startedAt,
         completedAt: null,
       }),
     );
+    const binding = publicationBindingForAttempt(definition, attemptId, startedAt);
+    if (binding) {
+      await repositoryOperation(() => repositories.attemptPublicationBindings.create(binding));
+    }
+    return attempt;
   }
 
   async function requireOwnedAttempt(
@@ -408,17 +501,40 @@ export function createAnonymousAttemptService(
     attempts: readonly TestAttempt[],
     preferInProgress: boolean,
   ): TestAttempt | undefined {
-    return [...attempts]
-      .filter((attempt) => resolvePublishedThreeKingdomsV1(attempt) !== undefined)
-      .sort((left, right) => {
-        if (preferInProgress) {
-          if (left.status === 'in_progress' && right.status !== 'in_progress') return -1;
-          if (right.status === 'in_progress' && left.status !== 'in_progress') return 1;
-        }
-        return left.startedAt === right.startedAt
-          ? right.id.localeCompare(left.id)
-          : right.startedAt.localeCompare(left.startedAt);
-      })[0];
+    return [...attempts].sort((left, right) => {
+      if (preferInProgress) {
+        if (left.status === 'in_progress' && right.status !== 'in_progress') return -1;
+        if (right.status === 'in_progress' && left.status !== 'in_progress') return 1;
+      }
+      return left.startedAt === right.startedAt
+        ? right.id.localeCompare(left.id)
+        : right.startedAt.localeCompare(left.startedAt);
+    })[0];
+  }
+
+  async function attemptsForSlug(
+    attempts: readonly TestAttempt[],
+    testSlug: string,
+  ): Promise<readonly TestAttempt[]> {
+    const resolved = await Promise.all(
+      attempts.map(async (attempt) => ({
+        attempt,
+        definition: await resolvePublishedVersion(attempt, dependencies.publishedContent).catch(
+          (error: unknown) => {
+            if (
+              error instanceof AnonymousAttemptApplicationError &&
+              error.code === 'PUBLISHED_VERSION_UNRESOLVABLE'
+            ) {
+              return undefined;
+            }
+            throw error;
+          },
+        ),
+      })),
+    );
+    return resolved
+      .filter((entry) => entry.definition?.test.slug === testSlug)
+      .map((entry) => entry.attempt);
   }
 
   async function readAnswers(
@@ -432,14 +548,15 @@ export function createAnonymousAttemptService(
     repositories: CloudIdentityRepositories,
     attempt: TestAttempt,
   ): Promise<CompleteAnonymousAttemptResult> {
-    const [answers, snapshots] = await Promise.all([
+    const [answers, snapshots, definition] = await Promise.all([
       readAnswers(repositories, attempt.id),
       repositoryOperation(() => repositories.resultSnapshots.findByAttemptId(attempt.id)),
+      resolvePublishedVersion(attempt, dependencies.publishedContent),
     ]);
     const canonicalSnapshot = snapshots.find(
       (snapshot) => snapshot.supersedesResultSnapshotId === null,
     );
-    const orderedAnswers = orderCompletePublishedThreeKingdomsAnswers(answers);
+    const orderedAnswers = orderedCompleteRuntimeAnswers(definition, answers);
     if (!canonicalSnapshot || !orderedAnswers) {
       applicationFailure(
         'REPOSITORY_INVARIANT_FAILURE',
@@ -457,22 +574,35 @@ export function createAnonymousAttemptService(
   async function startOrResumeWithin(
     repositories: CloudIdentityRepositories,
     principal: AttemptPrincipal,
+    testSlug: string,
   ): Promise<TestAttempt> {
     await requireActivePrincipal(repositories, principal, true);
-    const attempts = await findOwnedAttempts(repositories, principal, true);
+    const attempts = await attemptsForSlug(
+      await findOwnedAttempts(repositories, principal, true),
+      testSlug,
+    );
     const inProgress = newestAttempt(
       attempts.filter((attempt) => attempt.status === 'in_progress'),
       false,
     );
-    return inProgress ?? createAttempt(repositories, principal);
+    if (inProgress) return inProgress;
+    const definition = await resolveCurrentPublishedVersion(
+      testSlug,
+      dependencies.publishedContent,
+    );
+    return createAttempt(repositories, principal, definition);
   }
 
   async function findCurrentWithin(
     repositories: CloudIdentityRepositories,
     principal: AttemptPrincipal,
+    testSlug: string,
   ): Promise<AnonymousAttemptWithAnswers | null> {
     await requireActivePrincipal(repositories, principal);
-    const current = newestAttempt(await findOwnedAttempts(repositories, principal), true);
+    const current = newestAttempt(
+      await attemptsForSlug(await findOwnedAttempts(repositories, principal), testSlug),
+      true,
+    );
     if (!current) return null;
     return { attempt: current, answers: await readAnswers(repositories, current.id) };
   }
@@ -490,13 +620,13 @@ export function createAnonymousAttemptService(
     if (attempt.status !== 'in_progress') {
       applicationFailure('ATTEMPT_NOT_IN_PROGRESS', 'Attempt is not open for answer changes');
     }
-    resolvePublishedVersion(attempt);
+    const definition = await resolvePublishedVersion(attempt, dependencies.publishedContent);
 
-    const question = findPublishedThreeKingdomsQuestion(command.questionId);
+    const question = runtimeQuestion(definition, command.questionId);
     if (!question) {
       applicationFailure('INVALID_QUESTION', 'Question is not part of the pinned published test');
     }
-    if (!question.options.some((option) => option.optionId === command.optionId)) {
+    if (!question.options.some((option) => option.id === command.optionId)) {
       applicationFailure('INVALID_OPTION', 'Option is not valid for the supplied question');
     }
 
@@ -529,7 +659,7 @@ export function createAnonymousAttemptService(
     command: GetAttemptCommand,
   ): Promise<AnonymousAttemptWithAnswers> {
     const attempt = await requireOwnedAttempt(repositories, command.principal, command.attemptId);
-    resolvePublishedVersion(attempt);
+    await resolvePublishedVersion(attempt, dependencies.publishedContent);
     return { attempt, answers: await readAnswers(repositories, attempt.id) };
   }
 
@@ -543,7 +673,7 @@ export function createAnonymousAttemptService(
       command.attemptId,
       true,
     );
-    const publication = resolvePublishedVersion(attempt);
+    const publication = await resolvePublishedVersion(attempt, dependencies.publishedContent);
     if (attempt.status === 'completed') {
       return completedResult(repositories, attempt);
     }
@@ -553,15 +683,15 @@ export function createAnonymousAttemptService(
 
     const answers = await readAnswers(repositories, attempt.id);
     for (const answer of answers) {
-      const question = findPublishedThreeKingdomsQuestion(answer.questionId);
+      const question = runtimeQuestion(publication, answer.questionId);
       if (!question) {
         applicationFailure('INVALID_QUESTION', 'Stored answer has an invalid question');
       }
-      if (!question.options.some((option) => option.optionId === answer.optionId)) {
+      if (!question.options.some((option) => option.id === answer.optionId)) {
         applicationFailure('INVALID_OPTION', 'Stored answer has an invalid option');
       }
     }
-    const orderedAnswers = orderCompletePublishedThreeKingdomsAnswers(answers);
+    const orderedAnswers = orderedCompleteRuntimeAnswers(publication, answers);
     if (!orderedAnswers) {
       applicationFailure('INCOMPLETE_ANSWERS', 'All required questions must be answered once');
     }
@@ -580,6 +710,7 @@ export function createAnonymousAttemptService(
         attempt,
         orderedAnswers,
         score,
+        publication,
         dependencies.nextId('resultSnapshot'),
         completedAt,
       );
@@ -628,25 +759,37 @@ export function createAnonymousAttemptService(
           anonymousIdentityId: command.anonymousIdentityId,
         };
         await requireActivePrincipal(repositories, principal, true);
-        return createAttempt(repositories, principal);
+        const definition = await resolveCurrentPublishedVersion(
+          command.testSlug ?? 'three-kingdoms',
+          dependencies.publishedContent,
+        );
+        return createAttempt(repositories, principal, definition);
       });
     },
 
     async startOrResumeAnonymousAttempt(command) {
       return dependencies.unitOfWork.run((repositories) =>
-        startOrResumeWithin(repositories, {
-          kind: 'anonymous',
-          anonymousIdentityId: command.anonymousIdentityId,
-        }),
+        startOrResumeWithin(
+          repositories,
+          {
+            kind: 'anonymous',
+            anonymousIdentityId: command.anonymousIdentityId,
+          },
+          command.testSlug ?? 'three-kingdoms',
+        ),
       );
     },
 
     async findCurrentAnonymousAttempt(command) {
       return dependencies.unitOfWork.run((repositories) =>
-        findCurrentWithin(repositories, {
-          kind: 'anonymous',
-          anonymousIdentityId: command.anonymousIdentityId,
-        }),
+        findCurrentWithin(
+          repositories,
+          {
+            kind: 'anonymous',
+            anonymousIdentityId: command.anonymousIdentityId,
+          },
+          command.testSlug ?? 'three-kingdoms',
+        ),
       );
     },
 
@@ -687,33 +830,46 @@ export function createAnonymousAttemptService(
     },
 
     async startOrResumeAttempt(command) {
-      return dependencies.unitOfWork.run((repositories) =>
-        startOrResumeWithin(repositories, command.principal),
+      return retryCurrentPublicationRace(Boolean(dependencies.publishedContent), () =>
+        dependencies.unitOfWork.run((repositories) =>
+          startOrResumeWithin(
+            repositories,
+            command.principal,
+            command.testSlug ?? 'three-kingdoms',
+          ),
+        ),
       );
     },
 
     async startAttempt(command) {
-      return dependencies.unitOfWork.run(async (repositories) => {
-        await requireActivePrincipal(repositories, command.principal, true);
-        const active = newestAttempt(
-          (await findOwnedAttempts(repositories, command.principal, true)).filter(
-            (attempt) => attempt.status === 'in_progress',
-          ),
-          false,
-        );
-        if (active) {
-          applicationFailure(
-            'ATTEMPT_NOT_IN_PROGRESS',
-            'Finish the active attempt before starting a retake',
+      return retryCurrentPublicationRace(Boolean(dependencies.publishedContent), () =>
+        dependencies.unitOfWork.run(async (repositories) => {
+          await requireActivePrincipal(repositories, command.principal, true);
+          const definition = await resolveCurrentPublishedVersion(
+            command.testSlug ?? 'three-kingdoms',
+            dependencies.publishedContent,
           );
-        }
-        return createAttempt(repositories, command.principal);
-      });
+          const active = newestAttempt(
+            (await findOwnedAttempts(repositories, command.principal, true)).filter(
+              (attempt) =>
+                attempt.status === 'in_progress' && attempt.testId === definition.test.id,
+            ),
+            false,
+          );
+          if (active) {
+            applicationFailure(
+              'ATTEMPT_NOT_IN_PROGRESS',
+              'Finish the active attempt before starting a retake',
+            );
+          }
+          return createAttempt(repositories, command.principal, definition);
+        }),
+      );
     },
 
     async findCurrentAttempt(command) {
       return dependencies.unitOfWork.run((repositories) =>
-        findCurrentWithin(repositories, command.principal),
+        findCurrentWithin(repositories, command.principal, command.testSlug ?? 'three-kingdoms'),
       );
     },
 

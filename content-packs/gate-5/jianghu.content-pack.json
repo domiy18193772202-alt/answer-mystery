@@ -1,0 +1,3822 @@
+{
+  "packSchemaVersion": 1,
+  "packId": "gate5.jianghu.content",
+  "packRevision": 1,
+  "provenance": {
+    "source": "Gate 5 original editorial content",
+    "createdAt": "2026-08-24T12:00:00.000Z",
+    "rights": "Original project-authored copy; classical public-domain references only where named",
+    "authoringNote": "Deterministically generated transport IDs, hashes and calibrated vectors wrap manually authored questions and result identities."
+  },
+  "assetProvenance": {
+    "strategy": "Typography, local theme tokens and CSS atmosphere; no external media",
+    "references": []
+  },
+  "world": {
+    "id": "world.jianghu",
+    "slug": "jianghu",
+    "name": "江湖秘境",
+    "shortDescription": "进入一座完全原创的江湖，看看你会成为什么样的行路人。",
+    "longDescription": "这是一个原创江湖人格世界，不使用现代武侠作品的角色、门派或剧情。十二个情境围绕承诺、手艺、名声、选择与人情展开，每种身份都有值得被看见的力量与张力。",
+    "themeKey": "jianghu-night-tea",
+    "sortOrder": 40,
+    "status": "draft",
+    "coverAsset": null,
+    "heroAsset": null
+  },
+  "test": {
+    "id": "test.jianghu.main",
+    "worldId": "world.jianghu",
+    "slug": "jianghu-role",
+    "name": "若入江湖，你会成为什么人？",
+    "subtitle": "十二次人情与道路的选择，写下你的江湖位置。",
+    "description": "面对雨夜托付、旧约新局与一城烟火，你会如何行动？结果只是一种趣味角色气质映射，不判断高下，也不是心理测评。",
+    "testType": "mainline",
+    "status": "draft",
+    "estimatedMinutes": 6,
+    "coverAsset": null,
+    "heroAsset": null,
+    "locale": "zh-CN",
+    "algorithmVersion": "answer-mystery-weighted-rms-v1"
+  },
+  "globalDimensions": [
+    {
+      "id": "socialEnergy",
+      "label": "社交能量",
+      "lowLabel": "内敛",
+      "highLabel": "外放",
+      "sortOrder": 0,
+      "readOnly": true
+    },
+    {
+      "id": "exploration",
+      "label": "探索倾向",
+      "lowLabel": "守成",
+      "highLabel": "探索",
+      "sortOrder": 1,
+      "readOnly": true
+    },
+    {
+      "id": "decisionWarmth",
+      "label": "决策温度",
+      "lowLabel": "理性",
+      "highLabel": "温情",
+      "sortOrder": 2,
+      "readOnly": true
+    },
+    {
+      "id": "structure",
+      "label": "结构偏好",
+      "lowLabel": "灵活",
+      "highLabel": "秩序",
+      "sortOrder": 3,
+      "readOnly": true
+    },
+    {
+      "id": "risk",
+      "label": "风险偏好",
+      "lowLabel": "审慎",
+      "highLabel": "冒险",
+      "sortOrder": 4,
+      "readOnly": true
+    },
+    {
+      "id": "dominance",
+      "label": "主导倾向",
+      "lowLabel": "协同",
+      "highLabel": "主导",
+      "sortOrder": 5,
+      "readOnly": true
+    },
+    {
+      "id": "principle",
+      "label": "原则强度",
+      "lowLabel": "变通",
+      "highLabel": "守则",
+      "sortOrder": 6,
+      "readOnly": true
+    },
+    {
+      "id": "stress",
+      "label": "压力稳定",
+      "lowLabel": "易受扰动",
+      "highLabel": "稳定",
+      "sortOrder": 7,
+      "readOnly": true
+    }
+  ],
+  "localDimensions": [
+    {
+      "id": "dimension.jianghu.renownSeclusion",
+      "testId": "test.jianghu.main",
+      "stableKey": "renownSeclusion",
+      "label": "名望 ↔ 隐逸",
+      "lowLabel": "隐逸",
+      "highLabel": "名望",
+      "modelWeight": 1.1,
+      "sortOrder": 8
+    },
+    {
+      "id": "dimension.jianghu.craftInfluence",
+      "testId": "test.jianghu.main",
+      "stableKey": "craftInfluence",
+      "label": "手艺 ↔ 影响",
+      "lowLabel": "手艺",
+      "highLabel": "影响",
+      "modelWeight": 1.1,
+      "sortOrder": 9
+    }
+  ],
+  "dimensionWeights": [
+    {
+      "dimensionId": "socialEnergy",
+      "weight": 1
+    },
+    {
+      "dimensionId": "exploration",
+      "weight": 1
+    },
+    {
+      "dimensionId": "decisionWarmth",
+      "weight": 1.05
+    },
+    {
+      "dimensionId": "structure",
+      "weight": 1.05
+    },
+    {
+      "dimensionId": "risk",
+      "weight": 1
+    },
+    {
+      "dimensionId": "dominance",
+      "weight": 0.95
+    },
+    {
+      "dimensionId": "principle",
+      "weight": 1.05
+    },
+    {
+      "dimensionId": "stress",
+      "weight": 1
+    },
+    {
+      "dimensionId": "dimension.jianghu.renownSeclusion",
+      "weight": 1.1
+    },
+    {
+      "dimensionId": "dimension.jianghu.craftInfluence",
+      "weight": 1.1
+    }
+  ],
+  "questions": [
+    {
+      "id": "question.jianghu.01",
+      "testId": "test.jianghu.main",
+      "stableKey": "q-01",
+      "sortOrder": 0,
+      "type": "single-choice",
+      "prompt": "你会怎样接下这件事？",
+      "context": "雨夜客栈将要打烊，一名浑身湿透的陌生人请求代存一只上锁木匣。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1,
+      "options": [
+        {
+          "id": "option.jianghu.01.a",
+          "questionId": "question.jianghu.01",
+          "stableKey": "q-01-a",
+          "sortOrder": 0,
+          "label": "问清保管期限与取匣凭据，立下双方都能遵守的字据。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.01.a",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.01.a",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.01.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.01.a",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.01.a",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.01.a",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.01.a",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.01.a",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.01.a",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.01.a",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.01.b",
+          "questionId": "question.jianghu.01",
+          "stableKey": "q-01-b",
+          "sortOrder": 1,
+          "label": "先让他烤火换衣，再决定木匣是否能留下。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.01.b",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.01.b",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.01.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.01.b",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.01.b",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.01.b",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.01.b",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.01.b",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.01.b",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.01.b",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.01.c",
+          "questionId": "question.jianghu.01",
+          "stableKey": "q-01-c",
+          "sortOrder": 2,
+          "label": "拒绝代存，但替他联系城中可靠的寄物铺。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.01.c",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.01.c",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.01.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.01.c",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.01.c",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.01.c",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.01.c",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.01.c",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.01.c",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.01.c",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.01.d",
+          "questionId": "question.jianghu.01",
+          "stableKey": "q-01-d",
+          "sortOrder": 3,
+          "label": "暂存一夜，同时把木匣放在双方都看得见的位置。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.01.d",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.01.d",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.01.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.01.d",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.01.d",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.01.d",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.01.d",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.01.d",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.01.d",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.01.d",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.jianghu.02",
+      "testId": "test.jianghu.main",
+      "stableKey": "q-02",
+      "sortOrder": 1,
+      "type": "single-choice",
+      "prompt": "你会如何介入？",
+      "context": "两家门派因一口公共水井争执，双方都请你证明自己更有理。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.05,
+      "options": [
+        {
+          "id": "option.jianghu.02.a",
+          "questionId": "question.jianghu.02",
+          "stableKey": "q-02-a",
+          "sortOrder": 0,
+          "label": "查旧契与用水记录，把争议拆成可核实的部分。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.02.a",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.02.a",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.02.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.02.a",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.02.a",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.02.a",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.02.a",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.02.a",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.02.a",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.02.a",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.02.b",
+          "questionId": "question.jianghu.02",
+          "stableKey": "q-02-b",
+          "sortOrder": 1,
+          "label": "先请两边各派一人共同修井，再谈长期分配。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.02.b",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.02.b",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.02.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.02.b",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.02.b",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.02.b",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.02.b",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.02.b",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.02.b",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.02.b",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.02.c",
+          "questionId": "question.jianghu.02",
+          "stableKey": "q-02-c",
+          "sortOrder": 2,
+          "label": "召集附近住户，让真正受影响的人一起定规则。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.02.c",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.02.c",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.02.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.02.c",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.02.c",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.02.c",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.02.c",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.02.c",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.02.c",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.02.c",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.02.d",
+          "questionId": "question.jianghu.02",
+          "stableKey": "q-02-d",
+          "sortOrder": 3,
+          "label": "提出旱季轮值方案，先让明天有水可用。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.02.d",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.02.d",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.02.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.02.d",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.02.d",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.02.d",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.02.d",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.02.d",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.02.d",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.02.d",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.jianghu.03",
+      "testId": "test.jianghu.main",
+      "stableKey": "q-03",
+      "sortOrder": 2,
+      "type": "single-choice",
+      "prompt": "你更可能怎么处理？",
+      "context": "你发现一位年轻侠客用夸大的战绩换来众人追随，但他确实在做好事。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.1,
+      "options": [
+        {
+          "id": "option.jianghu.03.a",
+          "questionId": "question.jianghu.03",
+          "stableKey": "q-03-a",
+          "sortOrder": 0,
+          "label": "私下指出夸大之处，给他主动纠正的机会。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.03.a",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.03.a",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.03.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.03.a",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.03.a",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.03.a",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.03.a",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.03.a",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.03.a",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.03.a",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.03.b",
+          "questionId": "question.jianghu.03",
+          "stableKey": "q-03-b",
+          "sortOrder": 1,
+          "label": "公开澄清事实，名声不能建立在虚假之上。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.03.b",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.03.b",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.03.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.03.b",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.03.b",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.03.b",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.03.b",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.03.b",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.03.b",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.03.b",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.03.c",
+          "questionId": "question.jianghu.03",
+          "stableKey": "q-03-c",
+          "sortOrder": 2,
+          "label": "观察他能否持续兑现善举，再决定是否介入。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.03.c",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.03.c",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.03.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.03.c",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.03.c",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.03.c",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.03.c",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.03.c",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.03.c",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.03.c",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.03.d",
+          "questionId": "question.jianghu.03",
+          "stableKey": "q-03-d",
+          "sortOrder": 3,
+          "label": "提醒追随者看行动而非传闻，不把焦点只放在他身上。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.03.d",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.03.d",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.03.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.03.d",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.03.d",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.03.d",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.03.d",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.03.d",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.03.d",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.03.d",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.jianghu.04",
+      "testId": "test.jianghu.main",
+      "stableKey": "q-04",
+      "sortOrder": 3,
+      "type": "single-choice",
+      "prompt": "你会怎样回应？",
+      "context": "护送队要穿过一段险路，雇主希望加快速度，却不愿透露箱中货物。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.15,
+      "options": [
+        {
+          "id": "option.jianghu.04.a",
+          "questionId": "question.jianghu.04",
+          "stableKey": "q-04-a",
+          "sortOrder": 0,
+          "label": "要求说明会影响风险判断的部分，否则按普通速度行进。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.04.a",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.04.a",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.04.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.04.a",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.04.a",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.04.a",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.04.a",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.04.a",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.04.a",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.04.a",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.04.b",
+          "questionId": "question.jianghu.04",
+          "stableKey": "q-04-b",
+          "sortOrder": 1,
+          "label": "重新核对酬劳、路线和退出条件，再决定是否加速。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.04.b",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.04.b",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.04.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.04.b",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.04.b",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.04.b",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.04.b",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.04.b",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.04.b",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.04.b",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.04.c",
+          "questionId": "question.jianghu.04",
+          "stableKey": "q-04-c",
+          "sortOrder": 2,
+          "label": "保持原计划，把不透明本身视作需要防范的风险。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.04.c",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.04.c",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.04.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.04.c",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.04.c",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.04.c",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.04.c",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.04.c",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.04.c",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.04.c",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.04.d",
+          "questionId": "question.jianghu.04",
+          "stableKey": "q-04-d",
+          "sortOrder": 3,
+          "label": "派人先探路，同时给雇主最后一次坦诚说明的机会。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.04.d",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.04.d",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.04.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.04.d",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.04.d",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.04.d",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.04.d",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.04.d",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.04.d",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.04.d",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.jianghu.05",
+      "testId": "test.jianghu.main",
+      "stableKey": "q-05",
+      "sortOrder": 4,
+      "type": "single-choice",
+      "prompt": "你会推动哪种做法？",
+      "context": "一位老医者留下半本药方，城里有人急着照方大量配药。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1,
+      "options": [
+        {
+          "id": "option.jianghu.05.a",
+          "questionId": "question.jianghu.05",
+          "stableKey": "q-05-a",
+          "sortOrder": 0,
+          "label": "先做小量验证并记录反应，不让残缺知识直接扩散。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.05.a",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.05.a",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.05.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.05.a",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.05.a",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.05.a",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.05.a",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.05.a",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.05.a",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.05.a",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.05.b",
+          "questionId": "question.jianghu.05",
+          "stableKey": "q-05-b",
+          "sortOrder": 1,
+          "label": "寻找老医者曾经救治的人，补全用法与禁忌。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.05.b",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.05.b",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.05.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.05.b",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.05.b",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.05.b",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.05.b",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.05.b",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.05.b",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.05.b",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.05.c",
+          "questionId": "question.jianghu.05",
+          "stableKey": "q-05-c",
+          "sortOrder": 2,
+          "label": "只整理确定无误的部分，其余明确标为未知。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.05.c",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.05.c",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.05.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.05.c",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.05.c",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.05.c",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.05.c",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.05.c",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.05.c",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.05.c",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.05.d",
+          "questionId": "question.jianghu.05",
+          "stableKey": "q-05-d",
+          "sortOrder": 3,
+          "label": "召集多位医者共同审阅，让判断不依赖一个人。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.05.d",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.05.d",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.05.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.05.d",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.05.d",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.05.d",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.05.d",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.05.d",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.05.d",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.05.d",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.jianghu.06",
+      "testId": "test.jianghu.main",
+      "stableKey": "q-06",
+      "sortOrder": 5,
+      "type": "single-choice",
+      "prompt": "你会如何选择？",
+      "context": "一场比武可以迅速带来名声，但规则偏向你最擅长的兵器。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.05,
+      "options": [
+        {
+          "id": "option.jianghu.06.a",
+          "questionId": "question.jianghu.06",
+          "stableKey": "q-06-a",
+          "sortOrder": 0,
+          "label": "照规则参加，把机会视作长期磨练的一次检验。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.06.a",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.06.a",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.06.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.06.a",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.06.a",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.06.a",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.06.a",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.06.a",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.06.a",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.06.a",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.06.b",
+          "questionId": "question.jianghu.06",
+          "stableKey": "q-06-b",
+          "sortOrder": 1,
+          "label": "建议增加另一轮项目，让胜负更能服众。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.06.b",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.06.b",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.06.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.06.b",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.06.b",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.06.b",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.06.b",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.06.b",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.06.b",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.06.b",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.06.c",
+          "questionId": "question.jianghu.06",
+          "stableKey": "q-06-c",
+          "sortOrder": 2,
+          "label": "不参加，把时间留给真正想完成的事情。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.06.c",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.06.c",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.06.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.06.c",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.06.c",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.06.c",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.06.c",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.06.c",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.06.c",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.06.c",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.06.d",
+          "questionId": "question.jianghu.06",
+          "stableKey": "q-06-d",
+          "sortOrder": 3,
+          "label": "参加但公开说明优势，不让观众误把结果当全部实力。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.06.d",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.06.d",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.06.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.06.d",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.06.d",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.06.d",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.06.d",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.06.d",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.06.d",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.06.d",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.jianghu.07",
+      "testId": "test.jianghu.main",
+      "stableKey": "q-07",
+      "sortOrder": 6,
+      "type": "single-choice",
+      "prompt": "你会怎么做？",
+      "context": "城中粮价上涨，掌柜们各自囤货，一名同行请你加入共同抬价。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.1,
+      "options": [
+        {
+          "id": "option.jianghu.07.a",
+          "questionId": "question.jianghu.07",
+          "stableKey": "q-07-a",
+          "sortOrder": 0,
+          "label": "拒绝合谋，并公开自己的存量与合理售价。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.07.a",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.07.a",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.07.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.07.a",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.07.a",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.07.a",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.07.a",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.07.a",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.07.a",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.07.a",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.07.b",
+          "questionId": "question.jianghu.07",
+          "stableKey": "q-07-b",
+          "sortOrder": 1,
+          "label": "先算清运输与损耗，提出能维持经营的价格上限。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.07.b",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.07.b",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.07.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.07.b",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.07.b",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.07.b",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.07.b",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.07.b",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.07.b",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.07.b",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.07.c",
+          "questionId": "question.jianghu.07",
+          "stableKey": "q-07-c",
+          "sortOrder": 2,
+          "label": "联合小店共享进货渠道，用规模降低成本。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.07.c",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.07.c",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.07.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.07.c",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.07.c",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.07.c",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.07.c",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.07.c",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.07.c",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.07.c",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.07.d",
+          "questionId": "question.jianghu.07",
+          "stableKey": "q-07-d",
+          "sortOrder": 3,
+          "label": "保留部分平价粮给急需者，其余按市场正常出售。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.07.d",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.07.d",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.07.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.07.d",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.07.d",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.07.d",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.07.d",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.07.d",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.07.d",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.07.d",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.jianghu.08",
+      "testId": "test.jianghu.main",
+      "stableKey": "q-08",
+      "sortOrder": 7,
+      "type": "single-choice",
+      "prompt": "你会怎样行动？",
+      "context": "你收到一封旧友求援信，但信中地点与你掌握的线索互相矛盾。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.15,
+      "options": [
+        {
+          "id": "option.jianghu.08.a",
+          "questionId": "question.jianghu.08",
+          "stableKey": "q-08-a",
+          "sortOrder": 0,
+          "label": "核对笔迹、暗号与送信路线，再决定去向。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.08.a",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.08.a",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.08.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.08.a",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.08.a",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.08.a",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.08.a",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.08.a",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.08.a",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.08.a",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.08.b",
+          "questionId": "question.jianghu.08",
+          "stableKey": "q-08-b",
+          "sortOrder": 1,
+          "label": "立即动身，同时请可靠的人追查另一条线索。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.08.b",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.08.b",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.08.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.08.b",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.08.b",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.08.b",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.08.b",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.08.b",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.08.b",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.08.b",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.08.c",
+          "questionId": "question.jianghu.08",
+          "stableKey": "q-08-c",
+          "sortOrder": 2,
+          "label": "先联系共同朋友，确认旧友最近的处境。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.08.c",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.08.c",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.08.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.08.c",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.08.c",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.08.c",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.08.c",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.08.c",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.08.c",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.08.c",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.08.d",
+          "questionId": "question.jianghu.08",
+          "stableKey": "q-08-d",
+          "sortOrder": 3,
+          "label": "按信中地点设观察点，不贸然暴露自己。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.08.d",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.08.d",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.08.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.08.d",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.08.d",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.08.d",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.08.d",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.08.d",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.08.d",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.08.d",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.jianghu.09",
+      "testId": "test.jianghu.main",
+      "stableKey": "q-09",
+      "sortOrder": 8,
+      "type": "single-choice",
+      "prompt": "你会如何看待？",
+      "context": "你打造的一件器物被买家用于炫耀身份，而非原本的实用目的。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1,
+      "options": [
+        {
+          "id": "option.jianghu.09.a",
+          "questionId": "question.jianghu.09",
+          "stableKey": "q-09-a",
+          "sortOrder": 0,
+          "label": "只要使用合法且不伤人，交付后由买家决定。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.09.a",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.09.a",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.09.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.09.a",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.09.a",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.09.a",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.09.a",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.09.a",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.09.a",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.09.a",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.09.b",
+          "questionId": "question.jianghu.09",
+          "stableKey": "q-09-b",
+          "sortOrder": 1,
+          "label": "在下一件作品里更明确地表达设计初衷。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.09.b",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.09.b",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.09.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.09.b",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.09.b",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.09.b",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.09.b",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.09.b",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.09.b",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.09.b",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.09.c",
+          "questionId": "question.jianghu.09",
+          "stableKey": "q-09-c",
+          "sortOrder": 2,
+          "label": "与买家交流，了解器物为何获得了新的意义。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.09.c",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.09.c",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.09.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.09.c",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.09.c",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.09.c",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.09.c",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.09.c",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.09.c",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.09.c",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.09.d",
+          "questionId": "question.jianghu.09",
+          "stableKey": "q-09-d",
+          "sortOrder": 3,
+          "label": "调整接单规则，只做自己愿意长期署名的用途。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.09.d",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.09.d",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.09.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.09.d",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.09.d",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.09.d",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.09.d",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.09.d",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.09.d",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.09.d",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.jianghu.10",
+      "testId": "test.jianghu.main",
+      "stableKey": "q-10",
+      "sortOrder": 9,
+      "type": "single-choice",
+      "prompt": "你会选择哪种回应？",
+      "context": "一段关于你的流言正在城里扩散，解释可能让它传得更远。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.05,
+      "options": [
+        {
+          "id": "option.jianghu.10.a",
+          "questionId": "question.jianghu.10",
+          "stableKey": "q-10-a",
+          "sortOrder": 0,
+          "label": "只向关键相关者说明事实，不追逐每一句议论。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.10.a",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.10.a",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.10.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.10.a",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.10.a",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.10.a",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.10.a",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.10.a",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.10.a",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.10.a",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.10.b",
+          "questionId": "question.jianghu.10",
+          "stableKey": "q-10-b",
+          "sortOrder": 1,
+          "label": "发布一份简短证据，让公开记录替你说话。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.10.b",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.10.b",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.10.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.10.b",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.10.b",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.10.b",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.10.b",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.10.b",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.10.b",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.10.b",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.10.c",
+          "questionId": "question.jianghu.10",
+          "stableKey": "q-10-c",
+          "sortOrder": 2,
+          "label": "继续做该做的事，用长期行动消解流言。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.10.c",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.10.c",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.10.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.10.c",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.10.c",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.10.c",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.10.c",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.10.c",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.10.c",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.10.c",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.10.d",
+          "questionId": "question.jianghu.10",
+          "stableKey": "q-10-d",
+          "sortOrder": 3,
+          "label": "找到源头私下对话，弄清流言背后的真实诉求。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.10.d",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.10.d",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.10.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.10.d",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.10.d",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.10.d",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.10.d",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.10.d",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.10.d",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.10.d",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.jianghu.11",
+      "testId": "test.jianghu.main",
+      "stableKey": "q-11",
+      "sortOrder": 10,
+      "type": "single-choice",
+      "prompt": "你会怎样安排他们？",
+      "context": "守城人手不足，临时招来的志愿者热心却缺少训练。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.1,
+      "options": [
+        {
+          "id": "option.jianghu.11.a",
+          "questionId": "question.jianghu.11",
+          "stableKey": "q-11-a",
+          "sortOrder": 0,
+          "label": "分配巡灯、传讯等低风险任务，并由熟手带队。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.11.a",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.11.a",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.11.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.11.a",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.11.a",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.11.a",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.11.a",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.11.a",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.11.a",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.11.a",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.11.b",
+          "questionId": "question.jianghu.11",
+          "stableKey": "q-11-b",
+          "sortOrder": 1,
+          "label": "集中做一次短训，确认口令和撤退路线再上岗。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.11.b",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.11.b",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.11.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.11.b",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.11.b",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.11.b",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.11.b",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.11.b",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.11.b",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.11.b",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.11.c",
+          "questionId": "question.jianghu.11",
+          "stableKey": "q-11-c",
+          "sortOrder": 2,
+          "label": "让他们负责后勤，把守门交给经验者。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.11.c",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.11.c",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.11.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.11.c",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.11.c",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.11.c",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.11.c",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.11.c",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.11.c",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.11.c",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.11.d",
+          "questionId": "question.jianghu.11",
+          "stableKey": "q-11-d",
+          "sortOrder": 3,
+          "label": "按个人技能分组，不用同一标准安排所有人。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.11.d",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.11.d",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.11.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.11.d",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.11.d",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.11.d",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.11.d",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.11.d",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.11.d",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.11.d",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.jianghu.12",
+      "testId": "test.jianghu.main",
+      "stableKey": "q-12",
+      "sortOrder": 11,
+      "type": "single-choice",
+      "prompt": "你更可能如何决定？",
+      "context": "多年后你可以留下一块刻名石碑，或把费用用于修一座无名小桥。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.15,
+      "options": [
+        {
+          "id": "option.jianghu.12.a",
+          "questionId": "question.jianghu.12",
+          "stableKey": "q-12-a",
+          "sortOrder": 0,
+          "label": "修桥，不署名也不影响它每天被真正使用。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.12.a",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.12.a",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.12.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.12.a",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.12.a",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.12.a",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.12.a",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.12.a",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.12.a",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.12.a",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.12.b",
+          "questionId": "question.jianghu.12",
+          "stableKey": "q-12-b",
+          "sortOrder": 1,
+          "label": "修桥并刻下所有参与者，让记忆属于共同劳动。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.12.b",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.12.b",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.12.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.12.b",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.12.b",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.12.b",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.12.b",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.12.b",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.12.b",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.12.b",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.12.c",
+          "questionId": "question.jianghu.12",
+          "stableKey": "q-12-c",
+          "sortOrder": 2,
+          "label": "立一块小碑记录方法，剩余费用用于桥梁。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.12.c",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.12.c",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.12.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.12.c",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.12.c",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.12.c",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.12.c",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.12.c",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.12.c",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.12.c",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.jianghu.12.d",
+          "questionId": "question.jianghu.12",
+          "stableKey": "q-12-d",
+          "sortOrder": 3,
+          "label": "先问当地人最需要什么，不让自己的想法替他们决定。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.jianghu.12.d",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.12.d",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.12.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.12.d",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.12.d",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.jianghu.12.d",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.12.d",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.jianghu.12.d",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.jianghu.12.d",
+              "dimensionId": "dimension.jianghu.renownSeclusion",
+              "weight": 6
+            },
+            {
+              "optionId": "option.jianghu.12.d",
+              "dimensionId": "dimension.jianghu.craftInfluence",
+              "weight": 6
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "character.jianghu.cloudroad-ranger",
+      "worldId": "world.jianghu",
+      "testId": "test.jianghu.main",
+      "stableKey": "cloudroad-ranger",
+      "name": "云路游侠",
+      "shortTitle": "在路与人之间保持自由承诺的人",
+      "summary": "你喜欢自己选择方向，却不会把自由理解成与他人毫无关系。",
+      "keywords": ["自由行动", "见义相助", "适应", "坦荡"],
+      "freeExplanation": "你常在现场快速判断谁真正需要帮助，并保留随时改变路线的能力。 你的行动不受繁复身份束缚，能在制度来不及覆盖处及时补位。 同时，不断上路会让长期维护无人承担，需要为重要承诺留下返程日期。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 0,
+      "globalVector": {
+        "socialEnergy": 56.89,
+        "exploration": 68,
+        "decisionWarmth": 49.22,
+        "structure": 43.43,
+        "risk": 35.7,
+        "dominance": 51.1,
+        "principle": 56.89,
+        "stress": 68
+      },
+      "localVector": {
+        "renownSeclusion": 49.22,
+        "craftInfluence": 43.43
+      },
+      "resultTemplate": {
+        "id": "result.jianghu.cloudroad-ranger.zh-cn",
+        "characterId": "character.jianghu.cloudroad-ranger",
+        "locale": "zh-CN",
+        "headline": "云路游侠 · 在路与人之间保持自由承诺的人",
+        "tagline": "你喜欢自己选择方向，却不会把自由理解成与他人毫无关系。",
+        "keywords": ["自由行动", "见义相助", "适应", "坦荡"],
+        "whyLines": [
+          "你常在现场快速判断谁真正需要帮助，并保留随时改变路线的能力。",
+          "你的行动不受繁复身份束缚，能在制度来不及覆盖处及时补位。",
+          "不断上路会让长期维护无人承担，需要为重要承诺留下返程日期。"
+        ],
+        "freeSummary": "你是来去如云的行路人，轻装，却不轻看路边的托付。 你喜欢自己选择方向，却不会把自由理解成与他人毫无关系。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "若入江湖，我会带着自由上路，也把答应的事带回来。"
+      }
+    },
+    {
+      "id": "character.jianghu.inklamp-strategist",
+      "worldId": "world.jianghu",
+      "testId": "test.jianghu.main",
+      "stableKey": "inklamp-strategist",
+      "name": "砚灯军师",
+      "shortTitle": "把人情与局势写成可行方案的人",
+      "summary": "你擅长在纷乱线索中找到关键关系，让行动不必只靠运气。",
+      "keywords": ["推演", "信息整理", "克制", "布局"],
+      "freeExplanation": "你会先辨资源、动机与退路，再提出能被不同人接受的步骤。 你的方案兼顾短期破局与长期代价，能减少无谓冲突。 同时，推演若太完整才肯行动，机会可能已经改变，需要容许试探。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 1,
+      "globalVector": {
+        "socialEnergy": 50.23,
+        "exploration": 49.57,
+        "decisionWarmth": 47.31,
+        "structure": 42.2,
+        "risk": 51.39,
+        "dominance": 45.12,
+        "principle": 50.23,
+        "stress": 49.57
+      },
+      "localVector": {
+        "renownSeclusion": 47.31,
+        "craftInfluence": 42.2
+      },
+      "resultTemplate": {
+        "id": "result.jianghu.inklamp-strategist.zh-cn",
+        "characterId": "character.jianghu.inklamp-strategist",
+        "locale": "zh-CN",
+        "headline": "砚灯军师 · 把人情与局势写成可行方案的人",
+        "tagline": "你擅长在纷乱线索中找到关键关系，让行动不必只靠运气。",
+        "keywords": ["推演", "信息整理", "克制", "布局"],
+        "whyLines": [
+          "你会先辨资源、动机与退路，再提出能被不同人接受的步骤。",
+          "你的方案兼顾短期破局与长期代价，能减少无谓冲突。",
+          "推演若太完整才肯行动，机会可能已经改变，需要容许试探。"
+        ],
+        "freeSummary": "你守着一盏砚边小灯，在众声嘈杂时把局势重新排清。 你擅长在纷乱线索中找到关键关系，让行动不必只靠运气。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "若入江湖，我会先把局看明白，再落下最少却关键的一子。"
+      }
+    },
+    {
+      "id": "character.jianghu.apricot-healer",
+      "worldId": "world.jianghu",
+      "testId": "test.jianghu.main",
+      "stableKey": "apricot-healer",
+      "name": "杏林行医者",
+      "shortTitle": "以专业与体恤修复日常的人",
+      "summary": "你重视具体的人和可验证的方法，不让善意越过能力边界。",
+      "keywords": ["照料", "审慎", "专业边界", "耐心"],
+      "freeExplanation": "面对急迫请求，你先稳定局面、说明不确定，再寻找可靠协作。 你的照料既有温度也有分寸，能把慌乱带回可处理的节奏。 同时，持续接住别人容易忘记休息，照顾自己的容量同样属于专业。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 2,
+      "globalVector": {
+        "socialEnergy": 68.58,
+        "exploration": 51.12,
+        "decisionWarmth": 49.43,
+        "structure": 30.94,
+        "risk": 48.55,
+        "dominance": 50.09,
+        "principle": 68.58,
+        "stress": 51.12
+      },
+      "localVector": {
+        "renownSeclusion": 49.43,
+        "craftInfluence": 30.94
+      },
+      "resultTemplate": {
+        "id": "result.jianghu.apricot-healer.zh-cn",
+        "characterId": "character.jianghu.apricot-healer",
+        "locale": "zh-CN",
+        "headline": "杏林行医者 · 以专业与体恤修复日常的人",
+        "tagline": "你重视具体的人和可验证的方法，不让善意越过能力边界。",
+        "keywords": ["照料", "审慎", "专业边界", "耐心"],
+        "whyLines": [
+          "面对急迫请求，你先稳定局面、说明不确定，再寻找可靠协作。",
+          "你的照料既有温度也有分寸，能把慌乱带回可处理的节奏。",
+          "持续接住别人容易忘记休息，照顾自己的容量同样属于专业。"
+        ],
+        "freeSummary": "你背着不张扬的药箱，把江湖里最普通的一天重新缝好。 你重视具体的人和可验证的方法，不让善意越过能力边界。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "若入江湖，我愿让每一次照料都诚实、稳妥，也留有余地。"
+      }
+    },
+    {
+      "id": "character.jianghu.farwatch-escort",
+      "worldId": "world.jianghu",
+      "testId": "test.jianghu.main",
+      "stableKey": "farwatch-escort",
+      "name": "镇远镖师",
+      "shortTitle": "把风险、路线与信用一并护送的人",
+      "summary": "你把承诺看成一套需要被准备、协作和兑现的完整过程。",
+      "keywords": ["守信", "风险管理", "执行", "团队纪律"],
+      "freeExplanation": "出发前你确认信息、责任与退出条件，途中则稳住队形和节奏。 你的可靠不是逞强，而是让每个人知道遇到变化该怎么做。 同时，过度扛责会把伙伴变成旁观者，应当让团队共享判断与责任。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 3,
+      "globalVector": {
+        "socialEnergy": 42.75,
+        "exploration": 40.42,
+        "decisionWarmth": 60.31,
+        "structure": 52.89,
+        "risk": 58.26,
+        "dominance": 35.32,
+        "principle": 42.75,
+        "stress": 40.42
+      },
+      "localVector": {
+        "renownSeclusion": 60.31,
+        "craftInfluence": 52.89
+      },
+      "resultTemplate": {
+        "id": "result.jianghu.farwatch-escort.zh-cn",
+        "characterId": "character.jianghu.farwatch-escort",
+        "locale": "zh-CN",
+        "headline": "镇远镖师 · 把风险、路线与信用一并护送的人",
+        "tagline": "你把承诺看成一套需要被准备、协作和兑现的完整过程。",
+        "keywords": ["守信", "风险管理", "执行", "团队纪律"],
+        "whyLines": [
+          "出发前你确认信息、责任与退出条件，途中则稳住队形和节奏。",
+          "你的可靠不是逞强，而是让每个人知道遇到变化该怎么做。",
+          "过度扛责会把伙伴变成旁观者，应当让团队共享判断与责任。"
+        ],
+        "freeSummary": "你走在车队侧前方，守护的不只是货物，还有一路积累的信用。 你把承诺看成一套需要被准备、协作和兑现的完整过程。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "若入江湖，我护送的不是一只箱子，而是说出口的那句承诺。"
+      }
+    },
+    {
+      "id": "character.jianghu.rainlistening-keeper",
+      "worldId": "world.jianghu",
+      "testId": "test.jianghu.main",
+      "stableKey": "rainlistening-keeper",
+      "name": "听雨掌柜",
+      "shortTitle": "让陌生人暂时安心停靠的人",
+      "summary": "你会在现实成本与人情温度之间找到可持续的待客方式。",
+      "keywords": ["人情分寸", "经营", "观察", "连接"],
+      "freeExplanation": "你善于从一顿饭、一次闲谈和细小需求中读出真实处境。 你的空间能汇聚信息与信任，也让合作不必从宏大口号开始。 同时，照顾四方时容易把自己的原则藏得太深，需要清楚说出店规。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 4,
+      "globalVector": {
+        "socialEnergy": 40.38,
+        "exploration": 37.08,
+        "decisionWarmth": 37.97,
+        "structure": 54.79,
+        "risk": 61.21,
+        "dominance": 57.2,
+        "principle": 40.38,
+        "stress": 37.08
+      },
+      "localVector": {
+        "renownSeclusion": 37.97,
+        "craftInfluence": 54.79
+      },
+      "resultTemplate": {
+        "id": "result.jianghu.rainlistening-keeper.zh-cn",
+        "characterId": "character.jianghu.rainlistening-keeper",
+        "locale": "zh-CN",
+        "headline": "听雨掌柜 · 让陌生人暂时安心停靠的人",
+        "tagline": "你会在现实成本与人情温度之间找到可持续的待客方式。",
+        "keywords": ["人情分寸", "经营", "观察", "连接"],
+        "whyLines": [
+          "你善于从一顿饭、一次闲谈和细小需求中读出真实处境。",
+          "你的空间能汇聚信息与信任，也让合作不必从宏大口号开始。",
+          "照顾四方时容易把自己的原则藏得太深，需要清楚说出店规。"
+        ],
+        "freeSummary": "你守着一间灯火未熄的小店，让江湖人知道何处可以坐下。 你会在现实成本与人情温度之间找到可持续的待客方式。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "若入江湖，我想留一盏灯，也留下一套彼此尊重的店规。"
+      }
+    },
+    {
+      "id": "character.jianghu.pine-hermit",
+      "worldId": "world.jianghu",
+      "testId": "test.jianghu.main",
+      "stableKey": "pine-hermit",
+      "name": "松间隐士",
+      "shortTitle": "为独立判断保留安静的人",
+      "summary": "你不急着进入所有热闹，更愿意在距离中确认什么真正重要。",
+      "keywords": ["自省", "低欲望", "独立", "长线观察"],
+      "freeExplanation": "局势喧闹时，你会退一步观察，减少被名声与群体情绪牵引。 你的清醒来自稳定内在尺度，能看见被竞逐遮住的长期问题。 同时，保持距离不应变成拒绝参与，必要时也要让判断进入公共行动。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 5,
+      "globalVector": {
+        "socialEnergy": 37.97,
+        "exploration": 42.8,
+        "decisionWarmth": 59.1,
+        "structure": 70.35,
+        "risk": 55.06,
+        "dominance": 49.23,
+        "principle": 37.97,
+        "stress": 42.8
+      },
+      "localVector": {
+        "renownSeclusion": 59.1,
+        "craftInfluence": 70.35
+      },
+      "resultTemplate": {
+        "id": "result.jianghu.pine-hermit.zh-cn",
+        "characterId": "character.jianghu.pine-hermit",
+        "locale": "zh-CN",
+        "headline": "松间隐士 · 为独立判断保留安静的人",
+        "tagline": "你不急着进入所有热闹，更愿意在距离中确认什么真正重要。",
+        "keywords": ["自省", "低欲望", "独立", "长线观察"],
+        "whyLines": [
+          "局势喧闹时，你会退一步观察，减少被名声与群体情绪牵引。",
+          "你的清醒来自稳定内在尺度，能看见被竞逐遮住的长期问题。",
+          "保持距离不应变成拒绝参与，必要时也要让判断进入公共行动。"
+        ],
+        "freeSummary": "你住在松声深处，不逃离世界，只是不让世界替你决定。 你不急着进入所有热闹，更愿意在距离中确认什么真正重要。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "若入江湖，我会给自己一片安静，再把真正重要的话带回来。"
+      }
+    },
+    {
+      "id": "character.jianghu.balanced-gate-steward",
+      "worldId": "world.jianghu",
+      "testId": "test.jianghu.main",
+      "stableKey": "balanced-gate-steward",
+      "name": "衡门执事",
+      "shortTitle": "让规则可以执行也可以被理解的人",
+      "summary": "你重视一致规则，也愿意解释规则保护了谁、为何需要更新。",
+      "keywords": ["秩序", "公平", "组织", "责任"],
+      "freeExplanation": "冲突出现时，你会查记录、定程序，并给各方清楚表达的机会。 你能让组织不只依赖强人，把公平沉淀成可重复的做法。 同时，程序不能代替全部判断，例外情境仍需要透明而有勇气的裁量。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 6,
+      "globalVector": {
+        "socialEnergy": 52.81,
+        "exploration": 52.88,
+        "decisionWarmth": 29.83,
+        "structure": 40.29,
+        "risk": 48.29,
+        "dominance": 63.27,
+        "principle": 52.81,
+        "stress": 52.88
+      },
+      "localVector": {
+        "renownSeclusion": 29.83,
+        "craftInfluence": 40.29
+      },
+      "resultTemplate": {
+        "id": "result.jianghu.balanced-gate-steward.zh-cn",
+        "characterId": "character.jianghu.balanced-gate-steward",
+        "locale": "zh-CN",
+        "headline": "衡门执事 · 让规则可以执行也可以被理解的人",
+        "tagline": "你重视一致规则，也愿意解释规则保护了谁、为何需要更新。",
+        "keywords": ["秩序", "公平", "组织", "责任"],
+        "whyLines": [
+          "冲突出现时，你会查记录、定程序，并给各方清楚表达的机会。",
+          "你能让组织不只依赖强人，把公平沉淀成可重复的做法。",
+          "程序不能代替全部判断，例外情境仍需要透明而有勇气的裁量。"
+        ],
+        "freeSummary": "你站在衡门之下，让进退、奖惩和托付都有可追溯的尺度。 你重视一致规则，也愿意解释规则保护了谁、为何需要更新。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "若入江湖，我愿守一把能说明理由、也能校正自己的尺。"
+      }
+    },
+    {
+      "id": "character.jianghu.kite-intelligencer",
+      "worldId": "world.jianghu",
+      "testId": "test.jianghu.main",
+      "stableKey": "kite-intelligencer",
+      "name": "纸鸢情报客",
+      "shortTitle": "让关键消息穿过高墙的人",
+      "summary": "你擅长在碎片中辨别可信度，并选择消息最该抵达的时刻。",
+      "keywords": ["敏锐", "验证", "隐蔽协作", "时机"],
+      "freeExplanation": "你会交叉核验来源、保护相关者，再用最小暴露完成传递。 你的信息意识能提前发现风险，也能让孤立行动重新连接。 同时，长期隐藏容易削弱真实关系，需要有少数可以完全坦诚的伙伴。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 7,
+      "globalVector": {
+        "socialEnergy": 59.81,
+        "exploration": 34.02,
+        "decisionWarmth": 49.26,
+        "structure": 44.89,
+        "risk": 62.18,
+        "dominance": 55.44,
+        "principle": 59.81,
+        "stress": 34.02
+      },
+      "localVector": {
+        "renownSeclusion": 49.26,
+        "craftInfluence": 44.89
+      },
+      "resultTemplate": {
+        "id": "result.jianghu.kite-intelligencer.zh-cn",
+        "characterId": "character.jianghu.kite-intelligencer",
+        "locale": "zh-CN",
+        "headline": "纸鸢情报客 · 让关键消息穿过高墙的人",
+        "tagline": "你擅长在碎片中辨别可信度，并选择消息最该抵达的时刻。",
+        "keywords": ["敏锐", "验证", "隐蔽协作", "时机"],
+        "whyLines": [
+          "你会交叉核验来源、保护相关者，再用最小暴露完成传递。",
+          "你的信息意识能提前发现风险，也能让孤立行动重新连接。",
+          "长期隐藏容易削弱真实关系，需要有少数可以完全坦诚的伙伴。"
+        ],
+        "freeSummary": "你放出的纸鸢越过屋脊，线始终握在谨慎而清醒的手里。 你擅长在碎片中辨别可信度，并选择消息最该抵达的时刻。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "若入江湖，我会让真消息飞得够远，也让无辜的人不被风卷走。"
+      }
+    },
+    {
+      "id": "character.jianghu.redforge-smith",
+      "worldId": "world.jianghu",
+      "testId": "test.jianghu.main",
+      "stableKey": "redforge-smith",
+      "name": "赤炉锻造师",
+      "shortTitle": "用反复打磨回应真实需要的人",
+      "summary": "你相信好作品来自理解用途、接受反馈和一次次准确修正。",
+      "keywords": ["手艺", "专注", "耐火性", "实用创造"],
+      "freeExplanation": "你会问清使用场景，选择合适材料，并为长期维护留下余量。 你的创造扎实可用，能把抽象愿望变成经得住时间的器物。 同时，追求完善可能让交付变慢，要分清关键品质与可以后续迭代的细节。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 8,
+      "globalVector": {
+        "socialEnergy": 43.35,
+        "exploration": 61.82,
+        "decisionWarmth": 62.17,
+        "structure": 58.87,
+        "risk": 39.99,
+        "dominance": 40.05,
+        "principle": 43.35,
+        "stress": 61.82
+      },
+      "localVector": {
+        "renownSeclusion": 62.17,
+        "craftInfluence": 58.87
+      },
+      "resultTemplate": {
+        "id": "result.jianghu.redforge-smith.zh-cn",
+        "characterId": "character.jianghu.redforge-smith",
+        "locale": "zh-CN",
+        "headline": "赤炉锻造师 · 用反复打磨回应真实需要的人",
+        "tagline": "你相信好作品来自理解用途、接受反馈和一次次准确修正。",
+        "keywords": ["手艺", "专注", "耐火性", "实用创造"],
+        "whyLines": [
+          "你会问清使用场景，选择合适材料，并为长期维护留下余量。",
+          "你的创造扎实可用，能把抽象愿望变成经得住时间的器物。",
+          "追求完善可能让交付变慢，要分清关键品质与可以后续迭代的细节。"
+        ],
+        "freeSummary": "你守着赤炉与铁砧，让每一次落锤都回应某个真实生活。 你相信好作品来自理解用途、接受反馈和一次次准确修正。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "若入江湖，我愿把承诺锻成一件能用很多年的东西。"
+      }
+    },
+    {
+      "id": "character.jianghu.moonstage-storyteller",
+      "worldId": "world.jianghu",
+      "testId": "test.jianghu.main",
+      "stableKey": "moonstage-storyteller",
+      "name": "月台说书人",
+      "shortTitle": "让不同经历被听见的人",
+      "summary": "你能把复杂经历讲得可亲近，也懂得故事如何改变群体看法。",
+      "keywords": ["表达", "共鸣", "记忆", "观点转换"],
+      "freeExplanation": "你会寻找具体细节和多方视角，让人物不被一个标签定型。 你的叙事能保存记忆、修复理解，并为沉默者创造位置。 同时，好故事不该牺牲事实，戏剧效果与当事人边界需要同时被尊重。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 9,
+      "globalVector": {
+        "socialEnergy": 51.2,
+        "exploration": 53.98,
+        "decisionWarmth": 45.91,
+        "structure": 59.01,
+        "risk": 46.28,
+        "dominance": 64.29,
+        "principle": 51.2,
+        "stress": 53.98
+      },
+      "localVector": {
+        "renownSeclusion": 45.91,
+        "craftInfluence": 59.01
+      },
+      "resultTemplate": {
+        "id": "result.jianghu.moonstage-storyteller.zh-cn",
+        "characterId": "character.jianghu.moonstage-storyteller",
+        "locale": "zh-CN",
+        "headline": "月台说书人 · 让不同经历被听见的人",
+        "tagline": "你能把复杂经历讲得可亲近，也懂得故事如何改变群体看法。",
+        "keywords": ["表达", "共鸣", "记忆", "观点转换"],
+        "whyLines": [
+          "你会寻找具体细节和多方视角，让人物不被一个标签定型。",
+          "你的叙事能保存记忆、修复理解，并为沉默者创造位置。",
+          "好故事不该牺牲事实，戏剧效果与当事人边界需要同时被尊重。"
+        ],
+        "freeSummary": "你站在月台灯下，把散落江湖的经历讲成彼此能够理解的路。 你能把复杂经历讲得可亲近，也懂得故事如何改变群体看法。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "若入江湖，我想讲一个不替人定论、却让人愿意听完的故事。"
+      }
+    },
+    {
+      "id": "character.jianghu.bluebrick-warden",
+      "worldId": "world.jianghu",
+      "testId": "test.jianghu.main",
+      "stableKey": "bluebrick-warden",
+      "name": "青砖守城人",
+      "shortTitle": "在日常岗位上守住共同安全的人",
+      "summary": "你关心一座城怎样长期运转，也愿意承担重复却不能缺席的工作。",
+      "keywords": ["警觉", "公共责任", "稳定", "协作"],
+      "freeExplanation": "你会检查薄弱处、训练新人，并让应急办法变成大家都懂的常识。 你的稳定守望减少侥幸，让公共安全不只依赖危机时的英雄。 同时，长期警觉容易把世界看得过于危险，也需要看见城市里的松弛与信任。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 10,
+      "globalVector": {
+        "socialEnergy": 60.97,
+        "exploration": 50.82,
+        "decisionWarmth": 68.64,
+        "structure": 47.45,
+        "risk": 48.36,
+        "dominance": 39.78,
+        "principle": 60.97,
+        "stress": 50.82
+      },
+      "localVector": {
+        "renownSeclusion": 68.64,
+        "craftInfluence": 47.45
+      },
+      "resultTemplate": {
+        "id": "result.jianghu.bluebrick-warden.zh-cn",
+        "characterId": "character.jianghu.bluebrick-warden",
+        "locale": "zh-CN",
+        "headline": "青砖守城人 · 在日常岗位上守住共同安全的人",
+        "tagline": "你关心一座城怎样长期运转，也愿意承担重复却不能缺席的工作。",
+        "keywords": ["警觉", "公共责任", "稳定", "协作"],
+        "whyLines": [
+          "你会检查薄弱处、训练新人，并让应急办法变成大家都懂的常识。",
+          "你的稳定守望减少侥幸，让公共安全不只依赖危机时的英雄。",
+          "长期警觉容易把世界看得过于危险，也需要看见城市里的松弛与信任。"
+        ],
+        "freeSummary": "你站在青砖城头，记得每盏灯、每次换班和每一条回家路。 你关心一座城怎样长期运转，也愿意承担重复却不能缺席的工作。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "若入江湖，我会把平安做成日常，而不是只等危机里的传奇。"
+      }
+    },
+    {
+      "id": "character.jianghu.sheatheless-drifter",
+      "worldId": "world.jianghu",
+      "testId": "test.jianghu.main",
+      "stableKey": "sheatheless-drifter",
+      "name": "无鞘浪客",
+      "shortTitle": "以真实代价换取自主道路的人",
+      "summary": "你愿意承担独立选择的代价，不轻易用归属换取方便。",
+      "keywords": ["直接", "冒险", "自我负责", "不恋名位"],
+      "freeExplanation": "局面僵住时，你倾向直面核心问题，接受结果并继续上路。 你的清醒和果断能穿过虚礼，让选择重新回到真实后果。 同时，独自承担并不总比合作高明，可信伙伴能让锋芒更有方向。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 11,
+      "globalVector": {
+        "socialEnergy": 31.36,
+        "exploration": 56.27,
+        "decisionWarmth": 42.03,
+        "structure": 59.9,
+        "risk": 46.09,
+        "dominance": 49.23,
+        "principle": 31.36,
+        "stress": 56.27
+      },
+      "localVector": {
+        "renownSeclusion": 42.03,
+        "craftInfluence": 59.9
+      },
+      "resultTemplate": {
+        "id": "result.jianghu.sheatheless-drifter.zh-cn",
+        "characterId": "character.jianghu.sheatheless-drifter",
+        "locale": "zh-CN",
+        "headline": "无鞘浪客 · 以真实代价换取自主道路的人",
+        "tagline": "你愿意承担独立选择的代价，不轻易用归属换取方便。",
+        "keywords": ["直接", "冒险", "自我负责", "不恋名位"],
+        "whyLines": [
+          "局面僵住时，你倾向直面核心问题，接受结果并继续上路。",
+          "你的清醒和果断能穿过虚礼，让选择重新回到真实后果。",
+          "独自承担并不总比合作高明，可信伙伴能让锋芒更有方向。"
+        ],
+        "freeSummary": "你没有华丽门庭，只有一条亲自选择、也亲自负责的路。 你愿意承担独立选择的代价，不轻易用归属换取方便。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "若入江湖，我不借名号替自己作答，每一步都认领它的代价。"
+      }
+    }
+  ],
+  "commercial": {
+    "freeResultEnabled": true,
+    "deepReportEnabled": false,
+    "displayPrice": 0,
+    "currency": "CNY",
+    "paywallTitle": "深度报告尚未启用",
+    "paywallDescription": "当前仅展示免费趣味结果；没有真实订单、支付或会员权益。"
+  },
+  "assets": [],
+  "contentHash": "sha256:1beb7b71fc4def5e41e042d4902964d3cac9c8f7d094de5a0f8127425e5c2ef9"
+}

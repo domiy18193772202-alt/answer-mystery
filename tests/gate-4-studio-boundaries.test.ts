@@ -246,7 +246,9 @@ describe('Gate 4 Studio trust boundaries', () => {
     expect(route).toContain('auth.authenticate');
     expect(route).toContain('auth.require');
     expect(route).toContain('parseStrictJson(request, studioCommandSchema)');
-    expect(http).toContain('128 * 1024');
+    // Gate 5 raises the bounded Studio body limit to 512 KiB so a complete
+    // 12Q / 48O / 12C Content Pack fits in one transaction while staying finite.
+    expect(http).toContain('512 * 1024');
     expect(http).toContain('isApplicationJsonContentType');
     expect(http).toContain("cache-control', 'private, no-store");
     expect(http).not.toContain('DATABASE_URL');

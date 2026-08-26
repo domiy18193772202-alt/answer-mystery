@@ -22,7 +22,6 @@ import {
   type PostgresCloudIdentityPersistence,
 } from '../../packages/database/src';
 import {
-  CloudIdentityRepositoryError,
   type CloudIdentityRepositories,
   type CloudIdentityUnitOfWork,
   type ResultSnapshot,
@@ -923,9 +922,21 @@ describePostgres.sequential('Gate 3C MEGA real PostgreSQL integration', () => {
         ${snapshot.id}, ${COMPLETED_AT}::timestamptz
       )
     `;
-    await expect(
-      persistence.resultSnapshots.findByAttemptId(snapshot.attemptId),
-    ).rejects.toBeInstanceOf(CloudIdentityRepositoryError);
+    const error = await persistence.resultSnapshots.findByAttemptId(snapshot.attemptId).then(
+      () => null,
+      (caught: unknown) => caught,
+    );
+    expect(error).toBeInstanceOf(Error);
+    expect((error as Error).name).toBe('CloudIdentityRepositoryError');
+    expect((error as Error).message).toBe('Persisted data failed the domain boundary validation');
+    // The revised assertion intentionally does NOT rely on `instanceof`
+    // (duplicate module identities broke it earlier), but it still proves the
+    // full application-error contract: stable name, persistence error code,
+    // code-derived retryable semantics, and the safe boundary message.
+    expect(error as { code?: string }).toMatchObject({
+      code: 'PERSISTENCE_UNAVAILABLE',
+      retryable: false,
+    });
   });
 
   it('retention dry-run is non-mutating and execution removes only eligible anonymous drafts', async () => {

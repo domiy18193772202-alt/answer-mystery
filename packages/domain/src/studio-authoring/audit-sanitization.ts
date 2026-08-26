@@ -26,7 +26,14 @@ function sensitiveFieldName(value: string): boolean {
   return SENSITIVE_FIELD_FRAGMENT.test(normalizedName(value));
 }
 
-function sensitiveQueryName(value: string): boolean {
+/**
+ * Shared Gate4 security rule: a query-parameter name is sensitive when it
+ * carries credentials/tokens. Normalization strips separators, so
+ * `access_token`, `access-token`, `api_key` and `api-key` all match their
+ * canonical entry, and any name that *ends* in token/credential/signature is
+ * treated as sensitive as well.
+ */
+export function isSensitiveQueryName(value: string): boolean {
   const normalized = normalizedName(value);
   return (
     SENSITIVE_QUERY_NAMES.has(normalized) ||
@@ -43,7 +50,7 @@ function sanitizeUrl(candidate: string): string {
     url.username = '';
     url.password = '';
     for (const name of [...url.searchParams.keys()]) {
-      if (sensitiveQueryName(name)) url.searchParams.set(name, REDACTED);
+      if (isSensitiveQueryName(name)) url.searchParams.set(name, REDACTED);
     }
     return url.toString();
   } catch {
@@ -61,7 +68,7 @@ export function sanitizeAuditText(value: string): string {
     .replace(
       /(^|[?&;\s])([A-Za-z][A-Za-z0-9_-]*)\s*=\s*([^&;\s]+)/g,
       (match, prefix: string, name: string) =>
-        sensitiveQueryName(name) ? `${prefix}${name}=${REDACTED}` : match,
+        isSensitiveQueryName(name) ? `${prefix}${name}=${REDACTED}` : match,
     )
     .replace(
       /("([A-Za-z][A-Za-z0-9_-]*)"\s*:\s*")([^"]*)(")/g,

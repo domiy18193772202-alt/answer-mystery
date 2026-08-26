@@ -1,0 +1,3822 @@
+{
+  "packSchemaVersion": 1,
+  "packId": "gate5.afterlight.content",
+  "packRevision": 1,
+  "provenance": {
+    "source": "Gate 5 original editorial content",
+    "createdAt": "2026-08-24T12:00:00.000Z",
+    "rights": "Original project-authored copy; classical public-domain references only where named",
+    "authoringNote": "Deterministically generated transport IDs, hashes and calibrated vectors wrap manually authored questions and result identities."
+  },
+  "assetProvenance": {
+    "strategy": "Typography, local theme tokens and CSS atmosphere; no external media",
+    "references": []
+  },
+  "world": {
+    "id": "world.afterlight",
+    "slug": "afterlight",
+    "name": "末日秘境",
+    "shortDescription": "当旧系统停摆，看看你会怎样与人重建可生活的明天。",
+    "longDescription": "这是一个原创、非血腥的现代生存情境世界。测试关注资源、信任、修复、协作、风险和道德取舍，不提供现实危险行动指南，也不鼓励违法行为。",
+    "themeKey": "afterlight-signal-amber",
+    "sortOrder": 50,
+    "status": "draft",
+    "coverAsset": null,
+    "heroAsset": null
+  },
+  "test": {
+    "id": "test.afterlight.main",
+    "worldId": "world.afterlight",
+    "slug": "afterlight-role",
+    "name": "余光之后，你会守住什么？",
+    "subtitle": "十二次重建选择，映出你的生存协作角色。",
+    "description": "供水中断、通信微弱、队伍需要迁徙时，你会把注意力放在哪里？所有结果都是有价值的社区角色，只是本次选择的趣味映射。",
+    "testType": "mainline",
+    "status": "draft",
+    "estimatedMinutes": 6,
+    "coverAsset": null,
+    "heroAsset": null,
+    "locale": "zh-CN",
+    "algorithmVersion": "answer-mystery-weighted-rms-v1"
+  },
+  "globalDimensions": [
+    {
+      "id": "socialEnergy",
+      "label": "社交能量",
+      "lowLabel": "内敛",
+      "highLabel": "外放",
+      "sortOrder": 0,
+      "readOnly": true
+    },
+    {
+      "id": "exploration",
+      "label": "探索倾向",
+      "lowLabel": "守成",
+      "highLabel": "探索",
+      "sortOrder": 1,
+      "readOnly": true
+    },
+    {
+      "id": "decisionWarmth",
+      "label": "决策温度",
+      "lowLabel": "理性",
+      "highLabel": "温情",
+      "sortOrder": 2,
+      "readOnly": true
+    },
+    {
+      "id": "structure",
+      "label": "结构偏好",
+      "lowLabel": "灵活",
+      "highLabel": "秩序",
+      "sortOrder": 3,
+      "readOnly": true
+    },
+    {
+      "id": "risk",
+      "label": "风险偏好",
+      "lowLabel": "审慎",
+      "highLabel": "冒险",
+      "sortOrder": 4,
+      "readOnly": true
+    },
+    {
+      "id": "dominance",
+      "label": "主导倾向",
+      "lowLabel": "协同",
+      "highLabel": "主导",
+      "sortOrder": 5,
+      "readOnly": true
+    },
+    {
+      "id": "principle",
+      "label": "原则强度",
+      "lowLabel": "变通",
+      "highLabel": "守则",
+      "sortOrder": 6,
+      "readOnly": true
+    },
+    {
+      "id": "stress",
+      "label": "压力稳定",
+      "lowLabel": "易受扰动",
+      "highLabel": "稳定",
+      "sortOrder": 7,
+      "readOnly": true
+    }
+  ],
+  "localDimensions": [
+    {
+      "id": "dimension.afterlight.mobilityRooting",
+      "testId": "test.afterlight.main",
+      "stableKey": "mobilityRooting",
+      "label": "迁徙 ↔ 扎根",
+      "lowLabel": "扎根",
+      "highLabel": "迁徙",
+      "modelWeight": 1.1,
+      "sortOrder": 8
+    },
+    {
+      "id": "dimension.afterlight.repairCommand",
+      "testId": "test.afterlight.main",
+      "stableKey": "repairCommand",
+      "label": "修复 ↔ 指挥",
+      "lowLabel": "修复",
+      "highLabel": "指挥",
+      "modelWeight": 1.1,
+      "sortOrder": 9
+    }
+  ],
+  "dimensionWeights": [
+    {
+      "dimensionId": "socialEnergy",
+      "weight": 1
+    },
+    {
+      "dimensionId": "exploration",
+      "weight": 1
+    },
+    {
+      "dimensionId": "decisionWarmth",
+      "weight": 1.05
+    },
+    {
+      "dimensionId": "structure",
+      "weight": 1.05
+    },
+    {
+      "dimensionId": "risk",
+      "weight": 1
+    },
+    {
+      "dimensionId": "dominance",
+      "weight": 0.95
+    },
+    {
+      "dimensionId": "principle",
+      "weight": 1.05
+    },
+    {
+      "dimensionId": "stress",
+      "weight": 1
+    },
+    {
+      "dimensionId": "dimension.afterlight.mobilityRooting",
+      "weight": 1.1
+    },
+    {
+      "dimensionId": "dimension.afterlight.repairCommand",
+      "weight": 1.1
+    }
+  ],
+  "questions": [
+    {
+      "id": "question.afterlight.01",
+      "testId": "test.afterlight.main",
+      "stableKey": "q-01",
+      "sortOrder": 0,
+      "type": "single-choice",
+      "prompt": "你会先推动什么？",
+      "context": "社区储水还能维持五天，气象记录显示下一场雨可能在一周后。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1,
+      "options": [
+        {
+          "id": "option.afterlight.01.a",
+          "questionId": "question.afterlight.01",
+          "stableKey": "q-01-a",
+          "sortOrder": 0,
+          "label": "公布存量并实行可调整的分级配给。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.01.a",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.01.a",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.01.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.01.a",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.01.a",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.01.a",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.01.a",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.01.a",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.01.a",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.01.a",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.01.b",
+          "questionId": "question.afterlight.01",
+          "stableKey": "q-01-b",
+          "sortOrder": 1,
+          "label": "检查管线和容器，先减少正在发生的浪费。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.01.b",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.01.b",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.01.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.01.b",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.01.b",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.01.b",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.01.b",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.01.b",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.01.b",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.01.b",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.01.c",
+          "questionId": "question.afterlight.01",
+          "stableKey": "q-01-c",
+          "sortOrder": 2,
+          "label": "组织小队寻找附近合法、安全的补水点。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.01.c",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.01.c",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.01.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.01.c",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.01.c",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.01.c",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.01.c",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.01.c",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.01.c",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.01.c",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.01.d",
+          "questionId": "question.afterlight.01",
+          "stableKey": "q-01-d",
+          "sortOrder": 3,
+          "label": "与邻近社区联系，讨论互助和共同运输。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.01.d",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.01.d",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.01.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.01.d",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.01.d",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.01.d",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.01.d",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.01.d",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.01.d",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.01.d",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.afterlight.02",
+      "testId": "test.afterlight.main",
+      "stableKey": "q-02",
+      "sortOrder": 1,
+      "type": "single-choice",
+      "prompt": "你会如何安排？",
+      "context": "旧广播站偶尔能收到信号，但修复需要占用发电机半天。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.05,
+      "options": [
+        {
+          "id": "option.afterlight.02.a",
+          "questionId": "question.afterlight.02",
+          "stableKey": "q-02-a",
+          "sortOrder": 0,
+          "label": "先记录信号出现规律，再选择用电低谷检修。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.02.a",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.02.a",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.02.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.02.a",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.02.a",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.02.a",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.02.a",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.02.a",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.02.a",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.02.a",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.02.b",
+          "questionId": "question.afterlight.02",
+          "stableKey": "q-02-b",
+          "sortOrder": 1,
+          "label": "立即停掉非关键用电，争取恢复外部联系。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.02.b",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.02.b",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.02.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.02.b",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.02.b",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.02.b",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.02.b",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.02.b",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.02.b",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.02.b",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.02.c",
+          "questionId": "question.afterlight.02",
+          "stableKey": "q-02-c",
+          "sortOrder": 2,
+          "label": "搭建低耗备用接收装置，不把希望压在一台机器上。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.02.c",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.02.c",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.02.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.02.c",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.02.c",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.02.c",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.02.c",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.02.c",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.02.c",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.02.c",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.02.d",
+          "questionId": "question.afterlight.02",
+          "stableKey": "q-02-d",
+          "sortOrder": 3,
+          "label": "让社区表决发电优先级，并公开修复进度。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.02.d",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.02.d",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.02.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.02.d",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.02.d",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.02.d",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.02.d",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.02.d",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.02.d",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.02.d",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.afterlight.03",
+      "testId": "test.afterlight.main",
+      "stableKey": "q-03",
+      "sortOrder": 2,
+      "type": "single-choice",
+      "prompt": "你会建议怎样接纳？",
+      "context": "一群陌生人希望加入聚居点，他们有技能，但无法证明过去经历。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.1,
+      "options": [
+        {
+          "id": "option.afterlight.03.a",
+          "questionId": "question.afterlight.03",
+          "stableKey": "q-03-a",
+          "sortOrder": 0,
+          "label": "设立短期协作期，明确规则、权限与退出方式。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.03.a",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.03.a",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.03.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.03.a",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.03.a",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.03.a",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.03.a",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.03.a",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.03.a",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.03.a",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.03.b",
+          "questionId": "question.afterlight.03",
+          "stableKey": "q-03-b",
+          "sortOrder": 1,
+          "label": "先提供基本休息，再由双方代表进行坦诚访谈。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.03.b",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.03.b",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.03.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.03.b",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.03.b",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.03.b",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.03.b",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.03.b",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.03.b",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.03.b",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.03.c",
+          "questionId": "question.afterlight.03",
+          "stableKey": "q-03-c",
+          "sortOrder": 2,
+          "label": "安排外围公共任务，用持续行动建立信任。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.03.c",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.03.c",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.03.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.03.c",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.03.c",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.03.c",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.03.c",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.03.c",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.03.c",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.03.c",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.03.d",
+          "questionId": "question.afterlight.03",
+          "stableKey": "q-03-d",
+          "sortOrder": 3,
+          "label": "暂不长期接纳，但建立物资交换与紧急互助。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.03.d",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.03.d",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.03.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.03.d",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.03.d",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.03.d",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.03.d",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.03.d",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.03.d",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.03.d",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.afterlight.04",
+      "testId": "test.afterlight.main",
+      "stableKey": "q-04",
+      "sortOrder": 3,
+      "type": "single-choice",
+      "prompt": "你会怎么处理？",
+      "context": "仓库盘点发现一批标签模糊的药品，部分人主张先留着应急。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.15,
+      "options": [
+        {
+          "id": "option.afterlight.04.a",
+          "questionId": "question.afterlight.04",
+          "stableKey": "q-04-a",
+          "sortOrder": 0,
+          "label": "隔离存放并标明未知，不让它进入常规使用。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.04.a",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.04.a",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.04.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.04.a",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.04.a",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.04.a",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.04.a",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.04.a",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.04.a",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.04.a",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.04.b",
+          "questionId": "question.afterlight.04",
+          "stableKey": "q-04-b",
+          "sortOrder": 1,
+          "label": "请有资质知识的人核对包装与保存状态。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.04.b",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.04.b",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.04.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.04.b",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.04.b",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.04.b",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.04.b",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.04.b",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.04.b",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.04.b",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.04.c",
+          "questionId": "question.afterlight.04",
+          "stableKey": "q-04-c",
+          "sortOrder": 2,
+          "label": "记录批次后按安全规范处置，避免未来误用。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.04.c",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.04.c",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.04.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.04.c",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.04.c",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.04.c",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.04.c",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.04.c",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.04.c",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.04.c",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.04.d",
+          "questionId": "question.afterlight.04",
+          "stableKey": "q-04-d",
+          "sortOrder": 3,
+          "label": "保留可确认部分，其余不因稀缺而降低安全标准。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.04.d",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.04.d",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.04.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.04.d",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.04.d",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.04.d",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.04.d",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.04.d",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.04.d",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.04.d",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.afterlight.05",
+      "testId": "test.afterlight.main",
+      "stableKey": "q-05",
+      "sortOrder": 4,
+      "type": "single-choice",
+      "prompt": "你会如何回应？",
+      "context": "远处建筑亮起规律灯光，可能是求援，也可能只是故障设备。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1,
+      "options": [
+        {
+          "id": "option.afterlight.05.a",
+          "questionId": "question.afterlight.05",
+          "stableKey": "q-05-a",
+          "sortOrder": 0,
+          "label": "从安全位置观察规律，先尝试低暴露信号回应。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.05.a",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.05.a",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.05.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.05.a",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.05.a",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.05.a",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.05.a",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.05.a",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.05.a",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.05.a",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.05.b",
+          "questionId": "question.afterlight.05",
+          "stableKey": "q-05-b",
+          "sortOrder": 1,
+          "label": "派两人白天远距查看，并约定明确返回时间。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.05.b",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.05.b",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.05.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.05.b",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.05.b",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.05.b",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.05.b",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.05.b",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.05.b",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.05.b",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.05.c",
+          "questionId": "question.afterlight.05",
+          "stableKey": "q-05-c",
+          "sortOrder": 2,
+          "label": "暂不接近，把现象加入地图等待更多证据。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.05.c",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.05.c",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.05.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.05.c",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.05.c",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.05.c",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.05.c",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.05.c",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.05.c",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.05.c",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.05.d",
+          "questionId": "question.afterlight.05",
+          "stableKey": "q-05-d",
+          "sortOrder": 3,
+          "label": "联系其他观察点，确认是否有人从不同角度看见。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.05.d",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.05.d",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.05.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.05.d",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.05.d",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.05.d",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.05.d",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.05.d",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.05.d",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.05.d",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.afterlight.06",
+      "testId": "test.afterlight.main",
+      "stableKey": "q-06",
+      "sortOrder": 5,
+      "type": "single-choice",
+      "prompt": "你会支持哪种方案？",
+      "context": "菜园产量下降，有人提议把所有种子都播下以争取眼前收成。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.05,
+      "options": [
+        {
+          "id": "option.afterlight.06.a",
+          "questionId": "question.afterlight.06",
+          "stableKey": "q-06-a",
+          "sortOrder": 0,
+          "label": "保留多样种子库，只用一部分进行当季种植。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.06.a",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.06.a",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.06.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.06.a",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.06.a",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.06.a",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.06.a",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.06.a",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.06.a",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.06.a",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.06.b",
+          "questionId": "question.afterlight.06",
+          "stableKey": "q-06-b",
+          "sortOrder": 1,
+          "label": "先改善土壤和灌溉，再决定播种比例。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.06.b",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.06.b",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.06.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.06.b",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.06.b",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.06.b",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.06.b",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.06.b",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.06.b",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.06.b",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.06.c",
+          "questionId": "question.afterlight.06",
+          "stableKey": "q-06-c",
+          "sortOrder": 2,
+          "label": "划分试验小区，比较不同方案后扩大有效做法。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.06.c",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.06.c",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.06.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.06.c",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.06.c",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.06.c",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.06.c",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.06.c",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.06.c",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.06.c",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.06.d",
+          "questionId": "question.afterlight.06",
+          "stableKey": "q-06-d",
+          "sortOrder": 3,
+          "label": "根据人口真实需求调整菜单，降低对单一作物依赖。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.06.d",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.06.d",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.06.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.06.d",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.06.d",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.06.d",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.06.d",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.06.d",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.06.d",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.06.d",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.afterlight.07",
+      "testId": "test.afterlight.main",
+      "stableKey": "q-07",
+      "sortOrder": 6,
+      "type": "single-choice",
+      "prompt": "你会怎样协调？",
+      "context": "两个维修组都需要最后一套精密工具，一个负责供暖，一个负责运输。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.1,
+      "options": [
+        {
+          "id": "option.afterlight.07.a",
+          "questionId": "question.afterlight.07",
+          "stableKey": "q-07-a",
+          "sortOrder": 0,
+          "label": "按故障紧迫度排时段，共享工具并记录交接。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.07.a",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.07.a",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.07.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.07.a",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.07.a",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.07.a",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.07.a",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.07.a",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.07.a",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.07.a",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.07.b",
+          "questionId": "question.afterlight.07",
+          "stableKey": "q-07-b",
+          "sortOrder": 1,
+          "label": "拆分工具组件，让两边先完成不冲突的步骤。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.07.b",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.07.b",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.07.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.07.b",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.07.b",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.07.b",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.07.b",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.07.b",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.07.b",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.07.b",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.07.c",
+          "questionId": "question.afterlight.07",
+          "stableKey": "q-07-c",
+          "sortOrder": 2,
+          "label": "集中力量修好更影响生命安全的系统。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.07.c",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.07.c",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.07.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.07.c",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.07.c",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.07.c",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.07.c",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.07.c",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.07.c",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.07.c",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.07.d",
+          "questionId": "question.afterlight.07",
+          "stableKey": "q-07-d",
+          "sortOrder": 3,
+          "label": "寻找替代工艺，同时联系邻区借用设备。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.07.d",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.07.d",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.07.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.07.d",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.07.d",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.07.d",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.07.d",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.07.d",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.07.d",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.07.d",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.afterlight.08",
+      "testId": "test.afterlight.main",
+      "stableKey": "q-08",
+      "sortOrder": 7,
+      "type": "single-choice",
+      "prompt": "你会推动怎样的决定？",
+      "context": "队伍准备迁往新的聚居地，但一位行动不便的成员会显著拖慢速度。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.15,
+      "options": [
+        {
+          "id": "option.afterlight.08.a",
+          "questionId": "question.afterlight.08",
+          "stableKey": "q-08-a",
+          "sortOrder": 0,
+          "label": "重新设计运输和轮换方案，把他纳入整体计划。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.08.a",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.08.a",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.08.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.08.a",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.08.a",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.08.a",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.08.a",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.08.a",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.08.a",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.08.a",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.08.b",
+          "questionId": "question.afterlight.08",
+          "stableKey": "q-08-b",
+          "sortOrder": 1,
+          "label": "先派先遣队建立中途补给点，降低全队压力。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.08.b",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.08.b",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.08.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.08.b",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.08.b",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.08.b",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.08.b",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.08.b",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.08.b",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.08.b",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.08.c",
+          "questionId": "question.afterlight.08",
+          "stableKey": "q-08-c",
+          "sortOrder": 2,
+          "label": "坦诚讨论风险与资源，让本人也参与决定。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.08.c",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.08.c",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.08.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.08.c",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.08.c",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.08.c",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.08.c",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.08.c",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.08.c",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.08.c",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.08.d",
+          "questionId": "question.afterlight.08",
+          "stableKey": "q-08-d",
+          "sortOrder": 3,
+          "label": "评估留守条件；只有确实安全且自愿才考虑分开。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.08.d",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.08.d",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.08.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.08.d",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.08.d",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.08.d",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.08.d",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.08.d",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.08.d",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.08.d",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.afterlight.09",
+      "testId": "test.afterlight.main",
+      "stableKey": "q-09",
+      "sortOrder": 8,
+      "type": "single-choice",
+      "prompt": "你会先做什么？",
+      "context": "一则未经证实的消息称主干道路即将封闭，社区开始抢购物资。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1,
+      "options": [
+        {
+          "id": "option.afterlight.09.a",
+          "questionId": "question.afterlight.09",
+          "stableKey": "q-09-a",
+          "sortOrder": 0,
+          "label": "发布已知与未知清单，承诺固定时间更新。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.09.a",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.09.a",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.09.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.09.a",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.09.a",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.09.a",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.09.a",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.09.a",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.09.a",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.09.a",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.09.b",
+          "questionId": "question.afterlight.09",
+          "stableKey": "q-09-b",
+          "sortOrder": 1,
+          "label": "核对多个独立来源，不转发只有单一出处的内容。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.09.b",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.09.b",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.09.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.09.b",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.09.b",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.09.b",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.09.b",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.09.b",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.09.b",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.09.b",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.09.c",
+          "questionId": "question.afterlight.09",
+          "stableKey": "q-09-c",
+          "sortOrder": 2,
+          "label": "限制短时集中领取，先保护基本供应秩序。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.09.c",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.09.c",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.09.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.09.c",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.09.c",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.09.c",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.09.c",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.09.c",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.09.c",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.09.c",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.09.d",
+          "questionId": "question.afterlight.09",
+          "stableKey": "q-09-d",
+          "sortOrder": 3,
+          "label": "组织路线侦察与库存复核，让决策依赖现场证据。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.09.d",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.09.d",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.09.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.09.d",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.09.d",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.09.d",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.09.d",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.09.d",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.09.d",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.09.d",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.afterlight.10",
+      "testId": "test.afterlight.main",
+      "stableKey": "q-10",
+      "sortOrder": 9,
+      "type": "single-choice",
+      "prompt": "你会怎样取舍？",
+      "context": "一台旧服务器保存着社区记录，但持续供电会挤占照明用电。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.05,
+      "options": [
+        {
+          "id": "option.afterlight.10.a",
+          "questionId": "question.afterlight.10",
+          "stableKey": "q-10-a",
+          "sortOrder": 0,
+          "label": "定时启动完成备份，其余时间关闭设备。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.10.a",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.10.a",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.10.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.10.a",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.10.a",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.10.a",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.10.a",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.10.a",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.10.a",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.10.a",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.10.b",
+          "questionId": "question.afterlight.10",
+          "stableKey": "q-10-b",
+          "sortOrder": 1,
+          "label": "筛选关键记录转存到低耗介质。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.10.b",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.10.b",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.10.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.10.b",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.10.b",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.10.b",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.10.b",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.10.b",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.10.b",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.10.b",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.10.c",
+          "questionId": "question.afterlight.10",
+          "stableKey": "q-10-c",
+          "sortOrder": 2,
+          "label": "优先照明，待电力稳定后再恢复非紧急数据。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.10.c",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.10.c",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.10.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.10.c",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.10.c",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.10.c",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.10.c",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.10.c",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.10.c",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.10.c",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.10.d",
+          "questionId": "question.afterlight.10",
+          "stableKey": "q-10-d",
+          "sortOrder": 3,
+          "label": "让记录管理者说明价值，再共同设定保存等级。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.10.d",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.10.d",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.10.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.10.d",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.10.d",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.10.d",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.10.d",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.10.d",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.10.d",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.10.d",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.afterlight.11",
+      "testId": "test.afterlight.main",
+      "stableKey": "q-11",
+      "sortOrder": 10,
+      "type": "single-choice",
+      "prompt": "你会如何重整团队？",
+      "context": "连续数周的高压让值班者开始互相指责，错误也在增加。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.1,
+      "options": [
+        {
+          "id": "option.afterlight.11.a",
+          "questionId": "question.afterlight.11",
+          "stableKey": "q-11-a",
+          "sortOrder": 0,
+          "label": "立即缩短班次并增加交叉复核，先降低疲劳风险。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.11.a",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.11.a",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.11.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.11.a",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.11.a",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.11.a",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.11.a",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.11.a",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.11.a",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.11.a",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.11.b",
+          "questionId": "question.afterlight.11",
+          "stableKey": "q-11-b",
+          "sortOrder": 1,
+          "label": "召开不追责复盘，把系统问题与个人责任分开。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.11.b",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.11.b",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.11.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.11.b",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.11.b",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.11.b",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.11.b",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.11.b",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.11.b",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.11.b",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.11.c",
+          "questionId": "question.afterlight.11",
+          "stableKey": "q-11-c",
+          "sortOrder": 2,
+          "label": "让长期值班者休整，由储备人员在带领下接班。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.11.c",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.11.c",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.11.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.11.c",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.11.c",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.11.c",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.11.c",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.11.c",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.11.c",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.11.c",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.11.d",
+          "questionId": "question.afterlight.11",
+          "stableKey": "q-11-d",
+          "sortOrder": 3,
+          "label": "重排任务优先级，暂停对生存没有直接影响的工作。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.11.d",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.11.d",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.11.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.11.d",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.11.d",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.11.d",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.11.d",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.11.d",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.11.d",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.11.d",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.afterlight.12",
+      "testId": "test.afterlight.main",
+      "stableKey": "q-12",
+      "sortOrder": 11,
+      "type": "single-choice",
+      "prompt": "你会怎样推动长期选择？",
+      "context": "情况逐渐稳定，你们只能先恢复学校、工坊、诊疗点中的两个。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.15,
+      "options": [
+        {
+          "id": "option.afterlight.12.a",
+          "questionId": "question.afterlight.12",
+          "stableKey": "q-12-a",
+          "sortOrder": 0,
+          "label": "评估最迫切需求与相互依赖，再公开阶段计划。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.12.a",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.12.a",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.12.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.12.a",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.12.a",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.12.a",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.12.a",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.12.a",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.12.a",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.12.a",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.12.b",
+          "questionId": "question.afterlight.12",
+          "stableKey": "q-12-b",
+          "sortOrder": 1,
+          "label": "先恢复诊疗与学校，保证健康和知识传递。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.12.b",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.12.b",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.12.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.12.b",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.12.b",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.12.b",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.12.b",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.12.b",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.12.b",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.12.b",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.12.c",
+          "questionId": "question.afterlight.12",
+          "stableKey": "q-12-c",
+          "sortOrder": 2,
+          "label": "先恢复诊疗与工坊，让基本修复能力尽快回归。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.12.c",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.12.c",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.12.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.12.c",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.12.c",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.12.c",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.12.c",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.12.c",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.12.c",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.12.c",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.afterlight.12.d",
+          "questionId": "question.afterlight.12",
+          "stableKey": "q-12-d",
+          "sortOrder": 3,
+          "label": "采用共享空间和轮换时段，让三类功能先有最小起点。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.afterlight.12.d",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.12.d",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.12.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.12.d",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.12.d",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.afterlight.12.d",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.12.d",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.afterlight.12.d",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.afterlight.12.d",
+              "dimensionId": "dimension.afterlight.mobilityRooting",
+              "weight": 18
+            },
+            {
+              "optionId": "option.afterlight.12.d",
+              "dimensionId": "dimension.afterlight.repairCommand",
+              "weight": 18
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "character.afterlight.watertower-coordinator",
+      "worldId": "world.afterlight",
+      "testId": "test.afterlight.main",
+      "stableKey": "watertower-coordinator",
+      "name": "水塔调度员",
+      "shortTitle": "让稀缺资源公平流动的人",
+      "summary": "你会把存量、需求与恢复速度放在同一张图上，避免恐慌替代判断。",
+      "keywords": ["资源统筹", "透明", "节制", "系统思维"],
+      "freeExplanation": "资源紧张时，你倾向公开事实、设定优先级，并根据新数据及时调整。 你的透明调度能降低猜疑，让有限供给支撑更多人的基本生活。 同时，数字背后仍是具体的人，规则需要为特殊困境保留说明清楚的例外。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 0,
+      "globalVector": {
+        "socialEnergy": 55.44,
+        "exploration": 68.59,
+        "decisionWarmth": 48.29,
+        "structure": 42.29,
+        "risk": 35.02,
+        "dominance": 49.44,
+        "principle": 55.44,
+        "stress": 68.59
+      },
+      "localVector": {
+        "mobilityRooting": 48.29,
+        "repairCommand": 42.29
+      },
+      "resultTemplate": {
+        "id": "result.afterlight.watertower-coordinator.zh-cn",
+        "characterId": "character.afterlight.watertower-coordinator",
+        "locale": "zh-CN",
+        "headline": "水塔调度员 · 让稀缺资源公平流动的人",
+        "tagline": "你会把存量、需求与恢复速度放在同一张图上，避免恐慌替代判断。",
+        "keywords": ["资源统筹", "透明", "节制", "系统思维"],
+        "whyLines": [
+          "资源紧张时，你倾向公开事实、设定优先级，并根据新数据及时调整。",
+          "你的透明调度能降低猜疑，让有限供给支撑更多人的基本生活。",
+          "数字背后仍是具体的人，规则需要为特殊困境保留说明清楚的例外。"
+        ],
+        "freeSummary": "你守着聚居地最高处的水位刻度，让每一滴都流向真实需要。 你会把存量、需求与恢复速度放在同一张图上，避免恐慌替代判断。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "余光之后，我想守住的是：稀缺可以被管理，尊严不能被省略。"
+      }
+    },
+    {
+      "id": "character.afterlight.oldnet-restorer",
+      "worldId": "world.afterlight",
+      "testId": "test.afterlight.main",
+      "stableKey": "oldnet-restorer",
+      "name": "旧网修复师",
+      "shortTitle": "从断点里重新接通信号的人",
+      "summary": "你不迷信完整设备，擅长从残存部件和记录中恢复关键功能。",
+      "keywords": ["修复", "耐心排障", "知识共享", "连接"],
+      "freeExplanation": "系统失效时，你先定位断点、建立替代路径，再留下别人能维护的说明。 你的修复让信息重新流动，也把个人技术转化为社区共同能力。 同时，沉浸排障时容易忽略现场优先级，需要不断确认修复是否仍最关键。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 1,
+      "globalVector": {
+        "socialEnergy": 44.91,
+        "exploration": 49.48,
+        "decisionWarmth": 51.05,
+        "structure": 45.08,
+        "risk": 51.52,
+        "dominance": 38.93,
+        "principle": 44.91,
+        "stress": 49.48
+      },
+      "localVector": {
+        "mobilityRooting": 51.05,
+        "repairCommand": 45.08
+      },
+      "resultTemplate": {
+        "id": "result.afterlight.oldnet-restorer.zh-cn",
+        "characterId": "character.afterlight.oldnet-restorer",
+        "locale": "zh-CN",
+        "headline": "旧网修复师 · 从断点里重新接通信号的人",
+        "tagline": "你不迷信完整设备，擅长从残存部件和记录中恢复关键功能。",
+        "keywords": ["修复", "耐心排障", "知识共享", "连接"],
+        "whyLines": [
+          "系统失效时，你先定位断点、建立替代路径，再留下别人能维护的说明。",
+          "你的修复让信息重新流动，也把个人技术转化为社区共同能力。",
+          "沉浸排障时容易忽略现场优先级，需要不断确认修复是否仍最关键。"
+        ],
+        "freeSummary": "你蹲在旧机柜旁，把微弱噪声一点点调回可以被听懂的信号。 你不迷信完整设备，擅长从残存部件和记录中恢复关键功能。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "余光之后，我会从一个断点开始，把彼此重新连接起来。"
+      }
+    },
+    {
+      "id": "character.afterlight.boundary-scout",
+      "worldId": "world.afterlight",
+      "testId": "test.afterlight.main",
+      "stableKey": "boundary-scout",
+      "name": "边界侦察员",
+      "shortTitle": "以证据为未知划出安全路线的人",
+      "summary": "你愿意走向未知，但会带着明确目标、退路和可共享的现场记录。",
+      "keywords": ["观察", "谨慎探索", "回报机制", "机动"],
+      "freeExplanation": "面对模糊信号，你先降低暴露、分步验证，并按约定时间回报。 你的探索能扩展社区选择，同时避免把勇敢等同于无准备冒险。 同时，长期处在边界会让警觉难以关闭，归队后的恢复同样重要。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 2,
+      "globalVector": {
+        "socialEnergy": 67.4,
+        "exploration": 52.23,
+        "decisionWarmth": 58.68,
+        "structure": 38.05,
+        "risk": 47.26,
+        "dominance": 46.77,
+        "principle": 67.4,
+        "stress": 52.23
+      },
+      "localVector": {
+        "mobilityRooting": 58.68,
+        "repairCommand": 38.05
+      },
+      "resultTemplate": {
+        "id": "result.afterlight.boundary-scout.zh-cn",
+        "characterId": "character.afterlight.boundary-scout",
+        "locale": "zh-CN",
+        "headline": "边界侦察员 · 以证据为未知划出安全路线的人",
+        "tagline": "你愿意走向未知，但会带着明确目标、退路和可共享的现场记录。",
+        "keywords": ["观察", "谨慎探索", "回报机制", "机动"],
+        "whyLines": [
+          "面对模糊信号，你先降低暴露、分步验证，并按约定时间回报。",
+          "你的探索能扩展社区选择，同时避免把勇敢等同于无准备冒险。",
+          "长期处在边界会让警觉难以关闭，归队后的恢复同样重要。"
+        ],
+        "freeSummary": "你沿着地图空白处行走，把未知变成一条能安全讨论的线。 你愿意走向未知，但会带着明确目标、退路和可共享的现场记录。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "余光之后，我会去看远方，但每一次出发都带着清楚的归路。"
+      }
+    },
+    {
+      "id": "character.afterlight.seed-guardian",
+      "worldId": "world.afterlight",
+      "testId": "test.afterlight.main",
+      "stableKey": "seed-guardian",
+      "name": "种子守护者",
+      "shortTitle": "为尚未到来的季节保存可能的人",
+      "summary": "你愿意在眼前匮乏中仍为未来保留选择，不把全部希望押在一次收成。",
+      "keywords": ["长期主义", "多样性", "照料", "克制"],
+      "freeExplanation": "你会分类保存、谨慎试种，并让种植知识不只掌握在一个人手里。 你的长线照料让社区拥有恢复能力，而不仅是撑过今天。 同时，保存不能脱离当下饥饿，需要持续平衡未来储备与现实需求。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 3,
+      "globalVector": {
+        "socialEnergy": 52.2,
+        "exploration": 48.48,
+        "decisionWarmth": 71.06,
+        "structure": 52.19,
+        "risk": 51.61,
+        "dominance": 33.33,
+        "principle": 52.2,
+        "stress": 48.48
+      },
+      "localVector": {
+        "mobilityRooting": 71.06,
+        "repairCommand": 52.19
+      },
+      "resultTemplate": {
+        "id": "result.afterlight.seed-guardian.zh-cn",
+        "characterId": "character.afterlight.seed-guardian",
+        "locale": "zh-CN",
+        "headline": "种子守护者 · 为尚未到来的季节保存可能的人",
+        "tagline": "你愿意在眼前匮乏中仍为未来保留选择，不把全部希望押在一次收成。",
+        "keywords": ["长期主义", "多样性", "照料", "克制"],
+        "whyLines": [
+          "你会分类保存、谨慎试种，并让种植知识不只掌握在一个人手里。",
+          "你的长线照料让社区拥有恢复能力，而不仅是撑过今天。",
+          "保存不能脱离当下饥饿，需要持续平衡未来储备与现实需求。"
+        ],
+        "freeSummary": "你守着干燥安静的种子室，也守着下一季可能出现的绿色。 你愿意在眼前匮乏中仍为未来保留选择，不把全部希望押在一次收成。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "余光之后，我想保存的不只是种子，还有未来重新选择的权利。"
+      }
+    },
+    {
+      "id": "character.afterlight.nightshift-mediator",
+      "worldId": "world.afterlight",
+      "testId": "test.afterlight.main",
+      "stableKey": "nightshift-mediator",
+      "name": "夜班协调员",
+      "shortTitle": "在疲惫中让团队重新合作的人",
+      "summary": "你能看见冲突背后的疲劳、信息差与负荷不均，并把它们转成可调整的安排。",
+      "keywords": ["协作", "情绪识别", "排班", "冲突修复"],
+      "freeExplanation": "指责升高时，你先降低风险任务，再让事实、感受和责任分别被说清。 你的协调让团队不必靠硬撑运转，也减少压力中的次生伤害。 同时，总做缓冲者会吸收太多情绪，需要让制度承担本该承担的部分。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 4,
+      "globalVector": {
+        "socialEnergy": 42.55,
+        "exploration": 38.77,
+        "decisionWarmth": 35.04,
+        "structure": 53.47,
+        "risk": 59.46,
+        "dominance": 60.99,
+        "principle": 42.55,
+        "stress": 38.77
+      },
+      "localVector": {
+        "mobilityRooting": 35.04,
+        "repairCommand": 53.47
+      },
+      "resultTemplate": {
+        "id": "result.afterlight.nightshift-mediator.zh-cn",
+        "characterId": "character.afterlight.nightshift-mediator",
+        "locale": "zh-CN",
+        "headline": "夜班协调员 · 在疲惫中让团队重新合作的人",
+        "tagline": "你能看见冲突背后的疲劳、信息差与负荷不均，并把它们转成可调整的安排。",
+        "keywords": ["协作", "情绪识别", "排班", "冲突修复"],
+        "whyLines": [
+          "指责升高时，你先降低风险任务，再让事实、感受和责任分别被说清。",
+          "你的协调让团队不必靠硬撑运转，也减少压力中的次生伤害。",
+          "总做缓冲者会吸收太多情绪，需要让制度承担本该承担的部分。"
+        ],
+        "freeSummary": "你在交班灯下核对名单，也让每个人知道自己可以安全说累。 你能看见冲突背后的疲劳、信息差与负荷不均，并把它们转成可调整的安排。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "余光之后，我会守住一张可持续的班表，也守住彼此不被耗尽。"
+      }
+    },
+    {
+      "id": "character.afterlight.mobile-caregiver",
+      "worldId": "world.afterlight",
+      "testId": "test.afterlight.main",
+      "stableKey": "mobile-caregiver",
+      "name": "移动诊疗者",
+      "shortTitle": "把安全照料带到路上的人",
+      "summary": "你善于在条件有限时稳定局面，并诚实区分能做、不能做与需要转介的事。",
+      "keywords": ["专业判断", "应变", "关怀", "边界"],
+      "freeExplanation": "面对健康需求，你优先保障基本安全、记录变化，并寻找可靠专业协作。 你的照料让迁徙和不确定中的人仍能获得尊重与连续关注。 同时，帮助欲不能替代资质和休息，清楚转介与自我保护同样重要。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 5,
+      "globalVector": {
+        "socialEnergy": 44.61,
+        "exploration": 62.13,
+        "decisionWarmth": 62.63,
+        "structure": 60.98,
+        "risk": 39.28,
+        "dominance": 42.96,
+        "principle": 44.61,
+        "stress": 62.13
+      },
+      "localVector": {
+        "mobilityRooting": 62.63,
+        "repairCommand": 60.98
+      },
+      "resultTemplate": {
+        "id": "result.afterlight.mobile-caregiver.zh-cn",
+        "characterId": "character.afterlight.mobile-caregiver",
+        "locale": "zh-CN",
+        "headline": "移动诊疗者 · 把安全照料带到路上的人",
+        "tagline": "你善于在条件有限时稳定局面，并诚实区分能做、不能做与需要转介的事。",
+        "keywords": ["专业判断", "应变", "关怀", "边界"],
+        "whyLines": [
+          "面对健康需求，你优先保障基本安全、记录变化，并寻找可靠专业协作。",
+          "你的照料让迁徙和不确定中的人仍能获得尊重与连续关注。",
+          "帮助欲不能替代资质和休息，清楚转介与自我保护同样重要。"
+        ],
+        "freeSummary": "你背着轻量医疗包穿行聚居点，让照料不被固定地点限制。 你善于在条件有限时稳定局面，并诚实区分能做、不能做与需要转介的事。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "余光之后，我愿带着诚实的照料上路，不夸大，也不轻放。"
+      }
+    },
+    {
+      "id": "character.afterlight.community-builder",
+      "worldId": "world.afterlight",
+      "testId": "test.afterlight.main",
+      "stableKey": "community-builder",
+      "name": "社区建造师",
+      "shortTitle": "把临时避难所变成共同生活的人",
+      "summary": "你关注空间如何支持安全、协作与日常尊严，而不只追求快速搭起外壳。",
+      "keywords": ["建造", "参与式设计", "实用", "扎根"],
+      "freeExplanation": "你会询问使用者、利用现有材料，并让维护方式足够简单可学。 你的建造把短期应急连接到长期生活，让人重新拥有归属感。 同时，扎根投入很大时，要持续确认环境是否仍适合留下。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 6,
+      "globalVector": {
+        "socialEnergy": 52.82,
+        "exploration": 56.38,
+        "decisionWarmth": 31.51,
+        "structure": 39.52,
+        "risk": 45.27,
+        "dominance": 60.83,
+        "principle": 52.82,
+        "stress": 56.38
+      },
+      "localVector": {
+        "mobilityRooting": 31.51,
+        "repairCommand": 39.52
+      },
+      "resultTemplate": {
+        "id": "result.afterlight.community-builder.zh-cn",
+        "characterId": "character.afterlight.community-builder",
+        "locale": "zh-CN",
+        "headline": "社区建造师 · 把临时避难所变成共同生活的人",
+        "tagline": "你关注空间如何支持安全、协作与日常尊严，而不只追求快速搭起外壳。",
+        "keywords": ["建造", "参与式设计", "实用", "扎根"],
+        "whyLines": [
+          "你会询问使用者、利用现有材料，并让维护方式足够简单可学。",
+          "你的建造把短期应急连接到长期生活，让人重新拥有归属感。",
+          "扎根投入很大时，要持续确认环境是否仍适合留下。"
+        ],
+        "freeSummary": "你从一面挡风墙开始，慢慢建出可以学习、休息和相遇的地方。 你关注空间如何支持安全、协作与日常尊严，而不只追求快速搭起外壳。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "余光之后，我想建的不只是屋顶，而是一种能共同生活的办法。"
+      }
+    },
+    {
+      "id": "character.afterlight.risk-recorder",
+      "worldId": "world.afterlight",
+      "testId": "test.afterlight.main",
+      "stableKey": "risk-recorder",
+      "name": "风险记录员",
+      "shortTitle": "让错误变成公共知识的人",
+      "summary": "你会把事故、近失和不确定写清楚，让后来者不必重复支付同样代价。",
+      "keywords": ["记录", "复盘", "证据", "预防"],
+      "freeExplanation": "事件发生后，你区分事实与猜测，关注系统条件而不只寻找替罪者。 你的记录能改善流程、传递经验，并让决策拥有可追溯依据。 同时，记录若只留下风险，会让人失去行动勇气，也要保存有效实践。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 7,
+      "globalVector": {
+        "socialEnergy": 61.82,
+        "exploration": 40.58,
+        "decisionWarmth": 42.13,
+        "structure": 35.28,
+        "risk": 57.58,
+        "dominance": 54.97,
+        "principle": 61.82,
+        "stress": 40.58
+      },
+      "localVector": {
+        "mobilityRooting": 42.13,
+        "repairCommand": 35.28
+      },
+      "resultTemplate": {
+        "id": "result.afterlight.risk-recorder.zh-cn",
+        "characterId": "character.afterlight.risk-recorder",
+        "locale": "zh-CN",
+        "headline": "风险记录员 · 让错误变成公共知识的人",
+        "tagline": "你会把事故、近失和不确定写清楚，让后来者不必重复支付同样代价。",
+        "keywords": ["记录", "复盘", "证据", "预防"],
+        "whyLines": [
+          "事件发生后，你区分事实与猜测，关注系统条件而不只寻找替罪者。",
+          "你的记录能改善流程、传递经验，并让决策拥有可追溯依据。",
+          "记录若只留下风险，会让人失去行动勇气，也要保存有效实践。"
+        ],
+        "freeSummary": "你整理每一页磨损的日志，把昨天的代价变成明天的护栏。 你会把事故、近失和不确定写清楚，让后来者不必重复支付同样代价。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "余光之后，我会认真记下哪里差点失守，也记下我们怎样修好了它。"
+      }
+    },
+    {
+      "id": "character.afterlight.supply-negotiator",
+      "worldId": "world.afterlight",
+      "testId": "test.afterlight.main",
+      "stableKey": "supply-negotiator",
+      "name": "物资谈判者",
+      "shortTitle": "在交换中维护长期信用的人",
+      "summary": "你能在稀缺环境中看清双方需求，不让一次交易耗尽未来合作。",
+      "keywords": ["谈判", "公平交换", "关系网络", "现实感"],
+      "freeExplanation": "你会明确底线、核实供给，并设计彼此都能持续兑现的交换。 你的沟通扩大资源来源，也降低误解和强势压价带来的冲突。 同时，过于关注可交换价值时，别忘了有些基本援助不应只按筹码衡量。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 8,
+      "globalVector": {
+        "socialEnergy": 35.61,
+        "exploration": 58.66,
+        "decisionWarmth": 40.62,
+        "structure": 59.22,
+        "risk": 43.29,
+        "dominance": 54.21,
+        "principle": 35.61,
+        "stress": 58.66
+      },
+      "localVector": {
+        "mobilityRooting": 40.62,
+        "repairCommand": 59.22
+      },
+      "resultTemplate": {
+        "id": "result.afterlight.supply-negotiator.zh-cn",
+        "characterId": "character.afterlight.supply-negotiator",
+        "locale": "zh-CN",
+        "headline": "物资谈判者 · 在交换中维护长期信用的人",
+        "tagline": "你能在稀缺环境中看清双方需求，不让一次交易耗尽未来合作。",
+        "keywords": ["谈判", "公平交换", "关系网络", "现实感"],
+        "whyLines": [
+          "你会明确底线、核实供给，并设计彼此都能持续兑现的交换。",
+          "你的沟通扩大资源来源，也降低误解和强势压价带来的冲突。",
+          "过于关注可交换价值时，别忘了有些基本援助不应只按筹码衡量。"
+        ],
+        "freeSummary": "你在两张库存表之间搭桥，让一次交换成为下一次信任的起点。 你能在稀缺环境中看清双方需求，不让一次交易耗尽未来合作。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "余光之后，我会谈清代价，也会给长期信用留下位置。"
+      }
+    },
+    {
+      "id": "character.afterlight.migration-navigator",
+      "worldId": "world.afterlight",
+      "testId": "test.afterlight.main",
+      "stableKey": "migration-navigator",
+      "name": "迁徙领航员",
+      "shortTitle": "为移动中的群体保留方向与节奏的人",
+      "summary": "你能把目的地、队伍能力和途中补给一起考虑，让迁徙不是盲目逃离。",
+      "keywords": ["路线规划", "决断", "照顾差异", "远见"],
+      "freeExplanation": "出发前你建立分段目标与回报点，途中依据最脆弱成员调整节奏。 你的全局判断让群体在变化中保持组织和选择权。 同时，领航不代表独自决定，重大方向仍需让承担后果的人参与。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 9,
+      "globalVector": {
+        "socialEnergy": 55.89,
+        "exploration": 51.14,
+        "decisionWarmth": 48.88,
+        "structure": 56.09,
+        "risk": 48.54,
+        "dominance": 63.1,
+        "principle": 55.89,
+        "stress": 51.14
+      },
+      "localVector": {
+        "mobilityRooting": 48.88,
+        "repairCommand": 56.09
+      },
+      "resultTemplate": {
+        "id": "result.afterlight.migration-navigator.zh-cn",
+        "characterId": "character.afterlight.migration-navigator",
+        "locale": "zh-CN",
+        "headline": "迁徙领航员 · 为移动中的群体保留方向与节奏的人",
+        "tagline": "你能把目的地、队伍能力和途中补给一起考虑，让迁徙不是盲目逃离。",
+        "keywords": ["路线规划", "决断", "照顾差异", "远见"],
+        "whyLines": [
+          "出发前你建立分段目标与回报点，途中依据最脆弱成员调整节奏。",
+          "你的全局判断让群体在变化中保持组织和选择权。",
+          "领航不代表独自决定，重大方向仍需让承担后果的人参与。"
+        ],
+        "freeSummary": "你走在车队前方看风向，也不断回头确认最后一人仍在队伍里。 你能把目的地、队伍能力和途中补给一起考虑，让迁徙不是盲目逃离。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "余光之后，我会把远方画成一段段所有人都能抵达的路。"
+      }
+    },
+    {
+      "id": "character.afterlight.quiet-observer",
+      "worldId": "world.afterlight",
+      "testId": "test.afterlight.main",
+      "stableKey": "quiet-observer",
+      "name": "静默观察员",
+      "shortTitle": "在噪声里辨认真实变化的人",
+      "summary": "你不急着响应每一个传言，更愿意通过连续观察确认趋势。",
+      "keywords": ["专注观察", "克制", "模式识别", "预警"],
+      "freeExplanation": "异常出现时，你记录时间、条件与重复性，再选择最小必要行动。 你的安静判断能过滤恐慌，为社区提供更可靠的预警。 同时，等待更多证据也有成本，需要提前设定何时必须行动的阈值。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 10,
+      "globalVector": {
+        "socialEnergy": 51.65,
+        "exploration": 32.52,
+        "decisionWarmth": 56.82,
+        "structure": 52.34,
+        "risk": 63.64,
+        "dominance": 47.17,
+        "principle": 51.65,
+        "stress": 32.52
+      },
+      "localVector": {
+        "mobilityRooting": 56.82,
+        "repairCommand": 52.34
+      },
+      "resultTemplate": {
+        "id": "result.afterlight.quiet-observer.zh-cn",
+        "characterId": "character.afterlight.quiet-observer",
+        "locale": "zh-CN",
+        "headline": "静默观察员 · 在噪声里辨认真实变化的人",
+        "tagline": "你不急着响应每一个传言，更愿意通过连续观察确认趋势。",
+        "keywords": ["专注观察", "克制", "模式识别", "预警"],
+        "whyLines": [
+          "异常出现时，你记录时间、条件与重复性，再选择最小必要行动。",
+          "你的安静判断能过滤恐慌，为社区提供更可靠的预警。",
+          "等待更多证据也有成本，需要提前设定何时必须行动的阈值。"
+        ],
+        "freeSummary": "你守在窗边和仪表旁，让微小变化在成为危机前先被看见。 你不急着响应每一个传言，更愿意通过连续观察确认趋势。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "余光之后，我会少一点喧哗，多留一份能被验证的观察。"
+      }
+    },
+    {
+      "id": "character.afterlight.story-archivist",
+      "worldId": "world.afterlight",
+      "testId": "test.afterlight.main",
+      "stableKey": "story-archivist",
+      "name": "故事保管员",
+      "shortTitle": "让重建不失去记忆与意义的人",
+      "summary": "你知道生存不仅需要物资，也需要人们理解经历并想象共同未来。",
+      "keywords": ["记忆", "倾听", "教育", "共同身份"],
+      "freeExplanation": "你会保存多种声音、日常技艺与重要教训，让记录服务于活着的人。 你的工作帮助群体处理失落、传递知识，并形成不排斥差异的身份。 同时，回望过去不能阻止当下行动，记忆需要与现实任务保持连接。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 11,
+      "globalVector": {
+        "socialEnergy": 33.45,
+        "exploration": 43.11,
+        "decisionWarmth": 54.15,
+        "structure": 68.85,
+        "risk": 56.05,
+        "dominance": 48.15,
+        "principle": 33.45,
+        "stress": 43.11
+      },
+      "localVector": {
+        "mobilityRooting": 54.15,
+        "repairCommand": 68.85
+      },
+      "resultTemplate": {
+        "id": "result.afterlight.story-archivist.zh-cn",
+        "characterId": "character.afterlight.story-archivist",
+        "locale": "zh-CN",
+        "headline": "故事保管员 · 让重建不失去记忆与意义的人",
+        "tagline": "你知道生存不仅需要物资，也需要人们理解经历并想象共同未来。",
+        "keywords": ["记忆", "倾听", "教育", "共同身份"],
+        "whyLines": [
+          "你会保存多种声音、日常技艺与重要教训，让记录服务于活着的人。",
+          "你的工作帮助群体处理失落、传递知识，并形成不排斥差异的身份。",
+          "回望过去不能阻止当下行动，记忆需要与现实任务保持连接。"
+        ],
+        "freeSummary": "你收好照片、口述和手写教程，让重建的人知道自己从何处走来。 你知道生存不仅需要物资，也需要人们理解经历并想象共同未来。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "余光之后，我会保管那些让我们仍愿意一起生活的故事。"
+      }
+    }
+  ],
+  "commercial": {
+    "freeResultEnabled": true,
+    "deepReportEnabled": false,
+    "displayPrice": 0,
+    "currency": "CNY",
+    "paywallTitle": "深度报告尚未启用",
+    "paywallDescription": "当前仅展示免费趣味结果；没有真实订单、支付或会员权益。"
+  },
+  "assets": [],
+  "contentHash": "sha256:7957ef3c0f4c88d8c9753de0b3371d7dceb44fd54352effa49374bc449437609"
+}

@@ -3,6 +3,7 @@ import {
   type AnonymousIdentity,
   type AnonymousIdentityId,
   type Answer,
+  type AttemptPublicationBinding,
   type AuthIdentity,
   type AuthSessionCredential,
   type AuthProvider,
@@ -49,6 +50,7 @@ export type InMemoryCloudIdentityMutation =
   | 'testAttempts.updateInProgress'
   | 'testAttempts.complete'
   | 'testAttempts.transferAnonymousOwnership'
+  | 'attemptPublicationBindings.create'
   | 'answers.create'
   | 'answers.replaceInProgress'
   | 'resultSnapshots.append'
@@ -116,6 +118,7 @@ export function createInMemoryCloudIdentityRepositories(
   const authSessionCredentials = new Map<string, AuthSessionCredential>();
   const authSessionIdsByTokenHash = new Map<string, string>();
   const testAttempts = new Map<string, TestAttempt>();
+  const attemptPublicationBindings = new Map<string, AttemptPublicationBinding>();
   const answers = new Map<string, Answer>();
   const answerIdsByQuestion = new Map<string, string>();
   const resultSnapshots = new Map<string, ResultSnapshot>();
@@ -164,6 +167,7 @@ export function createInMemoryCloudIdentityRepositories(
       authSessionCredentials: snapshotMap(authSessionCredentials),
       authSessionIdsByTokenHash: snapshotStringMap(authSessionIdsByTokenHash),
       testAttempts: snapshotMap(testAttempts),
+      attemptPublicationBindings: snapshotMap(attemptPublicationBindings),
       answers: snapshotMap(answers),
       answerIdsByQuestion: snapshotStringMap(answerIdsByQuestion),
       resultSnapshots: snapshotMap(resultSnapshots),
@@ -183,6 +187,7 @@ export function createInMemoryCloudIdentityRepositories(
     replaceMap(authSessionCredentials, snapshot.authSessionCredentials);
     replaceStringMap(authSessionIdsByTokenHash, snapshot.authSessionIdsByTokenHash);
     replaceMap(testAttempts, snapshot.testAttempts);
+    replaceMap(attemptPublicationBindings, snapshot.attemptPublicationBindings);
     replaceMap(answers, snapshot.answers);
     replaceStringMap(answerIdsByQuestion, snapshot.answerIdsByQuestion);
     replaceMap(resultSnapshots, snapshot.resultSnapshots);
@@ -598,6 +603,7 @@ export function createInMemoryCloudIdentityRepositories(
           answers.delete(answerId);
           answerIdsByQuestion.delete(answerQuestionKey(id, answer.questionId));
         }
+        attemptPublicationBindings.delete(id);
         testAttempts.delete(id);
         return clone(attempt);
       },
@@ -629,6 +635,46 @@ export function createInMemoryCloudIdentityRepositories(
         beforeMutation('testAttempts.transferAnonymousOwnership');
         testAttempts.set(transferred.id, clone(transferred));
         return clone(transferred);
+      },
+    },
+
+    attemptPublicationBindings: {
+      async create(input) {
+        const attempt = requireAttempt(input.attemptId);
+        if (attemptPublicationBindings.has(input.attemptId)) {
+          duplicateEntity('AttemptPublicationBinding', input.attemptId);
+        }
+        if (
+          !input.publicationId ||
+          !input.testVersionId ||
+          !input.modelVersionId ||
+          !input.resultTemplateVersionId ||
+          !Number.isFinite(Date.parse(input.createdAt))
+        ) {
+          throw new CloudIdentityContractError(
+            'REFERENCE_NOT_FOUND',
+            'AttemptPublicationBinding contains an invalid publication reference',
+          );
+        }
+        if (
+          attempt.testVersion !== input.testVersionId ||
+          attempt.modelVersion !== input.modelVersionId ||
+          attempt.resultTemplateVersion !== input.resultTemplateVersionId
+        ) {
+          throw new CloudIdentityContractError(
+            'IMMUTABLE_ATTEMPT_FIELD',
+            'Attempt publication binding must match the pinned Attempt tuple',
+          );
+        }
+        const binding = clone(input);
+        beforeMutation('attemptPublicationBindings.create');
+        attemptPublicationBindings.set(binding.attemptId, binding);
+        return clone(binding);
+      },
+
+      async findByAttemptId(attemptId) {
+        const binding = attemptPublicationBindings.get(attemptId);
+        return binding ? clone(binding) : undefined;
       },
     },
 
@@ -830,6 +876,7 @@ export function createInMemoryCloudIdentityRepositories(
       authSessionCredentials.clear();
       authSessionIdsByTokenHash.clear();
       testAttempts.clear();
+      attemptPublicationBindings.clear();
       answers.clear();
       answerIdsByQuestion.clear();
       resultSnapshots.clear();

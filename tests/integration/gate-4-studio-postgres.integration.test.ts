@@ -159,8 +159,8 @@ describePostgres.sequential('Gate 4 Studio real PostgreSQL closure', () => {
       select count(distinct trigger_name)::int as count
       from information_schema.triggers where trigger_schema = 'public'
     `;
-    expect(tables[0]?.count).toBe(34);
-    expect(triggers[0]?.count).toBe(23);
+    expect(tables[0]?.count).toBe(36);
+    expect(triggers[0]?.count).toBe(26);
     await expect(persistence.ping()).resolves.toBeUndefined();
   });
 
@@ -1123,17 +1123,43 @@ describePostgres.sequential('Gate 4 Studio real PostgreSQL closure', () => {
     ).toEqual(FORMAL_THREE_KINGDOMS_CONTENT.characters.map((entry) => entry.characterId));
   });
 
-  it('persists sanitized append-only audit records and rejects URL userinfo', async () => {
+  it('persists sanitized append-only audit records and rejects sensitive/credential URLs', async () => {
     const accessToken = 'f1-access-token-secret-value';
     const signature = 'f1-signature-secret-value';
     const password = 'f1-userinfo-password';
+
+    // Gate5 F1 Blocker 2: asset URLs carrying sensitive query names are
+    // rejected outright (shared Gate4 boundary), never persisted, and the
+    // rejection payload never echoes the secrets.
     const maliciousUrl = `https://assets.example.test/image.png?access_token=${accessToken}&signature=${signature}`;
+    const rejected = await authoring
+      .execute(actor, {
+        action: 'createAsset',
+        value: {
+          stableKey: 'f1-sensitive-query-asset',
+          kind: 'image',
+          url: maliciousUrl,
+          alt: 'Audit sanitation fixture',
+          width: 640,
+          height: 360,
+          usage: 'F1 sanitation proof',
+        },
+      })
+      .catch((error: unknown) => error);
+    expect(rejected).toMatchObject({ code: 'VALIDATION_FAILED' });
+    expect(JSON.stringify(rejected)).not.toContain(accessToken);
+    expect(JSON.stringify(rejected)).not.toContain(signature);
+    expect(
+      (await persistence.readSnapshot()).assets.some((entry) => entry.url === maliciousUrl),
+    ).toBe(false);
+
+    // A safe asset URL is accepted and its audit record is persisted.
     const asset = (await authoring.execute(actor, {
       action: 'createAsset',
       value: {
         stableKey: 'f1-sanitized-asset',
         kind: 'image',
-        url: maliciousUrl,
+        url: 'https://assets.example.test/image.png?v=1',
         alt: 'Audit sanitation fixture',
         width: 640,
         height: 360,
@@ -1146,7 +1172,7 @@ describePostgres.sequential('Gate 4 Studio real PostgreSQL closure', () => {
     const serializedAssetAudit = JSON.stringify(assetAudit);
     expect(serializedAssetAudit).not.toContain(accessToken);
     expect(serializedAssetAudit).not.toContain(signature);
-    expect(serializedAssetAudit).toContain('REDACTED');
+    expect(serializedAssetAudit).not.toContain(password);
 
     const directAudit = await persistence.appendAudit({
       id: 'audit:f1-defense-in-depth',
@@ -1166,9 +1192,10 @@ describePostgres.sequential('Gate 4 Studio real PostgreSQL closure', () => {
     for (const secret of [accessToken, signature, password]) {
       expect(serializedDirectAudit).not.toContain(secret);
     }
+    expect(serializedDirectAudit).toContain('REDACTED');
 
     const userinfoUrl = `https://operator:${password}@assets.example.test/private.png`;
-    const rejected = await authoring
+    const rejectedUserinfo = await authoring
       .execute(actor, {
         action: 'createAsset',
         value: {
@@ -1182,8 +1209,8 @@ describePostgres.sequential('Gate 4 Studio real PostgreSQL closure', () => {
         },
       })
       .catch((error: unknown) => error);
-    expect(rejected).toMatchObject({ code: 'VALIDATION_FAILED' });
-    expect(JSON.stringify(rejected)).not.toContain(password);
+    expect(rejectedUserinfo).toMatchObject({ code: 'VALIDATION_FAILED' });
+    expect(JSON.stringify(rejectedUserinfo)).not.toContain(password);
     expect(
       (await persistence.readSnapshot()).assets.some((entry) => entry.url === userinfoUrl),
     ).toBe(false);

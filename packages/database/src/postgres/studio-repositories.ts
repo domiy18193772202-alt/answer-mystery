@@ -8,6 +8,7 @@ import {
   type CharacterDraft,
   type CharacterVectorDraft,
   type CommercialDisplayConfigDraft,
+  type ContentPackImportRecord,
   type CurrentPublicationPointer,
   type GlobalDimensionDefinition,
   type LocalCharacterVectorDraft,
@@ -30,7 +31,7 @@ import {
   type TestDraft,
   type WorldDraft,
 } from '@answer-mystery/domain/studio-authoring';
-import { and, asc, desc, eq, lt, max, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, lt, max, sql } from 'drizzle-orm';
 import type { PostgresJsDatabase } from 'drizzle-orm/postgres-js';
 import {
   answerMysterySchema,
@@ -45,6 +46,7 @@ import {
   studioCharacterVectors,
   studioCharacters,
   studioCommercialConfigs,
+  studioContentPackImports,
   studioCurrentPublications,
   studioGlobalDimensions,
   studioLocalCharacterVectors,
@@ -131,6 +133,35 @@ function required<T>(value: T | undefined, entity: string): T {
   return value;
 }
 
+async function publishedDefinition(
+  database: StudioPostgresDatabase,
+  publication: typeof studioPublications.$inferSelect,
+): Promise<PublishedContentDefinition> {
+  const [[testVersion], [modelVersion], [resultTemplateVersion]] = await Promise.all([
+    database
+      .select()
+      .from(publishedTestVersions)
+      .where(eq(publishedTestVersions.id, publication.testVersionId)),
+    database
+      .select()
+      .from(publishedModelVersions)
+      .where(eq(publishedModelVersions.id, publication.modelVersionId)),
+    database
+      .select()
+      .from(publishedResultTemplateVersions)
+      .where(eq(publishedResultTemplateVersions.id, publication.resultTemplateVersionId)),
+  ]);
+  if (!testVersion || !modelVersion || !resultTemplateVersion) {
+    throw new StudioRepositoryError('UNAVAILABLE', 'A published version tuple is incomplete');
+  }
+  return {
+    publication: dated<PublicationRecord>(publication),
+    testVersion: dated<PublishedTestVersion>(testVersion),
+    modelVersion: dated<PublishedModelVersion>(modelVersion),
+    resultTemplateVersion: dated<PublishedResultTemplateVersion>(resultTemplateVersion),
+  };
+}
+
 export function createPostgresStudioRepositories(
   database: StudioPostgresDatabase,
 ): StudioRepositories {
@@ -154,6 +185,7 @@ export function createPostgresStudioRepositories(
           commercialConfigs,
           assets,
           canonicalImports,
+          contentPackImports,
           testVersions,
           modelVersions,
           resultTemplateVersions,
@@ -232,6 +264,13 @@ export function createPostgresStudioRepositories(
             .orderBy(asc(studioCanonicalImports.importedAt)),
           database
             .select()
+            .from(studioContentPackImports)
+            .orderBy(
+              asc(studioContentPackImports.packId),
+              asc(studioContentPackImports.packRevision),
+            ),
+          database
+            .select()
             .from(publishedTestVersions)
             .orderBy(asc(publishedTestVersions.testId), asc(publishedTestVersions.versionNumber)),
           database
@@ -278,6 +317,7 @@ export function createPostgresStudioRepositories(
           ),
           assets: assets.map((row) => dated<AssetMetadata>(row)),
           canonicalImports: canonicalImports.map((row) => dated<CanonicalImportRecord>(row)),
+          contentPackImports: contentPackImports.map((row) => dated<ContentPackImportRecord>(row)),
           testVersions: testVersions.map((row) => dated<PublishedTestVersion>(row)),
           modelVersions: modelVersions.map((row) => dated<PublishedModelVersion>(row)),
           resultTemplateVersions: resultTemplateVersions.map((row) =>
@@ -698,6 +738,36 @@ export function createPostgresStudioRepositories(
       });
     },
 
+    async findContentPackImport(packId, packRevision) {
+      return operation(async () => {
+        const query = database
+          .select()
+          .from(studioContentPackImports)
+          .where(
+            packRevision === undefined
+              ? eq(studioContentPackImports.packId, packId)
+              : and(
+                  eq(studioContentPackImports.packId, packId),
+                  eq(studioContentPackImports.packRevision, packRevision),
+                ),
+          )
+          .orderBy(desc(studioContentPackImports.packRevision))
+          .limit(1);
+        const [row] = await query;
+        return row ? dated<ContentPackImportRecord>(row) : undefined;
+      });
+    },
+
+    async createContentPackImport(value) {
+      return operation(async () => {
+        const [row] = await database
+          .insert(studioContentPackImports)
+          .values({ ...value, importedAt: date(value.importedAt) })
+          .returning();
+        return dated<ContentPackImportRecord>(row);
+      });
+    },
+
     async createTestVersion(value) {
       return operation(async () => {
         const [row] = await database
@@ -816,28 +886,57 @@ export function createPostgresStudioRepositories(
             .where(eq(studioPublications.id, pointer.publicationId));
         }
         if (!publication) return undefined;
-        const [[testVersion], [modelVersion], [resultTemplateVersion]] = await Promise.all([
-          database
-            .select()
-            .from(publishedTestVersions)
-            .where(eq(publishedTestVersions.id, publication.testVersionId)),
-          database
-            .select()
-            .from(publishedModelVersions)
-            .where(eq(publishedModelVersions.id, publication.modelVersionId)),
-          database
-            .select()
-            .from(publishedResultTemplateVersions)
-            .where(eq(publishedResultTemplateVersions.id, publication.resultTemplateVersionId)),
-        ]);
-        if (!testVersion || !modelVersion || !resultTemplateVersion)
-          throw new StudioRepositoryError('UNAVAILABLE', 'A published version tuple is incomplete');
-        return {
-          publication: dated<PublicationRecord>(publication),
-          testVersion: dated<PublishedTestVersion>(testVersion),
-          modelVersion: dated<PublishedModelVersion>(modelVersion),
-          resultTemplateVersion: dated<PublishedResultTemplateVersion>(resultTemplateVersion),
-        } satisfies PublishedContentDefinition;
+        return publishedDefinition(database, publication);
+      });
+    },
+
+    async findPublishedByBinding(binding) {
+      return operation(async () => {
+        const [publication] = await database
+          .select()
+          .from(studioPublications)
+          .where(
+            and(
+              eq(studioPublications.testId, binding.testId),
+              eq(studioPublications.testVersionId, binding.testVersionId),
+              eq(studioPublications.modelVersionId, binding.modelVersionId),
+              eq(studioPublications.resultTemplateVersionId, binding.resultTemplateVersionId),
+              eq(studioPublications.status, 'published'),
+            ),
+          );
+        return publication ? publishedDefinition(database, publication) : undefined;
+      });
+    },
+
+    async listCurrentPublished() {
+      return operation(async () => {
+        const pointers = await database
+          .select()
+          .from(studioCurrentPublications)
+          .orderBy(asc(studioCurrentPublications.testId));
+        if (pointers.length === 0) return [];
+        const publications = await database
+          .select()
+          .from(studioPublications)
+          .where(
+            inArray(
+              studioPublications.id,
+              pointers.map((pointer) => pointer.publicationId),
+            ),
+          );
+        const byId = new Map(publications.map((publication) => [publication.id, publication]));
+        return Promise.all(
+          pointers.map((pointer) => {
+            const publication = byId.get(pointer.publicationId);
+            if (!publication) {
+              throw new StudioRepositoryError(
+                'UNAVAILABLE',
+                'A current publication pointer is incomplete',
+              );
+            }
+            return publishedDefinition(database, publication);
+          }),
+        );
       });
     },
 

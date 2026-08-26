@@ -1,11 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import type { AttemptAnswerDto, AttemptResultDto } from '@answer-mystery/schemas';
 import {
-  buildThreeKingdomsAnswerRecord,
-  type ThreeKingdomsAnswerInput,
-  type ThreeKingdomsGuestResult,
-} from '../../_lib/three-kingdoms-integration';
+  buildPublishedAnswerRecord,
+  resultVisualForWorld,
+  type PublishedClientDefinition,
+  type RuntimeWorld,
+} from '../../_lib/published-client';
 import {
   Eyebrow,
   IdentityHero,
@@ -16,7 +18,6 @@ import {
   TraitRow,
 } from '../shared/client-ui';
 import { Topbar, BackButton } from '../navigation/client-chrome';
-import { resultVisualFor } from '../client-contract';
 
 const RESULT_PARTICLES = [
   { x: 21, y: 34, size: 2, delay: 0 },
@@ -35,15 +36,17 @@ const RESULT_PARTICLES = [
 
 export function ResultRevealScreen({
   result,
+  world,
   reducedMotion,
   onComplete,
 }: {
-  result: ThreeKingdomsGuestResult;
+  result: AttemptResultDto;
+  world: RuntimeWorld;
   reducedMotion: boolean;
   onComplete: () => void;
 }) {
   const completed = useRef(false);
-  const visual = resultVisualFor(result.characterId, result.displayName);
+  const visual = resultVisualForWorld(world, result);
   const [displayScore, setDisplayScore] = useState(0);
   const [particlesVisible, setParticlesVisible] = useState(!reducedMotion);
 
@@ -128,7 +131,7 @@ export function ResultRevealScreen({
       ) : null}
       <div className="reveal-screen__copy">
         <p className="reveal-screen__wordmark">答案秘境</p>
-        <Eyebrow>你在三国最接近</Eyebrow>
+        <Eyebrow>你在{world.title}最接近</Eyebrow>
         <h1 aria-label={result.displayName} className="reveal-screen__name">
           {Array.from(result.displayName).map((character, index) => (
             <span
@@ -177,9 +180,11 @@ export function ResultScreen({
   claimedFromGuest,
   claimError,
   mockAuthEnabled,
+  definition,
+  world,
 }: {
-  answers: readonly ThreeKingdomsAnswerInput[];
-  result: ThreeKingdomsGuestResult;
+  answers: readonly AttemptAnswerDto[];
+  result: AttemptResultDto;
   recordOpen: boolean;
   onToggleRecord: () => void;
   onHome: () => void;
@@ -192,9 +197,11 @@ export function ResultScreen({
   claimedFromGuest: boolean;
   claimError: string | null;
   mockAuthEnabled: boolean;
+  definition: PublishedClientDefinition;
+  world: RuntimeWorld;
 }) {
-  const answerRecord = buildThreeKingdomsAnswerRecord(answers);
-  const visual = resultVisualFor(result.characterId, result.displayName);
+  const answerRecord = buildPublishedAnswerRecord(definition, answers);
+  const visual = resultVisualForWorld(world, result);
 
   return (
     <div className="page-frame result-page">
@@ -203,7 +210,7 @@ export function ResultScreen({
         <section aria-label="01 Identity / 身份" className="result-identity-chapter">
           <span className="result-chapter-label">01 / IDENTITY</span>
           <IdentityHero
-            eyebrow="你在三国最接近"
+            eyebrow={`你在${world.title}最接近`}
             image={visual.image}
             imageAlt={visual.imageAlt}
             name={result.displayName}
@@ -217,7 +224,7 @@ export function ResultScreen({
               <span>02</span>
               <div>
                 <Eyebrow>WHY / 为什么是这个身份</Eyebrow>
-                <h2>你的十二次取舍，汇成了这三条线索。</h2>
+                <h2>你的 {definition.questions.length} 次取舍，汇成了这三条线索。</h2>
               </div>
             </div>
             <div className="reason-list">
@@ -318,7 +325,7 @@ export function ResultScreen({
               <span>06</span>
               <div>
                 <Eyebrow>本次记录 / ANSWER RECORD</Eyebrow>
-                <h2>十二次选择留下的线索</h2>
+                <h2>{definition.questions.length} 次选择留下的线索</h2>
               </div>
             </div>
             <ol>
@@ -345,9 +352,11 @@ export function ResultScreen({
 export function ResultUnavailableScreen({
   onRestart,
   onHome,
+  questionCount = 12,
 }: {
   onRestart: () => void;
   onHome: () => void;
+  questionCount?: number;
 }) {
   return (
     <div className="page-frame intro-page">
@@ -356,7 +365,7 @@ export function ResultUnavailableScreen({
         <div className="intro-layout">
           <div className="intro-copy">
             <Eyebrow>本次探索无法继续</Eyebrow>
-            <h1>需要重新完成十二道选择。</h1>
+            <h1>需要重新完成 {questionCount} 道选择。</h1>
             <p>记录可能已过期、损坏，或不属于当前测试版本；旧数据不会被错误恢复。</p>
           </div>
           <section className="intro-notes">
@@ -375,13 +384,15 @@ export function ShareScreen({
   onSharePlaceholder,
   onHome,
   result,
+  world,
 }: {
   onBack: () => void;
   onSharePlaceholder: () => void;
   onHome: () => void;
-  result: ThreeKingdomsGuestResult;
+  result: AttemptResultDto;
+  world: RuntimeWorld;
 }) {
-  const visual = resultVisualFor(result.characterId, result.displayName);
+  const visual = resultVisualForWorld(world, result);
   return (
     <div className="page-frame share-page">
       <Topbar meta="SHARE PREVIEW" onHome={onHome} />
@@ -402,6 +413,7 @@ export function ShareScreen({
             score={result.displaySimilarity}
             statement={result.oneLineResult}
             traits={result.fourKeywords}
+            worldName={world.title}
           />
           <SurfaceBezel className="share-controls">
             <Eyebrow>预览操作</Eyebrow>

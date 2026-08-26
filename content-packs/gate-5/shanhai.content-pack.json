@@ -1,0 +1,3822 @@
+{
+  "packSchemaVersion": 1,
+  "packId": "gate5.shanhai.content",
+  "packRevision": 1,
+  "provenance": {
+    "source": "Gate 5 original editorial content",
+    "createdAt": "2026-08-24T12:00:00.000Z",
+    "rights": "Original project-authored copy; classical public-domain references only where named",
+    "authoringNote": "Deterministically generated transport IDs, hashes and calibrated vectors wrap manually authored questions and result identities."
+  },
+  "assetProvenance": {
+    "strategy": "Typography, local theme tokens and CSS atmosphere; no external media",
+    "references": []
+  },
+  "world": {
+    "id": "world.shanhai",
+    "slug": "shanhai",
+    "name": "山海经秘境",
+    "shortDescription": "穿过云海、荒泽与古木，看看你更接近哪一种东方神话气质。",
+    "longDescription": "这是一场借东方古典异兽与山川想象展开的趣味人格旅程。它不考据篇目，也不声称学术归属；十二个情境只记录你此刻面对未知、承诺与群体时更自然的选择。",
+    "themeKey": "shanhai-ink-jade",
+    "sortOrder": 20,
+    "status": "draft",
+    "coverAsset": null,
+    "heroAsset": null
+  },
+  "test": {
+    "id": "test.shanhai.main",
+    "worldId": "world.shanhai",
+    "slug": "shanhai-spirit",
+    "name": "山海之间，你是哪种神话气质？",
+    "subtitle": "十二次山海抉择，照见你的探索、守护与韧性。",
+    "description": "沿着潮汐、群山与星火前行，在没有标准答案的情境里，看看你更接近哪一种山海角色气质。结果只代表本次选择，是趣味映射而非心理诊断。",
+    "testType": "mainline",
+    "status": "draft",
+    "estimatedMinutes": 6,
+    "coverAsset": null,
+    "heroAsset": null,
+    "locale": "zh-CN",
+    "algorithmVersion": "answer-mystery-weighted-rms-v1"
+  },
+  "globalDimensions": [
+    {
+      "id": "socialEnergy",
+      "label": "社交能量",
+      "lowLabel": "内敛",
+      "highLabel": "外放",
+      "sortOrder": 0,
+      "readOnly": true
+    },
+    {
+      "id": "exploration",
+      "label": "探索倾向",
+      "lowLabel": "守成",
+      "highLabel": "探索",
+      "sortOrder": 1,
+      "readOnly": true
+    },
+    {
+      "id": "decisionWarmth",
+      "label": "决策温度",
+      "lowLabel": "理性",
+      "highLabel": "温情",
+      "sortOrder": 2,
+      "readOnly": true
+    },
+    {
+      "id": "structure",
+      "label": "结构偏好",
+      "lowLabel": "灵活",
+      "highLabel": "秩序",
+      "sortOrder": 3,
+      "readOnly": true
+    },
+    {
+      "id": "risk",
+      "label": "风险偏好",
+      "lowLabel": "审慎",
+      "highLabel": "冒险",
+      "sortOrder": 4,
+      "readOnly": true
+    },
+    {
+      "id": "dominance",
+      "label": "主导倾向",
+      "lowLabel": "协同",
+      "highLabel": "主导",
+      "sortOrder": 5,
+      "readOnly": true
+    },
+    {
+      "id": "principle",
+      "label": "原则强度",
+      "lowLabel": "变通",
+      "highLabel": "守则",
+      "sortOrder": 6,
+      "readOnly": true
+    },
+    {
+      "id": "stress",
+      "label": "压力稳定",
+      "lowLabel": "易受扰动",
+      "highLabel": "稳定",
+      "sortOrder": 7,
+      "readOnly": true
+    }
+  ],
+  "localDimensions": [
+    {
+      "id": "dimension.shanhai.guardianWanderer",
+      "testId": "test.shanhai.main",
+      "stableKey": "guardianWanderer",
+      "label": "守护 ↔ 远游",
+      "lowLabel": "守护",
+      "highLabel": "远游",
+      "modelWeight": 1.1,
+      "sortOrder": 8
+    },
+    {
+      "id": "dimension.shanhai.wonderPragmatism",
+      "testId": "test.shanhai.main",
+      "stableKey": "wonderPragmatism",
+      "label": "想象 ↔ 实用",
+      "lowLabel": "实用",
+      "highLabel": "想象",
+      "modelWeight": 1.1,
+      "sortOrder": 9
+    }
+  ],
+  "dimensionWeights": [
+    {
+      "dimensionId": "socialEnergy",
+      "weight": 1
+    },
+    {
+      "dimensionId": "exploration",
+      "weight": 1
+    },
+    {
+      "dimensionId": "decisionWarmth",
+      "weight": 1.05
+    },
+    {
+      "dimensionId": "structure",
+      "weight": 1.05
+    },
+    {
+      "dimensionId": "risk",
+      "weight": 1
+    },
+    {
+      "dimensionId": "dominance",
+      "weight": 0.95
+    },
+    {
+      "dimensionId": "principle",
+      "weight": 1.05
+    },
+    {
+      "dimensionId": "stress",
+      "weight": 1
+    },
+    {
+      "dimensionId": "dimension.shanhai.guardianWanderer",
+      "weight": 1.1
+    },
+    {
+      "dimensionId": "dimension.shanhai.wonderPragmatism",
+      "weight": 1.1
+    }
+  ],
+  "questions": [
+    {
+      "id": "question.shanhai.01",
+      "testId": "test.shanhai.main",
+      "stableKey": "q-01",
+      "sortOrder": 0,
+      "type": "single-choice",
+      "prompt": "你会怎样决定下一步？",
+      "context": "雾海退去，露出一条从未画进地图的石脊；同行者担心潮水很快回返。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1,
+      "options": [
+        {
+          "id": "option.shanhai.01.a",
+          "questionId": "question.shanhai.01",
+          "stableKey": "q-01-a",
+          "sortOrder": 0,
+          "label": "先标记退路和潮位，再带两人短程探查。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.01.a",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.01.a",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.01.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.01.a",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.01.a",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.01.a",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.01.a",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.01.a",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.01.a",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.01.a",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.01.b",
+          "questionId": "question.shanhai.01",
+          "stableKey": "q-01-b",
+          "sortOrder": 1,
+          "label": "留在高处整理线索，请熟悉水势的人判断。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.01.b",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.01.b",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.01.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.01.b",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.01.b",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.01.b",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.01.b",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.01.b",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.01.b",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.01.b",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.01.c",
+          "questionId": "question.shanhai.01",
+          "stableKey": "q-01-c",
+          "sortOrder": 2,
+          "label": "抓住短暂窗口越过石脊，边走边寻找落脚点。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.01.c",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.01.c",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.01.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.01.c",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.01.c",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.01.c",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.01.c",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.01.c",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.01.c",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.01.c",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.01.d",
+          "questionId": "question.shanhai.01",
+          "stableKey": "q-01-d",
+          "sortOrder": 3,
+          "label": "分成观察与守营两组，让发现和安全都不落空。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.01.d",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.01.d",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.01.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.01.d",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.01.d",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.01.d",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.01.d",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.01.d",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.01.d",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.01.d",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.shanhai.02",
+      "testId": "test.shanhai.main",
+      "stableKey": "q-02",
+      "sortOrder": 1,
+      "type": "single-choice",
+      "prompt": "你更可能如何处理？",
+      "context": "村落外出现一只受伤异兽，既没有攻击，也不肯让人靠近。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.05,
+      "options": [
+        {
+          "id": "option.shanhai.02.a",
+          "questionId": "question.shanhai.02",
+          "stableKey": "q-02-a",
+          "sortOrder": 0,
+          "label": "把食物和清水放在远处，给它自己选择距离。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.02.a",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.02.a",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.02.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.02.a",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.02.a",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.02.a",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.02.a",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.02.a",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.02.a",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.02.a",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.02.b",
+          "questionId": "question.shanhai.02",
+          "stableKey": "q-02-b",
+          "sortOrder": 1,
+          "label": "先封住人群来路，再观察它的伤势和行动。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.02.b",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.02.b",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.02.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.02.b",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.02.b",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.02.b",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.02.b",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.02.b",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.02.b",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.02.b",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.02.c",
+          "questionId": "question.shanhai.02",
+          "stableKey": "q-02-c",
+          "sortOrder": 2,
+          "label": "找擅长草木的人同行，尝试缓慢建立信任。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.02.c",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.02.c",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.02.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.02.c",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.02.c",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.02.c",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.02.c",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.02.c",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.02.c",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.02.c",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.02.d",
+          "questionId": "question.shanhai.02",
+          "stableKey": "q-02-d",
+          "sortOrder": 3,
+          "label": "保持警戒，把它引向不打扰村落的安静山谷。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.02.d",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.02.d",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.02.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.02.d",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.02.d",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.02.d",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.02.d",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.02.d",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.02.d",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.02.d",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.shanhai.03",
+      "testId": "test.shanhai.main",
+      "stableKey": "q-03",
+      "sortOrder": 2,
+      "type": "single-choice",
+      "prompt": "你会选择哪种走法？",
+      "context": "两条古道都能抵达目的地：一条稳妥但会错过花期，一条陌生却能提前数日。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.1,
+      "options": [
+        {
+          "id": "option.shanhai.03.a",
+          "questionId": "question.shanhai.03",
+          "stableKey": "q-03-a",
+          "sortOrder": 0,
+          "label": "走稳妥古道，把沿途补给和停驻点安排好。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.03.a",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.03.a",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.03.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.03.a",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.03.a",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.03.a",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.03.a",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.03.a",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.03.a",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.03.a",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.03.b",
+          "questionId": "question.shanhai.03",
+          "stableKey": "q-03-b",
+          "sortOrder": 1,
+          "label": "先派轻装者试走陌生路，再依据回报决定。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.03.b",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.03.b",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.03.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.03.b",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.03.b",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.03.b",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.03.b",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.03.b",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.03.b",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.03.b",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.03.c",
+          "questionId": "question.shanhai.03",
+          "stableKey": "q-03-c",
+          "sortOrder": 2,
+          "label": "选择陌生路，接受变化本就是旅程的一部分。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.03.c",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.03.c",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.03.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.03.c",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.03.c",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.03.c",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.03.c",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.03.c",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.03.c",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.03.c",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.03.d",
+          "questionId": "question.shanhai.03",
+          "stableKey": "q-03-d",
+          "sortOrder": 3,
+          "label": "让队伍表态，按照多数人的承受程度调整路线。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.03.d",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.03.d",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.03.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.03.d",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.03.d",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.03.d",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.03.d",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.03.d",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.03.d",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.03.d",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.shanhai.04",
+      "testId": "test.shanhai.main",
+      "stableKey": "q-04",
+      "sortOrder": 3,
+      "type": "single-choice",
+      "prompt": "你会先把注意力放在哪里？",
+      "context": "夜里，守护山门的石灯突然熄灭，而远方同时传来求援的鼓声。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.15,
+      "options": [
+        {
+          "id": "option.shanhai.04.a",
+          "questionId": "question.shanhai.04",
+          "stableKey": "q-04-a",
+          "sortOrder": 0,
+          "label": "先恢复石灯，让所有人有清楚的归路和信号。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.04.a",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.04.a",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.04.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.04.a",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.04.a",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.04.a",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.04.a",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.04.a",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.04.a",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.04.a",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.04.b",
+          "questionId": "question.shanhai.04",
+          "stableKey": "q-04-b",
+          "sortOrder": 1,
+          "label": "立刻回应鼓声，但留下可靠的人守住山门。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.04.b",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.04.b",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.04.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.04.b",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.04.b",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.04.b",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.04.b",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.04.b",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.04.b",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.04.b",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.04.c",
+          "questionId": "question.shanhai.04",
+          "stableKey": "q-04-c",
+          "sortOrder": 2,
+          "label": "判断两件事是否相关，先找出最关键的节点。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.04.c",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.04.c",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.04.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.04.c",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.04.c",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.04.c",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.04.c",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.04.c",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.04.c",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.04.c",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.04.d",
+          "questionId": "question.shanhai.04",
+          "stableKey": "q-04-d",
+          "sortOrder": 3,
+          "label": "召集附近住民分工，同时处理照明与求援。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.04.d",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.04.d",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.04.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.04.d",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.04.d",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.04.d",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.04.d",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.04.d",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.04.d",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.04.d",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.shanhai.05",
+      "testId": "test.shanhai.main",
+      "stableKey": "q-05",
+      "sortOrder": 4,
+      "type": "single-choice",
+      "prompt": "你会怎样对待它？",
+      "context": "你找到一枚会映出持有者愿望的古镜，伙伴们想立刻轮流观看。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1,
+      "options": [
+        {
+          "id": "option.shanhai.05.a",
+          "questionId": "question.shanhai.05",
+          "stableKey": "q-05-a",
+          "sortOrder": 0,
+          "label": "先约定不追问彼此看到的内容，再决定是否使用。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.05.a",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.05.a",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.05.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.05.a",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.05.a",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.05.a",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.05.a",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.05.a",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.05.a",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.05.a",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.05.b",
+          "questionId": "question.shanhai.05",
+          "stableKey": "q-05-b",
+          "sortOrder": 1,
+          "label": "把镜子暂时封存，弄清它是否会影响人的判断。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.05.b",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.05.b",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.05.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.05.b",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.05.b",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.05.b",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.05.b",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.05.b",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.05.b",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.05.b",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.05.c",
+          "questionId": "question.shanhai.05",
+          "stableKey": "q-05-c",
+          "sortOrder": 2,
+          "label": "愿意先照一次，用自己的经历帮助大家理解风险。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.05.c",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.05.c",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.05.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.05.c",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.05.c",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.05.c",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.05.c",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.05.c",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.05.c",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.05.c",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.05.d",
+          "questionId": "question.shanhai.05",
+          "stableKey": "q-05-d",
+          "sortOrder": 3,
+          "label": "让想看的人自愿排队，同时为不想看的人保留空间。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.05.d",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.05.d",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.05.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.05.d",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.05.d",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.05.d",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.05.d",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.05.d",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.05.d",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.05.d",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.shanhai.06",
+      "testId": "test.shanhai.main",
+      "stableKey": "q-06",
+      "sortOrder": 5,
+      "type": "single-choice",
+      "prompt": "你会如何安排重建？",
+      "context": "一场山雨冲毁了药圃，剩下的种子只够恢复一半区域。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.05,
+      "options": [
+        {
+          "id": "option.shanhai.06.a",
+          "questionId": "question.shanhai.06",
+          "stableKey": "q-06-a",
+          "sortOrder": 0,
+          "label": "优先种最常用的药草，让村落尽快恢复基本能力。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.06.a",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.06.a",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.06.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.06.a",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.06.a",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.06.a",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.06.a",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.06.a",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.06.a",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.06.a",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.06.b",
+          "questionId": "question.shanhai.06",
+          "stableKey": "q-06-b",
+          "sortOrder": 1,
+          "label": "保留一部分珍稀种子，避免未来失去完整生态。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.06.b",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.06.b",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.06.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.06.b",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.06.b",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.06.b",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.06.b",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.06.b",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.06.b",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.06.b",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.06.c",
+          "questionId": "question.shanhai.06",
+          "stableKey": "q-06-c",
+          "sortOrder": 2,
+          "label": "邀请各家共同照料不同小圃，分散再次受损的风险。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.06.c",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.06.c",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.06.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.06.c",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.06.c",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.06.c",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.06.c",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.06.c",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.06.c",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.06.c",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.06.d",
+          "questionId": "question.shanhai.06",
+          "stableKey": "q-06-d",
+          "sortOrder": 3,
+          "label": "先修水路和土坡，哪怕播种稍晚也要稳住根基。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.06.d",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.06.d",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.06.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.06.d",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.06.d",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.06.d",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.06.d",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.06.d",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.06.d",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.06.d",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.shanhai.07",
+      "testId": "test.shanhai.main",
+      "stableKey": "q-07",
+      "sortOrder": 6,
+      "type": "single-choice",
+      "prompt": "你会怎样理解并行动？",
+      "context": "一只青鸟带来含义模糊的短讯，只写着“日落前不要开门”。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.1,
+      "options": [
+        {
+          "id": "option.shanhai.07.a",
+          "questionId": "question.shanhai.07",
+          "stableKey": "q-07-a",
+          "sortOrder": 0,
+          "label": "确认青鸟来路，同时把门内外的情况都查一遍。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.07.a",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.07.a",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.07.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.07.a",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.07.a",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.07.a",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.07.a",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.07.a",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.07.a",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.07.a",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.07.b",
+          "questionId": "question.shanhai.07",
+          "stableKey": "q-07-b",
+          "sortOrder": 1,
+          "label": "严格守门到日落，宁可谨慎也不轻忽警示。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.07.b",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.07.b",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.07.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.07.b",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.07.b",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.07.b",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.07.b",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.07.b",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.07.b",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.07.b",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.07.c",
+          "questionId": "question.shanhai.07",
+          "stableKey": "q-07-c",
+          "sortOrder": 2,
+          "label": "不开正门，但设置可控的侧路应对真正求助者。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.07.c",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.07.c",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.07.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.07.c",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.07.c",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.07.c",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.07.c",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.07.c",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.07.c",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.07.c",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.07.d",
+          "questionId": "question.shanhai.07",
+          "stableKey": "q-07-d",
+          "sortOrder": 3,
+          "label": "公开讯息，请大家共同辨认可能的误解和风险。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.07.d",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.07.d",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.07.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.07.d",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.07.d",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.07.d",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.07.d",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.07.d",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.07.d",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.07.d",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.shanhai.08",
+      "testId": "test.shanhai.main",
+      "stableKey": "q-08",
+      "sortOrder": 7,
+      "type": "single-choice",
+      "prompt": "你更倾向怎样建立合作？",
+      "context": "荒原上，一群陌生旅人希望与你们合营一夜，双方都缺少燃料。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.15,
+      "options": [
+        {
+          "id": "option.shanhai.08.a",
+          "questionId": "question.shanhai.08",
+          "stableKey": "q-08-a",
+          "sortOrder": 0,
+          "label": "先交换各自能提供的物资，再划清守夜职责。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.08.a",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.08.a",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.08.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.08.a",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.08.a",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.08.a",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.08.a",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.08.a",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.08.a",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.08.a",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.08.b",
+          "questionId": "question.shanhai.08",
+          "stableKey": "q-08-b",
+          "sortOrder": 1,
+          "label": "共同生火和用餐，以坦诚谈话判断能否信任。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.08.b",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.08.b",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.08.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.08.b",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.08.b",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.08.b",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.08.b",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.08.b",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.08.b",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.08.b",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.08.c",
+          "questionId": "question.shanhai.08",
+          "stableKey": "q-08-c",
+          "sortOrder": 2,
+          "label": "保持两个营圈，只共享燃料和必要警报。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.08.c",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.08.c",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.08.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.08.c",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.08.c",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.08.c",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.08.c",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.08.c",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.08.c",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.08.c",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.08.d",
+          "questionId": "question.shanhai.08",
+          "stableKey": "q-08-d",
+          "sortOrder": 3,
+          "label": "提出短时合作方案，天亮后再决定是否同行。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.08.d",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.08.d",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.08.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.08.d",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.08.d",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.08.d",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.08.d",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.08.d",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.08.d",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.08.d",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.shanhai.09",
+      "testId": "test.shanhai.main",
+      "stableKey": "q-09",
+      "sortOrder": 8,
+      "type": "single-choice",
+      "prompt": "你会推动哪种方案？",
+      "context": "你发现一条地下河能解决旱季用水，却可能改变附近湿地。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1,
+      "options": [
+        {
+          "id": "option.shanhai.09.a",
+          "questionId": "question.shanhai.09",
+          "stableKey": "q-09-a",
+          "sortOrder": 0,
+          "label": "小规模引水并持续记录，让使用速度不超过恢复速度。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.09.a",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.09.a",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.09.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.09.a",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.09.a",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.09.a",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.09.a",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.09.a",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.09.a",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.09.a",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.09.b",
+          "questionId": "question.shanhai.09",
+          "stableKey": "q-09-b",
+          "sortOrder": 1,
+          "label": "先暂停开发，邀请熟悉水土的人做完整评估。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.09.b",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.09.b",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.09.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.09.b",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.09.b",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.09.b",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.09.b",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.09.b",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.09.b",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.09.b",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.09.c",
+          "questionId": "question.shanhai.09",
+          "stableKey": "q-09-c",
+          "sortOrder": 2,
+          "label": "建造可随季节关闭的水渠，在需求与生态间调节。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.09.c",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.09.c",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.09.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.09.c",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.09.c",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.09.c",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.09.c",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.09.c",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.09.c",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.09.c",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.09.d",
+          "questionId": "question.shanhai.09",
+          "stableKey": "q-09-d",
+          "sortOrder": 3,
+          "label": "公开利弊，让受影响的村落共同决定使用边界。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.09.d",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.09.d",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.09.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.09.d",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.09.d",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.09.d",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.09.d",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.09.d",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.09.d",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.09.d",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.shanhai.10",
+      "testId": "test.shanhai.main",
+      "stableKey": "q-10",
+      "sortOrder": 9,
+      "type": "single-choice",
+      "prompt": "你会如何化解分歧？",
+      "context": "队伍中最有经验的人坚持旧地图，而年轻向导认为地貌已经改变。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.05,
+      "options": [
+        {
+          "id": "option.shanhai.10.a",
+          "questionId": "question.shanhai.10",
+          "stableKey": "q-10-a",
+          "sortOrder": 0,
+          "label": "把两套判断拆成可验证的线索，先走一段确认。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.10.a",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.10.a",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.10.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.10.a",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.10.a",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.10.a",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.10.a",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.10.a",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.10.a",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.10.a",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.10.b",
+          "questionId": "question.shanhai.10",
+          "stableKey": "q-10-b",
+          "sortOrder": 1,
+          "label": "尊重经验者的主线，同时允许向导设置备选标记。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.10.b",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.10.b",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.10.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.10.b",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.10.b",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.10.b",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.10.b",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.10.b",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.10.b",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.10.b",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.10.c",
+          "questionId": "question.shanhai.10",
+          "stableKey": "q-10-c",
+          "sortOrder": 2,
+          "label": "让两人各自说明最担心的后果，再选择可回退方案。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.10.c",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.10.c",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.10.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.10.c",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.10.c",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.10.c",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.10.c",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.10.c",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.10.c",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.10.c",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.10.d",
+          "questionId": "question.shanhai.10",
+          "stableKey": "q-10-d",
+          "sortOrder": 3,
+          "label": "依据眼前地貌调整，不让过去的权威替代现场证据。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.10.d",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.10.d",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.10.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.10.d",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.10.d",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.10.d",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.10.d",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.10.d",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.10.d",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.10.d",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.shanhai.11",
+      "testId": "test.shanhai.main",
+      "stableKey": "q-11",
+      "sortOrder": 10,
+      "type": "single-choice",
+      "prompt": "你会怎样承担这件事？",
+      "context": "祭台上的火种只能交给一人带过风口，失败就要再等一年。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.1,
+      "options": [
+        {
+          "id": "option.shanhai.11.a",
+          "questionId": "question.shanhai.11",
+          "stableKey": "q-11-a",
+          "sortOrder": 0,
+          "label": "选择最稳的人携带，其他人围成挡风队形。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.11.a",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.11.a",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.11.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.11.a",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.11.a",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.11.a",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.11.a",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.11.a",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.11.a",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.11.a",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.11.b",
+          "questionId": "question.shanhai.11",
+          "stableKey": "q-11-b",
+          "sortOrder": 1,
+          "label": "自己接下火种，把路线和意外处理先讲清楚。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.11.b",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.11.b",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.11.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.11.b",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.11.b",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.11.b",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.11.b",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.11.b",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.11.b",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.11.b",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.11.c",
+          "questionId": "question.shanhai.11",
+          "stableKey": "q-11-c",
+          "sortOrder": 2,
+          "label": "制作两层火匣，用工具降低对个人能力的依赖。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.11.c",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.11.c",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.11.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.11.c",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.11.c",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.11.c",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.11.c",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.11.c",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.11.c",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.11.c",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.11.d",
+          "questionId": "question.shanhai.11",
+          "stableKey": "q-11-d",
+          "sortOrder": 3,
+          "label": "先试走空程，确认风向后再开始真正传递。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.11.d",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.11.d",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.11.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.11.d",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.11.d",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.11.d",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.11.d",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.11.d",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.11.d",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.11.d",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.shanhai.12",
+      "testId": "test.shanhai.main",
+      "stableKey": "q-12",
+      "sortOrder": 11,
+      "type": "single-choice",
+      "prompt": "你会做出怎样的选择？",
+      "context": "旅程尽头，你可以带走一件宝物，也可以留下它作为后来者的路标。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.15,
+      "options": [
+        {
+          "id": "option.shanhai.12.a",
+          "questionId": "question.shanhai.12",
+          "stableKey": "q-12-a",
+          "sortOrder": 0,
+          "label": "留下宝物，并补充一份说明让后来者少走弯路。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.12.a",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.12.a",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.12.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.12.a",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.12.a",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.12.a",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.12.a",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.12.a",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.12.a",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.12.a",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.12.b",
+          "questionId": "question.shanhai.12",
+          "stableKey": "q-12-b",
+          "sortOrder": 1,
+          "label": "带走宝物研究，再承诺把所得方法送回这里。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.12.b",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.12.b",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.12.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.12.b",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.12.b",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.12.b",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.12.b",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.12.b",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.12.b",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.12.b",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.12.c",
+          "questionId": "question.shanhai.12",
+          "stableKey": "q-12-c",
+          "sortOrder": 2,
+          "label": "只取可复制的一小部分，其余保持原样。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.12.c",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.12.c",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.12.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.12.c",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.12.c",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.12.c",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.12.c",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.12.c",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.12.c",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.12.c",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.shanhai.12.d",
+          "questionId": "question.shanhai.12",
+          "stableKey": "q-12-d",
+          "sortOrder": 3,
+          "label": "与同行者讨论它属于谁，再作共同决定。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.shanhai.12.d",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.12.d",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.12.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.12.d",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.12.d",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.shanhai.12.d",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.12.d",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.shanhai.12.d",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.shanhai.12.d",
+              "dimensionId": "dimension.shanhai.guardianWanderer",
+              "weight": -18
+            },
+            {
+              "optionId": "option.shanhai.12.d",
+              "dimensionId": "dimension.shanhai.wonderPragmatism",
+              "weight": -18
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "character.shanhai.baize-wayfinder",
+      "worldId": "world.shanhai",
+      "testId": "test.shanhai.main",
+      "stableKey": "baize-wayfinder",
+      "name": "白泽问途者",
+      "shortTitle": "把未知整理成可走之路的人",
+      "summary": "你会先看清事物之间的联系，再用清楚的方法带队穿过复杂地形。",
+      "keywords": ["洞察线索", "谨慎探索", "秩序感", "稳定判断"],
+      "freeExplanation": "面对陌生局面，你倾向收集线索、标记边界，并把风险解释给同行者。 你的优势是把混乱变成可讨论、可验证、可执行的路线。 同时，信息尚未齐全时，你可能比别人多停留一拍，需要容许小步试错。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 0,
+      "globalVector": {
+        "socialEnergy": 47.66,
+        "exploration": 61.05,
+        "decisionWarmth": 51.8,
+        "structure": 44.92,
+        "risk": 42.06,
+        "dominance": 40.78,
+        "principle": 47.66,
+        "stress": 61.05
+      },
+      "localVector": {
+        "guardianWanderer": 51.8,
+        "wonderPragmatism": 44.92
+      },
+      "resultTemplate": {
+        "id": "result.shanhai.baize-wayfinder.zh-cn",
+        "characterId": "character.shanhai.baize-wayfinder",
+        "locale": "zh-CN",
+        "headline": "白泽问途者 · 把未知整理成可走之路的人",
+        "tagline": "你会先看清事物之间的联系，再用清楚的方法带队穿过复杂地形。",
+        "keywords": ["洞察线索", "谨慎探索", "秩序感", "稳定判断"],
+        "whyLines": [
+          "面对陌生局面，你倾向收集线索、标记边界，并把风险解释给同行者。",
+          "你的优势是把混乱变成可讨论、可验证、可执行的路线。",
+          "信息尚未齐全时，你可能比别人多停留一拍，需要容许小步试错。"
+        ],
+        "freeSummary": "在山海世界里，你像一位记录异象、辨认路径的温和向导。 你会先看清事物之间的联系，再用清楚的方法带队穿过复杂地形。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "山海给我的回声是：先看懂迷雾，再把路照亮。"
+      }
+    },
+    {
+      "id": "character.shanhai.kunpeng-skyfarer",
+      "worldId": "world.shanhai",
+      "testId": "test.shanhai.main",
+      "stableKey": "kunpeng-skyfarer",
+      "name": "鲲鹏逐风者",
+      "shortTitle": "以辽阔视野选择远方的人",
+      "summary": "你不容易被眼前边界困住，总能从更高、更远的尺度重新理解选择。",
+      "keywords": ["远行欲", "格局转换", "敢于起航", "自由节奏"],
+      "freeExplanation": "当旧路线变窄，你会主动寻找新的高度、速度或观察角度。 你擅长打开可能性，让团队看见原本没有被想象的方向。 同时，远方太有吸引力时，别忘了让身边人跟得上你的转向。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 1,
+      "globalVector": {
+        "socialEnergy": 39.58,
+        "exploration": 45.01,
+        "decisionWarmth": 31.72,
+        "structure": 50.33,
+        "risk": 54.43,
+        "dominance": 58.19,
+        "principle": 39.58,
+        "stress": 45.01
+      },
+      "localVector": {
+        "guardianWanderer": 31.72,
+        "wonderPragmatism": 50.33
+      },
+      "resultTemplate": {
+        "id": "result.shanhai.kunpeng-skyfarer.zh-cn",
+        "characterId": "character.shanhai.kunpeng-skyfarer",
+        "locale": "zh-CN",
+        "headline": "鲲鹏逐风者 · 以辽阔视野选择远方的人",
+        "tagline": "你不容易被眼前边界困住，总能从更高、更远的尺度重新理解选择。",
+        "keywords": ["远行欲", "格局转换", "敢于起航", "自由节奏"],
+        "whyLines": [
+          "当旧路线变窄，你会主动寻找新的高度、速度或观察角度。",
+          "你擅长打开可能性，让团队看见原本没有被想象的方向。",
+          "远方太有吸引力时，别忘了让身边人跟得上你的转向。"
+        ],
+        "freeSummary": "你像越过海天界线的远游者，为山海带来开阔的风。 你不容易被眼前边界困住，总能从更高、更远的尺度重新理解选择。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "我的山海气质，是把边界当成下一次起航的线。"
+      }
+    },
+    {
+      "id": "character.shanhai.yinglong-tidekeeper",
+      "worldId": "world.shanhai",
+      "testId": "test.shanhai.main",
+      "stableKey": "yinglong-tidekeeper",
+      "name": "应龙守潮者",
+      "shortTitle": "在力量与责任间保持尺度的人",
+      "summary": "你愿意在关键时刻站到前面，但会尽量让力量服务于清晰的责任。",
+      "keywords": ["担当", "行动力", "守护边界", "沉着"],
+      "freeExplanation": "危机来临时，你先确认要保护什么，再集中资源迅速行动。 你的可靠来自决断与克制并存，能在压力中稳住共同边界。 同时，长期承担主责容易让你忽略自己的消耗，也需要允许别人分担。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 2,
+      "globalVector": {
+        "socialEnergy": 67.26,
+        "exploration": 49.7,
+        "decisionWarmth": 46.73,
+        "structure": 29.35,
+        "risk": 50.15,
+        "dominance": 49.88,
+        "principle": 67.26,
+        "stress": 49.7
+      },
+      "localVector": {
+        "guardianWanderer": 46.73,
+        "wonderPragmatism": 29.35
+      },
+      "resultTemplate": {
+        "id": "result.shanhai.yinglong-tidekeeper.zh-cn",
+        "characterId": "character.shanhai.yinglong-tidekeeper",
+        "locale": "zh-CN",
+        "headline": "应龙守潮者 · 在力量与责任间保持尺度的人",
+        "tagline": "你愿意在关键时刻站到前面，但会尽量让力量服务于清晰的责任。",
+        "keywords": ["担当", "行动力", "守护边界", "沉着"],
+        "whyLines": [
+          "危机来临时，你先确认要保护什么，再集中资源迅速行动。",
+          "你的可靠来自决断与克制并存，能在压力中稳住共同边界。",
+          "长期承担主责容易让你忽略自己的消耗，也需要允许别人分担。"
+        ],
+        "freeSummary": "你像掌潮守岸的行者，既能迎风，也知道何时收束水势。 你愿意在关键时刻站到前面，但会尽量让力量服务于清晰的责任。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "我在山海之间守住的，不只是岸，也是大家的归路。"
+      }
+    },
+    {
+      "id": "character.shanhai.nine-tail-heartlistener",
+      "worldId": "world.shanhai",
+      "testId": "test.shanhai.main",
+      "stableKey": "nine-tail-heartlistener",
+      "name": "九尾听心者",
+      "shortTitle": "能听见复杂情绪层次的人",
+      "summary": "你善于察觉言语背后的顾虑，让不同立场在不被逼迫的情况下靠近。",
+      "keywords": ["共情", "灵活沟通", "关系洞察", "留有余地"],
+      "freeExplanation": "你会观察距离、语气与沉默，再选择更让人愿意回应的方式。 你能在关系紧张时保留弹性，帮助群体找到真实需求。 同时，理解太多声音时，你可能推迟表达自己的边界，需要更直接一点。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 3,
+      "globalVector": {
+        "socialEnergy": 41.44,
+        "exploration": 44.91,
+        "decisionWarmth": 61.9,
+        "structure": 53.97,
+        "risk": 54.33,
+        "dominance": 33.51,
+        "principle": 41.44,
+        "stress": 44.91
+      },
+      "localVector": {
+        "guardianWanderer": 61.9,
+        "wonderPragmatism": 53.97
+      },
+      "resultTemplate": {
+        "id": "result.shanhai.nine-tail-heartlistener.zh-cn",
+        "characterId": "character.shanhai.nine-tail-heartlistener",
+        "locale": "zh-CN",
+        "headline": "九尾听心者 · 能听见复杂情绪层次的人",
+        "tagline": "你善于察觉言语背后的顾虑，让不同立场在不被逼迫的情况下靠近。",
+        "keywords": ["共情", "灵活沟通", "关系洞察", "留有余地"],
+        "whyLines": [
+          "你会观察距离、语气与沉默，再选择更让人愿意回应的方式。",
+          "你能在关系紧张时保留弹性，帮助群体找到真实需求。",
+          "理解太多声音时，你可能推迟表达自己的边界，需要更直接一点。"
+        ],
+        "freeSummary": "你像穿行林影的听心者，把难以说明的感受带回对话。 你善于察觉言语背后的顾虑，让不同立场在不被逼迫的情况下靠近。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "山海映出的我，擅长听见每句话后面没有说出的那一层。"
+      }
+    },
+    {
+      "id": "character.shanhai.kuafu-lightchaser",
+      "worldId": "world.shanhai",
+      "testId": "test.shanhai.main",
+      "stableKey": "kuafu-lightchaser",
+      "name": "夸父追光者",
+      "shortTitle": "把遥远目标变成持续脚步的人",
+      "summary": "一旦认定方向，你愿意付出长程努力，并用行动感染身边的人。",
+      "keywords": ["执着", "高能行动", "目标感", "勇于承担"],
+      "freeExplanation": "你常把宏大目标拆成今天还能向前的一段路，不轻易被疲惫说服。 你的热量能让停滞的团队重新行动，也能把承诺坚持到最后。 同时，追光时要记得补水与回望，持续并不等于永远不调整路线。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 4,
+      "globalVector": {
+        "socialEnergy": 50.59,
+        "exploration": 37.52,
+        "decisionWarmth": 56.11,
+        "structure": 59.19,
+        "risk": 59.5,
+        "dominance": 53.68,
+        "principle": 50.59,
+        "stress": 37.52
+      },
+      "localVector": {
+        "guardianWanderer": 56.11,
+        "wonderPragmatism": 59.19
+      },
+      "resultTemplate": {
+        "id": "result.shanhai.kuafu-lightchaser.zh-cn",
+        "characterId": "character.shanhai.kuafu-lightchaser",
+        "locale": "zh-CN",
+        "headline": "夸父追光者 · 把遥远目标变成持续脚步的人",
+        "tagline": "一旦认定方向，你愿意付出长程努力，并用行动感染身边的人。",
+        "keywords": ["执着", "高能行动", "目标感", "勇于承担"],
+        "whyLines": [
+          "你常把宏大目标拆成今天还能向前的一段路，不轻易被疲惫说服。",
+          "你的热量能让停滞的团队重新行动，也能把承诺坚持到最后。",
+          "追光时要记得补水与回望，持续并不等于永远不调整路线。"
+        ],
+        "freeSummary": "你像在旷野追逐天光的长行者，用脚步丈量愿望。 一旦认定方向，你愿意付出长程努力，并用行动感染身边的人。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "我的山海答案：光很远，但今天仍可以向前一步。"
+      }
+    },
+    {
+      "id": "character.shanhai.jingwei-vowbearer",
+      "worldId": "world.shanhai",
+      "testId": "test.shanhai.main",
+      "stableKey": "jingwei-vowbearer",
+      "name": "精卫衔愿者",
+      "shortTitle": "用微小重复守住长期承诺的人",
+      "summary": "你相信稳定而具体的行动能改变看似巨大的困局。",
+      "keywords": ["韧性", "长期主义", "细小行动", "信念"],
+      "freeExplanation": "面对无法一次解决的问题，你会建立节奏，持续完成眼前这一份。 你不依赖戏剧性的胜利，因而能在漫长周期里积累真实改变。 同时，坚定容易变成独自硬撑，定期检视方法会让愿望走得更久。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 5,
+      "globalVector": {
+        "socialEnergy": 47.71,
+        "exploration": 61.57,
+        "decisionWarmth": 65.69,
+        "structure": 61.37,
+        "risk": 39.05,
+        "dominance": 43.38,
+        "principle": 47.71,
+        "stress": 61.57
+      },
+      "localVector": {
+        "guardianWanderer": 65.69,
+        "wonderPragmatism": 61.37
+      },
+      "resultTemplate": {
+        "id": "result.shanhai.jingwei-vowbearer.zh-cn",
+        "characterId": "character.shanhai.jingwei-vowbearer",
+        "locale": "zh-CN",
+        "headline": "精卫衔愿者 · 用微小重复守住长期承诺的人",
+        "tagline": "你相信稳定而具体的行动能改变看似巨大的困局。",
+        "keywords": ["韧性", "长期主义", "细小行动", "信念"],
+        "whyLines": [
+          "面对无法一次解决的问题，你会建立节奏，持续完成眼前这一份。",
+          "你不依赖戏剧性的胜利，因而能在漫长周期里积累真实改变。",
+          "坚定容易变成独自硬撑，定期检视方法会让愿望走得更久。"
+        ],
+        "freeSummary": "你像衔石越海的守愿者，让每一次往返都拥有意义。 你相信稳定而具体的行动能改变看似巨大的困局。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "山海说，我的力量不是一次翻越，而是始终没有放下那颗石子。"
+      }
+    },
+    {
+      "id": "character.shanhai.xuangui-deepanchor",
+      "worldId": "world.shanhai",
+      "testId": "test.shanhai.main",
+      "stableKey": "xuangui-deepanchor",
+      "name": "玄龟镇渊者",
+      "shortTitle": "以耐心承托共同生活的人",
+      "summary": "你看重根基、储备与可持续性，愿意承担不显眼却重要的稳定工作。",
+      "keywords": ["稳健", "耐心", "资源意识", "长线守护"],
+      "freeExplanation": "变化出现时，你先确认基本供给、承载能力和长期后果。 你的存在让团队不容易被短期波动掀翻，适合守住复杂系统。 同时，过度稳妥可能错过必要窗口，可以为受控探索留一块空间。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 6,
+      "globalVector": {
+        "socialEnergy": 59.05,
+        "exploration": 46.7,
+        "decisionWarmth": 40.43,
+        "structure": 47.92,
+        "risk": 51.98,
+        "dominance": 66.53,
+        "principle": 59.05,
+        "stress": 46.7
+      },
+      "localVector": {
+        "guardianWanderer": 40.43,
+        "wonderPragmatism": 47.92
+      },
+      "resultTemplate": {
+        "id": "result.shanhai.xuangui-deepanchor.zh-cn",
+        "characterId": "character.shanhai.xuangui-deepanchor",
+        "locale": "zh-CN",
+        "headline": "玄龟镇渊者 · 以耐心承托共同生活的人",
+        "tagline": "你看重根基、储备与可持续性，愿意承担不显眼却重要的稳定工作。",
+        "keywords": ["稳健", "耐心", "资源意识", "长线守护"],
+        "whyLines": [
+          "变化出现时，你先确认基本供给、承载能力和长期后果。",
+          "你的存在让团队不容易被短期波动掀翻，适合守住复杂系统。",
+          "过度稳妥可能错过必要窗口，可以为受控探索留一块空间。"
+        ],
+        "freeSummary": "你像深水之下的安静支点，不喧哗，却让许多生命得以停靠。 你看重根基、储备与可持续性，愿意承担不显眼却重要的稳定工作。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "我的山海气质，是先让脚下能承重，再邀请远方到来。"
+      }
+    },
+    {
+      "id": "character.shanhai.qingluan-messenger",
+      "worldId": "world.shanhai",
+      "testId": "test.shanhai.main",
+      "stableKey": "qingluan-messenger",
+      "name": "青鸾传讯者",
+      "shortTitle": "让消息与希望准确抵达的人",
+      "summary": "你擅长在不同群体之间传递真实信息，并让合作保持温度。",
+      "keywords": ["连接", "表达", "敏捷协作", "明亮信念"],
+      "freeExplanation": "你会主动确认谁需要知道什么，也在意信息抵达后的感受与行动。 你的沟通能减少误解、加快协作，并让孤立的人重新被看见。 同时，频繁连接众人时，也要保护自己的安静时段和判断空间。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 7,
+      "globalVector": {
+        "socialEnergy": 53.47,
+        "exploration": 33.99,
+        "decisionWarmth": 46.61,
+        "structure": 41.5,
+        "risk": 62.56,
+        "dominance": 48.36,
+        "principle": 53.47,
+        "stress": 33.99
+      },
+      "localVector": {
+        "guardianWanderer": 46.61,
+        "wonderPragmatism": 41.5
+      },
+      "resultTemplate": {
+        "id": "result.shanhai.qingluan-messenger.zh-cn",
+        "characterId": "character.shanhai.qingluan-messenger",
+        "locale": "zh-CN",
+        "headline": "青鸾传讯者 · 让消息与希望准确抵达的人",
+        "tagline": "你擅长在不同群体之间传递真实信息，并让合作保持温度。",
+        "keywords": ["连接", "表达", "敏捷协作", "明亮信念"],
+        "whyLines": [
+          "你会主动确认谁需要知道什么，也在意信息抵达后的感受与行动。",
+          "你的沟通能减少误解、加快协作，并让孤立的人重新被看见。",
+          "频繁连接众人时，也要保护自己的安静时段和判断空间。"
+        ],
+        "freeSummary": "你像掠过群山的青色信使，把分散的灯火连成一条线。 你擅长在不同群体之间传递真实信息，并让合作保持温度。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "山海为我留下的羽光，是让重要的话抵达正确的人。"
+      }
+    },
+    {
+      "id": "character.shanhai.luwu-gatewarden",
+      "worldId": "world.shanhai",
+      "testId": "test.shanhai.main",
+      "stableKey": "luwu-gatewarden",
+      "name": "陆吾守门者",
+      "shortTitle": "懂得开放，也懂得设限的人",
+      "summary": "你不会把门永远关上，但会先确认来者、时机与共同规则。",
+      "keywords": ["边界感", "规则意识", "审慎开放", "责任"],
+      "freeExplanation": "你倾向明确权限和责任，在安全边界内为新的合作留出入口。 你能保护核心价值，同时避免防备变成与世界断开联系。 同时，规则如果久未更新会失去意义，偶尔需要让真实情境修正旧门槛。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 8,
+      "globalVector": {
+        "socialEnergy": 40.17,
+        "exploration": 60.65,
+        "decisionWarmth": 43.17,
+        "structure": 60.17,
+        "risk": 41.98,
+        "dominance": 57.17,
+        "principle": 40.17,
+        "stress": 60.65
+      },
+      "localVector": {
+        "guardianWanderer": 43.17,
+        "wonderPragmatism": 60.17
+      },
+      "resultTemplate": {
+        "id": "result.shanhai.luwu-gatewarden.zh-cn",
+        "characterId": "character.shanhai.luwu-gatewarden",
+        "locale": "zh-CN",
+        "headline": "陆吾守门者 · 懂得开放，也懂得设限的人",
+        "tagline": "你不会把门永远关上，但会先确认来者、时机与共同规则。",
+        "keywords": ["边界感", "规则意识", "审慎开放", "责任"],
+        "whyLines": [
+          "你倾向明确权限和责任，在安全边界内为新的合作留出入口。",
+          "你能保护核心价值，同时避免防备变成与世界断开联系。",
+          "规则如果久未更新会失去意义，偶尔需要让真实情境修正旧门槛。"
+        ],
+        "freeSummary": "你像山门前的守望者，让通行与守护拥有同一套尺度。 你不会把门永远关上，但会先确认来者、时机与共同规则。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "我的山海答案，是守好门，也记得为可信的风打开窗。"
+      }
+    },
+    {
+      "id": "character.shanhai.lushu-harmonizer",
+      "worldId": "world.shanhai",
+      "testId": "test.shanhai.main",
+      "stableKey": "lushu-harmonizer",
+      "name": "鹿蜀和鸣者",
+      "shortTitle": "用节奏与善意修复群体的人",
+      "summary": "你重视人们如何一起生活，常用细腻方式让紧张重新回到可合作的节奏。",
+      "keywords": ["和谐", "温柔推动", "群体感", "创造氛围"],
+      "freeExplanation": "你会留意被忽略的人、过快的步调和气氛里的细小裂缝。 你能提升群体的安全感，让不同个性不必互相压过。 同时，追求和谐时仍要容许必要冲突，真实分歧也值得被听见。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 9,
+      "globalVector": {
+        "socialEnergy": 57.16,
+        "exploration": 64.76,
+        "decisionWarmth": 38.32,
+        "structure": 39.4,
+        "risk": 39.23,
+        "dominance": 58.24,
+        "principle": 57.16,
+        "stress": 64.76
+      },
+      "localVector": {
+        "guardianWanderer": 38.32,
+        "wonderPragmatism": 39.4
+      },
+      "resultTemplate": {
+        "id": "result.shanhai.lushu-harmonizer.zh-cn",
+        "characterId": "character.shanhai.lushu-harmonizer",
+        "locale": "zh-CN",
+        "headline": "鹿蜀和鸣者 · 用节奏与善意修复群体的人",
+        "tagline": "你重视人们如何一起生活，常用细腻方式让紧张重新回到可合作的节奏。",
+        "keywords": ["和谐", "温柔推动", "群体感", "创造氛围"],
+        "whyLines": [
+          "你会留意被忽略的人、过快的步调和气氛里的细小裂缝。",
+          "你能提升群体的安全感，让不同个性不必互相压过。",
+          "追求和谐时仍要容许必要冲突，真实分歧也值得被听见。"
+        ],
+        "freeSummary": "你像林间引起和鸣的行者，让各自的声音找到共同拍点。 你重视人们如何一起生活，常用细腻方式让紧张重新回到可合作的节奏。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "山海告诉我，真正的和鸣不是同声，而是彼此都有位置。"
+      }
+    },
+    {
+      "id": "character.shanhai.candle-shadow-starseer",
+      "worldId": "world.shanhai",
+      "testId": "test.shanhai.main",
+      "stableKey": "candle-shadow-starseer",
+      "name": "烛影观星者",
+      "shortTitle": "从细微变化中预见转折的人",
+      "summary": "你习惯安静观察趋势，在别人还未察觉时看见环境正在改变。",
+      "keywords": ["观察", "想象力", "独立思考", "预判"],
+      "freeExplanation": "你会把偶然迹象并置，形成对未来多种可能的谨慎推演。 你的前瞻性适合发现盲点，也能为团队提前准备替代方案。 同时，推演太久可能与现场脱节，需要用小实验不断校准想象。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 10,
+      "globalVector": {
+        "socialEnergy": 64.05,
+        "exploration": 50.88,
+        "decisionWarmth": 64.04,
+        "structure": 42.88,
+        "risk": 48.19,
+        "dominance": 42.88,
+        "principle": 64.05,
+        "stress": 50.88
+      },
+      "localVector": {
+        "guardianWanderer": 64.04,
+        "wonderPragmatism": 42.88
+      },
+      "resultTemplate": {
+        "id": "result.shanhai.candle-shadow-starseer.zh-cn",
+        "characterId": "character.shanhai.candle-shadow-starseer",
+        "locale": "zh-CN",
+        "headline": "烛影观星者 · 从细微变化中预见转折的人",
+        "tagline": "你习惯安静观察趋势，在别人还未察觉时看见环境正在改变。",
+        "keywords": ["观察", "想象力", "独立思考", "预判"],
+        "whyLines": [
+          "你会把偶然迹象并置，形成对未来多种可能的谨慎推演。",
+          "你的前瞻性适合发现盲点，也能为团队提前准备替代方案。",
+          "推演太久可能与现场脱节，需要用小实验不断校准想象。"
+        ],
+        "freeSummary": "你像守着微光观星的人，从漫长夜色里辨认将来的风向。 你习惯安静观察趋势，在别人还未察觉时看见环境正在改变。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "我的山海气质，是在变化抵达前，先看见它投下的影子。"
+      }
+    },
+    {
+      "id": "character.shanhai.jade-sprout-maker",
+      "worldId": "world.shanhai",
+      "testId": "test.shanhai.main",
+      "stableKey": "jade-sprout-maker",
+      "name": "玉芽造境者",
+      "shortTitle": "把有限条件转化成新生的人",
+      "summary": "你善于用手边材料重新组合出可生活、可生长的新方案。",
+      "keywords": ["创造", "适应", "资源转化", "乐观实践"],
+      "freeExplanation": "条件不理想时，你不会只等待完整资源，而会先搭出能迭代的雏形。 你的创造力贴近现实，能让团队从匮乏感转向行动感。 同时，快速试作也要留下记录和维护者，避免好点子只靠你一个人运转。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 11,
+      "globalVector": {
+        "socialEnergy": 30.98,
+        "exploration": 45.5,
+        "decisionWarmth": 49.79,
+        "structure": 68.47,
+        "risk": 54.4,
+        "dominance": 49.66,
+        "principle": 30.98,
+        "stress": 45.5
+      },
+      "localVector": {
+        "guardianWanderer": 49.79,
+        "wonderPragmatism": 68.47
+      },
+      "resultTemplate": {
+        "id": "result.shanhai.jade-sprout-maker.zh-cn",
+        "characterId": "character.shanhai.jade-sprout-maker",
+        "locale": "zh-CN",
+        "headline": "玉芽造境者 · 把有限条件转化成新生的人",
+        "tagline": "你善于用手边材料重新组合出可生活、可生长的新方案。",
+        "keywords": ["创造", "适应", "资源转化", "乐观实践"],
+        "whyLines": [
+          "条件不理想时，你不会只等待完整资源，而会先搭出能迭代的雏形。",
+          "你的创造力贴近现实，能让团队从匮乏感转向行动感。",
+          "快速试作也要留下记录和维护者，避免好点子只靠你一个人运转。"
+        ],
+        "freeSummary": "你像荒石缝里培育玉芽的造境者，让限制成为设计的起点。 你善于用手边材料重新组合出可生活、可生长的新方案。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "山海映出的我，会把手边的一点点，慢慢做成新的栖身之地。"
+      }
+    }
+  ],
+  "commercial": {
+    "freeResultEnabled": true,
+    "deepReportEnabled": false,
+    "displayPrice": 0,
+    "currency": "CNY",
+    "paywallTitle": "深度报告尚未启用",
+    "paywallDescription": "当前仅展示免费趣味结果；没有真实订单、支付或会员权益。"
+  },
+  "assets": [],
+  "contentHash": "sha256:4a0aea3da28616b9148dc9f8d36c28ed9019c2c90f1e89e19bf5146161e1189e"
+}

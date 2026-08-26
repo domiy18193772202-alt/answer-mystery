@@ -36,6 +36,20 @@
       "when": 1787562964943,
       "tag": "0004_stiff_vapor",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1787568620731,
+      "tag": "0005_abnormal_joystick",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1787569568016,
+      "tag": "0006_low_nico_minoru",
+      "breakpoints": true
     }
   ]
 }

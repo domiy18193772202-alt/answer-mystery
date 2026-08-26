@@ -373,6 +373,43 @@ function parseResultContentSnapshot(input: unknown, path: string): ResultContent
       string,
       string,
     ],
+    ...(value.worldId === undefined ? {} : { worldId: id(value.worldId, `${path}.worldId`) }),
+    ...(value.worldSlug === undefined
+      ? {}
+      : { worldSlug: id(value.worldSlug, `${path}.worldSlug`) }),
+    ...(value.worldName === undefined
+      ? {}
+      : { worldName: nonEmptyString(value.worldName, `${path}.worldName`) }),
+    ...(value.testId === undefined ? {} : { testId: id(value.testId, `${path}.testId`) }),
+    ...(value.testSlug === undefined ? {} : { testSlug: id(value.testSlug, `${path}.testSlug`) }),
+    ...(value.testName === undefined
+      ? {}
+      : { testName: nonEmptyString(value.testName, `${path}.testName`) }),
+    ...(value.publicationId === undefined
+      ? {}
+      : { publicationId: nullableId(value.publicationId, `${path}.publicationId`) }),
+    ...(value.publicationVersion === undefined
+      ? {}
+      : {
+          publicationVersion: nonNegativeInteger(
+            value.publicationVersion,
+            `${path}.publicationVersion`,
+          ),
+        }),
+    ...(value.characterTitle === undefined
+      ? {}
+      : { characterTitle: nonEmptyString(value.characterTitle, `${path}.characterTitle`) }),
+    ...(value.shareLine === undefined
+      ? {}
+      : { shareLine: nonEmptyString(value.shareLine, `${path}.shareLine`) }),
+    ...(value.portraitAsset === undefined
+      ? {}
+      : {
+          portraitAsset:
+            value.portraitAsset === null
+              ? null
+              : nonEmptyString(value.portraitAsset, `${path}.portraitAsset`, 2_048),
+        }),
   };
 }
 

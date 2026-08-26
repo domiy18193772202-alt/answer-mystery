@@ -47,11 +47,21 @@ export function createServerRuntime(
     credentialExpiresAt: (createdAt) => afterDays(createdAt, 30),
     nextId: (kind) => `${kind}-${randomUUID()}`,
   });
+  const publishedPersistence =
+    config.persistenceProvider === 'postgres'
+      ? createPostgresStudioPersistence({
+          databaseUrl: config.databaseUrl!,
+          maximumConnections: 4,
+          applicationName: 'answer-mystery-client-published-content',
+        })
+      : null;
+  const published = publishedPersistence ? new PublishedContentService(publishedPersistence) : null;
   const attempts = createAnonymousAttemptService({
     unitOfWork: repositories.unitOfWork,
     now,
     anonymousIdentityExpiresAt: (createdAt) => afterDays(createdAt, 30),
     nextId: (kind) => `${kind}-${randomUUID()}`,
+    publishedContent: published ?? undefined,
   });
   const mockAuth = config.mockAuthTokenKey
     ? createMockAuthAdapter({
@@ -80,15 +90,6 @@ export function createServerRuntime(
   });
   const archive = createUserArchiveService(repositories.unitOfWork);
   const rateLimiter = createInMemoryApplicationRateLimiter();
-  const publishedPersistence =
-    config.persistenceProvider === 'postgres'
-      ? createPostgresStudioPersistence({
-          databaseUrl: config.databaseUrl!,
-          maximumConnections: 4,
-          applicationName: 'answer-mystery-client-published-content',
-        })
-      : null;
-
   return {
     config,
     repositories,
@@ -99,7 +100,7 @@ export function createServerRuntime(
     retention,
     archive,
     rateLimiter,
-    published: publishedPersistence ? new PublishedContentService(publishedPersistence) : null,
+    published,
     reset() {
       if ('reset' in repositories) repositories.reset();
       mockAuth?.reset();

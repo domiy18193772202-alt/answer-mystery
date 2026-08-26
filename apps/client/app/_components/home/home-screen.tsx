@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { Eyebrow, PrimaryCTA, SecondaryCTA, WorldCard, WorldHero } from '../shared/client-ui';
 import { Topbar } from '../navigation/client-chrome';
-import { WORLDS, type WorldId } from '../client-contract';
+import type { RuntimeWorld } from '../../_lib/published-client';
 
-function HomeFlagship({ onEnter }: { onEnter: () => void }) {
+function HomeFlagship({ world, onEnter }: { world: RuntimeWorld; onEnter: () => void }) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const pointerFrameRef = useRef<number | null>(null);
   const boundsRef = useRef<DOMRect | null>(null);
@@ -68,14 +68,14 @@ function HomeFlagship({ onEnter }: { onEnter: () => void }) {
     >
       <WorldHero
         className="home-flagship"
-        eyebrow="FLAGSHIP WORLD · 约 4 分钟"
-        image={WORLDS.sanguo.image}
-        imageAlt={WORLDS.sanguo.imageAlt}
-        prompt="在乱世里，你会把什么留到最后？"
-        title="三国秘境"
+        eyebrow={`FLAGSHIP WORLD · ${world.duration}`}
+        image={world.image}
+        imageAlt={world.imageAlt}
+        prompt={world.question}
+        title={world.title}
       >
         <PrimaryCTA onClick={onEnter} trail="进入">
-          进入三国秘境
+          进入{world.title}
         </PrimaryCTA>
       </WorldHero>
     </div>
@@ -85,16 +85,26 @@ function HomeFlagship({ onEnter }: { onEnter: () => void }) {
 export function HomeScreen({
   onNavigate,
   onWorld,
+  worlds,
 }: {
   onNavigate: (path: string, transition?: boolean) => void;
-  onWorld: (world: WorldId) => void;
+  onWorld: (world: RuntimeWorld) => void;
+  worlds: readonly RuntimeWorld[];
 }) {
+  const flagship =
+    worlds.find((world) => world.slug === 'three-kingdoms' && world.available) ??
+    worlds.find((world) => world.available) ??
+    worlds[0];
+  const additionalWorlds = worlds.filter((world) => world.id !== flagship?.id);
+
+  if (!flagship) return null;
+
   return (
     <div className="page-frame home-page">
       <Topbar meta="EXPLORE / 01" onHome={() => onNavigate('/')} />
       <main id="main-content">
         <div className="home-layout">
-          <HomeFlagship onEnter={() => onNavigate(WORLDS.sanguo.path, true)} />
+          <HomeFlagship onEnter={() => onWorld(flagship)} world={flagship} />
 
           <div className="home-context">
             <section className="home-stage-brief">
@@ -111,7 +121,7 @@ export function HomeScreen({
               <Eyebrow>长期秘境档案</Eyebrow>
               <h2>探索轨迹仍待展开</h2>
               <p>完成更多秘境后，这里会逐步记录你的探索轨迹。</p>
-              <SecondaryCTA onClick={() => onNavigate('/worlds')}>查看筹备中的世界</SecondaryCTA>
+              <SecondaryCTA onClick={() => onNavigate('/worlds')}>查看全部秘境</SecondaryCTA>
             </section>
           </div>
         </div>
@@ -125,26 +135,19 @@ export function HomeScreen({
             <SecondaryCTA onClick={() => onNavigate('/worlds')}>全部世界</SecondaryCTA>
           </div>
           <div className="world-card-grid world-card-grid--home">
-            <WorldCard
-              accent={WORLDS.greek.accent}
-              description={WORLDS.greek.description}
-              eyebrow="RECOMMENDED / WORLD 02"
-              image={WORLDS.greek.image}
-              imageAlt={WORLDS.greek.imageAlt}
-              meta={`${WORLDS.greek.questionCount} · ${WORLDS.greek.status}`}
-              onClick={() => onWorld('greek')}
-              title={WORLDS.greek.title}
-            />
-            <WorldCard
-              accent={WORLDS.rpg.accent}
-              description={WORLDS.rpg.description}
-              eyebrow="FORMING / WORLD 03"
-              image={WORLDS.rpg.image}
-              imageAlt={WORLDS.rpg.imageAlt}
-              meta={`${WORLDS.rpg.questionCount} · ${WORLDS.rpg.status}`}
-              onClick={() => onWorld('rpg')}
-              title={WORLDS.rpg.title}
-            />
+            {additionalWorlds.map((world, index) => (
+              <WorldCard
+                accent={world.accent}
+                description={world.description}
+                eyebrow={`${world.available ? 'OPEN' : 'FORMING'} / WORLD ${String(index + 2).padStart(2, '0')}`}
+                image={world.image}
+                imageAlt={world.imageAlt}
+                key={world.id}
+                meta={`${world.questionCount} · ${world.status}`}
+                onClick={() => onWorld(world)}
+                title={world.title}
+              />
+            ))}
           </div>
         </section>
       </main>

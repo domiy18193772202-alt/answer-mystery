@@ -1,0 +1,45 @@
+{
+  "packSchemaVersion": 1,
+  "packs": [
+    {
+      "fileName": "shanhai.content-pack.json",
+      "packId": "gate5.shanhai.content",
+      "contentHash": "sha256:4a0aea3da28616b9148dc9f8d36c28ed9019c2c90f1e89e19bf5146161e1189e",
+      "questions": 12,
+      "options": 48,
+      "characters": 12
+    },
+    {
+      "fileName": "journey-west.content-pack.json",
+      "packId": "gate5.journey-west.content",
+      "contentHash": "sha256:39d4e2f75309f87ae85d4fdf9d75356f2d2631b9400e8e9aeeec0e7c42fc8e8c",
+      "questions": 12,
+      "options": 48,
+      "characters": 12
+    },
+    {
+      "fileName": "jianghu.content-pack.json",
+      "packId": "gate5.jianghu.content",
+      "contentHash": "sha256:1beb7b71fc4def5e41e042d4902964d3cac9c8f7d094de5a0f8127425e5c2ef9",
+      "questions": 12,
+      "options": 48,
+      "characters": 12
+    },
+    {
+      "fileName": "afterlight.content-pack.json",
+      "packId": "gate5.afterlight.content",
+      "contentHash": "sha256:7957ef3c0f4c88d8c9753de0b3371d7dceb44fd54352effa49374bc449437609",
+      "questions": 12,
+      "options": 48,
+      "characters": 12
+    },
+    {
+      "fileName": "greek-myth.content-pack.json",
+      "packId": "gate5.greek-myth.content",
+      "contentHash": "sha256:6a1731203bb15f6804cc3300f420029e9f8d628791512de4625ef81f6edff3ed",
+      "questions": 12,
+      "options": 48,
+      "characters": 12
+    }
+  ]
+}

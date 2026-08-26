@@ -27,7 +27,11 @@ export async function POST(request: Request) {
     const permission =
       command.action === 'publishTest' || command.action === 'offlineTest'
         ? 'PUBLISH_CONTENT'
-        : command.action === 'simulate' || command.action === 'validateTest'
+        : command.action === 'simulate' ||
+            command.action === 'validateTest' ||
+            command.action === 'validateContentPack' ||
+            command.action === 'dryRunContentPack' ||
+            command.action === 'exportContentPack'
           ? 'VIEW_CONTENT'
           : 'EDIT_CONTENT';
     runtimeState.auth.require(actor, permission);
@@ -35,15 +39,23 @@ export async function POST(request: Request) {
     const result =
       command.action === 'importThreeKingdoms'
         ? await runtimeState.importer.import(actor)
-        : command.action === 'simulate'
-          ? await runtimeState.simulation.simulate(command.testId, command)
-          : command.action === 'validateTest'
-            ? await runtimeState.publication.validate(command.testId)
-            : command.action === 'publishTest'
-              ? await runtimeState.publication.publish(actor, command)
-              : command.action === 'offlineTest'
-                ? await runtimeState.publication.offline(actor, command)
-                : await runtimeState.authoring.execute(actor, command);
+        : command.action === 'validateContentPack'
+          ? runtimeState.contentPacks.validate(command.pack)
+          : command.action === 'dryRunContentPack'
+            ? await runtimeState.contentPacks.dryRun(command.pack)
+            : command.action === 'importContentPack'
+              ? await runtimeState.contentPacks.import(actor, command.pack)
+              : command.action === 'exportContentPack'
+                ? await runtimeState.contentPacks.exportDraft(command.testId, command.value)
+                : command.action === 'simulate'
+                  ? await runtimeState.simulation.simulate(command.testId, command)
+                  : command.action === 'validateTest'
+                    ? await runtimeState.publication.validate(command.testId)
+                    : command.action === 'publishTest'
+                      ? await runtimeState.publication.publish(actor, command)
+                      : command.action === 'offlineTest'
+                        ? await runtimeState.publication.offline(actor, command)
+                        : await runtimeState.authoring.execute(actor, command);
     return privateJson({ ok: true, result });
   } catch (error) {
     return safeRouteError(error);

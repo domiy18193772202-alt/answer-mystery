@@ -1,0 +1,3822 @@
+{
+  "packSchemaVersion": 1,
+  "packId": "gate5.greek-myth.content",
+  "packRevision": 1,
+  "provenance": {
+    "source": "Gate 5 original editorial content",
+    "createdAt": "2026-08-24T12:00:00.000Z",
+    "rights": "Original project-authored copy; classical public-domain references only where named",
+    "authoringNote": "Deterministically generated transport IDs, hashes and calibrated vectors wrap manually authored questions and result identities."
+  },
+  "assetProvenance": {
+    "strategy": "Typography, local theme tokens and CSS atmosphere; no external media",
+    "references": []
+  },
+  "world": {
+    "id": "world.greek-myth",
+    "slug": "greek-myth",
+    "name": "希腊神话秘境",
+    "shortDescription": "走入古典神话的海风与星图，看看你更接近哪一种力量。",
+    "longDescription": "借古典公版希腊神话人物展开的原创趣味人格情境。测试不依赖现代影视或游戏版本，不考神话知识，只观察你面对命运、荣誉、创造、家园与远行时的选择。",
+    "themeKey": "greek-aegean-marble",
+    "sortOrder": 60,
+    "status": "draft",
+    "coverAsset": null,
+    "heroAsset": null
+  },
+  "test": {
+    "id": "test.greek-myth.main",
+    "worldId": "world.greek-myth",
+    "slug": "greek-myth-archetype",
+    "name": "群星之下，你是哪种神话原型？",
+    "subtitle": "十二次城邦与航海抉择，映出你的智慧、勇气与创造。",
+    "description": "当神谕含混、风向改变、城门等待决定时，你会怎样行动？结果是古典神话原型的原创趣味映射，不是命运预言。",
+    "testType": "mainline",
+    "status": "draft",
+    "estimatedMinutes": 6,
+    "coverAsset": null,
+    "heroAsset": null,
+    "locale": "zh-CN",
+    "algorithmVersion": "answer-mystery-weighted-rms-v1"
+  },
+  "globalDimensions": [
+    {
+      "id": "socialEnergy",
+      "label": "社交能量",
+      "lowLabel": "内敛",
+      "highLabel": "外放",
+      "sortOrder": 0,
+      "readOnly": true
+    },
+    {
+      "id": "exploration",
+      "label": "探索倾向",
+      "lowLabel": "守成",
+      "highLabel": "探索",
+      "sortOrder": 1,
+      "readOnly": true
+    },
+    {
+      "id": "decisionWarmth",
+      "label": "决策温度",
+      "lowLabel": "理性",
+      "highLabel": "温情",
+      "sortOrder": 2,
+      "readOnly": true
+    },
+    {
+      "id": "structure",
+      "label": "结构偏好",
+      "lowLabel": "灵活",
+      "highLabel": "秩序",
+      "sortOrder": 3,
+      "readOnly": true
+    },
+    {
+      "id": "risk",
+      "label": "风险偏好",
+      "lowLabel": "审慎",
+      "highLabel": "冒险",
+      "sortOrder": 4,
+      "readOnly": true
+    },
+    {
+      "id": "dominance",
+      "label": "主导倾向",
+      "lowLabel": "协同",
+      "highLabel": "主导",
+      "sortOrder": 5,
+      "readOnly": true
+    },
+    {
+      "id": "principle",
+      "label": "原则强度",
+      "lowLabel": "变通",
+      "highLabel": "守则",
+      "sortOrder": 6,
+      "readOnly": true
+    },
+    {
+      "id": "stress",
+      "label": "压力稳定",
+      "lowLabel": "易受扰动",
+      "highLabel": "稳定",
+      "sortOrder": 7,
+      "readOnly": true
+    }
+  ],
+  "localDimensions": [
+    {
+      "id": "dimension.greek-myth.fateAgency",
+      "testId": "test.greek-myth.main",
+      "stableKey": "fateAgency",
+      "label": "命运 ↔ 自主",
+      "lowLabel": "命运",
+      "highLabel": "自主",
+      "modelWeight": 1.1,
+      "sortOrder": 8
+    },
+    {
+      "id": "dimension.greek-myth.gloryHome",
+      "testId": "test.greek-myth.main",
+      "stableKey": "gloryHome",
+      "label": "荣光 ↔ 家园",
+      "lowLabel": "家园",
+      "highLabel": "荣光",
+      "modelWeight": 1.1,
+      "sortOrder": 9
+    }
+  ],
+  "dimensionWeights": [
+    {
+      "dimensionId": "socialEnergy",
+      "weight": 1
+    },
+    {
+      "dimensionId": "exploration",
+      "weight": 1
+    },
+    {
+      "dimensionId": "decisionWarmth",
+      "weight": 1.05
+    },
+    {
+      "dimensionId": "structure",
+      "weight": 1.05
+    },
+    {
+      "dimensionId": "risk",
+      "weight": 1
+    },
+    {
+      "dimensionId": "dominance",
+      "weight": 0.95
+    },
+    {
+      "dimensionId": "principle",
+      "weight": 1.05
+    },
+    {
+      "dimensionId": "stress",
+      "weight": 1
+    },
+    {
+      "dimensionId": "dimension.greek-myth.fateAgency",
+      "weight": 1.1
+    },
+    {
+      "dimensionId": "dimension.greek-myth.gloryHome",
+      "weight": 1.1
+    }
+  ],
+  "questions": [
+    {
+      "id": "question.greek-myth.01",
+      "testId": "test.greek-myth.main",
+      "stableKey": "q-01",
+      "sortOrder": 0,
+      "type": "single-choice",
+      "prompt": "你会怎样规划航程？",
+      "context": "神谕只说“避开最平静的海面”，却没有解释原因。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1,
+      "options": [
+        {
+          "id": "option.greek-myth.01.a",
+          "questionId": "question.greek-myth.01",
+          "stableKey": "q-01-a",
+          "sortOrder": 0,
+          "label": "研究季风、暗流和旧航海记录，再解释神谕可能指向什么。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.01.a",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.01.a",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.01.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.01.a",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.01.a",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.01.a",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.01.a",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.01.a",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.01.a",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.01.a",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.01.b",
+          "questionId": "question.greek-myth.01",
+          "stableKey": "q-01-b",
+          "sortOrder": 1,
+          "label": "选择有波浪但熟悉的航线，并保留返航补给。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.01.b",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.01.b",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.01.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.01.b",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.01.b",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.01.b",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.01.b",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.01.b",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.01.b",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.01.b",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.01.c",
+          "questionId": "question.greek-myth.01",
+          "stableKey": "q-01-c",
+          "sortOrder": 2,
+          "label": "派小船先探查平静海域，不让含混语言替代证据。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.01.c",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.01.c",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.01.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.01.c",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.01.c",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.01.c",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.01.c",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.01.c",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.01.c",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.01.c",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.01.d",
+          "questionId": "question.greek-myth.01",
+          "stableKey": "q-01-d",
+          "sortOrder": 3,
+          "label": "尊重神谕绕行，同时记录新路线供后来者判断。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.01.d",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.01.d",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.01.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.01.d",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.01.d",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.01.d",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.01.d",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.01.d",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.01.d",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.01.d",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.greek-myth.02",
+      "testId": "test.greek-myth.main",
+      "stableKey": "q-02",
+      "sortOrder": 1,
+      "type": "single-choice",
+      "prompt": "你会如何促成决定？",
+      "context": "城邦广场要建一座纪念碑，工匠与诗人对表现方式争执不休。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.05,
+      "options": [
+        {
+          "id": "option.greek-myth.02.a",
+          "questionId": "question.greek-myth.02",
+          "stableKey": "q-02-a",
+          "sortOrder": 0,
+          "label": "让双方先说明纪念的是谁、希望后人记住什么。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.02.a",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.02.a",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.02.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.02.a",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.02.a",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.02.a",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.02.a",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.02.a",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.02.a",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.02.a",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.02.b",
+          "questionId": "question.greek-myth.02",
+          "stableKey": "q-02-b",
+          "sortOrder": 1,
+          "label": "设计可同时容纳雕刻与诗句的整体方案。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.02.b",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.02.b",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.02.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.02.b",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.02.b",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.02.b",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.02.b",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.02.b",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.02.b",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.02.b",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.02.c",
+          "questionId": "question.greek-myth.02",
+          "stableKey": "q-02-c",
+          "sortOrder": 2,
+          "label": "邀请市民评议草图，让公共记忆由共同讨论形成。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.02.c",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.02.c",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.02.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.02.c",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.02.c",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.02.c",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.02.c",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.02.c",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.02.c",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.02.c",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.02.d",
+          "questionId": "question.greek-myth.02",
+          "stableKey": "q-02-d",
+          "sortOrder": 3,
+          "label": "先做小型模型，在真实空间中比较效果。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.02.d",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.02.d",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.02.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.02.d",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.02.d",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.02.d",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.02.d",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.02.d",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.02.d",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.02.d",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.greek-myth.03",
+      "testId": "test.greek-myth.main",
+      "stableKey": "q-03",
+      "sortOrder": 2,
+      "type": "single-choice",
+      "prompt": "你会如何处理荣誉？",
+      "context": "一场竞技的冠军被发现无意违反了新修改但未广泛公布的规则。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.1,
+      "options": [
+        {
+          "id": "option.greek-myth.03.a",
+          "questionId": "question.greek-myth.03",
+          "stableKey": "q-03-a",
+          "sortOrder": 0,
+          "label": "保留成绩但公开说明程序问题，并完善规则发布。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.03.a",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.03.a",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.03.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.03.a",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.03.a",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.03.a",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.03.a",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.03.a",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.03.a",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.03.a",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.03.b",
+          "questionId": "question.greek-myth.03",
+          "stableKey": "q-03-b",
+          "sortOrder": 1,
+          "label": "按规则取消成绩，之后再讨论制度是否公平。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.03.b",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.03.b",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.03.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.03.b",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.03.b",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.03.b",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.03.b",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.03.b",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.03.b",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.03.b",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.03.c",
+          "questionId": "question.greek-myth.03",
+          "stableKey": "q-03-c",
+          "sortOrder": 2,
+          "label": "安排重赛，让所有人按清楚标准重新竞争。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.03.c",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.03.c",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.03.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.03.c",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.03.c",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.03.c",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.03.c",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.03.c",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.03.c",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.03.c",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.03.d",
+          "questionId": "question.greek-myth.03",
+          "stableKey": "q-03-d",
+          "sortOrder": 3,
+          "label": "由参赛者代表共同审议，避免裁判单方面决定。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.03.d",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.03.d",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.03.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.03.d",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.03.d",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.03.d",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.03.d",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.03.d",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.03.d",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.03.d",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.greek-myth.04",
+      "testId": "test.greek-myth.main",
+      "stableKey": "q-04",
+      "sortOrder": 3,
+      "type": "single-choice",
+      "prompt": "你会怎样选择？",
+      "context": "你受邀加入一次可能载入史诗的远航，但家园正在修复港口。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.15,
+      "options": [
+        {
+          "id": "option.greek-myth.04.a",
+          "questionId": "question.greek-myth.04",
+          "stableKey": "q-04-a",
+          "sortOrder": 0,
+          "label": "留在港口完成关键阶段，再考虑下一次远航。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.04.a",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.04.a",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.04.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.04.a",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.04.a",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.04.a",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.04.a",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.04.a",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.04.a",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.04.a",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.04.b",
+          "questionId": "question.greek-myth.04",
+          "stableKey": "q-04-b",
+          "sortOrder": 1,
+          "label": "参加远航，并安排可信的人接手港口工作。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.04.b",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.04.b",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.04.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.04.b",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.04.b",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.04.b",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.04.b",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.04.b",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.04.b",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.04.b",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.04.c",
+          "questionId": "question.greek-myth.04",
+          "stableKey": "q-04-c",
+          "sortOrder": 2,
+          "label": "只参与前半程，把经验带回家园使用。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.04.c",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.04.c",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.04.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.04.c",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.04.c",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.04.c",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.04.c",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.04.c",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.04.c",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.04.c",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.04.d",
+          "questionId": "question.greek-myth.04",
+          "stableKey": "q-04-d",
+          "sortOrder": 3,
+          "label": "先询问港口真正缺少的是人手、知识还是资源。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.04.d",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.04.d",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.04.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.04.d",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.04.d",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.04.d",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.04.d",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.04.d",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.04.d",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.04.d",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.greek-myth.05",
+      "testId": "test.greek-myth.main",
+      "stableKey": "q-05",
+      "sortOrder": 4,
+      "type": "single-choice",
+      "prompt": "你会如何谈判？",
+      "context": "一位强大的盟友愿意帮助守城，但要求未来在议事中拥有额外席位。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1,
+      "options": [
+        {
+          "id": "option.greek-myth.05.a",
+          "questionId": "question.greek-myth.05",
+          "stableKey": "q-05-a",
+          "sortOrder": 0,
+          "label": "接受有限期限的战时权限，并写明自动终止条件。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.05.a",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.05.a",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.05.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.05.a",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.05.a",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.05.a",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.05.a",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.05.a",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.05.a",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.05.a",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.05.b",
+          "questionId": "question.greek-myth.05",
+          "stableKey": "q-05-b",
+          "sortOrder": 1,
+          "label": "拒绝用永久权力交换一次帮助，寻找其他联盟。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.05.b",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.05.b",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.05.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.05.b",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.05.b",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.05.b",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.05.b",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.05.b",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.05.b",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.05.b",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.05.c",
+          "questionId": "question.greek-myth.05",
+          "stableKey": "q-05-c",
+          "sortOrder": 2,
+          "label": "把额外席位改为公开咨询权，不改变正式表决。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.05.c",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.05.c",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.05.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.05.c",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.05.c",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.05.c",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.05.c",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.05.c",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.05.c",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.05.c",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.05.d",
+          "questionId": "question.greek-myth.05",
+          "stableKey": "q-05-d",
+          "sortOrder": 3,
+          "label": "邀请盟友说明长期责任，让权力与持续贡献绑定。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.05.d",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.05.d",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.05.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.05.d",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.05.d",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.05.d",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.05.d",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.05.d",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.05.d",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.05.d",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.greek-myth.06",
+      "testId": "test.greek-myth.main",
+      "stableKey": "q-06",
+      "sortOrder": 5,
+      "type": "single-choice",
+      "prompt": "你会推动哪种做法？",
+      "context": "工坊的新装置能显著提高产量，却可能让传统手艺逐渐失传。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.05,
+      "options": [
+        {
+          "id": "option.greek-myth.06.a",
+          "questionId": "question.greek-myth.06",
+          "stableKey": "q-06-a",
+          "sortOrder": 0,
+          "label": "使用装置处理重复工序，把核心技艺继续人工传授。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.06.a",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.06.a",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.06.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.06.a",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.06.a",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.06.a",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.06.a",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.06.a",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.06.a",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.06.a",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.06.b",
+          "questionId": "question.greek-myth.06",
+          "stableKey": "q-06-b",
+          "sortOrder": 1,
+          "label": "建立双线工坊，让效率与传统分别有明确空间。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.06.b",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.06.b",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.06.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.06.b",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.06.b",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.06.b",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.06.b",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.06.b",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.06.b",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.06.b",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.06.c",
+          "questionId": "question.greek-myth.06",
+          "stableKey": "q-06-c",
+          "sortOrder": 2,
+          "label": "先小规模应用，观察品质、就业与维护成本。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.06.c",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.06.c",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.06.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.06.c",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.06.c",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.06.c",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.06.c",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.06.c",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.06.c",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.06.c",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.06.d",
+          "questionId": "question.greek-myth.06",
+          "stableKey": "q-06-d",
+          "sortOrder": 3,
+          "label": "记录传统流程并开放教学，再决定技术替代范围。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.06.d",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.06.d",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.06.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.06.d",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.06.d",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.06.d",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.06.d",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.06.d",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.06.d",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.06.d",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.greek-myth.07",
+      "testId": "test.greek-myth.main",
+      "stableKey": "q-07",
+      "sortOrder": 6,
+      "type": "single-choice",
+      "prompt": "你会怎么做？",
+      "context": "庆典前夕粮仓受潮，公开消息可能引发恐慌，隐瞒又会延误调整。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.1,
+      "options": [
+        {
+          "id": "option.greek-myth.07.a",
+          "questionId": "question.greek-myth.07",
+          "stableKey": "q-07-a",
+          "sortOrder": 0,
+          "label": "立即公布损失范围与应对计划，不让空白滋生流言。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.07.a",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.07.a",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.07.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.07.a",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.07.a",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.07.a",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.07.a",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.07.a",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.07.a",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.07.a",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.07.b",
+          "questionId": "question.greek-myth.07",
+          "stableKey": "q-07-b",
+          "sortOrder": 1,
+          "label": "先完成复核和替代采购，再发布准确消息。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.07.b",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.07.b",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.07.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.07.b",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.07.b",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.07.b",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.07.b",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.07.b",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.07.b",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.07.b",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.07.c",
+          "questionId": "question.greek-myth.07",
+          "stableKey": "q-07-c",
+          "sortOrder": 2,
+          "label": "召集社区代表共同盘点，让信息和决定同步形成。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.07.c",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.07.c",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.07.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.07.c",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.07.c",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.07.c",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.07.c",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.07.c",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.07.c",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.07.c",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.07.d",
+          "questionId": "question.greek-myth.07",
+          "stableKey": "q-07-d",
+          "sortOrder": 3,
+          "label": "缩减庆典规模，把节省资源优先补入基本供应。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.07.d",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.07.d",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.07.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.07.d",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.07.d",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.07.d",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.07.d",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.07.d",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.07.d",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.07.d",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.greek-myth.08",
+      "testId": "test.greek-myth.main",
+      "stableKey": "q-08",
+      "sortOrder": 7,
+      "type": "single-choice",
+      "prompt": "你会给出什么建议？",
+      "context": "一位年轻英雄请求独自挑战海崖怪物，以证明自己的名字。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.15,
+      "options": [
+        {
+          "id": "option.greek-myth.08.a",
+          "questionId": "question.greek-myth.08",
+          "stableKey": "q-08-a",
+          "sortOrder": 0,
+          "label": "先调查怪物活动规律，证明不应以无准备冒险为代价。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.08.a",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.08.a",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.08.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.08.a",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.08.a",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.08.a",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.08.a",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.08.a",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.08.a",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.08.a",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.08.b",
+          "questionId": "question.greek-myth.08",
+          "stableKey": "q-08-b",
+          "sortOrder": 1,
+          "label": "组织支援队，但尊重他承担主要任务的愿望。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.08.b",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.08.b",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.08.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.08.b",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.08.b",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.08.b",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.08.b",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.08.b",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.08.b",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.08.b",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.08.c",
+          "questionId": "question.greek-myth.08",
+          "stableKey": "q-08-c",
+          "sortOrder": 2,
+          "label": "重新定义目标：保护航道比个人胜负更重要。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.08.c",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.08.c",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.08.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.08.c",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.08.c",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.08.c",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.08.c",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.08.c",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.08.c",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.08.c",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.08.d",
+          "questionId": "question.greek-myth.08",
+          "stableKey": "q-08-d",
+          "sortOrder": 3,
+          "label": "设计撤退信号和时间上限，让勇气拥有边界。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.08.d",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.08.d",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.08.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.08.d",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.08.d",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.08.d",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.08.d",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.08.d",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.08.d",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.08.d",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.greek-myth.09",
+      "testId": "test.greek-myth.main",
+      "stableKey": "q-09",
+      "sortOrder": 8,
+      "type": "single-choice",
+      "prompt": "你会如何保管古物？",
+      "context": "两座岛都声称一件古物属于自己的祖先，证据各有缺口。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1,
+      "options": [
+        {
+          "id": "option.greek-myth.09.a",
+          "questionId": "question.greek-myth.09",
+          "stableKey": "q-09-a",
+          "sortOrder": 0,
+          "label": "暂存中立神庙，双方共同参与研究和展示。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.09.a",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.09.a",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.09.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.09.a",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.09.a",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.09.a",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.09.a",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.09.a",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.09.a",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.09.a",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.09.b",
+          "questionId": "question.greek-myth.09",
+          "stableKey": "q-09-b",
+          "sortOrder": 1,
+          "label": "依据现有证据作临时归属，并设定复审日期。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.09.b",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.09.b",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.09.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.09.b",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.09.b",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.09.b",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.09.b",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.09.b",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.09.b",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.09.b",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.09.c",
+          "questionId": "question.greek-myth.09",
+          "stableKey": "q-09-c",
+          "sortOrder": 2,
+          "label": "制作高质量复制品，让教育用途不被所有权争议阻断。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.09.c",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.09.c",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.09.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.09.c",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.09.c",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.09.c",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.09.c",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.09.c",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.09.c",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.09.c",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.09.d",
+          "questionId": "question.greek-myth.09",
+          "stableKey": "q-09-d",
+          "sortOrder": 3,
+          "label": "追查古物的流转史，不只寻找最早的单一主人。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.09.d",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.09.d",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.09.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.09.d",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.09.d",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.09.d",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.09.d",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.09.d",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.09.d",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.09.d",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.greek-myth.10",
+      "testId": "test.greek-myth.main",
+      "stableKey": "q-10",
+      "sortOrder": 9,
+      "type": "single-choice",
+      "prompt": "你会怎样回应？",
+      "context": "宴会上，一位善辩者用漂亮言辞掩盖了对弱小城邦的不公平条件。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.05,
+      "options": [
+        {
+          "id": "option.greek-myth.10.a",
+          "questionId": "question.greek-myth.10",
+          "stableKey": "q-10-a",
+          "sortOrder": 0,
+          "label": "逐条重述条件的实际后果，让修辞回到事实。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.10.a",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.10.a",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.10.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.10.a",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.10.a",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.10.a",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.10.a",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.10.a",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.10.a",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.10.a",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.10.b",
+          "questionId": "question.greek-myth.10",
+          "stableKey": "q-10-b",
+          "sortOrder": 1,
+          "label": "暂停签约，给弱小城邦独立咨询和讨论时间。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.10.b",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.10.b",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.10.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.10.b",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.10.b",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.10.b",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.10.b",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.10.b",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.10.b",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.10.b",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.10.c",
+          "questionId": "question.greek-myth.10",
+          "stableKey": "q-10-c",
+          "sortOrder": 2,
+          "label": "提出对等条款，检验强势方是否接受同一标准。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.10.c",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.10.c",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.10.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.10.c",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.10.c",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.10.c",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.10.c",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.10.c",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.10.c",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.10.c",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.10.d",
+          "questionId": "question.greek-myth.10",
+          "stableKey": "q-10-d",
+          "sortOrder": 3,
+          "label": "私下组织其他城邦形成共同谈判立场。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.10.d",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.10.d",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.10.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.10.d",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.10.d",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.10.d",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.10.d",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.10.d",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.10.d",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.10.d",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.greek-myth.11",
+      "testId": "test.greek-myth.main",
+      "stableKey": "q-11",
+      "sortOrder": 10,
+      "type": "single-choice",
+      "prompt": "你会如何组织救援？",
+      "context": "迷宫的建造图只剩一半，而有人仍被困在里面。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.1,
+      "options": [
+        {
+          "id": "option.greek-myth.11.a",
+          "questionId": "question.greek-myth.11",
+          "stableKey": "q-11-a",
+          "sortOrder": 0,
+          "label": "根据已知结构建立标记系统，分段推进并保持联络。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.11.a",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.11.a",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.11.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.11.a",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.11.a",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.11.a",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.11.a",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.11.a",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.11.a",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.11.a",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.11.b",
+          "questionId": "question.greek-myth.11",
+          "stableKey": "q-11-b",
+          "sortOrder": 1,
+          "label": "寻找建造者留下的比例与重复规律，推算缺失部分。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.11.b",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.11.b",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.11.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.11.b",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.11.b",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.11.b",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.11.b",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.11.b",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.11.b",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.11.b",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.11.c",
+          "questionId": "question.greek-myth.11",
+          "stableKey": "q-11-c",
+          "sortOrder": 2,
+          "label": "在外部持续发出可辨认的声音，引导被困者靠近。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.11.c",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.11.c",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.11.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.11.c",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.11.c",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.11.c",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.11.c",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.11.c",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.11.c",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.11.c",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.11.d",
+          "questionId": "question.greek-myth.11",
+          "stableKey": "q-11-d",
+          "sortOrder": 3,
+          "label": "先测试通风和结构安全，不让救援制造新的被困者。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.11.d",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.11.d",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.11.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.11.d",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.11.d",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.11.d",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.11.d",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.11.d",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.11.d",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.11.d",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.greek-myth.12",
+      "testId": "test.greek-myth.main",
+      "stableKey": "q-12",
+      "sortOrder": 11,
+      "type": "single-choice",
+      "prompt": "你希望史诗怎样被写下？",
+      "context": "旅程结束时，诗人准备只歌颂最耀眼的胜利者。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.15,
+      "options": [
+        {
+          "id": "option.greek-myth.12.a",
+          "questionId": "question.greek-myth.12",
+          "stableKey": "q-12-a",
+          "sortOrder": 0,
+          "label": "保留英雄篇章，也写下无名者维持航程的劳动。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.12.a",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.12.a",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.12.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.12.a",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.12.a",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.12.a",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.12.a",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.12.a",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.12.a",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.12.a",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.12.b",
+          "questionId": "question.greek-myth.12",
+          "stableKey": "q-12-b",
+          "sortOrder": 1,
+          "label": "让每位同行者留下短句，组成多声部的归航记。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.12.b",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.12.b",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.12.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.12.b",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.12.b",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.12.b",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.12.b",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.12.b",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.12.b",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.12.b",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.12.c",
+          "questionId": "question.greek-myth.12",
+          "stableKey": "q-12-c",
+          "sortOrder": 2,
+          "label": "重点记录关键选择与代价，不把结果写成命定。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.12.c",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.12.c",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.12.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.12.c",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.12.c",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.12.c",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.12.c",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.12.c",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.12.c",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.12.c",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.greek-myth.12.d",
+          "questionId": "question.greek-myth.12",
+          "stableKey": "q-12-d",
+          "sortOrder": 3,
+          "label": "把部分空白留给后来者，让故事仍能被重新理解。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.greek-myth.12.d",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.12.d",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.12.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.12.d",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.12.d",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.greek-myth.12.d",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.12.d",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.greek-myth.12.d",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.greek-myth.12.d",
+              "dimensionId": "dimension.greek-myth.fateAgency",
+              "weight": -18
+            },
+            {
+              "optionId": "option.greek-myth.12.d",
+              "dimensionId": "dimension.greek-myth.gloryHome",
+              "weight": -18
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "character.greek-myth.athena",
+      "worldId": "world.greek-myth",
+      "testId": "test.greek-myth.main",
+      "stableKey": "athena",
+      "name": "雅典娜",
+      "shortTitle": "以智慧与秩序保护共同体的原型",
+      "summary": "你倾向让勇气接受判断的指引，也让规则服务于真实公共利益。",
+      "keywords": ["策略", "公正", "工艺智慧", "克制"],
+      "freeExplanation": "面对冲突，你先梳理证据、长期后果与可执行方案，再集中行动。 你的智慧兼具结构与实践，能让复杂共同体在压力中保持清醒。 同时，理性框架太强时可能低估情绪与象征，需要让人的体验进入决策。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 0,
+      "globalVector": {
+        "socialEnergy": 58.53,
+        "exploration": 55.16,
+        "decisionWarmth": 68.25,
+        "structure": 47.11,
+        "risk": 44.75,
+        "dominance": 37.39,
+        "principle": 58.53,
+        "stress": 55.16
+      },
+      "localVector": {
+        "fateAgency": 68.25,
+        "gloryHome": 47.11
+      },
+      "resultTemplate": {
+        "id": "result.greek-myth.athena.zh-cn",
+        "characterId": "character.greek-myth.athena",
+        "locale": "zh-CN",
+        "headline": "雅典娜 · 以智慧与秩序保护共同体的原型",
+        "tagline": "你倾向让勇气接受判断的指引，也让规则服务于真实公共利益。",
+        "keywords": ["策略", "公正", "工艺智慧", "克制"],
+        "whyLines": [
+          "面对冲突，你先梳理证据、长期后果与可执行方案，再集中行动。",
+          "你的智慧兼具结构与实践，能让复杂共同体在压力中保持清醒。",
+          "理性框架太强时可能低估情绪与象征，需要让人的体验进入决策。"
+        ],
+        "freeSummary": "你像立于城门与工坊之间的守护者，以清醒头脑为力量定向。 你倾向让勇气接受判断的指引，也让规则服务于真实公共利益。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "群星映出的我：让智慧走在力量之前，让共同体走得更远。"
+      }
+    },
+    {
+      "id": "character.greek-myth.hermes",
+      "worldId": "world.greek-myth",
+      "testId": "test.greek-myth.main",
+      "stableKey": "hermes",
+      "name": "赫尔墨斯",
+      "shortTitle": "穿行边界、让交换发生的原型",
+      "summary": "你能快速理解不同规则，在人、信息与资源之间建立新的通路。",
+      "keywords": ["机敏", "沟通", "移动", "机会识别"],
+      "freeExplanation": "局面停滞时，你会寻找可谈判的缝隙，用敏捷表达推动交换。 你的速度和跨界能力让孤立双方重新连接，也能发现被忽略的机会。 同时，灵活若缺少稳定承诺会削弱信任，需要让重要约定清楚落地。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 1,
+      "globalVector": {
+        "socialEnergy": 42.39,
+        "exploration": 56.89,
+        "decisionWarmth": 34.67,
+        "structure": 52.57,
+        "risk": 45.01,
+        "dominance": 60.29,
+        "principle": 42.39,
+        "stress": 56.89
+      },
+      "localVector": {
+        "fateAgency": 34.67,
+        "gloryHome": 52.57
+      },
+      "resultTemplate": {
+        "id": "result.greek-myth.hermes.zh-cn",
+        "characterId": "character.greek-myth.hermes",
+        "locale": "zh-CN",
+        "headline": "赫尔墨斯 · 穿行边界、让交换发生的原型",
+        "tagline": "你能快速理解不同规则，在人、信息与资源之间建立新的通路。",
+        "keywords": ["机敏", "沟通", "移动", "机会识别"],
+        "whyLines": [
+          "局面停滞时，你会寻找可谈判的缝隙，用敏捷表达推动交换。",
+          "你的速度和跨界能力让孤立双方重新连接，也能发现被忽略的机会。",
+          "灵活若缺少稳定承诺会削弱信任，需要让重要约定清楚落地。"
+        ],
+        "freeSummary": "你像带翼的信使，在城邦、港口与陌生语言之间保持轻快脚步。 你能快速理解不同规则，在人、信息与资源之间建立新的通路。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "群星映出的我：边界不是墙，也可以是一处聪明的交汇点。"
+      }
+    },
+    {
+      "id": "character.greek-myth.artemis",
+      "worldId": "world.greek-myth",
+      "testId": "test.greek-myth.main",
+      "stableKey": "artemis",
+      "name": "阿尔忒弥斯",
+      "shortTitle": "守护自由边界与荒野节奏的原型",
+      "summary": "你珍视自主空间，也愿意保护无法为自己发声的生命与环境。",
+      "keywords": ["独立", "专注", "自然边界", "守护"],
+      "freeExplanation": "你会保持观察距离，选择准确行动，并拒绝不必要的占有。 你的独立让判断不易被喧哗左右，也能为脆弱边界提供坚定保护。 同时，自足不等于不需要关系，可信协作能扩大守护范围。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 2,
+      "globalVector": {
+        "socialEnergy": 64.63,
+        "exploration": 55.83,
+        "decisionWarmth": 42.34,
+        "structure": 29.08,
+        "risk": 46.24,
+        "dominance": 51.37,
+        "principle": 64.63,
+        "stress": 55.83
+      },
+      "localVector": {
+        "fateAgency": 42.34,
+        "gloryHome": 29.08
+      },
+      "resultTemplate": {
+        "id": "result.greek-myth.artemis.zh-cn",
+        "characterId": "character.greek-myth.artemis",
+        "locale": "zh-CN",
+        "headline": "阿尔忒弥斯 · 守护自由边界与荒野节奏的原型",
+        "tagline": "你珍视自主空间，也愿意保护无法为自己发声的生命与环境。",
+        "keywords": ["独立", "专注", "自然边界", "守护"],
+        "whyLines": [
+          "你会保持观察距离，选择准确行动，并拒绝不必要的占有。",
+          "你的独立让判断不易被喧哗左右，也能为脆弱边界提供坚定保护。",
+          "自足不等于不需要关系，可信协作能扩大守护范围。"
+        ],
+        "freeSummary": "你像月光下的林野守望者，脚步轻，却对边界十分清楚。 你珍视自主空间，也愿意保护无法为自己发声的生命与环境。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "群星映出的我：自由不是远离一切，而是知道什么值得守护。"
+      }
+    },
+    {
+      "id": "character.greek-myth.apollo",
+      "worldId": "world.greek-myth",
+      "testId": "test.greek-myth.main",
+      "stableKey": "apollo",
+      "name": "阿波罗",
+      "shortTitle": "以清晰、技艺与表达照亮秩序的原型",
+      "summary": "你重视把混乱转化成可以理解、学习和共同欣赏的形式。",
+      "keywords": ["表达", "技艺", "清晰", "公共影响"],
+      "freeExplanation": "你会通过练习、标准与公开表达，让经验获得稳定结构。 你的明晰能鼓舞群体，也能让知识和艺术跨越个人时刻。 同时，追求明亮完整可能遮住含混与阴影，未知也值得诚实保留。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 3,
+      "globalVector": {
+        "socialEnergy": 43.22,
+        "exploration": 41.96,
+        "decisionWarmth": 62.69,
+        "structure": 55.18,
+        "risk": 57.23,
+        "dominance": 35.7,
+        "principle": 43.22,
+        "stress": 41.96
+      },
+      "localVector": {
+        "fateAgency": 62.69,
+        "gloryHome": 55.18
+      },
+      "resultTemplate": {
+        "id": "result.greek-myth.apollo.zh-cn",
+        "characterId": "character.greek-myth.apollo",
+        "locale": "zh-CN",
+        "headline": "阿波罗 · 以清晰、技艺与表达照亮秩序的原型",
+        "tagline": "你重视把混乱转化成可以理解、学习和共同欣赏的形式。",
+        "keywords": ["表达", "技艺", "清晰", "公共影响"],
+        "whyLines": [
+          "你会通过练习、标准与公开表达，让经验获得稳定结构。",
+          "你的明晰能鼓舞群体，也能让知识和艺术跨越个人时刻。",
+          "追求明亮完整可能遮住含混与阴影，未知也值得诚实保留。"
+        ],
+        "freeSummary": "你像广场上的光与琴声，让分散的人在共同节奏中相遇。 你重视把混乱转化成可以理解、学习和共同欣赏的形式。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "群星映出的我：把复杂练成清晰，再把清晰分享给更多人。"
+      }
+    },
+    {
+      "id": "character.greek-myth.hephaestus",
+      "worldId": "world.greek-myth",
+      "testId": "test.greek-myth.main",
+      "stableKey": "hephaestus",
+      "name": "赫淮斯托斯",
+      "shortTitle": "把限制锻造成可靠创造的原型",
+      "summary": "你更相信反复试作和真实功能，而不是只被表面荣光吸引。",
+      "keywords": ["工艺", "耐力", "发明", "实用"],
+      "freeExplanation": "遇到难题时，你研究材料、改进结构，并让作品经得起实际使用。 你的创造力扎实而持续，能把被忽略的限制转成独特解决方案。 同时，长期埋首工坊可能让贡献被误解，需要让需求与成果保持沟通。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 4,
+      "globalVector": {
+        "socialEnergy": 52.19,
+        "exploration": 39.8,
+        "decisionWarmth": 32.88,
+        "structure": 44.03,
+        "risk": 58.16,
+        "dominance": 63.34,
+        "principle": 52.19,
+        "stress": 39.8
+      },
+      "localVector": {
+        "fateAgency": 32.88,
+        "gloryHome": 44.03
+      },
+      "resultTemplate": {
+        "id": "result.greek-myth.hephaestus.zh-cn",
+        "characterId": "character.greek-myth.hephaestus",
+        "locale": "zh-CN",
+        "headline": "赫淮斯托斯 · 把限制锻造成可靠创造的原型",
+        "tagline": "你更相信反复试作和真实功能，而不是只被表面荣光吸引。",
+        "keywords": ["工艺", "耐力", "发明", "实用"],
+        "whyLines": [
+          "遇到难题时，你研究材料、改进结构，并让作品经得起实际使用。",
+          "你的创造力扎实而持续，能把被忽略的限制转成独特解决方案。",
+          "长期埋首工坊可能让贡献被误解，需要让需求与成果保持沟通。"
+        ],
+        "freeSummary": "你守着火炉与工具，让每一次失败都成为下一件作品的结构。 你更相信反复试作和真实功能，而不是只被表面荣光吸引。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "群星映出的我：真正的创造，会在火与时间里变得可靠。"
+      }
+    },
+    {
+      "id": "character.greek-myth.hestia",
+      "worldId": "world.greek-myth",
+      "testId": "test.greek-myth.main",
+      "stableKey": "hestia",
+      "name": "赫斯提亚",
+      "shortTitle": "让家园拥有稳定中心的原型",
+      "summary": "你关注人们如何安全相聚、休息和重新获得继续行动的能量。",
+      "keywords": ["安定", "照料", "共享空间", "持续"],
+      "freeExplanation": "纷争和远行之后，你会先恢复基本秩序，让每个人重新找到位置。 你的稳定不抢夺舞台，却是信任、款待与共同生活的中心。 同时，维持家园不能总靠你的隐形劳动，需要让照料被共同承担。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 5,
+      "globalVector": {
+        "socialEnergy": 50.35,
+        "exploration": 51,
+        "decisionWarmth": 55.64,
+        "structure": 63.79,
+        "risk": 47.83,
+        "dominance": 58.51,
+        "principle": 50.35,
+        "stress": 51
+      },
+      "localVector": {
+        "fateAgency": 55.64,
+        "gloryHome": 63.79
+      },
+      "resultTemplate": {
+        "id": "result.greek-myth.hestia.zh-cn",
+        "characterId": "character.greek-myth.hestia",
+        "locale": "zh-CN",
+        "headline": "赫斯提亚 · 让家园拥有稳定中心的原型",
+        "tagline": "你关注人们如何安全相聚、休息和重新获得继续行动的能量。",
+        "keywords": ["安定", "照料", "共享空间", "持续"],
+        "whyLines": [
+          "纷争和远行之后，你会先恢复基本秩序，让每个人重新找到位置。",
+          "你的稳定不抢夺舞台，却是信任、款待与共同生活的中心。",
+          "维持家园不能总靠你的隐形劳动，需要让照料被共同承担。"
+        ],
+        "freeSummary": "你像不会熄灭的炉火，让归来者知道哪里仍然可以坐下。 你关注人们如何安全相聚、休息和重新获得继续行动的能量。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "群星映出的我：家园不是停下冒险，而是让人有力量再次出发。"
+      }
+    },
+    {
+      "id": "character.greek-myth.odysseus",
+      "worldId": "world.greek-myth",
+      "testId": "test.greek-myth.main",
+      "stableKey": "odysseus",
+      "name": "奥德修斯",
+      "shortTitle": "以机智和韧性寻找归路的原型",
+      "summary": "你能在漫长变化中调整方法，同时记得自己真正想抵达的地方。",
+      "keywords": ["策略应变", "韧性", "归家愿望", "叙事"],
+      "freeExplanation": "困局出现时，你会利用环境、语言与时机，不拘泥于单一路径。 你的应变和耐力适合穿过长期不确定，把经验转成下一步办法。 同时，巧计若过多会增加关系成本，坦诚有时是更短的归途。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 6,
+      "globalVector": {
+        "socialEnergy": 48.43,
+        "exploration": 51.18,
+        "decisionWarmth": 47.18,
+        "structure": 42.82,
+        "risk": 49.9,
+        "dominance": 44.06,
+        "principle": 48.43,
+        "stress": 51.18
+      },
+      "localVector": {
+        "fateAgency": 47.18,
+        "gloryHome": 42.82
+      },
+      "resultTemplate": {
+        "id": "result.greek-myth.odysseus.zh-cn",
+        "characterId": "character.greek-myth.odysseus",
+        "locale": "zh-CN",
+        "headline": "奥德修斯 · 以机智和韧性寻找归路的原型",
+        "tagline": "你能在漫长变化中调整方法，同时记得自己真正想抵达的地方。",
+        "keywords": ["策略应变", "韧性", "归家愿望", "叙事"],
+        "whyLines": [
+          "困局出现时，你会利用环境、语言与时机，不拘泥于单一路径。",
+          "你的应变和耐力适合穿过长期不确定，把经验转成下一步办法。",
+          "巧计若过多会增加关系成本，坦诚有时是更短的归途。"
+        ],
+        "freeSummary": "你像海上多年仍辨认家园星位的航行者，以智慧穿越变局。 你能在漫长变化中调整方法，同时记得自己真正想抵达的地方。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "群星映出的我：路线可以改变，但我仍记得为何要回家。"
+      }
+    },
+    {
+      "id": "character.greek-myth.perseus",
+      "worldId": "world.greek-myth",
+      "testId": "test.greek-myth.main",
+      "stableKey": "perseus",
+      "name": "珀尔修斯",
+      "shortTitle": "借助合作完成艰难任务的原型",
+      "summary": "你愿意面对高难度目标，也知道真正的勇敢需要工具、信息与伙伴。",
+      "keywords": ["勇气", "准备", "接受帮助", "行动"],
+      "freeExplanation": "出发前你会辨认风险、接受可靠援助，并把注意力放在任务而非炫耀。 你的行动力与准备意识结合，能在关键节点完成看似不可能的工作。 同时，胜利之后仍要看见协作者与后果，不让荣誉抹去共同贡献。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 7,
+      "globalVector": {
+        "socialEnergy": 48.07,
+        "exploration": 30.99,
+        "decisionWarmth": 48.97,
+        "structure": 53.93,
+        "risk": 65.07,
+        "dominance": 53.03,
+        "principle": 48.07,
+        "stress": 30.99
+      },
+      "localVector": {
+        "fateAgency": 48.97,
+        "gloryHome": 53.93
+      },
+      "resultTemplate": {
+        "id": "result.greek-myth.perseus.zh-cn",
+        "characterId": "character.greek-myth.perseus",
+        "locale": "zh-CN",
+        "headline": "珀尔修斯 · 借助合作完成艰难任务的原型",
+        "tagline": "你愿意面对高难度目标，也知道真正的勇敢需要工具、信息与伙伴。",
+        "keywords": ["勇气", "准备", "接受帮助", "行动"],
+        "whyLines": [
+          "出发前你会辨认风险、接受可靠援助，并把注意力放在任务而非炫耀。",
+          "你的行动力与准备意识结合，能在关键节点完成看似不可能的工作。",
+          "胜利之后仍要看见协作者与后果，不让荣誉抹去共同贡献。"
+        ],
+        "freeSummary": "你像带着镜面盾牌出发的英雄，勇敢来自看见危险而仍有方法。 你愿意面对高难度目标，也知道真正的勇敢需要工具、信息与伙伴。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "群星映出的我：勇气不是独自逞强，而是准备好后向困难走去。"
+      }
+    },
+    {
+      "id": "character.greek-myth.demeter",
+      "worldId": "world.greek-myth",
+      "testId": "test.greek-myth.main",
+      "stableKey": "demeter",
+      "name": "德墨忒耳",
+      "shortTitle": "守护生长周期与真实供养的原型",
+      "summary": "你重视生命如何被长期供养，也敏锐于失去对关系和土地的影响。",
+      "keywords": ["培育", "周期", "坚韧关怀", "资源"],
+      "freeExplanation": "面对匮乏，你会先保护基本生长条件，再耐心等待恢复周期。 你的照料有深度和持续性，能让群体重新获得稳定供给。 同时，守护太深时可能难以接受变化，需要为新的生长方式留下空间。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 8,
+      "globalVector": {
+        "socialEnergy": 37.92,
+        "exploration": 63.38,
+        "decisionWarmth": 57.51,
+        "structure": 60.28,
+        "risk": 39.26,
+        "dominance": 40.69,
+        "principle": 37.92,
+        "stress": 63.38
+      },
+      "localVector": {
+        "fateAgency": 57.51,
+        "gloryHome": 60.28
+      },
+      "resultTemplate": {
+        "id": "result.greek-myth.demeter.zh-cn",
+        "characterId": "character.greek-myth.demeter",
+        "locale": "zh-CN",
+        "headline": "德墨忒耳 · 守护生长周期与真实供养的原型",
+        "tagline": "你重视生命如何被长期供养，也敏锐于失去对关系和土地的影响。",
+        "keywords": ["培育", "周期", "坚韧关怀", "资源"],
+        "whyLines": [
+          "面对匮乏，你会先保护基本生长条件，再耐心等待恢复周期。",
+          "你的照料有深度和持续性，能让群体重新获得稳定供给。",
+          "守护太深时可能难以接受变化，需要为新的生长方式留下空间。"
+        ],
+        "freeSummary": "你像掌握四季节律的培育者，知道丰收来自长期关系而非一次索取。 你重视生命如何被长期供养，也敏锐于失去对关系和土地的影响。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "群星映出的我：我愿守住生长的条件，也尊重每一种季节。"
+      }
+    },
+    {
+      "id": "character.greek-myth.prometheus",
+      "worldId": "world.greek-myth",
+      "testId": "test.greek-myth.main",
+      "stableKey": "prometheus",
+      "name": "普罗米修斯",
+      "shortTitle": "把知识与火种带给众人的原型",
+      "summary": "你愿意挑战封闭边界，让有用能力从少数人手中走向更广群体。",
+      "keywords": ["开创", "公共知识", "承担", "远见"],
+      "freeExplanation": "看见不公平限制时，你会寻找突破方式，也愿意承担选择的长期代价。 你的开创精神能改变资源分配，让后来者拥有新的起点。 同时，承担不应等于忽略风险，火种需要教育、边界和共同维护。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 9,
+      "globalVector": {
+        "socialEnergy": 57.9,
+        "exploration": 66.91,
+        "decisionWarmth": 50.01,
+        "structure": 45.92,
+        "risk": 36.02,
+        "dominance": 53.82,
+        "principle": 57.9,
+        "stress": 66.91
+      },
+      "localVector": {
+        "fateAgency": 50.01,
+        "gloryHome": 45.92
+      },
+      "resultTemplate": {
+        "id": "result.greek-myth.prometheus.zh-cn",
+        "characterId": "character.greek-myth.prometheus",
+        "locale": "zh-CN",
+        "headline": "普罗米修斯 · 把知识与火种带给众人的原型",
+        "tagline": "你愿意挑战封闭边界，让有用能力从少数人手中走向更广群体。",
+        "keywords": ["开创", "公共知识", "承担", "远见"],
+        "whyLines": [
+          "看见不公平限制时，你会寻找突破方式，也愿意承担选择的长期代价。",
+          "你的开创精神能改变资源分配，让后来者拥有新的起点。",
+          "承担不应等于忽略风险，火种需要教育、边界和共同维护。"
+        ],
+        "freeSummary": "你像把火带下高处的先行者，让知识成为可以共享的光。 你愿意挑战封闭边界，让有用能力从少数人手中走向更广群体。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "群星映出的我：真正的火种，会让更多人学会自己点亮它。"
+      }
+    },
+    {
+      "id": "character.greek-myth.nike",
+      "worldId": "world.greek-myth",
+      "testId": "test.greek-myth.main",
+      "stableKey": "nike",
+      "name": "尼刻",
+      "shortTitle": "把目标感转化成集体动能的原型",
+      "summary": "你喜欢清楚目标和向前势能，能让团队在关键阶段集中力量。",
+      "keywords": ["进取", "鼓舞", "节奏", "成果意识"],
+      "freeExplanation": "挑战出现时，你会明确里程碑、激活士气，并及时认可有效行动。 你的进取心能突破停滞，让人相信努力确实可以抵达结果。 同时，胜负并非唯一价值，需要让过程、公平和恢复也进入成功定义。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 10,
+      "globalVector": {
+        "socialEnergy": 65.99,
+        "exploration": 41.14,
+        "decisionWarmth": 54.68,
+        "structure": 39.49,
+        "risk": 55.86,
+        "dominance": 50.79,
+        "principle": 65.99,
+        "stress": 41.14
+      },
+      "localVector": {
+        "fateAgency": 54.68,
+        "gloryHome": 39.49
+      },
+      "resultTemplate": {
+        "id": "result.greek-myth.nike.zh-cn",
+        "characterId": "character.greek-myth.nike",
+        "locale": "zh-CN",
+        "headline": "尼刻 · 把目标感转化成集体动能的原型",
+        "tagline": "你喜欢清楚目标和向前势能，能让团队在关键阶段集中力量。",
+        "keywords": ["进取", "鼓舞", "节奏", "成果意识"],
+        "whyLines": [
+          "挑战出现时，你会明确里程碑、激活士气，并及时认可有效行动。",
+          "你的进取心能突破停滞，让人相信努力确实可以抵达结果。",
+          "胜负并非唯一价值，需要让过程、公平和恢复也进入成功定义。"
+        ],
+        "freeSummary": "你像掠过赛场与船首的胜利之翼，为行动带来清晰方向。 你喜欢清楚目标和向前势能，能让团队在关键阶段集中力量。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "群星映出的我：我会追求抵达，也会记得成功应当让谁一起站立。"
+      }
+    },
+    {
+      "id": "character.greek-myth.ariadne",
+      "worldId": "world.greek-myth",
+      "testId": "test.greek-myth.main",
+      "stableKey": "ariadne",
+      "name": "阿里阿德涅",
+      "shortTitle": "用线索与关怀引人走出迷宫的原型",
+      "summary": "你擅长为复杂处境提供可追踪的线索，同时保留对方自己的选择。",
+      "keywords": ["路径设计", "支持", "独立判断", "转身"],
+      "freeExplanation": "面对迷宫般的问题，你会建立标记、回退点与清楚约定，而非替人走完。 你的支持具体又尊重自主，能让困住的人重新拥有方向。 同时，帮助别人之后，也要确认自己的道路不被旧承诺永远绑住。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 11,
+      "globalVector": {
+        "socialEnergy": 30.85,
+        "exploration": 44.78,
+        "decisionWarmth": 45.96,
+        "structure": 67,
+        "risk": 54.54,
+        "dominance": 51.89,
+        "principle": 30.85,
+        "stress": 44.78
+      },
+      "localVector": {
+        "fateAgency": 45.96,
+        "gloryHome": 67
+      },
+      "resultTemplate": {
+        "id": "result.greek-myth.ariadne.zh-cn",
+        "characterId": "character.greek-myth.ariadne",
+        "locale": "zh-CN",
+        "headline": "阿里阿德涅 · 用线索与关怀引人走出迷宫的原型",
+        "tagline": "你擅长为复杂处境提供可追踪的线索，同时保留对方自己的选择。",
+        "keywords": ["路径设计", "支持", "独立判断", "转身"],
+        "whyLines": [
+          "面对迷宫般的问题，你会建立标记、回退点与清楚约定，而非替人走完。",
+          "你的支持具体又尊重自主，能让困住的人重新拥有方向。",
+          "帮助别人之后，也要确认自己的道路不被旧承诺永远绑住。"
+        ],
+        "freeSummary": "你像握着线团站在入口的人，既给出归路，也懂得重新选择远方。 你擅长为复杂处境提供可追踪的线索，同时保留对方自己的选择。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "群星映出的我：我愿递出一根线，也愿为自己保留新的出口。"
+      }
+    }
+  ],
+  "commercial": {
+    "freeResultEnabled": true,
+    "deepReportEnabled": false,
+    "displayPrice": 0,
+    "currency": "CNY",
+    "paywallTitle": "深度报告尚未启用",
+    "paywallDescription": "当前仅展示免费趣味结果；没有真实订单、支付或会员权益。"
+  },
+  "assets": [],
+  "contentHash": "sha256:6a1731203bb15f6804cc3300f420029e9f8d628791512de4625ef81f6edff3ed"
+}

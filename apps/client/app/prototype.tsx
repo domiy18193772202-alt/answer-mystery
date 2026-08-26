@@ -9,12 +9,8 @@ import {
   NAVIGATION_PATHS,
   screenFromPath,
   shouldShowBottomNavigation,
-  WORLDS,
-  worldFromPath,
   type MotionMode,
   type NavigationId,
-  type World,
-  type WorldId,
 } from './_components/client-contract';
 import { HomeScreen } from './_components/home/home-screen';
 import {
@@ -26,19 +22,17 @@ import {
 import { BottomNavigation } from './_components/shared/client-ui';
 import { QuestionScreen, TestIntroScreen } from './_components/test/test-screens';
 import { WorldEntryScreen, WorldsScreen, WorldTransition } from './_components/world/world-screens';
-import { useThreeKingdomsGuestAttempt } from './_lib/use-three-kingdoms-guest-attempt';
-import { FORMAL_THREE_KINGDOMS_CONTENT } from './_lib/three-kingdoms-integration';
-
-function questionIndexFromPath(path: string) {
-  const match = /^\/test\/question\/(\d+)$/.exec(path);
-  if (!match) return null;
-  const index = Number(match[1]) - 1;
-  return Number.isInteger(index) &&
-    index >= 0 &&
-    index < FORMAL_THREE_KINGDOMS_CONTENT.test.questions.length
-    ? index
-    : null;
-}
+import {
+  questionIndexFromPath,
+  resultPath,
+  testIntroPath,
+  testQuestionPath,
+  testSlugFromPath,
+  worldSlugFromPath,
+  type RuntimeWorld,
+} from './_lib/published-client';
+import { usePublishedCatalog } from './_lib/use-published-catalog';
+import { usePublishedGuestAttempt } from './_lib/use-published-guest-attempt';
 
 export default function Prototype({
   initialPath = '/',
@@ -48,24 +42,49 @@ export default function Prototype({
   initialMotion?: MotionMode;
 }) {
   const [path, setPath] = useState(initialPath);
-  const [worldId, setWorldId] = useState<WorldId>(() => worldFromPath(initialPath));
+  const [selectedTestSlug, setSelectedTestSlug] = useState(
+    () => testSlugFromPath(initialPath) ?? 'three-kingdoms',
+  );
   const [recordOpen, setRecordOpen] = useState(false);
   const [liveMessage, setLiveMessage] = useState('');
   const [reducedMotion, setReducedMotion] = useState(initialMotion === 'reduced');
-  const [transitionWorld, setTransitionWorld] = useState<World | null>(null);
+  const [transitionWorld, setTransitionWorld] = useState<RuntimeWorld | null>(null);
   const transitionTimer = useRef<number | null>(null);
-  const quiz = useThreeKingdomsGuestAttempt();
+  const catalog = usePublishedCatalog();
+  const quiz = usePublishedGuestAttempt(selectedTestSlug);
   const moveToQuestion = quiz.moveToQuestion;
-
   const screen = screenFromPath(path);
-  const world = WORLDS[worldId];
   const archive = isArchiveScreen(screen);
 
-  useEffect(() => {
-    if (initialMotion !== 'system') {
-      return;
-    }
+  const world = useMemo(() => {
+    const explicitWorldSlug = worldSlugFromPath(path);
+    const explicitTestSlug = testSlugFromPath(path);
+    return (
+      catalog.worlds.find((candidate) => candidate.path === path) ??
+      catalog.worlds.find((candidate) => candidate.slug === explicitWorldSlug) ??
+      catalog.worlds.find((candidate) => candidate.testSlug === explicitTestSlug) ??
+      catalog.worlds.find((candidate) => candidate.testSlug === selectedTestSlug) ??
+      catalog.worlds.find((candidate) => candidate.slug === 'three-kingdoms') ??
+      catalog.worlds[0]
+    );
+  }, [catalog.worlds, path, selectedTestSlug]);
 
+  // Keep the selected test slug in sync with the current path (and with the catalog once
+  // it finishes loading) during render, per React's recommended adjustment pattern.
+  const catalogKey = catalog.worlds.map((world) => world.id).join(',');
+  const [syncAnchor, setSyncAnchor] = useState(() => ({ path, catalogKey }));
+  if (syncAnchor.path !== path || syncAnchor.catalogKey !== catalogKey) {
+    setSyncAnchor({ path, catalogKey });
+    const nextTestSlug =
+      testSlugFromPath(path) ??
+      catalog.worlds.find(
+        (candidate) => candidate.path === path || candidate.slug === worldSlugFromPath(path),
+      )?.testSlug;
+    if (nextTestSlug) setSelectedTestSlug(nextTestSlug);
+  }
+
+  useEffect(() => {
+    if (initialMotion !== 'system') return;
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     const syncMotion = () => setReducedMotion(media.matches);
     syncMotion();
@@ -75,23 +94,33 @@ export default function Prototype({
 
   useEffect(() => {
     const handlePopState = () => {
-      const nextPath = window.location.pathname;
-      const nextQuestionIndex = questionIndexFromPath(nextPath);
-      if (nextQuestionIndex !== null) moveToQuestion(nextQuestionIndex);
-      setPath(nextPath);
-      setWorldId(worldFromPath(nextPath));
+      setPath(window.location.pathname);
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, [moveToQuestion]);
+  }, []);
 
   useEffect(() => {
-    if (!quiz.ready || screen !== 'question') return;
-    const canonicalPath = `/test/question/${quiz.attempt.currentQuestionIndex + 1}`;
-    if (path === canonicalPath) return;
-    window.history.replaceState({}, '', canonicalPath);
-  }, [path, quiz.attempt.currentQuestionIndex, quiz.ready, screen]);
+    if (!quiz.ready || !quiz.definition || screen !== 'question') return;
+    const requested = questionIndexFromPath(path, quiz.definition.questions.length);
+    if (requested !== null && requested !== quiz.attempt.currentQuestionIndex) {
+      moveToQuestion(requested);
+      return;
+    }
+    const canonicalPath = testQuestionPath(
+      quiz.definition.test.slug,
+      quiz.attempt.currentQuestionIndex + 1,
+    );
+    if (path !== canonicalPath) window.history.replaceState({}, '', canonicalPath);
+  }, [
+    moveToQuestion,
+    path,
+    quiz.attempt.currentQuestionIndex,
+    quiz.definition,
+    quiz.ready,
+    screen,
+  ]);
 
   useEffect(
     () => () => {
@@ -103,7 +132,6 @@ export default function Prototype({
   const commitNavigation = useCallback((nextPath: string) => {
     window.history.pushState({}, '', nextPath);
     setPath(nextPath);
-    setWorldId(worldFromPath(nextPath));
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
@@ -113,9 +141,10 @@ export default function Prototype({
         commitNavigation(nextPath);
         return;
       }
-
-      const nextWorld = WORLDS[worldFromPath(nextPath)];
-      setTransitionWorld(nextWorld);
+      const nextWorld =
+        catalog.worlds.find((candidate) => candidate.path === nextPath) ??
+        catalog.worlds.find((candidate) => candidate.slug === worldSlugFromPath(nextPath));
+      if (nextWorld) setTransitionWorld(nextWorld);
       if (transitionTimer.current !== null) window.clearTimeout(transitionTimer.current);
       commitNavigation(nextPath);
       if (reducedMotion) {
@@ -128,19 +157,18 @@ export default function Prototype({
         transitionTimer.current = null;
       }, duration);
     },
-    [commitNavigation, reducedMotion],
+    [catalog.worlds, commitNavigation, reducedMotion],
   );
 
   const navigateWorld = useCallback(
-    (nextWorld: WorldId) => {
-      setWorldId(nextWorld);
-      navigate(WORLDS[nextWorld].path, true);
+    (nextWorld: RuntimeWorld) => {
+      if (nextWorld.testSlug) setSelectedTestSlug(nextWorld.testSlug);
+      navigate(nextWorld.path, true);
     },
     [navigate],
   );
 
   const navigateBottom = (id: NavigationId) => navigate(NAVIGATION_PATHS[id]);
-
   const activeNavigation = useMemo(() => activeNavigationForScreen(screen), [screen]);
 
   const leaveQuestion = useCallback(async () => {
@@ -164,17 +192,16 @@ export default function Prototype({
   }, [reducedMotion]);
 
   const nextQuestion = async () => {
-    if (!quiz.selectedOptionId) return;
+    if (!quiz.selectedOptionId || !quiz.definition) return;
     const currentIndex = quiz.attempt.currentQuestionIndex;
-    if (currentIndex < FORMAL_THREE_KINGDOMS_CONTENT.test.questions.length - 1) {
+    if (currentIndex < quiz.definition.questions.length - 1) {
       const nextIndex = currentIndex + 1;
       await leaveQuestion();
       quiz.moveToQuestion(nextIndex);
-      commitNavigation(`/test/question/${nextIndex + 1}`);
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      commitNavigation(testQuestionPath(selectedTestSlug, nextIndex + 1));
       return;
     }
-    if (await quiz.complete()) navigate('/result/reveal');
+    if (await quiz.complete()) navigate(resultPath(selectedTestSlug, 'reveal'));
   };
 
   const previousQuestion = async () => {
@@ -183,128 +210,124 @@ export default function Prototype({
     const previousIndex = currentIndex - 1;
     await leaveQuestion();
     quiz.moveToQuestion(previousIndex);
-    commitNavigation(`/test/question/${previousIndex + 1}`);
+    commitNavigation(testQuestionPath(selectedTestSlug, previousIndex + 1));
   };
 
-  const goToResult = useCallback(() => commitNavigation('/result'), [commitNavigation]);
+  const goToResult = useCallback(
+    () => commitNavigation(resultPath(selectedTestSlug)),
+    [commitNavigation, selectedTestSlug],
+  );
   const retake = quiz.retake;
   const startRetake = useCallback(() => {
     void retake().then((questionIndex) => {
-      if (questionIndex !== null) navigate(`/test/question/${questionIndex + 1}`);
+      if (questionIndex !== null) navigate(testQuestionPath(selectedTestSlug, questionIndex + 1));
     });
-  }, [navigate, retake]);
+  }, [navigate, retake, selectedTestSlug]);
 
+  const readyDefinition = quiz.definition?.test.slug === selectedTestSlug ? quiz.definition : null;
   let content;
   if (screen === 'home') {
-    content = <HomeScreen onNavigate={navigate} onWorld={navigateWorld} />;
-  } else if (screen === 'world') {
+    content = <HomeScreen onNavigate={navigate} onWorld={navigateWorld} worlds={catalog.worlds} />;
+  } else if (screen === 'world' && world) {
     content = (
       <WorldEntryScreen
+        definition={world.testSlug === readyDefinition?.test.slug ? readyDefinition : null}
         onBack={() => navigate('/worlds')}
         onHome={() => navigate('/')}
-        onStart={() => navigate('/test/intro')}
+        onStart={() => {
+          if (!world.testSlug) return;
+          setSelectedTestSlug(world.testSlug);
+          navigate(testIntroPath(world.testSlug));
+        }}
         onUnavailable={() => {
-          setLiveMessage(`${world.title}尚在筹备中；当前可完整探索三国秘境。`);
+          setLiveMessage(`${world.title}尚在筹备中；请选择已经正式开放的秘境。`);
           navigate('/worlds');
         }}
         world={world}
       />
     );
-  } else if (screen === 'intro') {
+  } else if (screen === 'intro' && readyDefinition && world) {
     content = (
       <TestIntroScreen
-        onBack={() => navigate(WORLDS.sanguo.path)}
-        onHome={() => navigate('/')}
-        onStart={() => {
-          setWorldId('sanguo');
-          void quiz.begin().then((questionIndex) => {
-            if (questionIndex !== null) navigate(`/test/question/${questionIndex + 1}`);
-          });
-        }}
-        ready={quiz.ready}
-        starting={quiz.starting}
+        definition={readyDefinition}
         error={
           quiz.runtimeError?.kind === 'session' || quiz.runtimeError?.kind === 'load'
             ? quiz.runtimeError.message
             : null
         }
+        onBack={() => navigate(world.path)}
+        onHome={() => navigate('/')}
+        onStart={() => {
+          void quiz.begin().then((questionIndex) => {
+            if (questionIndex !== null)
+              navigate(testQuestionPath(selectedTestSlug, questionIndex + 1));
+          });
+        }}
+        ready={quiz.ready}
+        starting={quiz.starting}
       />
     );
-  } else if (screen === 'question') {
+  } else if (screen === 'question' && readyDefinition) {
     content = (
       <QuestionScreen
-        index={quiz.attempt.currentQuestionIndex}
-        onBack={() => navigate(WORLDS.sanguo.path)}
-        onNext={nextQuestion}
-        onPrevious={previousQuestion}
-        onSelect={quiz.selectCurrentAnswer}
-        selectedOptionId={quiz.selectedOptionId}
-        saving={quiz.saving || quiz.completing}
+        definition={readyDefinition}
         error={
           quiz.runtimeError?.kind === 'save' || quiz.runtimeError?.kind === 'complete'
             ? quiz.runtimeError.message
             : null
         }
+        index={quiz.attempt.currentQuestionIndex}
+        onBack={() => navigate(world?.path ?? '/worlds')}
+        onNext={nextQuestion}
+        onPrevious={previousQuestion}
         onRetry={quiz.runtimeError?.kind === 'save' ? quiz.retryAnswer : undefined}
+        onSelect={quiz.selectCurrentAnswer}
+        saving={quiz.saving || quiz.completing}
+        selectedOptionId={quiz.selectedOptionId}
       />
     );
-  } else if (screen === 'reveal') {
-    content = quiz.ready ? (
-      quiz.result ? (
-        <ResultRevealScreen
-          onComplete={goToResult}
-          reducedMotion={reducedMotion}
-          result={quiz.result}
-        />
-      ) : (
-        <ResultUnavailableScreen
-          onHome={() => navigate('/')}
-          onRestart={() => navigate('/test/intro')}
-        />
-      )
-    ) : null;
-  } else if (screen === 'result') {
-    content =
-      quiz.ready && quiz.result ? (
-        <ResultScreen
-          answers={quiz.attempt.answers}
-          onHome={() => navigate('/')}
-          onToggleRecord={() => setRecordOpen((current) => !current)}
-          recordOpen={recordOpen}
-          result={quiz.result}
-          onSave={() => void quiz.saveToMystery()}
-          onMystery={() => navigate('/my-mystery')}
-          onCollection={() => navigate('/collection')}
-          onRetake={startRetake}
-          saved={quiz.saved}
-          claiming={quiz.claiming}
-          claimedFromGuest={quiz.claimedFromGuest}
-          claimError={quiz.claimError}
-          mockAuthEnabled={process.env.NODE_ENV !== 'production'}
-        />
-      ) : quiz.ready ? (
-        <ResultUnavailableScreen
-          onHome={() => navigate('/')}
-          onRestart={() => navigate('/test/intro')}
-        />
-      ) : null;
-  } else if (screen === 'share') {
-    content =
-      quiz.ready && quiz.result ? (
-        <ShareScreen
-          onBack={() => navigate('/result')}
-          onHome={() => navigate('/')}
-          onSharePlaceholder={() =>
-            setLiveMessage('分享功能尚未开放；当前页面不会请求外部应用权限。')
-          }
-          result={quiz.result}
-        />
-      ) : quiz.ready ? (
-        <ResultUnavailableScreen
-          onHome={() => navigate('/')}
-          onRestart={() => navigate('/test/intro')}
-        />
-      ) : null;
+  } else if (screen === 'reveal' && quiz.ready && quiz.result && world) {
+    content = (
+      <ResultRevealScreen
+        onComplete={goToResult}
+        reducedMotion={reducedMotion}
+        result={quiz.result}
+        world={world}
+      />
+    );
+  } else if (screen === 'result' && quiz.ready && quiz.result && readyDefinition && world) {
+    content = (
+      <ResultScreen
+        answers={quiz.attempt.answers}
+        claimError={quiz.claimError}
+        claimedFromGuest={quiz.claimedFromGuest}
+        claiming={quiz.claiming}
+        definition={readyDefinition}
+        mockAuthEnabled={process.env.NODE_ENV !== 'production'}
+        onCollection={() => navigate('/collection')}
+        onHome={() => navigate('/')}
+        onMystery={() => navigate('/my-mystery')}
+        onRetake={startRetake}
+        onSave={() => void quiz.saveToMystery()}
+        onToggleRecord={() => setRecordOpen((current) => !current)}
+        recordOpen={recordOpen}
+        result={quiz.result}
+        saved={quiz.saved}
+        world={world}
+      />
+    );
+  } else if (screen === 'share' && quiz.ready && quiz.result && world) {
+    content = (
+      <ShareScreen
+        onBack={() => navigate(resultPath(selectedTestSlug))}
+        onHome={() => navigate('/')}
+        onSharePlaceholder={() =>
+          setLiveMessage('分享功能尚未开放；当前页面不会请求外部应用权限。')
+        }
+        result={quiz.result}
+        world={world}
+      />
+    );
   } else if (screen === 'mystery') {
     content = (
       <MysteryScreen
@@ -317,21 +340,35 @@ export default function Prototype({
     content = (
       <CollectionScreen onHome={() => navigate('/')} onWorlds={() => navigate('/worlds')} />
     );
+  } else if (screen === 'worlds') {
+    content = (
+      <WorldsScreen onHome={() => navigate('/')} onWorld={navigateWorld} worlds={catalog.worlds} />
+    );
+  } else if (quiz.ready) {
+    content = (
+      <ResultUnavailableScreen
+        onHome={() => navigate('/')}
+        onRestart={() => navigate(testIntroPath(selectedTestSlug))}
+        questionCount={readyDefinition?.questions.length}
+      />
+    );
   } else {
-    content = <WorldsScreen onHome={() => navigate('/')} onWorld={navigateWorld} />;
+    content = (
+      <main aria-live="polite" className="runtime-loading" id="main-content">
+        正在读取秘境…
+      </main>
+    );
   }
-
-  const showBottomNavigation = shouldShowBottomNavigation(screen);
 
   return (
     <div
-      className={`prototype-shell ${archive ? 'theme-archive' : 'theme-immersive'} ${world.className} motion-${initialMotion}`}
+      className={`prototype-shell ${archive ? 'theme-archive' : 'theme-immersive'} ${world?.className ?? ''} motion-${initialMotion}`}
     >
       <a className="skip-link" href="#main-content">
         跳到主要内容
       </a>
       {content}
-      {showBottomNavigation ? (
+      {shouldShowBottomNavigation(screen) ? (
         <BottomNavigation active={activeNavigation} onNavigate={navigateBottom} />
       ) : null}
       {transitionWorld ? <WorldTransition world={transitionWorld} /> : null}

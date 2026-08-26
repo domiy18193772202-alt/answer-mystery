@@ -107,11 +107,13 @@ export function screenFromPath(path: string): ScreenId {
   if (path.startsWith('/collection')) return 'collection';
   if (path.startsWith('/worlds')) return 'worlds';
   if (path.startsWith('/world/')) return 'world';
-  if (path.startsWith('/test/intro')) return 'intro';
-  if (path.startsWith('/test/question')) return 'question';
-  if (path.startsWith('/result/reveal')) return 'reveal';
-  if (path.startsWith('/result/share')) return 'share';
-  if (path.startsWith('/result')) return 'result';
+  if (/^\/test\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?intro$/.test(path)) return 'intro';
+  if (/^\/test\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?question\/\d+$/.test(path)) {
+    return 'question';
+  }
+  if (/^\/result\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?reveal$/.test(path)) return 'reveal';
+  if (/^\/result\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?share$/.test(path)) return 'share';
+  if (/^\/result(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?$/.test(path)) return 'result';
   return 'home';
 }
 

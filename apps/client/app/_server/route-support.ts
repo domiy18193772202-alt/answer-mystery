@@ -23,6 +23,115 @@ export function jsonNoStore(body: unknown, init?: ResponseInit): NextResponse {
   return response;
 }
 
+/**
+ * Next.js dev-mode webpack compiles each page/route bundle with its own
+ * instantiation of shared workspace packages (@answer-mystery/*), so an error
+ * thrown by the global runtime singleton may be a different class identity
+ * than the one imported by this bundle. `instanceof` therefore fails and the
+ * HTTP contract must be derived from the STABLE application-error identity:
+ * an Error-like object whose exact stable `name` AND a `code` from the
+ * legitimate code set for that class. A bare `name` alone is never enough —
+ * unknown/plain objects must stay fail-safe (server_error 500).
+ *
+ * The code sets below mirror the unions declared in packages/application and
+ * packages/domain/cloud-identity; the cross-bundle unit tests pin them to the
+ * real classes.
+ */
+const GUEST_SESSION_ERROR_CODES: ReadonlySet<string> = new Set([
+  'GUEST_TOKEN_MISSING',
+  'GUEST_TOKEN_MALFORMED',
+  'GUEST_TOKEN_UNKNOWN',
+  'GUEST_TOKEN_EXPIRED',
+  'GUEST_TOKEN_REVOKED',
+  'ANONYMOUS_IDENTITY_INACTIVE',
+  'GUEST_SESSION_REPOSITORY_FAILURE',
+]);
+
+const APPLICATION_RATE_LIMIT_ERROR_CODES: ReadonlySet<string> = new Set(['RATE_LIMITED']);
+
+const ANONYMOUS_ATTEMPT_ERROR_CODES: ReadonlySet<string> = new Set([
+  'ANONYMOUS_IDENTITY_NOT_FOUND',
+  'ANONYMOUS_IDENTITY_INACTIVE',
+  'USER_NOT_FOUND',
+  'USER_INACTIVE',
+  'ATTEMPT_NOT_FOUND',
+  'ATTEMPT_OWNERSHIP_MISMATCH',
+  'ATTEMPT_NOT_IN_PROGRESS',
+  'INVALID_QUESTION',
+  'INVALID_OPTION',
+  'INCOMPLETE_ANSWERS',
+  'TEST_NOT_AVAILABLE',
+  'PUBLISHED_VERSION_UNRESOLVABLE',
+  'INVALID_ENGINE_RESULT',
+  'PERSISTENCE_RETRYABLE',
+  'PERSISTENCE_UNAVAILABLE',
+  'REPOSITORY_INVARIANT_FAILURE',
+]);
+
+const USER_ARCHIVE_ERROR_CODES: ReadonlySet<string> = new Set([
+  'AUTH_REQUIRED',
+  'ARCHIVE_INVARIANT_FAILURE',
+  'PERSISTENCE_UNAVAILABLE',
+]);
+
+const CLOUD_IDENTITY_REPOSITORY_ERROR_CODES: ReadonlySet<string> = new Set([
+  'PERSISTENCE_UNAVAILABLE',
+  'TRANSACTION_RETRYABLE',
+]);
+
+const IDENTITY_CLAIM_ERROR_CODES: ReadonlySet<string> = new Set([
+  'AUTH_REQUIRED',
+  'GUEST_CREDENTIAL_INVALID',
+  'IDEMPOTENCY_KEY_INVALID',
+  'IDEMPOTENCY_KEY_REUSED',
+  'CLAIM_CONFLICT',
+  'TRANSIENT_FAILURE',
+]);
+
+interface CrossBundleErrorLike {
+  readonly name: string;
+  readonly message: string;
+  readonly code?: unknown;
+  readonly retryable?: unknown;
+}
+
+/** A credible cross-bundle shape is still a real Error with string name/message. */
+function isErrorLike(error: unknown): error is CrossBundleErrorLike {
+  return (
+    error instanceof Error &&
+    typeof (error as { readonly name?: unknown }).name === 'string' &&
+    typeof (error as { readonly message?: unknown }).message === 'string'
+  );
+}
+
+/**
+ * Cross-bundle discriminant: Error-like + exact stable name + a code string
+ * from the legitimate code set for that exact class. Anything else is unknown.
+ */
+function isCrossBundleErrorWithCode(
+  error: unknown,
+  stableName: string,
+  validCodes: ReadonlySet<string>,
+): error is CrossBundleErrorLike & { readonly code: string } {
+  if (!isErrorLike(error) || error.name !== stableName) return false;
+  const code = error.code;
+  return typeof code === 'string' && validCodes.has(code);
+}
+
+/**
+ * Like {@link isCrossBundleErrorWithCode} but additionally requires the
+ * `retryable` stable field to be a real boolean (it is consumed in the
+ * archive-unavailable response body).
+ */
+function isCrossBundleErrorWithBooleanRetryable(
+  error: unknown,
+  stableName: string,
+  validCodes: ReadonlySet<string>,
+): error is CrossBundleErrorLike & { readonly code: string; readonly retryable: boolean } {
+  if (!isCrossBundleErrorWithCode(error, stableName, validCodes)) return false;
+  return typeof error.retryable === 'boolean';
+}
+
 export function setProtectedCookie(
   response: NextResponse,
   request: NextRequest,
@@ -59,26 +168,81 @@ export function clearMockAuthCookie(
   });
 }
 
+/**
+ * The workspace error classes may arrive as a different module identity in
+ * Next.js dev bundles, so `instanceof` alone is not enough. Every predicate
+ * below uses the hardened cross-bundle discriminant (real Error + exact stable
+ * name + legitimate code), never a bare name.
+ */
+function isApplicationRateLimitError(error: unknown): error is ApplicationRateLimitError {
+  return isCrossBundleErrorWithCode(
+    error,
+    'ApplicationRateLimitError',
+    APPLICATION_RATE_LIMIT_ERROR_CODES,
+  );
+}
+
+export function isGuestSessionError(error: unknown): error is GuestSessionError {
+  return isCrossBundleErrorWithCode(error, 'GuestSessionError', GUEST_SESSION_ERROR_CODES);
+}
+
+function isAnonymousAttemptApplicationError(
+  error: unknown,
+): error is AnonymousAttemptApplicationError {
+  return isCrossBundleErrorWithCode(
+    error,
+    'AnonymousAttemptApplicationError',
+    ANONYMOUS_ATTEMPT_ERROR_CODES,
+  );
+}
+
+function isUserArchiveApplicationError(error: unknown): error is UserArchiveApplicationError {
+  return isCrossBundleErrorWithBooleanRetryable(
+    error,
+    'UserArchiveApplicationError',
+    USER_ARCHIVE_ERROR_CODES,
+  );
+}
+
+function isCloudIdentityRepositoryError(error: unknown): error is CloudIdentityRepositoryError {
+  return isCrossBundleErrorWithBooleanRetryable(
+    error,
+    'CloudIdentityRepositoryError',
+    CLOUD_IDENTITY_REPOSITORY_ERROR_CODES,
+  );
+}
+
+function isIdentityClaimApplicationError(error: unknown): error is IdentityClaimApplicationError {
+  return isCrossBundleErrorWithBooleanRetryable(
+    error,
+    'IdentityClaimApplicationError',
+    IDENTITY_CLAIM_ERROR_CODES,
+  );
+}
+
 export function routeErrorResponse(error: unknown): NextResponse {
   if (error instanceof HttpBoundaryError) {
     return jsonNoStore({ error: error.code }, { status: error.status });
   }
-  if (error instanceof ApplicationRateLimitError) {
+  if (isApplicationRateLimitError(error)) {
     return jsonNoStore({ error: 'rate_limited', retryable: true }, { status: 429 });
   }
-  if (error instanceof GuestSessionError) {
+  if (isGuestSessionError(error)) {
     if (error.code === 'GUEST_SESSION_REPOSITORY_FAILURE') {
       return jsonNoStore({ error: 'persistence_unavailable', retryable: true }, { status: 503 });
     }
     return jsonNoStore({ error: 'guest_session_unavailable' }, { status: 401 });
   }
-  if (error instanceof AnonymousAttemptApplicationError) {
+  if (isAnonymousAttemptApplicationError(error)) {
     if (
       error.code === 'INVALID_QUESTION' ||
       error.code === 'INVALID_OPTION' ||
       error.code === 'PUBLISHED_VERSION_UNRESOLVABLE'
     ) {
       return jsonNoStore({ error: 'invalid_attempt_input' }, { status: 400 });
+    }
+    if (error.code === 'TEST_NOT_AVAILABLE') {
+      return jsonNoStore({ error: 'test_not_available' }, { status: 409 });
     }
     if (error.code === 'INCOMPLETE_ANSWERS' || error.code === 'ATTEMPT_NOT_IN_PROGRESS') {
       return jsonNoStore({ error: 'attempt_state_conflict' }, { status: 409 });
@@ -98,7 +262,7 @@ export function routeErrorResponse(error: unknown): NextResponse {
       return jsonNoStore({ error: 'persistence_unavailable', retryable: true }, { status: 503 });
     }
   }
-  if (error instanceof UserArchiveApplicationError) {
+  if (isUserArchiveApplicationError(error)) {
     if (error.code === 'AUTH_REQUIRED') {
       return jsonNoStore({ error: 'authentication_required' }, { status: 401 });
     }
@@ -107,10 +271,10 @@ export function routeErrorResponse(error: unknown): NextResponse {
       { status: 503 },
     );
   }
-  if (error instanceof CloudIdentityRepositoryError) {
+  if (isCloudIdentityRepositoryError(error)) {
     return jsonNoStore({ error: 'persistence_unavailable', retryable: true }, { status: 503 });
   }
-  if (error instanceof IdentityClaimApplicationError) {
+  if (isIdentityClaimApplicationError(error)) {
     if (error.code === 'AUTH_REQUIRED') {
       return jsonNoStore({ error: 'authentication_required' }, { status: 401 });
     }

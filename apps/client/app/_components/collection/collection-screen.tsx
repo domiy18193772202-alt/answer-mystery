@@ -3,7 +3,7 @@
 import { useUserCollection } from '../../_lib/use-user-archive';
 import { Eyebrow, SecondaryCTA } from '../shared/client-ui';
 import { Topbar } from '../navigation/client-chrome';
-import { resultVisualFor } from '../client-contract';
+import { archivedResultVisual } from '../../_lib/published-client';
 
 function formatDate(value: string): string {
   return new Intl.DateTimeFormat('zh-CN', {
@@ -57,7 +57,12 @@ export function CollectionScreen({
             </p>
             <div className="collection-grid">
               {collection.data?.entries.map((entry) => {
-                const visual = resultVisualFor(entry.characterId, entry.displayName);
+                const visual = archivedResultVisual(
+                  entry.characterId,
+                  entry.displayName,
+                  entry.worldSlug ?? entry.worldId,
+                  entry.worldName,
+                );
                 return (
                   <article
                     aria-labelledby={`collection-${entry.characterId}`}

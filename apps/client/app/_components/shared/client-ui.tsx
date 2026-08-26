@@ -449,6 +449,7 @@ export function SharePreview({
   score,
   statement,
   traits,
+  worldName = '三国秘境',
 }: {
   image: string;
   imageAlt: string;
@@ -456,6 +457,7 @@ export function SharePreview({
   score: number;
   statement: string;
   traits: readonly string[];
+  worldName?: string;
 }) {
   return (
     <article aria-label={`${name}身份分享卡预览`} className="share-preview">
@@ -468,7 +470,7 @@ export function SharePreview({
       <div className="share-preview__veil" />
       <div className="share-preview__copy">
         <p className="share-preview__wordmark">答案秘境</p>
-        <Eyebrow>三国秘境 / 本次身份</Eyebrow>
+        <Eyebrow>{worldName} / 本次身份</Eyebrow>
         <h2>{name}</h2>
         <div className="share-preview__score">
           <strong>{score}</strong>

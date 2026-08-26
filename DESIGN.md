@@ -406,3 +406,12 @@ The Gate 4 Studio implementation preserves the approved Gate 1C information arch
 - Saving, conflict, validation, simulation, confirmation, and offline states use readable text, visible focus, `aria-live`, semantic tables, and formal dialogs. Browser `confirm()` and icon-like text glyphs are not used.
 - Motion is limited to selection, panel, button, dialog, save, and simulation-result transitions. Client particles, parallax, cinematic reveals, game-lobby styling, glassmorphism, neon SaaS blue, and decorative ink-wash administration are prohibited.
 - Technical browser proof and `SELF_REVIEW` establish readiness only. Human Studio visual acceptance remains a separate review gate.
+
+## 17. Gate 5 multi-world design contract
+
+- Home, Explore/Worlds, Intro, Question journey, Result, Collection, and My Mystery all render from the published catalog and the generic runtime. The runtime and scoring are world-agnostic; the Client presentation layer keeps a known theme/order mapping (`client-contract.ts` WORLDS theme keys, className, accents, index labels) that is presentation-only and never resolves tests, questions, or identities. The only hardcoded _content_ fallback is the canonical Three Kingdoms development adapter, which runs only when no PostgreSQL published resolver is configured.
+- Collection and My Mystery represent six worlds (未探索 / 已探索 / 已保存身份), never assuming `all attempts = three-kingdoms`. Completed identities show World, Identity/Character, Match, and completed date.
+- The immutable ResultSnapshot drives the Result page; refreshing or a later V2 publication never changes it.
+- The same locked Gate 1 visual language, tokens, and typography apply to every new world. No per-world re-theming that breaks the shared system.
+- No new horizontal overflow at 320 / 375 / 768 / 1440. The pre-existing `MOBILE_320_TOPBAR_POLISH_DEBT` stays recorded, not reworked.
+- Browser proof and `SELF_REVIEW` establish readiness only. Human visual acceptance remains a separate review gate.

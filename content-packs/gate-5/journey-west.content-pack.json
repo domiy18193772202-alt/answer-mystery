@@ -1,0 +1,3822 @@
+{
+  "packSchemaVersion": 1,
+  "packId": "gate5.journey-west.content",
+  "packRevision": 1,
+  "provenance": {
+    "source": "Gate 5 original editorial content",
+    "createdAt": "2026-08-24T12:00:00.000Z",
+    "rights": "Original project-authored copy; classical public-domain references only where named",
+    "authoringNote": "Deterministically generated transport IDs, hashes and calibrated vectors wrap manually authored questions and result identities."
+  },
+  "assetProvenance": {
+    "strategy": "Typography, local theme tokens and CSS atmosphere; no external media",
+    "references": []
+  },
+  "world": {
+    "id": "world.journey-west",
+    "slug": "journey-west",
+    "name": "西游秘境",
+    "shortDescription": "在漫长取经路上，看看你更像哪一种同行者。",
+    "longDescription": "借古典公版《西游记》人物与原型展开的趣味情境测试。它不考情节记忆，也不复制现代影视表达；你只需面对旅途中的分歧、诱惑、责任与转弯。",
+    "themeKey": "journey-west-saffron-cloud",
+    "sortOrder": 30,
+    "status": "draft",
+    "coverAsset": null,
+    "heroAsset": null
+  },
+  "test": {
+    "id": "test.journey-west.main",
+    "worldId": "world.journey-west",
+    "slug": "journey-west-companion",
+    "name": "取经路上，你是哪类同行者？",
+    "subtitle": "十二次旅途抉择，看看你的坚持、机变与烟火气。",
+    "description": "如果你加入一段遥远旅程，你会怎样处理风险、承诺、队友和日常？结果是基于本次选择的趣味角色映射，不是性格诊断。",
+    "testType": "mainline",
+    "status": "draft",
+    "estimatedMinutes": 6,
+    "coverAsset": null,
+    "heroAsset": null,
+    "locale": "zh-CN",
+    "algorithmVersion": "answer-mystery-weighted-rms-v1"
+  },
+  "globalDimensions": [
+    {
+      "id": "socialEnergy",
+      "label": "社交能量",
+      "lowLabel": "内敛",
+      "highLabel": "外放",
+      "sortOrder": 0,
+      "readOnly": true
+    },
+    {
+      "id": "exploration",
+      "label": "探索倾向",
+      "lowLabel": "守成",
+      "highLabel": "探索",
+      "sortOrder": 1,
+      "readOnly": true
+    },
+    {
+      "id": "decisionWarmth",
+      "label": "决策温度",
+      "lowLabel": "理性",
+      "highLabel": "温情",
+      "sortOrder": 2,
+      "readOnly": true
+    },
+    {
+      "id": "structure",
+      "label": "结构偏好",
+      "lowLabel": "灵活",
+      "highLabel": "秩序",
+      "sortOrder": 3,
+      "readOnly": true
+    },
+    {
+      "id": "risk",
+      "label": "风险偏好",
+      "lowLabel": "审慎",
+      "highLabel": "冒险",
+      "sortOrder": 4,
+      "readOnly": true
+    },
+    {
+      "id": "dominance",
+      "label": "主导倾向",
+      "lowLabel": "协同",
+      "highLabel": "主导",
+      "sortOrder": 5,
+      "readOnly": true
+    },
+    {
+      "id": "principle",
+      "label": "原则强度",
+      "lowLabel": "变通",
+      "highLabel": "守则",
+      "sortOrder": 6,
+      "readOnly": true
+    },
+    {
+      "id": "stress",
+      "label": "压力稳定",
+      "lowLabel": "易受扰动",
+      "highLabel": "稳定",
+      "sortOrder": 7,
+      "readOnly": true
+    }
+  ],
+  "localDimensions": [
+    {
+      "id": "dimension.journey-west.vowFreedom",
+      "testId": "test.journey-west.main",
+      "stableKey": "vowFreedom",
+      "label": "愿心 ↔ 自由",
+      "lowLabel": "愿心",
+      "highLabel": "自由",
+      "modelWeight": 1.1,
+      "sortOrder": 8
+    },
+    {
+      "id": "dimension.journey-west.mysticEarthly",
+      "testId": "test.journey-west.main",
+      "stableKey": "mysticEarthly",
+      "label": "玄思 ↔ 烟火",
+      "lowLabel": "烟火",
+      "highLabel": "玄思",
+      "modelWeight": 1.1,
+      "sortOrder": 9
+    }
+  ],
+  "dimensionWeights": [
+    {
+      "dimensionId": "socialEnergy",
+      "weight": 1
+    },
+    {
+      "dimensionId": "exploration",
+      "weight": 1
+    },
+    {
+      "dimensionId": "decisionWarmth",
+      "weight": 1.05
+    },
+    {
+      "dimensionId": "structure",
+      "weight": 1.05
+    },
+    {
+      "dimensionId": "risk",
+      "weight": 1
+    },
+    {
+      "dimensionId": "dominance",
+      "weight": 0.95
+    },
+    {
+      "dimensionId": "principle",
+      "weight": 1.05
+    },
+    {
+      "dimensionId": "stress",
+      "weight": 1
+    },
+    {
+      "dimensionId": "dimension.journey-west.vowFreedom",
+      "weight": 1.1
+    },
+    {
+      "dimensionId": "dimension.journey-west.mysticEarthly",
+      "weight": 1.1
+    }
+  ],
+  "questions": [
+    {
+      "id": "question.journey-west.01",
+      "testId": "test.journey-west.main",
+      "stableKey": "q-01",
+      "sortOrder": 0,
+      "type": "single-choice",
+      "prompt": "你会建议队伍怎么走？",
+      "context": "天色将暗，前方有一条能省半日的山径，却没人确认夜里是否安全。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1,
+      "options": [
+        {
+          "id": "option.journey-west.01.a",
+          "questionId": "question.journey-west.01",
+          "stableKey": "q-01-a",
+          "sortOrder": 0,
+          "label": "在熟悉的驿路扎营，明早精神充足再前进。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.01.a",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.01.a",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.01.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.01.a",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.01.a",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.01.a",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.01.a",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.01.a",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.01.a",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.01.a",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.01.b",
+          "questionId": "question.journey-west.01",
+          "stableKey": "q-01-b",
+          "sortOrder": 1,
+          "label": "先去山径入口探查，确认退路后再作决定。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.01.b",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.01.b",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.01.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.01.b",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.01.b",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.01.b",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.01.b",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.01.b",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.01.b",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.01.b",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.01.c",
+          "questionId": "question.journey-west.01",
+          "stableKey": "q-01-c",
+          "sortOrder": 2,
+          "label": "趁还有天光穿过山径，把值守和照明安排清楚。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.01.c",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.01.c",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.01.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.01.c",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.01.c",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.01.c",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.01.c",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.01.c",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.01.c",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.01.c",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.01.d",
+          "questionId": "question.journey-west.01",
+          "stableKey": "q-01-d",
+          "sortOrder": 3,
+          "label": "问清每个人的状态，选择全队最能承担的方案。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.01.d",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.01.d",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.01.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.01.d",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.01.d",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.01.d",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.01.d",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.01.d",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.01.d",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.01.d",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.journey-west.02",
+      "testId": "test.journey-west.main",
+      "stableKey": "q-02",
+      "sortOrder": 1,
+      "type": "single-choice",
+      "prompt": "你会如何判断消息？",
+      "context": "路边老人说桥已断，但另一位旅人坚称自己昨天刚过桥。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.05,
+      "options": [
+        {
+          "id": "option.journey-west.02.a",
+          "questionId": "question.journey-west.02",
+          "stableKey": "q-02-a",
+          "sortOrder": 0,
+          "label": "分别追问时间、位置和水势，找出描述差异。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.02.a",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.02.a",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.02.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.02.a",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.02.a",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.02.a",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.02.a",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.02.a",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.02.a",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.02.a",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.02.b",
+          "questionId": "question.journey-west.02",
+          "stableKey": "q-02-b",
+          "sortOrder": 1,
+          "label": "派脚程快的人先去确认，队伍原地休整。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.02.b",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.02.b",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.02.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.02.b",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.02.b",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.02.b",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.02.b",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.02.b",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.02.b",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.02.b",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.02.c",
+          "questionId": "question.journey-west.02",
+          "stableKey": "q-02-c",
+          "sortOrder": 2,
+          "label": "准备绳索与替代路线，边前进边应对变化。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.02.c",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.02.c",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.02.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.02.c",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.02.c",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.02.c",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.02.c",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.02.c",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.02.c",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.02.c",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.02.d",
+          "questionId": "question.journey-west.02",
+          "stableKey": "q-02-d",
+          "sortOrder": 3,
+          "label": "相信熟悉本地的老人，直接改走稳妥远路。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.02.d",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.02.d",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.02.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.02.d",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.02.d",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.02.d",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.02.d",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.02.d",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.02.d",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.02.d",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.journey-west.03",
+      "testId": "test.journey-west.main",
+      "stableKey": "q-03",
+      "sortOrder": 2,
+      "type": "single-choice",
+      "prompt": "你更可能怎么做？",
+      "context": "同伴因为连续赶路情绪低落，却不愿承认自己需要休息。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.1,
+      "options": [
+        {
+          "id": "option.journey-west.03.a",
+          "questionId": "question.journey-west.03",
+          "stableKey": "q-03-a",
+          "sortOrder": 0,
+          "label": "提议全队补给整理，不把休息归因于某一个人。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.03.a",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.03.a",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.03.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.03.a",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.03.a",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.03.a",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.03.a",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.03.a",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.03.a",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.03.a",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.03.b",
+          "questionId": "question.journey-west.03",
+          "stableKey": "q-03-b",
+          "sortOrder": 1,
+          "label": "私下问他真正担心什么，再一起调整分工。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.03.b",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.03.b",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.03.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.03.b",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.03.b",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.03.b",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.03.b",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.03.b",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.03.b",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.03.b",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.03.c",
+          "questionId": "question.journey-west.03",
+          "stableKey": "q-03-c",
+          "sortOrder": 2,
+          "label": "讲个轻松故事带动气氛，然后观察是否好转。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.03.c",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.03.c",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.03.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.03.c",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.03.c",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.03.c",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.03.c",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.03.c",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.03.c",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.03.c",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.03.d",
+          "questionId": "question.journey-west.03",
+          "stableKey": "q-03-d",
+          "sortOrder": 3,
+          "label": "明确说明疲劳会影响判断，请大家按规则轮休。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.03.d",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.03.d",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.03.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.03.d",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.03.d",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.03.d",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.03.d",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.03.d",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.03.d",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.03.d",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.journey-west.04",
+      "testId": "test.journey-west.main",
+      "stableKey": "q-04",
+      "sortOrder": 3,
+      "type": "single-choice",
+      "prompt": "你会如何权衡？",
+      "context": "一座城愿意补足盘缠，但希望你们多停留三日参加盛会。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.15,
+      "options": [
+        {
+          "id": "option.journey-west.04.a",
+          "questionId": "question.journey-west.04",
+          "stableKey": "q-04-a",
+          "sortOrder": 0,
+          "label": "按原定行程离开，避免短暂舒适打乱长期目标。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.04.a",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.04.a",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.04.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.04.a",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.04.a",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.04.a",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.04.a",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.04.a",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.04.a",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.04.a",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.04.b",
+          "questionId": "question.journey-west.04",
+          "stableKey": "q-04-b",
+          "sortOrder": 1,
+          "label": "停留一天补给，也给城中一个体面的回应。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.04.b",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.04.b",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.04.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.04.b",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.04.b",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.04.b",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.04.b",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.04.b",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.04.b",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.04.b",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.04.c",
+          "questionId": "question.journey-west.04",
+          "stableKey": "q-04-c",
+          "sortOrder": 2,
+          "label": "了解盛会能否帮助后续旅程，再谈交换条件。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.04.c",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.04.c",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.04.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.04.c",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.04.c",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.04.c",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.04.c",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.04.c",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.04.c",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.04.c",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.04.d",
+          "questionId": "question.journey-west.04",
+          "stableKey": "q-04-d",
+          "sortOrder": 3,
+          "label": "让队伍坦白各自需要，重新共同决定节奏。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.04.d",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.04.d",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.04.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.04.d",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.04.d",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.04.d",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.04.d",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.04.d",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.04.d",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.04.d",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.journey-west.05",
+      "testId": "test.journey-west.main",
+      "stableKey": "q-05",
+      "sortOrder": 4,
+      "type": "single-choice",
+      "prompt": "你会怎样处理？",
+      "context": "行囊中只剩一份最好的干粮，而下一处村镇还要两天。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1,
+      "options": [
+        {
+          "id": "option.journey-west.05.a",
+          "questionId": "question.journey-west.05",
+          "stableKey": "q-05-a",
+          "sortOrder": 0,
+          "label": "平均分成小份，并重新核算每个人的存粮。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.05.a",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.05.a",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.05.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.05.a",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.05.a",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.05.a",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.05.a",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.05.a",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.05.a",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.05.a",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.05.b",
+          "questionId": "question.journey-west.05",
+          "stableKey": "q-05-b",
+          "sortOrder": 1,
+          "label": "留给体力消耗最大的人，其他人调整速度。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.05.b",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.05.b",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.05.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.05.b",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.05.b",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.05.b",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.05.b",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.05.b",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.05.b",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.05.b",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.05.c",
+          "questionId": "question.journey-west.05",
+          "stableKey": "q-05-c",
+          "sortOrder": 2,
+          "label": "把它作为紧急储备，先寻找沿途可交换的食物。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.05.c",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.05.c",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.05.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.05.c",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.05.c",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.05.c",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.05.c",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.05.c",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.05.c",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.05.c",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.05.d",
+          "questionId": "question.journey-west.05",
+          "stableKey": "q-05-d",
+          "sortOrder": 3,
+          "label": "今晚一起吃掉，先恢复士气再想明天办法。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.05.d",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.05.d",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.05.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.05.d",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.05.d",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.05.d",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.05.d",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.05.d",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.05.d",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.05.d",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.journey-west.06",
+      "testId": "test.journey-west.main",
+      "stableKey": "q-06",
+      "sortOrder": 5,
+      "type": "single-choice",
+      "prompt": "你会采取什么态度？",
+      "context": "你发现一位新同行者隐瞒了自己的来历，但一路上确实帮了很多忙。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.05,
+      "options": [
+        {
+          "id": "option.journey-west.06.a",
+          "questionId": "question.journey-west.06",
+          "stableKey": "q-06-a",
+          "sortOrder": 0,
+          "label": "单独说明你已察觉，给他一次诚实解释的机会。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.06.a",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.06.a",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.06.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.06.a",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.06.a",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.06.a",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.06.a",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.06.a",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.06.a",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.06.a",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.06.b",
+          "questionId": "question.journey-west.06",
+          "stableKey": "q-06-b",
+          "sortOrder": 1,
+          "label": "先限制接触关键物资，继续用行动观察。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.06.b",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.06.b",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.06.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.06.b",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.06.b",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.06.b",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.06.b",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.06.b",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.06.b",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.06.b",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.06.c",
+          "questionId": "question.journey-west.06",
+          "stableKey": "q-06-c",
+          "sortOrder": 2,
+          "label": "公开提出疑问，让规则对每一位同行者一致。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.06.c",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.06.c",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.06.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.06.c",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.06.c",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.06.c",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.06.c",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.06.c",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.06.c",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.06.c",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.06.d",
+          "questionId": "question.journey-west.06",
+          "stableKey": "q-06-d",
+          "sortOrder": 3,
+          "label": "不急着追问过去，只明确接下来必须遵守的边界。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.06.d",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.06.d",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.06.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.06.d",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.06.d",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.06.d",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.06.d",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.06.d",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.06.d",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.06.d",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.journey-west.07",
+      "testId": "test.journey-west.main",
+      "stableKey": "q-07",
+      "sortOrder": 6,
+      "type": "single-choice",
+      "prompt": "你会怎样推动决定？",
+      "context": "大雨让经卷和补给只能保住一边，大家意见不一。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.1,
+      "options": [
+        {
+          "id": "option.journey-west.07.a",
+          "questionId": "question.journey-west.07",
+          "stableKey": "q-07-a",
+          "sortOrder": 0,
+          "label": "先护住不可替代的经卷，再设法补充日用物资。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.07.a",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.07.a",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.07.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.07.a",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.07.a",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.07.a",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.07.a",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.07.a",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.07.a",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.07.a",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.07.b",
+          "questionId": "question.journey-west.07",
+          "stableKey": "q-07-b",
+          "sortOrder": 1,
+          "label": "优先保住生存补给，承诺之后修复受损经卷。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.07.b",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.07.b",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.07.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.07.b",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.07.b",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.07.b",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.07.b",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.07.b",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.07.b",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.07.b",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.07.c",
+          "questionId": "question.journey-west.07",
+          "stableKey": "q-07-c",
+          "sortOrder": 2,
+          "label": "拆分人手与遮布，争取两边都保住关键部分。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.07.c",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.07.c",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.07.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.07.c",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.07.c",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.07.c",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.07.c",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.07.c",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.07.c",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.07.c",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.07.d",
+          "questionId": "question.journey-west.07",
+          "stableKey": "q-07-d",
+          "sortOrder": 3,
+          "label": "快速列出损失后果，由最熟悉物资的人拍板。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.07.d",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.07.d",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.07.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.07.d",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.07.d",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.07.d",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.07.d",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.07.d",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.07.d",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.07.d",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.journey-west.08",
+      "testId": "test.journey-west.main",
+      "stableKey": "q-08",
+      "sortOrder": 7,
+      "type": "single-choice",
+      "prompt": "你会如何应对？",
+      "context": "前方关口坚持需要额外文书，而你们手里的通关牒并没有问题。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.15,
+      "options": [
+        {
+          "id": "option.journey-west.08.a",
+          "questionId": "question.journey-west.08",
+          "stableKey": "q-08-a",
+          "sortOrder": 0,
+          "label": "耐心请对方逐条说明规定，再寻找正式解决路径。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.08.a",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.08.a",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.08.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.08.a",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.08.a",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.08.a",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.08.a",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.08.a",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.08.a",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.08.a",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.08.b",
+          "questionId": "question.journey-west.08",
+          "stableKey": "q-08-b",
+          "sortOrder": 1,
+          "label": "主动结识当地人，了解关口真正担心的是什么。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.08.b",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.08.b",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.08.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.08.b",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.08.b",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.08.b",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.08.b",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.08.b",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.08.b",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.08.b",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.08.c",
+          "questionId": "question.journey-west.08",
+          "stableKey": "q-08-c",
+          "sortOrder": 2,
+          "label": "坚持现有文书有效，不让临时要求变成惯例。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.08.c",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.08.c",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.08.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.08.c",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.08.c",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.08.c",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.08.c",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.08.c",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.08.c",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.08.c",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.08.d",
+          "questionId": "question.journey-west.08",
+          "stableKey": "q-08-d",
+          "sortOrder": 3,
+          "label": "先退到城中搜集信息，找到另一条合法通行办法。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.08.d",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.08.d",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.08.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.08.d",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.08.d",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.08.d",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.08.d",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.08.d",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.08.d",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.08.d",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.journey-west.09",
+      "testId": "test.journey-west.main",
+      "stableKey": "q-09",
+      "sortOrder": 8,
+      "type": "single-choice",
+      "prompt": "你会怎样看待这次延误？",
+      "context": "队伍绕路救下了一群被困旅人，因此错过了约定的渡船。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1,
+      "options": [
+        {
+          "id": "option.journey-west.09.a",
+          "questionId": "question.journey-west.09",
+          "stableKey": "q-09-a",
+          "sortOrder": 0,
+          "label": "接受代价，帮助别人本来就是这段路的一部分。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.09.a",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.09.a",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.09.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.09.a",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.09.a",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.09.a",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.09.a",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.09.a",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.09.a",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.09.a",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.09.b",
+          "questionId": "question.journey-west.09",
+          "stableKey": "q-09-b",
+          "sortOrder": 1,
+          "label": "复盘判断和时间安排，让下次善意更有准备。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.09.b",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.09.b",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.09.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.09.b",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.09.b",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.09.b",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.09.b",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.09.b",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.09.b",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.09.b",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.09.c",
+          "questionId": "question.journey-west.09",
+          "stableKey": "q-09-c",
+          "sortOrder": 2,
+          "label": "先解决新的渡河方案，不急着讨论谁对谁错。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.09.c",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.09.c",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.09.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.09.c",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.09.c",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.09.c",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.09.c",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.09.c",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.09.c",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.09.c",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.09.d",
+          "questionId": "question.journey-west.09",
+          "stableKey": "q-09-d",
+          "sortOrder": 3,
+          "label": "提醒大家长期目标仍在，之后的行程需要更克制。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.09.d",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.09.d",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.09.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.09.d",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.09.d",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.09.d",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.09.d",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.09.d",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.09.d",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.09.d",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.journey-west.10",
+      "testId": "test.journey-west.main",
+      "stableKey": "q-10",
+      "sortOrder": 9,
+      "type": "single-choice",
+      "prompt": "你会建议怎么用？",
+      "context": "有人提出用一件珍贵法器解决眼前小麻烦，但它之后可能更重要。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.05,
+      "options": [
+        {
+          "id": "option.journey-west.10.a",
+          "questionId": "question.journey-west.10",
+          "stableKey": "q-10-a",
+          "sortOrder": 0,
+          "label": "保留法器，先尝试普通工具和人力办法。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.10.a",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.10.a",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.10.a",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.10.a",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.10.a",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.10.a",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.10.a",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.10.a",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.10.a",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.10.a",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.10.b",
+          "questionId": "question.journey-west.10",
+          "stableKey": "q-10-b",
+          "sortOrder": 1,
+          "label": "限定使用一次，并记录触发条件与后果。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.10.b",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.10.b",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.10.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.10.b",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.10.b",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.10.b",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.10.b",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.10.b",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.10.b",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.10.b",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.10.c",
+          "questionId": "question.journey-west.10",
+          "stableKey": "q-10-c",
+          "sortOrder": 2,
+          "label": "直接使用，眼前阻塞不解决就没有之后。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.10.c",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.10.c",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.10.c",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.10.c",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.10.c",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.10.c",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.10.c",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.10.c",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.10.c",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.10.c",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.10.d",
+          "questionId": "question.journey-west.10",
+          "stableKey": "q-10-d",
+          "sortOrder": 3,
+          "label": "寻找能发挥部分作用的用法，避免一次耗尽。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.10.d",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.10.d",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.10.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.10.d",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.10.d",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.10.d",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.10.d",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.10.d",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.10.d",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.10.d",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.journey-west.11",
+      "testId": "test.journey-west.main",
+      "stableKey": "q-11",
+      "sortOrder": 10,
+      "type": "single-choice",
+      "prompt": "你会如何组织选择？",
+      "context": "旅途中出现两位都很有把握的带路人，他们给出完全相反的方向。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.1,
+      "options": [
+        {
+          "id": "option.journey-west.11.a",
+          "questionId": "question.journey-west.11",
+          "stableKey": "q-11-a",
+          "sortOrder": 0,
+          "label": "让双方画出地标和风险，用共同事实比较。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.11.a",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.11.a",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.11.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.11.a",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.11.a",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.11.a",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.11.a",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.11.a",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.11.a",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.11.a",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -6
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.11.b",
+          "questionId": "question.journey-west.11",
+          "stableKey": "q-11-b",
+          "sortOrder": 1,
+          "label": "选一条可在半日内回退的路，先行动再验证。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.11.b",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.11.b",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.11.b",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.11.b",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.11.b",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.11.b",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.11.b",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.11.b",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.11.b",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.11.b",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.11.c",
+          "questionId": "question.journey-west.11",
+          "stableKey": "q-11-c",
+          "sortOrder": 2,
+          "label": "依据过往可靠程度做决定，并承担选择后果。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.11.c",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.11.c",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.11.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.11.c",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.11.c",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.11.c",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.11.c",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.11.c",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.11.c",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.11.c",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.11.d",
+          "questionId": "question.journey-west.11",
+          "stableKey": "q-11-d",
+          "sortOrder": 3,
+          "label": "分派短程侦察，队伍留在安全地点等回报。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.11.d",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.11.d",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.11.d",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.11.d",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.11.d",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.11.d",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.11.d",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.11.d",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.11.d",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.11.d",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.journey-west.12",
+      "testId": "test.journey-west.main",
+      "stableKey": "q-12",
+      "sortOrder": 11,
+      "type": "single-choice",
+      "prompt": "你更愿意怎么做？",
+      "context": "终于看见远方目的地时，同行者提议先停下来整理一路记录。",
+      "helperText": "选择此刻最自然的做法；没有正确答案。",
+      "required": true,
+      "questionWeight": 1.15,
+      "options": [
+        {
+          "id": "option.journey-west.12.a",
+          "questionId": "question.journey-west.12",
+          "stableKey": "q-12-a",
+          "sortOrder": 0,
+          "label": "先抵达再整理，最后一段也需要保持专注。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.12.a",
+              "dimensionId": "socialEnergy",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.12.a",
+              "dimensionId": "exploration",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.12.a",
+              "dimensionId": "decisionWarmth",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.12.a",
+              "dimensionId": "structure",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.12.a",
+              "dimensionId": "risk",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.12.a",
+              "dimensionId": "dominance",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.12.a",
+              "dimensionId": "principle",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.12.a",
+              "dimensionId": "stress",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.12.a",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.12.a",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.12.b",
+          "questionId": "question.journey-west.12",
+          "stableKey": "q-12-b",
+          "sortOrder": 1,
+          "label": "短暂停留，把关键经验补全后从容进入。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.12.b",
+              "dimensionId": "socialEnergy",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.12.b",
+              "dimensionId": "exploration",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.12.b",
+              "dimensionId": "decisionWarmth",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.12.b",
+              "dimensionId": "structure",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.12.b",
+              "dimensionId": "risk",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.12.b",
+              "dimensionId": "dominance",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.12.b",
+              "dimensionId": "principle",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.12.b",
+              "dimensionId": "stress",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.12.b",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.12.b",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.12.c",
+          "questionId": "question.journey-west.12",
+          "stableKey": "q-12-c",
+          "sortOrder": 2,
+          "label": "边走边口述，由擅长记录的人完成整理。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.12.c",
+              "dimensionId": "socialEnergy",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.12.c",
+              "dimensionId": "exploration",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.12.c",
+              "dimensionId": "decisionWarmth",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.12.c",
+              "dimensionId": "structure",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.12.c",
+              "dimensionId": "risk",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.12.c",
+              "dimensionId": "dominance",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.12.c",
+              "dimensionId": "principle",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.12.c",
+              "dimensionId": "stress",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.12.c",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.12.c",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -18
+            }
+          ]
+        },
+        {
+          "id": "option.journey-west.12.d",
+          "questionId": "question.journey-west.12",
+          "stableKey": "q-12-d",
+          "sortOrder": 3,
+          "label": "一起回顾每个人的贡献，让抵达不只属于结果。",
+          "description": "",
+          "asset": null,
+          "weights": [
+            {
+              "optionId": "option.journey-west.12.d",
+              "dimensionId": "socialEnergy",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.12.d",
+              "dimensionId": "exploration",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.12.d",
+              "dimensionId": "decisionWarmth",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.12.d",
+              "dimensionId": "structure",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.12.d",
+              "dimensionId": "risk",
+              "weight": 6
+            },
+            {
+              "optionId": "option.journey-west.12.d",
+              "dimensionId": "dominance",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.12.d",
+              "dimensionId": "principle",
+              "weight": 18
+            },
+            {
+              "optionId": "option.journey-west.12.d",
+              "dimensionId": "stress",
+              "weight": -18
+            },
+            {
+              "optionId": "option.journey-west.12.d",
+              "dimensionId": "dimension.journey-west.vowFreedom",
+              "weight": -6
+            },
+            {
+              "optionId": "option.journey-west.12.d",
+              "dimensionId": "dimension.journey-west.mysticEarthly",
+              "weight": -6
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "character.journey-west.sun-wukong",
+      "worldId": "world.journey-west",
+      "testId": "test.journey-west.main",
+      "stableKey": "sun-wukong",
+      "name": "孙悟空",
+      "shortTitle": "以机敏与勇气破开僵局的同行者",
+      "summary": "你对虚假与束缚反应敏锐，遇到僵局时更愿意亲自验证并迅速破题。",
+      "keywords": ["机变", "行动", "辨伪", "不受拘束"],
+      "freeExplanation": "你倾向先看穿问题的真实结构，再用灵活而直接的办法夺回主动。 你的速度、创造性和保护同伴的决心，常能把绝路变成转机。 同时，判断太快时容易让队友来不及理解，说明意图会让力量更可持续。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 0,
+      "globalVector": {
+        "socialEnergy": 56.11,
+        "exploration": 67.88,
+        "decisionWarmth": 50.04,
+        "structure": 41.7,
+        "risk": 35.79,
+        "dominance": 47.77,
+        "principle": 56.11,
+        "stress": 67.88
+      },
+      "localVector": {
+        "vowFreedom": 50.04,
+        "mysticEarthly": 41.7
+      },
+      "resultTemplate": {
+        "id": "result.journey-west.sun-wukong.zh-cn",
+        "characterId": "character.journey-west.sun-wukong",
+        "locale": "zh-CN",
+        "headline": "孙悟空 · 以机敏与勇气破开僵局的同行者",
+        "tagline": "你对虚假与束缚反应敏锐，遇到僵局时更愿意亲自验证并迅速破题。",
+        "keywords": ["机变", "行动", "辨伪", "不受拘束"],
+        "whyLines": [
+          "你倾向先看穿问题的真实结构，再用灵活而直接的办法夺回主动。",
+          "你的速度、创造性和保护同伴的决心，常能把绝路变成转机。",
+          "判断太快时容易让队友来不及理解，说明意图会让力量更可持续。"
+        ],
+        "freeSummary": "你像取经路上敢闯也敢护的先锋，用变化应对变化。 你对虚假与束缚反应敏锐，遇到僵局时更愿意亲自验证并迅速破题。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "我的取经同行气质：看清真假，翻过眼前这一座山。"
+      }
+    },
+    {
+      "id": "character.journey-west.tang-sanzang",
+      "worldId": "world.journey-west",
+      "testId": "test.journey-west.main",
+      "stableKey": "tang-sanzang",
+      "name": "唐三藏",
+      "shortTitle": "以愿心校准漫长方向的同行者",
+      "summary": "你重视旅程为什么开始，也愿意让每一次选择不偏离核心承诺。",
+      "keywords": ["长期承诺", "原则", "温和", "意义感"],
+      "freeExplanation": "面对诱惑与捷径，你会回到共同愿心，评估它是否值得长期承担。 你的稳定信念能让团队在漫长路途中保持方向和人的尺度。 同时，原则如果缺少现场信息会显得迟钝，需要给经验和变化更多位置。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 1,
+      "globalVector": {
+        "socialEnergy": 43.83,
+        "exploration": 61.4,
+        "decisionWarmth": 34.97,
+        "structure": 51.63,
+        "risk": 41.67,
+        "dominance": 60.49,
+        "principle": 43.83,
+        "stress": 61.4
+      },
+      "localVector": {
+        "vowFreedom": 34.97,
+        "mysticEarthly": 51.63
+      },
+      "resultTemplate": {
+        "id": "result.journey-west.tang-sanzang.zh-cn",
+        "characterId": "character.journey-west.tang-sanzang",
+        "locale": "zh-CN",
+        "headline": "唐三藏 · 以愿心校准漫长方向的同行者",
+        "tagline": "你重视旅程为什么开始，也愿意让每一次选择不偏离核心承诺。",
+        "keywords": ["长期承诺", "原则", "温和", "意义感"],
+        "whyLines": [
+          "面对诱惑与捷径，你会回到共同愿心，评估它是否值得长期承担。",
+          "你的稳定信念能让团队在漫长路途中保持方向和人的尺度。",
+          "原则如果缺少现场信息会显得迟钝，需要给经验和变化更多位置。"
+        ],
+        "freeSummary": "你像以愿心领路的行者，让抵达不以失去初衷为代价。 你重视旅程为什么开始，也愿意让每一次选择不偏离核心承诺。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "我的西游答案：路再远，也要知道自己为何继续走。"
+      }
+    },
+    {
+      "id": "character.journey-west.zhu-bajie",
+      "worldId": "world.journey-west",
+      "testId": "test.journey-west.main",
+      "stableKey": "zhu-bajie",
+      "name": "猪八戒",
+      "shortTitle": "懂得烟火与恢复节奏的同行者",
+      "summary": "你知道远大目标也需要一顿饭、一段休息和可以说出口的真实需求。",
+      "keywords": ["生活感", "坦率", "适应", "气氛调节"],
+      "freeExplanation": "你会把过度紧绷拉回生活尺度，用幽默和务实找到继续前行的力气。 你的烟火气提醒团队照顾身体、资源和情绪，不把坚持变成消耗。 同时，即时舒适太诱人时，仍要主动把自己拉回已经答应的长期任务。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 2,
+      "globalVector": {
+        "socialEnergy": 67.04,
+        "exploration": 50.34,
+        "decisionWarmth": 61.57,
+        "structure": 40.64,
+        "risk": 48.5,
+        "dominance": 46.12,
+        "principle": 67.04,
+        "stress": 50.34
+      },
+      "localVector": {
+        "vowFreedom": 61.57,
+        "mysticEarthly": 40.64
+      },
+      "resultTemplate": {
+        "id": "result.journey-west.zhu-bajie.zh-cn",
+        "characterId": "character.journey-west.zhu-bajie",
+        "locale": "zh-CN",
+        "headline": "猪八戒 · 懂得烟火与恢复节奏的同行者",
+        "tagline": "你知道远大目标也需要一顿饭、一段休息和可以说出口的真实需求。",
+        "keywords": ["生活感", "坦率", "适应", "气氛调节"],
+        "whyLines": [
+          "你会把过度紧绷拉回生活尺度，用幽默和务实找到继续前行的力气。",
+          "你的烟火气提醒团队照顾身体、资源和情绪，不把坚持变成消耗。",
+          "即时舒适太诱人时，仍要主动把自己拉回已经答应的长期任务。"
+        ],
+        "freeSummary": "你像旅途中会抱怨也会出力的伙伴，让队伍始终像真实的人。 你知道远大目标也需要一顿饭、一段休息和可以说出口的真实需求。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "我的取经同行气质：先把日子过稳，才有力气走到远方。"
+      }
+    },
+    {
+      "id": "character.journey-west.sha-wujing",
+      "worldId": "world.journey-west",
+      "testId": "test.journey-west.main",
+      "stableKey": "sha-wujing",
+      "name": "沙悟净",
+      "shortTitle": "把承诺落实成每日可靠行动的同行者",
+      "summary": "你不依赖掌声，而是把分工、行囊和漫长路程一日一日稳稳接住。",
+      "keywords": ["可靠", "耐力", "协作", "低调担当"],
+      "freeExplanation": "团队混乱时，你先补上无人处理的实际工作，再让节奏恢复。 你的持续性与责任感，为更冒险、更理想的伙伴提供了可信底座。 同时，总是默默承担会让需求被忽略，适时说出负荷也是对团队负责。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 3,
+      "globalVector": {
+        "socialEnergy": 52.92,
+        "exploration": 53.26,
+        "decisionWarmth": 70.94,
+        "structure": 52.33,
+        "risk": 46.64,
+        "dominance": 34.31,
+        "principle": 52.92,
+        "stress": 53.26
+      },
+      "localVector": {
+        "vowFreedom": 70.94,
+        "mysticEarthly": 52.33
+      },
+      "resultTemplate": {
+        "id": "result.journey-west.sha-wujing.zh-cn",
+        "characterId": "character.journey-west.sha-wujing",
+        "locale": "zh-CN",
+        "headline": "沙悟净 · 把承诺落实成每日可靠行动的同行者",
+        "tagline": "你不依赖掌声，而是把分工、行囊和漫长路程一日一日稳稳接住。",
+        "keywords": ["可靠", "耐力", "协作", "低调担当"],
+        "whyLines": [
+          "团队混乱时，你先补上无人处理的实际工作，再让节奏恢复。",
+          "你的持续性与责任感，为更冒险、更理想的伙伴提供了可信底座。",
+          "总是默默承担会让需求被忽略，适时说出负荷也是对团队负责。"
+        ],
+        "freeSummary": "你像取经路上的稳固中轴，让每一次出发都有真实准备。 你不依赖掌声，而是把分工、行囊和漫长路程一日一日稳稳接住。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "我的西游答案：不必站在最前，也能让所有人走得更远。"
+      }
+    },
+    {
+      "id": "character.journey-west.white-dragon-horse",
+      "worldId": "world.journey-west",
+      "testId": "test.journey-west.main",
+      "stableKey": "white-dragon-horse",
+      "name": "白龙马",
+      "shortTitle": "在转换身份后仍保持方向的同行者",
+      "summary": "你能在环境和角色变化中重新找到价值，不被单一身份限定。",
+      "keywords": ["适应", "耐性", "沉静力量", "持续前进"],
+      "freeExplanation": "当计划改变，你少说空话，先调整姿态并承载眼前真正需要的部分。 你的适应力安静而坚韧，能够跨越长周期和多次身份转换。 同时，过度配合可能让自己的愿望消失，别忘了为未来保留主动选择。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 4,
+      "globalVector": {
+        "socialEnergy": 50.09,
+        "exploration": 42.07,
+        "decisionWarmth": 31.04,
+        "structure": 44.81,
+        "risk": 56.8,
+        "dominance": 63.85,
+        "principle": 50.09,
+        "stress": 42.07
+      },
+      "localVector": {
+        "vowFreedom": 31.04,
+        "mysticEarthly": 44.81
+      },
+      "resultTemplate": {
+        "id": "result.journey-west.white-dragon-horse.zh-cn",
+        "characterId": "character.journey-west.white-dragon-horse",
+        "locale": "zh-CN",
+        "headline": "白龙马 · 在转换身份后仍保持方向的同行者",
+        "tagline": "你能在环境和角色变化中重新找到价值，不被单一身份限定。",
+        "keywords": ["适应", "耐性", "沉静力量", "持续前进"],
+        "whyLines": [
+          "当计划改变，你少说空话，先调整姿态并承载眼前真正需要的部分。",
+          "你的适应力安静而坚韧，能够跨越长周期和多次身份转换。",
+          "过度配合可能让自己的愿望消失，别忘了为未来保留主动选择。"
+        ],
+        "freeSummary": "你像沉默而长行的承载者，在变化中始终记得目的地。 你能在环境和角色变化中重新找到价值，不被单一身份限定。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "我的取经同行气质：形态会变，前行的方向仍由自己记得。"
+      }
+    },
+    {
+      "id": "character.journey-west.guanyin",
+      "worldId": "world.journey-west",
+      "testId": "test.journey-west.main",
+      "stableKey": "guanyin",
+      "name": "观音",
+      "shortTitle": "在慈悲与方法之间搭桥的同行者",
+      "summary": "你愿意理解困境中的人，同时也重视援助能否让对方重新拥有力量。",
+      "keywords": ["共情", "洞察", "适时援手", "全局"],
+      "freeExplanation": "你通常先看见痛点与因果，再选择不过度替代、却能打开出口的帮助。 你能把温柔变成有边界的方法，让关怀不止停在情绪安慰。 同时，承担太多人的期待时，需要分清哪些课题必须由对方亲自完成。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 5,
+      "globalVector": {
+        "socialEnergy": 41.73,
+        "exploration": 37.53,
+        "decisionWarmth": 61.6,
+        "structure": 63.22,
+        "risk": 60.25,
+        "dominance": 43.36,
+        "principle": 41.73,
+        "stress": 37.53
+      },
+      "localVector": {
+        "vowFreedom": 61.6,
+        "mysticEarthly": 63.22
+      },
+      "resultTemplate": {
+        "id": "result.journey-west.guanyin.zh-cn",
+        "characterId": "character.journey-west.guanyin",
+        "locale": "zh-CN",
+        "headline": "观音 · 在慈悲与方法之间搭桥的同行者",
+        "tagline": "你愿意理解困境中的人，同时也重视援助能否让对方重新拥有力量。",
+        "keywords": ["共情", "洞察", "适时援手", "全局"],
+        "whyLines": [
+          "你通常先看见痛点与因果，再选择不过度替代、却能打开出口的帮助。",
+          "你能把温柔变成有边界的方法，让关怀不止停在情绪安慰。",
+          "承担太多人的期待时，需要分清哪些课题必须由对方亲自完成。"
+        ],
+        "freeSummary": "你像旅程外侧的守望者，在关键节点递来方向而非代走全程。 你愿意理解困境中的人，同时也重视援助能否让对方重新拥有力量。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "我的西游答案：真正的帮助，是让人重新有能力走自己的路。"
+      }
+    },
+    {
+      "id": "character.journey-west.nezha",
+      "worldId": "world.journey-west",
+      "testId": "test.journey-west.main",
+      "stableKey": "nezha",
+      "name": "哪吒",
+      "shortTitle": "用鲜明意志守住自我选择的同行者",
+      "summary": "你不愿被旧定义困住，关键时刻会以清晰立场保护自己认定的价值。",
+      "keywords": ["果断", "边界", "勇气", "自我更新"],
+      "freeExplanation": "面对不合理要求，你倾向直接划线，并用行动证明新的可能。 你的锐气能切开拖延和含混，让重要边界快速被看见。 同时，锋利表达可能遮住真实关心，给关系留一条回来的路会更强大。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 6,
+      "globalVector": {
+        "socialEnergy": 64.28,
+        "exploration": 50.01,
+        "decisionWarmth": 41.7,
+        "structure": 30.84,
+        "risk": 49.78,
+        "dominance": 53.42,
+        "principle": 64.28,
+        "stress": 50.01
+      },
+      "localVector": {
+        "vowFreedom": 41.7,
+        "mysticEarthly": 30.84
+      },
+      "resultTemplate": {
+        "id": "result.journey-west.nezha.zh-cn",
+        "characterId": "character.journey-west.nezha",
+        "locale": "zh-CN",
+        "headline": "哪吒 · 用鲜明意志守住自我选择的同行者",
+        "tagline": "你不愿被旧定义困住，关键时刻会以清晰立场保护自己认定的价值。",
+        "keywords": ["果断", "边界", "勇气", "自我更新"],
+        "whyLines": [
+          "面对不合理要求，你倾向直接划线，并用行动证明新的可能。",
+          "你的锐气能切开拖延和含混，让重要边界快速被看见。",
+          "锋利表达可能遮住真实关心，给关系留一条回来的路会更强大。"
+        ],
+        "freeSummary": "你像带着火与新生意志的少年同行者，敢于重新定义自己。 你不愿被旧定义困住，关键时刻会以清晰立场保护自己认定的价值。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "我的取经同行气质：旧标签不能决定我下一步如何选择。"
+      }
+    },
+    {
+      "id": "character.journey-west.erlang-shen",
+      "worldId": "world.journey-west",
+      "testId": "test.journey-west.main",
+      "stableKey": "erlang-shen",
+      "name": "二郎神",
+      "shortTitle": "以精准判断守住秩序的同行者",
+      "summary": "你善于识别伪装和漏洞，也愿意为维护清晰秩序承担难度。",
+      "keywords": ["专注", "识别", "执行", "规则感"],
+      "freeExplanation": "复杂事件出现时，你会拆解证据、锁定关键点，再采取克制而有效的行动。 你的观察与执行结合得很好，适合处理高风险、低容错的关口。 同时，标准很高时容易显得不近人情，需要给真实处境保留解释空间。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 7,
+      "globalVector": {
+        "socialEnergy": 56.66,
+        "exploration": 32.06,
+        "decisionWarmth": 50.53,
+        "structure": 46.78,
+        "risk": 64.47,
+        "dominance": 52.9,
+        "principle": 56.66,
+        "stress": 32.06
+      },
+      "localVector": {
+        "vowFreedom": 50.53,
+        "mysticEarthly": 46.78
+      },
+      "resultTemplate": {
+        "id": "result.journey-west.erlang-shen.zh-cn",
+        "characterId": "character.journey-west.erlang-shen",
+        "locale": "zh-CN",
+        "headline": "二郎神 · 以精准判断守住秩序的同行者",
+        "tagline": "你善于识别伪装和漏洞，也愿意为维护清晰秩序承担难度。",
+        "keywords": ["专注", "识别", "执行", "规则感"],
+        "whyLines": [
+          "复杂事件出现时，你会拆解证据、锁定关键点，再采取克制而有效的行动。",
+          "你的观察与执行结合得很好，适合处理高风险、低容错的关口。",
+          "标准很高时容易显得不近人情，需要给真实处境保留解释空间。"
+        ],
+        "freeSummary": "你像守在关隘的明察者，让规则不被混乱轻易挪动。 你善于识别伪装和漏洞，也愿意为维护清晰秩序承担难度。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "我的西游答案：先辨清真相，再让行动落在准确的位置。"
+      }
+    },
+    {
+      "id": "character.journey-west.iron-fan-princess",
+      "worldId": "world.journey-west",
+      "testId": "test.journey-west.main",
+      "stableKey": "iron-fan-princess",
+      "name": "铁扇公主",
+      "shortTitle": "重视边界与交换公平的同行者",
+      "summary": "你不会轻易交出重要资源，也希望合作建立在尊重历史与边界之上。",
+      "keywords": ["自主", "谈判", "情感深度", "现实判断"],
+      "freeExplanation": "面对请求，你先判断关系、代价和对方是否真正看见你的处境。 你能为自己和所珍视的人守住筹码，避免善意被当成理所当然。 同时，旧有不满如果长期掌舵，会让新的诚意难以进入，需要给变化一次验证。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 8,
+      "globalVector": {
+        "socialEnergy": 38.06,
+        "exploration": 60.39,
+        "decisionWarmth": 56.99,
+        "structure": 64.24,
+        "risk": 41.82,
+        "dominance": 45.3,
+        "principle": 38.06,
+        "stress": 60.39
+      },
+      "localVector": {
+        "vowFreedom": 56.99,
+        "mysticEarthly": 64.24
+      },
+      "resultTemplate": {
+        "id": "result.journey-west.iron-fan-princess.zh-cn",
+        "characterId": "character.journey-west.iron-fan-princess",
+        "locale": "zh-CN",
+        "headline": "铁扇公主 · 重视边界与交换公平的同行者",
+        "tagline": "你不会轻易交出重要资源，也希望合作建立在尊重历史与边界之上。",
+        "keywords": ["自主", "谈判", "情感深度", "现实判断"],
+        "whyLines": [
+          "面对请求，你先判断关系、代价和对方是否真正看见你的处境。",
+          "你能为自己和所珍视的人守住筹码，避免善意被当成理所当然。",
+          "旧有不满如果长期掌舵，会让新的诚意难以进入，需要给变化一次验证。"
+        ],
+        "freeSummary": "你像持扇守境的主人，既有风雷，也有不容忽视的情感秩序。 你不会轻易交出重要资源，也希望合作建立在尊重历史与边界之上。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "我的取经同行气质：愿意合作，但尊重与边界必须先到场。"
+      }
+    },
+    {
+      "id": "character.journey-west.zhenyuan-daxian",
+      "worldId": "world.journey-west",
+      "testId": "test.journey-west.main",
+      "stableKey": "zhenyuan-daxian",
+      "name": "镇元子",
+      "shortTitle": "以长线尺度经营资源的同行者",
+      "summary": "你习惯从更长周期看待资源、关系与承诺，不被眼前得失轻易催促。",
+      "keywords": ["从容", "长期资源", "待客之道", "分寸"],
+      "freeExplanation": "你会先守好根基，再依据礼数、信用和未来影响决定开放程度。 你的长线判断让稀缺资源不被冲动耗尽，也能维持稳定合作。 同时，过于从容可能让急迫需求得不到及时回应，需要为例外保留机制。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 9,
+      "globalVector": {
+        "socialEnergy": 55.58,
+        "exploration": 52.04,
+        "decisionWarmth": 49.73,
+        "structure": 55.18,
+        "risk": 47.03,
+        "dominance": 61.03,
+        "principle": 55.58,
+        "stress": 52.04
+      },
+      "localVector": {
+        "vowFreedom": 49.73,
+        "mysticEarthly": 55.18
+      },
+      "resultTemplate": {
+        "id": "result.journey-west.zhenyuan-daxian.zh-cn",
+        "characterId": "character.journey-west.zhenyuan-daxian",
+        "locale": "zh-CN",
+        "headline": "镇元子 · 以长线尺度经营资源的同行者",
+        "tagline": "你习惯从更长周期看待资源、关系与承诺，不被眼前得失轻易催促。",
+        "keywords": ["从容", "长期资源", "待客之道", "分寸"],
+        "whyLines": [
+          "你会先守好根基，再依据礼数、信用和未来影响决定开放程度。",
+          "你的长线判断让稀缺资源不被冲动耗尽，也能维持稳定合作。",
+          "过于从容可能让急迫需求得不到及时回应，需要为例外保留机制。"
+        ],
+        "freeSummary": "你像守护古树与清静之地的主人，以时间检验来往。 你习惯从更长周期看待资源、关系与承诺，不被眼前得失轻易催促。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "我的西游答案：珍贵之物值得分享，也值得被有分寸地守护。"
+      }
+    },
+    {
+      "id": "character.journey-west.red-boy",
+      "worldId": "world.journey-west",
+      "testId": "test.journey-west.main",
+      "stableKey": "red-boy",
+      "name": "红孩儿",
+      "shortTitle": "把高能量投向试炼与成长的同行者",
+      "summary": "你拥有强烈行动欲和证明自己的冲劲，不喜欢在旁边等待别人决定。",
+      "keywords": ["热烈", "创造性挑战", "好胜", "成长潜力"],
+      "freeExplanation": "遇到挑战时，你会迅速投入，用新招数和高能量测试局面的边界。 你的火力能打破沉闷，促使团队正视被拖延的问题。 同时，证明自己不是唯一目标，学会收势和听取反馈会让能力真正成熟。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 10,
+      "globalVector": {
+        "socialEnergy": 44.19,
+        "exploration": 48.15,
+        "decisionWarmth": 51.29,
+        "structure": 44.49,
+        "risk": 52.25,
+        "dominance": 37.39,
+        "principle": 44.19,
+        "stress": 48.15
+      },
+      "localVector": {
+        "vowFreedom": 51.29,
+        "mysticEarthly": 44.49
+      },
+      "resultTemplate": {
+        "id": "result.journey-west.red-boy.zh-cn",
+        "characterId": "character.journey-west.red-boy",
+        "locale": "zh-CN",
+        "headline": "红孩儿 · 把高能量投向试炼与成长的同行者",
+        "tagline": "你拥有强烈行动欲和证明自己的冲劲，不喜欢在旁边等待别人决定。",
+        "keywords": ["热烈", "创造性挑战", "好胜", "成长潜力"],
+        "whyLines": [
+          "遇到挑战时，你会迅速投入，用新招数和高能量测试局面的边界。",
+          "你的火力能打破沉闷，促使团队正视被拖延的问题。",
+          "证明自己不是唯一目标，学会收势和听取反馈会让能力真正成熟。"
+        ],
+        "freeSummary": "你像旅途中未经驯平的火，既制造考验，也蕴含转化空间。 你拥有强烈行动欲和证明自己的冲劲，不喜欢在旁边等待别人决定。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "我的取经同行气质：热烈不是终点，把火用对地方才是成长。"
+      }
+    },
+    {
+      "id": "character.journey-west.bodhi-patriarch",
+      "worldId": "world.journey-west",
+      "testId": "test.journey-west.main",
+      "stableKey": "bodhi-patriarch",
+      "name": "菩提祖师",
+      "shortTitle": "启发方法却不替人作答的同行者",
+      "summary": "你擅长指出关键方法，同时让学习者自己承担练习与选择。",
+      "keywords": ["启发", "独立思考", "方法意识", "收放"],
+      "freeExplanation": "你不急着展示答案，而会用问题、边界和适时提醒推动真正理解。 你能帮助别人形成可迁移的能力，而不是依赖一次性的指令。 同时，保持距离如果过头会显得难以接近，也需要让关心被明确感受到。 这是一种基于本次选择的趣味映射，不是心理诊断。",
+      "portraitAsset": null,
+      "shareAsset": null,
+      "status": "draft",
+      "sortOrder": 11,
+      "globalVector": {
+        "socialEnergy": 34.47,
+        "exploration": 43.36,
+        "decisionWarmth": 42,
+        "structure": 62.08,
+        "risk": 56.05,
+        "dominance": 54.54,
+        "principle": 34.47,
+        "stress": 43.36
+      },
+      "localVector": {
+        "vowFreedom": 42,
+        "mysticEarthly": 62.08
+      },
+      "resultTemplate": {
+        "id": "result.journey-west.bodhi-patriarch.zh-cn",
+        "characterId": "character.journey-west.bodhi-patriarch",
+        "locale": "zh-CN",
+        "headline": "菩提祖师 · 启发方法却不替人作答的同行者",
+        "tagline": "你擅长指出关键方法，同时让学习者自己承担练习与选择。",
+        "keywords": ["启发", "独立思考", "方法意识", "收放"],
+        "whyLines": [
+          "你不急着展示答案，而会用问题、边界和适时提醒推动真正理解。",
+          "你能帮助别人形成可迁移的能力，而不是依赖一次性的指令。",
+          "保持距离如果过头会显得难以接近，也需要让关心被明确感受到。"
+        ],
+        "freeSummary": "你像旅程起点的授业者，给出筋斗云，也提醒人记住为何出发。 你擅长指出关键方法，同时让学习者自己承担练习与选择。",
+        "deepReportPreview": "深度报告功能尚未启用。当前可见内容仅用于展示未来可能包含的维度回顾、选择路径与角色张力，不构成科学或专业心理评估。",
+        "shareLine": "我的西游答案：最好的指引，不是替你走，而是让你学会辨路。"
+      }
+    }
+  ],
+  "commercial": {
+    "freeResultEnabled": true,
+    "deepReportEnabled": false,
+    "displayPrice": 0,
+    "currency": "CNY",
+    "paywallTitle": "深度报告尚未启用",
+    "paywallDescription": "当前仅展示免费趣味结果；没有真实订单、支付或会员权益。"
+  },
+  "assets": [],
+  "contentHash": "sha256:39d4e2f75309f87ae85d4fdf9d75356f2d2631b9400e8e9aeeec0e7c42fc8e8c"
+}

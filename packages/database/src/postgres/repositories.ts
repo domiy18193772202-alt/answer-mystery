@@ -24,6 +24,7 @@ import {
 import {
   anonymousIdentities,
   answers,
+  attemptPublicationBindings,
   authIdentities,
   authSessionCredentials,
   gate3cSchema,
@@ -125,6 +126,12 @@ export function throwPostgresPersistenceError(error: unknown): never {
     );
   }
   if (code === '23514' || code === '55000') {
+    if (constraint.includes('attempt_publication_bindings_current_guard')) {
+      throw new CloudIdentityContractError(
+        'PUBLICATION_NOT_CURRENT',
+        'The publication is no longer current for a new Attempt',
+      );
+    }
     if (constraint.includes('owner_xor')) {
       throw new CloudIdentityContractError(
         'ATTEMPT_OWNER_XOR',
@@ -686,6 +693,31 @@ export function createPostgresCloudIdentityRepositories(
             );
           }
           return testAttemptFromRow(row);
+        });
+      },
+    },
+
+    attemptPublicationBindings: {
+      async create(input) {
+        return databaseOperation(async () => {
+          const [row] = await database
+            .insert(attemptPublicationBindings)
+            .values({ ...input, createdAt: toDate(input.createdAt) })
+            .returning();
+          return {
+            ...row,
+            createdAt: row.createdAt.toISOString(),
+          };
+        });
+      },
+
+      async findByAttemptId(attemptId) {
+        return databaseOperation(async () => {
+          const [row] = await database
+            .select()
+            .from(attemptPublicationBindings)
+            .where(eq(attemptPublicationBindings.attemptId, attemptId));
+          return row ? { ...row, createdAt: row.createdAt.toISOString() } : undefined;
         });
       },
     },

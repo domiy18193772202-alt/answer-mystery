@@ -12,6 +12,7 @@ const expectedTables = [
   'identity_claims',
   'identity_claim_requests',
   'test_attempts',
+  'attempt_publication_bindings',
   'answers',
   'result_snapshots',
   'studio_admin_users',
@@ -32,6 +33,7 @@ const expectedTables = [
   'studio_result_templates',
   'studio_commercial_configs',
   'studio_canonical_imports',
+  'studio_content_pack_imports',
   'published_test_versions',
   'published_model_versions',
   'published_result_template_versions',
@@ -63,6 +65,9 @@ const expectedTriggers = [
   'studio_characters_world_immutable',
   'studio_test_characters_world_guard',
   'studio_local_character_vectors_scope_guard',
+  'attempt_publication_bindings_current_guard',
+  'attempt_publication_bindings_immutable',
+  'studio_content_pack_imports_immutable',
 ];
 
 try {

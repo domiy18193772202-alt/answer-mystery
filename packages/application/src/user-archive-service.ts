@@ -77,14 +77,22 @@ export function createUserArchiveService(unitOfWork: CloudIdentityUnitOfWork): U
         const items: UserAttemptHistoryItemDto[] = attempts.map((attempt) => {
           const snapshot = snapshots.get(attempt.id);
           if (!snapshot) archiveFailure('ARCHIVE_INVARIANT_FAILURE');
+          const content = snapshot.resultContentSnapshot;
           return {
             attemptId: attempt.id,
             worldId: attempt.worldId,
             worldName:
-              attempt.worldId === FORMAL_THREE_KINGDOMS_CONTENT.versions.worldId
+              content.worldName ??
+              (attempt.worldId === FORMAL_THREE_KINGDOMS_CONTENT.versions.worldId
                 ? FORMAL_THREE_KINGDOMS_CONTENT.world.displayName
-                : attempt.worldId,
+                : attempt.worldId),
             testId: attempt.testId,
+            ...(content.worldSlug ? { worldSlug: content.worldSlug } : {}),
+            ...(content.testSlug ? { testSlug: content.testSlug } : {}),
+            ...(content.testName ? { testName: content.testName } : {}),
+            ...(content.publicationVersion
+              ? { publicationVersion: content.publicationVersion }
+              : {}),
             testVersion: attempt.testVersion,
             completedAt: attempt.completedAt,
             finalCharacterId: snapshot.finalCharacterId,
@@ -121,6 +129,7 @@ export function createUserArchiveService(unitOfWork: CloudIdentityUnitOfWork): U
           displayName: string;
           worldId: string;
           worldName: string;
+          worldSlug?: string;
           highestMatchScore: number;
           firstAcquiredAt: string;
           acquiredCount: number;
@@ -135,6 +144,7 @@ export function createUserArchiveService(unitOfWork: CloudIdentityUnitOfWork): U
             displayName: attempt.displayName,
             worldId: attempt.worldId,
             worldName: attempt.worldName,
+            ...(attempt.worldSlug ? { worldSlug: attempt.worldSlug } : {}),
             highestMatchScore: attempt.matchScore,
             firstAcquiredAt: attempt.completedAt,
             acquiredCount: 1,

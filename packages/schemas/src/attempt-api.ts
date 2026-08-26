@@ -45,12 +45,22 @@ export interface AttemptResultDto {
   readonly fourKeywords: readonly [string, string, string, string];
   readonly oneLineResult: string;
   readonly threeReasons: readonly [string, string, string];
+  readonly characterTitle?: string;
+  readonly shareLine?: string;
+  readonly portraitAsset?: string | null;
 }
 
 export interface AttemptRecordDto {
   readonly attemptId: string;
   readonly testId: string;
   readonly testVersion: string;
+  readonly worldId?: string;
+  readonly worldSlug?: string;
+  readonly worldName?: string;
+  readonly testSlug?: string;
+  readonly testName?: string;
+  readonly publicationVersion?: number;
+  readonly questionCount?: number;
   readonly status: 'in_progress' | 'completed';
   readonly currentQuestionIndex: number;
   readonly answers: readonly AttemptAnswerDto[];
@@ -85,6 +95,20 @@ function parseResult(input: unknown, path: string): AttemptResultDto {
       3,
       `${path}.threeReasons`,
     ) as AttemptResultDto['threeReasons'],
+    ...(value.characterTitle === undefined
+      ? {}
+      : { characterTitle: text(value.characterTitle, `${path}.characterTitle`) }),
+    ...(value.shareLine === undefined
+      ? {}
+      : { shareLine: text(value.shareLine, `${path}.shareLine`) }),
+    ...(value.portraitAsset === undefined
+      ? {}
+      : {
+          portraitAsset:
+            value.portraitAsset === null
+              ? null
+              : text(value.portraitAsset, `${path}.portraitAsset`),
+        }),
   };
 }
 
@@ -120,10 +144,50 @@ function parseAttemptRecord(input: unknown): AttemptRecordDto {
   if ((status === 'completed') !== (result !== null)) {
     fail('AttemptRecordDto.result', 'must match attempt completion status');
   }
+  const boundedInteger = (input: unknown, path: string, minimum: number): number => {
+    if (
+      typeof input !== 'number' ||
+      !Number.isInteger(input) ||
+      input < minimum ||
+      input > 1_000_000
+    ) {
+      fail(path, `must be an integer between ${minimum} and 1000000`);
+    }
+    return input;
+  };
   return {
     attemptId: text(value.attemptId, 'AttemptRecordDto.attemptId'),
     testId: text(value.testId, 'AttemptRecordDto.testId'),
     testVersion: text(value.testVersion, 'AttemptRecordDto.testVersion'),
+    ...(value.worldId === undefined
+      ? {}
+      : { worldId: text(value.worldId, 'AttemptRecordDto.worldId') }),
+    ...(value.worldSlug === undefined
+      ? {}
+      : { worldSlug: text(value.worldSlug, 'AttemptRecordDto.worldSlug') }),
+    ...(value.worldName === undefined
+      ? {}
+      : { worldName: text(value.worldName, 'AttemptRecordDto.worldName') }),
+    ...(value.testSlug === undefined
+      ? {}
+      : { testSlug: text(value.testSlug, 'AttemptRecordDto.testSlug') }),
+    ...(value.testName === undefined
+      ? {}
+      : { testName: text(value.testName, 'AttemptRecordDto.testName') }),
+    ...(value.publicationVersion === undefined
+      ? {}
+      : {
+          publicationVersion: boundedInteger(
+            value.publicationVersion,
+            'AttemptRecordDto.publicationVersion',
+            1,
+          ),
+        }),
+    ...(value.questionCount === undefined
+      ? {}
+      : {
+          questionCount: boundedInteger(value.questionCount, 'AttemptRecordDto.questionCount', 1),
+        }),
     status,
     currentQuestionIndex: value.currentQuestionIndex,
     answers,

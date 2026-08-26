@@ -1,5 +1,6 @@
 import 'server-only';
 import {
+  ContentPackService,
   PublishedContentService,
   StudioAuthService,
   StudioAuthoringService,
@@ -33,6 +34,7 @@ function createRuntime() {
       mockAdminEnabled: config.mockAdminEnabled,
     }),
     authoring: new StudioAuthoringService({ persistence }),
+    contentPacks: new ContentPackService({ persistence }),
     importer: new ThreeKingdomsCanonicalImporter({ persistence }),
     publication: new StudioPublicationService({ persistence }),
     simulation: new StudioSimulationService(persistence),

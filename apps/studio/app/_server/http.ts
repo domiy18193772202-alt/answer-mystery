@@ -1,12 +1,14 @@
 import 'server-only';
 import { StudioApplicationError } from '@answer-mystery/application';
 import { StudioRepositoryError } from '@answer-mystery/domain/studio-authoring';
-import { ZodError, type ZodType } from 'zod';
+import type { ZodType } from 'zod';
 import { isApplicationJsonContentType } from './content-type';
 import { getStudioRuntime } from './runtime';
 
 export const STUDIO_SESSION_COOKIE = 'answer_mystery_studio_session';
-const MAX_BODY_BYTES = 128 * 1024;
+// A complete 12Q / 48O / 12C Content Pack is about 130 KiB before the command envelope.
+// Keep a finite boundary while allowing one production-grade pack per transaction.
+const MAX_BODY_BYTES = 512 * 1024;
 
 export function privateJson(value: unknown, init?: ResponseInit): Response {
   const headers = new Headers(init?.headers);
@@ -52,8 +54,107 @@ export async function parseStrictJson<T>(request: Request, schema: ZodType<T>): 
   return schema.parse(parsed);
 }
 
+/**
+ * Next.js dev-mode webpack compiles each page/route bundle with its own
+ * instantiation of shared workspace packages (@answer-mystery/*, and even zod
+ * vendor chunks), so a thrown error may be a different class identity than
+ * the one imported by this bundle. Every cross-bundle fallback below requires
+ * a credible shape — Error-like object + exact stable name + a `code` from
+ * the legitimate code set for that class (or a real Zod `issues` array) —
+ * never a bare `name` match alone. Unknown/plain objects stay fail-safe 500.
+ */
+const STUDIO_APPLICATION_ERROR_CODES: ReadonlySet<string> = new Set([
+  'AUTH_REQUIRED',
+  'PERMISSION_DENIED',
+  'EDIT_CONFLICT',
+  'IDEMPOTENCY_CONFLICT',
+  'NOT_FOUND',
+  'VALIDATION_FAILED',
+  'INVALID_ORIGIN',
+  'PERSISTENCE_UNAVAILABLE',
+]);
+
+const STUDIO_REPOSITORY_ERROR_CODES: ReadonlySet<string> = new Set([
+  'CONFLICT',
+  'NOT_FOUND',
+  'UNAVAILABLE',
+]);
+
+interface CrossBundleErrorLike {
+  readonly name: string;
+  readonly message: string;
+  readonly code?: unknown;
+  readonly details?: unknown;
+}
+
+/** A credible cross-bundle shape is still a real Error with string name/message. */
+function isErrorLike(error: unknown): error is CrossBundleErrorLike {
+  return (
+    error instanceof Error &&
+    typeof (error as { readonly name?: unknown }).name === 'string' &&
+    typeof (error as { readonly message?: unknown }).message === 'string'
+  );
+}
+
+function isCrossBundleErrorWithCode(
+  error: unknown,
+  stableName: string,
+  validCodes: ReadonlySet<string>,
+): error is CrossBundleErrorLike & { readonly code: string } {
+  if (!isErrorLike(error) || error.name !== stableName) return false;
+  const code = error.code;
+  return typeof code === 'string' && validCodes.has(code);
+}
+
+interface ZodIssueLike {
+  readonly code: string;
+  readonly message: string;
+  readonly path: readonly (string | number)[];
+}
+
+function isZodIssueLike(issue: unknown): issue is ZodIssueLike {
+  return (
+    typeof issue === 'object' &&
+    issue !== null &&
+    typeof (issue as { readonly code?: unknown }).code === 'string' &&
+    typeof (issue as { readonly message?: unknown }).message === 'string' &&
+    Array.isArray((issue as { readonly path?: unknown }).path) &&
+    (issue as { readonly path: readonly unknown[] }).path.every(
+      (segment) => typeof segment === 'string' || typeof segment === 'number',
+    )
+  );
+}
+
+/** A credible ZodError has Error identity, exact name, and usable issue records. */
+function isZodErrorShape(error: unknown): error is Error & { readonly issues: ZodIssueLike[] } {
+  if (
+    typeof error !== 'object' ||
+    error === null ||
+    Object.getPrototypeOf(error) === Object.prototype ||
+    Object.getPrototypeOf(error) === null ||
+    (error as { readonly name?: unknown }).name !== 'ZodError' ||
+    typeof (error as { readonly message?: unknown }).message !== 'string'
+  ) {
+    return false;
+  }
+  const issues = (error as { readonly issues?: unknown }).issues;
+  return Array.isArray(issues) && issues.length > 0 && issues.every(isZodIssueLike);
+}
+
+function isStudioApplicationError(error: unknown): error is StudioApplicationError {
+  return isCrossBundleErrorWithCode(
+    error,
+    'StudioApplicationError',
+    STUDIO_APPLICATION_ERROR_CODES,
+  );
+}
+
+function isStudioRepositoryError(error: unknown): error is StudioRepositoryError {
+  return isCrossBundleErrorWithCode(error, 'StudioRepositoryError', STUDIO_REPOSITORY_ERROR_CODES);
+}
+
 export function safeRouteError(error: unknown): Response {
-  if (error instanceof ZodError) {
+  if (isZodErrorShape(error)) {
     return privateJson(
       {
         ok: false,
@@ -64,25 +165,26 @@ export function safeRouteError(error: unknown): Response {
       { status: 400 },
     );
   }
-  if (error instanceof StudioApplicationError) {
+  if (isStudioApplicationError(error)) {
+    const appError = error as StudioApplicationError;
     const status =
-      error.code === 'AUTH_REQUIRED'
+      appError.code === 'AUTH_REQUIRED'
         ? 401
-        : error.code === 'PERMISSION_DENIED' || error.code === 'INVALID_ORIGIN'
+        : appError.code === 'PERMISSION_DENIED' || appError.code === 'INVALID_ORIGIN'
           ? 403
-          : error.code === 'NOT_FOUND'
+          : appError.code === 'NOT_FOUND'
             ? 404
-            : error.code === 'EDIT_CONFLICT' || error.code === 'IDEMPOTENCY_CONFLICT'
+            : appError.code === 'EDIT_CONFLICT' || appError.code === 'IDEMPOTENCY_CONFLICT'
               ? 409
-              : error.code === 'VALIDATION_FAILED'
+              : appError.code === 'VALIDATION_FAILED'
                 ? 422
                 : 503;
     return privateJson(
-      { ok: false, code: error.code, message: error.message, details: error.details },
+      { ok: false, code: appError.code, message: appError.message, details: appError.details },
       { status },
     );
   }
-  if (error instanceof StudioRepositoryError) {
+  if (isStudioRepositoryError(error)) {
     return privateJson(
       { ok: false, code: 'PERSISTENCE_UNAVAILABLE', message: 'Studio 数据服务暂时不可用。' },
       { status: 503 },

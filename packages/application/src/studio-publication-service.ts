@@ -351,6 +351,7 @@ export class StudioPublicationService {
     input: { testId: string; expectedRevision: number; reason: string },
   ): Promise<void> {
     await this.dependencies.persistence.unitOfWork.run(async (repositories) => {
+      await repositories.lockPublicationSequence(input.testId);
       const locked = await repositories.lockTest(input.testId);
       if (!locked) throw new StudioApplicationError('NOT_FOUND', '找不到这个测试。');
       if (locked.revision !== input.expectedRevision) {

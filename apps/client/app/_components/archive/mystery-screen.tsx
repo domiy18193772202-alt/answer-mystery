@@ -3,7 +3,7 @@
 import { useUserAttemptHistory } from '../../_lib/use-user-archive';
 import { Eyebrow, PrimaryCTA, SecondaryCTA, TraitRow } from '../shared/client-ui';
 import { Topbar } from '../navigation/client-chrome';
-import { resultVisualFor } from '../client-contract';
+import { archivedResultVisual } from '../../_lib/published-client';
 
 function formatDate(value: string): string {
   return new Intl.DateTimeFormat('zh-CN', {
@@ -26,7 +26,14 @@ export function MysteryScreen({
 }) {
   const archive = useUserAttemptHistory();
   const latest = archive.data?.attempts[0] ?? null;
-  const latestVisual = latest ? resultVisualFor(latest.finalCharacterId, latest.displayName) : null;
+  const latestVisual = latest
+    ? archivedResultVisual(
+        latest.finalCharacterId,
+        latest.displayName,
+        latest.worldSlug ?? latest.worldId,
+        latest.worldName,
+      )
+    : null;
 
   return (
     <div className="page-frame mystery-page">

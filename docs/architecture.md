@@ -195,3 +195,14 @@ Gate 4 implements the content and publication portion of the planned architectur
 - `apps/client/app/api/public/tests/[slug]` reads only immutable published tuples. Current pointer lookups are `no-store`; explicit `?version=N` lookups are durably immutable-cacheable. The existing Gate 3 runtime remains active until full content and scoring parity is proven.
 
 The detailed authority relationship and migration rule are recorded in `docs/gate-4-content-authority.md`.
+
+## Gate 5 multi-world runtime addendum
+
+Gate 5 generalizes the runtime from the single Three Kingdoms test to arbitrary published worlds, without introducing any per-world scoring engine.
+
+- The Personality Engine model is derived solely from the published `ModelVersion`; there is no second Studio scorer and no per-world scorer.
+- `AttemptPublicationBinding` pins `TestVersion` + `ModelVersion` + `ResultTemplateVersion` at start. Completion authority is the attempt binding, never the current pointer. A V1 attempt stays V1 after V2 publishes; offline blocks new starts while existing pinned attempts finish and historical versions stay readable.
+- The Client resolves worlds from the published catalog (`/api/public/catalog`, `no-store`) and runs any world through the generic runner. Legacy Gate 3C Three Kingdoms attempts keep the canonical seven-field ResultContentSnapshot contract.
+- Content Packs are a deterministic transport format (validate / dry run / import / re-import / conflict / export) over the normalized Studio Draft graph; import never auto-publishes and no runtime/audit timestamp leaks into the hash.
+- Six worlds are published: Three Kingdoms, Shanhai Jing, Journey to the West, Jianghu, Afterlight (末日), and Greek Myth — 72 questions / 288 options / 72 characters in total.
+- Detailed records: `docs/gate-5-multi-world-runtime.md`, `docs/content-pack-format.md`, `docs/content-authoring-guidelines.md`, `docs/runtime-version-pinning.md`.

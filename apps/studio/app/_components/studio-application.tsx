@@ -21,6 +21,7 @@ import {
 import { StudioLiveProvider, useStudioLive } from './studio-live-context';
 import { StudioShell } from './studio-shell';
 import { TestEditorView } from './test-editor-live';
+import { ContentPackView, PortfolioView } from './studio-portfolio-views';
 
 export function StudioApplication() {
   return (
@@ -91,6 +92,8 @@ function StudioApplicationState() {
 function RouteView({ pathname }: { readonly pathname: string }) {
   const parts = pathname.split('/').filter(Boolean);
   if (pathname === '/') return <OverviewView />;
+  if (pathname === '/portfolio') return <PortfolioView />;
+  if (pathname === '/content-packs') return <ContentPackView />;
   if (pathname === '/worlds') return <WorldsView />;
   if (pathname === '/tests') return <TestsView />;
   if (parts[0] === 'tests' && parts[1])

@@ -63,7 +63,11 @@ export interface UserAttemptHistoryItemDto {
   readonly attemptId: string;
   readonly worldId: string;
   readonly worldName: string;
+  readonly worldSlug?: string;
   readonly testId: string;
+  readonly testSlug?: string;
+  readonly testName?: string;
+  readonly publicationVersion?: number;
   readonly testVersion: string;
   readonly completedAt: string;
   readonly finalCharacterId: string;
@@ -84,6 +88,7 @@ export interface UserCollectionEntryDto {
   readonly displayName: string;
   readonly worldId: string;
   readonly worldName: string;
+  readonly worldSlug?: string;
   readonly highestMatchScore: number;
   readonly firstAcquiredAt: string;
   readonly acquiredCount: number;
@@ -100,7 +105,22 @@ function parseAttempt(input: unknown, path: string): UserAttemptHistoryItemDto {
     attemptId: text(value.attemptId, `${path}.attemptId`, 256),
     worldId: text(value.worldId, `${path}.worldId`, 256),
     worldName: text(value.worldName, `${path}.worldName`),
+    ...(value.worldSlug === undefined
+      ? {}
+      : { worldSlug: text(value.worldSlug, `${path}.worldSlug`, 256) }),
     testId: text(value.testId, `${path}.testId`, 256),
+    ...(value.testSlug === undefined
+      ? {}
+      : { testSlug: text(value.testSlug, `${path}.testSlug`, 256) }),
+    ...(value.testName === undefined ? {} : { testName: text(value.testName, `${path}.testName`) }),
+    ...(value.publicationVersion === undefined
+      ? {}
+      : {
+          publicationVersion: nonNegativeInteger(
+            value.publicationVersion,
+            `${path}.publicationVersion`,
+          ),
+        }),
     testVersion: text(value.testVersion, `${path}.testVersion`, 256),
     completedAt: instant(value.completedAt, `${path}.completedAt`),
     finalCharacterId: text(value.finalCharacterId, `${path}.finalCharacterId`, 256),
@@ -135,6 +155,9 @@ function parseCollectionEntry(input: unknown, path: string): UserCollectionEntry
     displayName: text(value.displayName, `${path}.displayName`),
     worldId: text(value.worldId, `${path}.worldId`, 256),
     worldName: text(value.worldName, `${path}.worldName`),
+    ...(value.worldSlug === undefined
+      ? {}
+      : { worldSlug: text(value.worldSlug, `${path}.worldSlug`, 256) }),
     highestMatchScore: matchScore(value.highestMatchScore, `${path}.highestMatchScore`),
     firstAcquiredAt: instant(value.firstAcquiredAt, `${path}.firstAcquiredAt`),
     acquiredCount: nonNegativeInteger(value.acquiredCount, `${path}.acquiredCount`),

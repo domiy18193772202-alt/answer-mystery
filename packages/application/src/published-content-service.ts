@@ -1,6 +1,7 @@
 import type {
   PublishedContentDefinition,
   PublishedModelSnapshot,
+  PublishedVersionBinding,
   StudioPersistence,
 } from '@answer-mystery/domain/studio-authoring';
 import {
@@ -14,6 +15,15 @@ import { StudioApplicationError } from './studio-errors';
 
 export interface PublishedRuntimeDefinition extends PublishedContentDefinition {
   readonly engineModel: EngineModel;
+}
+
+export interface PublishedCatalogEntry {
+  readonly publicationId: string;
+  readonly publicationVersion: number;
+  readonly world: PublishedContentDefinition['testVersion']['snapshot']['world'];
+  readonly test: PublishedContentDefinition['testVersion']['snapshot']['test'];
+  readonly questionCount: number;
+  readonly availability: 'available';
 }
 
 export function engineModelFromPublished(definition: PublishedContentDefinition): EngineModel {
@@ -65,6 +75,38 @@ export class PublishedContentService {
     return definition
       ? { ...definition, engineModel: engineModelFromPublished(definition) }
       : undefined;
+  }
+
+  async findByBinding(
+    binding: PublishedVersionBinding,
+  ): Promise<PublishedRuntimeDefinition | undefined> {
+    const definition = await this.persistence.findPublishedByBinding(binding);
+    return definition
+      ? { ...definition, engineModel: engineModelFromPublished(definition) }
+      : undefined;
+  }
+
+  async listCurrent(): Promise<readonly PublishedRuntimeDefinition[]> {
+    return Promise.all(
+      (await this.persistence.listCurrentPublished()).map(async (definition) => ({
+        ...definition,
+        engineModel: engineModelFromPublished(definition),
+      })),
+    );
+  }
+
+  async catalog(): Promise<readonly PublishedCatalogEntry[]> {
+    const definitions = await this.persistence.listCurrentPublished();
+    return definitions
+      .map((definition) => ({
+        publicationId: definition.publication.id,
+        publicationVersion: definition.publication.versionNumber,
+        world: definition.testVersion.snapshot.world,
+        test: definition.testVersion.snapshot.test,
+        questionCount: definition.testVersion.snapshot.questions.length,
+        availability: 'available' as const,
+      }))
+      .sort((left, right) => left.world.name.localeCompare(right.world.name, 'zh-CN'));
   }
 
   async score(

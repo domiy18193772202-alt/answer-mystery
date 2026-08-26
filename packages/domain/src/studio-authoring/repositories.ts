@@ -2,6 +2,7 @@ import type {
   AssetMetadata,
   AuditLogRecord,
   CanonicalImportRecord,
+  ContentPackImportRecord,
   CharacterDraft,
   CharacterVectorDraft,
   CommercialDisplayConfigDraft,
@@ -16,6 +17,7 @@ import type {
   PublishedModelVersion,
   PublishedResultTemplateVersion,
   PublishedTestVersion,
+  PublishedVersionBinding,
   QuestionDraft,
   ResultTemplateDraft,
   StudioAdminSession,
@@ -86,6 +88,11 @@ export interface StudioAuthoringRepository {
 
   findCanonicalImport(sourceHash: string): Promise<CanonicalImportRecord | undefined>;
   createCanonicalImport(value: CanonicalImportRecord): Promise<CanonicalImportRecord>;
+  findContentPackImport(
+    packId: string,
+    packRevision?: number,
+  ): Promise<ContentPackImportRecord | undefined>;
+  createContentPackImport(value: ContentPackImportRecord): Promise<ContentPackImportRecord>;
   createTestVersion(value: PublishedTestVersion): Promise<PublishedTestVersion>;
   createModelVersion(value: PublishedModelVersion): Promise<PublishedModelVersion>;
   createResultTemplateVersion(
@@ -103,6 +110,10 @@ export interface StudioAuthoringRepository {
     slug: string,
     versionNumber?: number,
   ): Promise<PublishedContentDefinition | undefined>;
+  findPublishedByBinding(
+    binding: PublishedVersionBinding,
+  ): Promise<PublishedContentDefinition | undefined>;
+  listCurrentPublished(): Promise<readonly PublishedContentDefinition[]>;
 
   appendAudit(value: AuditLogRecord): Promise<AuditLogRecord>;
   listAudit(before: string | undefined, limit: number): Promise<readonly AuditLogRecord[]>;

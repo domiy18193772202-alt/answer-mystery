@@ -1,10 +1,9 @@
-import { FORMAL_THREE_KINGDOMS_CONTENT } from '@answer-mystery/application/three-kingdoms';
-import type {
-  Answer,
-  CloudIdentityRepositories,
-  ResultSnapshot,
-  TestAttempt,
-} from '@answer-mystery/domain/cloud-identity';
+import {
+  resolvePinnedAttemptRuntime,
+  type AttemptPrincipal,
+  type AttemptRuntimeDefinition,
+} from '@answer-mystery/application';
+import type { Answer, ResultSnapshot, TestAttempt } from '@answer-mystery/domain/cloud-identity';
 import { attemptRecordDtoSchema } from '@answer-mystery/schemas';
 import type { ServerRuntime } from './runtime';
 
@@ -16,40 +15,28 @@ export interface RuntimeAttemptRecord {
   readonly answers: readonly Answer[];
   readonly resultSnapshot: ResultSnapshot | null;
   readonly ownerKind: RuntimeAttemptOwner['kind'];
+  readonly definition: AttemptRuntimeDefinition;
 }
 
-function isPublishedAttempt(attempt: TestAttempt): boolean {
-  const versions = FORMAL_THREE_KINGDOMS_CONTENT.versions;
-  return (
-    attempt.worldId === versions.worldId &&
-    attempt.testId === versions.testId &&
-    attempt.testVersion === versions.testVersion &&
-    attempt.modelVersion === versions.modelVersion &&
-    attempt.resultTemplateVersion === versions.resultTemplateVersion
-  );
-}
-
-function sortedCurrent(attempts: readonly TestAttempt[]): TestAttempt | undefined {
-  return [...attempts]
-    .filter((attempt) => isPublishedAttempt(attempt) && attempt.status !== 'abandoned')
-    .sort((left, right) => {
-      if (left.status === 'in_progress' && right.status !== 'in_progress') return -1;
-      if (right.status === 'in_progress' && left.status !== 'in_progress') return 1;
-      return left.startedAt === right.startedAt
-        ? right.id.localeCompare(left.id)
-        : right.startedAt.localeCompare(left.startedAt);
-    })[0];
+function principalFor(owner: RuntimeAttemptOwner): AttemptPrincipal {
+  return owner.kind === 'guest'
+    ? { kind: 'anonymous', anonymousIdentityId: owner.id }
+    : { kind: 'user', userId: owner.id };
 }
 
 async function recordFor(
-  repositories: CloudIdentityRepositories,
+  runtime: ServerRuntime,
   owner: RuntimeAttemptOwner,
   attempt: TestAttempt,
+  answers: readonly Answer[],
 ): Promise<RuntimeAttemptRecord> {
-  const [answers, snapshots] = await Promise.all([
-    repositories.answers.findByAttemptId(attempt.id),
-    repositories.resultSnapshots.findByAttemptId(attempt.id),
+  const [definition, snapshots] = await Promise.all([
+    resolvePinnedAttemptRuntime(attempt, runtime.published ?? undefined),
+    runtime.repositories.unitOfWork.run((repositories) =>
+      repositories.resultSnapshots.findByAttemptId(attempt.id),
+    ),
   ]);
+  if (!definition) throw new Error('Attempt has no resolvable immutable publication tuple');
   const canonical = snapshots.find((snapshot) => snapshot.supersedesResultSnapshotId === null);
   if (attempt.status === 'completed' && !canonical) {
     throw new Error('Completed attempt has no canonical ResultSnapshot');
@@ -59,21 +46,20 @@ async function recordFor(
     answers,
     resultSnapshot: canonical ?? null,
     ownerKind: owner.kind,
+    definition,
   };
 }
 
 export async function readCurrentAttempt(
   runtime: ServerRuntime,
   owner: RuntimeAttemptOwner,
+  testSlug = 'three-kingdoms',
 ): Promise<RuntimeAttemptRecord | null> {
-  return runtime.repositories.unitOfWork.run(async (repositories) => {
-    const attempts =
-      owner.kind === 'guest'
-        ? await repositories.testAttempts.findByAnonymousOwner(owner.id)
-        : await repositories.testAttempts.findByUserOwner(owner.id);
-    const current = sortedCurrent(attempts);
-    return current ? recordFor(repositories, owner, current) : null;
+  const current = await runtime.attempts.findCurrentAttempt({
+    principal: principalFor(owner),
+    testSlug,
   });
+  return current ? recordFor(runtime, owner, current.attempt, current.answers) : null;
 }
 
 export async function readOwnedAttempt(
@@ -81,37 +67,42 @@ export async function readOwnedAttempt(
   owner: RuntimeAttemptOwner,
   attemptId: string,
 ): Promise<RuntimeAttemptRecord | null> {
-  return runtime.repositories.unitOfWork.run(async (repositories) => {
-    const attempt = await repositories.testAttempts.findById(attemptId);
-    const owned =
-      attempt &&
-      isPublishedAttempt(attempt) &&
-      (owner.kind === 'guest'
-        ? attempt.anonymousIdentityId === owner.id
-        : attempt.userId === owner.id);
-    return owned ? recordFor(repositories, owner, attempt) : null;
+  const current = await runtime.attempts.getAttempt({
+    principal: principalFor(owner),
+    attemptId,
   });
+  return recordFor(runtime, owner, current.attempt, current.answers);
 }
 
 export function attemptRecordDto(record: RuntimeAttemptRecord) {
-  const orderedAnswers = FORMAL_THREE_KINGDOMS_CONTENT.test.questions.flatMap((question) => {
-    const answer = record.answers.find((candidate) => candidate.questionId === question.questionId);
+  const orderedAnswers = record.definition.questions.flatMap((question) => {
+    const answer = record.answers.find((candidate) => candidate.questionId === question.id);
     return answer ? [{ questionId: answer.questionId, optionId: answer.optionId }] : [];
   });
-  const firstUnanswered = FORMAL_THREE_KINGDOMS_CONTENT.test.questions.findIndex(
-    (question) => !orderedAnswers.some((answer) => answer.questionId === question.questionId),
+  const firstUnanswered = record.definition.questions.findIndex(
+    (question) => !orderedAnswers.some((answer) => answer.questionId === question.id),
   );
   const snapshot = record.resultSnapshot;
+  const identity = snapshot
+    ? record.definition.identities.find((candidate) => candidate.id === snapshot.finalCharacterId)
+    : undefined;
   return attemptRecordDtoSchema.parse({
     attemptId: record.attempt.id,
+    worldId: record.definition.world.id,
+    worldSlug: record.definition.world.slug,
+    worldName: record.definition.world.name,
     testId: record.attempt.testId,
+    testSlug: record.definition.test.slug,
+    testName: record.definition.test.name,
     testVersion: record.attempt.testVersion,
+    publicationVersion: record.definition.publicationVersion,
+    questionCount: record.definition.questions.length,
     status: record.attempt.status,
     currentQuestionIndex:
       record.attempt.status === 'completed'
-        ? FORMAL_THREE_KINGDOMS_CONTENT.test.questions.length - 1
+        ? record.definition.questions.length - 1
         : firstUnanswered < 0
-          ? FORMAL_THREE_KINGDOMS_CONTENT.test.questions.length - 1
+          ? record.definition.questions.length - 1
           : firstUnanswered,
     answers: orderedAnswers,
     result: snapshot
@@ -123,6 +114,14 @@ export function attemptRecordDto(record: RuntimeAttemptRecord) {
           fourKeywords: snapshot.resultContentSnapshot.fourKeywords,
           oneLineResult: snapshot.resultContentSnapshot.oneLineResult,
           threeReasons: snapshot.resultContentSnapshot.threeReasons,
+          characterTitle:
+            snapshot.resultContentSnapshot.characterTitle ?? identity?.shortTitle ?? '秘境身份',
+          shareLine:
+            snapshot.resultContentSnapshot.shareLine ??
+            identity?.shareLine ??
+            `我在${record.definition.world.name}获得了${snapshot.resultContentSnapshot.displayName}身份。`,
+          portraitAsset:
+            snapshot.resultContentSnapshot.portraitAsset ?? identity?.portraitAsset ?? null,
         }
       : null,
     saved: record.ownerKind === 'user',

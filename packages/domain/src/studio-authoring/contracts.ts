@@ -249,6 +249,17 @@ export interface CanonicalImportRecord {
   readonly importedBy: string;
 }
 
+export interface ContentPackImportRecord {
+  readonly id: string;
+  readonly packId: string;
+  readonly packRevision: number;
+  readonly contentHash: string;
+  readonly worldId: string;
+  readonly testId: string;
+  readonly importedAt: StudioInstant;
+  readonly importedBy: string;
+}
+
 export interface PublishedTestSnapshot {
   readonly schemaVersion: 1;
   readonly world: Pick<
@@ -419,6 +430,7 @@ export type AuditAction =
   | 'UPDATE_COMMERCIAL_CONFIG'
   | 'CREATE_ASSET'
   | 'IMPORT_CANONICAL'
+  | 'IMPORT_CONTENT_PACK'
   | 'PUBLISH_TEST'
   | 'OFFLINE_TEST';
 
@@ -451,6 +463,7 @@ export interface StudioAuthoringSnapshot {
   readonly commercialConfigs: readonly CommercialDisplayConfigDraft[];
   readonly assets: readonly AssetMetadata[];
   readonly canonicalImports: readonly CanonicalImportRecord[];
+  readonly contentPackImports: readonly ContentPackImportRecord[];
   readonly testVersions: readonly PublishedTestVersion[];
   readonly modelVersions: readonly PublishedModelVersion[];
   readonly resultTemplateVersions: readonly PublishedResultTemplateVersion[];
@@ -500,4 +513,11 @@ export interface PublishedContentDefinition {
   readonly testVersion: PublishedTestVersion;
   readonly modelVersion: PublishedModelVersion;
   readonly resultTemplateVersion: PublishedResultTemplateVersion;
+}
+
+export interface PublishedVersionBinding {
+  readonly testId: string;
+  readonly testVersionId: string;
+  readonly modelVersionId: string;
+  readonly resultTemplateVersionId: string;
 }

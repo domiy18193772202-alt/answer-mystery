@@ -1,4 +1,3 @@
-import { GuestSessionError } from '@answer-mystery/application';
 import { type NextRequest } from 'next/server';
 import {
   GUEST_SESSION_COOKIE,
@@ -8,6 +7,7 @@ import {
 } from '../../../_server/http';
 import {
   clearGuestCookie,
+  isGuestSessionError,
   jsonNoStore,
   routeErrorResponse,
   setProtectedCookie,
@@ -25,7 +25,9 @@ export async function POST(request: NextRequest) {
         await runtime.guestSessions.resolve(currentToken);
         return jsonNoStore({ session: 'ready' });
       } catch (error) {
-        if (!(error instanceof GuestSessionError)) throw error;
+        if (!isGuestSessionError(error)) {
+          throw error;
+        }
         const response = routeErrorResponse(error);
         clearGuestCookie(response, request, runtime);
         return response;

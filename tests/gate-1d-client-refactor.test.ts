@@ -103,7 +103,10 @@ describe('Gate 1D Client refactor contract', () => {
       'utf8',
     );
 
-    expect(prototype.split('\n').length).toBeLessThan(360);
+    // Gate 5 adds multi-world routing (world slugs, catalog-driven test selection) to the
+    // orchestration shell. The cap still keeps the file bounded while component boundaries
+    // below remain enforced.
+    expect(prototype.split('\n').length).toBeLessThan(400);
     expect(prototype).not.toContain('function HomeScreen');
     expect(prototype).not.toContain('function ResultScreen');
     expect(resultScreens).toContain('WHY / 为什么是这个身份');

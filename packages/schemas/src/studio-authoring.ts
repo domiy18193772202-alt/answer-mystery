@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { contentPackSchema } from './content-pack';
 
 const id = z
   .string()
@@ -94,6 +95,24 @@ const vector = z
 
 export const studioCommandSchema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('importThreeKingdoms') }).strict(),
+  z.object({ action: z.literal('validateContentPack'), pack: contentPackSchema }).strict(),
+  z.object({ action: z.literal('dryRunContentPack'), pack: contentPackSchema }).strict(),
+  z.object({ action: z.literal('importContentPack'), pack: contentPackSchema }).strict(),
+  z
+    .object({
+      action: z.literal('exportContentPack'),
+      testId: id,
+      value: z
+        .object({
+          packId: id,
+          packRevision: z.number().int().positive().max(1_000_000),
+          source: requiredShortText,
+          rights: requiredShortText,
+          authoringNote: z.string().max(2_048),
+        })
+        .strict(),
+    })
+    .strict(),
   z.object({ action: z.literal('createWorld'), value: z.object(worldFields).strict() }).strict(),
   z
     .object({
