@@ -23,20 +23,17 @@ describe('Gate 3C MEGA F1 motion and consumer-copy contract', () => {
     }
   });
 
-  it('keeps the Home line field lightweight, scoped, visible-aware, and disposable', () => {
+  it('keeps the Gate 5.5 multi-world Home static with bounded hover motion', () => {
     const home = source('apps/client/app/_components/home/home-screen.tsx');
-    const shared = source('apps/client/app/_components/shared/client-ui.tsx');
+    const styles = source('apps/client/app/styles/gate-5-5.css');
 
-    expect(shared).toContain('world-hero__line-field');
-    expect(shared.match(/<path /g)).toHaveLength(6);
-    expect(home).toContain('IntersectionObserver');
-    expect(home).toContain('ResizeObserver');
-    expect(home).toContain("document.addEventListener('visibilitychange'");
-    expect(home).toContain('observer.disconnect()');
-    expect(home).toContain('resizeObserver.disconnect()');
-    expect(home).toContain("document.removeEventListener('visibilitychange'");
-    expect(home).toContain('window.cancelAnimationFrame(pointerFrameRef.current)');
-    expect(home).toContain("'(hover: hover) and (pointer: fine)'");
+    expect(home).toContain('platform-hero__fragment');
+    expect(home).toContain('activateButtonFromKeyboard');
+    expect(home).not.toContain('requestAnimationFrame');
+    expect(home).not.toContain('world-hero__line-field');
+    expect(styles).toContain('@media (hover: hover) and (pointer: fine)');
+    expect(styles).toContain('@media (prefers-reduced-motion: reduce)');
+    expect(styles).toContain('transform: none !important;');
   });
 
   it('keeps navigation and question activation native while motion stays bounded', () => {

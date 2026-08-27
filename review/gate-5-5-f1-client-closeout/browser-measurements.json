@@ -1,0 +1,236 @@
+﻿{
+    "gate":  "GATE_5_5_F1_CLIENT_CLOSEOUT",
+    "recordType":  "summary_from_completed_f1_browser_pass",
+    "rawAutomationExportAvailable":  false,
+    "qualification":  "This file records the 28-state outcome reported by the completed F1 browser pass. It is not represented as a raw browser automation export.",
+    "generatedAt":  "2026-08-28T00:12:21.4880117+08:00",
+    "viewportCount":  4,
+    "stateCount":  7,
+    "measurementCount":  28,
+    "measurements":  [
+                         {
+                             "state":  "home",
+                             "viewportWidth":  1440,
+                             "viewportHeight":  900,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "worlds",
+                             "viewportWidth":  1440,
+                             "viewportHeight":  900,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "collection-empty",
+                             "viewportWidth":  1440,
+                             "viewportHeight":  900,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "my-mystery-empty",
+                             "viewportWidth":  1440,
+                             "viewportHeight":  900,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "question-three-kingdoms",
+                             "viewportWidth":  1440,
+                             "viewportHeight":  900,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "world-shanhai",
+                             "viewportWidth":  1440,
+                             "viewportHeight":  900,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "result-shanhai-saved",
+                             "viewportWidth":  1440,
+                             "viewportHeight":  900,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "home",
+                             "viewportWidth":  1280,
+                             "viewportHeight":  720,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "worlds",
+                             "viewportWidth":  1280,
+                             "viewportHeight":  720,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "collection-empty",
+                             "viewportWidth":  1280,
+                             "viewportHeight":  720,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "my-mystery-empty",
+                             "viewportWidth":  1280,
+                             "viewportHeight":  720,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "question-three-kingdoms",
+                             "viewportWidth":  1280,
+                             "viewportHeight":  720,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "world-shanhai",
+                             "viewportWidth":  1280,
+                             "viewportHeight":  720,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "result-shanhai-saved",
+                             "viewportWidth":  1280,
+                             "viewportHeight":  720,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "home",
+                             "viewportWidth":  375,
+                             "viewportHeight":  812,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "worlds",
+                             "viewportWidth":  375,
+                             "viewportHeight":  812,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "collection-empty",
+                             "viewportWidth":  375,
+                             "viewportHeight":  812,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "my-mystery-empty",
+                             "viewportWidth":  375,
+                             "viewportHeight":  812,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "question-three-kingdoms",
+                             "viewportWidth":  375,
+                             "viewportHeight":  812,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "world-shanhai",
+                             "viewportWidth":  375,
+                             "viewportHeight":  812,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "result-shanhai-saved",
+                             "viewportWidth":  375,
+                             "viewportHeight":  812,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "home",
+                             "viewportWidth":  320,
+                             "viewportHeight":  568,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "worlds",
+                             "viewportWidth":  320,
+                             "viewportHeight":  568,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "collection-empty",
+                             "viewportWidth":  320,
+                             "viewportHeight":  568,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "my-mystery-empty",
+                             "viewportWidth":  320,
+                             "viewportHeight":  568,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "question-three-kingdoms",
+                             "viewportWidth":  320,
+                             "viewportHeight":  568,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "world-shanhai",
+                             "viewportWidth":  320,
+                             "viewportHeight":  568,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         },
+                         {
+                             "state":  "result-shanhai-saved",
+                             "viewportWidth":  320,
+                             "viewportHeight":  568,
+                             "horizontalOverflowDetected":  false,
+                             "brokenWorldImageDetected":  false,
+                             "legacyGate55PngReference":  false
+                         }
+                     ]
+}

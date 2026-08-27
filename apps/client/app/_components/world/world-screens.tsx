@@ -37,13 +37,13 @@ export function WorldEntryScreen({
           <Wordmark onClick={onHome} />
         </div>
         <div className="world-entry__visual-title">
-          <Eyebrow>{world.index}</Eyebrow>
+          <Eyebrow>WORLD / {world.shortTitle}</Eyebrow>
           <h1>{world.title}</h1>
         </div>
       </div>
       <section className="world-entry__brief">
         <div>
-          <Eyebrow>测试 · 选择中的你</Eyebrow>
+          <Eyebrow>选择 · 看见不同的你</Eyebrow>
           <h2>{testName}</h2>
           <p>{description} 没有知识问答，也没有标准答案。</p>
         </div>
@@ -51,7 +51,7 @@ export function WorldEntryScreen({
           items={[
             { label: '题数', value: world.questionCount },
             { label: '时间', value: world.duration },
-            { label: '记录', value: available ? '本次会话保留' : '尚未开放' },
+            { label: '记录', value: available ? '完成后可保存' : '尚未开放' },
           ]}
         />
         <div className="world-entry__action">
@@ -64,7 +64,7 @@ export function WorldEntryScreen({
           <p>
             {available
               ? '无需登录即可开始。完成所有选择后，将揭晓与你最接近的世界身份；你也可以随后保存这次探索。'
-              : '这扇门后的正式测试仍在筹备中，当前不会生成身份或探索记录。'}
+              : '这扇门后的内容仍在准备中，当前不会生成身份或探索记录。'}
           </p>
         </div>
       </section>
@@ -86,16 +86,21 @@ export function WorldsScreen({
       <Topbar meta={`WORLD INDEX / ${String(worlds.length).padStart(2, '0')}`} onHome={onHome} />
       <main id="main-content">
         <header className="worlds-heading">
-          <Eyebrow>同一个入口系统，不同世界气候</Eyebrow>
-          <h1>世界正在打开</h1>
-          <p>每个世界都有自己的气候与抉择，你的探索方式始终清晰而一致。</p>
+          <Eyebrow>ALL WORLDS / 秘境索引</Eyebrow>
+          <h1>
+            <span>选择一个世界，</span>
+            <span>开启你的探索</span>
+          </h1>
+          <p>
+            六个世界已经开放。每完成一次探索，你会获得一个独立身份；继续进入不同世界，它们才会逐渐拼出这个阶段的你。
+          </p>
         </header>
         <div className="world-card-grid world-card-grid--index">
           {worlds.map((world, index) => (
             <WorldCard
               accent={world.accent}
-              description={world.description}
-              eyebrow={`WORLD 0${index + 1}`}
+              description={world.question}
+              eyebrow={`${world.slug === 'three-kingdoms' ? '推荐' : '可探索'} / ${String(index + 1).padStart(2, '0')}`}
               featured={world.slug === 'three-kingdoms'}
               image={world.image}
               imageAlt={world.imageAlt}

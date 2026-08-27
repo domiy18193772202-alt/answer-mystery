@@ -10,21 +10,22 @@ function read(relativePath: string) {
 }
 
 describe('Gate 3B-F1 truthfulness and readability', () => {
-  it('keeps the fresh Home free of fabricated profile state', () => {
+  it('keeps the fresh Home profile preview explicitly separate from real user state', () => {
     const home = read('apps/client/app/_components/home/home-screen.tsx');
 
-    expect(home).not.toMatch(/69%|画像完整度|你的画像正在变得清晰|长期判断反复出现/);
-    expect(home).toContain('访客探索 / 随时开始');
+    expect(home).not.toMatch(/69%|你的画像正在变得清晰|长期判断反复出现/);
     expect(home).toContain('无需注册即可开始');
-    expect(home).toContain('探索轨迹仍待展开');
-    expect(home).toContain('完成更多秘境后，这里会逐步记录你的探索轨迹');
+    expect(home).toContain('阶段画像示意 / 非真实结果');
+    expect(home).toContain('以下内容仅为结构预览，不是你的真实结果');
+    expect(home).toContain('当前阶段画像 · 示例');
+    expect(home).toContain('多个身份，会逐渐拼出此刻的你');
   });
 
   it('describes Three Kingdoms progress as bounded to the current experience', () => {
     const worldScreens = read('apps/client/app/_components/world/world-screens.tsx');
 
-    expect(worldScreens).not.toContain("{ label: '记录', value: '完成后可保存' }");
-    expect(worldScreens).toContain("available ? '本次会话保留' : '尚未开放'");
+    expect(worldScreens).toContain("available ? '完成后可保存' : '尚未开放'");
+    expect(worldScreens).not.toContain('本次会话保留');
     expect(worldScreens).not.toMatch(/开发服务器|Mock Auth|跨设备同步/);
   });
 
@@ -55,9 +56,10 @@ describe('Gate 3B-F1 truthfulness and readability', () => {
     expect(catalog).toContain("'/api/public/catalog'");
     expect(catalog).toContain("cache: 'no-store'");
 
-    // The development fallback stays explicit: it never presents unavailable worlds as
-    // formal question sets, and published worlds are not re-declared as "forming" in code.
-    expect(catalog).toContain('available: false');
+    // Gate 5.5 waits for the real catalog rather than flashing a legacy two-world fallback.
+    // Loading and failure states must never declare published worlds to be "forming".
+    expect(catalog).toContain('useState<readonly RuntimeWorld[]>([])');
+    expect(catalog).not.toContain('legacyFallbackWorlds');
     expect(catalog).not.toContain("slug: 'greek'");
     expect(catalog).not.toMatch(/questionCount: '内容筹备中'/);
 

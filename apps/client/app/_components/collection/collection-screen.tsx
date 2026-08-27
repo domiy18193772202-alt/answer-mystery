@@ -3,7 +3,7 @@
 import { useUserCollection } from '../../_lib/use-user-archive';
 import { Eyebrow, SecondaryCTA } from '../shared/client-ui';
 import { Topbar } from '../navigation/client-chrome';
-import { archivedResultVisual } from '../../_lib/published-client';
+import { archivedResultVisual, type RuntimeWorld } from '../../_lib/published-client';
 
 function formatDate(value: string): string {
   return new Intl.DateTimeFormat('zh-CN', {
@@ -16,9 +16,11 @@ function formatDate(value: string): string {
 export function CollectionScreen({
   onHome,
   onWorlds,
+  worlds,
 }: {
   onHome: () => void;
   onWorlds: () => void;
+  worlds: readonly RuntimeWorld[];
 }) {
   const collection = useUserCollection();
 
@@ -44,11 +46,30 @@ export function CollectionScreen({
             <SecondaryCTA onClick={collection.retry}>重新读取</SecondaryCTA>
           </section>
         ) : !collection.authenticated || collection.data?.entries.length === 0 ? (
-          <section className="archive-state archive-state--empty">
-            <Eyebrow>尚未获得身份</Eyebrow>
-            <h2>完成一次测试并保存后，真实身份会出现在这里</h2>
-            <p>未获得的角色不会以锁定卡片或假进度出现。</p>
-            <SecondaryCTA onClick={onWorlds}>去发现世界</SecondaryCTA>
+          <section className="collection-empty-experience">
+            <div className="archive-state archive-state--empty">
+              <Eyebrow>身份图鉴 / 尚待点亮</Eyebrow>
+              <h2>
+                <span>你的身份图鉴</span>
+                <span>尚未点亮</span>
+              </h2>
+              <p>
+                完成不同世界的选择并保存，你获得的真实身份会收藏在这里。下方仅为尚待点亮的位置。
+              </p>
+              <SecondaryCTA onClick={onWorlds}>完成第一个秘境</SecondaryCTA>
+            </div>
+            <div aria-label="未解锁身份位置预览" className="locked-collection-grid">
+              {worlds.map((world) => (
+                <article key={world.id} style={{ backgroundImage: `url(${world.image})` }}>
+                  <span aria-hidden="true" className="locked-collection-grid__veil" />
+                  <div>
+                    <small>尚待点亮</small>
+                    <strong aria-label={`${world.title}身份尚未解锁`}>??</strong>
+                    <span>{world.title}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
           </section>
         ) : (
           <>

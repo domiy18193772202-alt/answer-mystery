@@ -45,7 +45,7 @@ export const WORLDS: Record<WorldId, World> = {
     image: `${ASSET_ROOT}/world-three-kingdoms-threshold.png`,
     imageAlt: '从三国城门望向远处山川与城池，一位人物站在门槛前',
     accent: '#b44837',
-    questionCount: '12 道正式题',
+    questionCount: '12 道选择',
     duration: '约 4 分钟',
     status: '主线世界',
   },

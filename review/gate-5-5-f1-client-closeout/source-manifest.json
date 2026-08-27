@@ -1,0 +1,141 @@
+﻿{
+    "gate":  "GATE_5_5_F1_CLIENT_CLOSEOUT",
+    "baselineHead":  "7a6069b102dac967e283ae29a9a1a4a8197dc6a9",
+    "currentHead":  "7a6069b102dac967e283ae29a9a1a4a8197dc6a9",
+    "generatedAt":  "2026-08-28T00:07:01.5048399+08:00",
+    "fileCount":  22,
+    "files":  [
+                  {
+                      "path":  "apps/client/app/_components/archive/mystery-screen.tsx",
+                      "bytes":  6940,
+                      "sha256":  "3A1D046058502AD574A07FCA3ED5D3EEAF7A613C035B4EC6AE5DC63297F7C0A1",
+                      "state":  "tracked_modified"
+                  },
+                  {
+                      "path":  "apps/client/app/_components/client-contract.ts",
+                      "bytes":  4684,
+                      "sha256":  "07BF0BC13D4FF3D2DE8013C05835D46CC37DE717FFD5B5A6473693096371FB50",
+                      "state":  "tracked_modified"
+                  },
+                  {
+                      "path":  "apps/client/app/_components/collection/collection-screen.tsx",
+                      "bytes":  5468,
+                      "sha256":  "3589784A21C955AA0D8BD406C0CC280966DF0157DAF519037723DA8C53A94DAF",
+                      "state":  "tracked_modified"
+                  },
+                  {
+                      "path":  "apps/client/app/_components/home/home-screen.tsx",
+                      "bytes":  8558,
+                      "sha256":  "97BAD888D9E62C4C58D7AE9386C2D1277BFB4E3FB1C7708EF199F31B4CEE7634",
+                      "state":  "tracked_modified"
+                  },
+                  {
+                      "path":  "apps/client/app/_components/navigation/client-chrome.tsx",
+                      "bytes":  1912,
+                      "sha256":  "32C55E48C6335CC593B70B6E0FAB817E48BB12339B1AA43E0413D30EC9608EDE",
+                      "state":  "tracked_modified"
+                  },
+                  {
+                      "path":  "apps/client/app/_components/shared/client-ui.tsx",
+                      "bytes":  12440,
+                      "sha256":  "46A7614BE146A4655D57538E010990F80E0B6C1F7A999CD5BB27BB7D7D575296",
+                      "state":  "tracked_modified"
+                  },
+                  {
+                      "path":  "apps/client/app/_components/test/test-screens.tsx",
+                      "bytes":  6031,
+                      "sha256":  "C3F56C439A47645E2DC19F1B9E33E9851E11943CC80783494500DBFB1D0DE1D3",
+                      "state":  "tracked_modified"
+                  },
+                  {
+                      "path":  "apps/client/app/_components/world/world-screens.tsx",
+                      "bytes":  4633,
+                      "sha256":  "7FE89CF2B21D6815C65FEFA5D3357C13E3297454CF3C46BA8DEE9852D72B3F72",
+                      "state":  "tracked_modified"
+                  },
+                  {
+                      "path":  "apps/client/app/_lib/published-client.ts",
+                      "bytes":  22719,
+                      "sha256":  "4C1A64AD4F441F5829D2452B5E98DDCC9B1924FE35CF0C26584C7890D79E1AA6",
+                      "state":  "tracked_modified"
+                  },
+                  {
+                      "path":  "apps/client/app/_lib/use-published-catalog.ts",
+                      "bytes":  1891,
+                      "sha256":  "EB5E22E85EA640F408EF6CC91008D814B9600C8E1F44D37F7C8BA9B9D862628E",
+                      "state":  "tracked_modified"
+                  },
+                  {
+                      "path":  "apps/client/app/_lib/use-published-guest-attempt.ts",
+                      "bytes":  20714,
+                      "sha256":  "E16860523B3F4D44F2365BCB9E20499126B3D3ADC4BABA0E5B63166564A83BB0",
+                      "state":  "tracked_modified"
+                  },
+                  {
+                      "path":  "apps/client/app/globals.css",
+                      "bytes":  255,
+                      "sha256":  "00EBC693784ABD1731A5BF6B30D6E076B519A2F4C059C83A4CBC08DDB629054B",
+                      "state":  "tracked_modified"
+                  },
+                  {
+                      "path":  "apps/client/app/prototype.tsx",
+                      "bytes":  14159,
+                      "sha256":  "152BD0EA192CF942CF27BF6195E8849F44FA9D034B069303C71D9C50641FA540",
+                      "state":  "tracked_modified"
+                  },
+                  {
+                      "path":  "apps/client/app/styles/gate-5-5.css",
+                      "bytes":  30891,
+                      "sha256":  "B27BF7035D6EBAFB3780DE2E3AAF1B014BB7B160F7614663BA1898A54142174C",
+                      "state":  "untracked_new"
+                  },
+                  {
+                      "path":  "apps/client/public/assets/gate-5-5/world-afterlight-editorial.webp",
+                      "bytes":  156592,
+                      "sha256":  "321AAA6DE79E263EE010F1D94EF7CD575C79B86047DE9F5554B3EF94758AF9A9",
+                      "state":  "untracked_new"
+                  },
+                  {
+                      "path":  "apps/client/public/assets/gate-5-5/world-jianghu-editorial.webp",
+                      "bytes":  180622,
+                      "sha256":  "999EA9466741615B710B68030BDEC201D97373C27B7017419F478449224C2562",
+                      "state":  "untracked_new"
+                  },
+                  {
+                      "path":  "apps/client/public/assets/gate-5-5/world-journey-west-editorial.webp",
+                      "bytes":  202396,
+                      "sha256":  "233E0FFA5F47F94733C945C421D5C40C492736B269E9F93838E388264234D204",
+                      "state":  "untracked_new"
+                  },
+                  {
+                      "path":  "apps/client/public/assets/gate-5-5/world-shanhai-editorial.webp",
+                      "bytes":  191316,
+                      "sha256":  "3D1F9F1AC11F89E7B92CB31BED3999B99E4BFB36104CB8FCC153FA0CB1A8E5F0",
+                      "state":  "untracked_new"
+                  },
+                  {
+                      "path":  "tests/gate-1d-client-refactor.test.ts",
+                      "bytes":  5094,
+                      "sha256":  "20FD027BB0D92FDE81D3800D6D09EE00025453DAB1A9AF088B8D48B652AFAD20",
+                      "state":  "tracked_modified"
+                  },
+                  {
+                      "path":  "tests/gate-3b-f1-truthfulness-readability.test.ts",
+                      "bytes":  4544,
+                      "sha256":  "A345C243A0569241034246E91298A4A4F592EC3C2749C3673529BBADF33FA8F6",
+                      "state":  "tracked_modified"
+                  },
+                  {
+                      "path":  "tests/gate-3c-mega-f1-motion-contract.test.ts",
+                      "bytes":  5300,
+                      "sha256":  "E3168C2E93F4CC523A3B5EA4EFD9314F8AD9634260BCC3BB8831D0DC87521D63",
+                      "state":  "tracked_modified"
+                  },
+                  {
+                      "path":  "tests/gate-5-5-client-regressions.test.ts",
+                      "bytes":  6592,
+                      "sha256":  "1735FE2A9CBDE9DF97020EEF7C739E9860ED7727131452B51B365F2ACAABD366",
+                      "state":  "untracked_new"
+                  }
+              ]
+}

@@ -1,0 +1,147 @@
+﻿{
+    "gate":  "GATE_5_5_F1_CLIENT_CLOSEOUT",
+    "generatedAt":  "2026-08-28T00:08:21.5157180+08:00",
+    "fileCount":  28,
+    "files":  [
+                  {
+                      "file":  "collection-empty-1280x720.jpg",
+                      "bytes":  60555,
+                      "sha256":  "B5D467CD6EC8C881446A4B915D101630610172CB21F7ADF1B1F767D78C3E7DAE"
+                  },
+                  {
+                      "file":  "collection-empty-1440x900.jpg",
+                      "bytes":  75644,
+                      "sha256":  "C5F6BDFBAC0B93A29D050386BBD8C336E6F3175A6731608D187DEDF748E8E452"
+                  },
+                  {
+                      "file":  "collection-empty-320x568.jpg",
+                      "bytes":  20652,
+                      "sha256":  "0D061B1B3D260290CBC798DC705C3250BDE0A0D0856A226217A75473A0D00115"
+                  },
+                  {
+                      "file":  "collection-empty-375x812.jpg",
+                      "bytes":  28212,
+                      "sha256":  "47A39F8E0B6FD399E53E329969960F7D8406F40E812F7B4B61E1EB2D610DBC08"
+                  },
+                  {
+                      "file":  "home-1280x720.jpg",
+                      "bytes":  74669,
+                      "sha256":  "C85739CFD39B05E08285ACE9277583E3F0EF5B39222F98D25D8D0675B923B31D"
+                  },
+                  {
+                      "file":  "home-1440x900.jpg",
+                      "bytes":  87549,
+                      "sha256":  "FDBCAA46C3025C8D698A9E6DEEFF035EF7E24023F9A485A546F1A93D5CD7756A"
+                  },
+                  {
+                      "file":  "home-320x568.jpg",
+                      "bytes":  24784,
+                      "sha256":  "38E4618C60DB348EBCB290B65DB0A9988A799B8CA7962D5F49A5F04708BDCFF6"
+                  },
+                  {
+                      "file":  "home-375x812.jpg",
+                      "bytes":  34139,
+                      "sha256":  "12F0C5BFC02867D4203E28CA29A18C973755BF356DA69EE7FD7E4C3B01F3D234"
+                  },
+                  {
+                      "file":  "my-mystery-empty-1280x720.jpg",
+                      "bytes":  58016,
+                      "sha256":  "130A856C85D0C8DF0773F22B3A31F8B3187F47F5C626776F7CB860B9A9BF52BB"
+                  },
+                  {
+                      "file":  "my-mystery-empty-1440x900.jpg",
+                      "bytes":  75486,
+                      "sha256":  "9A85CF47C6038B357895A62300922693900CC339E6A675732651120B53FD1BE9"
+                  },
+                  {
+                      "file":  "my-mystery-empty-320x568.jpg",
+                      "bytes":  19965,
+                      "sha256":  "957E0325F3AFC9CD4C8656C8F79B40264A883521B2E433D10B8715DBA34E0A71"
+                  },
+                  {
+                      "file":  "my-mystery-empty-375x812.jpg",
+                      "bytes":  30521,
+                      "sha256":  "BB632A1FC0916B95AB5D4BFE1C7A68B5E7547C0497131B3468A58653BDD7A8C8"
+                  },
+                  {
+                      "file":  "question-three-kingdoms-1280x720.jpg",
+                      "bytes":  58938,
+                      "sha256":  "F826678A01984EF750C07CBA28691134F2FDDF5953AAC89692DA4F8C36200CA4"
+                  },
+                  {
+                      "file":  "question-three-kingdoms-1440x900.jpg",
+                      "bytes":  70162,
+                      "sha256":  "896B8E47C835CD6A95DFF785354322C0833D4682805EA8D08D3C55DD98B8464E"
+                  },
+                  {
+                      "file":  "question-three-kingdoms-320x568.jpg",
+                      "bytes":  22980,
+                      "sha256":  "E6A61BC14466381CD81F81B476B2A2A8211E918C02783A7F90E86FA850A44AC4"
+                  },
+                  {
+                      "file":  "question-three-kingdoms-375x812.jpg",
+                      "bytes":  35827,
+                      "sha256":  "5B24743A15389BB2D84C664D05D4A611FBED1C97A9446A594F9AB078FE895B02"
+                  },
+                  {
+                      "file":  "result-shanhai-saved-1280x720.jpg",
+                      "bytes":  68621,
+                      "sha256":  "D5D44EC8E2DC6B4A22648CE1429BC5A0447BA6757F71593E35DB9F97E76B376E"
+                  },
+                  {
+                      "file":  "result-shanhai-saved-1440x900.jpg",
+                      "bytes":  90065,
+                      "sha256":  "4EF68B775A6E3D29735BC0F372E4361279761A47973BB5253EDBC8DE72FF0B53"
+                  },
+                  {
+                      "file":  "result-shanhai-saved-320x568.jpg",
+                      "bytes":  21772,
+                      "sha256":  "857B40E1D70C830D86D33877C96A8B3214EE48F0BCD6453A28726EFBA469E4B0"
+                  },
+                  {
+                      "file":  "result-shanhai-saved-375x812.jpg",
+                      "bytes":  33445,
+                      "sha256":  "1928DEC7B90B0C709506AD9BCBCAC005203303727AD7147901E3C132E9AAC651"
+                  },
+                  {
+                      "file":  "worlds-1280x720.jpg",
+                      "bytes":  87569,
+                      "sha256":  "1B7BBA4E989D1721BB83B056DC3428D8023C56EC545D33ED51D5484EEB81B825"
+                  },
+                  {
+                      "file":  "worlds-1440x900.jpg",
+                      "bytes":  122261,
+                      "sha256":  "C300C3C75DC72ADC40EAE929413B0F9BB2F832CB30C2C55656B7E49013C64F26"
+                  },
+                  {
+                      "file":  "worlds-320x568.jpg",
+                      "bytes":  22436,
+                      "sha256":  "8462BA2C474486506873696BE0B90A31BDAE79C24CABD7C638B470DC36D436B8"
+                  },
+                  {
+                      "file":  "worlds-375x812.jpg",
+                      "bytes":  35102,
+                      "sha256":  "473D3A99389C6F80098D5D2588D56FF1D19F9B6F872B5E29949831CFEF814D04"
+                  },
+                  {
+                      "file":  "world-shanhai-1280x720.jpg",
+                      "bytes":  91430,
+                      "sha256":  "E94869A0F8311AD8A3707294E7CE4C90ED838825FAA49EECEC39D9550DEEF513"
+                  },
+                  {
+                      "file":  "world-shanhai-1440x900.jpg",
+                      "bytes":  110383,
+                      "sha256":  "B383CD5AA7599E678B35B84F2C9B1065CD0272613DF27D9B4BA56E500C0DA975"
+                  },
+                  {
+                      "file":  "world-shanhai-320x568.jpg",
+                      "bytes":  28846,
+                      "sha256":  "2B0CC7B479A72501600351B2FE45A1F8A0602E5F0140FD8680D93B907C942642"
+                  },
+                  {
+                      "file":  "world-shanhai-375x812.jpg",
+                      "bytes":  39969,
+                      "sha256":  "FFC3C3A76A3CD48BB557552EDA10624D04E6D720BE250FC4840B67C37A0E7138"
+                  }
+              ]
+}

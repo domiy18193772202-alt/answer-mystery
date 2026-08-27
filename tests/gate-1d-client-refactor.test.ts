@@ -51,6 +51,19 @@ describe('Gate 1D Client refactor contract', () => {
   });
 
   it('keeps bottom-navigation destinations, active states, and visibility exact', () => {
+    const navigationSource = readFileSync(
+      join(clientRoot, '_components', 'shared', 'client-ui.tsx'),
+      'utf8',
+    );
+    const navigationItems = navigationSource
+      .split('export const PRIMARY_NAVIGATION_ITEMS')[1]
+      .split('];')[0];
+    expect([...navigationItems.matchAll(/label: '([^']+)'/g)].map((match) => match[1])).toEqual([
+      '首页',
+      '秘境',
+      '图鉴',
+      '我的',
+    ]);
     expect(NAVIGATION_PATHS).toEqual({
       explore: '/',
       discover: '/worlds',

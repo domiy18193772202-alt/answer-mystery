@@ -13,13 +13,14 @@ import {
   type NavigationId,
 } from './_components/client-contract';
 import { HomeScreen } from './_components/home/home-screen';
+import { DesktopNavigation } from './_components/navigation/client-chrome';
 import {
   ResultRevealScreen,
   ResultScreen,
   ResultUnavailableScreen,
   ShareScreen,
 } from './_components/result/result-screens';
-import { BottomNavigation } from './_components/shared/client-ui';
+import { BottomNavigation, CatalogStatus } from './_components/shared/client-ui';
 import { QuestionScreen, TestIntroScreen } from './_components/test/test-screens';
 import { WorldEntryScreen, WorldsScreen, WorldTransition } from './_components/world/world-screens';
 import {
@@ -170,6 +171,7 @@ export default function Prototype({
 
   const navigateBottom = (id: NavigationId) => navigate(NAVIGATION_PATHS[id]);
   const activeNavigation = useMemo(() => activeNavigationForScreen(screen), [screen]);
+  const showPrimaryNavigation = shouldShowBottomNavigation(screen);
 
   const leaveQuestion = useCallback(async () => {
     if (reducedMotion) return;
@@ -226,7 +228,9 @@ export default function Prototype({
 
   const readyDefinition = quiz.definition?.test.slug === selectedTestSlug ? quiz.definition : null;
   let content;
-  if (screen === 'home') {
+  if (catalog.worlds.length === 0) {
+    content = <CatalogStatus loading={catalog.loading} onRetry={catalog.retry} />;
+  } else if (screen === 'home') {
     content = <HomeScreen onNavigate={navigate} onWorld={navigateWorld} worlds={catalog.worlds} />;
   } else if (screen === 'world' && world) {
     content = (
@@ -240,7 +244,7 @@ export default function Prototype({
           navigate(testIntroPath(world.testSlug));
         }}
         onUnavailable={() => {
-          setLiveMessage(`${world.title}尚在筹备中；请选择已经正式开放的秘境。`);
+          setLiveMessage(`${world.title}尚在准备中；请先选择可以进入的秘境。`);
           navigate('/worlds');
         }}
         world={world}
@@ -284,6 +288,7 @@ export default function Prototype({
         onSelect={quiz.selectCurrentAnswer}
         saving={quiz.saving || quiz.completing}
         selectedOptionId={quiz.selectedOptionId}
+        worldImage={world?.image ?? ''}
       />
     );
   } else if (screen === 'reveal' && quiz.ready && quiz.result && world) {
@@ -338,7 +343,11 @@ export default function Prototype({
     );
   } else if (screen === 'collection') {
     content = (
-      <CollectionScreen onHome={() => navigate('/')} onWorlds={() => navigate('/worlds')} />
+      <CollectionScreen
+        onHome={() => navigate('/')}
+        onWorlds={() => navigate('/worlds')}
+        worlds={catalog.worlds}
+      />
     );
   } else if (screen === 'worlds') {
     content = (
@@ -362,13 +371,20 @@ export default function Prototype({
 
   return (
     <div
-      className={`prototype-shell ${archive ? 'theme-archive' : 'theme-immersive'} ${world?.className ?? ''} motion-${initialMotion}`}
+      className={`prototype-shell ${archive ? 'theme-archive' : 'theme-immersive'} ${world?.className ?? ''} motion-${initialMotion} ${showPrimaryNavigation ? 'has-primary-navigation' : ''}`}
     >
       <a className="skip-link" href="#main-content">
         跳到主要内容
       </a>
+      {showPrimaryNavigation ? (
+        <DesktopNavigation
+          active={activeNavigation}
+          onHome={() => navigate('/')}
+          onNavigate={navigateBottom}
+        />
+      ) : null}
       {content}
-      {shouldShowBottomNavigation(screen) ? (
+      {showPrimaryNavigation ? (
         <BottomNavigation active={activeNavigation} onNavigate={navigateBottom} />
       ) : null}
       {transitionWorld ? <WorldTransition world={transitionWorld} /> : null}

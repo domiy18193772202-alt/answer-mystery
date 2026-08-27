@@ -127,6 +127,26 @@ function parseAttemptEnvelope(value: unknown): AttemptRecordDto | null | undefin
   return parsed.success ? parsed.data : undefined;
 }
 
+export async function currentAttemptOrNone(testSlug: string): Promise<AttemptRecordDto | null> {
+  try {
+    const body = await apiRequest(`/api/attempt/current?testSlug=${encodeURIComponent(testSlug)}`);
+    const server = parseAttemptEnvelope(body);
+    if (server === undefined) throw new Error('Invalid attempt response');
+    return server;
+  } catch (error) {
+    // Only the explicit empty guest-session contract is an empty attempt. Unknown
+    // authentication failures must keep flowing to the existing load error boundary.
+    if (
+      error instanceof ClientApiError &&
+      error.status === 401 &&
+      error.code === 'guest_session_unavailable'
+    ) {
+      return null;
+    }
+    throw error;
+  }
+}
+
 function validAttemptFor(server: AttemptRecordDto, definition: PublishedClientDefinition): boolean {
   if (
     server.testId !== definition.test.id ||
@@ -325,11 +345,7 @@ export function usePublishedGuestAttempt(testSlug: string) {
 
     void (async () => {
       try {
-        const body = await apiRequest(
-          `/api/attempt/current?testSlug=${encodeURIComponent(testSlug)}`,
-        );
-        const server = parseAttemptEnvelope(body);
-        if (server === undefined) throw new Error('Invalid attempt response');
+        const server = await currentAttemptOrNone(testSlug);
         const published = await publishedDefinition(testSlug, server?.publicationVersion);
         if (cancelled) return;
         if (server) {

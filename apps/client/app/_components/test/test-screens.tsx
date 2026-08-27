@@ -92,6 +92,7 @@ export function QuestionScreen({
   error,
   onRetry,
   definition,
+  worldImage,
 }: {
   index: number;
   selectedOptionId?: string;
@@ -103,6 +104,7 @@ export function QuestionScreen({
   error: string | null;
   onRetry?: () => void;
   definition: PublishedClientDefinition;
+  worldImage: string;
 }) {
   const question = definition.questions[index];
   const isLast = index === definition.questions.length - 1;
@@ -126,7 +128,13 @@ export function QuestionScreen({
         <Progress current={index + 1} label="探索进度" total={definition.questions.length} />
       </header>
       <main id="main-content">
-        <div className="question-atmosphere" aria-hidden="true" />
+        <div
+          aria-hidden="true"
+          className="question-atmosphere"
+          style={{
+            backgroundImage: `linear-gradient(90deg, var(--color-immersive-bg), transparent 48%), linear-gradient(0deg, var(--color-immersive-bg), transparent 58%), url(${worldImage})`,
+          }}
+        />
         <QuestionCard
           context={question.context}
           eyebrow={`情境抉择 / ${String(index + 1).padStart(2, '0')}`}

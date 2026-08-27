@@ -1,6 +1,51 @@
 'use client';
 
-import { activateButtonFromKeyboard, Wordmark } from '../shared/client-ui';
+import type { NavigationId } from '../client-contract';
+import {
+  activateButtonFromKeyboard,
+  PRIMARY_NAVIGATION_ITEMS,
+  Wordmark,
+} from '../shared/client-ui';
+
+export function DesktopNavigation({
+  active,
+  onHome,
+  onNavigate,
+}: {
+  active: NavigationId;
+  onHome: () => void;
+  onNavigate: (id: NavigationId) => void;
+}) {
+  return (
+    <header className="desktop-navigation">
+      <div className="desktop-navigation__inner">
+        <Wordmark onClick={onHome} />
+        <nav aria-label="主导航" className="desktop-navigation__links">
+          {PRIMARY_NAVIGATION_ITEMS.map((item) => (
+            <button
+              aria-current={active === item.id ? 'page' : undefined}
+              className={active === item.id ? 'is-active' : undefined}
+              key={item.id}
+              onClick={() => onNavigate(item.id)}
+              onKeyDown={activateButtonFromKeyboard}
+              type="button"
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
+        <button
+          className="desktop-navigation__cta"
+          onClick={() => onNavigate('discover')}
+          onKeyDown={activateButtonFromKeyboard}
+          type="button"
+        >
+          开始探索
+        </button>
+      </div>
+    </header>
+  );
+}
 
 export function Topbar({
   onHome,

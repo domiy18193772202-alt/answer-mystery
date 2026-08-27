@@ -4,6 +4,16 @@ import type { NavigationId } from '../client-contract';
 
 export type { NavigationId } from '../client-contract';
 
+export const PRIMARY_NAVIGATION_ITEMS: ReadonlyArray<{
+  id: NavigationId;
+  label: string;
+}> = [
+  { id: 'explore', label: '首页' },
+  { id: 'discover', label: '秘境' },
+  { id: 'collection', label: '图鉴' },
+  { id: 'mine', label: '我的' },
+];
+
 type ActionProps = {
   children: ReactNode;
   onClick?: () => void;
@@ -94,22 +104,16 @@ export function BottomNavigation({
   active: NavigationId;
   onNavigate: (id: NavigationId) => void;
 }) {
-  const items: Array<{ id: NavigationId; label: string }> = [
-    { id: 'explore', label: '探索' },
-    { id: 'discover', label: '发现' },
-    { id: 'collection', label: '图鉴' },
-    { id: 'mine', label: '我的' },
-  ];
   const activeIndex = Math.max(
     0,
-    items.findIndex((item) => item.id === active),
+    PRIMARY_NAVIGATION_ITEMS.findIndex((item) => item.id === active),
   );
   const navigationStyle = { '--active-offset': `${activeIndex * 25}%` } as CSSProperties;
 
   return (
     <nav aria-label="主导航" className="bottom-navigation" style={navigationStyle}>
       <span aria-hidden="true" className="bottom-navigation__indicator" />
-      {items.map((item) => (
+      {PRIMARY_NAVIGATION_ITEMS.map((item) => (
         <button
           aria-current={active === item.id ? 'page' : undefined}
           className={active === item.id ? 'is-active' : undefined}
@@ -248,6 +252,16 @@ export function TestMeta({ items }: { items: Array<{ label: string; value: strin
         </div>
       ))}
     </dl>
+  );
+}
+
+export function CatalogStatus({ loading, onRetry }: { loading: boolean; onRetry: () => void }) {
+  return (
+    <main aria-live="polite" className="runtime-loading catalog-status" id="main-content">
+      <h1>{loading ? '正在打开秘境目录' : '秘境目录暂时未能载入'}</h1>
+      <p>{loading ? '秘境正在加载，请稍候。' : '请重试以获取可以探索的世界。'}</p>
+      {!loading ? <PrimaryCTA onClick={onRetry}>重新加载秘境</PrimaryCTA> : null}
+    </main>
   );
 }
 

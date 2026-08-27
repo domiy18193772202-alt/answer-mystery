@@ -3,6 +3,7 @@ import { FORMAL_THREE_KINGDOMS_CONTENT } from './three-kingdoms-integration';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ASSET_ROOT = '/assets/gate-1b';
+const GATE_5_5_ASSET_ROOT = '/assets/gate-5-5';
 
 export interface PublishedClientOption {
   readonly id: string;
@@ -114,24 +115,32 @@ const THEME_PRESENTATIONS: Readonly<Record<string, ThemePresentation>> = {
     background: '#0c2522',
     foreground: '#b7d4bd',
     symbol: '山',
+    image: `${GATE_5_5_ASSET_ROOT}/world-shanhai-editorial.webp`,
+    imageAlt: '墨青山谷与层叠薄雾间，一只巨大的原创灵鸟掠过山海秘境上空',
   },
   'journey-west-saffron-cloud': {
     accent: '#a6632d',
     background: '#342014',
     foreground: '#f0c77d',
     symbol: '行',
+    image: `${GATE_5_5_ASSET_ROOT}/world-journey-west-editorial.webp`,
+    imageAlt: '赭金峡谷的云海石阶通向远方天门，几位旅人踏上西游远征',
   },
   'jianghu-night-tea': {
     accent: '#6f563e',
     background: '#181714',
     foreground: '#d7c4a4',
     symbol: '侠',
+    image: `${GATE_5_5_ASSET_ROOT}/world-jianghu-editorial.webp`,
+    imageAlt: '雨夜江面映出临水驿站的暖灯，一位行旅者停在江湖岸边',
   },
   'afterlight-signal-amber': {
     accent: '#b97835',
     background: '#1b211f',
     foreground: '#e2ba70',
     symbol: '灯',
+    image: `${GATE_5_5_ASSET_ROOT}/world-afterlight-editorial.webp`,
+    imageAlt: '风暴后的城市迎来金色余晖，幸存者在屋顶修复信标与花园',
   },
   'greek-aegean-marble': {
     accent: '#5b868c',
@@ -463,9 +472,9 @@ export function runtimeWorldFromCatalog(
       presentation.imageAlt ??
       `${entry.world.name}的主题视觉，以${presentation.symbol}字、层叠线条与纹理构成`,
     accent: presentation.accent,
-    questionCount: `${entry.questionCount} 道正式题`,
+    questionCount: `${entry.questionCount} 道选择`,
     duration: `约 ${entry.test.estimatedMinutes} 分钟`,
-    status: '正式开放',
+    status: '可探索',
     available: true,
   };
 }
