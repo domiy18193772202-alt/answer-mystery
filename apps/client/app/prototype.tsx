@@ -1,8 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { MysteryScreen } from './_components/archive/mystery-screen';
-import { CollectionScreen } from './_components/collection/collection-screen';
 import {
   activeNavigationForScreen,
   isArchiveScreen,
@@ -34,6 +32,9 @@ import {
 } from './_lib/published-client';
 import { usePublishedCatalog } from './_lib/use-published-catalog';
 import { usePublishedGuestAttempt } from './_lib/use-published-guest-attempt';
+import { GrowthPageEvents } from './_lib/growth-client';
+import { SessionRecovery } from './_components/growth/session-recovery';
+import { GrowthRoute, isGrowthScreen } from './_components/growth/growth-route';
 
 export default function Prototype({
   initialPath = '/',
@@ -214,7 +215,6 @@ export default function Prototype({
     quiz.moveToQuestion(previousIndex);
     commitNavigation(testQuestionPath(selectedTestSlug, previousIndex + 1));
   };
-
   const goToResult = useCallback(
     () => commitNavigation(resultPath(selectedTestSlug)),
     [commitNavigation, selectedTestSlug],
@@ -228,13 +228,25 @@ export default function Prototype({
 
   const readyDefinition = quiz.definition?.test.slug === selectedTestSlug ? quiz.definition : null;
   let content;
-  if (catalog.worlds.length === 0) {
+  if (isGrowthScreen(screen)) {
+    content = (
+      <GrowthRoute
+        key={path}
+        screen={screen}
+        path={path}
+        worlds={catalog.worlds}
+        onNavigate={navigate}
+        onRetake={startRetake}
+      />
+    );
+  } else if (catalog.worlds.length === 0) {
     content = <CatalogStatus loading={catalog.loading} onRetry={catalog.retry} />;
   } else if (screen === 'home') {
     content = <HomeScreen onNavigate={navigate} onWorld={navigateWorld} worlds={catalog.worlds} />;
   } else if (screen === 'world' && world) {
     content = (
       <WorldEntryScreen
+        onBenefits={() => navigate('/my-mystery/benefits')}
         definition={world.testSlug === readyDefinition?.test.slug ? readyDefinition : null}
         onBack={() => navigate('/worlds')}
         onHome={() => navigate('/')}
@@ -303,6 +315,7 @@ export default function Prototype({
   } else if (screen === 'result' && quiz.ready && quiz.result && readyDefinition && world) {
     content = (
       <ResultScreen
+        attemptId={quiz.attempt.serverAttemptId}
         answers={quiz.attempt.answers}
         claimError={quiz.claimError}
         claimedFromGuest={quiz.claimedFromGuest}
@@ -324,29 +337,11 @@ export default function Prototype({
   } else if (screen === 'share' && quiz.ready && quiz.result && world) {
     content = (
       <ShareScreen
+        attemptId={quiz.attempt.serverAttemptId}
         onBack={() => navigate(resultPath(selectedTestSlug))}
         onHome={() => navigate('/')}
-        onSharePlaceholder={() =>
-          setLiveMessage('分享功能尚未开放；当前页面不会请求外部应用权限。')
-        }
         result={quiz.result}
         world={world}
-      />
-    );
-  } else if (screen === 'mystery') {
-    content = (
-      <MysteryScreen
-        onHome={() => navigate('/')}
-        onRetake={startRetake}
-        onWorlds={() => navigate('/worlds')}
-      />
-    );
-  } else if (screen === 'collection') {
-    content = (
-      <CollectionScreen
-        onHome={() => navigate('/')}
-        onWorlds={() => navigate('/worlds')}
-        worlds={catalog.worlds}
       />
     );
   } else if (screen === 'worlds') {
@@ -384,6 +379,13 @@ export default function Prototype({
         />
       ) : null}
       {content}
+      <SessionRecovery />
+      <GrowthPageEvents
+        path={path}
+        worldSlug={world?.slug}
+        resultReady={quiz.ready && Boolean(quiz.result)}
+        showSave={!quiz.saved}
+      />
       {showPrimaryNavigation ? (
         <BottomNavigation active={activeNavigation} onNavigate={navigateBottom} />
       ) : null}

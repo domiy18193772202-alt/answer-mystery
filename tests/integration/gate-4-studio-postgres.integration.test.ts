@@ -149,7 +149,7 @@ describePostgres.sequential('Gate 4 Studio real PostgreSQL closure', () => {
     }
   });
 
-  it('migrates and repeat-migrates all 34 tables with 23 database protection triggers', async () => {
+  it('migrates and repeat-migrates all 48 tables with 37 database protection triggers', async () => {
     await migrate(drizzle(sql), { migrationsFolder: MIGRATIONS_FOLDER });
     const tables = await sql<{ count: number }[]>`
       select count(*)::int as count from information_schema.tables
@@ -159,8 +159,8 @@ describePostgres.sequential('Gate 4 Studio real PostgreSQL closure', () => {
       select count(distinct trigger_name)::int as count
       from information_schema.triggers where trigger_schema = 'public'
     `;
-    expect(tables[0]?.count).toBe(36);
-    expect(triggers[0]?.count).toBe(26);
+    expect(tables[0]?.count).toBe(48);
+    expect(triggers[0]?.count).toBe(37);
     await expect(persistence.ping()).resolves.toBeUndefined();
   });
 

@@ -3,6 +3,12 @@
 import { Eyebrow, PrimaryCTA, TestMeta, Wordmark, WorldCard } from '../shared/client-ui';
 import { BackButton, Topbar } from '../navigation/client-chrome';
 import type { PublishedClientDefinition, RuntimeWorld } from '../../_lib/published-client';
+import {
+  useGrowthQuery,
+  type ProfileResponse,
+  type WorldAccessResponse,
+} from '../../_lib/growth-client';
+import { ShareAction } from '../growth/share-action';
 
 export function WorldEntryScreen({
   world,
@@ -11,6 +17,7 @@ export function WorldEntryScreen({
   onHome,
   onUnavailable,
   definition,
+  onBenefits,
 }: {
   world: RuntimeWorld;
   onBack: () => void;
@@ -18,8 +25,11 @@ export function WorldEntryScreen({
   onHome: () => void;
   onUnavailable: () => void;
   definition: PublishedClientDefinition | null;
+  onBenefits: () => void;
 }) {
   const available = world.available;
+  const access = useGrowthQuery<WorldAccessResponse>('/api/worlds/access');
+  const decision = access.data?.entries.find((entry) => entry.worldId === world.id);
   const testName = definition?.test.name ?? world.question;
   const description = definition?.test.description ?? world.description;
 
@@ -56,16 +66,36 @@ export function WorldEntryScreen({
         />
         <div className="world-entry__action">
           <PrimaryCTA
-            onClick={available ? onStart : onUnavailable}
+            onClick={!available ? onUnavailable : decision?.allowed ? onStart : onBenefits}
+            disabled={available && !decision}
             trail={available ? '进入' : '预览'}
           >
-            {available ? '开始探索' : '查看世界预告'}
+            {!available
+              ? '查看世界预告'
+              : !decision
+                ? '正在确认探索状态…'
+                : decision.allowed
+                  ? '开始探索'
+                  : '查看所需权益'}
           </PrimaryCTA>
+          {access.error ? (
+            <p role="alert">
+              {access.error}{' '}
+              <button className="text-link" type="button" onClick={access.retry}>
+                重试
+              </button>
+            </p>
+          ) : null}
           <p>
-            {available
-              ? '无需登录即可开始。完成所有选择后，将揭晓与你最接近的世界身份；你也可以随后保存这次探索。'
-              : '这扇门后的内容仍在准备中，当前不会生成身份或探索记录。'}
+            {decision && !decision.allowed
+              ? '这项体验需要对应权益。你可以先查看权益，也可以返回秘境选择免费世界。'
+              : available
+                ? '无需登录即可开始。完成所有选择后，将揭晓与你最接近的世界身份；你也可以随后保存这次探索。'
+                : '这扇门后的内容仍在准备中，当前不会生成身份或探索记录。'}
           </p>
+          {available ? (
+            <ShareAction target={{ kind: 'WORLD', worldSlug: world.slug }} label="分享这个世界" />
+          ) : null}
         </div>
       </section>
     </main>
@@ -81,6 +111,12 @@ export function WorldsScreen({
   onWorld: (world: RuntimeWorld) => void;
   worlds: readonly RuntimeWorld[];
 }) {
+  const progress = useGrowthQuery<ProfileResponse>('/api/me/profile');
+  const access = useGrowthQuery<WorldAccessResponse>('/api/worlds/access');
+  const completed = new Set(
+    progress.data?.profile?.worldDistribution.map((entry) => entry.worldId) ?? [],
+  );
+  const recommended = worlds.find((world) => world.available && !completed.has(world.id));
   return (
     <div className="page-frame worlds-page">
       <Topbar meta={`WORLD INDEX / ${String(worlds.length).padStart(2, '0')}`} onHome={onHome} />
@@ -96,20 +132,32 @@ export function WorldsScreen({
           </p>
         </header>
         <div className="world-card-grid world-card-grid--index">
-          {worlds.map((world, index) => (
-            <WorldCard
-              accent={world.accent}
-              description={world.question}
-              eyebrow={`${world.slug === 'three-kingdoms' ? '推荐' : '可探索'} / ${String(index + 1).padStart(2, '0')}`}
-              featured={world.slug === 'three-kingdoms'}
-              image={world.image}
-              imageAlt={world.imageAlt}
-              key={world.id}
-              meta={`${world.questionCount} · ${world.duration} · ${world.status}`}
-              onClick={() => onWorld(world)}
-              title={world.title}
-            />
-          ))}
+          {worlds.map((world, index) => {
+            const decision = access.data?.entries.find((entry) => entry.worldId === world.id);
+            const status = !world.available
+              ? '尚未开放'
+              : decision
+                ? decision.allowed
+                  ? decision.reason === 'FREE'
+                    ? '可直接探索'
+                    : '权益已解锁'
+                  : '需解锁权益'
+                : '查看探索条件';
+            return (
+              <WorldCard
+                accent={world.accent}
+                description={world.question}
+                eyebrow={`${completed.has(world.id) ? '已完成' : world.id === recommended?.id ? '推荐下一世界' : '可探索'} / ${String(index + 1).padStart(2, '0')}`}
+                featured={world.id === recommended?.id}
+                image={world.image}
+                imageAlt={world.imageAlt}
+                key={world.id}
+                meta={`${world.questionCount} · ${world.duration} · ${status}`}
+                onClick={() => onWorld(world)}
+                title={world.title}
+              />
+            );
+          })}
         </div>
       </main>
     </div>

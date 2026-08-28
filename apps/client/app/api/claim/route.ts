@@ -32,6 +32,9 @@ export async function POST(request: NextRequest) {
       rawGuestToken: request.cookies.get(GUEST_SESSION_COOKIE)?.value,
       idempotencyKey: body.idempotencyKey,
     });
+    // Core claim is already durable. If projection fails, retain the cookie and return an error;
+    // retrying the same canonical claim safely reconciles analytics/referral/ledger effects.
+    if (principal) await runtime.growth?.lifecycle.reconcileUser(principal.userId);
     const response = jsonNoStore({
       saved: true,
       outcome: claim.outcome,

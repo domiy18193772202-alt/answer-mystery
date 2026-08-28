@@ -40,6 +40,7 @@ class ClientApiError extends Error {
     this.code = code;
   }
 }
+export { ClientApiError };
 
 const RATE_LIMIT_CLIENT_SUBJECT_STORAGE_KEY = 'answer-mystery:rate-limit-client-subject:v1';
 let fallbackRateLimitClientSubject: string | null = null;
@@ -94,6 +95,7 @@ async function apiRequest(path: string, init?: RequestInit): Promise<unknown> {
   }
   return body;
 }
+export { apiRequest as clientApiRequest };
 
 async function publishedDefinition(
   testSlug: string,

@@ -1,0 +1,222 @@
+.operations-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-block: 24px;
+}
+.operations-stats > div {
+  border: 1px solid var(--line, #ded8cc);
+  border-radius: 10px;
+  padding: 24px;
+  background: #fffdf7;
+}
+.operations-stats dt {
+  color: #716b5e;
+  font-size: 13px;
+}
+.operations-stats dd {
+  margin: 12px 0 0;
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+}
+.operations-panel {
+  border: 1px solid var(--line, #ded8cc);
+  padding: 24px;
+  margin-block: 24px;
+  border-radius: 12px;
+  background: #fffdf8;
+  min-width: 0;
+}
+.operations-panel h2 {
+  margin-top: 0;
+  font-size: 21px;
+}
+.operations-panel p,
+.operations-environment {
+  color: #746d5c;
+  line-height: 1.8;
+  font-size: 14px;
+}
+.operations-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.operations-table-wrap {
+  overflow: auto;
+  margin-top: 20px;
+}
+.operations-table-wrap table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  text-align: left;
+}
+.operations-table-wrap th,
+.operations-table-wrap td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #e4ded2;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.operations-table-wrap th {
+  color: #746d5c;
+  font-weight: 500;
+}
+.operations-table-wrap small {
+  display: block;
+  line-height: 1.7;
+  color: #746d5c;
+}
+.operations-funnel {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+.operations-funnel li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.operations-funnel meter {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 12px;
+  accent-color: #816b39;
+}
+.operations-error,
+.operations-notice {
+  padding: 14px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  color: #934331;
+  background: #fff8ef;
+}
+.operations-notice {
+  color: #386452;
+}
+.operations-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+.studio-dialog:has(.operations-form) {
+  width: min(880px, calc(100vw - 40px));
+}
+.operations-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+}
+.operations-field input,
+.operations-field select,
+.operations-field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #b9b09f;
+  border-radius: 7px;
+  padding: 10px;
+  background: #fffdf8;
+  color: #342d22;
+  font: inherit;
+}
+.operations-field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+.operations-wide {
+  grid-column: 1 / -1;
+}
+.operations-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.operations-check input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+.operations-grants {
+  border: 1px solid #ded8cc;
+  border-radius: 8px;
+  padding: 18px;
+}
+.operations-grant {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 16px;
+}
+.operations-confirmation {
+  border-top: 1px solid #ded8cc;
+  padding-top: 20px;
+}
+.operations-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  position: sticky;
+  bottom: 0;
+  padding: 16px 0;
+  background: #fffdf8;
+}
+@media (max-width: 1100px) {
+  .operations-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .operations-columns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .operations-grant {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Only the read-only analytics route is available below the authoring breakpoint. */
+@media (max-width: 899px) {
+  .studio-root.has-mobile-analytics .studio-workspace,
+  .studio-root.has-mobile-analytics .skip-link {
+    display: block;
+  }
+  .studio-root.has-mobile-analytics .studio-narrow-notice {
+    display: none;
+  }
+  .studio-root.has-mobile-analytics .skip-link {
+    left: 12px;
+  }
+  .studio-root.has-mobile-analytics .workspace-chrome {
+    position: static;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 14px 16px;
+  }
+  .studio-root.has-mobile-analytics .workspace-chrome > div {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .studio-root.has-mobile-analytics .studio-page {
+    padding: 24px 16px;
+  }
+  .studio-root.has-mobile-analytics .operations-stats {
+    gap: 12px;
+  }
+  .studio-root.has-mobile-analytics .operations-stats > div,
+  .studio-root.has-mobile-analytics .operations-panel {
+    padding: 16px;
+  }
+  .studio-root.has-mobile-analytics .operations-stats dd {
+    font-size: 28px;
+  }
+}

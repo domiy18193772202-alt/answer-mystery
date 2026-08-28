@@ -1,0 +1,28 @@
+$ next build
+▲ Next.js 16.3.1 (Turbopack)
+✓ Running next.config.ts took 180ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 703ms
+  Running TypeScript ...
+  Finished TypeScript in 5.9s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/3) ...
+✓ Generating static pages using 11 workers (3/3) in 3.0s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /[...studioPath]
+├ ƒ /api/published/tests/[slug]
+├ ƒ /api/studio/audit
+├ ƒ /api/studio/commands
+├ ƒ /api/studio/operations
+├ ƒ /api/studio/session
+└ ƒ /api/studio/state
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

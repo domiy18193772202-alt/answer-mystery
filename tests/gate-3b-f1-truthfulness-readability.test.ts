@@ -10,15 +10,20 @@ function read(relativePath: string) {
 }
 
 describe('Gate 3B-F1 truthfulness and readability', () => {
-  it('keeps the fresh Home profile preview explicitly separate from real user state', () => {
+  it('uses real Gate 6 Home progress without restoring the retired illustrative profile', () => {
     const home = read('apps/client/app/_components/home/home-screen.tsx');
+    const progress = read('apps/client/app/_components/growth/home-progress.tsx');
 
     expect(home).not.toMatch(/69%|你的画像正在变得清晰|长期判断反复出现/);
     expect(home).toContain('无需注册即可开始');
-    expect(home).toContain('阶段画像示意 / 非真实结果');
-    expect(home).toContain('以下内容仅为结构预览，不是你的真实结果');
-    expect(home).toContain('当前阶段画像 · 示例');
-    expect(home).toContain('多个身份，会逐渐拼出此刻的你');
+    expect(home).toContain('<HomeProgress');
+    expect(home).not.toMatch(
+      /StageProfilePreview|PREVIEW_IDENTITIES|当前阶段画像 · 示例|完整度 63%/,
+    );
+    expect(progress).toContain("'/api/me/profile'");
+    expect(progress).toContain('profile.completedTestCount');
+    expect(progress).toContain('profile.exploredWorldCount');
+    expect(progress).toContain('先发现一个身份');
   });
 
   it('describes Three Kingdoms progress as bounded to the current experience', () => {

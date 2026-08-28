@@ -82,6 +82,10 @@ describe('Gate 1D Client refactor contract', () => {
       mystery: 'mine',
       collection: 'collection',
       worlds: 'discover',
+      'public-share': 'explore',
+      energy: 'mine',
+      benefits: 'mine',
+      checkout: 'mine',
     };
 
     for (const [screen, active] of Object.entries(activeByScreen)) {

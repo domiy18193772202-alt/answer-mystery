@@ -1,0 +1,77 @@
+$ pnpm --filter "./apps/*" build
+Scope: 2 of 14 workspace projects
+apps/studio build$ next build
+apps/client build$ next build
+apps/client build: ▲ Next.js 16.3.1 (Turbopack)
+apps/studio build: ▲ Next.js 16.3.1 (Turbopack)
+apps/client build: ✓ Running next.config.ts took 186ms
+apps/studio build: ✓ Running next.config.ts took 190ms
+apps/studio build:   Creating an optimized production build ...
+apps/client build:   Creating an optimized production build ...
+apps/studio build: ✓ Compiled successfully in 6.5s
+apps/studio build:   Running TypeScript ...
+apps/client build: ✓ Compiled successfully in 6.3s
+apps/client build:   Running TypeScript ...
+apps/client build:   Finished TypeScript in 19.5s ...
+apps/client build:   Collecting page data using 19 workers ...
+apps/studio build:   Finished TypeScript in 21.8s ...
+apps/studio build:   Collecting page data using 11 workers ...
+apps/client build:   Generating static pages using 19 workers (0/24) ...
+apps/client build:   Generating static pages using 19 workers (6/24) 
+apps/studio build:   Generating static pages using 11 workers (0/3) ...
+apps/client build:   Generating static pages using 19 workers (12/24) 
+apps/client build:   Generating static pages using 19 workers (18/24) 
+apps/client build: ✓ Generating static pages using 19 workers (24/24) in 1505ms
+apps/client build:   Finalizing page optimization ...
+apps/client build: Route (app)
+apps/client build: ┌ ƒ /
+apps/client build: ├ ○ /_not-found
+apps/client build: ├ ƒ /[...slug]
+apps/client build: ├ ƒ /api/access
+apps/client build: ├ ƒ /api/analytics/events
+apps/client build: ├ ƒ /api/attempt/answer
+apps/client build: ├ ƒ /api/attempt/complete
+apps/client build: ├ ƒ /api/attempt/current
+apps/client build: ├ ƒ /api/attempt/start
+apps/client build: ├ ƒ /api/claim
+apps/client build: ├ ƒ /api/commerce/catalog
+apps/client build: ├ ƒ /api/commerce/orders
+apps/client build: ├ ƒ /api/commerce/orders/[id]
+apps/client build: ├ ƒ /api/commerce/orders/[id]/cancel
+apps/client build: ├ ƒ /api/commerce/orders/[id]/pay
+apps/client build: ├ ƒ /api/commerce/redeem
+apps/client build: ├ ƒ /api/guest/session
+apps/client build: ├ ƒ /api/identity/status
+apps/client build: ├ ƒ /api/me/attempts
+apps/client build: ├ ƒ /api/me/collection
+apps/client build: ├ ƒ /api/me/entitlements
+apps/client build: ├ ƒ /api/me/identities
+apps/client build: ├ ƒ /api/me/profile
+apps/client build: ├ ƒ /api/me/rewards
+apps/client build: ├ ƒ /api/mock-auth/logout
+apps/client build: ├ ƒ /api/mock-auth/register
+apps/client build: ├ ƒ /api/payments/mock/callback
+apps/client build: ├ ƒ /api/public/catalog
+apps/client build: ├ ƒ /api/public/tests/[slug]
+apps/client build: ├ ƒ /api/share
+apps/client build: ├ ƒ /api/share/[code]
+apps/client build: ├ ƒ /api/share/[code]/open
+apps/client build: └ ƒ /api/worlds/access
+apps/client build: ○  (Static)   prerendered as static content
+apps/client build: ƒ  (Dynamic)  server-rendered on demand
+apps/client build: Done
+apps/studio build: ✓ Generating static pages using 11 workers (3/3) in 3.4s
+apps/studio build:   Finalizing page optimization ...
+apps/studio build: Route (app)
+apps/studio build: ┌ ○ /
+apps/studio build: ├ ○ /_not-found
+apps/studio build: ├ ƒ /[...studioPath]
+apps/studio build: ├ ƒ /api/published/tests/[slug]
+apps/studio build: ├ ƒ /api/studio/audit
+apps/studio build: ├ ƒ /api/studio/commands
+apps/studio build: ├ ƒ /api/studio/operations
+apps/studio build: ├ ƒ /api/studio/session
+apps/studio build: └ ƒ /api/studio/state
+apps/studio build: ○  (Static)   prerendered as static content
+apps/studio build: ƒ  (Dynamic)  server-rendered on demand
+apps/studio build: Done

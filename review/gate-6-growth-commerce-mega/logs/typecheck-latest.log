@@ -1,0 +1,6 @@
+$ tsc --noEmit -p tsconfig.json && pnpm --filter "./apps/*" typecheck
+Scope: 2 of 14 workspace projects
+apps/client typecheck$ tsc --noEmit
+apps/studio typecheck$ tsc --noEmit
+apps/studio typecheck: Done
+apps/client typecheck: Done

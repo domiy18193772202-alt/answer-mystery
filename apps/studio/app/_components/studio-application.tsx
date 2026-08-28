@@ -22,6 +22,7 @@ import { StudioLiveProvider, useStudioLive } from './studio-live-context';
 import { StudioShell } from './studio-shell';
 import { TestEditorView } from './test-editor-live';
 import { ContentPackView, PortfolioView } from './studio-portfolio-views';
+import { OperationsView } from './studio-operations-view';
 
 export function StudioApplication() {
   return (
@@ -111,6 +112,18 @@ function RouteView({ pathname }: { readonly pathname: string }) {
   if (pathname === '/data') return <DataView />;
   if (pathname === '/publications') return <PublicationsView />;
   if (pathname === '/audit') return <AuditView />;
+  if (
+    pathname === '/growth' ||
+    pathname === '/commerce' ||
+    pathname === '/analytics' ||
+    pathname === '/profiles'
+  )
+    return (
+      <OperationsView
+        key={pathname}
+        section={pathname.slice(1) as 'growth' | 'commerce' | 'analytics' | 'profiles'}
+      />
+    );
   return (
     <div className="studio-page">
       <span className="section-kicker">NOT FOUND</span>

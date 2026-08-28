@@ -206,3 +206,9 @@ Gate 5 generalizes the runtime from the single Three Kingdoms test to arbitrary 
 - Content Packs are a deterministic transport format (validate / dry run / import / re-import / conflict / export) over the normalized Studio Draft graph; import never auto-publishes and no runtime/audit timestamp leaks into the hash.
 - Six worlds are published: Three Kingdoms, Shanhai Jing, Journey to the West, Jianghu, Afterlight (末日), and Greek Myth — 72 questions / 288 options / 72 characters in total.
 - Detailed records: `docs/gate-5-multi-world-runtime.md`, `docs/content-pack-format.md`, `docs/content-authoring-guidelines.md`, `docs/runtime-version-pinning.md`.
+
+## Gate 6 growth and commerce candidate
+
+Gate 6 adds derived Stage Profiles, safe public sharing, single-level direct referral, a noncash energy ledger, server-priced local orders, signed MockPayment, entitlements and first-party operations analytics. It preserves the existing engine, canonical results, publication/version binding and claim contracts. The six current worlds remain free.
+
+The implementation contract and production boundaries are in [Gate 6 growth and commerce](gate-6-growth-commerce.md). Candidate evidence is in `review/gate-6-growth-commerce-mega/`; its receipt distinguishes automated verification, native keyboard evidence and human acceptance. No real payment, production deployment, commission or withdrawal is enabled.

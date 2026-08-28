@@ -1,6 +1,7 @@
 'use client';
 
-import { useUserCollection } from '../../_lib/use-user-archive';
+import { useGrowthQuery, type CollectionResponse } from '../../_lib/growth-client';
+import { ShareAction } from '../growth/share-action';
 import { Eyebrow, SecondaryCTA } from '../shared/client-ui';
 import { Topbar } from '../navigation/client-chrome';
 import { archivedResultVisual, type RuntimeWorld } from '../../_lib/published-client';
@@ -22,7 +23,8 @@ export function CollectionScreen({
   onWorlds: () => void;
   worlds: readonly RuntimeWorld[];
 }) {
-  const collection = useUserCollection();
+  const collection = useGrowthQuery<CollectionResponse>('/api/me/identities');
+  const groups = [...new Set(collection.data?.entries.map((entry) => entry.worldId) ?? [])];
 
   return (
     <div className="page-frame collection-page">
@@ -45,7 +47,7 @@ export function CollectionScreen({
             <h2>身份图鉴没有成功载入</h2>
             <SecondaryCTA onClick={collection.retry}>重新读取</SecondaryCTA>
           </section>
-        ) : !collection.authenticated || collection.data?.entries.length === 0 ? (
+        ) : collection.data?.entries.length === 0 ? (
           <section className="collection-empty-experience">
             <div className="archive-state archive-state--empty">
               <Eyebrow>身份图鉴 / 尚待点亮</Eyebrow>
@@ -76,50 +78,73 @@ export function CollectionScreen({
             <p className="collection-count" role="status">
               已获得身份 {collection.data?.totalIdentities ?? 0} 个
             </p>
-            <div className="collection-grid">
-              {collection.data?.entries.map((entry) => {
-                const visual = archivedResultVisual(
-                  entry.characterId,
-                  entry.displayName,
-                  entry.worldSlug ?? entry.worldId,
-                  entry.worldName,
-                );
-                return (
-                  <article
-                    aria-labelledby={`collection-${entry.characterId}`}
-                    className="collection-identity"
-                    key={`${entry.worldId}:${entry.characterId}`}
-                  >
-                    <div
-                      aria-label={visual.imageAlt}
-                      className="collection-identity__image"
-                      role="img"
-                      style={{ backgroundImage: `url(${visual.image})` }}
-                    />
-                    <div className="collection-identity__veil" />
-                    <div className="collection-identity__copy">
-                      <Eyebrow>已获得身份 / {entry.worldName}</Eyebrow>
-                      <div className="collection-identity__heading">
-                        <h2 id={`collection-${entry.characterId}`}>{entry.displayName}</h2>
-                        <strong aria-label={`最高契合度 ${entry.highestMatchScore}%`}>
-                          {Math.round(entry.highestMatchScore * 10) / 10}%
-                        </strong>
-                      </div>
-                      <dl className="collection-entry-facts">
-                        <div>
-                          <dt>首次获得</dt>
-                          <dd>{formatDate(entry.firstAcquiredAt)}</dd>
-                        </div>
-                        <div>
-                          <dt>获得次数</dt>
-                          <dd>×{entry.acquiredCount}</dd>
-                        </div>
-                      </dl>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+            {collection.data && !collection.data.authenticated ? (
+              <p className="growth-saved-note">
+                这些身份暂存在当前访客会话。到“我的”保存后，才会归入账号。
+              </p>
+            ) : null}
+            {groups.map((worldId) => (
+              <section className="growth-collection-group" key={worldId}>
+                <h2>
+                  {collection.data?.entries.find((entry) => entry.worldId === worldId)?.worldName}
+                </h2>
+                <div className="collection-grid">
+                  {collection.data?.entries
+                    .filter((entry) => entry.worldId === worldId)
+                    .map((entry) => {
+                      const visual = archivedResultVisual(
+                        entry.characterId,
+                        entry.displayName,
+                        entry.worldSlug ?? entry.worldId,
+                        entry.worldName,
+                      );
+                      return (
+                        <article
+                          aria-labelledby={`collection-${entry.worldId}-${entry.characterId}`}
+                          className="collection-identity"
+                          key={`${entry.worldId}:${entry.characterId}`}
+                        >
+                          <div
+                            aria-label={visual.imageAlt}
+                            className="collection-identity__image"
+                            role="img"
+                            style={{ backgroundImage: `url(${visual.image})` }}
+                          />
+                          <div className="collection-identity__veil" />
+                          <div className="collection-identity__copy">
+                            <Eyebrow>已获得身份 / {entry.worldName}</Eyebrow>
+                            <div className="collection-identity__heading">
+                              <h3 id={`collection-${entry.worldId}-${entry.characterId}`}>
+                                {entry.displayName}
+                              </h3>
+                              <strong aria-label={`最高契合度 ${entry.highestMatchScore}%`}>
+                                {Math.round(entry.highestMatchScore * 10) / 10}%
+                              </strong>
+                            </div>
+                            <dl className="collection-entry-facts">
+                              <div>
+                                <dt>首次获得</dt>
+                                <dd>{formatDate(entry.firstAcquiredAt)}</dd>
+                              </div>
+                              <div>
+                                <dt>获得次数</dt>
+                                <dd>×{entry.acquiredCount}</dd>
+                              </div>
+                              <div>
+                                <dt>最近解锁</dt>
+                                <dd>{formatDate(entry.lastAcquiredAt)}</dd>
+                              </div>
+                            </dl>
+                            <ShareAction
+                              target={{ kind: 'IDENTITY', attemptId: entry.latestAttemptId }}
+                            />
+                          </div>
+                        </article>
+                      );
+                    })}
+                </div>
+              </section>
+            ))}
             <section className="archive-actions">
               <div>
                 <Eyebrow>新的身份仍在门后</Eyebrow>

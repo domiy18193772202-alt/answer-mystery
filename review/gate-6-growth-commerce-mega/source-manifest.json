@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 1,
+  "baselineHead": "29f7c50b5b898c787c87e2f3ddd8dba4a0ca1260",
+  "branch": "codex/v1-gate6-growth-commerce",
+  "payloadScope": "GATE6_OVERLAY_ON_EXACT_BASELINE",
+  "deletions": [],
+  "files": [
+    {
+      "path": ".prettierignore",
+      "bytes": 1447,
+      "sha256": "f1eae18213b45793a4a29761460e8a92cf9324b892c2fb17d6aea809a6e11b03"
+    },
+    {
+      "path": "apps/client/app/_components/archive/mystery-screen.tsx",
+      "bytes": 11002,
+      "sha256": "aeffea097a5ecdf3bad8396c93c7494461b128a086f4520d28dade5d1af89fc7"
+    },
+    {
+      "path": "apps/client/app/_components/client-contract.ts",
+      "bytes": 5180,
+      "sha256": "ecf54e43c1e6317a74673b7389ffe153c20d7fd8acf0b79c9c01c0e87a8545ca"
+    },
+    {
+      "path": "apps/client/app/_components/collection/collection-screen.tsx",
+      "bytes": 7013,
+      "sha256": "34df64bdd305c4dc854166f093ec85972c64b8e388e72815405ee53b99b7fb5a"
+    },
+    {
+      "path": "apps/client/app/_components/growth/commerce-screen.tsx",
+      "bytes": 15065,
+      "sha256": "df54dab9b26c50464e540959680c286b286c9995415d14576164bf582caf87b8"
+    },
+    {
+      "path": "apps/client/app/_components/growth/energy-screen.tsx",
+      "bytes": 4434,
+      "sha256": "101f4a2bab152b837352f2aab7455129925fecd8ff9361e53d7d912b82730790"
+    },
+    {
+      "path": "apps/client/app/_components/growth/growth-route.tsx",
+      "bytes": 1859,
+      "sha256": "d2ac9d331afde4acb9731ddacd97aafbc039ae23fe6e79e51efa0dedbf6c1270"
+    },
+    {
+      "path": "apps/client/app/_components/growth/home-progress.tsx",
+      "bytes": 1985,
+      "sha256": "5742206d8df2f279e61ad03e7d98139a4166dc5166a55f2a611724c11bb593e1"
+    },
+    {
+      "path": "apps/client/app/_components/growth/profile-panel.tsx",
+      "bytes": 3197,
+      "sha256": "110cca8205cab93f13ae24f94605f44c9d26085375b0f72ce5cbdc0c14c66a9f"
+    },
+    {
+      "path": "apps/client/app/_components/growth/public-share-screen.tsx",
+      "bytes": 4077,
+      "sha256": "26c18c9e1e6d7b865a43bd3ce5725a2e25f0a81e79c3aa175bacee3c183a6217"
+    },
+    {
+      "path": "apps/client/app/_components/growth/session-recovery.tsx",
+      "bytes": 2289,
+      "sha256": "1762d11b98244fe1f7300e9bdeae3b3724af56ddcd115bb0f84692b4b270bb93"
+    },
+    {
+      "path": "apps/client/app/_components/growth/share-action.tsx",
+      "bytes": 2542,
+      "sha256": "9b1a070db05afea98d549cc57f89050cdc368aeb53ebbea53aee38208c73d09b"
+    },
+    {
+      "path": "apps/client/app/_components/home/home-screen.tsx",
+      "bytes": 6065,
+      "sha256": "8384cffad89f3e54457d3c58be40441d9fa7dd0d0357395850d896f73473bc47"
+    },
+    {
+      "path": "apps/client/app/_components/result/result-screens.tsx",
+      "bytes": 15138,
+      "sha256": "bece3b46cc8370df415cecd4623483473ea8bb1c8d794077137a8ba77976a123"
+    },
+    {
+      "path": "apps/client/app/_components/world/world-screens.tsx",
+      "bytes": 6733,
+      "sha256": "1712460431bc9c85ed05e283d97a25768ab218fda29df042948e505d34985912"
+    },
+    {
+      "path": "apps/client/app/_lib/growth-client.ts",
+      "bytes": 7487,
+      "sha256": "252d4bc3f7f531a971c13ca7ae83f911ffe2a183c4345f095513633b20d4e69d"
+    },
+    {
+      "path": "apps/client/app/_lib/use-published-guest-attempt.ts",
+      "bytes": 20784,
+      "sha256": "589d929307ba0d04de73aeb3027aac2381baf76710789e058e8fec3554e7ccf0"
+    },
+    {
+      "path": "apps/client/app/_server/growth-http.ts",
+      "bytes": 1995,
+      "sha256": "b5afc38cb17a6fc263f9b1025f141509d8f2f6071730f5daa85c2aa460c6b43c"
+    },
+    {
+      "path": "apps/client/app/_server/route-support.ts",
+      "bytes": 12438,
+      "sha256": "376db0e0a01aba8c1c5c2b2443ce01e40c67a4ea1f883f4df9eca2aa721538c4"
+    },
+    {
+      "path": "apps/client/app/_server/runtime.ts",
+      "bytes": 5840,
+      "sha256": "5d65f58f48ec88c90b0574aaa5385c95f0ffacfa84860aea0d6e17b56bf0d93d"
+    },
+    {
+      "path": "apps/client/app/api/access/route.ts",
+      "bytes": 904,
+      "sha256": "3269c7472ff51b24c94c1e4223faf9e781ad92bb43dc937f9b7eade5ca231087"
+    },
+    {
+      "path": "apps/client/app/api/analytics/events/route.ts",
+      "bytes": 627,
+      "sha256": "15067666effa3ff030e372e29808d3088e76c90e3c4caa1c0e70e5b009fd2949"
+    },
+    {
+      "path": "apps/client/app/api/attempt/complete/route.ts",
+      "bytes": 1437,
+      "sha256": "01ae3d15c494d99a79c0494c01db88b490fb3940cc4a50110322d5d00677319b"
+    },
+    {
+      "path": "apps/client/app/api/attempt/start/route.ts",
+      "bytes": 2838,
+      "sha256": "6a786385ac9984311b34410fea5c04fa737776aae7cedefb006497264c4e3b2b"
+    },
+    {
+      "path": "apps/client/app/api/claim/route.ts",
+      "bytes": 1717,
+      "sha256": "500238259930e9e4825f234f8a1e9913afc1d01a7c674296049c6cebbc8760f9"
+    },
+    {
+      "path": "apps/client/app/api/commerce/catalog/route.ts",
+      "bytes": 331,
+      "sha256": "21db7cd3f1f4297de57a704615b3d725a035152808158b015b49ec09188f9674"
+    },
+    {
+      "path": "apps/client/app/api/commerce/orders/[id]/cancel/route.ts",
+      "bytes": 536,
+      "sha256": "aaea72c5ebedbc33988939234a271ae636e61a81862479cb0da47ce4edad9e0d"
+    },
+    {
+      "path": "apps/client/app/api/commerce/orders/[id]/pay/route.ts",
+      "bytes": 532,
+      "sha256": "a2dc53e28c4dc5af5329260b7fe45bb0136a82ab2d40fdf205e2aab45bd420ae"
+    },
+    {
+      "path": "apps/client/app/api/commerce/orders/[id]/route.ts",
+      "bytes": 518,
+      "sha256": "05bab636cb8b5dd8f28ee4f6f9d33fd15a4b9ce76e3213e616d69b59f4384058"
+    },
+    {
+      "path": "apps/client/app/api/commerce/orders/route.ts",
+      "bytes": 636,
+      "sha256": "ac77c59ef850495a84d5759fc91acfa00fba8a294c3b8e8826e40599c4ea1a5b"
+    },
+    {
+      "path": "apps/client/app/api/commerce/redeem/route.ts",
+      "bytes": 609,
+      "sha256": "a9077fb4bfbb008661d22225b5c55d4386280b3350696c23b087e3afcd31a6b1"
+    },
+    {
+      "path": "apps/client/app/api/identity/status/route.ts",
+      "bytes": 1132,
+      "sha256": "965dbeeb919ac06f15013708b41e1a858e44c13a091de9f32bd2e28afc9c4ef1"
+    },
+    {
+      "path": "apps/client/app/api/me/entitlements/route.ts",
+      "bytes": 438,
+      "sha256": "ac3da4057e46b701d0199a4e677074f97c42450a46d965c1cb7269f998818499"
+    },
+    {
+      "path": "apps/client/app/api/me/identities/route.ts",
+      "bytes": 733,
+      "sha256": "64a4789695b9b3b294a51669f06ce7a7ab63c06901c1c8e2f53bfc791592668d"
+    },
+    {
+      "path": "apps/client/app/api/me/profile/route.ts",
+      "bytes": 855,
+      "sha256": "8741532a67e50536aae996daea69136631552d6f015e3fe8359cdd4a32e4ed1f"
+    },
+    {
+      "path": "apps/client/app/api/me/rewards/route.ts",
+      "bytes": 516,
+      "sha256": "65749b662e65ae3c3f94e351b0b7f043079e97c6330c1fa525acf8cb05148bb7"
+    },
+    {
+      "path": "apps/client/app/api/payments/mock/callback/route.ts",
+      "bytes": 1260,
+      "sha256": "45cd5d324fc40db7627e8ff17390d52d653cc0e2e9688b2f92376316f0cc89b2"
+    },
+    {
+      "path": "apps/client/app/api/share/[code]/open/route.ts",
+      "bytes": 526,
+      "sha256": "181e528a39b205abfc48310ed879a3e95bf0fb372595f024a196a20289527650"
+    },
+    {
+      "path": "apps/client/app/api/share/[code]/route.ts",
+      "bytes": 705,
+      "sha256": "c64c68687fe20a1a2c3f1623e99127819567148da16eb07ea4985a7eba928287"
+    },
+    {
+      "path": "apps/client/app/api/share/route.ts",
+      "bytes": 925,
+      "sha256": "53f4d6780f33586c1afc57f53b0ccc3b9e8d9c1846b9825c6836f3000d4a8f3d"
+    },
+    {
+      "path": "apps/client/app/api/worlds/access/route.ts",
+      "bytes": 1146,
+      "sha256": "27e09e6cf8572794385dd9f9d6b3dbb508938349c7a58ce5fb413f8d1a477f33"
+    },
+    {
+      "path": "apps/client/app/globals.css",
+      "bytes": 286,
+      "sha256": "7403b44be7ba5365690b013a6d701f24cd4c7418319dabd5a183f0d1c8990c70"
+    },
+    {
+      "path": "apps/client/app/prototype.tsx",
+      "bytes": 14265,
+      "sha256": "76a329f2d029205459d8c0ccf00e2d5821fb3bbb40ac134c11b66041095e51a3"
+    },
+    {
+      "path": "apps/client/app/styles/gate-6.css",
+      "bytes": 14671,
+      "sha256": "e6d26c64193be9cb6e2b664d81990436bc830d150707a9cc8cdcc314e068021f"
+    },
+    {
+      "path": "apps/client/next.config.ts",
+      "bytes": 1005,
+      "sha256": "8f167b9c356d9ad6f3eb2a7c118b048bc3d355418107f2ad2b20cd60b68587b1"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-application.tsx",
+      "bytes": 4375,
+      "sha256": "2f5e899015e344e5410e5b19f41fdbfd516d29c26f7beda63d0aa2ac493b0e5a"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-operation-editor.tsx",
+      "bytes": 16015,
+      "sha256": "ab4058d9043e4adf4cab4a9a0db467cdac04f34c5affefb50a19d6ecf92b1e6f"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-operations-view.tsx",
+      "bytes": 20146,
+      "sha256": "2a47b19f856e10d09d91d0c33cdaa518883422f114412e9881249bf5e64e677e"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-shell.tsx",
+      "bytes": 4550,
+      "sha256": "3c556fa69fcb3f5b359262cc4aadbddecb8bd9acbde5c631faac6e24aa04330c"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-ui.tsx",
+      "bytes": 4974,
+      "sha256": "e7ef021a6e87106e70c816279e692f869d99ec5d76f7bbd7273e3b2c8d47cd36"
+    },
+    {
+      "path": "apps/studio/app/_server/runtime.ts",
+      "bytes": 1775,
+      "sha256": "74f548b895ff1193497c5793622253f5fd10e4e6d320a75bcf7f4732b2cc7399"
+    },
+    {
+      "path": "apps/studio/app/api/studio/operations/route.ts",
+      "bytes": 2293,
+      "sha256": "ec8534bf86493225b365402b96acbaa38dd624bad7122ba1e1254847b3d1304a"
+    },
+    {
+      "path": "apps/studio/app/globals.css",
+      "bytes": 76213,
+      "sha256": "7094f714e88283e2f59a5c11e3d7ecf7fea1745dd35f63b69eeb286b875209d7"
+    },
+    {
+      "path": "apps/studio/app/operations.css",
+      "bytes": 4532,
+      "sha256": "b76c57c4bb087f66072f284cac6d2ab4da37baf3121827155a515c4388732fea"
+    },
+    {
+      "path": "apps/studio/next.config.ts",
+      "bytes": 856,
+      "sha256": "96a8e3db38c051282459da22e018d80df537bf92a9ed659ba35135da05c74450"
+    },
+    {
+      "path": "docs/architecture.md",
+      "bytes": 14026,
+      "sha256": "c521e84ef9bf8b09201991b17831d400bef53f72788b38ea0b450da4781ac084"
+    },
+    {
+      "path": "docs/gate-6-growth-commerce.md",
+      "bytes": 10450,
+      "sha256": "c42356bec68b22cc3e59a8e608ac4dfd692fd53c75d0393c8ee8a337c4e7211b"
+    },
+    {
+      "path": "drizzle.config.ts",
+      "bytes": 299,
+      "sha256": "6a2674fbe207c3c7d957b7b90b7508f27d8e44515d9607dcc5eca2c3d6772b78"
+    },
+    {
+      "path": "package.json",
+      "bytes": 2156,
+      "sha256": "ed374a8f40d9af7366c250ee9fe4ba0bf018273e0da8cd626e56c38b21897c44"
+    },
+    {
+      "path": "packages/analytics/package.json",
+      "bytes": 247,
+      "sha256": "d2f74423659aa35ccf04c2b6547bc6f9e5292a08123c905a7a63e194ef926ebd"
+    },
+    {
+      "path": "packages/analytics/src/index.ts",
+      "bytes": 4463,
+      "sha256": "e19b3f77b7b07375a70dd26e901aa8bf85534d7ad44214ca1a22d350bb1ba302"
+    },
+    {
+      "path": "packages/application/package.json",
+      "bytes": 1482,
+      "sha256": "fff471339167c04400e00243df7357e4392143b0a5452e25117ac87e18773c31"
+    },
+    {
+      "path": "packages/application/src/access-resolver.ts",
+      "bytes": 2817,
+      "sha256": "c1218d5dc8ccc6d9b1f19deb5e4c4428df24a82724da4bff606aae6777caabb9"
+    },
+    {
+      "path": "packages/application/src/commerce-service.ts",
+      "bytes": 12734,
+      "sha256": "87d41079a6be2cd7251c6db88d55fec929d608c7086de352068245f978ad09f4"
+    },
+    {
+      "path": "packages/application/src/growth-lifecycle-service.ts",
+      "bytes": 8482,
+      "sha256": "dfaba441c0fb1e8022f9b19e22d3a4097be13ec79b7b4bf9d4d805fb6c59bde8"
+    },
+    {
+      "path": "packages/application/src/growth-operations-service.ts",
+      "bytes": 6881,
+      "sha256": "3af5190823d982dcc3d053233b4bfc41c573624b7a48bf7177d991177ac082e2"
+    },
+    {
+      "path": "packages/application/src/growth-runtime.ts",
+      "bytes": 1610,
+      "sha256": "de23f40ec258ce38dd2209de504dd947b614425e6c225d4e46249ca8d3e9d3f8"
+    },
+    {
+      "path": "packages/application/src/growth-support.ts",
+      "bytes": 3015,
+      "sha256": "b7f154e3a541fe4da08858b273207111b23238767808bc9f2fdbf01213a62a83"
+    },
+    {
+      "path": "packages/application/src/index.ts",
+      "bytes": 1084,
+      "sha256": "49276e1cf2511e7e144ebda5d38aacd1765f39a0e5ebbd051031f6e168120180"
+    },
+    {
+      "path": "packages/application/src/reward-ledger-service.ts",
+      "bytes": 3206,
+      "sha256": "5f9d6df000104bb6e2d7ae9b78f979452caef04dd449b1087c48df620d5939d0"
+    },
+    {
+      "path": "packages/application/src/sharing-service.ts",
+      "bytes": 7319,
+      "sha256": "05b6c5bcaea78fbf4e4d870770068afb4c9a234a606d78a82e07d018a81c6cf0"
+    },
+    {
+      "path": "packages/application/src/stage-profile-service.ts",
+      "bytes": 8083,
+      "sha256": "0b6d8a27bf61b10528a527d451b67eedcbcc681a1d33038e1c7a0fcb2484dbf6"
+    },
+    {
+      "path": "packages/database/drizzle/0007_burly_forgotten_one.sql",
+      "bytes": 16658,
+      "sha256": "5a22f3735d08838c2240531ab9a1678ab34f5abe06466dcef90ddedb03db15e0"
+    },
+    {
+      "path": "packages/database/drizzle/0008_curved_synch.sql",
+      "bytes": 12131,
+      "sha256": "012dccfbf5a1cb5736cc9de4de512b8cc434186519b58ab155fc6fd0a598f79c"
+    },
+    {
+      "path": "packages/database/drizzle/meta/0007_snapshot.json",
+      "bytes": 175589,
+      "sha256": "aadfbe51a424fd1e3bcc5dd8edd104b3ac3e44cb3c353c1c92d6a7a3e822b8ac"
+    },
+    {
+      "path": "packages/database/drizzle/meta/0008_snapshot.json",
+      "bytes": 175740,
+      "sha256": "a828d70b08cef4a079242952ac619e2b1e083f86a4866e0d37f36bc03ccc317f"
+    },
+    {
+      "path": "packages/database/drizzle/meta/_journal.json",
+      "bytes": 1366,
+      "sha256": "cbc6476c264ae2943036dc25affcd1b6e4426dbdb048f3fc63cf42e58fe14c44"
+    },
+    {
+      "path": "packages/database/scripts/check.mjs",
+      "bytes": 3792,
+      "sha256": "447f46d26be102050d3749aa5d5526f4a6bd02f223fbea3383adbe7af9f7c9e6"
+    },
+    {
+      "path": "packages/database/src/postgres/growth-commerce-repositories.ts",
+      "bytes": 5322,
+      "sha256": "c223885110b17f60f94f4e48099b855b176ec139ab5eb59aa6ed093115972e21"
+    },
+    {
+      "path": "packages/database/src/postgres/growth-connection.ts",
+      "bytes": 1834,
+      "sha256": "7b018c25949c193c2d67962a1fe78c40fd0fd49ae72301bb64b3b9211952b21d"
+    },
+    {
+      "path": "packages/database/src/postgres/growth-repositories.ts",
+      "bytes": 10952,
+      "sha256": "497acfd4370fa08cd5be8f4fca8cbbaa421b2079ba6f7a13c8402dd39d96e3da"
+    },
+    {
+      "path": "packages/database/src/postgres/growth-schema.ts",
+      "bytes": 12771,
+      "sha256": "28755053879d684f665908a45d3ccda6770f116c3a8b98f6b0d6d07a14d69a61"
+    },
+    {
+      "path": "packages/database/src/postgres/index.ts",
+      "bytes": 234,
+      "sha256": "6ecb4c8ae567d9478f0e703f4eb839a0266064687bcf8326b60a83c17df93350"
+    },
+    {
+      "path": "packages/domain/package.json",
+      "bytes": 583,
+      "sha256": "50f76d2eac42397fc594ba2ade99dca77a426d47790ae3b5699520597b401439"
+    },
+    {
+      "path": "packages/domain/src/growth/analytics.ts",
+      "bytes": 1909,
+      "sha256": "b669a55b23744c27596e88b86d38a98db42af56249e9960b66d2786a39d01895"
+    },
+    {
+      "path": "packages/domain/src/growth/commerce.ts",
+      "bytes": 3205,
+      "sha256": "08db9a8efc3c32a830405e0bcfc8646946ce65b35512dea17840cef37d55aab5"
+    },
+    {
+      "path": "packages/domain/src/growth/index.ts",
+      "bytes": 143,
+      "sha256": "7541eb64c190f2870db0f3234680227242bdcea8d926d5052eafef8074d783c1"
+    },
+    {
+      "path": "packages/domain/src/growth/profile.ts",
+      "bytes": 2342,
+      "sha256": "ca242cd8fe1eb37a45fa7775884ff4cfbae2f7b98b671529aaf1c97f59294e55"
+    },
+    {
+      "path": "packages/domain/src/growth/repositories.ts",
+      "bytes": 3744,
+      "sha256": "d3770fd6db05767ff7d7284aae07aeacfac393cc31864c7df3e09fc0976e0a44"
+    },
+    {
+      "path": "packages/domain/src/growth/sharing.ts",
+      "bytes": 2225,
+      "sha256": "712891682d6c8d192d177b67cebe1678d8361b9e82f111f7f6f7d473698d2014"
+    },
+    {
+      "path": "packages/domain/src/studio-authoring/contracts.ts",
+      "bytes": 15121,
+      "sha256": "4cb3951767764ba48adc45b159ddd02987dbfdcf115678b90d36174db6d7787f"
+    },
+    {
+      "path": "packages/payments/package.json",
+      "bytes": 246,
+      "sha256": "33fbb81b91d89c05296471960c2be95b11f3a868fac85fb30f344ff3ddac91cb"
+    },
+    {
+      "path": "packages/payments/src/index.ts",
+      "bytes": 2053,
+      "sha256": "fe338a735eb122df1a86cc42a7067084780388f13ec2c81310e204a67114a7c7"
+    },
+    {
+      "path": "packages/referrals/package.json",
+      "bytes": 247,
+      "sha256": "9e41291e04a17068d918f2ac8b0d906787be877797da89ffb4dc078c8806d677"
+    },
+    {
+      "path": "packages/referrals/src/index.ts",
+      "bytes": 901,
+      "sha256": "7e8a03a0df2d99737b64be90075dae0d0d64b1e0a69bf615652104c4e4fcb452"
+    },
+    {
+      "path": "packages/schemas/src/growth.ts",
+      "bytes": 4942,
+      "sha256": "f8b5cebad1fa103add5e85723661f4b0982dc0b14b577ff0898404aa74638fd4"
+    },
+    {
+      "path": "packages/schemas/src/index.ts",
+      "bytes": 225,
+      "sha256": "12c6c7da8d3a215bec8e4c3c73708247e58975f3419390e9480b34ef99a518b3"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "bytes": 123670,
+      "sha256": "340a4269dcb965b55b24221fba2e603fa268448c4c568888a840be4f498eec04"
+    },
+    {
+      "path": "scripts/gate-6/package-review.py",
+      "bytes": 15824,
+      "sha256": "e69126738bd05273b8f8d545c57ef4584761da2222cd0679d21807292a83d42d"
+    },
+    {
+      "path": "scripts/gate-6/run-local.ps1",
+      "bytes": 3740,
+      "sha256": "6f2443155be2cf805e40306d162c069db0227252e41878312f75f0681643ba70"
+    },
+    {
+      "path": "tests/fixtures/gate-6-harness.ts",
+      "bytes": 6292,
+      "sha256": "8038222a70a48ae614dd512ab5dad10ecfd5e74d3b484c4faceb3150e1144cac"
+    },
+    {
+      "path": "tests/fixtures/gate-6-postgres.ts",
+      "bytes": 3532,
+      "sha256": "83000304f8f90848479ce0ca1e02b4edc8ab798b921edc24d0ebad4c15c2c9fb"
+    },
+    {
+      "path": "tests/gate-1d-client-refactor.test.ts",
+      "bytes": 5197,
+      "sha256": "09b8aadfe7f7a930a4c36e92e488766402686f6db39b29d94e677efb0a110809"
+    },
+    {
+      "path": "tests/gate-3b-f1-truthfulness-readability.test.ts",
+      "bytes": 4747,
+      "sha256": "e982b268ff5ca0ee43fcf66c14d9ecbae0f6d50950143f24e4424a15ed801abb"
+    },
+    {
+      "path": "tests/gate-3c-mega-f1-motion-contract.test.ts",
+      "bytes": 5276,
+      "sha256": "ce6027e310ff121802816e4cc34052e86742c91ec2375047ec43e062838d1c19"
+    },
+    {
+      "path": "tests/gate-6-domain.test.ts",
+      "bytes": 15311,
+      "sha256": "e1ff6842f384bf0ec38172efa02d44b84370f5159f3a03bbb92e1791738d4378"
+    },
+    {
+      "path": "tests/integration/gate-4-studio-postgres.integration.test.ts",
+      "bytes": 67497,
+      "sha256": "7caa11929a4e8b4b5f0d4cf1e3566a306f8645e31ddcc9e6e8694cfeec5d90df"
+    },
+    {
+      "path": "tests/integration/gate-5-multi-world-postgres.integration.test.ts",
+      "bytes": 30899,
+      "sha256": "188418ac0f7a9636c309f0cf8b037c57a6c47955f0a9408d15720471902b0352"
+    },
+    {
+      "path": "tests/integration/gate-6-growth-commerce-postgres.integration.test.ts",
+      "bytes": 40921,
+      "sha256": "6af67bd054f0c95affb0f5b2f97cc841a7c6749660c41c6251f816f76a2f853a"
+    },
+    {
+      "path": "tests/integration/gate-6-http-security.integration.test.ts",
+      "bytes": 17500,
+      "sha256": "bd960b5bf978014978dc46ed4282a06170adc1546561d0daf1c4bbef9b022c53"
+    },
+    {
+      "path": "tests/integration/gate-6-review-bootstrap.integration.test.ts",
+      "bytes": 3370,
+      "sha256": "28c342fe382c9f5d62f9361201a4a7198651a38662ee0619f97c600fbfb1840e"
+    }
+  ]
+}

@@ -22,7 +22,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json && pnpm --filter \"./apps/*\" typecheck",
     "test": "vitest run",
     "test:unit": "vitest run",
-    "test:integration": "vitest run --config scripts/vitest.integration.config.ts tests/integration/gate-3c-postgres.integration.test.ts tests/integration/gate-4-studio-postgres.integration.test.ts tests/integration/gate-5-multi-world-postgres.integration.test.ts tests/integration/gate-5-route-version-pin-regression.integration.test.ts",
+    "test:integration": "vitest run --config scripts/vitest.integration.config.ts tests/integration/gate-3c-postgres.integration.test.ts tests/integration/gate-4-studio-postgres.integration.test.ts tests/integration/gate-5-multi-world-postgres.integration.test.ts tests/integration/gate-5-route-version-pin-regression.integration.test.ts tests/integration/gate-6-growth-commerce-postgres.integration.test.ts tests/integration/gate-6-http-security.integration.test.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:foundation": "node scripts/check-foundation.mjs",

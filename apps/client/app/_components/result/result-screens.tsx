@@ -18,6 +18,7 @@ import {
   TraitRow,
 } from '../shared/client-ui';
 import { Topbar, BackButton } from '../navigation/client-chrome';
+import { ShareAction } from '../growth/share-action';
 
 const RESULT_PARTICLES = [
   { x: 21, y: 34, size: 2, delay: 0 },
@@ -166,6 +167,7 @@ export function ResultRevealScreen({
 }
 
 export function ResultScreen({
+  attemptId,
   answers,
   result,
   recordOpen,
@@ -184,6 +186,7 @@ export function ResultScreen({
   world,
 }: {
   answers: readonly AttemptAnswerDto[];
+  attemptId?: string;
   result: AttemptResultDto;
   recordOpen: boolean;
   onToggleRecord: () => void;
@@ -289,7 +292,7 @@ export function ResultScreen({
                     {saved ? '已保存到我的秘境' : claiming ? '正在收入我的秘境' : '保存到我的秘境'}
                   </PrimaryCTA>
                   <p className="runtime-note">
-                    保存后，你可以在“我的秘境”和身份图鉴中查看这次探索。
+                    保存结果，累积阶段画像，收藏不同世界的身份。当前为本地账号演练，未接入真实登录。
                   </p>
                 </>
               ) : (
@@ -308,6 +311,7 @@ export function ResultScreen({
                 </>
               ) : null}
               <SecondaryCTA onClick={onHome}>返回首页</SecondaryCTA>
+              {attemptId ? <ShareAction target={{ kind: 'RESULT', attemptId }} /> : null}
               <button
                 aria-expanded={recordOpen}
                 className="text-action"
@@ -380,14 +384,14 @@ export function ResultUnavailableScreen({
 }
 
 export function ShareScreen({
+  attemptId,
   onBack,
-  onSharePlaceholder,
   onHome,
   result,
   world,
 }: {
   onBack: () => void;
-  onSharePlaceholder: () => void;
+  attemptId?: string;
   onHome: () => void;
   result: AttemptResultDto;
   world: RuntimeWorld;
@@ -418,9 +422,9 @@ export function ShareScreen({
           <SurfaceBezel className="share-controls">
             <Eyebrow>预览操作</Eyebrow>
             <h2>预览沿用本次身份结果</h2>
-            <p>图片导出与分享尚未开放；本页不会替换你的身份或契合度。</p>
-            <SecondaryCTA onClick={onSharePlaceholder}>分享功能尚未开放</SecondaryCTA>
-            <small>不会请求外部应用权限，也不会上传任何数据。</small>
+            <p>生成公开身份摘要，让朋友也来探索自己的答案。</p>
+            {attemptId ? <ShareAction target={{ kind: 'RESULT', attemptId }} /> : null}
+            <small>只公开世界、身份与简短描述，不公开答案或完整画像。</small>
           </SurfaceBezel>
         </div>
       </main>

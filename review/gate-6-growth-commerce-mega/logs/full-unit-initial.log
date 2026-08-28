@@ -1,0 +1,2250 @@
+$ vitest run
+
+ RUN  v4.1.11 D:/Projects2/answer-mystery
+
+ ❯ tests/gate-3b-f1-truthfulness-readability.test.ts (6 tests | 1 failed) 55ms
+     × keeps the fresh Home profile preview explicitly separate from real user state 40ms
+ ❯ tests/gate-3c-mega-f1-motion-contract.test.ts (6 tests | 1 failed) 105ms
+     × uses product language on every consumer-facing route 62ms
+ ❯ tests/gate-1d-client-refactor.test.ts (4 tests | 1 failed) 38ms
+     × keeps orchestration small while preserving result and collection responsibilities 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gate-1d-client-refactor.test.ts > Gate 1D Client refactor contract > keeps orchestration small while preserving result and collection responsibilities
+AssertionError: expected 415 to be less than 400
+ ❯ tests/gate-1d-client-refactor.test.ts:126:42
+    124|     // orchestration shell. The cap still keeps the file bounded while…
+    125|     // below remain enforced.
+    126|     expect(prototype.split('\n').length).toBeLessThan(400);
+       |                                          ^
+    127|     expect(prototype).not.toContain('function HomeScreen');
+    128|     expect(prototype).not.toContain('function ResultScreen');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/gate-3b-f1-truthfulness-readability.test.ts > Gate 3B-F1 truthfulness and readability > keeps the fresh Home profile preview explicitly separate from real user state
+AssertionError: expected '\'use client\';\n\nimport type { Runt…' to contain '阶段画像示意 / 非真实结果'
+
+- Expected
++ Received
+
+- 阶段画像示意 / 非真实结果
++ 'use client';
++
++ import type { RuntimeWorld } from '../../_lib/published-client';
++ import { Topbar } from '../navigation/client-chrome';
++ import { HomeProgress } from '../growth/home-progress';
++ import {
++   activateButtonFromKeyboard,
++   Eyebrow,
++   PrimaryCTA,
++   SecondaryCTA,
++   WorldCard,
++ } from '../shared/client-ui';
++
++ const HERO_WORLD_SLUGS = ['three-kingdoms', 'shanhai', 'jianghu', 'afterlight'] as const;
++
++ function worldType(world: RuntimeWorld): string {
++   return world.slug === 'three-kingdoms' ? '推荐' : '可探索';
++ }
++
++ function HeroWorldFragment({ world, onEnter }: { world: RuntimeWorld; onEnter: () => void }) {
++   return (
++     <button
++       aria-label={`进入${world.title}：${world.question}`}
++       className="platform-hero__fragment"
++       onClick={onEnter}
++       onKeyDown={activateButtonFromKeyboard}
++       style={{ backgroundImage: `url(${world.image})` }}
++       type="button"
++     >
++       <span>{worldType(world)}</span>
++       <strong>
++         <span className="platform-hero__fragment-full">{world.title}</span>
++         <span className="platform-hero__fragment-short">{world.shortTitle}</span>
++       </strong>
++     </button>
++   );
++ }
++
++ export function HomeScreen({
++   onNavigate,
++   onWorld,
++   worlds,
++ }: {
++   onNavigate: (path: string, transition?: boolean) => void;
++   onWorld: (world: RuntimeWorld) => void;
++   worlds: readonly RuntimeWorld[];
++ }) {
++   const availableWorlds = worlds.filter((world) => world.available);
++   const startWorld =
++     availableWorlds.find((world) => world.slug === 'three-kingdoms') ?? availableWorlds[0];
++   const heroWorlds = HERO_WORLD_SLUGS.map((slug) =>
++     worlds.find((world) => world.slug === slug),
++   ).filter((world): world is RuntimeWorld => Boolean(world));
++
++   if (!startWorld) return null;
++
++   return (
++     <div className="page-frame home-page">
++       <Topbar
++         meta={`MULTI-WORLD / ${String(worlds.length).padStart(2, '0')}`}
++         onHome={() => onNavigate('/')}
++       />
++       <main id="main-content">
++         <section aria-labelledby="platform-hero-title" className="platform-hero">
++           <div className="platform-hero__copy">
++             <Eyebrow>每一次选择，都更靠近此刻的你</Eyebrow>
++             <p className="platform-hero__brand">答案秘境</p>
++             <h1 id="platform-hero-title">
++               <span>在不同世界里，</span>
++               <span>发现不同侧面的自己</span>
++             </h1>
++             <p className="platform-hero__lead">
++               进入三国、神话、江湖、末日等不同世界做出选择。每一次探索都会留下一个身份，多个世界会逐渐拼出这个阶段的你。
++             </p>
++             <div className="platform-hero__actions">
++               <PrimaryCTA onClick={() => onWorld(startWorld)} trail="进入">
++                 开始探索
++               </PrimaryCTA>
++               <SecondaryCTA onClick={() => onNavigate('/worlds')}>查看所有秘境</SecondaryCTA>
++             </div>
++             <p className="platform-hero__access-note">无需注册即可开始，完成后再决定是否保存。</p>
++             <ul className="platform-hero__promise" aria-label="产品价值">
++               <li>一个世界，一个身份</li>
++               <li>多次探索，一份阶段画像</li>
++               <li>持续记录，看见变化中的你</li>
++             </ul>
++           </div>
++
++           <div className="platform-hero__gateway" aria-label="多个可探索世界">
++             {heroWorlds.map((world) => (
++               <HeroWorldFragment key={world.id} onEnter={() => onWorld(world)} world={world} />
++             ))}
++           </div>
++         </section>
++
++         <section aria-labelledby="world-explorer-title" className="home-worlds" id="world-explorer">
++           <div className="section-heading-row home-worlds__heading">
++             <div>
++               <Eyebrow>六个世界 / 下一段旅程</Eyebrow>
++               <h2 id="world-explorer-title">选择一个世界，开启你的探索</h2>
++               <p>六个世界使用同一套清晰入口，却会把你放进完全不同的处境与选择。</p>
++             </div>
++             <SecondaryCTA onClick={() => onNavigate('/worlds')}>进入秘境索引</SecondaryCTA>
++           </div>
++           <div className="world-card-grid world-card-grid--home">
++             {worlds.map((world, index) => (
++               <WorldCard
++                 accent={world.accent}
++                 description={world.question}
++                 eyebrow={`${worldType(world)} / ${String(index + 1).padStart(2, '0')}`}
++                 featured={world.slug === 'three-kingdoms'}
++                 image={world.image}
++                 imageAlt={world.imageAlt}
++                 key={world.id}
++                 meta={`${world.questionCount} · ${world.duration} · ${world.status}`}
++                 onClick={() => onWorld(world)}
++                 title={world.title}
++               />
++             ))}
++           </div>
++         </section>
++
++         <section aria-labelledby="journey-title" className="home-journey">
++           <div className="home-journey__heading">
++             <Eyebrow>WHY CONTINUE / 为什么继续</Eyebrow>
++             <h2 id="journey-title">每一次测试，都会让你更接近此刻的自己</h2>
++           </div>
++           <ol className="home-journey__steps">
++             {[
++               ['01', '获得一个身份', '完成一个世界的选择，发现你在这段情境中最接近的身份。'],
++               ['02', '留下一段记录', '保存这次结果，让当下的判断与特征成为可以回看的档案。'],
++               [
++                 '03',
++                 '拼出这个阶段的你',
++                 '跨世界的重复特征会逐渐汇合，形成此刻而非永久的阶段画像。',
++               ],
++             ].map(([index, title, copy]) => (
++               <li key={index}>
++                 <span>{index}</span>
++                 <h3>{title}</h3>
++                 <p>{copy}</p>
++               </li>
++             ))}
++           </ol>
++         </section>
++
++         <HomeProgress onNavigate={onNavigate} />
++       </main>
++     </div>
++   );
++ }
++
+
+ ❯ tests/gate-3b-f1-truthfulness-readability.test.ts:18:18
+     16|     expect(home).not.toMatch(/69%|你的画像正在变得清晰|长期判断反复出现/);
+     17|     expect(home).toContain('无需注册即可开始');
+     18|     expect(home).toContain('阶段画像示意 / 非真实结果');
+       |                  ^
+     19|     expect(home).toContain('以下内容仅为结构预览，不是你的真实结果');
+     20|     expect(home).toContain('当前阶段画像 · 示例');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/gate-3c-mega-f1-motion-contract.test.ts > Gate 3C MEGA F1 motion and consumer-copy contract > uses product language on every consumer-facing route
+AssertionError: expected 'import type { Metadata } from \'next\…' to contain '完成更多秘境后，这里会逐步记录你的探索轨迹'
+
+- Expected
++ Received
+
+- 完成更多秘境后，这里会逐步记录你的探索轨迹
++ import type { Metadata } from 'next';
++ import type { ReactNode } from 'react';
++ import '../../../packages/ui/src/tokens.css';
++ import './globals.css';
++
++ export const metadata: Metadata = {
++   title: '答案秘境｜回响门庭',
++   description: '不同世界，正在拼出此刻的你。进入答案秘境，发现选择映出的身份。',
++ };
++
++ export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
++   return (
++     <html lang="zh-CN">
++       <body>{children}</body>
++     </html>
++   );
++ }
++
++ 'use client';
++
++ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
++ import { MysteryScreen } from './_components/archive/mystery-screen';
++ import { CollectionScreen } from './_components/collection/collection-screen';
++ import {
++   activeNavigationForScreen,
++   isArchiveScreen,
++   NAVIGATION_PATHS,
++   screenFromPath,
++   shouldShowBottomNavigation,
++   type MotionMode,
++   type NavigationId,
++ } from './_components/client-contract';
++ import { HomeScreen } from './_components/home/home-screen';
++ import { DesktopNavigation } from './_components/navigation/client-chrome';
++ import {
++   ResultRevealScreen,
++   ResultScreen,
++   ResultUnavailableScreen,
++   ShareScreen,
++ } from './_components/result/result-screens';
++ import { BottomNavigation, CatalogStatus } from './_components/shared/client-ui';
++ import { QuestionScreen, TestIntroScreen } from './_components/test/test-screens';
++ import { WorldEntryScreen, WorldsScreen, WorldTransition } from './_components/world/world-screens';
++ import {
++   questionIndexFromPath,
++   resultPath,
++   testIntroPath,
++   testQuestionPath,
++   testSlugFromPath,
++   worldSlugFromPath,
++   type RuntimeWorld,
++ } from './_lib/published-client';
++ import { usePublishedCatalog } from './_lib/use-published-catalog';
++ import { usePublishedGuestAttempt } from './_lib/use-published-guest-attempt';
++ import { GrowthPageEvents } from './_lib/growth-client';
++ import { SessionRecovery } from './_components/growth/session-recovery';
++ import { PublicShareScreen } from './_components/growth/public-share-screen';
++ import { EnergyScreen } from './_components/growth/energy-screen';
++ import { CheckoutScreen, CommerceScreen } from './_components/growth/commerce-screen';
++
++ export default function Prototype({
++   initialPath = '/',
++   initialMotion = 'system',
++ }: {
++   initialPath?: string;
++   initialMotion?: MotionMode;
++ }) {
++   const [path, setPath] = useState(initialPath);
++   const [selectedTestSlug, setSelectedTestSlug] = useState(
++     () => testSlugFromPath(initialPath) ?? 'three-kingdoms',
++   );
++   const [recordOpen, setRecordOpen] = useState(false);
++   const [liveMessage, setLiveMessage] = useState('');
++   const [reducedMotion, setReducedMotion] = useState(initialMotion === 'reduced');
++   const [transitionWorld, setTransitionWorld] = useState<RuntimeWorld | null>(null);
++   const transitionTimer = useRef<number | null>(null);
++   const catalog = usePublishedCatalog();
++   const quiz = usePublishedGuestAttempt(selectedTestSlug);
++   const moveToQuestion = quiz.moveToQuestion;
++   const screen = screenFromPath(path);
++   const archive = isArchiveScreen(screen);
++
++   const world = useMemo(() => {
++     const explicitWorldSlug = worldSlugFromPath(path);
++     const explicitTestSlug = testSlugFromPath(path);
++     return (
++       catalog.worlds.find((candidate) => candidate.path === path) ??
++       catalog.worlds.find((candidate) => candidate.slug === explicitWorldSlug) ??
++       catalog.worlds.find((candidate) => candidate.testSlug === explicitTestSlug) ??
++       catalog.worlds.find((candidate) => candidate.testSlug === selectedTestSlug) ??
++       catalog.worlds.find((candidate) => candidate.slug === 'three-kingdoms') ??
++       catalog.worlds[0]
++     );
++   }, [catalog.worlds, path, selectedTestSlug]);
++
++   // Keep the selected test slug in sync with the current path (and with the catalog once
++   // it finishes loading) during render, per React's recommended adjustment pattern.
++   const catalogKey = catalog.worlds.map((world) => world.id).join(',');
++   const [syncAnchor, setSyncAnchor] = useState(() => ({ path, catalogKey }));
++   if (syncAnchor.path !== path || syncAnchor.catalogKey !== catalogKey) {
++     setSyncAnchor({ path, catalogKey });
++     const nextTestSlug =
++       testSlugFromPath(path) ??
++       catalog.worlds.find(
++         (candidate) => candidate.path === path || candidate.slug === worldSlugFromPath(path),
++       )?.testSlug;
++     if (nextTestSlug) setSelectedTestSlug(nextTestSlug);
++   }
++
++   useEffect(() => {
++     if (initialMotion !== 'system') return;
++     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
++     const syncMotion = () => setReducedMotion(media.matches);
++     syncMotion();
++     media.addEventListener('change', syncMotion);
++     return () => media.removeEventListener('change', syncMotion);
++   }, [initialMotion]);
++
++   useEffect(() => {
++     const handlePopState = () => {
++       setPath(window.location.pathname);
++       window.scrollTo({ top: 0, behavior: 'auto' });
++     };
++     window.addEventListener('popstate', handlePopState);
++     return () => window.removeEventListener('popstate', handlePopState);
++   }, []);
++
++   useEffect(() => {
++     if (!quiz.ready || !quiz.definition || screen !== 'question') return;
++     const requested = questionIndexFromPath(path, quiz.definition.questions.length);
++     if (requested !== null && requested !== quiz.attempt.currentQuestionIndex) {
++       moveToQuestion(requested);
++       return;
++     }
++     const canonicalPath = testQuestionPath(
++       quiz.definition.test.slug,
++       quiz.attempt.currentQuestionIndex + 1,
++     );
++     if (path !== canonicalPath) window.history.replaceState({}, '', canonicalPath);
++   }, [
++     moveToQuestion,
++     path,
++     quiz.attempt.currentQuestionIndex,
++     quiz.definition,
++     quiz.ready,
++     screen,
++   ]);
++
++   useEffect(
++     () => () => {
++       if (transitionTimer.current !== null) window.clearTimeout(transitionTimer.current);
++     },
++     [],
++   );
++
++   const commitNavigation = useCallback((nextPath: string) => {
++     window.history.pushState({}, '', nextPath);
++     setPath(nextPath);
++     window.scrollTo({ top: 0, behavior: 'auto' });
++   }, []);
++
++   const navigate = useCallback(
++     (nextPath: string, withWorldTransition = false) => {
++       if (!withWorldTransition) {
++         commitNavigation(nextPath);
++         return;
++       }
++       const nextWorld =
++         catalog.worlds.find((candidate) => candidate.path === nextPath) ??
++         catalog.worlds.find((candidate) => candidate.slug === worldSlugFromPath(nextPath));
++       if (nextWorld) setTransitionWorld(nextWorld);
++       if (transitionTimer.current !== null) window.clearTimeout(transitionTimer.current);
++       commitNavigation(nextPath);
++       if (reducedMotion) {
++         setTransitionWorld(null);
++         return;
++       }
++       const duration = 1150;
++       transitionTimer.current = window.setTimeout(() => {
++         setTransitionWorld(null);
++         transitionTimer.current = null;
++       }, duration);
++     },
++     [catalog.worlds, commitNavigation, reducedMotion],
++   );
++
++   const navigateWorld = useCallback(
++     (nextWorld: RuntimeWorld) => {
++       if (nextWorld.testSlug) setSelectedTestSlug(nextWorld.testSlug);
++       navigate(nextWorld.path, true);
++     },
++     [navigate],
++   );
++
++   const navigateBottom = (id: NavigationId) => navigate(NAVIGATION_PATHS[id]);
++   const activeNavigation = useMemo(() => activeNavigationForScreen(screen), [screen]);
++   const showPrimaryNavigation = shouldShowBottomNavigation(screen);
++
++   const leaveQuestion = useCallback(async () => {
++     if (reducedMotion) return;
++     const questionCard = document.querySelector<HTMLElement>('.question-card');
++     if (!questionCard) return;
++     const animation = questionCard.animate(
++       [
++         { opacity: 1, transform: 'translateY(0)' },
++         { opacity: 0, transform: 'translateY(-6px)' },
++       ],
++       { duration: 90, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' },
++     );
++     try {
++       await animation.finished;
++     } catch {
++       // Navigation remains safe if the visual transition is interrupted.
++     } finally {
++       animation.cancel();
++     }
++   }, [reducedMotion]);
++
++   const nextQuestion = async () => {
++     if (!quiz.selectedOptionId || !quiz.definition) return;
++     const currentIndex = quiz.attempt.currentQuestionIndex;
++     if (currentIndex < quiz.definition.questions.length - 1) {
++       const nextIndex = currentIndex + 1;
++       await leaveQuestion();
++       quiz.moveToQuestion(nextIndex);
++       commitNavigation(testQuestionPath(selectedTestSlug, nextIndex + 1));
++       return;
++     }
++     if (await quiz.complete()) navigate(resultPath(selectedTestSlug, 'reveal'));
++   };
++
++   const previousQuestion = async () => {
++     const currentIndex = quiz.attempt.currentQuestionIndex;
++     if (currentIndex === 0) return;
++     const previousIndex = currentIndex - 1;
++     await leaveQuestion();
++     quiz.moveToQuestion(previousIndex);
++     commitNavigation(testQuestionPath(selectedTestSlug, previousIndex + 1));
++   };
++
++   const goToResult = useCallback(
++     () => commitNavigation(resultPath(selectedTestSlug)),
++     [commitNavigation, selectedTestSlug],
++   );
++   const retake = quiz.retake;
++   const startRetake = useCallback(() => {
++     void retake().then((questionIndex) => {
++       if (questionIndex !== null) navigate(testQuestionPath(selectedTestSlug, questionIndex + 1));
++     });
++   }, [navigate, retake, selectedTestSlug]);
++
++   const readyDefinition = quiz.definition?.test.slug === selectedTestSlug ? quiz.definition : null;
++   let content;
++   if (screen === 'public-share') {
++     content = <PublicShareScreen key={path} code={path.split('/')[2]!} worlds={catalog.worlds} onNavigate={navigate} />;
++   } else if (screen === 'energy') {
++     content = <EnergyScreen onNavigate={navigate} />;
++   } else if (screen === 'benefits') {
++     content = <CommerceScreen key={path} onNavigate={navigate} productId={path.startsWith('/offer/') ? path.split('/')[2] : undefined} />;
++   } else if (screen === 'checkout') {
++     content = <CheckoutScreen key={path} orderId={path.split('/')[2] ?? ''} onNavigate={navigate} />;
++   } else if (catalog.worlds.length === 0) {
++     content = <CatalogStatus loading={catalog.loading} onRetry={catalog.retry} />;
++   } else if (screen === 'home') {
++     content = <HomeScreen onNavigate={navigate} onWorld={navigateWorld} worlds={catalog.worlds} />;
++   } else if (screen === 'world' && world) {
++     content = (
++       <WorldEntryScreen
++         onBenefits={() => navigate('/my-mystery/benefits')}
++         definition={world.testSlug === readyDefinition?.test.slug ? readyDefinition : null}
++         onBack={() => navigate('/worlds')}
++         onHome={() => navigate('/')}
++         onStart={() => {
++           if (!world.testSlug) return;
++           setSelectedTestSlug(world.testSlug);
++           navigate(testIntroPath(world.testSlug));
++         }}
++         onUnavailable={() => {
++           setLiveMessage(`${world.title}尚在准备中；请先选择可以进入的秘境。`);
++           navigate('/worlds');
++         }}
++         world={world}
++       />
++     );
++   } else if (screen === 'intro' && readyDefinition && world) {
++     content = (
++       <TestIntroScreen
++         definition={readyDefinition}
++         error={
++           quiz.runtimeError?.kind === 'session' || quiz.runtimeError?.kind === 'load'
++             ? quiz.runtimeError.message
++             : null
++         }
++         onBack={() => navigate(world.path)}
++         onHome={() => navigate('/')}
++         onStart={() => {
++           void quiz.begin().then((questionIndex) => {
++             if (questionIndex !== null)
++               navigate(testQuestionPath(selectedTestSlug, questionIndex + 1));
++           });
++         }}
++         ready={quiz.ready}
++         starting={quiz.starting}
++       />
++     );
++   } else if (screen === 'question' && readyDefinition) {
++     content = (
++       <QuestionScreen
++         definition={readyDefinition}
++         error={
++           quiz.runtimeError?.kind === 'save' || quiz.runtimeError?.kind === 'complete'
++             ? quiz.runtimeError.message
++             : null
++         }
++         index={quiz.attempt.currentQuestionIndex}
++         onBack={() => navigate(world?.path ?? '/worlds')}
++         onNext={nextQuestion}
++         onPrevious={previousQuestion}
++         onRetry={quiz.runtimeError?.kind === 'save' ? quiz.retryAnswer : undefined}
++         onSelect={quiz.selectCurrentAnswer}
++         saving={quiz.saving || quiz.completing}
++         selectedOptionId={quiz.selectedOptionId}
++         worldImage={world?.image ?? ''}
++       />
++     );
++   } else if (screen === 'reveal' && quiz.ready && quiz.result && world) {
++     content = (
++       <ResultRevealScreen
++         onComplete={goToResult}
++         reducedMotion={reducedMotion}
++         result={quiz.result}
++         world={world}
++       />
++     );
++   } else if (screen === 'result' && quiz.ready && quiz.result && readyDefinition && world) {
++     content = (
++       <ResultScreen
++         attemptId={quiz.attempt.serverAttemptId}
++         answers={quiz.attempt.answers}
++         claimError={quiz.claimError}
++         claimedFromGuest={quiz.claimedFromGuest}
++         claiming={quiz.claiming}
++         definition={readyDefinition}
++         mockAuthEnabled={process.env.NODE_ENV !== 'production'}
++         onCollection={() => navigate('/collection')}
++         onHome={() => navigate('/')}
++         onMystery={() => navigate('/my-mystery')}
++         onRetake={startRetake}
++         onSave={() => void quiz.saveToMystery()}
++         onToggleRecord={() => setRecordOpen((current) => !current)}
++         recordOpen={recordOpen}
++         result={quiz.result}
++         saved={quiz.saved}
++         world={world}
++       />
++     );
++   } else if (screen === 'share' && quiz.ready && quiz.result && world) {
++     content = (
++       <ShareScreen
++         attemptId={quiz.attempt.serverAttemptId}
++         onBack={() => navigate(resultPath(selectedTestSlug))}
++         onHome={() => navigate('/')}
++         result={quiz.result}
++         world={world}
++       />
++     );
++   } else if (screen === 'mystery') {
++     content = (
++       <MysteryScreen
++         onNavigate={navigate}
++         worlds={catalog.worlds}
++         profileOnly={path === '/my-mystery/profile'}
++         onHome={() => navigate('/')}
++         onRetake={startRetake}
++         onWorlds={() => navigate('/worlds')}
++       />
++     );
++   } else if (screen === 'collection') {
++     content = (
++       <CollectionScreen
++         onHome={() => navigate('/')}
++         onWorlds={() => navigate('/worlds')}
++         worlds={catalog.worlds}
++       />
++     );
++   } else if (screen === 'worlds') {
++     content = (
++       <WorldsScreen onHome={() => navigate('/')} onWorld={navigateWorld} worlds={catalog.worlds} />
++     );
++   } else if (quiz.ready) {
++     content = (
++       <ResultUnavailableScreen
++         onHome={() => navigate('/')}
++         onRestart={() => navigate(testIntroPath(selectedTestSlug))}
++         questionCount={readyDefinition?.questions.length}
++       />
++     );
++   } else {
++     content = (
++       <main aria-live="polite" className="runtime-loading" id="main-content">
++         正在读取秘境…
++       </main>
++     );
++   }
++
++   return (
++     <div
++       className={`prototype-shell ${archive ? 'theme-archive' : 'theme-immersive'} ${world?.className ?? ''} motion-${initialMotion} ${showPrimaryNavigation ? 'has-primary-navigation' : ''}`}
++     >
++       <a className="skip-link" href="#main-content">
++         跳到主要内容
++       </a>
++       {showPrimaryNavigation ? (
++         <DesktopNavigation
++           active={activeNavigation}
++           onHome={() => navigate('/')}
++           onNavigate={navigateBottom}
++         />
++       ) : null}
++       {content}
++       <SessionRecovery />
++       <GrowthPageEvents path={path} worldSlug={world?.slug} resultReady={quiz.ready && Boolean(quiz.result)} showSave={!quiz.saved} />
++       {showPrimaryNavigation ? (
++         <BottomNavigation active={activeNavigation} onNavigate={navigateBottom} />
++       ) : null}
++       {transitionWorld ? <WorldTransition world={transitionWorld} /> : null}
++       <p aria-live="polite" className="sr-only">
++         {liveMessage}
++       </p>
++     </div>
++   );
++ }
++
++ 'use client';
++
++ import type { RuntimeWorld } from '../../_lib/published-client';
++ import { Topbar } from '../navigation/client-chrome';
++ import { HomeProgress } from '../growth/home-progress';
++ import {
++   activateButtonFromKeyboard,
++   Eyebrow,
++   PrimaryCTA,
++   SecondaryCTA,
++   WorldCard,
++ } from '../shared/client-ui';
++
++ const HERO_WORLD_SLUGS = ['three-kingdoms', 'shanhai', 'jianghu', 'afterlight'] as const;
++
++ function worldType(world: RuntimeWorld): string {
++   return world.slug === 'three-kingdoms' ? '推荐' : '可探索';
++ }
++
++ function HeroWorldFragment({ world, onEnter }: { world: RuntimeWorld; onEnter: () => void }) {
++   return (
++     <button
++       aria-label={`进入${world.title}：${world.question}`}
++       className="platform-hero__fragment"
++       onClick={onEnter}
++       onKeyDown={activateButtonFromKeyboard}
++       style={{ backgroundImage: `url(${world.image})` }}
++       type="button"
++     >
++       <span>{worldType(world)}</span>
++       <strong>
++         <span className="platform-hero__fragment-full">{world.title}</span>
++         <span className="platform-hero__fragment-short">{world.shortTitle}</span>
++       </strong>
++     </button>
++   );
++ }
++
++ export function HomeScreen({
++   onNavigate,
++   onWorld,
++   worlds,
++ }: {
++   onNavigate: (path: string, transition?: boolean) => void;
++   onWorld: (world: RuntimeWorld) => void;
++   worlds: readonly RuntimeWorld[];
++ }) {
++   const availableWorlds = worlds.filter((world) => world.available);
++   const startWorld =
++     availableWorlds.find((world) => world.slug === 'three-kingdoms') ?? availableWorlds[0];
++   const heroWorlds = HERO_WORLD_SLUGS.map((slug) =>
++     worlds.find((world) => world.slug === slug),
++   ).filter((world): world is RuntimeWorld => Boolean(world));
++
++   if (!startWorld) return null;
++
++   return (
++     <div className="page-frame home-page">
++       <Topbar
++         meta={`MULTI-WORLD / ${String(worlds.length).padStart(2, '0')}`}
++         onHome={() => onNavigate('/')}
++       />
++       <main id="main-content">
++         <section aria-labelledby="platform-hero-title" className="platform-hero">
++           <div className="platform-hero__copy">
++             <Eyebrow>每一次选择，都更靠近此刻的你</Eyebrow>
++             <p className="platform-hero__brand">答案秘境</p>
++             <h1 id="platform-hero-title">
++               <span>在不同世界里，</span>
++               <span>发现不同侧面的自己</span>
++             </h1>
++             <p className="platform-hero__lead">
++               进入三国、神话、江湖、末日等不同世界做出选择。每一次探索都会留下一个身份，多个世界会逐渐拼出这个阶段的你。
++             </p>
++             <div className="platform-hero__actions">
++               <PrimaryCTA onClick={() => onWorld(startWorld)} trail="进入">
++                 开始探索
++               </PrimaryCTA>
++               <SecondaryCTA onClick={() => onNavigate('/worlds')}>查看所有秘境</SecondaryCTA>
++             </div>
++             <p className="platform-hero__access-note">无需注册即可开始，完成后再决定是否保存。</p>
++             <ul className="platform-hero__promise" aria-label="产品价值">
++               <li>一个世界，一个身份</li>
++               <li>多次探索，一份阶段画像</li>
++               <li>持续记录，看见变化中的你</li>
++             </ul>
++           </div>
++
++           <div className="platform-hero__gateway" aria-label="多个可探索世界">
++             {heroWorlds.map((world) => (
++               <HeroWorldFragment key={world.id} onEnter={() => onWorld(world)} world={world} />
++             ))}
++           </div>
++         </section>
++
++         <section aria-labelledby="world-explorer-title" className="home-worlds" id="world-explorer">
++           <div className="section-heading-row home-worlds__heading">
++             <div>
++               <Eyebrow>六个世界 / 下一段旅程</Eyebrow>
++               <h2 id="world-explorer-title">选择一个世界，开启你的探索</h2>
++               <p>六个世界使用同一套清晰入口，却会把你放进完全不同的处境与选择。</p>
++             </div>
++             <SecondaryCTA onClick={() => onNavigate('/worlds')}>进入秘境索引</SecondaryCTA>
++           </div>
++           <div className="world-card-grid world-card-grid--home">
++             {worlds.map((world, index) => (
++               <WorldCard
++                 accent={world.accent}
++                 description={world.question}
++                 eyebrow={`${worldType(world)} / ${String(index + 1).padStart(2, '0')}`}
++                 featured={world.slug === 'three-kingdoms'}
++                 image={world.image}
++                 imageAlt={world.imageAlt}
++                 key={world.id}
++                 meta={`${world.questionCount} · ${world.duration} · ${world.status}`}
++                 onClick={() => onWorld(world)}
++                 title={world.title}
++               />
++             ))}
++           </div>
++         </section>
++
++         <section aria-labelledby="journey-title" className="home-journey">
++           <div className="home-journey__heading">
++             <Eyebrow>WHY CONTINUE / 为什么继续</Eyebrow>
++             <h2 id="journey-title">每一次测试，都会让你更接近此刻的自己</h2>
++           </div>
++           <ol className="home-journey__steps">
++             {[
++               ['01', '获得一个身份', '完成一个世界的选择，发现你在这段情境中最接近的身份。'],
++               ['02', '留下一段记录', '保存这次结果，让当下的判断与特征成为可以回看的档案。'],
++               [
++                 '03',
++                 '拼出这个阶段的你',
++                 '跨世界的重复特征会逐渐汇合，形成此刻而非永久的阶段画像。',
++               ],
++             ].map(([index, title, copy]) => (
++               <li key={index}>
++                 <span>{index}</span>
++                 <h3>{title}</h3>
++                 <p>{copy}</p>
++               </li>
++             ))}
++           </ol>
++         </section>
++
++         <HomeProgress onNavigate={onNavigate} />
++       </main>
++     </div>
++   );
++ }
++
++ 'use client';
++
++ import { Eyebrow, PrimaryCTA, TestMeta, Wordmark, WorldCard } from '../shared/client-ui';
++ import { BackButton, Topbar } from '../navigation/client-chrome';
++ import type { PublishedClientDefinition, RuntimeWorld } from '../../_lib/published-client';
++ import { useGrowthQuery, type ProfileResponse, type WorldAccessResponse } from '../../_lib/growth-client';
++ import { ShareAction } from '../growth/share-action';
++
++ export function WorldEntryScreen({
++   world,
++   onBack,
++   onStart,
++   onHome,
++   onUnavailable,
++   definition,
++   onBenefits,
++ }: {
++   world: RuntimeWorld;
++   onBack: () => void;
++   onStart: () => void;
++   onHome: () => void;
++   onUnavailable: () => void;
++   definition: PublishedClientDefinition | null;
++   onBenefits: () => void;
++ }) {
++   const available = world.available;
++   const access = useGrowthQuery<WorldAccessResponse>('/api/worlds/access');
++   const decision = access.data?.entries.find((entry) => entry.worldId === world.id);
++   const testName = definition?.test.name ?? world.question;
++   const description = definition?.test.description ?? world.description;
++
++   return (
++     <main className="world-entry" id="main-content">
++       <div
++         aria-label={world.imageAlt}
++         className="world-entry__visual"
++         role="img"
++         style={{ backgroundImage: `url(${world.image})` }}
++       >
++         <div className="world-entry__visual-veil" />
++         <div className="world-entry__visual-header">
++           <BackButton onClick={onBack} />
++           <Wordmark onClick={onHome} />
++         </div>
++         <div className="world-entry__visual-title">
++           <Eyebrow>WORLD / {world.shortTitle}</Eyebrow>
++           <h1>{world.title}</h1>
++         </div>
++       </div>
++       <section className="world-entry__brief">
++         <div>
++           <Eyebrow>选择 · 看见不同的你</Eyebrow>
++           <h2>{testName}</h2>
++           <p>{description} 没有知识问答，也没有标准答案。</p>
++         </div>
++         <TestMeta
++           items={[
++             { label: '题数', value: world.questionCount },
++             { label: '时间', value: world.duration },
++             { label: '记录', value: available ? '完成后可保存' : '尚未开放' },
++           ]}
++         />
++         <div className="world-entry__action">
++           <PrimaryCTA
++             onClick={!available ? onUnavailable : decision?.allowed ? onStart : onBenefits}
++             disabled={available && !decision}
++             trail={available ? '进入' : '预览'}
++           >
++             {!available ? '查看世界预告' : !decision ? '正在确认探索状态…' : decision.allowed ? '开始探索' : '查看所需权益'}
++           </PrimaryCTA>
++           {access.error ? <p role="alert">{access.error} <button className="text-link" type="button" onClick={access.retry}>重试</button></p> : null}
++           <p>
++             {decision && !decision.allowed ? '这项体验需要对应权益。你可以先查看权益，也可以返回秘境选择免费世界。' : available
++               ? '无需登录即可开始。完成所有选择后，将揭晓与你最接近的世界身份；你也可以随后保存这次探索。'
++               : '这扇门后的内容仍在准备中，当前不会生成身份或探索记录。'}
++           </p>
++           {available ? <ShareAction target={{kind:'WORLD',worldSlug:world.slug}} label="分享这个世界" /> : null}
++         </div>
++       </section>
++     </main>
++   );
++ }
++
++ export function WorldsScreen({
++   onHome,
++   onWorld,
++   worlds,
++ }: {
++   onHome: () => void;
++   onWorld: (world: RuntimeWorld) => void;
++   worlds: readonly RuntimeWorld[];
++ }) {
++   const progress = useGrowthQuery<ProfileResponse>('/api/me/profile');
++   const access = useGrowthQuery<WorldAccessResponse>('/api/worlds/access');
++   const completed = new Set(progress.data?.profile?.worldDistribution.map((entry) => entry.worldId) ?? []);
++   const recommended = worlds.find((world) => world.available && !completed.has(world.id));
++   return (
++     <div className="page-frame worlds-page">
++       <Topbar meta={`WORLD INDEX / ${String(worlds.length).padStart(2, '0')}`} onHome={onHome} />
++       <main id="main-content">
++         <header className="worlds-heading">
++           <Eyebrow>ALL WORLDS / 秘境索引</Eyebrow>
++           <h1>
++             <span>选择一个世界，</span>
++             <span>开启你的探索</span>
++           </h1>
++           <p>
++             六个世界已经开放。每完成一次探索，你会获得一个独立身份；继续进入不同世界，它们才会逐渐拼出这个阶段的你。
++           </p>
++         </header>
++         <div className="world-card-grid world-card-grid--index">
++           {worlds.map((world, index) => {
++             const decision = access.data?.entries.find((entry) => entry.worldId === world.id);
++             const status = !world.available ? '尚未开放' : decision ? decision.allowed ? decision.reason === 'FREE' ? '可直接探索' : '权益已解锁' : '需解锁权益' : '查看探索条件';
++             return (
++             <WorldCard
++               accent={world.accent}
++               description={world.question}
++               eyebrow={`${completed.has(world.id) ? '已完成' : world.id === recommended?.id ? '推荐下一世界' : '可探索'} / ${String(index + 1).padStart(2, '0')}`}
++               featured={world.id === recommended?.id}
++               image={world.image}
++               imageAlt={world.imageAlt}
++               key={world.id}
++               meta={`${world.questionCount} · ${world.duration} · ${status}`}
++               onClick={() => onWorld(world)}
++               title={world.title}
++             />
++           ); })}
++         </div>
++       </main>
++     </div>
++   );
++ }
++
++ export function WorldTransition({ world }: { world: RuntimeWorld }) {
++   return (
++     <div
++       aria-label={`正在进入${world.title}`}
++       aria-live="polite"
++       className="world-transition"
++       role="status"
++     >
++       <div className="world-transition__image" style={{ backgroundImage: `url(${world.image})` }} />
++       <div className="world-transition__door world-transition__door--left" />
++       <div className="world-transition__door world-transition__door--right" />
++       <div className="world-transition__copy">
++         <span>ENTER WORLD</span>
++         <strong>{world.title}</strong>
++       </div>
++     </div>
++   );
++ }
++
++ 'use client';
++
++ import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
++ import type { PublishedClientDefinition } from '../../_lib/published-client';
++ import {
++   ChoiceButton,
++   Eyebrow,
++   PrimaryCTA,
++   Progress,
++   QuestionCard,
++   SecondaryCTA,
++   TestMeta,
++ } from '../shared/client-ui';
++ import { BackButton, Topbar } from '../navigation/client-chrome';
++
++ export function TestIntroScreen({
++   onBack,
++   onStart,
++   onHome,
++   ready,
++   starting,
++   error,
++   definition,
++ }: {
++   onBack: () => void;
++   onStart: () => void;
++   onHome: () => void;
++   ready: boolean;
++   starting: boolean;
++   error: string | null;
++   definition: PublishedClientDefinition;
++ }) {
++   return (
++     <div className="page-frame intro-page">
++       <Topbar meta="THRESHOLD / 02" onHome={onHome} />
++       <main id="main-content">
++         <BackButton label="返回世界" onClick={onBack} />
++         <div className="intro-layout">
++           <div className="intro-copy">
++             <Eyebrow>{definition.world.name} / 进入之前</Eyebrow>
++             <h1>{definition.test.name}</h1>
++             <p>{definition.test.description}</p>
++           </div>
++           <section className="intro-notes">
++             <ol>
++               <li>
++                 <span>01</span>
++                 <strong>没有标准答案</strong>
++                 <p>每个选择只代表此刻的你。</p>
++               </li>
++               <li>
++                 <span>02</span>
++                 <strong>按第一反应选择</strong>
++                 <p>不用替更理想的自己作答。</p>
++               </li>
++               <li>
++                 <span>03</span>
++                 <strong>完成后留下探索记录</strong>
++                 <p>刷新页面后，你仍可继续本次尚未完成的探索。</p>
++               </li>
++             </ol>
++             <TestMeta
++               items={[
++                 { label: '正式题数', value: `${definition.questions.length} 道` },
++                 { label: '预计时间', value: `约 ${definition.test.estimatedMinutes} 分钟` },
++                 { label: '记录方式', value: '本次会话保留' },
++               ]}
++             />
++             {error ? (
++               <p aria-live="polite" className="runtime-message runtime-message--error">
++                 {error}
++               </p>
++             ) : null}
++             <PrimaryCTA disabled={!ready || starting} onClick={onStart} trail="开始">
++               {starting ? '正在开启秘境' : '我准备好了'}
++             </PrimaryCTA>
++           </section>
++         </div>
++       </main>
++     </div>
++   );
++ }
++
++ export function QuestionScreen({
++   index,
++   selectedOptionId,
++   onSelect,
++   onPrevious,
++   onNext,
++   onBack,
++   saving,
++   error,
++   onRetry,
++   definition,
++   worldImage,
++ }: {
++   index: number;
++   selectedOptionId?: string;
++   onSelect: (optionId: string) => void;
++   onPrevious: () => void;
++   onNext: () => void;
++   onBack: () => void;
++   saving: boolean;
++   error: string | null;
++   onRetry?: () => void;
++   definition: PublishedClientDefinition;
++   worldImage: string;
++ }) {
++   const question = definition.questions[index];
++   const isLast = index === definition.questions.length - 1;
++
++   const handleChoiceKeys = (event: ReactKeyboardEvent<HTMLDivElement>) => {
++     if (!['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(event.key)) return;
++     event.preventDefault();
++     const direction = event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1 : -1;
++     const selected = question.options.findIndex((option) => option.id === selectedOptionId);
++     const current = selected >= 0 ? selected : direction > 0 ? -1 : 0;
++     const next = (current + direction + question.options.length) % question.options.length;
++     onSelect(question.options[next].id);
++     document.getElementById(`choice-${index}-${next}`)?.focus();
++   };
++
++   return (
++     <div className="question-page">
++       <header className="question-header">
++         <BackButton label="退出" onClick={onBack} />
++         <span>{definition.world.name}</span>
++         <Progress current={index + 1} label="探索进度" total={definition.questions.length} />
++       </header>
++       <main id="main-content">
++         <div
++           aria-hidden="true"
++           className="question-atmosphere"
++           style={{
++             backgroundImage: `linear-gradient(90deg, var(--color-immersive-bg), transparent 48%), linear-gradient(0deg, var(--color-immersive-bg), transparent 58%), url(${worldImage})`,
++           }}
++         />
++         <QuestionCard
++           context={question.context}
++           eyebrow={`情境抉择 / ${String(index + 1).padStart(2, '0')}`}
++           key={index}
++           onKeyDown={handleChoiceKeys}
++           title={question.prompt}
++         >
++           {question.options.map((option, optionIndex) => (
++             <ChoiceButton
++               code={String.fromCharCode(65 + optionIndex)}
++               id={`choice-${index}-${optionIndex}`}
++               description={option.description || undefined}
++               key={option.id}
++               onClick={() => onSelect(option.id)}
++               selected={selectedOptionId === option.id}
++               title={option.label}
++             />
++           ))}
++         </QuestionCard>
++         <div className="question-actions">
++           <SecondaryCTA disabled={index === 0} onClick={onPrevious}>
++             上一题
++           </SecondaryCTA>
++           <PrimaryCTA
++             disabled={!selectedOptionId || saving}
++             onClick={onNext}
++             trail={saving ? '保存中' : isLast ? '揭晓' : '继续'}
++           >
++             {saving ? '正在保存选择' : isLast ? '完成这次探索' : '确认这一选择'}
++           </PrimaryCTA>
++         </div>
++         {error ? (
++           <div aria-live="polite" className="runtime-recovery">
++             <p className="runtime-message runtime-message--error">{error}</p>
++             {onRetry ? (
++               <button className="text-action" onClick={onRetry} type="button">
++                 重试保存这一题
++               </button>
++             ) : null}
++           </div>
++         ) : null}
++       </main>
++     </div>
++   );
++ }
++
++ 'use client';
++
++ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
++ import type { AttemptAnswerDto, AttemptResultDto } from '@answer-mystery/schemas';
++ import {
++   buildPublishedAnswerRecord,
++   resultVisualForWorld,
++   type PublishedClientDefinition,
++   type RuntimeWorld,
++ } from '../../_lib/published-client';
++ import {
++   Eyebrow,
++   IdentityHero,
++   PrimaryCTA,
++   SecondaryCTA,
++   SharePreview,
++   SurfaceBezel,
++   TraitRow,
++ } from '../shared/client-ui';
++ import { Topbar, BackButton } from '../navigation/client-chrome';
++ import { ShareAction } from '../growth/share-action';
++
++ const RESULT_PARTICLES = [
++   { x: 21, y: 34, size: 2, delay: 0 },
++   { x: 32, y: 24, size: 3, delay: 90 },
++   { x: 45, y: 41, size: 2, delay: 180 },
++   { x: 56, y: 29, size: 2, delay: 60 },
++   { x: 66, y: 46, size: 3, delay: 240 },
++   { x: 74, y: 35, size: 2, delay: 130 },
++   { x: 27, y: 61, size: 2, delay: 280 },
++   { x: 39, y: 70, size: 3, delay: 150 },
++   { x: 51, y: 58, size: 2, delay: 340 },
++   { x: 62, y: 67, size: 2, delay: 220 },
++   { x: 72, y: 57, size: 3, delay: 310 },
++   { x: 81, y: 71, size: 2, delay: 190 },
++ ] as const;
++
++ export function ResultRevealScreen({
++   result,
++   world,
++   reducedMotion,
++   onComplete,
++ }: {
++   result: AttemptResultDto;
++   world: RuntimeWorld;
++   reducedMotion: boolean;
++   onComplete: () => void;
++ }) {
++   const completed = useRef(false);
++   const visual = resultVisualForWorld(world, result);
++   const [displayScore, setDisplayScore] = useState(0);
++   const [particlesVisible, setParticlesVisible] = useState(!reducedMotion);
++
++   const finish = useCallback(() => {
++     if (completed.current) return;
++     completed.current = true;
++     onComplete();
++   }, [onComplete]);
++
++   useEffect(() => {
++     const timeout = window.setTimeout(finish, reducedMotion ? 1 : 2150);
++     return () => window.clearTimeout(timeout);
++   }, [finish, reducedMotion]);
++
++   useEffect(() => {
++     const target = result.displaySimilarity;
++     if (reducedMotion) {
++       const reducedSync = window.setTimeout(() => {
++         setDisplayScore(target);
++         setParticlesVisible(false);
++       }, 0);
++       return () => window.clearTimeout(reducedSync);
++     }
++
++     const precision = String(target).split('.')[1]?.length ?? 0;
++     let animationFrame: number | null = null;
++     let startedAt: number | null = null;
++     const particleStart = window.setTimeout(() => setParticlesVisible(true), 0);
++
++     const scoreDelay = window.setTimeout(() => {
++       setDisplayScore(0);
++       const tick = (timestamp: number) => {
++         startedAt ??= timestamp;
++         const progress = Math.min((timestamp - startedAt) / 720, 1);
++         const eased = 1 - (1 - progress) ** 3;
++         setDisplayScore(Number((target * eased).toFixed(precision)));
++         if (progress < 1) {
++           animationFrame = window.requestAnimationFrame(tick);
++         } else {
++           setDisplayScore(target);
++           animationFrame = null;
++         }
++       };
++       animationFrame = window.requestAnimationFrame(tick);
++     }, 610);
++     const particleCleanup = window.setTimeout(() => setParticlesVisible(false), 1700);
++
++     return () => {
++       window.clearTimeout(scoreDelay);
++       window.clearTimeout(particleStart);
++       window.clearTimeout(particleCleanup);
++       if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
++     };
++   }, [reducedMotion, result.displaySimilarity]);
++
++   return (
++     <main className="reveal-screen" id="main-content">
++       <div
++         aria-label={visual.imageAlt}
++         className="reveal-screen__image"
++         role="img"
++         style={{ backgroundImage: `url(${visual.image})` }}
++       />
++       <div className="reveal-screen__gate" />
++       {particlesVisible ? (
++         <div aria-hidden="true" className="reveal-screen__particles">
++           {RESULT_PARTICLES.map((particle, index) => (
++             <span
++               key={`${particle.x}-${particle.y}`}
++               style={
++                 {
++                   '--particle-delay': `${particle.delay}ms`,
++                   '--particle-size': `${particle.size}px`,
++                   '--particle-x': `${particle.x}%`,
++                   '--particle-y': `${particle.y}%`,
++                   '--particle-drift': `${index % 2 === 0 ? -1 : 1}rem`,
++                 } as CSSProperties
++               }
++             />
++           ))}
++         </div>
++       ) : null}
++       <div className="reveal-screen__copy">
++         <p className="reveal-screen__wordmark">答案秘境</p>
++         <Eyebrow>你在{world.title}最接近</Eyebrow>
++         <h1 aria-label={result.displayName} className="reveal-screen__name">
++           {Array.from(result.displayName).map((character, index) => (
++             <span
++               aria-hidden="true"
++               key={`${character}-${index}`}
++               style={{ '--character-index': index } as CSSProperties}
++             >
++               {character}
++             </span>
++           ))}
++         </h1>
++         <p>{result.oneLineResult}</p>
++         <div className="reveal-screen__score">
++           <strong aria-label={`契合度 ${result.displaySimilarity}%`}>
++             <span className="reveal-screen__score-animated">{displayScore}</span>
++             <span aria-hidden="true" className="reveal-screen__score-reduced">
++               {result.displaySimilarity}
++             </span>
++           </strong>
++           <span>
++             %<br />
++             契合度
++           </span>
++         </div>
++         <TraitRow traits={result.fourKeywords} />
++       </div>
++       <button className="reveal-screen__skip" onClick={finish} type="button">
++         立即查看完整结果
++       </button>
++     </main>
++   );
++ }
++
++ export function ResultScreen({
++   attemptId,
++   answers,
++   result,
++   recordOpen,
++   onToggleRecord,
++   onHome,
++   onSave,
++   onMystery,
++   onCollection,
++   onRetake,
++   saved,
++   claiming,
++   claimedFromGuest,
++   claimError,
++   mockAuthEnabled,
++   definition,
++   world,
++ }: {
++   answers: readonly AttemptAnswerDto[];
++   attemptId?: string;
++   result: AttemptResultDto;
++   recordOpen: boolean;
++   onToggleRecord: () => void;
++   onHome: () => void;
++   onSave: () => void;
++   onMystery: () => void;
++   onCollection: () => void;
++   onRetake: () => void;
++   saved: boolean;
++   claiming: boolean;
++   claimedFromGuest: boolean;
++   claimError: string | null;
++   mockAuthEnabled: boolean;
++   definition: PublishedClientDefinition;
++   world: RuntimeWorld;
++ }) {
++   const answerRecord = buildPublishedAnswerRecord(definition, answers);
++   const visual = resultVisualForWorld(world, result);
++
++   return (
++     <div className="page-frame result-page">
++       <Topbar meta="RESULT / 01" onHome={onHome} />
++       <main id="main-content">
++         <section aria-label="01 Identity / 身份" className="result-identity-chapter">
++           <span className="result-chapter-label">01 / IDENTITY</span>
++           <IdentityHero
++             eyebrow={`你在${world.title}最接近`}
++             image={visual.image}
++             imageAlt={visual.imageAlt}
++             name={result.displayName}
++             score={result.displaySimilarity}
++             statement={result.oneLineResult}
++           />
++         </section>
++         <div className="result-chapters">
++           <section className="result-chapter result-chapter--why">
++             <div className="result-chapter__heading">
++               <span>02</span>
++               <div>
++                 <Eyebrow>WHY / 为什么是这个身份</Eyebrow>
++                 <h2>你的 {definition.questions.length} 次取舍，汇成了这三条线索。</h2>
++               </div>
++             </div>
++             <div className="reason-list">
++               {result.threeReasons.map((reason, index) => (
++                 <article key={reason}>
++                   <span>{String(index + 1).padStart(2, '0')}</span>
++                   <h2>{reason}</h2>
++                 </article>
++               ))}
++             </div>
++           </section>
++
++           <section className="result-chapter result-chapter--traits">
++             <div className="result-chapter__heading">
++               <span>03</span>
++               <div>
++                 <Eyebrow>TRAITS / 身份关键词</Eyebrow>
++                 <h2>{result.fourKeywords.join('、')}</h2>
++               </div>
++             </div>
++             <TraitRow traits={result.fourKeywords} />
++           </section>
++
++           <section className="result-chapter result-chapter--archive">
++             <div className="result-chapter__heading">
++               <span>04</span>
++               <div>
++                 <Eyebrow>{saved ? 'SAVED / 已收入秘境' : 'THIS JOURNEY / 本次探索'}</Eyebrow>
++                 <h2>{saved ? '这次探索已收入你的秘境。' : '这次探索暂留在当前会话中。'}</h2>
++               </div>
++             </div>
++             <p className="discovery-note">
++               {saved
++                 ? claimedFromGuest
++                   ? '保存前后的答案、身份与契合度保持不变；你可以在“我的秘境”重新查看这次探索。'
++                   : '这次探索已经保留；你可以在“我的秘境”重新查看它。'
++                 : '刷新页面后仍会显示同一份结果；若会话失效，这次未保存的探索将无法找回。'}
++             </p>
++           </section>
++
++           <section className="result-chapter result-chapter--next">
++             <div className="result-chapter__heading">
++               <span>05</span>
++               <div>
++                 <Eyebrow>WHAT NEXT / 接下来</Eyebrow>
++                 <h2>
++                   {saved
++                     ? '已保存到我的秘境；现在可以查看档案、身份图鉴，或新增一次测试。'
++                     : '先看完整结果，再决定是否保存。'}
++                 </h2>
++               </div>
++             </div>
++             <div className="result-actions">
++               {mockAuthEnabled ? (
++                 <>
++                   <PrimaryCTA
++                     ariaLabel={saved ? '已保存到我的秘境' : '保存到我的秘境'}
++                     disabled={saved || claiming}
++                     onClick={onSave}
++                     trail={saved ? '已保存' : claiming ? '保存中' : '保存'}
++                   >
++                     {saved ? '已保存到我的秘境' : claiming ? '正在收入我的秘境' : '保存到我的秘境'}
++                   </PrimaryCTA>
++                   <p className="runtime-note">
++                     保存结果，累积阶段画像，收藏不同世界的身份。当前为本地账号演练，未接入真实登录。
++                   </p>
++                 </>
++               ) : (
++                 <p className="runtime-note">保存功能尚未开放；你仍可查看并重新完成本次测试。</p>
++               )}
++               {claimError ? (
++                 <p aria-live="polite" className="runtime-message runtime-message--error">
++                   {claimError}
++                 </p>
++               ) : null}
++               {saved ? (
++                 <>
++                   <SecondaryCTA onClick={onMystery}>查看我的秘境</SecondaryCTA>
++                   <SecondaryCTA onClick={onCollection}>查看身份图鉴</SecondaryCTA>
++                   <SecondaryCTA onClick={onRetake}>再测一次</SecondaryCTA>
++                 </>
++               ) : null}
++               <SecondaryCTA onClick={onHome}>返回首页</SecondaryCTA>
++               {attemptId ? <ShareAction target={{kind:'RESULT',attemptId}} /> : null}
++               <button
++                 aria-expanded={recordOpen}
++                 className="text-action"
++                 onClick={onToggleRecord}
++                 type="button"
++               >
++                 {recordOpen ? '收起本次记录' : '查看本次记录'}
++               </button>
++             </div>
++           </section>
++         </div>
++         {recordOpen ? (
++           <section className="record-panel result-chapter">
++             <div className="result-chapter__heading">
++               <span>06</span>
++               <div>
++                 <Eyebrow>本次记录 / ANSWER RECORD</Eyebrow>
++                 <h2>{definition.questions.length} 次选择留下的线索</h2>
++               </div>
++             </div>
++             <ol>
++               {answerRecord.map((answer, index) => (
++                 <li data-answer-code={answer.code} key={answer.questionId}>
++                   <span>{String(index + 1).padStart(2, '0')}</span>
++                   <div>
++                     <strong>
++                       <span className="record-answer-code">{answer.code}</span>
++                       {answer.question}
++                     </strong>
++                     <p>{answer.option}</p>
++                   </div>
++                 </li>
++               ))}
++             </ol>
++           </section>
++         ) : null}
++       </main>
++     </div>
++   );
++ }
++
++ export function ResultUnavailableScreen({
++   onRestart,
++   onHome,
++   questionCount = 12,
++ }: {
++   onRestart: () => void;
++   onHome: () => void;
++   questionCount?: number;
++ }) {
++   return (
++     <div className="page-frame intro-page">
++       <Topbar meta="EXPLORE AGAIN" onHome={onHome} />
++       <main id="main-content">
++         <div className="intro-layout">
++           <div className="intro-copy">
++             <Eyebrow>本次探索无法继续</Eyebrow>
++             <h1>需要重新完成 {questionCount} 道选择。</h1>
++             <p>记录可能已过期、损坏，或不属于当前测试版本；旧数据不会被错误恢复。</p>
++           </div>
++           <section className="intro-notes">
++             <PrimaryCTA onClick={onRestart} trail="重新开始">
++               返回测试介绍
++             </PrimaryCTA>
++           </section>
++         </div>
++       </main>
++     </div>
++   );
++ }
++
++ export function ShareScreen({
++   attemptId,
++   onBack,
++   onHome,
++   result,
++   world,
++ }: {
++   onBack: () => void;
++   attemptId?: string;
++   onHome: () => void;
++   result: AttemptResultDto;
++   world: RuntimeWorld;
++ }) {
++   const visual = resultVisualForWorld(world, result);
++   return (
++     <div className="page-frame share-page">
++       <Topbar meta="SHARE PREVIEW" onHome={onHome} />
++       <main id="main-content">
++         <div className="share-heading">
++           <BackButton label="返回结果" onClick={onBack} />
++           <div>
++             <Eyebrow>分享作品预览</Eyebrow>
++             <h1>把身份带出秘境</h1>
++             <p>这是一件完整的分享作品；入口被收进底部签名，不再像广告横幅。</p>
++           </div>
++         </div>
++         <div className="share-layout">
++           <SharePreview
++             image={visual.image}
++             imageAlt={visual.imageAlt}
++             name={result.displayName}
++             score={result.displaySimilarity}
++             statement={result.oneLineResult}
++             traits={result.fourKeywords}
++             worldName={world.title}
++           />
++           <SurfaceBezel className="share-controls">
++             <Eyebrow>预览操作</Eyebrow>
++             <h2>预览沿用本次身份结果</h2>
++             <p>生成公开身份摘要，让朋友也来探索自己的答案。</p>
++             {attemptId ? <ShareAction target={{kind:'RESULT',attemptId}} /> : null}
++             <small>只公开世界、身份与简短描述，不公开答案或完整画像。</small>
++           </SurfaceBezel>
++         </div>
++       </main>
++     </div>
++   );
++ }
++
++ 'use client';
++
++ import { useRef, useState } from 'react';
++ import { displayDate, growthErrorMessage, profileConfidenceLabel, saveGuestMystery, useGrowthQuery, type EntitlementResponse, type ProfileResponse, type RewardResponse } from '../../_lib/growth-client';
++ import { archivedResultVisual, type RuntimeWorld } from '../../_lib/published-client';
++ import { Topbar } from '../navigation/client-chrome';
++ import { Eyebrow, PrimaryCTA, SecondaryCTA } from '../shared/client-ui';
++ import { ProfilePanel } from '../growth/profile-panel';
++ import { ShareAction } from '../growth/share-action';
++
++ function AccountValue({ onNavigate }: {onNavigate:(path:string)=>void}) {
++   const rewards = useGrowthQuery<RewardResponse>('/api/me/rewards');
++   const rights = useGrowthQuery<EntitlementResponse>('/api/me/entitlements');
++   return <section className="growth-account-value" aria-label="能量与权益">
++     <article><Eyebrow>秘境能量</Eyebrow>{rewards.data ? <strong>{rewards.data.balance}</strong> : <p>{rewards.error ?? '正在读取…'}</p>}<p>不可提现，只用于产品内体验。</p><SecondaryCTA onClick={() => onNavigate('/my-mystery/energy')}>查看能量明细</SecondaryCTA></article>
++     <article><Eyebrow>我的权益</Eyebrow>{rights.data ? <strong>{rights.data.entitlements.filter((entry) => entry.status === 'ACTIVE').length}</strong> : <p>{rights.error ?? '正在读取…'}</p>}<p>已解锁的内容与会员体验。</p><SecondaryCTA onClick={() => onNavigate('/my-mystery/benefits')}>查看我的权益</SecondaryCTA></article>
++   </section>;
++ }
++ export function MysteryScreen({ onHome, onRetake, onWorlds, onNavigate, worlds, profileOnly = false }: {onHome:()=>void;onRetake:()=>void;onWorlds:()=>void;onNavigate:(path:string)=>void;worlds:readonly RuntimeWorld[];profileOnly?:boolean}) {
++   const state = useGrowthQuery<ProfileResponse>('/api/me/profile');
++   const [claiming,setClaiming] = useState(false);
++   const [claimError,setClaimError] = useState<string | null>(null);
++   const requestId = useRef<string | null>(null);
++   const profile = state.data?.profile;
++   const authenticated = state.data?.authenticated ?? false;
++   const nextWorld = worlds.find((world) => world.available && !profile?.worldDistribution.some((entry) => entry.worldId === world.id));
++   const save = async () => {
++     setClaiming(true); setClaimError(null); requestId.current ??= crypto.randomUUID();
++     try { await saveGuestMystery(requestId.current); state.retry(); }
++     catch (error) { setClaimError(growthErrorMessage(error)); }
++     finally { setClaiming(false); }
++   };
++   return <div className="page-frame mystery-page growth-page">
++     <Topbar light meta="MY MYSTERY / YOUR JOURNEY" onHome={onHome} />
++     <main id="main-content">
++       <header className="mystery-heading"><Eyebrow>我的秘境 / 一段由你写下的旅程</Eyebrow><h1>{profileOnly ? '阶段画像' : '我的秘境'}</h1><p>在不同世界里，发现不同侧面的自己。每次探索，都留下真实的观察。</p></header>
++       {state.loading ? <section className="archive-state" aria-live="polite"><h2>正在整理你的秘境…</h2></section> : state.error ? <section className="archive-state" role="alert"><h2>记录暂时无法读取</h2><p>{state.error}</p><SecondaryCTA onClick={state.retry}>重新读取</SecondaryCTA></section> : !profile || profile.completedTestCount === 0 ? <section className="growth-empty"><Eyebrow>旅程还未开始</Eyebrow><h2>第一份画像，<br />从你的选择开始。</h2><p>无需先注册。完成一个世界后，你会得到真实身份，再决定是否保存到自己的秘境。</p><PrimaryCTA onClick={onWorlds}>去探索世界</PrimaryCTA><dl><div><dt>发现身份</dt><dd>完成测试，看看你的世界映照。</dd></div><div><dt>形成画像</dt><dd>只汇合真实完成的结果。</dd></div><div><dt>回看变化</dt><dd>有足够历史时，再观察阶段差异。</dd></div></dl></section> : <>
++         <section className="growth-overview" aria-label="真实探索统计"><div><span>当前阶段</span><strong>{profileConfidenceLabel[profile.profileConfidence]}</strong></div><div><span>完成测试</span><strong>{profile.completedTestCount}<small> 次</small></strong></div><div><span>已探索世界</span><strong>{profile.exploredWorldCount}<small> 个</small></strong></div></section>
++         {!authenticated ? <section className="growth-save-callout"><div><Eyebrow>先发现价值，再留下记录</Eyebrow><h2>保存我的秘境</h2><p>保存这些结果，累积阶段画像，收藏不同世界的身份。</p><p>当前访客记录尚未绑定账号，会话失效后可能无法找回。</p></div><div>{process.env.NODE_ENV !== 'production' ? <><PrimaryCTA disabled={claiming} onClick={() => void save()} trail={claiming ? '保存中' : '保存'}>{claiming ? '正在保存你的秘境…' : '保存我的秘境'}</PrimaryCTA><small>当前为本地账号演练，未接入微信或短信。</small></> : <p>账号保存暂未开放，仍可继续探索与查看当前会话记录。</p>}{claimError ? <p role="alert">{claimError}</p> : null}</div></section> : <p className="growth-saved-note">你的探索已保存。新增结果会继续累积，过去的身份不会被覆盖。</p>}
++         <ProfilePanel profile={profile} />
++         {!profileOnly ? <>
++           <section className="growth-world-coverage"><div className="growth-section-heading"><div><Eyebrow>已留下足迹</Eyebrow><h2>你的世界版图</h2></div><SecondaryCTA onClick={() => onNavigate('/my-mystery/profile')}>查看阶段画像</SecondaryCTA></div><ul>{profile.worldDistribution.map((entry) => <li key={entry.worldId}><span>{entry.worldName}</span><strong>{entry.count} 次探索</strong></li>)}</ul></section>
++           <section className="growth-recent"><div className="growth-section-heading"><div><Eyebrow>最近的你</Eyebrow><h2>新获得的身份</h2></div><SecondaryCTA onClick={() => onNavigate('/collection')}>查看全部图鉴</SecondaryCTA></div><div className="growth-identity-list">{profile.recentIdentities.slice(0,4).map((identity) => {
++             const visual = archivedResultVisual(identity.characterId,identity.displayName,identity.worldSlug ?? identity.worldId,identity.worldName);
++             return <article key={identity.attemptId}><div className="growth-identity-art" role="img" aria-label={visual.imageAlt} style={{backgroundImage:'url('+visual.image+')'}} /><div><small>{identity.worldName} · {displayDate(identity.completedAt)}</small><h3>{identity.displayName}</h3><p>{identity.oneLineResult}</p><ShareAction target={{kind:'IDENTITY',attemptId:identity.attemptId}} /></div></article>;
++           })}</div></section>
++           {authenticated ? <AccountValue onNavigate={onNavigate} /> : null}
++           <section className="growth-next-world"><div><Eyebrow>下一扇门</Eyebrow><h2>{nextWorld ? '去'+nextWorld.title+'，再发现一种自己。' : '再一次选择，也可能看见新的自己。'}</h2><p>{nextWorld?.description ?? '你已经探索过当前开放的世界。可以再次探索，也可以回看自己的阶段变化。'}</p></div><PrimaryCTA onClick={nextWorld ? () => onNavigate(nextWorld.path) : onRetake}>{nextWorld ? '探索'+nextWorld.title : '再探索一次'}</PrimaryCTA></section>
++         </> : <SecondaryCTA onClick={() => onNavigate('/my-mystery')}>返回我的秘境</SecondaryCTA>}
++       </>}
++     </main>
++   </div>;
++ }
++
++ 'use client';
++
++ import { useGrowthQuery, type CollectionResponse } from '../../_lib/growth-client';
++ import { ShareAction } from '../growth/share-action';
++ import { Eyebrow, SecondaryCTA } from '../shared/client-ui';
++ import { Topbar } from '../navigation/client-chrome';
++ import { archivedResultVisual, type RuntimeWorld } from '../../_lib/published-client';
++
++ function formatDate(value: string): string {
++   return new Intl.DateTimeFormat('zh-CN', {
++     year: 'numeric',
++     month: 'short',
++     day: 'numeric',
++   }).format(new Date(value));
++ }
++
++ export function CollectionScreen({
++   onHome,
++   onWorlds,
++   worlds,
++ }: {
++   onHome: () => void;
++   onWorlds: () => void;
++   worlds: readonly RuntimeWorld[];
++ }) {
++   const collection = useGrowthQuery<CollectionResponse>('/api/me/identities');
++   const groups = [...new Set(collection.data?.entries.map((entry) => entry.worldId) ?? [])];
++
++   return (
++     <div className="page-frame collection-page">
++       <Topbar light meta="COLLECTION / IDENTITIES" onHome={onHome} />
++       <main id="main-content">
++         <header className="collection-heading">
++           <Eyebrow>身份图鉴 / IDENTITY ARCHIVE</Eyebrow>
++           <h1>身份图鉴</h1>
++           <p>你在探索中真正获得过的身份，都会收藏在这里。</p>
++         </header>
++
++         {collection.loading ? (
++           <section aria-live="polite" className="archive-state">
++             <Eyebrow>正在读取</Eyebrow>
++             <h2>正在整理你已获得的身份…</h2>
++           </section>
++         ) : collection.error ? (
++           <section className="archive-state" role="alert">
++             <Eyebrow>暂时不可用</Eyebrow>
++             <h2>身份图鉴没有成功载入</h2>
++             <SecondaryCTA onClick={collection.retry}>重新读取</SecondaryCTA>
++           </section>
++         ) : collection.data?.entries.length === 0 ? (
++           <section className="collection-empty-experience">
++             <div className="archive-state archive-state--empty">
++               <Eyebrow>身份图鉴 / 尚待点亮</Eyebrow>
++               <h2>
++                 <span>你的身份图鉴</span>
++                 <span>尚未点亮</span>
++               </h2>
++               <p>
++                 完成不同世界的选择并保存，你获得的真实身份会收藏在这里。下方仅为尚待点亮的位置。
++               </p>
++               <SecondaryCTA onClick={onWorlds}>完成第一个秘境</SecondaryCTA>
++             </div>
++             <div aria-label="未解锁身份位置预览" className="locked-collection-grid">
++               {worlds.map((world) => (
++                 <article key={world.id} style={{ backgroundImage: `url(${world.image})` }}>
++                   <span aria-hidden="true" className="locked-collection-grid__veil" />
++                   <div>
++                     <small>尚待点亮</small>
++                     <strong aria-label={`${world.title}身份尚未解锁`}>??</strong>
++                     <span>{world.title}</span>
++                   </div>
++                 </article>
++               ))}
++             </div>
++           </section>
++         ) : (
++           <>
++             <p className="collection-count" role="status">
++               已获得身份 {collection.data?.totalIdentities ?? 0} 个
++             </p>
++             {collection.data && !collection.data.authenticated ? <p className="growth-saved-note">这些身份暂存在当前访客会话。到“我的”保存后，才会归入账号。</p> : null}
++             {groups.map((worldId) => <section className="growth-collection-group" key={worldId}><h2>{collection.data?.entries.find((entry) => entry.worldId === worldId)?.worldName}</h2>
++             <div className="collection-grid">
++               {collection.data?.entries.filter((entry) => entry.worldId === worldId).map((entry) => {
++                 const visual = archivedResultVisual(
++                   entry.characterId,
++                   entry.displayName,
++                   entry.worldSlug ?? entry.worldId,
++                   entry.worldName,
++                 );
++                 return (
++                   <article
++                     aria-labelledby={`collection-${entry.worldId}-${entry.characterId}`}
++                     className="collection-identity"
++                     key={`${entry.worldId}:${entry.characterId}`}
++                   >
++                     <div
++                       aria-label={visual.imageAlt}
++                       className="collection-identity__image"
++                       role="img"
++                       style={{ backgroundImage: `url(${visual.image})` }}
++                     />
++                     <div className="collection-identity__veil" />
++                     <div className="collection-identity__copy">
++                       <Eyebrow>已获得身份 / {entry.worldName}</Eyebrow>
++                       <div className="collection-identity__heading">
++                         <h3 id={`collection-${entry.worldId}-${entry.characterId}`}>{entry.displayName}</h3>
++                         <strong aria-label={`最高契合度 ${entry.highestMatchScore}%`}>
++                           {Math.round(entry.highestMatchScore * 10) / 10}%
++                         </strong>
++                       </div>
++                       <dl className="collection-entry-facts">
++                         <div>
++                           <dt>首次获得</dt>
++                           <dd>{formatDate(entry.firstAcquiredAt)}</dd>
++                         </div>
++                         <div>
++                           <dt>获得次数</dt>
++                           <dd>×{entry.acquiredCount}</dd>
++                         </div>
++                         <div><dt>最近解锁</dt><dd>{formatDate(entry.lastAcquiredAt)}</dd></div>
++                       </dl>
++                       <ShareAction target={{kind:'IDENTITY',attemptId:entry.latestAttemptId}} />
++                     </div>
++                   </article>
++                 );
++               })}
++             </div>
++             </section>)}
++             <section className="archive-actions">
++               <div>
++                 <Eyebrow>新的身份仍在门后</Eyebrow>
++                 <h2>继续完成真实开放的世界，图鉴才会增加。</h2>
++               </div>
++               <SecondaryCTA onClick={onWorlds}>继续探索</SecondaryCTA>
++             </section>
++           </>
++         )}
++       </main>
++     </div>
++   );
++ }
++
++ 'use client';
++
++ import { useCallback, useEffect, useRef, useState } from 'react';
++ import {
++   createGuestAttempt,
++   guestAnswerForQuestion,
++   restoreGuestAttempt,
++   serializeGuestAttempt,
++   setGuestAttemptQuestion,
++   THREE_KINGDOMS_GUEST_ATTEMPT_STORAGE_KEY,
++   updateGuestAttemptAnswer,
++   type GuestAttempt,
++ } from './guest-attempt';
++ import {
++   FORMAL_THREE_KINGDOMS_CONTENT,
++   isFormalThreeKingdomsAnswer,
++   type ThreeKingdomsGuestResult,
++ } from './three-kingdoms-integration';
++
++ type AttemptStatus = 'in_progress' | 'completed';
++ type RuntimeErrorKind = 'load' | 'session' | 'save' | 'complete' | 'claim';
++
++ interface RuntimeErrorState {
++   readonly kind: RuntimeErrorKind;
++   readonly message: string;
++ }
++
++ interface ServerAttemptPayload {
++   readonly attemptId: string;
++   readonly testId: string;
++   readonly testVersion: string;
++   readonly status: AttemptStatus;
++   readonly currentQuestionIndex: number;
++   readonly answers: GuestAttempt['answers'];
++   readonly result: ThreeKingdomsGuestResult | null;
++   readonly saved: boolean;
++   readonly claimedFromGuest: boolean;
++ }
++
++ class ClientApiError extends Error {
++   readonly status: number;
++   readonly code: string;
++
++   constructor(status: number, code: string) {
++     super(code);
++     this.name = 'ClientApiError';
++     this.status = status;
++     this.code = code;
++   }
++ }
++
++ const RATE_LIMIT_CLIENT_SUBJECT_STORAGE_KEY = 'answer-mystery:rate-limit-client-subject:v1';
++ let fallbackRateLimitClientSubject: string | null = null;
++
++ function createRateLimitClientSubject(): string {
++   const bytes = new Uint8Array(16);
++   globalThis.crypto.getRandomValues(bytes);
++   return [...bytes].map((value) => value.toString(16).padStart(2, '0')).join('');
++ }
++
++ function nonProductionRateLimitClientSubject(): string | null {
++   if (process.env.NODE_ENV === 'production' || typeof window === 'undefined') return null;
++   try {
++     const stored = window.sessionStorage.getItem(RATE_LIMIT_CLIENT_SUBJECT_STORAGE_KEY);
++     if (stored && /^[A-Za-z0-9._:-]{16,128}$/.test(stored)) return stored;
++     const created = createRateLimitClientSubject();
++     window.sessionStorage.setItem(RATE_LIMIT_CLIENT_SUBJECT_STORAGE_KEY, created);
++     return created;
++   } catch {
++     fallbackRateLimitClientSubject ??= createRateLimitClientSubject();
++     return fallbackRateLimitClientSubject;
++   }
++ }
++
++ function isRecord(value: unknown): value is Record<string, unknown> {
++   return typeof value === 'object' && value !== null && !Array.isArray(value);
++ }
++
++ function isGuestResult(value: unknown): value is ThreeKingdomsGuestResult {
++   if (!isRecord(value)) return false;
++   return (
++     typeof value.characterId === 'string' &&
++     typeof value.displayName === 'string' &&
++     typeof value.similarity === 'number' &&
++     typeof value.displaySimilarity === 'number' &&
++     Array.isArray(value.fourKeywords) &&
++     value.fourKeywords.length === 4 &&
++     value.fourKeywords.every((item) => typeof item === 'string') &&
++     typeof value.oneLineResult === 'string' &&
++     Array.isArray(value.threeReasons) &&
++     value.threeReasons.length === 3 &&
++     value.threeReasons.every((item) => typeof item === 'string')
++   );
++ }
++
++ function parseServerAttempt(value: unknown): ServerAttemptPayload | null {
++   if (!isRecord(value) || !isRecord(value.attempt)) return null;
++   const attempt = value.attempt;
++   if (
++     typeof attempt.attemptId !== 'string' ||
++     attempt.testId !== FORMAL_THREE_KINGDOMS_CONTENT.versions.testId ||
++     attempt.testVersion !== FORMAL_THREE_KINGDOMS_CONTENT.versions.testVersion ||
++     (attempt.status !== 'in_progress' && attempt.status !== 'completed') ||
++     !Number.isInteger(attempt.currentQuestionIndex) ||
++     Number(attempt.currentQuestionIndex) < 0 ||
++     Number(attempt.currentQuestionIndex) >= FORMAL_THREE_KINGDOMS_CONTENT.test.questions.length ||
++     !Array.isArray(attempt.answers) ||
++     attempt.answers.length > FORMAL_THREE_KINGDOMS_CONTENT.test.questions.length ||
++     !attempt.answers.every(isFormalThreeKingdomsAnswer) ||
++     typeof attempt.saved !== 'boolean' ||
++     typeof attempt.claimedFromGuest !== 'boolean'
++   ) {
++     return null;
++   }
++   const questionIds = new Set(
++     attempt.answers.map((answer) => (answer as { questionId: string }).questionId),
++   );
++   if (questionIds.size !== attempt.answers.length) return null;
++   if (attempt.result !== null && !isGuestResult(attempt.result)) return null;
++   if (attempt.status === 'completed' && attempt.result === null) return null;
++
++   return {
++     attemptId: attempt.attemptId,
++     testId: attempt.testId,
++     testVersion: attempt.testVersion,
++     status: attempt.status,
++     currentQuestionIndex: Number(attempt.currentQuestionIndex),
++     answers: attempt.answers,
++     result: attempt.result,
++     saved: attempt.saved,
++     claimedFromGuest: attempt.claimedFromGuest,
++   };
++ }
++
++ async function apiRequest(path: string, init?: RequestInit): Promise<unknown> {
++   const rateLimitClientSubject = nonProductionRateLimitClientSubject();
++   const response = await fetch(path, {
++     credentials: 'same-origin',
++     cache: 'no-store',
++     ...init,
++     headers: {
++       ...(init?.body ? { 'Content-Type': 'application/json' } : {}),
++       ...(rateLimitClientSubject
++         ? { 'X-Answer-Mystery-Client-Subject': rateLimitClientSubject }
++         : {}),
++       ...init?.headers,
++     },
++   });
++   let body: unknown = null;
++   try {
++     body = await response.json();
++   } catch {
++     // A non-JSON response is treated as an unavailable server boundary.
++   }
++   if (!response.ok) {
++     const code = isRecord(body) && typeof body.error === 'string' ? body.error : 'server_error';
++     throw new ClientApiError(response.status, code);
++   }
++   return body;
++ }
++
++ function cacheFromServer(server: ServerAttemptPayload, local?: GuestAttempt | null): GuestAttempt {
++   const canKeepLocalQuestion =
++     server.status === 'in_progress' && local?.serverAttemptId === server.attemptId;
++   return {
++     serverAttemptId: server.attemptId,
++     testId: server.testId,
++     testVersion: server.testVersion,
++     currentQuestionIndex: canKeepLocalQuestion
++       ? local.currentQuestionIndex
++       : server.currentQuestionIndex,
++     answers: server.answers.map((answer) => ({ ...answer })),
++   };
++ }
++
++ function messageFor(error: unknown, operation: RuntimeErrorKind): string {
++   if (error instanceof ClientApiError) {
++     if (error.code === 'guest_session_unavailable') {
++       return '访客会话已失效。请再次点击开始，重新进入秘境。';
++     }
++     if (error.code === 'attempt_state_conflict') {
++       return operation === 'complete'
++         ? '十二道选择尚未完整保存，请返回检查后重试。'
++         : '本次探索已经结束，不能再修改答案。';
++     }
++     if (error.code === 'claim_retryable' || error.status >= 500) {
++       return '当前操作暂时没有完成；可以安全重试。';
++     }
++     if (error.code === 'claim_unavailable') {
++       return '这次保存无法完成；当前访客记录可能已被处理。';
++     }
++   }
++   if (operation === 'save') return '这个选择尚未保存，请重试后再继续。';
++   if (operation === 'claim') return '保存未完成，请留在当前页面重试。';
++   if (operation === 'load') return '暂时无法读取本次探索进度，请稍后刷新重试。';
++   return '秘境暂时不可用，请重试。';
++ }
++
++ export function useThreeKingdomsGuestAttempt() {
++   const [attempt, setAttempt] = useState<GuestAttempt>(createGuestAttempt);
++   const [serverStatus, setServerStatus] = useState<AttemptStatus | 'none'>('none');
++   const [result, setResult] = useState<ThreeKingdomsGuestResult | null>(null);
++   const [saved, setSaved] = useState(false);
++   const [claimedFromGuest, setClaimedFromGuest] = useState(false);
++   const [ready, setReady] = useState(false);
++   const [starting, setStarting] = useState(false);
++   const [pendingSaves, setPendingSaves] = useState(0);
++   const [completing, setCompleting] = useState(false);
++   const [claiming, setClaiming] = useState(false);
++   const [runtimeError, setRuntimeError] = useState<RuntimeErrorState | null>(null);
++   const attemptIdRef = useRef<string | null>(null);
++   const saveChainRef = useRef<Promise<void>>(Promise.resolve());
++   const lastFailedAnswerRef = useRef<{ questionId: string; optionId: string } | null>(null);
++   const claimIdempotencyKeyRef = useRef<string | null>(null);
++
++   const applyServerAttempt = useCallback(
++     (server: ServerAttemptPayload, local?: GuestAttempt | null) => {
++       attemptIdRef.current = server.attemptId;
++       setAttempt(cacheFromServer(server, local));
++       setServerStatus(server.status);
++       setResult(server.result);
++       setSaved(server.saved);
++       setClaimedFromGuest(server.claimedFromGuest);
++     },
++     [],
++   );
++
++   useEffect(() => {
++     let cancelled = false;
++     let restored: GuestAttempt | null = null;
++     try {
++       restored = restoreGuestAttempt(
++         window.sessionStorage.getItem(THREE_KINGDOMS_GUEST_ATTEMPT_STORAGE_KEY),
++       );
++       if (!restored) window.sessionStorage.removeItem(THREE_KINGDOMS_GUEST_ATTEMPT_STORAGE_KEY);
++     } catch {
++       // The server remains authoritative when browser storage is unavailable.
++     }
++
++     void (async () => {
++       try {
++         const body = await apiRequest('/api/attempt/current');
++         const server = parseServerAttempt(body);
++         if (cancelled) return;
++         if (server) {
++           applyServerAttempt(server, restored);
++         } else if (isRecord(body) && body.attempt === null) {
++           if (restored?.serverAttemptId) {
++             try {
++               window.sessionStorage.removeItem(THREE_KINGDOMS_GUEST_ATTEMPT_STORAGE_KEY);
++             } catch {
++               // Ignore unavailable browser storage.
++             }
++           } else if (restored) {
++             setAttempt(restored);
++           }
++         } else {
++           throw new Error('Invalid attempt response');
++         }
++       } catch (error) {
++         if (cancelled) return;
++         setRuntimeError({ kind: 'load', message: messageFor(error, 'load') });
++       } finally {
++         if (!cancelled) setReady(true);
++       }
++     })();
++
++     return () => {
++       cancelled = true;
++     };
++   }, [applyServerAttempt]);
++
++   useEffect(() => {
++     if (!ready) return;
++     try {
++       window.sessionStorage.setItem(
++         THREE_KINGDOMS_GUEST_ATTEMPT_STORAGE_KEY,
++         serializeGuestAttempt(attempt),
++       );
++     } catch {
++       // sessionStorage is an optional optimistic UX cache only.
++     }
++   }, [attempt, ready]);
++
++   const ensureSession = useCallback(async () => {
++     await apiRequest('/api/guest/session', { method: 'POST', body: '{}' });
++   }, []);
++
++   const startServerAttempt = useCallback(
++     async (retake = false) => {
++       const requestStart = () =>
++         apiRequest('/api/attempt/start', {
++           method: 'POST',
++           body: retake ? '{"retake":true}' : '{}',
++         });
++       let body: unknown;
++       try {
++         body = await requestStart();
++       } catch (error) {
++         if (!(error instanceof ClientApiError) || error.status !== 401) throw error;
++         await ensureSession();
++         body = await requestStart();
++       }
++       const server = parseServerAttempt(body);
++       if (!server) throw new Error('Invalid start response');
++       applyServerAttempt(server);
++       return server;
++     },
++     [applyServerAttempt, ensureSession],
++   );
++
++   const begin = useCallback(async () => {
++     setStarting(true);
++     setRuntimeError(null);
++     try {
++       const server = await startServerAttempt();
++       return server.currentQuestionIndex;
++     } catch (error) {
++       setRuntimeError({ kind: 'session', message: messageFor(error, 'session') });
++       return null;
++     } finally {
++       setStarting(false);
++     }
++   }, [startServerAttempt]);
++
++   const persistAnswer = useCallback(
++     async (questionId: string, optionId: string) => {
++       try {
++         let attemptId = attemptIdRef.current;
++         if (!attemptId) {
++           const server = await startServerAttempt();
++           attemptId = server.attemptId;
++         }
++         const body = await apiRequest('/api/attempt/answer', {
++           method: 'PUT',
++           body: JSON.stringify({ attemptId, questionId, optionId }),
++         });
++         const server = parseServerAttempt(body);
++         if (!server) throw new Error('Invalid answer response');
++         lastFailedAnswerRef.current = null;
++         setRuntimeError((current) => (current?.kind === 'save' ? null : current));
++         attemptIdRef.current = server.attemptId;
++         setAttempt((current) => cacheFromServer(server, current));
++         setServerStatus(server.status);
++         setResult(server.result);
++         setSaved(server.saved);
++         setClaimedFromGuest(server.claimedFromGuest);
++       } catch (error) {
++         lastFailedAnswerRef.current = { questionId, optionId };
++         setRuntimeError({ kind: 'save', message: messageFor(error, 'save') });
++       } finally {
++         setPendingSaves((count) => Math.max(0, count - 1));
++       }
++     },
++     [startServerAttempt],
++   );
++
++   const selectCurrentAnswer = useCallback(
++     (optionId: string) => {
++       const question = FORMAL_THREE_KINGDOMS_CONTENT.test.questions[attempt.currentQuestionIndex];
++       setAttempt(
++         (current) => updateGuestAttemptAnswer(current, question.questionId, optionId) ?? current,
++       );
++       setPendingSaves((count) => count + 1);
++       saveChainRef.current = saveChainRef.current
++         .catch(() => undefined)
++         .then(() => persistAnswer(question.questionId, optionId));
++     },
++     [attempt.currentQuestionIndex, persistAnswer],
++   );
++
++   const retryAnswer = useCallback(() => {
++     const failed = lastFailedAnswerRef.current;
++     if (!failed) return;
++     setPendingSaves((count) => count + 1);
++     saveChainRef.current = saveChainRef.current
++       .catch(() => undefined)
++       .then(() => persistAnswer(failed.questionId, failed.optionId));
++   }, [persistAnswer]);
++
++   const moveToQuestion = useCallback((index: number) => {
++     setAttempt((current) => setGuestAttemptQuestion(current, index) ?? current);
++   }, []);
++
++   const complete = useCallback(async () => {
++     setCompleting(true);
++     setRuntimeError(null);
++     try {
++       await saveChainRef.current;
++       if (lastFailedAnswerRef.current) return false;
++       const attemptId = attemptIdRef.current;
++       if (!attemptId) throw new Error('No server attempt');
++       const body = await apiRequest('/api/attempt/complete', {
++         method: 'POST',
++         body: JSON.stringify({ attemptId }),
++       });
++       const server = parseServerAttempt(body);
++       if (!server?.result || server.status !== 'completed') {
++         throw new Error('Invalid completion response');
++       }
++       applyServerAttempt(server, attempt);
++       return true;
++     } catch (error) {
++       setRuntimeError({ kind: 'complete', message: messageFor(error, 'complete') });
++       return false;
++     } finally {
++       setCompleting(false);
++     }
++   }, [applyServerAttempt, attempt]);
++
++   const saveToMystery = useCallback(async () => {
++     setClaiming(true);
++     setRuntimeError(null);
++     try {
++       await apiRequest('/api/mock-auth/register', { method: 'POST', body: '{}' });
++       claimIdempotencyKeyRef.current ??= crypto.randomUUID();
++       await apiRequest('/api/claim', {
++         method: 'POST',
++         body: JSON.stringify({ idempotencyKey: claimIdempotencyKeyRef.current }),
++       });
++       setSaved(true);
++       setClaimedFromGuest(true);
++       return true;
++     } catch (error) {
++       setRuntimeError({ kind: 'claim', message: messageFor(error, 'claim') });
++       return false;
++     } finally {
++       setClaiming(false);
++     }
++   }, []);
++
++   const retake = useCallback(async () => {
++     setStarting(true);
++     setRuntimeError(null);
++     try {
++       const server = await startServerAttempt(true);
++       claimIdempotencyKeyRef.current = null;
++       return server.currentQuestionIndex;
++     } catch (error) {
++       setRuntimeError({ kind: 'session', message: messageFor(error, 'session') });
++       return null;
++     } finally {
++       setStarting(false);
++     }
++   }, [startServerAttempt]);
++
++   const currentQuestion =
++     FORMAL_THREE_KINGDOMS_CONTENT.test.questions[attempt.currentQuestionIndex];
++   const selectedOptionId = guestAnswerForQuestion(
++     attempt.answers,
++     currentQuestion.questionId,
++   )?.optionId;
++
++   return {
++     attempt,
++     begin,
++     claimError: runtimeError?.kind === 'claim' ? runtimeError.message : null,
++     claimedFromGuest,
++     claiming,
++     complete,
++     completing,
++     currentQuestion,
++     moveToQuestion,
++     ready,
++     result,
++     retake,
++     retryAnswer,
++     runtimeError,
++     saveToMystery,
++     saved,
++     saving: pendingSaves > 0,
++     selectCurrentAnswer,
++     selectedOptionId,
++     serverStatus,
++     starting,
++   };
++ }
++
+
+ ❯ tests/gate-3c-mega-f1-motion-contract.test.ts:102:29
+    100|     );
+    101|     expect(consumerSources).not.toMatch(/跨设备生产同步已上线|真实微信账户|真实手机号账户/);
+    102|     expect(consumerSources).toContain('完成更多秘境后，这里会逐步记录你的探索轨迹');
+       |                             ^
+    103|     expect(consumerSources).toContain('你在探索中真正获得过的身份，都会收藏在这里');
+    104|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed | 23 passed (26)
+      Tests  3 failed | 364 passed (367)
+   Start at  02:12:00
+   Duration  38.94s (transform 19.27s, setup 0ms, import 46.71s, tests 60.99s, environment 15ms)
+
+[ELIFECYCLE] Test failed. See above for more details.

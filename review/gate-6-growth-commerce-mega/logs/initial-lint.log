@@ -1,0 +1,8 @@
+$ eslint . --max-warnings=0
+
+D:\Projects2\answer-mystery\packages\database\src\postgres\growth-repositories.ts
+  3:127  error  'StageProfile' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (1 error, 0 warnings)
+
+[ELIFECYCLE] Command failed with exit code 1.

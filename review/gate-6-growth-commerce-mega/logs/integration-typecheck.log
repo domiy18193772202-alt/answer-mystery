@@ -1,0 +1,4 @@
+$ tsc --noEmit -p tsconfig.json && pnpm --filter "./apps/*" typecheck
+tests/integration/gate-6-growth-commerce-postgres.integration.test.ts(330,45): error TS2345: Argument of type '{ unitOfWork: GrowthUnitOfWork; published: PublishedContentService; environment: "production"; now: () => string; }' is not assignable to parameter of type '{ unitOfWork: GrowthUnitOfWork; published: PublishedContentService; environment: "test" | "development" | "production"; paymentSecret: Uint8Array<...> | null; now?: (() => string) | undefined; }'.
+  Property 'paymentSecret' is missing in type '{ unitOfWork: GrowthUnitOfWork; published: PublishedContentService; environment: "production"; now: () => string; }' but required in type '{ unitOfWork: GrowthUnitOfWork; published: PublishedContentService; environment: "test" | "development" | "production"; paymentSecret: Uint8Array<...> | null; now?: (() => string) | undefined; }'.
+[ELIFECYCLE] Command failed with exit code 2.

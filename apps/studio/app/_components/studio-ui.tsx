@@ -150,6 +150,8 @@ export function StudioDialog({
   readonly onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  const descriptionId = `${titleId}-description`;
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
@@ -157,12 +159,19 @@ export function StudioDialog({
     if (!open && dialog.open) dialog.close();
   }, [open]);
   return (
-    <dialog className="studio-dialog" onCancel={onClose} onClose={onClose} ref={ref}>
+    <dialog
+      aria-labelledby={titleId}
+      aria-describedby={description ? descriptionId : undefined}
+      className="studio-dialog"
+      onCancel={onClose}
+      onClose={onClose}
+      ref={ref}
+    >
       <header>
         <div>
           <span>DIALOG</span>
-          <h2>{title}</h2>
-          {description ? <p>{description}</p> : null}
+          <h2 id={titleId}>{title}</h2>
+          {description ? <p id={descriptionId}>{description}</p> : null}
         </div>
         <button aria-label="关闭对话框" onClick={onClose} type="button">
           关闭

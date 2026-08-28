@@ -1,4 +1,5 @@
 import { type NextRequest } from 'next/server';
+import { GrowthApplicationError } from '@answer-mystery/domain/growth';
 import { attemptRecordDto, readOwnedAttempt } from '../../../_server/attempt-record';
 import {
   HttpBoundaryError,
@@ -29,6 +30,30 @@ export async function POST(request: NextRequest) {
       throw new HttpBoundaryError(400, 'invalid_body');
     }
     const authority = await resolveAttemptAuthority(request, runtime);
+    if (runtime.growth && runtime.published) {
+      const current = body.retake
+        ? null
+        : await runtime.attempts.findCurrentAttempt({
+            principal: authority.principal,
+            testSlug: body.testSlug as string | undefined,
+          });
+      if (!current) {
+        const published = await runtime.published.find(
+          (body.testSlug as string | undefined) ?? 'three-kingdoms',
+        );
+        if (published) {
+          const access = await runtime.growth.access.resolve(
+            {
+              kind: authority.owner.kind === 'guest' ? 'anonymous' : 'user',
+              id: authority.owner.id,
+            },
+            'TEST_ACCESS',
+            published.testVersion.snapshot.test.id,
+          );
+          if (!access.allowed) throw new GrowthApplicationError('ENTITLEMENT_REQUIRED');
+        }
+      }
+    }
     const attempt = body.retake
       ? await runtime.attempts.startAttempt({
           principal: authority.principal,
@@ -40,6 +65,10 @@ export async function POST(request: NextRequest) {
         });
     const record = await readOwnedAttempt(runtime, authority.owner, attempt.id);
     if (!record) throw new Error('Started attempt was not readable');
+    await runtime.growth?.lifecycle.recordAttempt(
+      { kind: authority.owner.kind === 'guest' ? 'anonymous' : 'user', id: authority.owner.id },
+      attempt.id,
+    );
     return jsonNoStore({ attempt: attemptRecordDto(record) });
   } catch (error) {
     return routeErrorResponse(error);

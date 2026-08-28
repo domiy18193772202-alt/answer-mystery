@@ -50,6 +50,20 @@
       "when": 1787569568016,
       "tag": "0006_low_nico_minoru",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1787851366504,
+      "tag": "0007_burly_forgotten_one",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1787851759733,
+      "tag": "0008_curved_synch",
+      "breakpoints": true
     }
   ]
 }

@@ -30,3 +30,8 @@ docs/design/gate-1d/STRUCTURE_AUDIT.md
 docs/design/gate-1d/VISUAL_REGRESSION_QA.md
 docs/design/gate-1d/visual-regression-metrics.json
 tests/gate-1c-studio-prototype.test.ts
+
+# Closed review evidence is immutable; current Gate 6 source and evidence remain checked.
+design-qa.md
+review/gate-5-multi-world-runtime-content-mega/
+review/gate-5-5-f1-client-closeout/

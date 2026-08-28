@@ -1,0 +1,1003 @@
+{
+    "schemaVersion":  1,
+    "captureType":  "REAL_BROWSER",
+    "humanAcceptance":  "PASS",
+    "screenshots":  [
+                        {
+                            "filename":  "screenshots/benefits-paid-and-redeemed-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "benefits-paid-and-redeemed-1440",
+                            "url":  "http://localhost:3106/my-mystery/benefits",
+                            "format":  "JPEG",
+                            "bytes":  127593,
+                            "sha256":  "b170761c46f2f08a460ff1efd6e84f5046da7e80f2598e9a96f1be34ce6d9dbb"
+                        },
+                        {
+                            "filename":  "screenshots/checkout-bottom-320x568.jpg",
+                            "viewport":  {
+                                             "width":  320,
+                                             "height":  568
+                                         },
+                            "state":  "checkout-bottom-320x568",
+                            "url":  "http://localhost:3106/checkout/bca11007-441c-464c-8d55-b445c963b899",
+                            "format":  "JPEG",
+                            "bytes":  11978,
+                            "sha256":  "7c4b90b06c3e54801a3f9d2e27f3b1073f58a3c6e51d02e05075b602d2e44332"
+                        },
+                        {
+                            "filename":  "screenshots/checkout-created-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "checkout-created-1440",
+                            "url":  "http://localhost:3106/checkout/36f7fd75-c2a9-4651-a9b2-a32f2d500e1f",
+                            "format":  "JPEG",
+                            "bytes":  54442,
+                            "sha256":  "a96b6648c638863ec63c059c5395716e3f19287fa3dd0bff936803848f073739"
+                        },
+                        {
+                            "filename":  "screenshots/checkout-expired-after-session-gap-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "checkout-expired-after-session-gap-1440",
+                            "url":  "http://localhost:3106/checkout/36f7fd75-c2a9-4651-a9b2-a32f2d500e1f",
+                            "format":  "JPEG",
+                            "bytes":  50966,
+                            "sha256":  "f0ffa26c4d1e9e43b705117e5f50d3945531bd0851110fe415dec46d3a9d7961"
+                        },
+                        {
+                            "filename":  "screenshots/checkout-paid-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "checkout-paid-1440",
+                            "url":  "http://localhost:3106/checkout/bca11007-441c-464c-8d55-b445c963b899",
+                            "format":  "JPEG",
+                            "bytes":  67972,
+                            "sha256":  "48b305dd6023403dc6aa3e3b016118cda6b1130f5976e378cbf1614b32709002"
+                        },
+                        {
+                            "filename":  "screenshots/collection-two-worlds-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "collection-two-worlds-1440",
+                            "url":  "http://localhost:3106/collection",
+                            "format":  "JPEG",
+                            "bytes":  178598,
+                            "sha256":  "aed65974b2d3f8e98976c04a155f7c3a6cbd282d0980e305710f736119df6679"
+                        },
+                        {
+                            "filename":  "screenshots/commerce-insufficient-energy-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "commerce-insufficient-energy-1440",
+                            "url":  "http://localhost:3106/my-mystery/benefits",
+                            "format":  "JPEG",
+                            "bytes":  129369,
+                            "sha256":  "ba5cbe3992409c24968deb6e536fe3206da0d140d1458661061a2e9d2d849f92"
+                        },
+                        {
+                            "filename":  "screenshots/energy-empty-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "energy-empty-1440",
+                            "url":  "http://localhost:3106/my-mystery/energy",
+                            "format":  "JPEG",
+                            "bytes":  71777,
+                            "sha256":  "5f884f021cefc556ff23cd859e3db195d6c6e3e82215ae2605d3e1206c2a08db"
+                        },
+                        {
+                            "filename":  "screenshots/energy-invitation-earned-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "energy-invitation-earned-1440",
+                            "url":  "http://localhost:3106/my-mystery/energy",
+                            "format":  "JPEG",
+                            "bytes":  73398,
+                            "sha256":  "8d3063783247a078a781c7edf3bb302232f8ca1566bc22211762b7da315945ad"
+                        },
+                        {
+                            "filename":  "screenshots/energy-ledger-after-redemption-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "energy-ledger-after-redemption-1440",
+                            "url":  "http://localhost:3106/my-mystery/energy",
+                            "format":  "JPEG",
+                            "bytes":  76453,
+                            "sha256":  "ca99b2dc5cc57e7a1eb97d4156943109a0b487eb9a2c395474bd7e613f59e238"
+                        },
+                        {
+                            "filename":  "screenshots/energy-redeemed-access-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "energy-redeemed-access-1440",
+                            "url":  "http://localhost:3106/my-mystery/benefits",
+                            "format":  "JPEG",
+                            "bytes":  123306,
+                            "sha256":  "1d4fd47b42a0e189ef8af00720c481ca12d365629291dc0cb4bd8d0b8db6110e"
+                        },
+                        {
+                            "filename":  "screenshots/expired-account-recovery-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "expired-account-recovery-1440",
+                            "url":  "http://localhost:3106/worlds",
+                            "format":  "JPEG",
+                            "bytes":  118701,
+                            "sha256":  "0dfdd56868777b083ff886442032d4babca6f619cd0403a51207a3da3d5554a7"
+                        },
+                        {
+                            "filename":  "screenshots/home-empty-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "home-empty-1440",
+                            "url":  "http://localhost:3106/",
+                            "format":  "JPEG",
+                            "bytes":  88021,
+                            "sha256":  "53e2dbdcb4688e6119da6b62c460ebd7d82c7a456ae80c2f0494fe0edd0240f1"
+                        },
+                        {
+                            "filename":  "screenshots/invitee-guest-result-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "invitee-guest-result-1440",
+                            "url":  "http://127.0.0.1:3108/result/shanhai-spirit",
+                            "format":  "JPEG",
+                            "bytes":  186110,
+                            "sha256":  "f4f73a7be348b28bfa0b00dd37230e85e908ceee6efd71395e189ceff06ed96d"
+                        },
+                        {
+                            "filename":  "screenshots/invitee-saved-result-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "invitee-saved-result-1440",
+                            "url":  "http://127.0.0.1:3108/result/shanhai-spirit",
+                            "format":  "JPEG",
+                            "bytes":  199862,
+                            "sha256":  "23fa5b49d20ccd22c65f2d8410bff4a9ca43ac57fa61c4c56a2f1b5fe114f531"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-checkout-1280x720.jpg",
+                            "viewport":  {
+                                             "width":  1280,
+                                             "height":  720
+                                         },
+                            "state":  "matrix-checkout-1280x720",
+                            "url":  "http://localhost:3106/checkout/bca11007-441c-464c-8d55-b445c963b899",
+                            "format":  "JPEG",
+                            "bytes":  58156,
+                            "sha256":  "e5aac1dd0529f47cb802beb92fd16a4464f3b5e13715e37d4be8de4473400895"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-checkout-1440x900.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "matrix-checkout-1440x900",
+                            "url":  "http://localhost:3106/checkout/bca11007-441c-464c-8d55-b445c963b899",
+                            "format":  "JPEG",
+                            "bytes":  62521,
+                            "sha256":  "7c0c38b97fbb27f78925e4b6abd7bf57b44861964f0b65847f38b45be4b76be8"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-checkout-320x568.jpg",
+                            "viewport":  {
+                                             "width":  320,
+                                             "height":  568
+                                         },
+                            "state":  "matrix-checkout-320x568",
+                            "url":  "http://localhost:3106/checkout/bca11007-441c-464c-8d55-b445c963b899",
+                            "format":  "JPEG",
+                            "bytes":  39430,
+                            "sha256":  "1788f23034e7f71100b7be337842520c412398af1f87a5372263b78dacd203f8"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-checkout-375x812.jpg",
+                            "viewport":  {
+                                             "width":  375,
+                                             "height":  812
+                                         },
+                            "state":  "matrix-checkout-375x812",
+                            "url":  "http://localhost:3106/checkout/bca11007-441c-464c-8d55-b445c963b899",
+                            "format":  "JPEG",
+                            "bytes":  39982,
+                            "sha256":  "0050461b9511b438e30dbacab6c155267c1193a1a982cd34b3833536d7b0b78d"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-collection-1280x720.jpg",
+                            "viewport":  {
+                                             "width":  1280,
+                                             "height":  720
+                                         },
+                            "state":  "matrix-collection-1280x720",
+                            "url":  "http://localhost:3106/collection",
+                            "format":  "JPEG",
+                            "bytes":  161293,
+                            "sha256":  "91e88ab34e37067336b5482124237469522ff11d243b6ab3b58dfdea41f904df"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-collection-1440x900.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "matrix-collection-1440x900",
+                            "url":  "http://localhost:3106/collection",
+                            "format":  "JPEG",
+                            "bytes":  177806,
+                            "sha256":  "db9c18f6754fd1bd6b9cf4b819a4259d89e537b73aa5a94b79ffa3c9a85e2e95"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-collection-320x568.jpg",
+                            "viewport":  {
+                                             "width":  320,
+                                             "height":  568
+                                         },
+                            "state":  "matrix-collection-320x568",
+                            "url":  "http://localhost:3106/collection",
+                            "format":  "JPEG",
+                            "bytes":  62810,
+                            "sha256":  "a3ec31a825108b15ab8cfc48dbf7390cb523cf70d76a6b39ae1238a07efe59ed"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-collection-375x812.jpg",
+                            "viewport":  {
+                                             "width":  375,
+                                             "height":  812
+                                         },
+                            "state":  "matrix-collection-375x812",
+                            "url":  "http://localhost:3106/collection",
+                            "format":  "JPEG",
+                            "bytes":  71423,
+                            "sha256":  "84645374f2d3d6eae7b93c0af8aa84a1b0eb1770cc7146f68af50895cd765eb3"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-commerce-1280x720.jpg",
+                            "viewport":  {
+                                             "width":  1280,
+                                             "height":  720
+                                         },
+                            "state":  "matrix-commerce-1280x720",
+                            "url":  "http://localhost:3106/my-mystery/benefits",
+                            "format":  "JPEG",
+                            "bytes":  120033,
+                            "sha256":  "b45985ff5de319373831fd6b0305a214332b295df80f651c35e377638733fea1"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-commerce-1440x900.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "matrix-commerce-1440x900",
+                            "url":  "http://localhost:3106/my-mystery/benefits",
+                            "format":  "JPEG",
+                            "bytes":  127593,
+                            "sha256":  "b170761c46f2f08a460ff1efd6e84f5046da7e80f2598e9a96f1be34ce6d9dbb"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-commerce-320x568.jpg",
+                            "viewport":  {
+                                             "width":  320,
+                                             "height":  568
+                                         },
+                            "state":  "matrix-commerce-320x568",
+                            "url":  "http://localhost:3106/my-mystery/benefits",
+                            "format":  "JPEG",
+                            "bytes":  80358,
+                            "sha256":  "d8cffa6c04ae12c3f2c95f266eab579ca40b0ce77206624424087cc800cb0ae6"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-commerce-375x812.jpg",
+                            "viewport":  {
+                                             "width":  375,
+                                             "height":  812
+                                         },
+                            "state":  "matrix-commerce-375x812",
+                            "url":  "http://localhost:3106/my-mystery/benefits",
+                            "format":  "JPEG",
+                            "bytes":  82989,
+                            "sha256":  "fef4ca2547df8a854304fe0dad7f841019f4c674466fb3edad26c75a16869372"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-energy-1280x720.jpg",
+                            "viewport":  {
+                                             "width":  1280,
+                                             "height":  720
+                                         },
+                            "state":  "matrix-energy-1280x720",
+                            "url":  "http://localhost:3106/my-mystery/energy",
+                            "format":  "JPEG",
+                            "bytes":  73134,
+                            "sha256":  "8892b4e0b8ff1691937cedcf754e597b92a73daaa5ad41a45b79924fd5c4ef23"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-energy-1440x900.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "matrix-energy-1440x900",
+                            "url":  "http://localhost:3106/my-mystery/energy",
+                            "format":  "JPEG",
+                            "bytes":  78511,
+                            "sha256":  "dd734df12a535b4fdc6c3061b1f1bb9e675ccd5469a8b77aaed62b1a15411123"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-energy-320x568.jpg",
+                            "viewport":  {
+                                             "width":  320,
+                                             "height":  568
+                                         },
+                            "state":  "matrix-energy-320x568",
+                            "url":  "http://localhost:3106/my-mystery/energy",
+                            "format":  "JPEG",
+                            "bytes":  43557,
+                            "sha256":  "96d5a6e0c9b688b221e9d69b81202c9afcd9d8bc23b6803cd2220a46328e773e"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-energy-375x812.jpg",
+                            "viewport":  {
+                                             "width":  375,
+                                             "height":  812
+                                         },
+                            "state":  "matrix-energy-375x812",
+                            "url":  "http://localhost:3106/my-mystery/energy",
+                            "format":  "JPEG",
+                            "bytes":  44045,
+                            "sha256":  "466acf3c7ca8eb52eeebea38d446b31900d49336d8005c4c560e2106265797e4"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-home-1280x720.jpg",
+                            "viewport":  {
+                                             "width":  1280,
+                                             "height":  720
+                                         },
+                            "state":  "matrix-home-1280x720",
+                            "url":  "http://localhost:3106/",
+                            "format":  "JPEG",
+                            "bytes":  312131,
+                            "sha256":  "5689ebc8b4ac9aab1bcb472cd917637c995a3c3c7a1aaa7870e74cee8ebc0dbb"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-home-1440x900.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "matrix-home-1440x900",
+                            "url":  "http://localhost:3106/",
+                            "format":  "JPEG",
+                            "bytes":  332150,
+                            "sha256":  "b28c7ae8b6842d08e436a24435c6da5c41ca2fc616e68f03528d26fc8cd22d3d"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-home-320x568.jpg",
+                            "viewport":  {
+                                             "width":  320,
+                                             "height":  568
+                                         },
+                            "state":  "matrix-home-320x568",
+                            "url":  "http://localhost:3106/",
+                            "format":  "JPEG",
+                            "bytes":  154609,
+                            "sha256":  "50736de70442b001cb40559939610f4d9ea74d916fa7c102bb012c8851badce4"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-home-375x812.jpg",
+                            "viewport":  {
+                                             "width":  375,
+                                             "height":  812
+                                         },
+                            "state":  "matrix-home-375x812",
+                            "url":  "http://localhost:3106/",
+                            "format":  "JPEG",
+                            "bytes":  166324,
+                            "sha256":  "6ecfe3c93815aec74e74479974b0a909a195f57a22746c760d3af970b258a84b"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-my-1280x720.jpg",
+                            "viewport":  {
+                                             "width":  1280,
+                                             "height":  720
+                                         },
+                            "state":  "matrix-my-1280x720",
+                            "url":  "http://localhost:3106/my-mystery",
+                            "format":  "JPEG",
+                            "bytes":  172030,
+                            "sha256":  "8b22046bd204cba25b9686766b93b66801201b5148d1a2a067ee07c58609af71"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-my-1440x900.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "matrix-my-1440x900",
+                            "url":  "http://localhost:3106/my-mystery",
+                            "format":  "JPEG",
+                            "bytes":  179380,
+                            "sha256":  "d084bc0579339f12c88233125803c903683c8506de42d2830319671a6e398e05"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-my-320x568.jpg",
+                            "viewport":  {
+                                             "width":  320,
+                                             "height":  568
+                                         },
+                            "state":  "matrix-my-320x568",
+                            "url":  "http://localhost:3106/my-mystery",
+                            "format":  "JPEG",
+                            "bytes":  130065,
+                            "sha256":  "5050d3ae4f33bf16db84a8d675c5bb4319a2ffca0e630d4041d4acb99db79033"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-my-375x812.jpg",
+                            "viewport":  {
+                                             "width":  375,
+                                             "height":  812
+                                         },
+                            "state":  "matrix-my-375x812",
+                            "url":  "http://localhost:3106/my-mystery",
+                            "format":  "JPEG",
+                            "bytes":  131870,
+                            "sha256":  "c9dab664db390fba2b5ea0c59b0eef1768849432766db18ccc11e82f87802217"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-offer-1280x720.jpg",
+                            "viewport":  {
+                                             "width":  1280,
+                                             "height":  720
+                                         },
+                            "state":  "matrix-offer-1280x720",
+                            "url":  "http://localhost:3106/offer/gate6-local-membership",
+                            "format":  "JPEG",
+                            "bytes":  93150,
+                            "sha256":  "53c8b5590241644ec7b6a296599f31319a70c13e3ef72bc0f5ffc91a81ca5f67"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-offer-1440x900.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "matrix-offer-1440x900",
+                            "url":  "http://localhost:3106/offer/gate6-local-membership",
+                            "format":  "JPEG",
+                            "bytes":  98617,
+                            "sha256":  "cb6bd66f5eff0249b009e9e1e4f48f8a88ad9b028eb4f6f9bf7033d33a3c37c4"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-offer-320x568.jpg",
+                            "viewport":  {
+                                             "width":  320,
+                                             "height":  568
+                                         },
+                            "state":  "matrix-offer-320x568",
+                            "url":  "http://localhost:3106/offer/gate6-local-membership",
+                            "format":  "JPEG",
+                            "bytes":  56069,
+                            "sha256":  "9d66e378d26eaa7d08b762099c38de8544cb10b596b74dc92d2fc10e398ce1d5"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-offer-375x812.jpg",
+                            "viewport":  {
+                                             "width":  375,
+                                             "height":  812
+                                         },
+                            "state":  "matrix-offer-375x812",
+                            "url":  "http://localhost:3106/offer/gate6-local-membership",
+                            "format":  "JPEG",
+                            "bytes":  62345,
+                            "sha256":  "678431645d076ae1909260216696fbc26403e71b728f255ed5b76e9ff2f8de24"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-profile-1280x720.jpg",
+                            "viewport":  {
+                                             "width":  1280,
+                                             "height":  720
+                                         },
+                            "state":  "matrix-profile-1280x720",
+                            "url":  "http://localhost:3106/my-mystery/profile",
+                            "format":  "JPEG",
+                            "bytes":  91777,
+                            "sha256":  "befc858659392f0f366218d5c15808397ed7f9ff120c7e353892fe56d2d3b88a"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-profile-1440x900.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "matrix-profile-1440x900",
+                            "url":  "http://localhost:3106/my-mystery/profile",
+                            "format":  "JPEG",
+                            "bytes":  96386,
+                            "sha256":  "d1b66ae89b58f80dc53a24aa9a8fd4981c84529f4a883ca5b94df743c02781fa"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-profile-320x568.jpg",
+                            "viewport":  {
+                                             "width":  320,
+                                             "height":  568
+                                         },
+                            "state":  "matrix-profile-320x568",
+                            "url":  "http://localhost:3106/my-mystery/profile",
+                            "format":  "JPEG",
+                            "bytes":  65189,
+                            "sha256":  "c9b7be7b0c1e130c725922bedd0423aa1912a7ecd44f8e5ecfbc540ab967fb37"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-profile-375x812.jpg",
+                            "viewport":  {
+                                             "width":  375,
+                                             "height":  812
+                                         },
+                            "state":  "matrix-profile-375x812",
+                            "url":  "http://localhost:3106/my-mystery/profile",
+                            "format":  "JPEG",
+                            "bytes":  66690,
+                            "sha256":  "1a1b6488037de7199b8fda555c72d5a2579a2ebe5f03bab6376d1b296049c327"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-result-1280x720.jpg",
+                            "viewport":  {
+                                             "width":  1280,
+                                             "height":  720
+                                         },
+                            "state":  "matrix-result-1280x720",
+                            "url":  "http://localhost:3106/result/shanhai-spirit",
+                            "format":  "JPEG",
+                            "bytes":  181617,
+                            "sha256":  "eaf0f5823f0e26008b39be6b9d40b3e8190ae57afa713404523d11ada07dfd00"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-result-1440x900.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "matrix-result-1440x900",
+                            "url":  "http://localhost:3106/result/shanhai-spirit",
+                            "format":  "JPEG",
+                            "bytes":  197870,
+                            "sha256":  "12b1f85b68b98ab8d863a95255a0ce2390abc85e8edf82e7b93477c42ad1c52e"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-result-320x568.jpg",
+                            "viewport":  {
+                                             "width":  320,
+                                             "height":  568
+                                         },
+                            "state":  "matrix-result-320x568",
+                            "url":  "http://localhost:3106/result/shanhai-spirit",
+                            "format":  "JPEG",
+                            "bytes":  101103,
+                            "sha256":  "29fa079d43e0a068024440107baa26315e54527ce249a3559c06f4d6b9364e09"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-result-375x812.jpg",
+                            "viewport":  {
+                                             "width":  375,
+                                             "height":  812
+                                         },
+                            "state":  "matrix-result-375x812",
+                            "url":  "http://localhost:3106/result/shanhai-spirit",
+                            "format":  "JPEG",
+                            "bytes":  105857,
+                            "sha256":  "05ccca68f35dcffbc98d21a09b9e1c736ce1e3711dcfdd85c98bd7e8f09985d3"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-share-1280x720.jpg",
+                            "viewport":  {
+                                             "width":  1280,
+                                             "height":  720
+                                         },
+                            "state":  "matrix-share-1280x720",
+                            "url":  "http://127.0.0.1:3108/s/kmX7gciny3rMfvkS3WKp6By9aGVYR-hRRH52rDwh2eA",
+                            "format":  "JPEG",
+                            "bytes":  73983,
+                            "sha256":  "bb6c85ac07115326628990a7d1c6af12340e60e7f886b2d06021ad327b8eb480"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-share-1440x900.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "matrix-share-1440x900",
+                            "url":  "http://127.0.0.1:3108/s/kmX7gciny3rMfvkS3WKp6By9aGVYR-hRRH52rDwh2eA",
+                            "format":  "JPEG",
+                            "bytes":  81964,
+                            "sha256":  "a9cae72ad7e8514d66c249dab2a8e553023def584d0ae8b44b39846ad70190c7"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-share-320x568.jpg",
+                            "viewport":  {
+                                             "width":  320,
+                                             "height":  568
+                                         },
+                            "state":  "matrix-share-320x568",
+                            "url":  "http://localhost:3106/s/kmX7gciny3rMfvkS3WKp6By9aGVYR-hRRH52rDwh2eA",
+                            "format":  "JPEG",
+                            "bytes":  36923,
+                            "sha256":  "8c2d3067d79fdfcc1dbc5700c69b695f45ae77de15f4138a0bfdf24bb9eaa384"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-share-375x812.jpg",
+                            "viewport":  {
+                                             "width":  375,
+                                             "height":  812
+                                         },
+                            "state":  "matrix-share-375x812",
+                            "url":  "http://127.0.0.1:3108/s/kmX7gciny3rMfvkS3WKp6By9aGVYR-hRRH52rDwh2eA",
+                            "format":  "JPEG",
+                            "bytes":  35059,
+                            "sha256":  "be0cb409b024db5ff37d84e024fc6bcd8a3f76b576631b7a206771e330331ad2"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-studio-analytics-1280x720.jpg",
+                            "viewport":  {
+                                             "width":  1280,
+                                             "height":  720
+                                         },
+                            "state":  "matrix-studio-analytics-1280x720",
+                            "url":  "http://localhost:3107/analytics",
+                            "format":  "JPEG",
+                            "bytes":  119745,
+                            "sha256":  "56013c50f7dcac4d395218c40e40658c1f3d1e43357c80a620a387413747e156"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-studio-analytics-1440x900.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "matrix-studio-analytics-1440x900",
+                            "url":  "http://localhost:3107/analytics",
+                            "format":  "JPEG",
+                            "bytes":  129845,
+                            "sha256":  "1ac4c128c72d1c939755367bbfcc4f5ed84fc75ebe71f80846f17b68408f1387"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-studio-analytics-320x568.jpg",
+                            "viewport":  {
+                                             "width":  320,
+                                             "height":  568
+                                         },
+                            "state":  "matrix-studio-analytics-320x568",
+                            "url":  "http://localhost:3107/analytics",
+                            "format":  "JPEG",
+                            "bytes":  85305,
+                            "sha256":  "c08c79a0226f382092e55e59e3d6e4f99eb25b065a7147336f526bdc563e89ee"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-studio-analytics-375x812.jpg",
+                            "viewport":  {
+                                             "width":  375,
+                                             "height":  812
+                                         },
+                            "state":  "matrix-studio-analytics-375x812",
+                            "url":  "http://localhost:3107/analytics",
+                            "format":  "JPEG",
+                            "bytes":  89677,
+                            "sha256":  "641662dcbb09d1eb1555c18c74869e9caa653f39a3678573d70f867f4f1b4a27"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-worlds-1280x720.jpg",
+                            "viewport":  {
+                                             "width":  1280,
+                                             "height":  720
+                                         },
+                            "state":  "matrix-worlds-1280x720",
+                            "url":  "http://localhost:3106/worlds",
+                            "format":  "JPEG",
+                            "bytes":  152055,
+                            "sha256":  "84f00d3cb088aad2f588a862947aa785ff2ab336eb9edac814204eeb0cb1067f"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-worlds-1440x900.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "matrix-worlds-1440x900",
+                            "url":  "http://localhost:3106/worlds",
+                            "format":  "JPEG",
+                            "bytes":  166875,
+                            "sha256":  "d6451f1c1ebdca042cf745aee76b0d109d1d592544cf86ac167ba09535e3cb71"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-worlds-320x568.jpg",
+                            "viewport":  {
+                                             "width":  320,
+                                             "height":  568
+                                         },
+                            "state":  "matrix-worlds-320x568",
+                            "url":  "http://localhost:3106/worlds",
+                            "format":  "JPEG",
+                            "bytes":  77297,
+                            "sha256":  "628904b32d161b4005a80be9ab93602d974af160070bd669c6fc116f4478b7ba"
+                        },
+                        {
+                            "filename":  "screenshots/matrix-worlds-375x812.jpg",
+                            "viewport":  {
+                                             "width":  375,
+                                             "height":  812
+                                         },
+                            "state":  "matrix-worlds-375x812",
+                            "url":  "http://localhost:3106/worlds",
+                            "format":  "JPEG",
+                            "bytes":  84953,
+                            "sha256":  "a3ac63195086fb1644c9d21c897025eb7a5b4748fed8a32da3e77100a89023dc"
+                        },
+                        {
+                            "filename":  "screenshots/my-bottom-clearance-320x568.jpg",
+                            "viewport":  {
+                                             "width":  320,
+                                             "height":  568
+                                         },
+                            "state":  "my-bottom-clearance-320x568",
+                            "url":  "http://localhost:3106/my-mystery",
+                            "format":  "JPEG",
+                            "bytes":  15280,
+                            "sha256":  "489c6cd374782349c4fbca36b63a0cbff1e0c53a4631fda93159544536fbc992"
+                        },
+                        {
+                            "filename":  "screenshots/my-one-world-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "my-one-world-1440",
+                            "url":  "http://localhost:3106/my-mystery",
+                            "format":  "JPEG",
+                            "bytes":  171163,
+                            "sha256":  "3bdc4ab0ce008004c9a6e26de78e75d08e0934205186141806349cbe2802e80f"
+                        },
+                        {
+                            "filename":  "screenshots/my-two-worlds-refreshed-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "my-two-worlds-refreshed-1440",
+                            "url":  "http://localhost:3106/my-mystery",
+                            "format":  "JPEG",
+                            "bytes":  185724,
+                            "sha256":  "561a1f2a6af740968c8e626b613a36cc9bdc7b0cdc552cfdd110e93db3bc8e60"
+                        },
+                        {
+                            "filename":  "screenshots/profile-two-worlds-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "profile-two-worlds-1440",
+                            "url":  "http://localhost:3106/my-mystery/profile",
+                            "format":  "JPEG",
+                            "bytes":  100927,
+                            "sha256":  "af29a99d4c42cd380d6e5c05fcf018a312d6c1ad354f087ad0e94ec6f0e5ea36"
+                        },
+                        {
+                            "filename":  "screenshots/reduced-motion-home-320x568.jpg",
+                            "viewport":  {
+                                             "width":  320,
+                                             "height":  568
+                                         },
+                            "state":  "reduced-motion-home-320x568",
+                            "url":  "http://localhost:3106/?motion=reduced",
+                            "format":  "JPEG",
+                            "bytes":  154609,
+                            "sha256":  "50736de70442b001cb40559939610f4d9ea74d916fa7c102bb012c8851badce4"
+                        },
+                        {
+                            "filename":  "screenshots/result-guest-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "result-guest-1440",
+                            "url":  "http://localhost:3106/result",
+                            "format":  "JPEG",
+                            "bytes":  84068,
+                            "sha256":  "3f5b6f09157421bd795fcb0a11835313b069e115e09eb65a1f22b955a1b2cb4c"
+                        },
+                        {
+                            "filename":  "screenshots/result-saved-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "result-saved-1440",
+                            "url":  "http://localhost:3106/result",
+                            "format":  "JPEG",
+                            "bytes":  84028,
+                            "sha256":  "b882be5361a3ea52375285ccde9e3d73a5f47dd6ec2325baf79d402a0d5443f5"
+                        },
+                        {
+                            "filename":  "screenshots/result-second-world-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "result-second-world-1440",
+                            "url":  "http://localhost:3106/result/shanhai-spirit",
+                            "format":  "JPEG",
+                            "bytes":  89390,
+                            "sha256":  "bbfcbd081553475eb61732506bf0ea21f73fd25bf2e4e804c49a698618b3a304"
+                        },
+                        {
+                            "filename":  "screenshots/share-new-visitor-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "share-new-visitor-1440",
+                            "url":  "http://127.0.0.1:3108/s/kmX7gciny3rMfvkS3WKp6By9aGVYR-hRRH52rDwh2eA",
+                            "format":  "JPEG",
+                            "bytes":  81970,
+                            "sha256":  "0f1007725473ad308e8cdd4edaf5ba0e336266e23717fe52ac948e43a96f5d4a"
+                        },
+                        {
+                            "filename":  "screenshots/studio-analytics-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "studio-analytics-1440",
+                            "url":  "http://localhost:3107/analytics",
+                            "format":  "JPEG",
+                            "bytes":  129285,
+                            "sha256":  "b657b4664d614c3bdad150d4cf608cd543a63e5bfd9946dde095106fa674ec51"
+                        },
+                        {
+                            "filename":  "screenshots/studio-commerce-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "studio-commerce-1440",
+                            "url":  "http://localhost:3107/commerce",
+                            "format":  "JPEG",
+                            "bytes":  124829,
+                            "sha256":  "0bde305455869151ef9df2c6b5d8ee7adaeef21bc35bbbbf40cfc226ad523f67"
+                        },
+                        {
+                            "filename":  "screenshots/studio-invalid-rule-error-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "studio-invalid-rule-error-1440",
+                            "url":  "http://localhost:3107/growth",
+                            "format":  "JPEG",
+                            "bytes":  79570,
+                            "sha256":  "ac565856d39a3cd4fb4e2108880df627902510b13c55b8553f72b25ea40bd9d4"
+                        },
+                        {
+                            "filename":  "screenshots/studio-offer-editor-1280.jpg",
+                            "viewport":  {
+                                             "width":  1280,
+                                             "height":  720
+                                         },
+                            "state":  "studio-offer-editor-1280",
+                            "url":  "http://localhost:3107/commerce",
+                            "format":  "JPEG",
+                            "bytes":  51738,
+                            "sha256":  "409ce3b7fb28956f2a504f481ce131666e3ccf569841bcff56f33f3900ad4576"
+                        },
+                        {
+                            "filename":  "screenshots/studio-offer-editor-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "studio-offer-editor-1440",
+                            "url":  "http://localhost:3107/commerce",
+                            "format":  "JPEG",
+                            "bytes":  58482,
+                            "sha256":  "85340470fce7229856195c67b71c784af429120a5975da00b74597be014bd25c"
+                        },
+                        {
+                            "filename":  "screenshots/studio-product-editor-1280.jpg",
+                            "viewport":  {
+                                             "width":  1280,
+                                             "height":  720
+                                         },
+                            "state":  "studio-product-editor-1280",
+                            "url":  "http://localhost:3107/commerce",
+                            "format":  "JPEG",
+                            "bytes":  52167,
+                            "sha256":  "16d35d79e72287e8ef364eaa2e594608aa80284573491a118bd0c4d8afd9c162"
+                        },
+                        {
+                            "filename":  "screenshots/studio-product-editor-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "studio-product-editor-1440",
+                            "url":  "http://localhost:3107/commerce",
+                            "format":  "JPEG",
+                            "bytes":  71155,
+                            "sha256":  "b5610a08722303df8a62d96c95c51ae47a77efe3cfde6b0e90dc28689e4830bb"
+                        },
+                        {
+                            "filename":  "screenshots/studio-profile-aggregates-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "studio-profile-aggregates-1440",
+                            "url":  "http://localhost:3107/profiles",
+                            "format":  "JPEG",
+                            "bytes":  60359,
+                            "sha256":  "1a7f3bef82f9c1cd475c51850314d983f30f21f769081137b755e7a2203d688b"
+                        },
+                        {
+                            "filename":  "screenshots/studio-rule-audit-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "studio-rule-audit-1440",
+                            "url":  "http://localhost:3107/audit",
+                            "format":  "JPEG",
+                            "bytes":  95594,
+                            "sha256":  "f656ab9ea59739edd4e5611b14e4fa1323cfb84567361be13aa9223d666e04b1"
+                        },
+                        {
+                            "filename":  "screenshots/studio-rule-confirmation-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "studio-rule-confirmation-1440",
+                            "url":  "http://localhost:3107/growth",
+                            "format":  "JPEG",
+                            "bytes":  66047,
+                            "sha256":  "ca89c53d63925d35bde0972935fd804e5d6000c3d65c185de423406fb194d23e"
+                        },
+                        {
+                            "filename":  "screenshots/worlds-1440.jpg",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "height":  900
+                                         },
+                            "state":  "worlds-1440",
+                            "url":  "http://localhost:3106/worlds",
+                            "format":  "JPEG",
+                            "bytes":  123893,
+                            "sha256":  "eba945d3cc4cfd2efcd4fe74876f756836be714f83ce7bd41f4638a5a89f9715"
+                        }
+                    ]
+}

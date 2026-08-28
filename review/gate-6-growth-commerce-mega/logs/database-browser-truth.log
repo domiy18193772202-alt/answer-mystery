@@ -1,0 +1,43 @@
+         current_database         | public_tables 
+----------------------------------+---------------
+ answer_mystery_gate6_test_review |            48
+(1 row)
+
+ triggers 
+----------
+       37
+(1 row)
+
+ applied_migrations 
+--------------------
+                  9
+(1 row)
+
+ status  | orders 
+---------+--------
+ EXPIRED |      1
+ PAID    |      1
+(2 rows)
+
+ kind  | amount | entries 
+-------+--------+---------
+ EARN  |     10 |       1
+ SPEND |     -5 |       1
+(2 rows)
+
+ qualified_referrals 
+---------------------
+                   1
+(1 row)
+
+                  id                  | status  | amount_cents | currency |          paid_at           | payment_rows | grant_rows 
+--------------------------------------+---------+--------------+----------+----------------------------+--------------+------------
+ 36f7fd75-c2a9-4651-a9b2-a32f2d500e1f | EXPIRED |         5900 | CNY      |                            |            0 |          0
+ bca11007-441c-464c-8d55-b445c963b899 | PAID    |         5900 | CNY      | 2026-08-27 23:50:13.809+00 |            1 |          1
+(2 rows)
+
+      action      | count 
+------------------+-------
+ SAVE_REWARD_RULE |     3
+(1 row)
+

@@ -1,0 +1,23 @@
+$ pnpm check:foundation && pnpm lint && pnpm typecheck && pnpm test && pnpm format:check
+$ node scripts/check-foundation.mjs
+Gate 0 foundation structure is present.
+$ eslint . --max-warnings=0
+$ tsc --noEmit -p tsconfig.json && pnpm --filter "./apps/*" typecheck
+Scope: 2 of 14 workspace projects
+apps/client typecheck$ tsc --noEmit
+apps/studio typecheck$ tsc --noEmit
+apps/studio typecheck: Done
+apps/client typecheck: Done
+$ vitest run
+
+ RUN  v4.1.11 D:/Projects2/answer-mystery
+
+
+ Test Files  26 passed (26)
+      Tests  368 passed (368)
+   Start at  08:50:56
+   Duration  36.47s (transform 18.59s, setup 0ms, import 46.58s, tests 58.09s, environment 14ms)
+
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!

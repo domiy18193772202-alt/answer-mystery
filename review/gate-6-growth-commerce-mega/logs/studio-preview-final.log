@@ -1,0 +1,16 @@
+▲ Next.js 16.3.1 (webpack)
+- Local:         http://127.0.0.1:3107
+- Network:       http://127.0.0.1:3107
+✓ Ready in 2.4s
+✓ Running next.config.ts took 226ms
+
+○ Compiling /[...studioPath] ...
+ GET /analytics 200 in 4.2s (next.js: 3.6s, application-code: 573ms)
+ GET /commerce 200 in 257ms (next.js: 34ms, application-code: 223ms)
+ GET /favicon.ico 200 in 85ms (next.js: 10ms, application-code: 74ms)
+ GET /api/studio/state 200 in 4.9s (next.js: 2.5s, application-code: 2.4s)
+ GET /api/studio/operations 200 in 1021ms (next.js: 736ms, application-code: 284ms)
+ GET /commerce 200 in 633ms (next.js: 148ms, application-code: 485ms)
+ GET /favicon.ico 200 in 66ms (next.js: 6ms, application-code: 60ms)
+ GET /api/studio/state 200 in 2.1s (next.js: 25ms, application-code: 2.1s)
+ GET /api/studio/operations 200 in 124ms (next.js: 5ms, application-code: 119ms)

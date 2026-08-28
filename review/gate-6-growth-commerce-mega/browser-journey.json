@@ -1,0 +1,350 @@
+[
+  {
+    "journey": "actual-ui-answer",
+    "url": "http://localhost:3106/test/question/3",
+    "question": 2,
+    "heading": "你会怎样接住这次谈判？",
+    "choice": 1
+  },
+  {
+    "journey": "actual-ui-answer",
+    "url": "http://localhost:3106/test/question/4",
+    "question": 3,
+    "heading": "你会如何分配？",
+    "choice": 2
+  },
+  {
+    "journey": "actual-ui-answer",
+    "url": "http://localhost:3106/test/question/5",
+    "question": 4,
+    "heading": "你会怎么做？",
+    "choice": 3
+  },
+  {
+    "journey": "actual-ui-answer",
+    "url": "http://localhost:3106/test/question/6",
+    "question": 5,
+    "heading": "你会怎样压住这场冲突？",
+    "choice": 0
+  },
+  {
+    "journey": "actual-ui-answer",
+    "url": "http://localhost:3106/test/question/7",
+    "question": 6,
+    "heading": "你会怎样用他？",
+    "choice": 1
+  },
+  {
+    "journey": "guest-refresh-resume",
+    "question": 7,
+    "url": "http://localhost:3106/test/question/7"
+  },
+  {
+    "journey": "actual-ui-answer",
+    "url": "http://localhost:3106/test/question/8",
+    "question": 7,
+    "heading": "你会选择哪条路？",
+    "choice": 2
+  },
+  {
+    "journey": "actual-ui-answer",
+    "url": "http://localhost:3106/test/question/9",
+    "question": 8,
+    "heading": "你会如何判断？",
+    "choice": 3
+  },
+  {
+    "journey": "actual-ui-answer",
+    "url": "http://localhost:3106/test/question/10",
+    "question": 9,
+    "heading": "你会怎样使用这枚印？",
+    "choice": 0
+  },
+  {
+    "journey": "actual-ui-answer",
+    "url": "http://localhost:3106/test/question/11",
+    "question": 10,
+    "heading": "你会怎样处理这份承诺？",
+    "choice": 1
+  },
+  {
+    "journey": "actual-ui-answer",
+    "url": "http://localhost:3106/test/question/12",
+    "question": 11,
+    "heading": "你会先做什么？",
+    "choice": 2
+  },
+  {
+    "journey": "guest-complete-12",
+    "url": "http://localhost:3106/test/question/12"
+  },
+  {
+    "step": "A-result-save-refresh-my",
+    "result": "刘备",
+    "match": "81.9%",
+    "completedTests": 1,
+    "worlds": 1,
+    "verified": "SAVED after reload; My source counts and eight measured dimensions visible"
+  },
+  {
+    "step": "answer",
+    "question": 1,
+    "heading": "你会怎样决定下一步？",
+    "choice": "C抓住短暂窗口越过石脊，边走边寻找落脚点。已选择",
+    "url": "http://localhost:3106/test/shanhai-spirit/question/2"
+  },
+  {
+    "step": "answer",
+    "question": 2,
+    "heading": "你更可能如何处理？",
+    "choice": "D保持警戒，把它引向不打扰村落的安静山谷。选择",
+    "url": "http://localhost:3106/test/shanhai-spirit/question/3"
+  },
+  {
+    "step": "answer",
+    "question": 3,
+    "heading": "你会选择哪种走法？",
+    "choice": "A走稳妥古道，把沿途补给和停驻点安排好。选择",
+    "url": "http://localhost:3106/test/shanhai-spirit/question/4"
+  },
+  {
+    "step": "answer",
+    "question": 4,
+    "heading": "你会先把注意力放在哪里？",
+    "choice": "B立刻回应鼓声，但留下可靠的人守住山门。选择",
+    "url": "http://localhost:3106/test/shanhai-spirit/question/5"
+  },
+  {
+    "step": "answer",
+    "question": 5,
+    "heading": "你会怎样对待它？",
+    "choice": "C愿意先照一次，用自己的经历帮助大家理解风险。选择",
+    "url": "http://localhost:3106/test/shanhai-spirit/question/6"
+  },
+  {
+    "step": "answer",
+    "question": 6,
+    "heading": "你会如何安排重建？",
+    "choice": "D先修水路和土坡，哪怕播种稍晚也要稳住根基。选择",
+    "url": "http://localhost:3106/test/shanhai-spirit/question/7"
+  },
+  {
+    "step": "answer",
+    "question": 7,
+    "heading": "你会怎样理解并行动？",
+    "choice": "A确认青鸟来路，同时把门内外的情况都查一遍。选择",
+    "url": "http://localhost:3106/test/shanhai-spirit/question/8"
+  },
+  {
+    "step": "answer",
+    "question": 8,
+    "heading": "你更倾向怎样建立合作？",
+    "choice": "B共同生火和用餐，以坦诚谈话判断能否信任。选择",
+    "url": "http://localhost:3106/test/shanhai-spirit/question/9"
+  },
+  {
+    "step": "answer",
+    "question": 9,
+    "heading": "你会推动哪种方案？",
+    "choice": "C建造可随季节关闭的水渠，在需求与生态间调节。选择",
+    "url": "http://localhost:3106/test/shanhai-spirit/question/10"
+  },
+  {
+    "step": "answer",
+    "question": 10,
+    "heading": "你会如何化解分歧？",
+    "choice": "D依据眼前地貌调整，不让过去的权威替代现场证据。选择",
+    "url": "http://localhost:3106/test/shanhai-spirit/question/11"
+  },
+  {
+    "step": "answer",
+    "question": 11,
+    "heading": "你会怎样承担这件事？",
+    "choice": "A选择最稳的人携带，其他人围成挡风队形。选择",
+    "url": "http://localhost:3106/test/shanhai-spirit/question/12"
+  },
+  {
+    "step": "answer",
+    "question": 12,
+    "heading": "你会做出怎样的选择？",
+    "choice": "B带走宝物研究，再承诺把所得方法送回这里。选择",
+    "url": "http://localhost:3106/test/shanhai-spirit/question/12"
+  },
+  {
+    "step": "B-multi-world-profile-refresh",
+    "completedTests": 2,
+    "worlds": 2,
+    "dimensionObservations": 2,
+    "confidence": "正在丰富",
+    "trend": "历史不足",
+    "results": ["刘备 81.9%", "九尾听心者 85.4%"]
+  },
+  {
+    "step": "E-insufficient-energy",
+    "balance": 0,
+    "cost": 5,
+    "expected": "no debit; no grant",
+    "ui": "秘境能量不足。本次兑换没有扣除任何能量。"
+  },
+  {
+    "step": "answer",
+    "question": 1,
+    "heading": "你会怎样决定下一步？",
+    "choice": "B留在高处整理线索，请熟悉水势的人判断。选择",
+    "url": "http://127.0.0.1:3108/test/shanhai-spirit/question/2"
+  },
+  {
+    "step": "answer",
+    "question": 2,
+    "heading": "你更可能如何处理？",
+    "choice": "C找擅长草木的人同行，尝试缓慢建立信任。选择",
+    "url": "http://127.0.0.1:3108/test/shanhai-spirit/question/3"
+  },
+  {
+    "step": "answer",
+    "question": 3,
+    "heading": "你会选择哪种走法？",
+    "choice": "D让队伍表态，按照多数人的承受程度调整路线。选择",
+    "url": "http://127.0.0.1:3108/test/shanhai-spirit/question/4"
+  },
+  {
+    "step": "answer",
+    "question": 4,
+    "heading": "你会先把注意力放在哪里？",
+    "choice": "A先恢复石灯，让所有人有清楚的归路和信号。选择",
+    "url": "http://127.0.0.1:3108/test/shanhai-spirit/question/5"
+  },
+  {
+    "step": "answer",
+    "question": 5,
+    "heading": "你会怎样对待它？",
+    "choice": "B把镜子暂时封存，弄清它是否会影响人的判断。选择",
+    "url": "http://127.0.0.1:3108/test/shanhai-spirit/question/6"
+  },
+  {
+    "step": "answer",
+    "question": 6,
+    "heading": "你会如何安排重建？",
+    "choice": "C邀请各家共同照料不同小圃，分散再次受损的风险。选择",
+    "url": "http://127.0.0.1:3108/test/shanhai-spirit/question/7"
+  },
+  {
+    "step": "answer",
+    "question": 7,
+    "heading": "你会怎样理解并行动？",
+    "choice": "D公开讯息，请大家共同辨认可能的误解和风险。选择",
+    "url": "http://127.0.0.1:3108/test/shanhai-spirit/question/8"
+  },
+  {
+    "step": "answer",
+    "question": 8,
+    "heading": "你更倾向怎样建立合作？",
+    "choice": "A先交换各自能提供的物资，再划清守夜职责。选择",
+    "url": "http://127.0.0.1:3108/test/shanhai-spirit/question/9"
+  },
+  {
+    "step": "answer",
+    "question": 9,
+    "heading": "你会推动哪种方案？",
+    "choice": "B先暂停开发，邀请熟悉水土的人做完整评估。选择",
+    "url": "http://127.0.0.1:3108/test/shanhai-spirit/question/10"
+  },
+  {
+    "step": "answer",
+    "question": 10,
+    "heading": "你会如何化解分歧？",
+    "choice": "C让两人各自说明最担心的后果，再选择可回退方案。选择",
+    "url": "http://127.0.0.1:3108/test/shanhai-spirit/question/11"
+  },
+  {
+    "step": "answer",
+    "question": 11,
+    "heading": "你会怎样承担这件事？",
+    "choice": "D先试走空程，确认风向后再开始真正传递。选择",
+    "url": "http://127.0.0.1:3108/test/shanhai-spirit/question/12"
+  },
+  {
+    "step": "answer",
+    "question": 12,
+    "heading": "你会做出怎样的选择？",
+    "choice": "A留下宝物，并补充一份说明让后来者少走弯路。选择",
+    "url": "http://127.0.0.1:3108/test/shanhai-spirit/question/12"
+  },
+  {
+    "step": "C-share-complete-save-referral",
+    "isolation": "host-only cookies: localhost:3106 inviter; 127.0.0.1:3108 invitee; same Chromium app",
+    "result": "玄龟镇渊者 86%",
+    "inviterBalanceBeforeSave": 0,
+    "inviterBalanceAfterSave": 10,
+    "ledgerEntries": 1,
+    "refreshPreserved": true
+  },
+  {
+    "step": "E-redemption-success-refresh",
+    "balance": 5,
+    "ledger": [
+      {
+        "kind": "EARN",
+        "amount": 10
+      },
+      {
+        "kind": "SPEND",
+        "amount": -5
+      }
+    ],
+    "entitlement": "REPORT_ACCESS",
+    "access": "报告位置已解锁",
+    "replayProtection": "owned product removes redeem CTA; concurrent replay proven in PostgreSQL suite"
+  },
+  {
+    "step": "D-expired-order-after-session-gap",
+    "status": "EXPIRED",
+    "paidAt": null,
+    "reason": "30-minute order lifetime elapsed before successful payment was verified; resumed browser showed expiry",
+    "successClaimed": false
+  },
+  {
+    "step": "D-paid-replay-refresh",
+    "amountCents": 5900,
+    "currency": "CNY",
+    "orderUrl": "http://localhost:3106/checkout/bca11007-441c-464c-8d55-b445c963b899",
+    "status": "PAID",
+    "paymentRows": 1,
+    "orderGrantRows": 1,
+    "reloaded": true,
+    "realPayment": false
+  },
+  {
+    "step": "keyboard-bridge-diagnostic",
+    "page": "Studio reward dialog",
+    "attempts": [
+      "CUA Tab",
+      "CUA Shift+Tab",
+      "CUA Escape",
+      "DOM CUA Tab",
+      "locator.press Tab",
+      "locator.press Enter"
+    ],
+    "result": "Commands returned without errors but focus/default action did not change. Native keyboard is NOT_VERIFIED; no synthetic events used."
+  },
+  {
+    "step": "Studio-rule-config-audit",
+    "before": {
+      "amount": 10,
+      "cap": 100,
+      "revision": 1
+    },
+    "temporary": {
+      "amount": 10,
+      "cap": 101,
+      "revision": 2
+    },
+    "restored": {
+      "amount": 10,
+      "cap": 100,
+      "revision": 3
+    },
+    "invalidIso": "rejected with alert",
+    "audit": "two appended SAVE_REWARD_RULE rows with reasons; invalid submit created no revision"
+  }
+]

@@ -2,6 +2,7 @@
 
 import type { RuntimeWorld } from '../../_lib/published-client';
 import { Topbar } from '../navigation/client-chrome';
+import { HomeProgress } from '../growth/home-progress';
 import {
   activateButtonFromKeyboard,
   Eyebrow,
@@ -11,13 +12,6 @@ import {
 } from '../shared/client-ui';
 
 const HERO_WORLD_SLUGS = ['three-kingdoms', 'shanhai', 'jianghu', 'afterlight'] as const;
-
-const PREVIEW_IDENTITIES: Readonly<Record<string, string>> = {
-  'three-kingdoms': '诸葛亮',
-  shanhai: '青鸾传讯者',
-  'journey-west': '西游同行者',
-  'greek-myth': '雅典守望者',
-};
 
 function worldType(world: RuntimeWorld): string {
   return world.slug === 'three-kingdoms' ? '推荐' : '可探索';
@@ -39,67 +33,6 @@ function HeroWorldFragment({ world, onEnter }: { world: RuntimeWorld; onEnter: (
         <span className="platform-hero__fragment-short">{world.shortTitle}</span>
       </strong>
     </button>
-  );
-}
-
-function StageProfilePreview({ worlds }: { worlds: readonly RuntimeWorld[] }) {
-  const identityWorlds = ['three-kingdoms', 'shanhai', 'journey-west', 'greek-myth']
-    .map((slug) => worlds.find((world) => world.slug === slug))
-    .filter((world): world is RuntimeWorld => Boolean(world));
-
-  return (
-    <section aria-labelledby="profile-preview-title" className="profile-preview">
-      <div className="profile-preview__intro">
-        <Eyebrow>阶段画像示意 / 非真实结果</Eyebrow>
-        <h2 id="profile-preview-title">多个身份，会逐渐拼出此刻的你</h2>
-        <p>
-          单次测试负责发现一个身份；当不同世界的选择交叉出现，答案秘境会把重复特征、待补方向与时间变化整理成阶段档案。
-        </p>
-        <span className="profile-preview__truth-note">以下内容仅为结构预览，不是你的真实结果</span>
-      </div>
-
-      <div className="profile-preview__panel">
-        <div className="profile-preview__panel-heading">
-          <div>
-            <span>当前阶段画像 · 示例</span>
-            <strong>已探索 4 / 6 个世界</strong>
-          </div>
-          <b>63%</b>
-        </div>
-
-        <div className="profile-preview__traits" aria-label="示例阶段特征">
-          {[
-            ['谋略', 86],
-            ['责任', 78],
-            ['克制', 72],
-            ['主动领导 · 正在形成', 54],
-            ['风险姿态 · 尚待探索', 28],
-          ].map(([label, value]) => (
-            <label key={String(label)}>
-              <span>{label}</span>
-              <progress max="100" value={Number(value)} />
-            </label>
-          ))}
-        </div>
-
-        <div className="profile-preview__identities" aria-label="示例身份组合">
-          {identityWorlds.map((world) => (
-            <article key={world.id}>
-              <span
-                aria-label={world.imageAlt}
-                className="profile-preview__identity-image"
-                role="img"
-                style={{ backgroundImage: `url(${world.image})` }}
-              />
-              <span>
-                <small>{world.shortTitle}</small>
-                <strong>{PREVIEW_IDENTITIES[world.slug]}</strong>
-              </span>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -211,7 +144,7 @@ export function HomeScreen({
           </ol>
         </section>
 
-        <StageProfilePreview worlds={worlds} />
+        <HomeProgress onNavigate={onNavigate} />
       </main>
     </div>
   );

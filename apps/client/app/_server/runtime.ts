@@ -1,9 +1,10 @@
-import { randomBytes, randomUUID } from 'node:crypto';
+import { createHmac, randomBytes, randomUUID } from 'node:crypto';
 import { createMockAuthAdapter, createOpaqueTokenCodec } from '@answer-mystery/auth';
 import {
   createAnonymousAttemptService,
   createAnonymousRetentionService,
   createGuestSessionService,
+  createGrowthServices,
   createIdentityClaimService,
   createInMemoryApplicationRateLimiter,
   PublishedContentService,
@@ -14,6 +15,7 @@ import {
   createInMemoryCloudIdentityRepositories,
   createPostgresCloudIdentityPersistence,
   createPostgresStudioPersistence,
+  createPostgresGrowthPersistence,
 } from '@answer-mystery/database';
 import { loadServerRuntimeConfig, type ServerRuntimeConfig } from './config';
 
@@ -56,6 +58,22 @@ export function createServerRuntime(
         })
       : null;
   const published = publishedPersistence ? new PublishedContentService(publishedPersistence) : null;
+  const growthPersistence =
+    config.persistenceProvider === 'postgres'
+      ? createPostgresGrowthPersistence({ databaseUrl: config.databaseUrl!, maximumConnections: 6 })
+      : null;
+  const growth =
+    growthPersistence && published
+      ? createGrowthServices({
+          unitOfWork: growthPersistence.unitOfWork,
+          published,
+          environment: config.environment,
+          now,
+          paymentSecret: config.mockAuthTokenKey
+            ? createHmac('sha256', config.mockAuthTokenKey).update('gate6:mock-payment').digest()
+            : null,
+        })
+      : null;
   const attempts = createAnonymousAttemptService({
     unitOfWork: repositories.unitOfWork,
     now,
@@ -101,6 +119,7 @@ export function createServerRuntime(
     archive,
     rateLimiter,
     published,
+    growth,
     reset() {
       if ('reset' in repositories) repositories.reset();
       mockAuth?.reset();
@@ -109,6 +128,7 @@ export function createServerRuntime(
     async close() {
       if ('close' in repositories) await repositories.close();
       await publishedPersistence?.close();
+      await growthPersistence?.close();
     },
   };
 }

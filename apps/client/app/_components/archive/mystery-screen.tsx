@@ -1,176 +1,272 @@
 'use client';
 
-import { useUserAttemptHistory } from '../../_lib/use-user-archive';
-import { Eyebrow, PrimaryCTA, SecondaryCTA, TraitRow } from '../shared/client-ui';
+import { useRef, useState } from 'react';
+import {
+  displayDate,
+  growthErrorMessage,
+  profileConfidenceLabel,
+  saveGuestMystery,
+  useGrowthQuery,
+  type EntitlementResponse,
+  type ProfileResponse,
+  type RewardResponse,
+} from '../../_lib/growth-client';
+import { archivedResultVisual, type RuntimeWorld } from '../../_lib/published-client';
 import { Topbar } from '../navigation/client-chrome';
-import { archivedResultVisual } from '../../_lib/published-client';
+import { Eyebrow, PrimaryCTA, SecondaryCTA } from '../shared/client-ui';
+import { ProfilePanel } from '../growth/profile-panel';
+import { ShareAction } from '../growth/share-action';
 
-function formatDate(value: string): string {
-  return new Intl.DateTimeFormat('zh-CN', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  }).format(new Date(value));
+function AccountValue({ onNavigate }: { onNavigate: (path: string) => void }) {
+  const rewards = useGrowthQuery<RewardResponse>('/api/me/rewards');
+  const rights = useGrowthQuery<EntitlementResponse>('/api/me/entitlements');
+  return (
+    <section className="growth-account-value" aria-label="能量与权益">
+      <article>
+        <Eyebrow>秘境能量</Eyebrow>
+        {rewards.data ? (
+          <strong>{rewards.data.balance}</strong>
+        ) : (
+          <p>{rewards.error ?? '正在读取…'}</p>
+        )}
+        <p>不可提现，只用于产品内体验。</p>
+        <SecondaryCTA onClick={() => onNavigate('/my-mystery/energy')}>查看能量明细</SecondaryCTA>
+      </article>
+      <article>
+        <Eyebrow>我的权益</Eyebrow>
+        {rights.data ? (
+          <strong>
+            {rights.data.entitlements.filter((entry) => entry.status === 'ACTIVE').length}
+          </strong>
+        ) : (
+          <p>{rights.error ?? '正在读取…'}</p>
+        )}
+        <p>已解锁的内容与会员体验。</p>
+        <SecondaryCTA onClick={() => onNavigate('/my-mystery/benefits')}>查看我的权益</SecondaryCTA>
+      </article>
+    </section>
+  );
 }
-
 export function MysteryScreen({
   onHome,
   onRetake,
   onWorlds,
+  onNavigate,
+  worlds,
+  profileOnly = false,
 }: {
   onHome: () => void;
   onRetake: () => void;
   onWorlds: () => void;
+  onNavigate: (path: string) => void;
+  worlds: readonly RuntimeWorld[];
+  profileOnly?: boolean;
 }) {
-  const archive = useUserAttemptHistory();
-  const latest = archive.data?.attempts[0] ?? null;
-  const latestVisual = latest
-    ? archivedResultVisual(
-        latest.finalCharacterId,
-        latest.displayName,
-        latest.worldSlug ?? latest.worldId,
-        latest.worldName,
-      )
-    : null;
-
+  const state = useGrowthQuery<ProfileResponse>('/api/me/profile');
+  const [claiming, setClaiming] = useState(false);
+  const [claimError, setClaimError] = useState<string | null>(null);
+  const requestId = useRef<string | null>(null);
+  const profile = state.data?.profile;
+  const authenticated = state.data?.authenticated ?? false;
+  const nextWorld = worlds.find(
+    (world) =>
+      world.available && !profile?.worldDistribution.some((entry) => entry.worldId === world.id),
+  );
+  const save = async () => {
+    setClaiming(true);
+    setClaimError(null);
+    requestId.current ??= crypto.randomUUID();
+    try {
+      await saveGuestMystery(requestId.current);
+      state.retry();
+    } catch (error) {
+      setClaimError(growthErrorMessage(error));
+    } finally {
+      setClaiming(false);
+    }
+  };
   return (
-    <div className="page-frame mystery-page">
-      <Topbar light meta="MY MYSTERY / SAVED JOURNEYS" onHome={onHome} />
+    <div className="page-frame mystery-page growth-page">
+      <Topbar light meta="MY MYSTERY / YOUR JOURNEY" onHome={onHome} />
       <main id="main-content">
         <header className="mystery-heading">
-          <Eyebrow>我的秘境 / 探索记录</Eyebrow>
-          <h1>我的秘境</h1>
-          <p>这里收纳你已经保存的探索记录。</p>
+          <Eyebrow>我的秘境 / 一段由你写下的旅程</Eyebrow>
+          <h1>{profileOnly ? '阶段画像' : '我的秘境'}</h1>
+          <p>在不同世界里，发现不同侧面的自己。每次探索，都留下真实的观察。</p>
         </header>
-
-        {archive.loading ? (
-          <section aria-live="polite" className="archive-state">
-            <Eyebrow>正在读取</Eyebrow>
-            <h2>正在整理你的探索记录…</h2>
+        {state.loading ? (
+          <section className="archive-state" aria-live="polite">
+            <h2>正在整理你的秘境…</h2>
           </section>
-        ) : archive.error ? (
+        ) : state.error ? (
           <section className="archive-state" role="alert">
-            <Eyebrow>暂时不可用</Eyebrow>
-            <h2>记录没有成功载入</h2>
-            <p>已保存的记录不会因此改变，可以稍后重试。</p>
-            <SecondaryCTA onClick={archive.retry}>重新读取</SecondaryCTA>
+            <h2>记录暂时无法读取</h2>
+            <p>{state.error}</p>
+            <SecondaryCTA onClick={state.retry}>重新读取</SecondaryCTA>
           </section>
-        ) : !archive.authenticated || !latest ? (
-          <section className="mystery-empty-experience">
-            <div className="archive-state archive-state--empty">
-              <Eyebrow>还没有保存记录</Eyebrow>
-              <h2>
-                <span>从第一个世界开始</span>
-                <span>留下此刻的你</span>
-              </h2>
-              <p>保存后，这里会呈现你的真实记录。预览区仅为未来档案的结构示意。</p>
-              <PrimaryCTA onClick={onWorlds} trail="进入">
-                去探索世界
-              </PrimaryCTA>
-            </div>
-
-            <div aria-label="我的秘境结构示意，不是真实用户结果" className="mystery-preview">
-              <div className="mystery-preview__heading">
-                <div>
-                  <Eyebrow>结构示意 / 非真实结果</Eyebrow>
-                  <h2>当前阶段画像</h2>
-                </div>
-                <span>非真实结果</span>
+        ) : !profile || profile.completedTestCount === 0 ? (
+          <section className="growth-empty">
+            <Eyebrow>旅程还未开始</Eyebrow>
+            <h2>
+              第一份画像，
+              <br />
+              从你的选择开始。
+            </h2>
+            <p>无需先注册。完成一个世界后，你会得到真实身份，再决定是否保存到自己的秘境。</p>
+            <PrimaryCTA onClick={onWorlds}>去探索世界</PrimaryCTA>
+            <dl>
+              <div>
+                <dt>发现身份</dt>
+                <dd>完成测试，看看你的世界映照。</dd>
               </div>
-              <div className="mystery-preview__profile">
-                <div>
-                  <span>阶段完整度</span>
-                  <strong>随探索逐步形成</strong>
-                </div>
-                <progress aria-label="示例阶段画像完整度" max="100" value="38" />
+              <div>
+                <dt>形成画像</dt>
+                <dd>只汇合真实完成的结果。</dd>
               </div>
-              <dl className="mystery-preview__features">
-                {[
-                  ['当前阶段画像', '汇合不同世界的判断倾向'],
-                  ['探索记录', '保留每一次独立探索'],
-                  ['身份图鉴', '收藏真正获得过的身份'],
-                  ['时间变化', '回看不同阶段的变化轨迹'],
-                  ['重复特征', '识别跨世界反复出现的信号'],
-                  ['推荐补全方向', '提示尚待探索的判断维度'],
-                ].map(([title, copy]) => (
-                  <div key={title}>
-                    <dt>{title}</dt>
-                    <dd>{copy}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+              <div>
+                <dt>回看变化</dt>
+                <dd>有足够历史时，再观察阶段差异。</dd>
+              </div>
+            </dl>
           </section>
         ) : (
           <>
-            <section className="archive-overview" aria-label="秘境记录概览">
-              <div className="archive-overview__identity">
-                <div
-                  aria-label={latestVisual?.imageAlt}
-                  className="archive-overview__image"
-                  role="img"
-                  style={{ backgroundImage: `url(${latestVisual?.image})` }}
-                />
-                <div className="archive-overview__copy">
-                  <Eyebrow>最近一次身份 / {latest.worldName}</Eyebrow>
-                  <h2>{latest.displayName}</h2>
-                  <strong>{Math.round(latest.matchScore * 10) / 10}%</strong>
-                  <p>{latest.oneLineResult}</p>
-                  <TraitRow traits={latest.fourKeywords} />
-                </div>
-              </div>
-              <dl className="archive-stats">
-                <div>
-                  <dt>历史探索数量</dt>
-                  <dd>{archive.data?.total ?? 0}</dd>
-                </div>
-                <div>
-                  <dt>已探索世界数</dt>
-                  <dd>{archive.data?.exploredWorldCount ?? 0}</dd>
-                </div>
-                <div>
-                  <dt>最近测试时间</dt>
-                  <dd>{formatDate(latest.completedAt)}</dd>
-                </div>
-              </dl>
-            </section>
-
-            <section className="archive-history" aria-labelledby="archive-history-heading">
-              <div className="section-heading-row">
-                <div>
-                  <Eyebrow>已保存的探索</Eyebrow>
-                  <h2 id="archive-history-heading">历史探索</h2>
-                </div>
-                <span>{archive.data?.total ?? 0} 条</span>
-              </div>
-              <ol className="archive-history__list">
-                {archive.data?.attempts.map((attempt) => (
-                  <li key={attempt.attemptId}>
-                    <div>
-                      <strong>{attempt.displayName}</strong>
-                      <span>{Math.round(attempt.matchScore * 10) / 10}%</span>
-                    </div>
-                    <p>
-                      {attempt.worldName} · {formatDate(attempt.completedAt)}
-                    </p>
-                    <small>{attempt.oneLineResult}</small>
-                  </li>
-                ))}
-              </ol>
-            </section>
-
-            <section className="archive-actions">
+            <section className="growth-overview" aria-label="真实探索统计">
               <div>
-                <Eyebrow>继续探索</Eyebrow>
-                <h2>再完成一次探索，会新增一条独立记录。</h2>
-                <p>完成更多秘境后，这里会逐步记录你的探索轨迹。</p>
+                <span>当前阶段</span>
+                <strong>{profileConfidenceLabel[profile.profileConfidence]}</strong>
               </div>
-              <PrimaryCTA onClick={onRetake} trail="开始">
-                再测一次
-              </PrimaryCTA>
+              <div>
+                <span>完成测试</span>
+                <strong>
+                  {profile.completedTestCount}
+                  <small> 次</small>
+                </strong>
+              </div>
+              <div>
+                <span>已探索世界</span>
+                <strong>
+                  {profile.exploredWorldCount}
+                  <small> 个</small>
+                </strong>
+              </div>
             </section>
+            {!authenticated ? (
+              <section className="growth-save-callout">
+                <div>
+                  <Eyebrow>先发现价值，再留下记录</Eyebrow>
+                  <h2>保存我的秘境</h2>
+                  <p>保存这些结果，累积阶段画像，收藏不同世界的身份。</p>
+                  <p>当前访客记录尚未绑定账号，会话失效后可能无法找回。</p>
+                </div>
+                <div>
+                  {process.env.NODE_ENV !== 'production' ? (
+                    <>
+                      <PrimaryCTA
+                        disabled={claiming}
+                        onClick={() => void save()}
+                        trail={claiming ? '保存中' : '保存'}
+                      >
+                        {claiming ? '正在保存你的秘境…' : '保存我的秘境'}
+                      </PrimaryCTA>
+                      <small>当前为本地账号演练，未接入微信或短信。</small>
+                    </>
+                  ) : (
+                    <p>账号保存暂未开放，仍可继续探索与查看当前会话记录。</p>
+                  )}
+                  {claimError ? <p role="alert">{claimError}</p> : null}
+                </div>
+              </section>
+            ) : (
+              <p className="growth-saved-note">
+                你的探索已保存。新增结果会继续累积，过去的身份不会被覆盖。
+              </p>
+            )}
+            <ProfilePanel profile={profile} />
+            {!profileOnly ? (
+              <>
+                <section className="growth-world-coverage">
+                  <div className="growth-section-heading">
+                    <div>
+                      <Eyebrow>已留下足迹</Eyebrow>
+                      <h2>你的世界版图</h2>
+                    </div>
+                    <SecondaryCTA onClick={() => onNavigate('/my-mystery/profile')}>
+                      查看阶段画像
+                    </SecondaryCTA>
+                  </div>
+                  <ul>
+                    {profile.worldDistribution.map((entry) => (
+                      <li key={entry.worldId}>
+                        <span>{entry.worldName}</span>
+                        <strong>{entry.count} 次探索</strong>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+                <section className="growth-recent">
+                  <div className="growth-section-heading">
+                    <div>
+                      <Eyebrow>最近的你</Eyebrow>
+                      <h2>新获得的身份</h2>
+                    </div>
+                    <SecondaryCTA onClick={() => onNavigate('/collection')}>
+                      查看全部图鉴
+                    </SecondaryCTA>
+                  </div>
+                  <div className="growth-identity-list">
+                    {profile.recentIdentities.slice(0, 4).map((identity) => {
+                      const visual = archivedResultVisual(
+                        identity.characterId,
+                        identity.displayName,
+                        identity.worldSlug ?? identity.worldId,
+                        identity.worldName,
+                      );
+                      return (
+                        <article key={identity.attemptId}>
+                          <div
+                            className="growth-identity-art"
+                            role="img"
+                            aria-label={visual.imageAlt}
+                            style={{ backgroundImage: 'url(' + visual.image + ')' }}
+                          />
+                          <div>
+                            <small>
+                              {identity.worldName} · {displayDate(identity.completedAt)}
+                            </small>
+                            <h3>{identity.displayName}</h3>
+                            <p>{identity.oneLineResult}</p>
+                            <ShareAction
+                              target={{ kind: 'IDENTITY', attemptId: identity.attemptId }}
+                            />
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </section>
+                {authenticated ? <AccountValue onNavigate={onNavigate} /> : null}
+                <section className="growth-next-world">
+                  <div>
+                    <Eyebrow>下一扇门</Eyebrow>
+                    <h2>
+                      {nextWorld
+                        ? '去' + nextWorld.title + '，再发现一种自己。'
+                        : '再一次选择，也可能看见新的自己。'}
+                    </h2>
+                    <p>
+                      {nextWorld?.description ??
+                        '你已经探索过当前开放的世界。可以再次探索，也可以回看自己的阶段变化。'}
+                    </p>
+                  </div>
+                  <PrimaryCTA onClick={nextWorld ? () => onNavigate(nextWorld.path) : onRetake}>
+                    {nextWorld ? '探索' + nextWorld.title : '再探索一次'}
+                  </PrimaryCTA>
+                </section>
+              </>
+            ) : (
+              <SecondaryCTA onClick={() => onNavigate('/my-mystery')}>返回我的秘境</SecondaryCTA>
+            )}
           </>
         )}
       </main>

@@ -1,0 +1,124 @@
+
+ RUN  v4.1.11 D:/Projects2/answer-mystery
+
+ ❯ tests/integration/gate-6-growth-commerce-postgres.integration.test.ts (34 tests | 7 failed) 42230ms
+     × preserves multiple guest results, appends profile history and merges with existing account history once 734ms
+     × enforces immutable profile rows, source rows and owner-constrained canonical sources 607ms
+     × qualifies once and awards once under concurrent claim and reconciliation replays 160ms
+     × waits for both actual completion and saving, including a guest inviter saved later 248ms
+     × does not reward an existing registered user or a guest with earlier completed history 674ms
+     × obeys active rule amount and cap, and never retroactively rewards a disabled qualification 166ms
+     × deduplicates critical events and rejects injected secrets or client conversion names 161ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/gate-6-growth-commerce-postgres.integration.test.ts > Gate 6 real PostgreSQL growth, commerce and abuse matrix > preserves multiple guest results, appends profile history and merges with existing account history once
+Error: Published fixture missing
+ ❯ Object.complete tests/fixtures/gate-6-harness.ts:50:30
+     48|       const principal = owner.kind === 'user' ? { kind: 'user' as cons…
+     49|       const definition = await published.find(slug);
+     50|       if (!definition) throw new Error('Published fixture missing');
+       |                              ^
+     51|       const attempt = await attempts.startAttempt({ principal, testSlu…
+     52|       await growth.lifecycle.recordAttempt(owner, attempt.id);
+ ❯ tests/integration/gate-6-growth-commerce-postgres.integration.test.ts:92:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/integration/gate-6-growth-commerce-postgres.integration.test.ts > Gate 6 real PostgreSQL growth, commerce and abuse matrix > enforces immutable profile rows, source rows and owner-constrained canonical sources
+Error: Published fixture missing
+ ❯ Object.complete tests/fixtures/gate-6-harness.ts:50:30
+     48|       const principal = owner.kind === 'user' ? { kind: 'user' as cons…
+     49|       const definition = await published.find(slug);
+     50|       if (!definition) throw new Error('Published fixture missing');
+       |                              ^
+     51|       const attempt = await attempts.startAttempt({ principal, testSlu…
+     52|       await growth.lifecycle.recordAttempt(owner, attempt.id);
+ ❯ tests/integration/gate-6-growth-commerce-postgres.integration.test.ts:127:49
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/integration/gate-6-growth-commerce-postgres.integration.test.ts > Gate 6 real PostgreSQL growth, commerce and abuse matrix > qualifies once and awards once under concurrent claim and reconciliation replays
+Error: Published fixture missing
+ ❯ Object.complete tests/fixtures/gate-6-harness.ts:50:30
+     48|       const principal = owner.kind === 'user' ? { kind: 'user' as cons…
+     49|       const definition = await published.find(slug);
+     50|       if (!definition) throw new Error('Published fixture missing');
+       |                              ^
+     51|       const attempt = await attempts.startAttempt({ principal, testSlu…
+     52|       await growth.lifecycle.recordAttempt(owner, attempt.id);
+ ❯ createReferral tests/integration/gate-6-growth-commerce-postgres.integration.test.ts:59:36
+ ❯ tests/integration/gate-6-growth-commerce-postgres.integration.test.ts:168:57
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/integration/gate-6-growth-commerce-postgres.integration.test.ts > Gate 6 real PostgreSQL growth, commerce and abuse matrix > waits for both actual completion and saving, including a guest inviter saved later
+Error: Published fixture missing
+ ❯ Object.complete tests/fixtures/gate-6-harness.ts:50:30
+     48|       const principal = owner.kind === 'user' ? { kind: 'user' as cons…
+     49|       const definition = await published.find(slug);
+     50|       if (!definition) throw new Error('Published fixture missing');
+       |                              ^
+     51|       const attempt = await attempts.startAttempt({ principal, testSlu…
+     52|       await growth.lifecycle.recordAttempt(owner, attempt.id);
+ ❯ tests/integration/gate-6-growth-commerce-postgres.integration.test.ts:181:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/integration/gate-6-growth-commerce-postgres.integration.test.ts > Gate 6 real PostgreSQL growth, commerce and abuse matrix > does not reward an existing registered user or a guest with earlier completed history
+Error: Published fixture missing
+ ❯ Object.complete tests/fixtures/gate-6-harness.ts:50:30
+     48|       const principal = owner.kind === 'user' ? { kind: 'user' as cons…
+     49|       const definition = await published.find(slug);
+     50|       if (!definition) throw new Error('Published fixture missing');
+       |                              ^
+     51|       const attempt = await attempts.startAttempt({ principal, testSlu…
+     52|       await growth.lifecycle.recordAttempt(owner, attempt.id);
+ ❯ tests/integration/gate-6-growth-commerce-postgres.integration.test.ts:192:106
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/integration/gate-6-growth-commerce-postgres.integration.test.ts > Gate 6 real PostgreSQL growth, commerce and abuse matrix > obeys active rule amount and cap, and never retroactively rewards a disabled qualification
+Error: Published fixture missing
+ ❯ Object.complete tests/fixtures/gate-6-harness.ts:50:30
+     48|       const principal = owner.kind === 'user' ? { kind: 'user' as cons…
+     49|       const definition = await published.find(slug);
+     50|       if (!definition) throw new Error('Published fixture missing');
+       |                              ^
+     51|       const attempt = await attempts.startAttempt({ principal, testSlu…
+     52|       await growth.lifecycle.recordAttempt(owner, attempt.id);
+ ❯ createReferral tests/integration/gate-6-growth-commerce-postgres.integration.test.ts:59:36
+ ❯ tests/integration/gate-6-growth-commerce-postgres.integration.test.ts:199:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/integration/gate-6-growth-commerce-postgres.integration.test.ts > Gate 6 real PostgreSQL growth, commerce and abuse matrix > deduplicates critical events and rejects injected secrets or client conversion names
+AssertionError: expected [ 'anonymousId', 'dedupeKey', …(9) ] to deeply equal [ 'anonymousId', 'dedupeKey', …(8) ]
+
+- Expected
++ Received
+
+@@ -2,10 +2,11 @@
+    "anonymousId",
+    "dedupeKey",
+    "id",
+    "name",
+    "occurredAt",
++   "sequence",
+    "shareId",
+    "testId",
+    "userId",
+    "version",
+    "worldId",
+
+ ❯ tests/integration/gate-6-growth-commerce-postgres.integration.test.ts:341:39
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 27 passed (34)
+   Start at  02:07:22
+   Duration  45.81s (transform 1.22s, setup 0ms, import 2.74s, tests 42.23s, environment 0ms)
+

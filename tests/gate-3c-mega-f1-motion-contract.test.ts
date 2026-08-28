@@ -99,7 +99,7 @@ describe('Gate 3C MEGA F1 motion and consumer-copy contract', () => {
       /当前开发账号|canonical ResultSnapshot|本 Gate|数据库记录|Mock Auth|开发服务器|Client Core|本 Prototype/,
     );
     expect(consumerSources).not.toMatch(/跨设备生产同步已上线|真实微信账户|真实手机号账户/);
-    expect(consumerSources).toContain('完成更多秘境后，这里会逐步记录你的探索轨迹');
+    expect(consumerSources).toContain('每次探索，都留下真实的观察');
     expect(consumerSources).toContain('你在探索中真正获得过的身份，都会收藏在这里');
   });
 });

@@ -1,0 +1,26 @@
+$ prettier --check .
+Checking formatting...
+[warn] apps/client/app/styles/pages.css
+[warn] apps/client/app/styles/responsive.css
+[warn] design-qa.md
+[warn] packages/database/src/postgres/growth-repositories.ts
+[warn] review/gate-5-5-f1-client-closeout/browser-evidence.md
+[warn] review/gate-5-5-f1-client-closeout/browser-measurements.json
+[warn] review/gate-5-5-f1-client-closeout/design-qa.md
+[warn] review/gate-5-5-f1-client-closeout/f1-closeout-summary.md
+[warn] review/gate-5-5-f1-client-closeout/final-receipt.md
+[warn] review/gate-5-5-f1-client-closeout/image-performance-report.md
+[warn] review/gate-5-5-f1-client-closeout/keyboard-tab-evidence.md
+[warn] review/gate-5-5-f1-client-closeout/screenshot-manifest.json
+[warn] review/gate-5-5-f1-client-closeout/source-manifest.json
+[warn] review/gate-5-5-f1-client-closeout/verification.md
+[warn] review/gate-5-multi-world-runtime-content-mega/browser-evidence.md
+[warn] review/gate-5-multi-world-runtime-content-mega/database-final-truth.md
+[warn] review/gate-5-multi-world-runtime-content-mega/GATE5_FINAL_RECEIPT.md
+[warn] review/gate-5-multi-world-runtime-content-mega/migration-verification.md
+[warn] review/gate-5-multi-world-runtime-content-mega/review-manifest.md
+[warn] review/gate-5-multi-world-runtime-content-mega/touch-target-audit.md
+[warn] review/gate-6-growth-commerce-mega/browser-journey.json
+[warn] review/gate-6-growth-commerce-mega/browser-measurements.json
+[warn] Code style issues found in 22 files. Run Prettier with --write to fix.
+[ELIFECYCLE] Command failed with exit code 1.

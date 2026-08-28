@@ -7,6 +7,7 @@ import {
   type AttemptPrincipal,
 } from '@answer-mystery/application';
 import type { AuthPrincipal } from '@answer-mystery/auth';
+import { GROWTH_ERROR_CODES, type GrowthApplicationError } from '@answer-mystery/domain/growth';
 import { CloudIdentityRepositoryError } from '@answer-mystery/domain/cloud-identity';
 import { NextResponse, type NextRequest } from 'next/server';
 import {
@@ -221,6 +222,34 @@ function isIdentityClaimApplicationError(error: unknown): error is IdentityClaim
 }
 
 export function routeErrorResponse(error: unknown): NextResponse {
+  if (isCrossBundleErrorWithCode(error, 'GrowthApplicationError', new Set(GROWTH_ERROR_CODES))) {
+    const code = (error as GrowthApplicationError).code;
+    const status =
+      code === 'AUTH_REQUIRED'
+        ? 401
+        : ['FORBIDDEN', 'ENTITLEMENT_REQUIRED'].includes(code)
+          ? 403
+          : code === 'NOT_FOUND'
+            ? 404
+            : code === 'RATE_LIMITED'
+              ? 429
+              : ['PROVIDER_UNAVAILABLE', 'PERSISTENCE_UNAVAILABLE'].includes(code)
+                ? 503
+                : code === 'INVARIANT_FAILURE'
+                  ? 500
+                  : ['VALIDATION', 'PAYMENT_INVALID'].includes(code)
+                    ? 400
+                    : 409;
+    const response = jsonNoStore(
+      {
+        error: code === 'AUTH_REQUIRED' ? 'authentication_required' : code.toLowerCase(),
+        retryable: status === 503 || status === 429,
+      },
+      { status },
+    );
+    response.headers.set('Cache-Control', 'private, no-store, max-age=0');
+    return response;
+  }
   if (error instanceof HttpBoundaryError) {
     return jsonNoStore({ error: error.code }, { status: error.status });
   }

@@ -1,0 +1,3101 @@
+[
+  {
+    "name": "expired-account-recovery-1440",
+    "file": "screenshots/expired-account-recovery-1440.jpg",
+    "url": "http://localhost:3106/worlds",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["选择一个世界，开启你的探索"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "home-empty-1440",
+    "file": "screenshots/home-empty-1440.jpg",
+    "url": "http://localhost:3106/",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["在不同世界里，发现不同侧面的自己"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "worlds-1440",
+    "file": "screenshots/worlds-1440.jpg",
+    "url": "http://localhost:3106/worlds",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["选择一个世界，开启你的探索"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "result-guest-1440",
+    "file": "screenshots/result-guest-1440.jpg",
+    "url": "http://localhost:3106/result",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["刘备"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "result-saved-1440",
+    "file": "screenshots/result-saved-1440.jpg",
+    "url": "http://localhost:3106/result",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["刘备"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "my-one-world-1440",
+    "file": "screenshots/my-one-world-1440.jpg",
+    "url": "http://localhost:3106/my-mystery",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["我的秘境"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "result-second-world-1440",
+    "file": "screenshots/result-second-world-1440.jpg",
+    "url": "http://localhost:3106/result/shanhai-spirit",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["九尾听心者"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "my-two-worlds-refreshed-1440",
+    "file": "screenshots/my-two-worlds-refreshed-1440.jpg",
+    "url": "http://localhost:3106/my-mystery",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["我的秘境"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "profile-two-worlds-1440",
+    "file": "screenshots/profile-two-worlds-1440.jpg",
+    "url": "http://localhost:3106/my-mystery/profile",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["阶段画像"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "energy-empty-1440",
+    "file": "screenshots/energy-empty-1440.jpg",
+    "url": "http://localhost:3106/my-mystery/energy",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["让发现，继续发生。"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "commerce-insufficient-energy-1440",
+    "file": "screenshots/commerce-insufficient-energy-1440.jpg",
+    "url": "http://localhost:3106/my-mystery/benefits",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["把发现，带向更深处。"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "share-new-visitor-1440",
+    "file": "screenshots/share-new-visitor-1440.jpg",
+    "url": "http://127.0.0.1:3108/s/kmX7gciny3rMfvkS3WKp6By9aGVYR-hRRH52rDwh2eA",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["九尾听心者"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "invitee-guest-result-1440",
+    "file": "screenshots/invitee-guest-result-1440.jpg",
+    "url": "http://127.0.0.1:3108/result/shanhai-spirit",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["玄龟镇渊者"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "energy-invitation-earned-1440",
+    "file": "screenshots/energy-invitation-earned-1440.jpg",
+    "url": "http://localhost:3106/my-mystery/energy",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["让发现，继续发生。"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "invitee-saved-result-1440",
+    "file": "screenshots/invitee-saved-result-1440.jpg",
+    "url": "http://127.0.0.1:3108/result/shanhai-spirit",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["玄龟镇渊者"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "energy-redeemed-access-1440",
+    "file": "screenshots/energy-redeemed-access-1440.jpg",
+    "url": "http://localhost:3106/my-mystery/benefits",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["把发现，带向更深处。"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "energy-ledger-after-redemption-1440",
+    "file": "screenshots/energy-ledger-after-redemption-1440.jpg",
+    "url": "http://localhost:3106/my-mystery/energy",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["让发现，继续发生。"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "checkout-created-1440",
+    "file": "screenshots/checkout-created-1440.jpg",
+    "url": "http://localhost:3106/checkout/36f7fd75-c2a9-4651-a9b2-a32f2d500e1f",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["确认这一次体验"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "checkout-expired-after-session-gap-1440",
+    "file": "screenshots/checkout-expired-after-session-gap-1440.jpg",
+    "url": "http://localhost:3106/checkout/36f7fd75-c2a9-4651-a9b2-a32f2d500e1f",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["确认这一次体验"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "checkout-paid-1440",
+    "file": "screenshots/checkout-paid-1440.jpg",
+    "url": "http://localhost:3106/checkout/bca11007-441c-464c-8d55-b445c963b899",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["确认这一次体验"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "benefits-paid-and-redeemed-1440",
+    "file": "screenshots/benefits-paid-and-redeemed-1440.jpg",
+    "url": "http://localhost:3106/my-mystery/benefits",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["把发现，带向更深处。"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "studio-analytics-1440",
+    "file": "screenshots/studio-analytics-1440.jpg",
+    "url": "http://localhost:3107/analytics",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["转化与回访"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境 Studio",
+    "width": 1440
+  },
+  {
+    "name": "studio-rule-confirmation-1440",
+    "file": "screenshots/studio-rule-confirmation-1440.jpg",
+    "url": "http://localhost:3107/growth",
+    "bodyWidth": 1440,
+    "buttons": [],
+    "documentWidth": 1440,
+    "headings": ["增长与奖励"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境 Studio",
+    "width": 1440
+  },
+  {
+    "name": "studio-invalid-rule-error-1440",
+    "file": "screenshots/studio-invalid-rule-error-1440.jpg",
+    "url": "http://localhost:3107/growth",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["增长与奖励"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境 Studio",
+    "width": 1440
+  },
+  {
+    "name": "studio-rule-audit-1440",
+    "file": "screenshots/studio-rule-audit-1440.jpg",
+    "url": "http://localhost:3107/audit",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["审计日志"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境 Studio",
+    "width": 1440
+  },
+  {
+    "name": "studio-commerce-1440",
+    "file": "screenshots/studio-commerce-1440.jpg",
+    "url": "http://localhost:3107/commerce",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["商品与权益"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境 Studio",
+    "width": 1440
+  },
+  {
+    "name": "studio-profile-aggregates-1440",
+    "file": "screenshots/studio-profile-aggregates-1440.jpg",
+    "url": "http://localhost:3107/profiles",
+    "bodyWidth": 1440,
+    "buttons": [],
+    "documentWidth": 1440,
+    "headings": ["阶段画像聚合"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境 Studio",
+    "width": 1440
+  },
+  {
+    "name": "collection-two-worlds-1440",
+    "file": "screenshots/collection-two-worlds-1440.jpg",
+    "url": "http://localhost:3106/collection",
+    "bodyWidth": 1425,
+    "buttons": [],
+    "documentWidth": 1425,
+    "headings": ["身份图鉴"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "matrix-home-1440x900",
+    "file": "screenshots/matrix-home-1440x900.jpg",
+    "url": "http://localhost:3106/",
+    "capturedAt": "2026-08-28T00:03:16.560Z",
+    "fullPage": true,
+    "bodyWidth": 1425,
+    "clippedControls": [],
+    "documentWidth": 1425,
+    "headings": ["在不同世界里，发现不同侧面的自己"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 76,
+        "height": 76,
+        "items": [
+          {
+            "current": "page",
+            "height": 76,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "图鉴"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 558.90625,
+        "paddingBottom": "0px",
+        "position": "static",
+        "right": 866.078125,
+        "top": 0
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "matrix-collection-1440x900",
+    "file": "screenshots/matrix-collection-1440x900.jpg",
+    "url": "http://localhost:3106/collection",
+    "capturedAt": "2026-08-28T00:03:58.441Z",
+    "fullPage": true,
+    "bodyWidth": 1425,
+    "clippedControls": [],
+    "documentWidth": 1425,
+    "headings": ["身份图鉴"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 76,
+        "height": 76,
+        "items": [
+          {
+            "current": null,
+            "height": 76,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "秘境"
+          },
+          {
+            "current": "page",
+            "height": 76,
+            "text": "图鉴"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 558.90625,
+        "paddingBottom": "0px",
+        "position": "static",
+        "right": 866.078125,
+        "top": 0
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "matrix-result-1440x900",
+    "file": "screenshots/matrix-result-1440x900.jpg",
+    "url": "http://localhost:3106/result/shanhai-spirit",
+    "capturedAt": "2026-08-28T00:04:02.665Z",
+    "fullPage": true,
+    "bodyWidth": 1425,
+    "clippedControls": [],
+    "documentWidth": 1425,
+    "headings": ["九尾听心者"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "navigation": [],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "matrix-profile-1440x900",
+    "file": "screenshots/matrix-profile-1440x900.jpg",
+    "url": "http://localhost:3106/my-mystery/profile",
+    "capturedAt": "2026-08-28T00:04:13.359Z",
+    "fullPage": true,
+    "bodyWidth": 1425,
+    "clippedControls": [],
+    "documentWidth": 1425,
+    "headings": ["阶段画像"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 76,
+        "height": 76,
+        "items": [
+          {
+            "current": null,
+            "height": 76,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 76,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 558.90625,
+        "paddingBottom": "0px",
+        "position": "static",
+        "right": 866.078125,
+        "top": 0
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "matrix-energy-1440x900",
+    "file": "screenshots/matrix-energy-1440x900.jpg",
+    "url": "http://localhost:3106/my-mystery/energy",
+    "capturedAt": "2026-08-28T00:04:20.814Z",
+    "fullPage": true,
+    "bodyWidth": 1425,
+    "clippedControls": [],
+    "documentWidth": 1425,
+    "headings": ["让发现，继续发生。"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 76,
+        "height": 76,
+        "items": [
+          {
+            "current": null,
+            "height": 76,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 76,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 558.90625,
+        "paddingBottom": "0px",
+        "position": "static",
+        "right": 866.078125,
+        "top": 0
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "matrix-commerce-1440x900",
+    "file": "screenshots/matrix-commerce-1440x900.jpg",
+    "url": "http://localhost:3106/my-mystery/benefits",
+    "capturedAt": "2026-08-28T00:04:30.927Z",
+    "fullPage": true,
+    "bodyWidth": 1425,
+    "clippedControls": [],
+    "documentWidth": 1425,
+    "headings": ["把发现，带向更深处。"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 76,
+        "height": 76,
+        "items": [
+          {
+            "current": null,
+            "height": 76,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 76,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 558.90625,
+        "paddingBottom": "0px",
+        "position": "static",
+        "right": 866.078125,
+        "top": 0
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "matrix-offer-1440x900",
+    "file": "screenshots/matrix-offer-1440x900.jpg",
+    "url": "http://localhost:3106/offer/gate6-local-membership",
+    "capturedAt": "2026-08-28T00:04:34.989Z",
+    "fullPage": true,
+    "bodyWidth": 1425,
+    "clippedControls": [],
+    "documentWidth": 1425,
+    "headings": ["这一份体验"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 76,
+        "height": 76,
+        "items": [
+          {
+            "current": null,
+            "height": 76,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 76,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 558.90625,
+        "paddingBottom": "0px",
+        "position": "static",
+        "right": 866.078125,
+        "top": 0
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "matrix-checkout-1440x900",
+    "file": "screenshots/matrix-checkout-1440x900.jpg",
+    "url": "http://localhost:3106/checkout/bca11007-441c-464c-8d55-b445c963b899",
+    "capturedAt": "2026-08-28T00:04:52.342Z",
+    "fullPage": true,
+    "bodyWidth": 1425,
+    "clippedControls": [],
+    "documentWidth": 1425,
+    "headings": ["确认这一次体验"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "navigation": [],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "matrix-share-1440x900",
+    "file": "screenshots/matrix-share-1440x900.jpg",
+    "url": "http://127.0.0.1:3108/s/kmX7gciny3rMfvkS3WKp6By9aGVYR-hRRH52rDwh2eA",
+    "capturedAt": "2026-08-28T00:04:53.500Z",
+    "fullPage": true,
+    "bodyWidth": 1425,
+    "clippedControls": [],
+    "documentWidth": 1425,
+    "headings": ["九尾听心者"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "navigation": [],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "matrix-studio-analytics-1440x900",
+    "file": "screenshots/matrix-studio-analytics-1440x900.jpg",
+    "url": "http://localhost:3107/analytics",
+    "capturedAt": "2026-08-28T00:05:02.007Z",
+    "fullPage": true,
+    "bodyWidth": 1425,
+    "clippedControls": [],
+    "documentWidth": 1425,
+    "headings": ["转化与回访"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 1041,
+        "height": 969,
+        "items": [
+          {
+            "current": null,
+            "height": 34,
+            "text": "总览"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "内容组合"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "Content Pack"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "世界"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "测试"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "题库"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "角色"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "素材"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "维度"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "角色模型"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "模型模拟器"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "发布验证"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "商品与权益"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "增长与奖励"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "内容展示配置"
+          },
+          {
+            "current": "page",
+            "height": 34,
+            "text": "转化与回访"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "画像聚合"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "内容统计"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "发布记录"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "审计日志"
+          }
+        ],
+        "label": "Studio 主导航",
+        "left": 0,
+        "paddingBottom": "20px",
+        "position": "static",
+        "right": 221,
+        "top": 72
+      }
+    ],
+    "shellPaddingBottom": null,
+    "title": "答案秘境 Studio",
+    "width": 1440
+  },
+  {
+    "name": "matrix-home-1280x720",
+    "file": "screenshots/matrix-home-1280x720.jpg",
+    "url": "http://localhost:3106/",
+    "capturedAt": "2026-08-28T00:08:15.420Z",
+    "fullPage": true,
+    "bodyWidth": 1265,
+    "clippedControls": [],
+    "documentWidth": 1265,
+    "headings": ["在不同世界里，发现不同侧面的自己"],
+    "height": 720,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 76,
+        "height": 76,
+        "items": [
+          {
+            "current": "page",
+            "height": 76,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "图鉴"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 478.90625,
+        "paddingBottom": "0px",
+        "position": "static",
+        "right": 786.078125,
+        "top": 0
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1280
+  },
+  {
+    "name": "matrix-collection-1280x720",
+    "file": "screenshots/matrix-collection-1280x720.jpg",
+    "url": "http://localhost:3106/collection",
+    "capturedAt": "2026-08-28T00:08:23.064Z",
+    "fullPage": true,
+    "bodyWidth": 1265,
+    "clippedControls": [],
+    "documentWidth": 1265,
+    "headings": ["身份图鉴"],
+    "height": 720,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 76,
+        "height": 76,
+        "items": [
+          {
+            "current": null,
+            "height": 76,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "秘境"
+          },
+          {
+            "current": "page",
+            "height": 76,
+            "text": "图鉴"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 478.90625,
+        "paddingBottom": "0px",
+        "position": "static",
+        "right": 786.078125,
+        "top": 0
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1280
+  },
+  {
+    "name": "matrix-result-1280x720",
+    "file": "screenshots/matrix-result-1280x720.jpg",
+    "url": "http://localhost:3106/result/shanhai-spirit",
+    "capturedAt": "2026-08-28T00:08:26.690Z",
+    "fullPage": true,
+    "bodyWidth": 1265,
+    "clippedControls": [],
+    "documentWidth": 1265,
+    "headings": ["九尾听心者"],
+    "height": 720,
+    "horizontalOverflow": false,
+    "navigation": [],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1280
+  },
+  {
+    "name": "matrix-profile-1280x720",
+    "file": "screenshots/matrix-profile-1280x720.jpg",
+    "url": "http://localhost:3106/my-mystery/profile",
+    "capturedAt": "2026-08-28T00:08:36.522Z",
+    "fullPage": true,
+    "bodyWidth": 1265,
+    "clippedControls": [],
+    "documentWidth": 1265,
+    "headings": ["阶段画像"],
+    "height": 720,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 76,
+        "height": 76,
+        "items": [
+          {
+            "current": null,
+            "height": 76,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 76,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 478.90625,
+        "paddingBottom": "0px",
+        "position": "static",
+        "right": 786.078125,
+        "top": 0
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1280
+  },
+  {
+    "name": "matrix-energy-1280x720",
+    "file": "screenshots/matrix-energy-1280x720.jpg",
+    "url": "http://localhost:3106/my-mystery/energy",
+    "capturedAt": "2026-08-28T00:09:10.946Z",
+    "fullPage": true,
+    "bodyWidth": 1265,
+    "clippedControls": [],
+    "documentWidth": 1265,
+    "headings": ["让发现，继续发生。"],
+    "height": 720,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 76,
+        "height": 76,
+        "items": [
+          {
+            "current": null,
+            "height": 76,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 76,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 478.90625,
+        "paddingBottom": "0px",
+        "position": "static",
+        "right": 786.078125,
+        "top": 0
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1280
+  },
+  {
+    "name": "matrix-share-1280x720",
+    "file": "screenshots/matrix-share-1280x720.jpg",
+    "url": "http://127.0.0.1:3108/s/kmX7gciny3rMfvkS3WKp6By9aGVYR-hRRH52rDwh2eA",
+    "capturedAt": "2026-08-28T00:09:24.340Z",
+    "fullPage": true,
+    "bodyWidth": 1265,
+    "clippedControls": [],
+    "documentWidth": 1265,
+    "headings": ["九尾听心者"],
+    "height": 720,
+    "horizontalOverflow": false,
+    "navigation": [],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1280
+  },
+  {
+    "name": "matrix-studio-analytics-1280x720",
+    "file": "screenshots/matrix-studio-analytics-1280x720.jpg",
+    "url": "http://localhost:3107/analytics",
+    "capturedAt": "2026-08-28T00:10:12.518Z",
+    "fullPage": true,
+    "bodyWidth": 1265,
+    "clippedControls": [],
+    "documentWidth": 1265,
+    "headings": ["转化与回访"],
+    "height": 720,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 1041,
+        "height": 969,
+        "items": [
+          {
+            "current": null,
+            "height": 34,
+            "text": "总览"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "内容组合"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "Content Pack"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "世界"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "测试"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "题库"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "角色"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "素材"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "维度"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "角色模型"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "模型模拟器"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "发布验证"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "商品与权益"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "增长与奖励"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "内容展示配置"
+          },
+          {
+            "current": "page",
+            "height": 34,
+            "text": "转化与回访"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "画像聚合"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "内容统计"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "发布记录"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "审计日志"
+          }
+        ],
+        "label": "Studio 主导航",
+        "left": 0,
+        "paddingBottom": "20px",
+        "position": "static",
+        "right": 193,
+        "top": 72
+      }
+    ],
+    "shellPaddingBottom": null,
+    "title": "答案秘境 Studio",
+    "width": 1280
+  },
+  {
+    "name": "matrix-commerce-1280x720",
+    "file": "screenshots/matrix-commerce-1280x720.jpg",
+    "url": "http://localhost:3106/my-mystery/benefits",
+    "capturedAt": "2026-08-28T00:12:21.783Z",
+    "fullPage": true,
+    "bodyWidth": 1265,
+    "clippedControls": [],
+    "documentWidth": 1265,
+    "headings": ["把发现，带向更深处。"],
+    "height": 720,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 76,
+        "height": 76,
+        "items": [
+          {
+            "current": null,
+            "height": 76,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 76,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 478.90625,
+        "paddingBottom": "0px",
+        "position": "static",
+        "right": 786.078125,
+        "top": 0
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1280
+  },
+  {
+    "name": "matrix-offer-1280x720",
+    "file": "screenshots/matrix-offer-1280x720.jpg",
+    "url": "http://localhost:3106/offer/gate6-local-membership",
+    "capturedAt": "2026-08-28T00:12:25.631Z",
+    "fullPage": true,
+    "bodyWidth": 1265,
+    "clippedControls": [],
+    "documentWidth": 1265,
+    "headings": ["这一份体验"],
+    "height": 720,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 76,
+        "height": 76,
+        "items": [
+          {
+            "current": null,
+            "height": 76,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 76,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 478.90625,
+        "paddingBottom": "0px",
+        "position": "static",
+        "right": 786.078125,
+        "top": 0
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1280
+  },
+  {
+    "name": "matrix-checkout-1280x720",
+    "file": "screenshots/matrix-checkout-1280x720.jpg",
+    "url": "http://localhost:3106/checkout/bca11007-441c-464c-8d55-b445c963b899",
+    "capturedAt": "2026-08-28T00:12:38.900Z",
+    "fullPage": true,
+    "bodyWidth": 1265,
+    "clippedControls": [],
+    "documentWidth": 1265,
+    "headings": ["确认这一次体验"],
+    "height": 720,
+    "horizontalOverflow": false,
+    "navigation": [],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1280
+  },
+  {
+    "name": "matrix-home-375x812",
+    "file": "screenshots/matrix-home-375x812.jpg",
+    "url": "http://localhost:3106/",
+    "capturedAt": "2026-08-28T00:12:49.263Z",
+    "fullPage": true,
+    "bodyWidth": 360,
+    "clippedControls": [],
+    "documentWidth": 360,
+    "headings": ["在不同世界里，发现不同侧面的自己"],
+    "height": 812,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 812,
+        "height": 72,
+        "items": [
+          {
+            "current": "page",
+            "height": 71,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "图鉴"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 0,
+        "paddingBottom": "0px",
+        "position": "fixed",
+        "right": 360,
+        "top": 740
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 375
+  },
+  {
+    "name": "matrix-collection-375x812",
+    "file": "screenshots/matrix-collection-375x812.jpg",
+    "url": "http://localhost:3106/collection",
+    "capturedAt": "2026-08-28T00:13:51.991Z",
+    "fullPage": true,
+    "bodyWidth": 360,
+    "clippedControls": [],
+    "documentWidth": 360,
+    "headings": ["身份图鉴"],
+    "height": 812,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 812,
+        "height": 72,
+        "items": [
+          {
+            "current": null,
+            "height": 71,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "秘境"
+          },
+          {
+            "current": "page",
+            "height": 71,
+            "text": "图鉴"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 0,
+        "paddingBottom": "0px",
+        "position": "fixed",
+        "right": 360,
+        "top": 740
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 375
+  },
+  {
+    "name": "matrix-result-375x812",
+    "file": "screenshots/matrix-result-375x812.jpg",
+    "url": "http://localhost:3106/result/shanhai-spirit",
+    "capturedAt": "2026-08-28T00:13:55.634Z",
+    "fullPage": true,
+    "bodyWidth": 360,
+    "clippedControls": [],
+    "documentWidth": 360,
+    "headings": ["九尾听心者"],
+    "height": 812,
+    "horizontalOverflow": false,
+    "navigation": [],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 375
+  },
+  {
+    "name": "matrix-profile-375x812",
+    "file": "screenshots/matrix-profile-375x812.jpg",
+    "url": "http://localhost:3106/my-mystery/profile",
+    "capturedAt": "2026-08-28T00:14:20.038Z",
+    "fullPage": true,
+    "bodyWidth": 360,
+    "clippedControls": [],
+    "documentWidth": 360,
+    "headings": ["阶段画像"],
+    "height": 812,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 812,
+        "height": 72,
+        "items": [
+          {
+            "current": null,
+            "height": 71,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 71,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 0,
+        "paddingBottom": "0px",
+        "position": "fixed",
+        "right": 360,
+        "top": 740
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 375
+  },
+  {
+    "name": "matrix-energy-375x812",
+    "file": "screenshots/matrix-energy-375x812.jpg",
+    "url": "http://localhost:3106/my-mystery/energy",
+    "capturedAt": "2026-08-28T00:14:23.413Z",
+    "fullPage": true,
+    "bodyWidth": 360,
+    "clippedControls": [],
+    "documentWidth": 360,
+    "headings": ["让发现，继续发生。"],
+    "height": 812,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 812,
+        "height": 72,
+        "items": [
+          {
+            "current": null,
+            "height": 71,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 71,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 0,
+        "paddingBottom": "0px",
+        "position": "fixed",
+        "right": 360,
+        "top": 740
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 375
+  },
+  {
+    "name": "matrix-commerce-375x812",
+    "file": "screenshots/matrix-commerce-375x812.jpg",
+    "url": "http://localhost:3106/my-mystery/benefits",
+    "capturedAt": "2026-08-28T00:14:33.469Z",
+    "fullPage": true,
+    "bodyWidth": 360,
+    "clippedControls": [],
+    "documentWidth": 360,
+    "headings": ["把发现，带向更深处。"],
+    "height": 812,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 812,
+        "height": 72,
+        "items": [
+          {
+            "current": null,
+            "height": 71,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 71,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 0,
+        "paddingBottom": "0px",
+        "position": "fixed",
+        "right": 360,
+        "top": 740
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 375
+  },
+  {
+    "name": "matrix-offer-375x812",
+    "file": "screenshots/matrix-offer-375x812.jpg",
+    "url": "http://localhost:3106/offer/gate6-local-membership",
+    "capturedAt": "2026-08-28T00:14:37.506Z",
+    "fullPage": true,
+    "bodyWidth": 360,
+    "clippedControls": [],
+    "documentWidth": 360,
+    "headings": ["这一份体验"],
+    "height": 812,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 812,
+        "height": 72,
+        "items": [
+          {
+            "current": null,
+            "height": 71,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 71,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 0,
+        "paddingBottom": "0px",
+        "position": "fixed",
+        "right": 360,
+        "top": 740
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 375
+  },
+  {
+    "name": "matrix-checkout-375x812",
+    "file": "screenshots/matrix-checkout-375x812.jpg",
+    "url": "http://localhost:3106/checkout/bca11007-441c-464c-8d55-b445c963b899",
+    "capturedAt": "2026-08-28T00:14:43.810Z",
+    "fullPage": true,
+    "bodyWidth": 360,
+    "clippedControls": [],
+    "documentWidth": 360,
+    "headings": ["确认这一次体验"],
+    "height": 812,
+    "horizontalOverflow": false,
+    "navigation": [],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 375
+  },
+  {
+    "name": "matrix-share-375x812",
+    "file": "screenshots/matrix-share-375x812.jpg",
+    "url": "http://127.0.0.1:3108/s/kmX7gciny3rMfvkS3WKp6By9aGVYR-hRRH52rDwh2eA",
+    "capturedAt": "2026-08-28T00:16:35.242Z",
+    "fullPage": true,
+    "bodyWidth": 360,
+    "clippedControls": [],
+    "documentWidth": 360,
+    "headings": ["九尾听心者"],
+    "height": 812,
+    "horizontalOverflow": false,
+    "navigation": [],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 375
+  },
+  {
+    "name": "matrix-studio-analytics-375x812",
+    "file": "screenshots/matrix-studio-analytics-375x812.jpg",
+    "url": "http://localhost:3107/analytics",
+    "capturedAt": "2026-08-28T00:21:22.236Z",
+    "fullPage": true,
+    "bodyWidth": 360,
+    "clippedControls": [],
+    "documentWidth": 360,
+    "headings": ["转化与回访"],
+    "height": 812,
+    "horizontalOverflow": false,
+    "navigation": [],
+    "shellPaddingBottom": null,
+    "title": "答案秘境 Studio",
+    "width": 375
+  },
+  {
+    "name": "matrix-studio-analytics-320x568",
+    "file": "screenshots/matrix-studio-analytics-320x568.jpg",
+    "url": "http://localhost:3107/analytics",
+    "capturedAt": "2026-08-28T00:21:30.044Z",
+    "fullPage": true,
+    "bodyWidth": 320,
+    "clippedControls": [],
+    "documentWidth": 320,
+    "headings": ["转化与回访"],
+    "height": 568,
+    "horizontalOverflow": false,
+    "navigation": [],
+    "shellPaddingBottom": null,
+    "title": "答案秘境 Studio",
+    "width": 320
+  },
+  {
+    "name": "matrix-home-320x568",
+    "file": "screenshots/matrix-home-320x568.jpg",
+    "url": "http://localhost:3106/",
+    "capturedAt": "2026-08-28T00:21:34.695Z",
+    "fullPage": true,
+    "bodyWidth": 305,
+    "clippedControls": [],
+    "documentWidth": 305,
+    "headings": ["在不同世界里，发现不同侧面的自己"],
+    "height": 568,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 568,
+        "height": 72,
+        "items": [
+          {
+            "current": "page",
+            "height": 71,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "图鉴"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 0,
+        "paddingBottom": "0px",
+        "position": "fixed",
+        "right": 305,
+        "top": 496
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 320
+  },
+  {
+    "name": "matrix-collection-320x568",
+    "file": "screenshots/matrix-collection-320x568.jpg",
+    "url": "http://localhost:3106/collection",
+    "capturedAt": "2026-08-28T00:21:48.350Z",
+    "fullPage": true,
+    "bodyWidth": 305,
+    "clippedControls": [],
+    "documentWidth": 305,
+    "headings": ["身份图鉴"],
+    "height": 568,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 568,
+        "height": 72,
+        "items": [
+          {
+            "current": null,
+            "height": 71,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "秘境"
+          },
+          {
+            "current": "page",
+            "height": 71,
+            "text": "图鉴"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 0,
+        "paddingBottom": "0px",
+        "position": "fixed",
+        "right": 305,
+        "top": 496
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 320
+  },
+  {
+    "name": "matrix-result-320x568",
+    "file": "screenshots/matrix-result-320x568.jpg",
+    "url": "http://localhost:3106/result/shanhai-spirit",
+    "capturedAt": "2026-08-28T00:21:51.964Z",
+    "fullPage": true,
+    "bodyWidth": 305,
+    "clippedControls": [],
+    "documentWidth": 305,
+    "headings": ["九尾听心者"],
+    "height": 568,
+    "horizontalOverflow": false,
+    "navigation": [],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 320
+  },
+  {
+    "name": "matrix-profile-320x568",
+    "file": "screenshots/matrix-profile-320x568.jpg",
+    "url": "http://localhost:3106/my-mystery/profile",
+    "capturedAt": "2026-08-28T00:22:02.569Z",
+    "fullPage": true,
+    "bodyWidth": 305,
+    "clippedControls": [],
+    "documentWidth": 305,
+    "headings": ["阶段画像"],
+    "height": 568,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 568,
+        "height": 72,
+        "items": [
+          {
+            "current": null,
+            "height": 71,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 71,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 0,
+        "paddingBottom": "0px",
+        "position": "fixed",
+        "right": 305,
+        "top": 496
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 320
+  },
+  {
+    "name": "matrix-energy-320x568",
+    "file": "screenshots/matrix-energy-320x568.jpg",
+    "url": "http://localhost:3106/my-mystery/energy",
+    "capturedAt": "2026-08-28T00:22:05.998Z",
+    "fullPage": true,
+    "bodyWidth": 305,
+    "clippedControls": [],
+    "documentWidth": 305,
+    "headings": ["让发现，继续发生。"],
+    "height": 568,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 568,
+        "height": 72,
+        "items": [
+          {
+            "current": null,
+            "height": 71,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 71,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 0,
+        "paddingBottom": "0px",
+        "position": "fixed",
+        "right": 305,
+        "top": 496
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 320
+  },
+  {
+    "name": "matrix-commerce-320x568",
+    "file": "screenshots/matrix-commerce-320x568.jpg",
+    "url": "http://localhost:3106/my-mystery/benefits",
+    "capturedAt": "2026-08-28T00:22:30.158Z",
+    "fullPage": true,
+    "bodyWidth": 305,
+    "clippedControls": [],
+    "documentWidth": 305,
+    "headings": ["把发现，带向更深处。"],
+    "height": 568,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 568,
+        "height": 72,
+        "items": [
+          {
+            "current": null,
+            "height": 71,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 71,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 0,
+        "paddingBottom": "0px",
+        "position": "fixed",
+        "right": 305,
+        "top": 496
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 320
+  },
+  {
+    "name": "matrix-offer-320x568",
+    "file": "screenshots/matrix-offer-320x568.jpg",
+    "url": "http://localhost:3106/offer/gate6-local-membership",
+    "capturedAt": "2026-08-28T00:22:34.378Z",
+    "fullPage": true,
+    "bodyWidth": 305,
+    "clippedControls": [],
+    "documentWidth": 305,
+    "headings": ["这一份体验"],
+    "height": 568,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 568,
+        "height": 72,
+        "items": [
+          {
+            "current": null,
+            "height": 71,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 71,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 0,
+        "paddingBottom": "0px",
+        "position": "fixed",
+        "right": 305,
+        "top": 496
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 320
+  },
+  {
+    "name": "matrix-checkout-320x568",
+    "file": "screenshots/matrix-checkout-320x568.jpg",
+    "url": "http://localhost:3106/checkout/bca11007-441c-464c-8d55-b445c963b899",
+    "capturedAt": "2026-08-28T00:22:40.831Z",
+    "fullPage": true,
+    "bodyWidth": 305,
+    "clippedControls": [],
+    "documentWidth": 305,
+    "headings": ["确认这一次体验"],
+    "height": 568,
+    "horizontalOverflow": false,
+    "navigation": [],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 320
+  },
+  {
+    "name": "matrix-share-320x568",
+    "file": "screenshots/matrix-share-320x568.jpg",
+    "url": "http://localhost:3106/s/kmX7gciny3rMfvkS3WKp6By9aGVYR-hRRH52rDwh2eA",
+    "capturedAt": "2026-08-28T00:23:09.575Z",
+    "fullPage": true,
+    "bodyWidth": 305,
+    "clippedControls": [],
+    "documentWidth": 305,
+    "headings": ["九尾听心者"],
+    "height": 568,
+    "horizontalOverflow": false,
+    "navigation": [],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 320
+  },
+  {
+    "name": "matrix-my-1440x900",
+    "file": "screenshots/matrix-my-1440x900.jpg",
+    "url": "http://localhost:3106/my-mystery",
+    "capturedAt": "2026-08-28T00:23:33.967Z",
+    "fullPage": true,
+    "bodyWidth": 1425,
+    "clippedControls": [],
+    "documentWidth": 1425,
+    "headings": ["我的秘境"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 76,
+        "height": 76,
+        "items": [
+          {
+            "current": null,
+            "height": 76,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 76,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 558.90625,
+        "paddingBottom": "0px",
+        "position": "static",
+        "right": 866.078125,
+        "top": 0
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "matrix-my-1280x720",
+    "file": "screenshots/matrix-my-1280x720.jpg",
+    "url": "http://localhost:3106/my-mystery",
+    "capturedAt": "2026-08-28T00:23:35.333Z",
+    "fullPage": true,
+    "bodyWidth": 1265,
+    "clippedControls": [],
+    "documentWidth": 1265,
+    "headings": ["我的秘境"],
+    "height": 720,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 76,
+        "height": 76,
+        "items": [
+          {
+            "current": null,
+            "height": 76,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 76,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 478.90625,
+        "paddingBottom": "0px",
+        "position": "static",
+        "right": 786.078125,
+        "top": 0
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1280
+  },
+  {
+    "name": "matrix-my-375x812",
+    "file": "screenshots/matrix-my-375x812.jpg",
+    "url": "http://localhost:3106/my-mystery",
+    "capturedAt": "2026-08-28T00:23:36.686Z",
+    "fullPage": true,
+    "bodyWidth": 360,
+    "clippedControls": [],
+    "documentWidth": 360,
+    "headings": ["我的秘境"],
+    "height": 812,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 812,
+        "height": 72,
+        "items": [
+          {
+            "current": null,
+            "height": 71,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 71,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 0,
+        "paddingBottom": "0px",
+        "position": "fixed",
+        "right": 360,
+        "top": 740
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 375
+  },
+  {
+    "name": "matrix-my-320x568",
+    "file": "screenshots/matrix-my-320x568.jpg",
+    "url": "http://localhost:3106/my-mystery",
+    "capturedAt": "2026-08-28T00:23:38.052Z",
+    "fullPage": true,
+    "bodyWidth": 305,
+    "clippedControls": [],
+    "documentWidth": 305,
+    "headings": ["我的秘境"],
+    "height": 568,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 568,
+        "height": 72,
+        "items": [
+          {
+            "current": null,
+            "height": 71,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 71,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 0,
+        "paddingBottom": "0px",
+        "position": "fixed",
+        "right": 305,
+        "top": 496
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 320
+  },
+  {
+    "name": "my-bottom-clearance-320x568",
+    "file": "screenshots/my-bottom-clearance-320x568.jpg",
+    "url": "http://localhost:3106/my-mystery",
+    "capturedAt": "2026-08-28T00:24:37.419Z",
+    "fullPage": false,
+    "bodyWidth": 320,
+    "clippedControls": [],
+    "documentWidth": 320,
+    "headings": ["我的秘境"],
+    "height": 568,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 568,
+        "height": 72,
+        "items": [
+          {
+            "current": null,
+            "height": 71,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "图鉴"
+          },
+          {
+            "current": "page",
+            "height": 71,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 0,
+        "paddingBottom": "0px",
+        "position": "fixed",
+        "right": 320,
+        "top": 496
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 320
+  },
+  {
+    "name": "matrix-worlds-1440x900",
+    "file": "screenshots/matrix-worlds-1440x900.jpg",
+    "url": "http://localhost:3106/worlds",
+    "capturedAt": "2026-08-28T00:25:44.990Z",
+    "fullPage": true,
+    "bodyWidth": 1425,
+    "clippedControls": [],
+    "documentWidth": 1425,
+    "headings": ["选择一个世界，开启你的探索"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 76,
+        "height": 76,
+        "items": [
+          {
+            "current": null,
+            "height": 76,
+            "text": "首页"
+          },
+          {
+            "current": "page",
+            "height": 76,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "图鉴"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 558.90625,
+        "paddingBottom": "0px",
+        "position": "static",
+        "right": 866.078125,
+        "top": 0
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1440
+  },
+  {
+    "name": "matrix-worlds-1280x720",
+    "file": "screenshots/matrix-worlds-1280x720.jpg",
+    "url": "http://localhost:3106/worlds",
+    "capturedAt": "2026-08-28T00:25:46.281Z",
+    "fullPage": true,
+    "bodyWidth": 1265,
+    "clippedControls": [],
+    "documentWidth": 1265,
+    "headings": ["选择一个世界，开启你的探索"],
+    "height": 720,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 76,
+        "height": 76,
+        "items": [
+          {
+            "current": null,
+            "height": 76,
+            "text": "首页"
+          },
+          {
+            "current": "page",
+            "height": 76,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "图鉴"
+          },
+          {
+            "current": null,
+            "height": 76,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 478.90625,
+        "paddingBottom": "0px",
+        "position": "static",
+        "right": 786.078125,
+        "top": 0
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 1280
+  },
+  {
+    "name": "matrix-worlds-375x812",
+    "file": "screenshots/matrix-worlds-375x812.jpg",
+    "url": "http://localhost:3106/worlds",
+    "capturedAt": "2026-08-28T00:25:47.543Z",
+    "fullPage": true,
+    "bodyWidth": 360,
+    "clippedControls": [],
+    "documentWidth": 360,
+    "headings": ["选择一个世界，开启你的探索"],
+    "height": 812,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 812,
+        "height": 72,
+        "items": [
+          {
+            "current": null,
+            "height": 71,
+            "text": "首页"
+          },
+          {
+            "current": "page",
+            "height": 71,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "图鉴"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 0,
+        "paddingBottom": "0px",
+        "position": "fixed",
+        "right": 360,
+        "top": 740
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 375
+  },
+  {
+    "name": "matrix-worlds-320x568",
+    "file": "screenshots/matrix-worlds-320x568.jpg",
+    "url": "http://localhost:3106/worlds",
+    "capturedAt": "2026-08-28T00:25:48.798Z",
+    "fullPage": true,
+    "bodyWidth": 305,
+    "clippedControls": [],
+    "documentWidth": 305,
+    "headings": ["选择一个世界，开启你的探索"],
+    "height": 568,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 568,
+        "height": 72,
+        "items": [
+          {
+            "current": null,
+            "height": 71,
+            "text": "首页"
+          },
+          {
+            "current": "page",
+            "height": 71,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "图鉴"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 0,
+        "paddingBottom": "0px",
+        "position": "fixed",
+        "right": 305,
+        "top": 496
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 320
+  },
+  {
+    "name": "checkout-bottom-320x568",
+    "file": "screenshots/checkout-bottom-320x568.jpg",
+    "url": "http://localhost:3106/checkout/bca11007-441c-464c-8d55-b445c963b899",
+    "capturedAt": "2026-08-28T00:26:13.458Z",
+    "fullPage": false,
+    "bodyWidth": 305,
+    "clippedControls": [],
+    "documentWidth": 305,
+    "headings": ["确认这一次体验"],
+    "height": 568,
+    "horizontalOverflow": false,
+    "navigation": [],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 320
+  },
+  {
+    "name": "reduced-motion-home-320x568",
+    "file": "screenshots/reduced-motion-home-320x568.jpg",
+    "url": "http://localhost:3106/?motion=reduced",
+    "capturedAt": "2026-08-28T00:26:42.086Z",
+    "fullPage": true,
+    "bodyWidth": 305,
+    "clippedControls": [],
+    "documentWidth": 305,
+    "headings": ["在不同世界里，发现不同侧面的自己"],
+    "height": 568,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 568,
+        "height": 72,
+        "items": [
+          {
+            "current": "page",
+            "height": 71,
+            "text": "首页"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "秘境"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "图鉴"
+          },
+          {
+            "current": null,
+            "height": 71,
+            "text": "我的"
+          }
+        ],
+        "label": "主导航",
+        "left": 0,
+        "paddingBottom": "0px",
+        "position": "fixed",
+        "right": 305,
+        "top": 496
+      }
+    ],
+    "shellPaddingBottom": "0px",
+    "title": "答案秘境｜回响门庭",
+    "width": 320
+  },
+  {
+    "name": "studio-product-editor-1440",
+    "file": "screenshots/studio-product-editor-1440.jpg",
+    "url": "http://localhost:3107/commerce",
+    "capturedAt": "2026-08-28T00:40:28.457Z",
+    "fullPage": false,
+    "bodyWidth": 1425,
+    "clippedControls": [],
+    "documentWidth": 1425,
+    "headings": ["商品与权益"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 1041,
+        "height": 969,
+        "items": [
+          {
+            "current": null,
+            "height": 34,
+            "text": "总览"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "内容组合"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "Content Pack"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "世界"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "测试"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "题库"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "角色"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "素材"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "维度"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "角色模型"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "模型模拟器"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "发布验证"
+          },
+          {
+            "current": "page",
+            "height": 34,
+            "text": "商品与权益"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "增长与奖励"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "内容展示配置"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "转化与回访"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "画像聚合"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "内容统计"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "发布记录"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "审计日志"
+          }
+        ],
+        "label": "Studio 主导航",
+        "left": 0,
+        "paddingBottom": "20px",
+        "position": "static",
+        "right": 221,
+        "top": 72
+      }
+    ],
+    "shellPaddingBottom": null,
+    "title": "答案秘境 Studio",
+    "width": 1440
+  },
+  {
+    "name": "studio-product-editor-1280",
+    "file": "screenshots/studio-product-editor-1280.jpg",
+    "url": "http://localhost:3107/commerce",
+    "capturedAt": "2026-08-28T00:40:28.666Z",
+    "fullPage": false,
+    "bodyWidth": 1265,
+    "clippedControls": [],
+    "documentWidth": 1265,
+    "headings": ["商品与权益"],
+    "height": 720,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 1041,
+        "height": 969,
+        "items": [
+          {
+            "current": null,
+            "height": 34,
+            "text": "总览"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "内容组合"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "Content Pack"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "世界"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "测试"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "题库"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "角色"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "素材"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "维度"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "角色模型"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "模型模拟器"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "发布验证"
+          },
+          {
+            "current": "page",
+            "height": 34,
+            "text": "商品与权益"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "增长与奖励"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "内容展示配置"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "转化与回访"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "画像聚合"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "内容统计"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "发布记录"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "审计日志"
+          }
+        ],
+        "label": "Studio 主导航",
+        "left": 0,
+        "paddingBottom": "20px",
+        "position": "static",
+        "right": 193,
+        "top": 72
+      }
+    ],
+    "shellPaddingBottom": null,
+    "title": "答案秘境 Studio",
+    "width": 1280
+  },
+  {
+    "name": "studio-offer-editor-1440",
+    "file": "screenshots/studio-offer-editor-1440.jpg",
+    "url": "http://localhost:3107/commerce",
+    "capturedAt": "2026-08-28T00:40:29.522Z",
+    "fullPage": false,
+    "bodyWidth": 1425,
+    "clippedControls": [],
+    "documentWidth": 1425,
+    "headings": ["商品与权益"],
+    "height": 900,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 1041,
+        "height": 969,
+        "items": [
+          {
+            "current": null,
+            "height": 34,
+            "text": "总览"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "内容组合"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "Content Pack"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "世界"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "测试"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "题库"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "角色"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "素材"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "维度"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "角色模型"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "模型模拟器"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "发布验证"
+          },
+          {
+            "current": "page",
+            "height": 34,
+            "text": "商品与权益"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "增长与奖励"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "内容展示配置"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "转化与回访"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "画像聚合"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "内容统计"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "发布记录"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "审计日志"
+          }
+        ],
+        "label": "Studio 主导航",
+        "left": 0,
+        "paddingBottom": "20px",
+        "position": "static",
+        "right": 221,
+        "top": 72
+      }
+    ],
+    "shellPaddingBottom": null,
+    "title": "答案秘境 Studio",
+    "width": 1440
+  },
+  {
+    "name": "studio-offer-editor-1280",
+    "file": "screenshots/studio-offer-editor-1280.jpg",
+    "url": "http://localhost:3107/commerce",
+    "capturedAt": "2026-08-28T00:40:29.731Z",
+    "fullPage": false,
+    "bodyWidth": 1265,
+    "clippedControls": [],
+    "documentWidth": 1265,
+    "headings": ["商品与权益"],
+    "height": 720,
+    "horizontalOverflow": false,
+    "navigation": [
+      {
+        "bottom": 1041,
+        "height": 969,
+        "items": [
+          {
+            "current": null,
+            "height": 34,
+            "text": "总览"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "内容组合"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "Content Pack"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "世界"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "测试"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "题库"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "角色"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "素材"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "维度"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "角色模型"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "模型模拟器"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "发布验证"
+          },
+          {
+            "current": "page",
+            "height": 34,
+            "text": "商品与权益"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "增长与奖励"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "内容展示配置"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "转化与回访"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "画像聚合"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "内容统计"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "发布记录"
+          },
+          {
+            "current": null,
+            "height": 34,
+            "text": "审计日志"
+          }
+        ],
+        "label": "Studio 主导航",
+        "left": 0,
+        "paddingBottom": "20px",
+        "position": "static",
+        "right": 193,
+        "top": 72
+      }
+    ],
+    "shellPaddingBottom": null,
+    "title": "答案秘境 Studio",
+    "width": 1280
+  }
+]

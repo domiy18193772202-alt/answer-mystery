@@ -111,19 +111,32 @@ importers:
         specifier: 4.4.3
         version: 4.4.3
 
-  packages/analytics: {}
+  packages/analytics:
+    dependencies:
+      '@answer-mystery/domain':
+        specifier: workspace:*
+        version: link:../domain
 
   packages/application:
     dependencies:
+      '@answer-mystery/analytics':
+        specifier: workspace:*
+        version: link:../analytics
       '@answer-mystery/auth':
         specifier: workspace:*
         version: link:../auth
       '@answer-mystery/domain':
         specifier: workspace:*
         version: link:../domain
+      '@answer-mystery/payments':
+        specifier: workspace:*
+        version: link:../payments
       '@answer-mystery/personality-engine':
         specifier: workspace:*
         version: link:../personality-engine
+      '@answer-mystery/referrals':
+        specifier: workspace:*
+        version: link:../referrals
       '@answer-mystery/schemas':
         specifier: workspace:*
         version: link:../schemas
@@ -153,11 +166,19 @@ importers:
 
   packages/domain: {}
 
-  packages/payments: {}
+  packages/payments:
+    dependencies:
+      '@answer-mystery/domain':
+        specifier: workspace:*
+        version: link:../domain
 
   packages/personality-engine: {}
 
-  packages/referrals: {}
+  packages/referrals:
+    dependencies:
+      '@answer-mystery/domain':
+        specifier: workspace:*
+        version: link:../domain
 
   packages/schemas:
     dependencies:

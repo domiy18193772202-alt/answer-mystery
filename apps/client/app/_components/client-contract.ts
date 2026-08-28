@@ -7,6 +7,10 @@ export type ScreenId =
   | 'reveal'
   | 'result'
   | 'share'
+  | 'public-share'
+  | 'energy'
+  | 'benefits'
+  | 'checkout'
   | 'mystery'
   | 'collection'
   | 'worlds';
@@ -103,6 +107,10 @@ export function resultVisualFor(characterId: string, displayName: string) {
 }
 
 export function screenFromPath(path: string): ScreenId {
+  if (/^\/s\/[A-Za-z0-9_-]{43}$/.test(path)) return 'public-share';
+  if (path === '/my-mystery/energy') return 'energy';
+  if (path === '/my-mystery/benefits' || path.startsWith('/offer/')) return 'benefits';
+  if (path.startsWith('/checkout/')) return 'checkout';
   if (path.startsWith('/my-mystery')) return 'mystery';
   if (path.startsWith('/collection')) return 'collection';
   if (path.startsWith('/worlds')) return 'worlds';
@@ -124,7 +132,7 @@ export function worldFromPath(path: string): WorldId {
 }
 
 export function isArchiveScreen(screen: ScreenId) {
-  return screen === 'mystery' || screen === 'collection';
+  return ['mystery', 'collection', 'energy', 'benefits', 'checkout'].includes(screen);
 }
 
 export const NAVIGATION_PATHS: Record<NavigationId, string> = {
@@ -135,6 +143,7 @@ export const NAVIGATION_PATHS: Record<NavigationId, string> = {
 };
 
 export function activeNavigationForScreen(screen: ScreenId): NavigationId {
+  if (['energy', 'benefits', 'checkout'].includes(screen)) return 'mine';
   if (screen === 'mystery') return 'mine';
   if (screen === 'collection') return 'collection';
   if (screen === 'worlds' || screen === 'world') return 'discover';
@@ -142,5 +151,14 @@ export function activeNavigationForScreen(screen: ScreenId): NavigationId {
 }
 
 export function shouldShowBottomNavigation(screen: ScreenId) {
-  return !['world', 'intro', 'question', 'reveal', 'result', 'share'].includes(screen);
+  return ![
+    'world',
+    'intro',
+    'question',
+    'reveal',
+    'result',
+    'share',
+    'public-share',
+    'checkout',
+  ].includes(screen);
 }

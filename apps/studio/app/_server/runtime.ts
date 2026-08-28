@@ -1,6 +1,7 @@
 import 'server-only';
 import {
   ContentPackService,
+  GrowthOperationsService,
   PublishedContentService,
   StudioAuthService,
   StudioAuthoringService,
@@ -8,7 +9,10 @@ import {
   StudioSimulationService,
   ThreeKingdomsCanonicalImporter,
 } from '@answer-mystery/application';
-import { createPostgresStudioPersistence } from '@answer-mystery/database';
+import {
+  createPostgresGrowthPersistence,
+  createPostgresStudioPersistence,
+} from '@answer-mystery/database';
 import { readStudioServerConfig } from './config';
 
 export function getStudioRuntime() {
@@ -25,8 +29,14 @@ function createRuntime() {
     databaseUrl: config.databaseUrl,
     applicationName: 'answer-mystery-studio-next',
   });
+  const growthPersistence = createPostgresGrowthPersistence({
+    databaseUrl: config.databaseUrl,
+    maximumConnections: 4,
+    applicationName: 'answer-mystery-studio-operations',
+  });
   return {
     config,
+    growth: new GrowthOperationsService(growthPersistence.unitOfWork),
     persistence,
     auth: new StudioAuthService({
       persistence,

@@ -40,6 +40,18 @@ const expectedTables = [
   'studio_publications',
   'studio_current_publications',
   'studio_audit_logs',
+  'profile_snapshots',
+  'profile_sources',
+  'share_links',
+  'referral_attributions',
+  'reward_rules',
+  'reward_ledger',
+  'products',
+  'offers',
+  'orders',
+  'payment_attempts',
+  'entitlements',
+  'analytics_events',
 ];
 const expectedTriggers = [
   'answers_completed_attempt_guard',
@@ -68,6 +80,17 @@ const expectedTriggers = [
   'attempt_publication_bindings_current_guard',
   'attempt_publication_bindings_immutable',
   'studio_content_pack_imports_immutable',
+  'reward_ledger_immutable',
+  'profile_snapshots_immutable',
+  'profile_sources_immutable',
+  'share_links_immutable',
+  'reward_ledger_guard',
+  'orders_guard',
+  'payment_attempts_guard',
+  'entitlements_guard',
+  'referrals_guard',
+  'profile_source_guard',
+  'public_share_guard',
 ];
 
 try {

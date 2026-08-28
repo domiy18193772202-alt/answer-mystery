@@ -31,11 +31,19 @@ const navigation = [
   {
     section: '商业',
     items: [
-      { label: '商品配置', href: '/commercial' },
-      { label: '价格配置', href: '/commercial#price' },
+      { label: '商品与权益', href: '/commerce' },
+      { label: '增长与奖励', href: '/growth' },
+      { label: '内容展示配置', href: '/commercial' },
     ],
   },
-  { section: '数据', items: [{ label: '真实统计', href: '/data' }] },
+  {
+    section: '数据',
+    items: [
+      { label: '转化与回访', href: '/analytics' },
+      { label: '画像聚合', href: '/profiles' },
+      { label: '内容统计', href: '/data' },
+    ],
+  },
   {
     section: '系统',
     items: [
@@ -56,7 +64,9 @@ export function StudioShell({ children }: { readonly children: ReactNode }) {
   const [compact, setCompact] = useState(false);
 
   return (
-    <div className={`studio-root ${compact ? 'is-sidebar-compact' : ''}`}>
+    <div
+      className={`studio-root ${compact ? 'is-sidebar-compact' : ''} ${pathname === '/analytics' ? 'has-mobile-analytics' : ''}`}
+    >
       <a className="skip-link" href="#studio-main">
         跳到主要内容
       </a>
@@ -83,19 +93,10 @@ export function StudioShell({ children }: { readonly children: ReactNode }) {
               </div>
             </div>
           ))}
-          <div className="studio-navigation__section">
-            <div className="studio-navigation__section-label">未来能力</div>
-            <button className="is-unavailable" type="button" disabled>
-              增长 · 尚未开放
-            </button>
-            <button className="is-unavailable" type="button" disabled>
-              阶段引擎 · 尚未开放
-            </button>
-          </div>
         </nav>
         <div className="studio-sidebar__footer">
           <span>LOCAL POSTGRESQL</span>
-          <strong>Gate 5 Multi-World</strong>
+          <strong>Gate 6 Growth / Commerce</strong>
           <button
             aria-pressed={compact}
             onClick={() => setCompact((value) => !value)}

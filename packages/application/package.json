@@ -25,6 +25,9 @@
     "typecheck": "pnpm --dir ../.. exec tsc --noEmit -p packages/application/tsconfig.json"
   },
   "dependencies": {
+    "@answer-mystery/analytics": "workspace:*",
+    "@answer-mystery/payments": "workspace:*",
+    "@answer-mystery/referrals": "workspace:*",
     "@answer-mystery/auth": "workspace:*",
     "@answer-mystery/domain": "workspace:*",
     "@answer-mystery/personality-engine": "workspace:*",

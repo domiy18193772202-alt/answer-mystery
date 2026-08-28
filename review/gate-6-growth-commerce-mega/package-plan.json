@@ -1,0 +1,12 @@
+{
+    "archiveName":  "ANSWER_MYSTERY_GATE_6_GROWTH_COMMERCE_MEGA_F1_REVIEW_20260828-144903.zip",
+    "archiveState":  "FINAL_F1_TARGET_EXTERNAL_REVERSE_VERIFY",
+    "payloadScope":  "GATE6_OVERLAY_ON_EXACT_BASELINE",
+    "nativeKeyboard":  "PASS_MANUAL_HUMAN",
+    "humanVisualAcceptance":  "PASS",
+    "sourceManifestCount":  111,
+    "screenshotManifestCount":  83,
+    "externalAttestations":  [
+                                 "external-closeout-receipt"
+                             ]
+}

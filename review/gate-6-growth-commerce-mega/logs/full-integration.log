@@ -1,0 +1,10 @@
+$ vitest run --config scripts/vitest.integration.config.ts tests/integration/gate-3c-postgres.integration.test.ts tests/integration/gate-4-studio-postgres.integration.test.ts tests/integration/gate-5-multi-world-postgres.integration.test.ts tests/integration/gate-5-route-version-pin-regression.integration.test.ts tests/integration/gate-6-growth-commerce-postgres.integration.test.ts tests/integration/gate-6-http-security.integration.test.ts
+
+ RUN  v4.1.11 D:/Projects2/answer-mystery
+
+
+ Test Files  6 passed (6)
+      Tests  126 passed (126)
+   Start at  02:29:55
+   Duration  250.31s (transform 1.75s, setup 0ms, import 11.36s, tests 234.49s, environment 1ms)
+

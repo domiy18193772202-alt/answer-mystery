@@ -1,4 +1,5 @@
 @import '../../../packages/ui/src/tokens.css';
+@import './operations.css';
 
 :root {
   color-scheme: light;

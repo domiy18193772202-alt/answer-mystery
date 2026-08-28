@@ -1,0 +1,106 @@
+[
+  {
+    "kind": "product",
+    "allButtonsInside": true,
+    "buttons": [
+      {
+        "bottom": 863,
+        "label": "取消",
+        "top": 827
+      },
+      {
+        "bottom": 863,
+        "label": "确认保存配置",
+        "top": 827
+      }
+    ],
+    "dialog": {
+      "bottom": 880,
+      "left": 272.5,
+      "right": 1152.5,
+      "top": 20
+    },
+    "focusOutline": "3px",
+    "focused": "关闭对话框",
+    "height": 900,
+    "width": 1440
+  },
+  {
+    "kind": "product",
+    "allButtonsInside": true,
+    "buttons": [
+      {
+        "bottom": 683,
+        "label": "取消",
+        "top": 647
+      },
+      {
+        "bottom": 683,
+        "label": "确认保存配置",
+        "top": 647
+      }
+    ],
+    "dialog": {
+      "bottom": 700,
+      "left": 192.5,
+      "right": 1072.5,
+      "top": 20
+    },
+    "focusOutline": "3px",
+    "focused": "关闭对话框",
+    "height": 720,
+    "width": 1280
+  },
+  {
+    "kind": "offer",
+    "allButtonsInside": true,
+    "buttons": [
+      {
+        "bottom": 759.796875,
+        "label": "取消",
+        "top": 723.796875
+      },
+      {
+        "bottom": 759.796875,
+        "label": "确认保存配置",
+        "top": 723.796875
+      }
+    ],
+    "dialog": {
+      "bottom": 796.796875,
+      "left": 272.5,
+      "right": 1152.5,
+      "top": 103.203125
+    },
+    "focusOutline": "3px",
+    "focused": "关闭对话框",
+    "height": 900,
+    "width": 1440
+  },
+  {
+    "kind": "offer",
+    "allButtonsInside": true,
+    "buttons": [
+      {
+        "bottom": 676.59375,
+        "label": "取消",
+        "top": 640.59375
+      },
+      {
+        "bottom": 676.59375,
+        "label": "确认保存配置",
+        "top": 640.59375
+      }
+    ],
+    "dialog": {
+      "bottom": 700,
+      "left": 192.5,
+      "right": 1072.5,
+      "top": 20
+    },
+    "focusOutline": "3px",
+    "focused": "关闭对话框",
+    "height": 720,
+    "width": 1280
+  }
+]

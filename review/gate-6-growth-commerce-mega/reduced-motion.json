@@ -1,0 +1,38 @@
+{
+  "mainVisible": true,
+  "mediaPreference": true,
+  "shell": "prototype-shell theme-immersive world--echo-threshold motion-reduced has-primary-navigation",
+  "styles": [
+    {
+      "animationDuration": "0.001s",
+      "text": "推荐下一世界 / 01三国秘境你在三国会是谁？12 道选择 · 约 4 分钟 · 查看探索条件",
+      "transitionDuration": "0.001s"
+    },
+    {
+      "animationDuration": "0.001s",
+      "text": "可探索 / 02山海经秘境山海之间，你是哪种神话气质？12 道选择 · 约 6 分钟 · 查看探索条件",
+      "transitionDuration": "0.001s"
+    },
+    {
+      "animationDuration": "0.001s",
+      "text": "可探索 / 03西游秘境取经路上，你是哪类同行者？12 道选择 · 约 6 分钟 · 查看探索条件",
+      "transitionDuration": "0.001s"
+    },
+    {
+      "animationDuration": "0.001s",
+      "text": "可探索 / 04江湖秘境若入江湖，你会成为什么人？12 道选择 · 约 6 分钟 · 查看探索条件",
+      "transitionDuration": "0.001s"
+    },
+    {
+      "animationDuration": "0.001s",
+      "text": "可探索 / 05末日秘境余光之后，你会守住什么？12 道选择 · 约 6 分钟 · 查看探索条件",
+      "transitionDuration": "0.001s"
+    },
+    {
+      "animationDuration": "0.001s",
+      "text": "可探索 / 06希腊神话秘境群星之下，你是哪种神话原型？12 道选择 · 约 6 分钟 · 查看探索条件",
+      "transitionDuration": "0.001s"
+    }
+  ],
+  "url": "http://localhost:3106/worlds"
+}

@@ -27,6 +27,10 @@ export async function POST(request: NextRequest) {
     });
     const record = await readOwnedAttempt(runtime, authority.owner, body.attemptId);
     if (!record) throw new Error('Completed attempt was not readable');
+    await runtime.growth?.lifecycle.recordAttempt(
+      { kind: authority.owner.kind === 'guest' ? 'anonymous' : 'user', id: authority.owner.id },
+      body.attemptId,
+    );
     return jsonNoStore({ attempt: attemptRecordDto(record) });
   } catch (error) {
     return routeErrorResponse(error);

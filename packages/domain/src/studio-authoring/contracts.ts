@@ -409,6 +409,10 @@ export interface CurrentPublicationPointer {
 }
 
 export type AuditAction =
+  | 'SAVE_PRODUCT'
+  | 'SAVE_OFFER'
+  | 'SAVE_REWARD_RULE'
+  | 'REFUND_ORDER'
   | 'CREATE_WORLD'
   | 'UPDATE_WORLD'
   | 'CREATE_TEST'

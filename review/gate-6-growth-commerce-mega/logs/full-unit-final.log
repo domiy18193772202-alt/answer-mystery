@@ -1,0 +1,10 @@
+$ vitest run
+
+ RUN  v4.1.11 D:/Projects2/answer-mystery
+
+
+ Test Files  26 passed (26)
+      Tests  368 passed (368)
+   Start at  08:25:05
+   Duration  40.39s (transform 19.96s, setup 0ms, import 52.12s, tests 64.03s, environment 14ms)
+

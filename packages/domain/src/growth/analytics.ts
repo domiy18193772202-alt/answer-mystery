@@ -1,0 +1,67 @@
+export const ANALYTICS_EVENTS = [
+  'landing_view',
+  'world_list_view',
+  'world_view',
+  'test_started',
+  'test_completed',
+  'result_viewed',
+  'save_archive_cta_viewed',
+  'identity_claimed',
+  'profile_viewed',
+  'collection_viewed',
+  'share_created',
+  'share_opened',
+  'share_landing_viewed',
+  'share_test_started',
+  'share_test_completed',
+  'share_claimed',
+  'referral_qualified',
+  'reward_earned',
+  'reward_spent',
+  'offer_viewed',
+  'checkout_started',
+  'order_created',
+  'mock_payment_completed',
+  'entitlement_granted',
+] as const;
+export type AnalyticsEventName = (typeof ANALYTICS_EVENTS)[number];
+export const CLIENT_ANALYTICS_EVENTS = [
+  'landing_view',
+  'world_list_view',
+  'world_view',
+  'result_viewed',
+  'save_archive_cta_viewed',
+  'profile_viewed',
+  'collection_viewed',
+  'offer_viewed',
+] as const;
+export type ClientAnalyticsEventName = (typeof CLIENT_ANALYTICS_EVENTS)[number];
+export interface AnalyticsEvent {
+  readonly id: string;
+  readonly name: AnalyticsEventName;
+  readonly userId: string | null;
+  readonly anonymousId: string | null;
+  readonly worldId: string | null;
+  readonly testId: string | null;
+  readonly version: string | null;
+  readonly shareId: string | null;
+  readonly dedupeKey: string;
+  readonly occurredAt: string;
+}
+export interface FunnelStep {
+  readonly name: string;
+  readonly count: number;
+}
+export interface AnalyticsSummary {
+  readonly eventCounts: Readonly<Record<string, number>>;
+  readonly funnel: readonly FunnelStep[];
+  readonly shareFunnel: readonly FunnelStep[];
+  readonly newUsers: number;
+  readonly returningUsers: number;
+  readonly completedTestsPerUser: number;
+  readonly exploredWorldsPerUser: number;
+  readonly claimConversion: number | null;
+  readonly shareConversion: number | null;
+  readonly worldPopularity: readonly { worldId: string; count: number }[];
+  readonly retentionDefinition: string;
+}

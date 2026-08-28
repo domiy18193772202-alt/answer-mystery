@@ -1,0 +1,48 @@
+
+ RUN  v4.1.11 D:/Projects2/answer-mystery
+
+ ❯ tests/integration/gate-6-http-security.integration.test.ts (16 tests | 2 failed) 15839ms
+     × rejects invalid JSON content type application/json; charset=gbk 66ms
+     × preserves expired credential errors and follows the explicit guest-session recovery contract 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/gate-6-http-security.integration.test.ts > Gate 6 actual Next HTTP boundary security > rejects invalid JSON content type application/json; charset=gbk
+AssertionError: expected 201 to be 415 // Object.is equality
+
+- Expected
++ Received
+
+- 415
++ 201
+
+ ❯ tests/integration/gate-6-http-security.integration.test.ts:107:29
+    105|   it.each(['text/plain','application/jsonx','application/json; charset…
+    106|     const cookie = await authenticated(); const response = await order…
+    107|     expect(response.status).toBe(415);
+       |                             ^
+    108|   });
+    109|   it('rejects owner, price, entitlement and provider-subject injection…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/integration/gate-6-http-security.integration.test.ts > Gate 6 actual Next HTTP boundary security > preserves expired credential errors and follows the explicit guest-session recovery contract
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/integration/gate-6-http-security.integration.test.ts:157:201
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 48 passed (50)
+   Start at  02:16:10
+   Duration  60.92s (transform 1.52s, setup 0ms, import 4.99s, tests 54.41s, environment 1ms)
+
