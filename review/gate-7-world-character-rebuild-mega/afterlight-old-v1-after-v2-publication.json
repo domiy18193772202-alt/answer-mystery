@@ -1,0 +1,15 @@
+{
+  "at": "2026-08-29T03:22:29.344Z",
+  "url": "http://localhost:3100/test/afterlight-rebuild/question/8",
+  "oldPromptStillVisible": true,
+  "newPromptAbsent": true,
+  "resourceWater4": true,
+  "screenshot": "afterlight-old-v1-q8-after-v2-publication-desktop",
+  "geometry": {
+    "height": 720,
+    "images": [],
+    "scrollHeight": 1106,
+    "scrollWidth": 1265,
+    "width": 1265
+  }
+}

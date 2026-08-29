@@ -1,0 +1,18 @@
+{
+  "capturedAt": "2026-08-29T04:55:04.440Z",
+  "login": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"ok\":true,\"actor\":{\"id\":\"studio-development-owner\",\"displayName\":\"Studio 开发管理员\",\"role\":\"owner\",\"permissions\":[\"VIEW_CONTENT\",\"EDIT_CONTENT\",\"PUBLISH_CONTENT\",\"VIEW_AUDIT\"]}}"
+  },
+  "initial": {
+    "url": "http://localhost:3101/experience-preview",
+    "ready": "interactive",
+    "title": "答案秘境 Studio",
+    "body": "ANSWER MYSTERY / STUDIO\n正在连接本地 PostgreSQL…",
+    "hasControls": false,
+    "hasLogin": false,
+    "alert": "",
+    "boot": "ANSWER MYSTERY / STUDIO正在连接本地 PostgreSQL…"
+  }
+}

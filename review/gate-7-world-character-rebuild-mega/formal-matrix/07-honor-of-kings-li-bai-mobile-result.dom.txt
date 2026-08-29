@@ -1,0 +1,773 @@
+- RootWebArea "答案秘境｜回响门庭"
+- none
+- none
+- none
+- complementary
+- none
+- banner
+- main
+- generic
+- generic
+- strong
+- none
+- StaticText "正式 Client 组件 / 合成回答 / 无用户记录"
+- button "查看示例回答"
+- button "答案秘境"
+- none
+- StaticText "RESULT / 01"
+- region "01 Identity / 身份"
+- none
+- region "王者荣耀英雄；刺客；长安／云中漠地"
+- region "为什么你像李白"
+- region "你和李白哪里不同"
+- region "本次倾向与人物参照"
+- region "与你相近的另外几位"
+- generic
+- none
+- generic
+- paragraph
+- generic
+- alert
+- StaticText "DRAFT · 只读预览"
+- InlineTextBox "正式 Client 组件 / 合成回答 / 无用户记录"
+- StaticText "查看示例回答"
+- StaticText "答案秘境"
+- InlineTextBox "RESULT / 01"
+- none
+- StaticText "01 / IDENTITY"
+- generic
+- paragraph
+- heading "王者荣耀英雄；刺客；长安／云中漠地"
+- paragraph
+- DescriptionList
+- heading "留下这些事迹的人"
+- list
+- none
+- generic
+- generic
+- generic
+- paragraph
+- paragraph
+- heading "为什么你像李白"
+- none
+- article
+- article
+- article
+- paragraph
+- heading "你和李白哪里不同"
+- article
+- article
+- heading "本次倾向与人物参照"
+- paragraph
+- none
+- none
+- strong
+- none
+- meter "社交动能本次倾向": 45.964622497558594
+- none
+- StaticText "你 "
+- StaticText "46.0"
+- StaticText " · 人物 "
+- StaticText "57.0"
+- none
+- strong
+- none
+- meter "探索倾向本次倾向": 51.99250030517578
+- none
+- StaticText "你 "
+- StaticText "52.0"
+- StaticText " · 人物 "
+- StaticText "82.0"
+- none
+- strong
+- none
+- meter "决策温度本次倾向": 21.339950561523438
+- none
+- StaticText "你 "
+- StaticText "21.3"
+- StaticText " · 人物 "
+- StaticText "45.0"
+- none
+- strong
+- none
+- meter "行动秩序本次倾向": 16.374908447265625
+- none
+- StaticText "你 "
+- StaticText "16.4"
+- StaticText " · 人物 "
+- StaticText "30.0"
+- none
+- strong
+- none
+- meter "风险姿态本次倾向": 76.11358642578125
+- none
+- StaticText "你 "
+- StaticText "76.1"
+- StaticText " · 人物 "
+- StaticText "82.0"
+- none
+- strong
+- none
+- meter "主导倾向本次倾向": 57.34767150878906
+- none
+- StaticText "你 "
+- StaticText "57.3"
+- StaticText " · 人物 "
+- StaticText "61.0"
+- none
+- strong
+- none
+- meter "原则弹性本次倾向": 35
+- none
+- StaticText "你 "
+- StaticText "35.0"
+- StaticText " · 人物 "
+- StaticText "52.0"
+- none
+- strong
+- none
+- meter "压力节奏本次倾向": 22.641510009765625
+- none
+- StaticText "你 "
+- StaticText "22.6"
+- StaticText " · 人物 "
+- StaticText "58.0"
+- none
+- strong
+- none
+- meter "爆发与持续本次倾向": 24.517745971679688
+- none
+- StaticText "你 "
+- StaticText "24.5"
+- StaticText " · 人物 "
+- StaticText "24.0"
+- none
+- strong
+- none
+- meter "控场与单点本次倾向": 62.023216247558594
+- none
+- StaticText "你 "
+- StaticText "62.0"
+- StaticText " · 人物 "
+- StaticText "78.0"
+- none
+- strong
+- none
+- meter "先手与反手本次倾向": 34.84848403930664
+- none
+- StaticText "你 "
+- StaticText "34.8"
+- StaticText " · 人物 "
+- StaticText "27.0"
+- none
+- strong
+- none
+- meter "保护与收割本次倾向": 70.89389038085938
+- none
+- StaticText "你 "
+- StaticText "70.9"
+- StaticText " · 人物 "
+- StaticText "76.0"
+- none
+- strong
+- none
+- meter "切入与运营本次倾向": 20.370370864868164
+- none
+- StaticText "你 "
+- StaticText "20.4"
+- StaticText " · 人物 "
+- StaticText "24.0"
+- none
+- strong
+- none
+- meter "游走与发育本次倾向": 21.903051376342773
+- none
+- StaticText "你 "
+- StaticText "21.9"
+- StaticText " · 人物 "
+- StaticText "27.0"
+- group
+- heading "与你相近的另外几位"
+- paragraph
+- none
+- article
+- article
+- article
+- group
+- paragraph
+- link "查看阶段画像"
+- link "去另一个世界，看看不同的你"
+- group
+- none
+- none
+- StaticText "03"
+- none
+- paragraph
+- heading "灵动、独行、锋芒、求义"
+- list "身份关键词"
+- StaticText "本页为 Studio 合成回答的只读预览；没有创建用户测试、Guest Claim、阶段画像、分享或付费记录。"
+- generic
+- InlineTextBox "DRAFT · 只读预览"
+- InlineTextBox "查看示例回答"
+- InlineTextBox "答案秘境"
+- InlineTextBox "01 / IDENTITY"
+- image "李白的独立人物画面"
+- generic
+- StaticText "人物档案 · "
+- StaticText "官方游戏设定"
+- StaticText "王者荣耀英雄；刺客；长安／云中漠地"
+- StaticText "官方游戏故事中的李白以剑与诗闻名，拒绝入朝后远游，又因故乡变故重返长安追问。他与历史诗人有文化联系，但本档案不把游戏中的剑术与长安冲突当作历史事实。这里关注机动、独立与看见代价之后的重新出发。"
+- none
+- term "所属"
+- definition
+- none
+- term "身份类型"
+- definition
+- none
+- term "人物称号"
+- definition
+- StaticText "留下这些事迹的人"
+- listitem
+- listitem
+- heading "优势"
+- list
+- heading "盲点"
+- list
+- heading "珍视之物"
+- list
+- StaticText "王者荣耀官方公开设定的二创人格解读。角色与相关素材权益归其权利人；答案秘境并非官方产品，也不代表官方合作。当前素材用途为本地人工审阅，外部商业发布须另行确认。"
+- StaticText "从你的实际回答出发"
+- StaticText "为什么你像"
+- StaticText "李白"
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "24.5"
+- none
+- StaticText "人物 "
+- StaticText "24.0"
+- none
+- StaticText "差值 "
+- StaticText "0.5"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "20.4"
+- none
+- StaticText "人物 "
+- StaticText "24.0"
+- none
+- StaticText "差值 "
+- StaticText "3.6"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "57.3"
+- none
+- StaticText "人物 "
+- StaticText "61.0"
+- none
+- StaticText "差值 "
+- StaticText "3.7"
+- group
+- StaticText "相似，仍保留距离"
+- StaticText "你和"
+- StaticText "李白"
+- StaticText "哪里不同"
+- heading "压力节奏"
+- paragraph
+- StaticText "本次 "
+- StaticText "22.6"
+- StaticText " / 人物 "
+- StaticText "58.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "35.4"
+- heading "探索倾向"
+- paragraph
+- StaticText "本次 "
+- StaticText "52.0"
+- StaticText " / 人物 "
+- StaticText "82.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "30.0"
+- StaticText "本次倾向与人物参照"
+- StaticText "数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。"
+- StaticText "社交动能"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "46.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "57.0"
+- StaticText "探索倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "52.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "82.0"
+- StaticText "决策温度"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "21.3"
+- InlineTextBox " · 人物 "
+- InlineTextBox "45.0"
+- StaticText "行动秩序"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "16.4"
+- InlineTextBox " · 人物 "
+- InlineTextBox "30.0"
+- StaticText "风险姿态"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "76.1"
+- InlineTextBox " · 人物 "
+- InlineTextBox "82.0"
+- StaticText "主导倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "57.3"
+- InlineTextBox " · 人物 "
+- InlineTextBox "61.0"
+- StaticText "原则弹性"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "35.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "52.0"
+- StaticText "压力节奏"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "22.6"
+- InlineTextBox " · 人物 "
+- InlineTextBox "58.0"
+- StaticText "爆发与持续"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "24.5"
+- InlineTextBox " · 人物 "
+- InlineTextBox "24.0"
+- StaticText "控场与单点"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "62.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "78.0"
+- StaticText "先手与反手"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "34.8"
+- InlineTextBox " · 人物 "
+- InlineTextBox "27.0"
+- StaticText "保护与收割"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "70.9"
+- InlineTextBox " · 人物 "
+- InlineTextBox "76.0"
+- StaticText "切入与运营"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "20.4"
+- InlineTextBox " · 人物 "
+- InlineTextBox "24.0"
+- StaticText "游走与发育"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "21.9"
+- InlineTextBox " · 人物 "
+- InlineTextBox "27.0"
+- none
+- DisclosureTriangle "人物偏好与原始排序"
+- none
+- StaticText "与你相近的另外几位"
+- StaticText "取自本次原始排名，不是预先固定的推荐名单。"
+- image "韩信"
+- heading "韩信"
+- paragraph
+- generic
+- image "孙尚香"
+- heading "孙尚香"
+- paragraph
+- generic
+- image "上官婉儿"
+- heading "上官婉儿"
+- paragraph
+- generic
+- none
+- DisclosureTriangle "人物来源与解读边界"
+- none
+- StaticText "保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。"
+- StaticText "查看阶段画像"
+- StaticText "去另一个世界，看看不同的你"
+- none
+- DisclosureTriangle "深入解读与报告预留"
+- none
+- InlineTextBox "03"
+- StaticText "TRAITS / 身份关键词"
+- StaticText "灵动、独行、锋芒、求义"
+- listitem
+- listitem
+- listitem
+- listitem
+- InlineTextBox "本页为 Studio 合成回答的只读预览；没有创建用户"
+- InlineTextBox "测试、Guest Claim、阶段画像、分享或付费记录。"
+- none
+- paragraph
+- heading "李白"
+- paragraph
+- none
+- strong
+- none
+- StaticText "%"
+- LineBreak "
+"
+- StaticText "契合度"
+- InlineTextBox "人物档案 · "
+- InlineTextBox "官方游戏设定"
+- InlineTextBox "王者荣耀英雄；刺客；长安"
+- InlineTextBox "／云中漠地"
+- InlineTextBox "官方游戏故事中的李白以剑与诗闻名，拒绝入"
+- InlineTextBox "朝后远游，又因故乡变故重返长安追问。他与"
+- InlineTextBox "历史诗人有文化联系，但本档案不把游戏中的"
+- InlineTextBox "剑术与长安冲突当作历史事实。这里关注机"
+- InlineTextBox "动、独立与看见代价之后的重新出发。"
+- StaticText "所属"
+- StaticText "长安／云中漠地"
+- StaticText "身份类型"
+- StaticText "游戏英雄／刺客"
+- StaticText "人物称号"
+- StaticText "把自由放进清醒的判断"
+- InlineTextBox "留下这些事迹的人"
+- none
+- StaticText "01"
+- none
+- heading "朱雀门留痕"
+- paragraph
+- StaticText "王者荣耀官网英雄资料：李白（131），2026-08-28采集版本"
+- none
+- StaticText "02"
+- none
+- heading "归乡再问"
+- paragraph
+- StaticText "王者荣耀官网英雄资料：李白（131），2026-08-28采集版本"
+- StaticText "优势"
+- listitem
+- listitem
+- StaticText "盲点"
+- listitem
+- listitem
+- StaticText "珍视之物"
+- listitem
+- listitem
+- InlineTextBox "王者荣耀官方公开设定的二创人格解读。角色与相关素"
+- InlineTextBox "材权益归其权利人；答案秘境并非官方产品，也不代表"
+- InlineTextBox "官方合作。当前素材用途为本地人工审阅，外部商业发"
+- InlineTextBox "布须另行确认。"
+- InlineTextBox "从你的实际回答出发"
+- InlineTextBox "为什么你像"
+- InlineTextBox "李白"
+- heading "更重视爆发"
+- none
+- StaticText "爆发与持续"
+- StaticText "在「前排已经靠近，后排却还没走到入口。」中，你选择「发出明确信号后果断进入，把机会交给队伍跟进。」。这题的信号位于爆发（0.0）。综合本次回答，你的爆发与持续为 24.5，接近李白在「更重视爆发」上的参照值 24.0，差值 0.5。"
+- InlineTextBox "本次 "
+- InlineTextBox "24.5"
+- InlineTextBox "人物 "
+- InlineTextBox "24.0"
+- InlineTextBox "差值 "
+- InlineTextBox "0.5"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "更重视冒险切入"
+- none
+- StaticText "切入与运营"
+- StaticText "在「第一波兵线将到，队友发来“河道有人”的信号。」中，你选择「立即靠向河道，但沿有视野的一侧走。」。这题的信号位于冒险切入（0.0）。综合本次回答，你的切入与运营为 20.4，接近李白在「更重视冒险切入」上的参照值 24.0，差值 3.6。"
+- InlineTextBox "本次 "
+- InlineTextBox "20.4"
+- InlineTextBox "人物 "
+- InlineTextBox "24.0"
+- InlineTextBox "差值 "
+- InlineTextBox "3.6"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "更重视主导"
+- none
+- StaticText "主导倾向"
+- StaticText "在「团战前十份保护能力，你准备留给哪里？」中，你选择「贴近己方主要输出，阻止敌方切入。 0份；封住狭窄入口，让敌人无法一起进入。 0份；压向落单对手，尽快形成减员。 10份」。这题的信号位于主动组织局面（100.0）。综合本次回答，你的主导倾向为 57.3，接近李白在「更重视主导」上的参照值 61.0，差值 3.7。"
+- InlineTextBox "本次 "
+- InlineTextBox "57.3"
+- InlineTextBox "人物 "
+- InlineTextBox "61.0"
+- InlineTextBox "差值 "
+- InlineTextBox "3.7"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- InlineTextBox "相似，仍保留距离"
+- InlineTextBox "你和"
+- InlineTextBox "李白"
+- InlineTextBox "哪里不同"
+- StaticText "压力节奏"
+- StaticText "在「对方关键控制刚落空，你更自然地盯住谁？」中，你选择「能隔开对方前后排的地形入口。」。这题的信号位于敏锐感受压力（0.0）。综合本次回答，你在压力节奏上比李白更倾向于敏锐感受压力：你的 22.6 与人物的 58.0 相差 35.4。差异对应人物档案中的「更重视稳定」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "22.6"
+- InlineTextBox " / 人物 "
+- InlineTextBox "58.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "35.4"
+- StaticText "探索倾向"
+- StaticText "在「准备进入河道前，你先确认哪三条信息？」中，你选择「各路兵线与撤退后可获得的资源。 → 队友关键技能是否能跟上这次行动。 → 最近出现的敌方位置与可能的包夹路线。」。这题的信号位于信任已验证的办法（0.0）。综合本次回答，你在探索倾向上比李白更倾向于信任已验证的办法：你的 52.0 与人物的 82.0 相差 30.0。差异对应人物档案中的「更重视探索」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "52.0"
+- InlineTextBox " / 人物 "
+- InlineTextBox "82.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "30.0"
+- InlineTextBox "本次倾向与人物参照"
+- InlineTextBox "数值来自本次 Engine；人物向量是内容作者的解释"
+- InlineTextBox "性设定，并非真实人物的心理测量。"
+- InlineTextBox "社交动能"
+- generic
+- InlineTextBox "探索倾向"
+- generic
+- InlineTextBox "决策温度"
+- generic
+- InlineTextBox "行动秩序"
+- generic
+- InlineTextBox "风险姿态"
+- generic
+- InlineTextBox "主导倾向"
+- generic
+- InlineTextBox "原则弹性"
+- generic
+- InlineTextBox "压力节奏"
+- generic
+- InlineTextBox "爆发与持续"
+- generic
+- InlineTextBox "控场与单点"
+- generic
+- InlineTextBox "先手与反手"
+- generic
+- InlineTextBox "保护与收割"
+- generic
+- InlineTextBox "切入与运营"
+- generic
+- InlineTextBox "游走与发育"
+- generic
+- none
+- none
+- StaticText "人物偏好与原始排序"
+- InlineTextBox "与你相近的另外几位"
+- InlineTextBox "取自本次原始排名，不是预先固定的推荐名单。"
+- StaticText "韩信"
+- StaticText "王者荣耀英雄；刺客；楚汉之地"
+- StaticText "相似度 "
+- StaticText "83.1"
+- StaticText "%"
+- StaticText "孙尚香"
+- StaticText "王者荣耀英雄；射手；江东"
+- StaticText "相似度 "
+- StaticText "79.2"
+- StaticText "%"
+- StaticText "上官婉儿"
+- StaticText "王者荣耀英雄；法师／刺客；长安"
+- StaticText "相似度 "
+- StaticText "78.9"
+- StaticText "%"
+- none
+- none
+- StaticText "人物来源与解读边界"
+- InlineTextBox "保存后，本次全局八维可加入阶段画像；世界独有的"
+- InlineTextBox "局部维度不会混入跨世界平均。"
+- InlineTextBox "查看阶段画像"
+- InlineTextBox "去另一个世界，看看不同的你"
+- none
+- none
+- StaticText "深入解读与报告预留"
+- InlineTextBox "TRAITS / 身份关键词"
+- InlineTextBox "灵动、独行、锋芒、求"
+- InlineTextBox "义"
+- StaticText "灵动"
+- generic
+- StaticText "独行"
+- generic
+- StaticText "锋芒"
+- generic
+- StaticText "求义"
+- StaticText "你在王者荣耀秘境最接近"
+- StaticText "李白"
+- StaticText "把自由放进清醒的判断"
+- StaticText "84"
+- InlineTextBox "%"
+- InlineTextBox "
+"
+- InlineTextBox "契合度"
+- InlineTextBox "所属"
+- InlineTextBox "长安／云中漠地"
+- InlineTextBox "身份类型"
+- InlineTextBox "游戏英雄／刺客"
+- InlineTextBox "人物称号"
+- InlineTextBox "把自由放进清醒的判断"
+- InlineTextBox "01"
+- StaticText "朱雀门留痕"
+- StaticText "以剑意诗痕轰动长安，并拒绝女帝入朝的邀请。"
+- InlineTextBox "王者荣耀官网英雄资料：李白（131），2026-08-28采"
+- InlineTextBox "集版本"
+- InlineTextBox "02"
+- StaticText "归乡再问"
+- StaticText "发现故乡变故后重返长安追问，随后在远游中寻找新的意义。"
+- InlineTextBox "王者荣耀官网英雄资料：李白（131），2026-08-28采"
+- InlineTextBox "集版本"
+- InlineTextBox "优势"
+- ListMarker "• "
+- StaticText "善于在变化中抓住短暂窗口"
+- ListMarker "• "
+- StaticText "不轻易让既定身份限制自己的方向"
+- InlineTextBox "盲点"
+- ListMarker "• "
+- StaticText "个人节奏可能与队伍脱节"
+- ListMarker "• "
+- StaticText "骄傲会让求助与解释变得困难"
+- InlineTextBox "珍视之物"
+- ListMarker "• "
+- StaticText "自由需要自己的判断"
+- ListMarker "• "
+- StaticText "看见不公之后仍要理解代价"
+- StaticText "更重视爆发"
+- InlineTextBox "爆发与持续"
+- InlineTextBox "在「前排已经靠近，后排却还没走到入口。」"
+- InlineTextBox "中，你选择「发出明确信号后果断进入，把机"
+- InlineTextBox "会交给队伍跟进。」。这题的信号位于爆发"
+- InlineTextBox "（0.0）。综合本次回答，你的爆发与持续为 "
+- InlineTextBox "24.5，接近李白在「更重视爆发」上的参照值 "
+- InlineTextBox "24.0，差值 0.5。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "更重视冒险切入"
+- InlineTextBox "切入与运营"
+- InlineTextBox "在「第一波兵线将到，队友发来“河道有人”"
+- InlineTextBox "的信号。」中，你选择「立即靠向河道，但沿有"
+- InlineTextBox "视野的一侧走。」。这题的信号位于冒险切入"
+- InlineTextBox "（0.0）。综合本次回答，你的切入与运营为 "
+- InlineTextBox "20.4，接近李白在「更重视冒险切入」上的参"
+- InlineTextBox "照值 24.0，差值 3.6。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "更重视主导"
+- InlineTextBox "主导倾向"
+- InlineTextBox "在「团战前十份保护能力，你准备留给哪里？」"
+- InlineTextBox "中，你选择「贴近己方主要输出，阻止敌方切"
+- InlineTextBox "入。 0份；封住狭窄入口，让敌人无法一起进"
+- InlineTextBox "入。 0份；压向落单对手，尽快形成减员。 10"
+- InlineTextBox "份」。这题的信号位于主动组织局面（100.0）。"
+- InlineTextBox "综合本次回答，你的主导倾向为 57.3，接近李"
+- InlineTextBox "白在「更重视主导」上的参照值 61.0，差值 "
+- InlineTextBox "3.7。"
+- none
+- none
+- StaticText "查看回答依据"
+- InlineTextBox "压力节奏"
+- InlineTextBox "在「对方关键控制刚落空，你更自然地盯住谁？」"
+- InlineTextBox "中，你选择「能隔开对方前后排的地形入口。」。这"
+- InlineTextBox "题的信号位于敏锐感受压力（0.0）。综合本次回"
+- InlineTextBox "答，你在压力节奏上比李白更倾向于敏锐感受压"
+- InlineTextBox "力：你的 22.6 与人物的 58.0 相差 35.4。差异对应"
+- InlineTextBox "人物档案中的「更重视稳定」，不表示能力高低。"
+- InlineTextBox "探索倾向"
+- InlineTextBox "在「准备进入河道前，你先确认哪三条信息？」"
+- InlineTextBox "中，你选择「各路兵线与撤退后可获得的资源。 → "
+- InlineTextBox "队友关键技能是否能跟上这次行动。 → 最近出现的"
+- InlineTextBox "敌方位置与可能的包夹路线。」。这题的信号位于信"
+- InlineTextBox "任已验证的办法（0.0）。综合本次回答，你在探索"
+- InlineTextBox "倾向上比李白更倾向于信任已验证的办法：你的 "
+- InlineTextBox "52.0 与人物的 82.0 相差 30.0。差异对应人物档案中"
+- InlineTextBox "的「更重视探索」，不表示能力高低。"
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- InlineTextBox "人物偏好与原始排序"
+- InlineTextBox "韩信"
+- InlineTextBox "王者荣耀英雄；刺客；楚汉之地"
+- InlineTextBox "相似度 "
+- InlineTextBox "83.1"
+- InlineTextBox "%"
+- InlineTextBox "孙尚香"
+- InlineTextBox "王者荣耀英雄；射手；江东"
+- InlineTextBox "相似度 "
+- InlineTextBox "79.2"
+- InlineTextBox "%"
+- InlineTextBox "上官婉儿"
+- InlineTextBox "王者荣耀英雄；法师／刺客；长安"
+- InlineTextBox "相似度 "
+- InlineTextBox "78.9"
+- InlineTextBox "%"
+- InlineTextBox "人物来源与解读边界"
+- InlineTextBox "深入解读与报告预留"
+- InlineTextBox "灵动"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "独行"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "锋芒"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "求义"
+- InlineTextBox "你在王者荣耀秘境最接近"
+- InlineTextBox "李白"
+- InlineTextBox "把自由放进清醒的判断"
+- InlineTextBox "84"
+- InlineTextBox "朱雀门留痕"
+- InlineTextBox "以剑意诗痕轰动长安，并拒绝女帝入朝的邀"
+- InlineTextBox "请。"
+- InlineTextBox "归乡再问"
+- InlineTextBox "发现故乡变故后重返长安追问，随后在远游"
+- InlineTextBox "中寻找新的意义。"
+- none
+- InlineTextBox "善于在变化中抓住短暂窗口"
+- none
+- InlineTextBox "不轻易让既定身份限制自己的方向"
+- none
+- InlineTextBox "个人节奏可能与队伍脱节"
+- none
+- InlineTextBox "骄傲会让求助与解释变得困难"
+- none
+- InlineTextBox "自由需要自己的判断"
+- none
+- InlineTextBox "看见不公之后仍要理解代价"
+- InlineTextBox "更重视爆发"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "更重视冒险切入"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "更重视主导"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "·"
+- InlineTextBox "·"
+- InlineTextBox "·"

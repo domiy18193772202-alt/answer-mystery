@@ -1,4 +1,10 @@
 import type { AttemptAnswerDto, AttemptResultDto } from '@answer-mystery/schemas';
+import { questionPresentationSchema, worldExperienceSchema } from '@answer-mystery/schemas';
+import {
+  PLAYABLE_QUESTION_TYPES,
+  type QuestionPresentationConfig,
+  type WorldExperienceSpec,
+} from '@answer-mystery/domain';
 import { FORMAL_THREE_KINGDOMS_CONTENT } from './three-kingdoms-integration';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -6,12 +12,15 @@ const ASSET_ROOT = '/assets/gate-1b';
 const GATE_5_5_ASSET_ROOT = '/assets/gate-5-5';
 
 export interface PublishedClientOption {
+  readonly asset?: string | null;
   readonly id: string;
   readonly label: string;
   readonly description: string;
 }
 
 export interface PublishedClientQuestion {
+  readonly type?: string;
+  readonly presentation?: QuestionPresentationConfig | null;
   readonly id: string;
   readonly prompt: string;
   readonly context: string;
@@ -32,6 +41,7 @@ export interface PublishedClientWorld {
 }
 
 export interface PublishedClientTest {
+  readonly experience?: WorldExperienceSpec | null;
   readonly id: string;
   readonly worldId: string;
   readonly slug: string;
@@ -90,6 +100,24 @@ export interface PublishedAnswerRecordItem {
   readonly question: string;
   readonly code: string;
   readonly option: string;
+}
+
+/** Resolve a catalog world for world, test and archive routes in one place. */
+export function runtimeWorldForPath(
+  worlds: readonly RuntimeWorld[],
+  path: string,
+  selectedTestSlug: string,
+): RuntimeWorld | undefined {
+  const worldSlug = worldSlugFromPath(path),
+    testSlug = testSlugFromPath(path);
+  return (
+    worlds.find((world) => world.path === path) ??
+    worlds.find((world) => world.slug === worldSlug) ??
+    worlds.find((world) => world.testSlug === testSlug) ??
+    worlds.find((world) => world.testSlug === selectedTestSlug) ??
+    worlds.find((world) => world.slug === 'three-kingdoms') ??
+    worlds[0]
+  );
 }
 
 type ThemePresentation = {
@@ -223,6 +251,9 @@ function parseWorld(value: unknown): PublishedClientWorld | null {
 
 function parseTest(value: unknown): PublishedClientTest | null {
   if (!isRecord(value)) return null;
+  const experience =
+    value.experience == null ? undefined : worldExperienceSchema.safeParse(value.experience);
+  if (experience && !experience.success) return null;
   const id = boundedText(value.id, 256);
   const worldId = boundedText(value.worldId, 256);
   const slug = boundedText(value.slug, 128);
@@ -256,6 +287,7 @@ function parseTest(value: unknown): PublishedClientTest | null {
     subtitle,
     description,
     estimatedMinutes,
+    ...(experience?.success ? { experience: experience.data } : {}),
     coverAsset,
     heroAsset,
     locale,
@@ -268,7 +300,16 @@ function parseQuestions(value: unknown): readonly PublishedClientQuestion[] | nu
   const optionIds = new Set<string>();
   const questions: Array<PublishedClientQuestion & { readonly sortOrder: number }> = [];
   for (const candidate of value) {
-    if (!isRecord(candidate) || candidate.type !== 'single-choice') return null;
+    if (
+      !isRecord(candidate) ||
+      !PLAYABLE_QUESTION_TYPES.includes(candidate.type as (typeof PLAYABLE_QUESTION_TYPES)[number])
+    )
+      return null;
+    const presentation =
+      candidate.presentation == null
+        ? undefined
+        : questionPresentationSchema.safeParse(candidate.presentation);
+    if (presentation && !presentation.success) return null;
     const id = boundedText(candidate.id, 256);
     const prompt = boundedText(candidate.prompt, 4096);
     const context = boundedText(candidate.context, 4096);
@@ -309,10 +350,18 @@ function parseQuestions(value: unknown): readonly PublishedClientQuestion[] | nu
         return null;
       }
       optionIds.add(optionId);
-      options.push({ id: optionId, label, description, sortOrder: optionSortOrder });
+      options.push({
+        id: optionId,
+        label,
+        description,
+        sortOrder: optionSortOrder,
+        ...(typeof optionCandidate.asset === 'string' ? { asset: optionCandidate.asset } : {}),
+      });
     }
     questions.push({
       id,
+      type: candidate.type as string,
+      ...(presentation?.success ? { presentation: presentation.data } : {}),
       prompt,
       context,
       helperText,
@@ -443,9 +492,15 @@ function presentationFor(world: PublishedClientWorld): ThemePresentation {
 
 function worldOrder(slug: string): number {
   return (
-    ['three-kingdoms', 'shanhai', 'journey-west', 'jianghu', 'afterlight', 'greek-myth'].indexOf(
-      slug,
-    ) + 1 || 99
+    [
+      'three-kingdoms',
+      'shanhai',
+      'journey-west',
+      'honor-of-kings',
+      'afterlight',
+      'greek-myth',
+      'jianghu',
+    ].indexOf(slug) + 1 || 99
   );
 }
 
@@ -455,6 +510,9 @@ export function runtimeWorldFromCatalog(
 ): RuntimeWorld {
   const presentation = presentationFor(entry.world);
   const order = worldOrder(entry.world.slug);
+  const publishedImage = [entry.test.heroAsset, entry.world.heroAsset].find((asset) =>
+    asset?.startsWith('/assets/'),
+  );
   return {
     id: entry.world.id,
     slug: entry.world.slug,
@@ -467,10 +525,11 @@ export function runtimeWorldFromCatalog(
     question: entry.test.name,
     description: entry.world.shortDescription,
     longDescription: entry.world.longDescription,
-    image: presentation.image ?? xmlDataUri(presentation),
-    imageAlt:
-      presentation.imageAlt ??
-      `${entry.world.name}的主题视觉，以${presentation.symbol}字、层叠线条与纹理构成`,
+    image: publishedImage ?? presentation.image ?? xmlDataUri(presentation),
+    imageAlt: publishedImage
+      ? `${entry.world.name}已发布的世界主题画面`
+      : (presentation.imageAlt ??
+        `${entry.world.name}的主题视觉，以${presentation.symbol}字、层叠线条与纹理构成`),
     accent: presentation.accent,
     questionCount: `${entry.questionCount} 道选择`,
     duration: `约 ${entry.test.estimatedMinutes} 分钟`,
@@ -547,6 +606,8 @@ export function resultVisualForWorld(
   world: RuntimeWorld,
   result: Pick<AttemptResultDto, 'characterId' | 'displayName' | 'portraitAsset'>,
 ): { readonly image: string; readonly imageAlt: string } {
+  if (result.portraitAsset?.startsWith('/assets/gate-7/'))
+    return { image: result.portraitAsset, imageAlt: `${result.displayName}的独立人物画面` };
   if (
     result.characterId === 'zhuge-liang' ||
     result.portraitAsset === 'gate-1b-zhuge-liang-luminous-relief'
@@ -576,7 +637,10 @@ export function archivedResultVisual(
   displayName: string,
   worldIdentity: string,
   worldName: string,
+  frozenPortraitAsset?: string | null,
 ): { readonly image: string; readonly imageAlt: string } {
+  if (frozenPortraitAsset?.startsWith('/assets/gate-7/'))
+    return { image: frozenPortraitAsset, imageAlt: `${displayName}的历史人物画面` };
   if (characterId === 'zhuge-liang') {
     return {
       image: `${ASSET_ROOT}/zhuge-liang-luminous-relief.png`,
@@ -598,16 +662,39 @@ export function buildPublishedAnswerRecord(
   definition: PublishedClientDefinition,
   answers: readonly AttemptAnswerDto[],
 ): readonly PublishedAnswerRecordItem[] {
-  const answersByQuestion = new Map(answers.map((answer) => [answer.questionId, answer.optionId]));
+  const answersByQuestion = new Map(answers.map((answer) => [answer.questionId, answer]));
   return definition.questions.flatMap((question) => {
-    const optionId = answersByQuestion.get(question.id);
+    const answer = answersByQuestion.get(question.id);
+    const optionId = answer?.optionId;
+    if (answer?.response && !('optionId' in answer.response)) {
+      const response = answer.response;
+      const label = (id: string) => question.options.find((o) => o.id === id)?.label ?? id;
+      const selection =
+        response.type === 'slider'
+          ? `${response.value}（${question.presentation?.slider?.lowLabel} — ${question.presentation?.slider?.highLabel}）`
+          : response.type === 'ranking'
+            ? response.optionIds.map(label).join(' → ')
+            : Object.entries(response.allocations)
+                .map(
+                  ([id, n]) => `${label(id)} ${n}${question.presentation?.allocation?.unit ?? ''}`,
+                )
+                .join('；');
+      return [
+        {
+          questionId: question.id,
+          question: answer.presentationSnapshot?.prompt ?? question.prompt,
+          code: response.type === 'slider' ? '位置' : response.type === 'ranking' ? '顺序' : '分配',
+          option: selection,
+        },
+      ];
+    }
     const option = question.options.find((candidate) => candidate.id === optionId);
     if (!option) return [];
     const optionIndex = question.options.findIndex((candidate) => candidate.id === option.id);
     return [
       {
         questionId: question.id,
-        question: question.prompt,
+        question: answer?.presentationSnapshot?.prompt ?? question.prompt,
         code: String.fromCharCode(65 + optionIndex),
         option: option.label,
       },

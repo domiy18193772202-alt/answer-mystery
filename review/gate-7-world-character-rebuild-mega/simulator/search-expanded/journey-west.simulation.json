@@ -1,0 +1,4730 @@
+{
+  "testVersion": "draft-1",
+  "modelVersion": "draft-1-answer-mystery-weighted-rms-v1",
+  "sampleCount": 10000,
+  "seed": 20260828,
+  "strategy": "structured_profiles",
+  "characterHitCounts": {
+    "character.gate7.journey-west.sun-wukong": 0,
+    "character.gate7.journey-west.tang-sanzang": 164,
+    "character.gate7.journey-west.zhu-bajie": 2320,
+    "character.gate7.journey-west.sha-wujing": 327,
+    "character.gate7.journey-west.bai-long-ma": 9,
+    "character.gate7.journey-west.niu-mowang": 585,
+    "character.gate7.journey-west.hong-haier": 667,
+    "character.gate7.journey-west.erlang-shen": 112,
+    "character.gate7.journey-west.nezha": 243,
+    "character.gate7.journey-west.taishang-laojun": 474,
+    "character.gate7.journey-west.zhenyuanzi": 781,
+    "character.gate7.journey-west.puti-zushi": 0,
+    "character.gate7.journey-west.rulai": 0,
+    "character.gate7.journey-west.huangmei": 47,
+    "character.gate7.journey-west.wuchao": 0,
+    "character.gate7.journey-west.maori-xingguan": 7,
+    "character.gate7.journey-west.six-eared-macaque": 1206,
+    "character.gate7.journey-west.guanyin": 0,
+    "character.gate7.journey-west.tieshan": 1803,
+    "character.gate7.journey-west.daughter-kingdom-queen": 77,
+    "character.gate7.journey-west.white-bone-spirit": 479,
+    "character.gate7.journey-west.scorpion-spirit": 57,
+    "character.gate7.journey-west.jade-rabbit": 642,
+    "character.gate7.journey-west.pilanpo": 0
+  },
+  "characterHitRates": {
+    "character.gate7.journey-west.sun-wukong": 0,
+    "character.gate7.journey-west.tang-sanzang": 0.0164,
+    "character.gate7.journey-west.zhu-bajie": 0.232,
+    "character.gate7.journey-west.sha-wujing": 0.0327,
+    "character.gate7.journey-west.bai-long-ma": 0.0009,
+    "character.gate7.journey-west.niu-mowang": 0.0585,
+    "character.gate7.journey-west.hong-haier": 0.0667,
+    "character.gate7.journey-west.erlang-shen": 0.0112,
+    "character.gate7.journey-west.nezha": 0.0243,
+    "character.gate7.journey-west.taishang-laojun": 0.0474,
+    "character.gate7.journey-west.zhenyuanzi": 0.0781,
+    "character.gate7.journey-west.puti-zushi": 0,
+    "character.gate7.journey-west.rulai": 0,
+    "character.gate7.journey-west.huangmei": 0.0047,
+    "character.gate7.journey-west.wuchao": 0,
+    "character.gate7.journey-west.maori-xingguan": 0.0007,
+    "character.gate7.journey-west.six-eared-macaque": 0.1206,
+    "character.gate7.journey-west.guanyin": 0,
+    "character.gate7.journey-west.tieshan": 0.1803,
+    "character.gate7.journey-west.daughter-kingdom-queen": 0.0077,
+    "character.gate7.journey-west.white-bone-spirit": 0.0479,
+    "character.gate7.journey-west.scorpion-spirit": 0.0057,
+    "character.gate7.journey-west.jade-rabbit": 0.0642,
+    "character.gate7.journey-west.pilanpo": 0
+  },
+  "distribution": [
+    {
+      "characterId": "character.gate7.journey-west.sun-wukong",
+      "count": 0,
+      "rate": 0
+    },
+    {
+      "characterId": "character.gate7.journey-west.tang-sanzang",
+      "count": 164,
+      "rate": 0.0164
+    },
+    {
+      "characterId": "character.gate7.journey-west.zhu-bajie",
+      "count": 2320,
+      "rate": 0.232
+    },
+    {
+      "characterId": "character.gate7.journey-west.sha-wujing",
+      "count": 327,
+      "rate": 0.0327
+    },
+    {
+      "characterId": "character.gate7.journey-west.bai-long-ma",
+      "count": 9,
+      "rate": 0.0009
+    },
+    {
+      "characterId": "character.gate7.journey-west.niu-mowang",
+      "count": 585,
+      "rate": 0.0585
+    },
+    {
+      "characterId": "character.gate7.journey-west.hong-haier",
+      "count": 667,
+      "rate": 0.0667
+    },
+    {
+      "characterId": "character.gate7.journey-west.erlang-shen",
+      "count": 112,
+      "rate": 0.0112
+    },
+    {
+      "characterId": "character.gate7.journey-west.nezha",
+      "count": 243,
+      "rate": 0.0243
+    },
+    {
+      "characterId": "character.gate7.journey-west.taishang-laojun",
+      "count": 474,
+      "rate": 0.0474
+    },
+    {
+      "characterId": "character.gate7.journey-west.zhenyuanzi",
+      "count": 781,
+      "rate": 0.0781
+    },
+    {
+      "characterId": "character.gate7.journey-west.puti-zushi",
+      "count": 0,
+      "rate": 0
+    },
+    {
+      "characterId": "character.gate7.journey-west.rulai",
+      "count": 0,
+      "rate": 0
+    },
+    {
+      "characterId": "character.gate7.journey-west.huangmei",
+      "count": 47,
+      "rate": 0.0047
+    },
+    {
+      "characterId": "character.gate7.journey-west.wuchao",
+      "count": 0,
+      "rate": 0
+    },
+    {
+      "characterId": "character.gate7.journey-west.maori-xingguan",
+      "count": 7,
+      "rate": 0.0007
+    },
+    {
+      "characterId": "character.gate7.journey-west.six-eared-macaque",
+      "count": 1206,
+      "rate": 0.1206
+    },
+    {
+      "characterId": "character.gate7.journey-west.guanyin",
+      "count": 0,
+      "rate": 0
+    },
+    {
+      "characterId": "character.gate7.journey-west.tieshan",
+      "count": 1803,
+      "rate": 0.1803
+    },
+    {
+      "characterId": "character.gate7.journey-west.daughter-kingdom-queen",
+      "count": 77,
+      "rate": 0.0077
+    },
+    {
+      "characterId": "character.gate7.journey-west.white-bone-spirit",
+      "count": 479,
+      "rate": 0.0479
+    },
+    {
+      "characterId": "character.gate7.journey-west.scorpion-spirit",
+      "count": 57,
+      "rate": 0.0057
+    },
+    {
+      "characterId": "character.gate7.journey-west.jade-rabbit",
+      "count": 642,
+      "rate": 0.0642
+    },
+    {
+      "characterId": "character.gate7.journey-west.pilanpo",
+      "count": 0,
+      "rate": 0
+    }
+  ],
+  "optionSelectionCounts": {
+    "question.gate7.journey-west.q01": {
+      "question.gate7.journey-west.q01.o4": 2600,
+      "question.gate7.journey-west.q01.o2": 2601,
+      "question.gate7.journey-west.q01.o1": 1877,
+      "question.gate7.journey-west.q01.o3": 2922
+    },
+    "question.gate7.journey-west.q02": {
+      "question.gate7.journey-west.q02.o1": 5017,
+      "question.gate7.journey-west.q02.o2": 4983
+    },
+    "question.gate7.journey-west.q03": {
+      "question.gate7.journey-west.q03:typed-v1": 10000
+    },
+    "question.gate7.journey-west.q04": {
+      "question.gate7.journey-west.q04.o1": 2068,
+      "question.gate7.journey-west.q04.o3": 2748,
+      "question.gate7.journey-west.q04.o4": 2472,
+      "question.gate7.journey-west.q04.o2": 2712
+    },
+    "question.gate7.journey-west.q05": {
+      "question.gate7.journey-west.q05:typed-v1": 10000
+    },
+    "question.gate7.journey-west.q06": {
+      "question.gate7.journey-west.q06.o1": 2920,
+      "question.gate7.journey-west.q06.o3": 3108,
+      "question.gate7.journey-west.q06.o2": 1634,
+      "question.gate7.journey-west.q06.o4": 2338
+    },
+    "question.gate7.journey-west.q07": {
+      "question.gate7.journey-west.q07.o2": 5005,
+      "question.gate7.journey-west.q07.o1": 4995
+    },
+    "question.gate7.journey-west.q08": {
+      "question.gate7.journey-west.q08.o3": 2049,
+      "question.gate7.journey-west.q08.o4": 2609,
+      "question.gate7.journey-west.q08.o1": 2952,
+      "question.gate7.journey-west.q08.o2": 2390
+    },
+    "question.gate7.journey-west.q09": {
+      "question.gate7.journey-west.q09:typed-v1": 10000
+    },
+    "question.gate7.journey-west.q10": {
+      "question.gate7.journey-west.q10.o1": 1821,
+      "question.gate7.journey-west.q10.o2": 2643,
+      "question.gate7.journey-west.q10.o4": 2866,
+      "question.gate7.journey-west.q10.o3": 2670
+    },
+    "question.gate7.journey-west.q11": {
+      "question.gate7.journey-west.q11:typed-v1": 10000
+    },
+    "question.gate7.journey-west.q12": {
+      "question.gate7.journey-west.q12:typed-v1": 10000
+    },
+    "question.gate7.journey-west.q13": {
+      "question.gate7.journey-west.q13.o1": 1539,
+      "question.gate7.journey-west.q13.o3": 2520,
+      "question.gate7.journey-west.q13.o2": 2766,
+      "question.gate7.journey-west.q13.o4": 3175
+    },
+    "question.gate7.journey-west.q14": {
+      "question.gate7.journey-west.q14.o2": 4991,
+      "question.gate7.journey-west.q14.o1": 5009
+    },
+    "question.gate7.journey-west.q15": {
+      "question.gate7.journey-west.q15.o3": 2553,
+      "question.gate7.journey-west.q15.o4": 1680,
+      "question.gate7.journey-west.q15.o1": 2293,
+      "question.gate7.journey-west.q15.o2": 3474
+    },
+    "question.gate7.journey-west.q16": {
+      "question.gate7.journey-west.q16.o3": 3075,
+      "question.gate7.journey-west.q16.o2": 1693,
+      "question.gate7.journey-west.q16.o1": 2288,
+      "question.gate7.journey-west.q16.o4": 2944
+    }
+  },
+  "unreachableCharacters": [
+    "character.gate7.journey-west.sun-wukong",
+    "character.gate7.journey-west.puti-zushi",
+    "character.gate7.journey-west.rulai",
+    "character.gate7.journey-west.wuchao",
+    "character.gate7.journey-west.guanyin",
+    "character.gate7.journey-west.pilanpo"
+  ],
+  "characterPairDistances": [
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.daughter-kingdom-queen",
+      "distance": 25.315304241129727,
+      "similarity": 74.68469575887028
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.erlang-shen",
+      "distance": 17.43309105567508,
+      "similarity": 82.56690894432492
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.guanyin",
+      "distance": 17.906842877348904,
+      "similarity": 82.09315712265109
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.hong-haier",
+      "distance": 40.06277824706322,
+      "similarity": 59.93722175293678
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.huangmei",
+      "distance": 36.530958337149706,
+      "similarity": 63.469041662850294
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.jade-rabbit",
+      "distance": 34.865117513267805,
+      "similarity": 65.1348824867322
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.maori-xingguan",
+      "distance": 11.179754002808773,
+      "similarity": 88.82024599719122
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.nezha",
+      "distance": 24.80720419379547,
+      "similarity": 75.19279580620453
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.niu-mowang",
+      "distance": 34.607026572787305,
+      "similarity": 65.3929734272127
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.pilanpo",
+      "distance": 8.87245873574328,
+      "similarity": 91.12754126425672
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.puti-zushi",
+      "distance": 17.12081396261165,
+      "similarity": 82.87918603738835
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.rulai",
+      "distance": 17.30562671957318,
+      "similarity": 82.69437328042682
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.scorpion-spirit",
+      "distance": 41.19958875446596,
+      "similarity": 58.80041124553404
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.sha-wujing",
+      "distance": 9.261367380910452,
+      "similarity": 90.73863261908954
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.six-eared-macaque",
+      "distance": 33.67990861836601,
+      "similarity": 66.320091381634
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.sun-wukong",
+      "distance": 31.2514104485195,
+      "similarity": 68.7485895514805
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.taishang-laojun",
+      "distance": 17.81503707129256,
+      "similarity": 82.18496292870744
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.tang-sanzang",
+      "distance": 15.736642634227286,
+      "similarity": 84.26335736577272
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.tieshan",
+      "distance": 22.53992091677559,
+      "similarity": 77.46007908322441
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.white-bone-spirit",
+      "distance": 33.867130565654534,
+      "similarity": 66.13286943434547
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 12.74660670660043,
+      "similarity": 87.25339329339957
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 16.192483026090173,
+      "similarity": 83.80751697390983
+    },
+    {
+      "characterA": "character.gate7.journey-west.bai-long-ma",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 31.403140053825418,
+      "similarity": 68.59685994617459
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.erlang-shen",
+      "distance": 22.706596390711113,
+      "similarity": 77.29340360928889
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.guanyin",
+      "distance": 21.145575688049718,
+      "similarity": 78.85442431195028
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.hong-haier",
+      "distance": 26.23732798729062,
+      "similarity": 73.76267201270937
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.huangmei",
+      "distance": 22.641597147670034,
+      "similarity": 77.35840285232996
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.jade-rabbit",
+      "distance": 23.33232478585586,
+      "similarity": 76.66767521414414
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.maori-xingguan",
+      "distance": 17.427078262536117,
+      "similarity": 82.57292173746389
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.nezha",
+      "distance": 17.113543246371126,
+      "similarity": 82.88645675362888
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.niu-mowang",
+      "distance": 20.00993203168526,
+      "similarity": 79.99006796831475
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.pilanpo",
+      "distance": 25.98950073532802,
+      "similarity": 74.01049926467198
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.puti-zushi",
+      "distance": 29.03506387969237,
+      "similarity": 70.96493612030763
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.rulai",
+      "distance": 25.551386702983745,
+      "similarity": 74.44861329701625
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.scorpion-spirit",
+      "distance": 28.02603281386509,
+      "similarity": 71.97396718613491
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.sha-wujing",
+      "distance": 26.10392398015233,
+      "similarity": 73.89607601984767
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.six-eared-macaque",
+      "distance": 24.063507677533728,
+      "similarity": 75.93649232246628
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.sun-wukong",
+      "distance": 19.65854814791374,
+      "similarity": 80.34145185208627
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.taishang-laojun",
+      "distance": 27.937781777639785,
+      "similarity": 72.06221822236022
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.tang-sanzang",
+      "distance": 21.172817705893255,
+      "similarity": 78.82718229410675
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.tieshan",
+      "distance": 12.397527574332385,
+      "similarity": 87.60247242566761
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.white-bone-spirit",
+      "distance": 27.44832381675327,
+      "similarity": 72.55167618324673
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 28.009122032483763,
+      "similarity": 71.99087796751624
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 21.02473070719441,
+      "similarity": 78.97526929280559
+    },
+    {
+      "characterA": "character.gate7.journey-west.daughter-kingdom-queen",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 16.492422502470642,
+      "similarity": 83.50757749752935
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.guanyin",
+      "distance": 22.63146937592734,
+      "similarity": 77.36853062407266
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.hong-haier",
+      "distance": 29.610794089952307,
+      "similarity": 70.38920591004769
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.huangmei",
+      "distance": 26.384046390387713,
+      "similarity": 73.61595360961229
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.jade-rabbit",
+      "distance": 27.690034150689943,
+      "similarity": 72.30996584931006
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.maori-xingguan",
+      "distance": 14.805581385905535,
+      "similarity": 85.19441861409446
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.nezha",
+      "distance": 13.98658121731224,
+      "similarity": 86.01341878268776
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.niu-mowang",
+      "distance": 26.35639179869445,
+      "similarity": 73.64360820130555
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.pilanpo",
+      "distance": 20.507853432325547,
+      "similarity": 79.49214656767445
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.puti-zushi",
+      "distance": 14.358631748075993,
+      "similarity": 85.641368251924
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.rulai",
+      "distance": 18.64375283173039,
+      "similarity": 81.35624716826962
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.scorpion-spirit",
+      "distance": 31.81181017131131,
+      "similarity": 68.18818982868869
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.sha-wujing",
+      "distance": 23.427114511248373,
+      "similarity": 76.57288548875162
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.six-eared-macaque",
+      "distance": 24.84458240963551,
+      "similarity": 75.1554175903645
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.sun-wukong",
+      "distance": 21.075555492117164,
+      "similarity": 78.92444450788284
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.taishang-laojun",
+      "distance": 13.208935707798378,
+      "similarity": 86.79106429220163
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.tang-sanzang",
+      "distance": 22.455973422634756,
+      "similarity": 77.54402657736524
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.tieshan",
+      "distance": 17.69155918441181,
+      "similarity": 82.3084408155882
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.white-bone-spirit",
+      "distance": 26.24165494301896,
+      "similarity": 73.75834505698104
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 19.38294843299986,
+      "similarity": 80.61705156700015
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 12.908647790257726,
+      "similarity": 87.09135220974227
+    },
+    {
+      "characterA": "character.gate7.journey-west.erlang-shen",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 31.32517159643106,
+      "similarity": 68.67482840356894
+    },
+    {
+      "characterA": "character.gate7.journey-west.guanyin",
+      "characterB": "character.gate7.journey-west.hong-haier",
+      "distance": 41.64976658720381,
+      "similarity": 58.35023341279619
+    },
+    {
+      "characterA": "character.gate7.journey-west.guanyin",
+      "characterB": "character.gate7.journey-west.huangmei",
+      "distance": 38.8262842587979,
+      "similarity": 61.1737157412021
+    },
+    {
+      "characterA": "character.gate7.journey-west.guanyin",
+      "characterB": "character.gate7.journey-west.jade-rabbit",
+      "distance": 37.350751031540014,
+      "similarity": 62.649248968459986
+    },
+    {
+      "characterA": "character.gate7.journey-west.guanyin",
+      "characterB": "character.gate7.journey-west.maori-xingguan",
+      "distance": 13.167048987502904,
+      "similarity": 86.83295101249709
+    },
+    {
+      "characterA": "character.gate7.journey-west.guanyin",
+      "characterB": "character.gate7.journey-west.nezha",
+      "distance": 27.622691766674027,
+      "similarity": 72.37730823332598
+    },
+    {
+      "characterA": "character.gate7.journey-west.guanyin",
+      "characterB": "character.gate7.journey-west.niu-mowang",
+      "distance": 37.31109625741558,
+      "similarity": 62.68890374258442
+    },
+    {
+      "characterA": "character.gate7.journey-west.guanyin",
+      "characterB": "character.gate7.journey-west.pilanpo",
+      "distance": 13.974243306259297,
+      "similarity": 86.0257566937407
+    },
+    {
+      "characterA": "character.gate7.journey-west.guanyin",
+      "characterB": "character.gate7.journey-west.puti-zushi",
+      "distance": 22.13919837761732,
+      "similarity": 77.86080162238268
+    },
+    {
+      "characterA": "character.gate7.journey-west.guanyin",
+      "characterB": "character.gate7.journey-west.rulai",
+      "distance": 14.717425728956005,
+      "similarity": 85.282574271044
+    },
+    {
+      "characterA": "character.gate7.journey-west.guanyin",
+      "characterB": "character.gate7.journey-west.scorpion-spirit",
+      "distance": 45.12389543096461,
+      "similarity": 54.87610456903539
+    },
+    {
+      "characterA": "character.gate7.journey-west.guanyin",
+      "characterB": "character.gate7.journey-west.sha-wujing",
+      "distance": 19.072603182044602,
+      "similarity": 80.9273968179554
+    },
+    {
+      "characterA": "character.gate7.journey-west.guanyin",
+      "characterB": "character.gate7.journey-west.six-eared-macaque",
+      "distance": 37.892228236126336,
+      "similarity": 62.107771763873664
+    },
+    {
+      "characterA": "character.gate7.journey-west.guanyin",
+      "characterB": "character.gate7.journey-west.sun-wukong",
+      "distance": 28.235055172805197,
+      "similarity": 71.7649448271948
+    },
+    {
+      "characterA": "character.gate7.journey-west.guanyin",
+      "characterB": "character.gate7.journey-west.taishang-laojun",
+      "distance": 25.26255146556298,
+      "similarity": 74.73744853443702
+    },
+    {
+      "characterA": "character.gate7.journey-west.guanyin",
+      "characterB": "character.gate7.journey-west.tang-sanzang",
+      "distance": 17.170859848813574,
+      "similarity": 82.82914015118642
+    },
+    {
+      "characterA": "character.gate7.journey-west.guanyin",
+      "characterB": "character.gate7.journey-west.tieshan",
+      "distance": 25.418333994516015,
+      "similarity": 74.58166600548398
+    },
+    {
+      "characterA": "character.gate7.journey-west.guanyin",
+      "characterB": "character.gate7.journey-west.white-bone-spirit",
+      "distance": 39.437253241464994,
+      "similarity": 60.562746758535006
+    },
+    {
+      "characterA": "character.gate7.journey-west.guanyin",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 17.6079329084945,
+      "similarity": 82.3920670915055
+    },
+    {
+      "characterA": "character.gate7.journey-west.guanyin",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 19.766209974817098,
+      "similarity": 80.2337900251829
+    },
+    {
+      "characterA": "character.gate7.journey-west.guanyin",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 30.732967377765437,
+      "similarity": 69.26703262223457
+    },
+    {
+      "characterA": "character.gate7.journey-west.hong-haier",
+      "characterB": "character.gate7.journey-west.huangmei",
+      "distance": 13.778345138652366,
+      "similarity": 86.22165486134763
+    },
+    {
+      "characterA": "character.gate7.journey-west.hong-haier",
+      "characterB": "character.gate7.journey-west.jade-rabbit",
+      "distance": 10.631172750977916,
+      "similarity": 89.36882724902209
+    },
+    {
+      "characterA": "character.gate7.journey-west.hong-haier",
+      "characterB": "character.gate7.journey-west.maori-xingguan",
+      "distance": 34.57407717101172,
+      "similarity": 65.42592282898828
+    },
+    {
+      "characterA": "character.gate7.journey-west.hong-haier",
+      "characterB": "character.gate7.journey-west.nezha",
+      "distance": 20.201063571810135,
+      "similarity": 79.79893642818986
+    },
+    {
+      "characterA": "character.gate7.journey-west.hong-haier",
+      "characterB": "character.gate7.journey-west.niu-mowang",
+      "distance": 13.89385840254764,
+      "similarity": 86.10614159745236
+    },
+    {
+      "characterA": "character.gate7.journey-west.hong-haier",
+      "characterB": "character.gate7.journey-west.pilanpo",
+      "distance": 43.30575765747794,
+      "similarity": 56.69424234252206
+    },
+    {
+      "characterA": "character.gate7.journey-west.hong-haier",
+      "characterB": "character.gate7.journey-west.puti-zushi",
+      "distance": 39.15159206944274,
+      "similarity": 60.84840793055726
+    },
+    {
+      "characterA": "character.gate7.journey-west.hong-haier",
+      "characterB": "character.gate7.journey-west.rulai",
+      "distance": 43.20455054473921,
+      "similarity": 56.79544945526079
+    },
+    {
+      "characterA": "character.gate7.journey-west.hong-haier",
+      "characterB": "character.gate7.journey-west.scorpion-spirit",
+      "distance": 9.998471498904744,
+      "similarity": 90.00152850109525
+    },
+    {
+      "characterA": "character.gate7.journey-west.hong-haier",
+      "characterB": "character.gate7.journey-west.sha-wujing",
+      "distance": 44.72599744177396,
+      "similarity": 55.27400255822604
+    },
+    {
+      "characterA": "character.gate7.journey-west.hong-haier",
+      "characterB": "character.gate7.journey-west.six-eared-macaque",
+      "distance": 10.724823264797203,
+      "similarity": 89.27517673520279
+    },
+    {
+      "characterA": "character.gate7.journey-west.hong-haier",
+      "characterB": "character.gate7.journey-west.sun-wukong",
+      "distance": 17.545698287166555,
+      "similarity": 82.45430171283344
+    },
+    {
+      "characterA": "character.gate7.journey-west.hong-haier",
+      "characterB": "character.gate7.journey-west.taishang-laojun",
+      "distance": 37.44130778143679,
+      "similarity": 62.55869221856321
+    },
+    {
+      "characterA": "character.gate7.journey-west.hong-haier",
+      "characterB": "character.gate7.journey-west.tang-sanzang",
+      "distance": 42.35599801309832,
+      "similarity": 57.64400198690168
+    },
+    {
+      "characterA": "character.gate7.journey-west.hong-haier",
+      "characterB": "character.gate7.journey-west.tieshan",
+      "distance": 25.90223473355416,
+      "similarity": 74.09776526644583
+    },
+    {
+      "characterA": "character.gate7.journey-west.hong-haier",
+      "characterB": "character.gate7.journey-west.white-bone-spirit",
+      "distance": 16.4871261143632,
+      "similarity": 83.5128738856368
+    },
+    {
+      "characterA": "character.gate7.journey-west.hong-haier",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 40.95828104335191,
+      "similarity": 59.04171895664809
+    },
+    {
+      "characterA": "character.gate7.journey-west.hong-haier",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 35.81588045234152,
+      "similarity": 64.18411954765848
+    },
+    {
+      "characterA": "character.gate7.journey-west.hong-haier",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 24.270581685884228,
+      "similarity": 75.72941831411578
+    },
+    {
+      "characterA": "character.gate7.journey-west.huangmei",
+      "characterB": "character.gate7.journey-west.jade-rabbit",
+      "distance": 14.21174863015236,
+      "similarity": 85.78825136984764
+    },
+    {
+      "characterA": "character.gate7.journey-west.huangmei",
+      "characterB": "character.gate7.journey-west.maori-xingguan",
+      "distance": 30.083363070382504,
+      "similarity": 69.9166369296175
+    },
+    {
+      "characterA": "character.gate7.journey-west.huangmei",
+      "characterB": "character.gate7.journey-west.nezha",
+      "distance": 18.499970494488448,
+      "similarity": 81.50002950551155
+    },
+    {
+      "characterA": "character.gate7.journey-west.huangmei",
+      "characterB": "character.gate7.journey-west.niu-mowang",
+      "distance": 12.91524267870262,
+      "similarity": 87.08475732129737
+    },
+    {
+      "characterA": "character.gate7.journey-west.huangmei",
+      "characterB": "character.gate7.journey-west.pilanpo",
+      "distance": 39.26541640889845,
+      "similarity": 60.73458359110155
+    },
+    {
+      "characterA": "character.gate7.journey-west.huangmei",
+      "characterB": "character.gate7.journey-west.puti-zushi",
+      "distance": 35.10346528633847,
+      "similarity": 64.89653471366154
+    },
+    {
+      "characterA": "character.gate7.journey-west.huangmei",
+      "characterB": "character.gate7.journey-west.rulai",
+      "distance": 38.03738680245825,
+      "similarity": 61.96261319754175
+    },
+    {
+      "characterA": "character.gate7.journey-west.huangmei",
+      "characterB": "character.gate7.journey-west.scorpion-spirit",
+      "distance": 11.423372959929978,
+      "similarity": 88.57662704007002
+    },
+    {
+      "characterA": "character.gate7.journey-west.huangmei",
+      "characterB": "character.gate7.journey-west.sha-wujing",
+      "distance": 39.481740846396434,
+      "similarity": 60.518259153603566
+    },
+    {
+      "characterA": "character.gate7.journey-west.huangmei",
+      "characterB": "character.gate7.journey-west.six-eared-macaque",
+      "distance": 11.346468969622336,
+      "similarity": 88.65353103037766
+    },
+    {
+      "characterA": "character.gate7.journey-west.huangmei",
+      "characterB": "character.gate7.journey-west.sun-wukong",
+      "distance": 22.700826216616665,
+      "similarity": 77.29917378338334
+    },
+    {
+      "characterA": "character.gate7.journey-west.huangmei",
+      "characterB": "character.gate7.journey-west.taishang-laojun",
+      "distance": 30.848410885302854,
+      "similarity": 69.15158911469715
+    },
+    {
+      "characterA": "character.gate7.journey-west.huangmei",
+      "characterB": "character.gate7.journey-west.tang-sanzang",
+      "distance": 37.3127347519917,
+      "similarity": 62.6872652480083
+    },
+    {
+      "characterA": "character.gate7.journey-west.huangmei",
+      "characterB": "character.gate7.journey-west.tieshan",
+      "distance": 21.917072765372204,
+      "similarity": 78.08292723462779
+    },
+    {
+      "characterA": "character.gate7.journey-west.huangmei",
+      "characterB": "character.gate7.journey-west.white-bone-spirit",
+      "distance": 13.112546077281138,
+      "similarity": 86.88745392271886
+    },
+    {
+      "characterA": "character.gate7.journey-west.huangmei",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 38.02309112257029,
+      "similarity": 61.97690887742971
+    },
+    {
+      "characterA": "character.gate7.journey-west.huangmei",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 29.882009601373763,
+      "similarity": 70.11799039862623
+    },
+    {
+      "characterA": "character.gate7.journey-west.huangmei",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 23.316223712462676,
+      "similarity": 76.68377628753733
+    },
+    {
+      "characterA": "character.gate7.journey-west.jade-rabbit",
+      "characterB": "character.gate7.journey-west.maori-xingguan",
+      "distance": 29.69944054286127,
+      "similarity": 70.30055945713873
+    },
+    {
+      "characterA": "character.gate7.journey-west.jade-rabbit",
+      "characterB": "character.gate7.journey-west.nezha",
+      "distance": 20.508705149266817,
+      "similarity": 79.49129485073318
+    },
+    {
+      "characterA": "character.gate7.journey-west.jade-rabbit",
+      "characterB": "character.gate7.journey-west.niu-mowang",
+      "distance": 16.419447410772058,
+      "similarity": 83.58055258922795
+    },
+    {
+      "characterA": "character.gate7.journey-west.jade-rabbit",
+      "characterB": "character.gate7.journey-west.pilanpo",
+      "distance": 37.54996671103717,
+      "similarity": 62.45003328896283
+    },
+    {
+      "characterA": "character.gate7.journey-west.jade-rabbit",
+      "characterB": "character.gate7.journey-west.puti-zushi",
+      "distance": 34.7134244070091,
+      "similarity": 65.2865755929909
+    },
+    {
+      "characterA": "character.gate7.journey-west.jade-rabbit",
+      "characterB": "character.gate7.journey-west.rulai",
+      "distance": 39.73663297261105,
+      "similarity": 60.26336702738895
+    },
+    {
+      "characterA": "character.gate7.journey-west.jade-rabbit",
+      "characterB": "character.gate7.journey-west.scorpion-spirit",
+      "distance": 14.20175891683413,
+      "similarity": 85.79824108316586
+    },
+    {
+      "characterA": "character.gate7.journey-west.jade-rabbit",
+      "characterB": "character.gate7.journey-west.sha-wujing",
+      "distance": 39.40202597145255,
+      "similarity": 60.59797402854745
+    },
+    {
+      "characterA": "character.gate7.journey-west.jade-rabbit",
+      "characterB": "character.gate7.journey-west.six-eared-macaque",
+      "distance": 7.761173098202487,
+      "similarity": 92.23882690179751
+    },
+    {
+      "characterA": "character.gate7.journey-west.jade-rabbit",
+      "characterB": "character.gate7.journey-west.sun-wukong",
+      "distance": 19.194021995125066,
+      "similarity": 80.80597800487493
+    },
+    {
+      "characterA": "character.gate7.journey-west.jade-rabbit",
+      "characterB": "character.gate7.journey-west.taishang-laojun",
+      "distance": 33.315876069124684,
+      "similarity": 66.68412393087532
+    },
+    {
+      "characterA": "character.gate7.journey-west.jade-rabbit",
+      "characterB": "character.gate7.journey-west.tang-sanzang",
+      "distance": 38.21834535138039,
+      "similarity": 61.78165464861961
+    },
+    {
+      "characterA": "character.gate7.journey-west.jade-rabbit",
+      "characterB": "character.gate7.journey-west.tieshan",
+      "distance": 24.525007289147766,
+      "similarity": 75.47499271085223
+    },
+    {
+      "characterA": "character.gate7.journey-west.jade-rabbit",
+      "characterB": "character.gate7.journey-west.white-bone-spirit",
+      "distance": 10.804737760751188,
+      "similarity": 89.19526223924882
+    },
+    {
+      "characterA": "character.gate7.journey-west.jade-rabbit",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 34.81190881915538,
+      "similarity": 65.18809118084462
+    },
+    {
+      "characterA": "character.gate7.journey-west.jade-rabbit",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 32.578960178130444,
+      "similarity": 67.42103982186956
+    },
+    {
+      "characterA": "character.gate7.journey-west.jade-rabbit",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 17.86301587763224,
+      "similarity": 82.13698412236776
+    },
+    {
+      "characterA": "character.gate7.journey-west.maori-xingguan",
+      "characterB": "character.gate7.journey-west.nezha",
+      "distance": 20.139253204889574,
+      "similarity": 79.86074679511043
+    },
+    {
+      "characterA": "character.gate7.journey-west.maori-xingguan",
+      "characterB": "character.gate7.journey-west.niu-mowang",
+      "distance": 29.164418711458875,
+      "similarity": 70.83558128854112
+    },
+    {
+      "characterA": "character.gate7.journey-west.maori-xingguan",
+      "characterB": "character.gate7.journey-west.pilanpo",
+      "distance": 11.422608394440873,
+      "similarity": 88.57739160555913
+    },
+    {
+      "characterA": "character.gate7.journey-west.maori-xingguan",
+      "characterB": "character.gate7.journey-west.puti-zushi",
+      "distance": 15.809869229867214,
+      "similarity": 84.19013077013278
+    },
+    {
+      "characterA": "character.gate7.journey-west.maori-xingguan",
+      "characterB": "character.gate7.journey-west.rulai",
+      "distance": 13.542751328187263,
+      "similarity": 86.45724867181274
+    },
+    {
+      "characterA": "character.gate7.journey-west.maori-xingguan",
+      "characterB": "character.gate7.journey-west.scorpion-spirit",
+      "distance": 36.25997829840598,
+      "similarity": 63.74002170159402
+    },
+    {
+      "characterA": "character.gate7.journey-west.maori-xingguan",
+      "characterB": "character.gate7.journey-west.sha-wujing",
+      "distance": 13.529847322085786,
+      "similarity": 86.47015267791421
+    },
+    {
+      "characterA": "character.gate7.journey-west.maori-xingguan",
+      "characterB": "character.gate7.journey-west.six-eared-macaque",
+      "distance": 29.26188035518902,
+      "similarity": 70.73811964481098
+    },
+    {
+      "characterA": "character.gate7.journey-west.maori-xingguan",
+      "characterB": "character.gate7.journey-west.sun-wukong",
+      "distance": 25.496553410370197,
+      "similarity": 74.5034465896298
+    },
+    {
+      "characterA": "character.gate7.journey-west.maori-xingguan",
+      "characterB": "character.gate7.journey-west.taishang-laojun",
+      "distance": 16.124380086929634,
+      "similarity": 83.87561991307037
+    },
+    {
+      "characterA": "character.gate7.journey-west.maori-xingguan",
+      "characterB": "character.gate7.journey-west.tang-sanzang",
+      "distance": 14.860339643599808,
+      "similarity": 85.13966035640019
+    },
+    {
+      "characterA": "character.gate7.journey-west.maori-xingguan",
+      "characterB": "character.gate7.journey-west.tieshan",
+      "distance": 17.690324990041166,
+      "similarity": 82.30967500995884
+    },
+    {
+      "characterA": "character.gate7.journey-west.maori-xingguan",
+      "characterB": "character.gate7.journey-west.white-bone-spirit",
+      "distance": 29.650879792833848,
+      "similarity": 70.34912020716615
+    },
+    {
+      "characterA": "character.gate7.journey-west.maori-xingguan",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 13.4821570585706,
+      "similarity": 86.5178429414294
+    },
+    {
+      "characterA": "character.gate7.journey-west.maori-xingguan",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 10.682189396639474,
+      "similarity": 89.31781060336053
+    },
+    {
+      "characterA": "character.gate7.journey-west.maori-xingguan",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 24.867509185691205,
+      "similarity": 75.1324908143088
+    },
+    {
+      "characterA": "character.gate7.journey-west.nezha",
+      "characterB": "character.gate7.journey-west.niu-mowang",
+      "distance": 15.133611626884125,
+      "similarity": 84.86638837311588
+    },
+    {
+      "characterA": "character.gate7.journey-west.nezha",
+      "characterB": "character.gate7.journey-west.pilanpo",
+      "distance": 28.974842272498346,
+      "similarity": 71.02515772750165
+    },
+    {
+      "characterA": "character.gate7.journey-west.nezha",
+      "characterB": "character.gate7.journey-west.puti-zushi",
+      "distance": 26.1138755801699,
+      "similarity": 73.8861244198301
+    },
+    {
+      "characterA": "character.gate7.journey-west.nezha",
+      "characterB": "character.gate7.journey-west.rulai",
+      "distance": 27.726045957801997,
+      "similarity": 72.273954042198
+    },
+    {
+      "characterA": "character.gate7.journey-west.nezha",
+      "characterB": "character.gate7.journey-west.scorpion-spirit",
+      "distance": 22.134365385173496,
+      "similarity": 77.8656346148265
+    },
+    {
+      "characterA": "character.gate7.journey-west.nezha",
+      "characterB": "character.gate7.journey-west.sha-wujing",
+      "distance": 28.85470302156794,
+      "similarity": 71.14529697843206
+    },
+    {
+      "characterA": "character.gate7.journey-west.nezha",
+      "characterB": "character.gate7.journey-west.six-eared-macaque",
+      "distance": 18.00861026476286,
+      "similarity": 81.99138973523714
+    },
+    {
+      "characterA": "character.gate7.journey-west.nezha",
+      "characterB": "character.gate7.journey-west.sun-wukong",
+      "distance": 14.780933073820172,
+      "similarity": 85.21906692617983
+    },
+    {
+      "characterA": "character.gate7.journey-west.nezha",
+      "characterB": "character.gate7.journey-west.taishang-laojun",
+      "distance": 23.5038787099168,
+      "similarity": 76.4961212900832
+    },
+    {
+      "characterA": "character.gate7.journey-west.nezha",
+      "characterB": "character.gate7.journey-west.tang-sanzang",
+      "distance": 25.235138736972218,
+      "similarity": 74.76486126302778
+    },
+    {
+      "characterA": "character.gate7.journey-west.nezha",
+      "characterB": "character.gate7.journey-west.tieshan",
+      "distance": 11.951320476640694,
+      "similarity": 88.04867952335931
+    },
+    {
+      "characterA": "character.gate7.journey-west.nezha",
+      "characterB": "character.gate7.journey-west.white-bone-spirit",
+      "distance": 22.06807649071391,
+      "similarity": 77.9319235092861
+    },
+    {
+      "characterA": "character.gate7.journey-west.nezha",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 28.863554935133156,
+      "similarity": 71.13644506486685
+    },
+    {
+      "characterA": "character.gate7.journey-west.nezha",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 19.83633911146354,
+      "similarity": 80.16366088853646
+    },
+    {
+      "characterA": "character.gate7.journey-west.nezha",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 24.18884942863597,
+      "similarity": 75.81115057136404
+    },
+    {
+      "characterA": "character.gate7.journey-west.niu-mowang",
+      "characterB": "character.gate7.journey-west.pilanpo",
+      "distance": 38.304799202206986,
+      "similarity": 61.695200797793014
+    },
+    {
+      "characterA": "character.gate7.journey-west.niu-mowang",
+      "characterB": "character.gate7.journey-west.puti-zushi",
+      "distance": 36.52623630850335,
+      "similarity": 63.47376369149665
+    },
+    {
+      "characterA": "character.gate7.journey-west.niu-mowang",
+      "characterB": "character.gate7.journey-west.rulai",
+      "distance": 37.51442226303448,
+      "similarity": 62.48557773696552
+    },
+    {
+      "characterA": "character.gate7.journey-west.niu-mowang",
+      "characterB": "character.gate7.journey-west.scorpion-spirit",
+      "distance": 11.098408556594181,
+      "similarity": 88.90159144340582
+    },
+    {
+      "characterA": "character.gate7.journey-west.niu-mowang",
+      "characterB": "character.gate7.journey-west.sha-wujing",
+      "distance": 37.05201112469172,
+      "similarity": 62.94798887530828
+    },
+    {
+      "characterA": "character.gate7.journey-west.niu-mowang",
+      "characterB": "character.gate7.journey-west.six-eared-macaque",
+      "distance": 14.855049279048838,
+      "similarity": 85.14495072095116
+    },
+    {
+      "characterA": "character.gate7.journey-west.niu-mowang",
+      "characterB": "character.gate7.journey-west.sun-wukong",
+      "distance": 20.157025496235676,
+      "similarity": 79.84297450376432
+    },
+    {
+      "characterA": "character.gate7.journey-west.niu-mowang",
+      "characterB": "character.gate7.journey-west.taishang-laojun",
+      "distance": 33.12026517202877,
+      "similarity": 66.87973482797122
+    },
+    {
+      "characterA": "character.gate7.journey-west.niu-mowang",
+      "characterB": "character.gate7.journey-west.tang-sanzang",
+      "distance": 34.693605869231966,
+      "similarity": 65.30639413076804
+    },
+    {
+      "characterA": "character.gate7.journey-west.niu-mowang",
+      "characterB": "character.gate7.journey-west.tieshan",
+      "distance": 17.05193710262752,
+      "similarity": 82.94806289737248
+    },
+    {
+      "characterA": "character.gate7.journey-west.niu-mowang",
+      "characterB": "character.gate7.journey-west.white-bone-spirit",
+      "distance": 18.59731867793671,
+      "similarity": 81.40268132206329
+    },
+    {
+      "characterA": "character.gate7.journey-west.niu-mowang",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 38.3207561165614,
+      "similarity": 61.6792438834386
+    },
+    {
+      "characterA": "character.gate7.journey-west.niu-mowang",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 29.11759023572128,
+      "similarity": 70.88240976427872
+    },
+    {
+      "characterA": "character.gate7.journey-west.niu-mowang",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 21.07037490625063,
+      "similarity": 78.92962509374937
+    },
+    {
+      "characterA": "character.gate7.journey-west.pilanpo",
+      "characterB": "character.gate7.journey-west.puti-zushi",
+      "distance": 15.325578698548869,
+      "similarity": 84.67442130145113
+    },
+    {
+      "characterA": "character.gate7.journey-west.pilanpo",
+      "characterB": "character.gate7.journey-west.rulai",
+      "distance": 12.799938591555751,
+      "similarity": 87.20006140844424
+    },
+    {
+      "characterA": "character.gate7.journey-west.pilanpo",
+      "characterB": "character.gate7.journey-west.scorpion-spirit",
+      "distance": 44.87444882341442,
+      "similarity": 55.12555117658558
+    },
+    {
+      "characterA": "character.gate7.journey-west.pilanpo",
+      "characterB": "character.gate7.journey-west.sha-wujing",
+      "distance": 11.325089046952229,
+      "similarity": 88.67491095304777
+    },
+    {
+      "characterA": "character.gate7.journey-west.pilanpo",
+      "characterB": "character.gate7.journey-west.six-eared-macaque",
+      "distance": 36.83765872631811,
+      "similarity": 63.16234127368189
+    },
+    {
+      "characterA": "character.gate7.journey-west.pilanpo",
+      "characterB": "character.gate7.journey-west.sun-wukong",
+      "distance": 33.438596531422576,
+      "similarity": 66.56140346857742
+    },
+    {
+      "characterA": "character.gate7.journey-west.pilanpo",
+      "characterB": "character.gate7.journey-west.taishang-laojun",
+      "distance": 18.182000793048818,
+      "similarity": 81.81799920695119
+    },
+    {
+      "characterA": "character.gate7.journey-west.pilanpo",
+      "characterB": "character.gate7.journey-west.tang-sanzang",
+      "distance": 15.537108699011242,
+      "similarity": 84.46289130098876
+    },
+    {
+      "characterA": "character.gate7.journey-west.pilanpo",
+      "characterB": "character.gate7.journey-west.tieshan",
+      "distance": 25.431644833788575,
+      "similarity": 74.56835516621143
+    },
+    {
+      "characterA": "character.gate7.journey-west.pilanpo",
+      "characterB": "character.gate7.journey-west.white-bone-spirit",
+      "distance": 36.9302422786505,
+      "similarity": 63.0697577213495
+    },
+    {
+      "characterA": "character.gate7.journey-west.pilanpo",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 8.737311448821758,
+      "similarity": 91.26268855117824
+    },
+    {
+      "characterA": "character.gate7.journey-west.pilanpo",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 16.201245302290136,
+      "similarity": 83.79875469770987
+    },
+    {
+      "characterA": "character.gate7.journey-west.pilanpo",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 33.15722766946734,
+      "similarity": 66.84277233053265
+    },
+    {
+      "characterA": "character.gate7.journey-west.puti-zushi",
+      "characterB": "character.gate7.journey-west.rulai",
+      "distance": 14.420236871877243,
+      "similarity": 85.57976312812275
+    },
+    {
+      "characterA": "character.gate7.journey-west.puti-zushi",
+      "characterB": "character.gate7.journey-west.scorpion-spirit",
+      "distance": 41.050559942779344,
+      "similarity": 58.949440057220656
+    },
+    {
+      "characterA": "character.gate7.journey-west.puti-zushi",
+      "characterB": "character.gate7.journey-west.sha-wujing",
+      "distance": 22.022913831381487,
+      "similarity": 77.97708616861851
+    },
+    {
+      "characterA": "character.gate7.journey-west.puti-zushi",
+      "characterB": "character.gate7.journey-west.six-eared-macaque",
+      "distance": 32.593701001545774,
+      "similarity": 67.40629899845422
+    },
+    {
+      "characterA": "character.gate7.journey-west.puti-zushi",
+      "characterB": "character.gate7.journey-west.sun-wukong",
+      "distance": 30.973153609884232,
+      "similarity": 69.02684639011576
+    },
+    {
+      "characterA": "character.gate7.journey-west.puti-zushi",
+      "characterB": "character.gate7.journey-west.taishang-laojun",
+      "distance": 9.128390379307326,
+      "similarity": 90.87160962069268
+    },
+    {
+      "characterA": "character.gate7.journey-west.puti-zushi",
+      "characterB": "character.gate7.journey-west.tang-sanzang",
+      "distance": 22.74665866340252,
+      "similarity": 77.25334133659749
+    },
+    {
+      "characterA": "character.gate7.journey-west.puti-zushi",
+      "characterB": "character.gate7.journey-west.tieshan",
+      "distance": 25.615395207096068,
+      "similarity": 74.38460479290393
+    },
+    {
+      "characterA": "character.gate7.journey-west.puti-zushi",
+      "characterB": "character.gate7.journey-west.white-bone-spirit",
+      "distance": 32.3713442743888,
+      "similarity": 67.6286557256112
+    },
+    {
+      "characterA": "character.gate7.journey-west.puti-zushi",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 10.871620842265942,
+      "similarity": 89.12837915773406
+    },
+    {
+      "characterA": "character.gate7.journey-west.puti-zushi",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 13.426494045657584,
+      "similarity": 86.57350595434241
+    },
+    {
+      "characterA": "character.gate7.journey-west.puti-zushi",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 36.37258673097342,
+      "similarity": 63.62741326902658
+    },
+    {
+      "characterA": "character.gate7.journey-west.rulai",
+      "characterB": "character.gate7.journey-west.scorpion-spirit",
+      "distance": 44.6776909639363,
+      "similarity": 55.3223090360637
+    },
+    {
+      "characterA": "character.gate7.journey-west.rulai",
+      "characterB": "character.gate7.journey-west.sha-wujing",
+      "distance": 17.780810027672377,
+      "similarity": 82.21918997232763
+    },
+    {
+      "characterA": "character.gate7.journey-west.rulai",
+      "characterB": "character.gate7.journey-west.six-eared-macaque",
+      "distance": 37.94980596690534,
+      "similarity": 62.05019403309466
+    },
+    {
+      "characterA": "character.gate7.journey-west.rulai",
+      "characterB": "character.gate7.journey-west.sun-wukong",
+      "distance": 32.50307341866902,
+      "similarity": 67.49692658133098
+    },
+    {
+      "characterA": "character.gate7.journey-west.rulai",
+      "characterB": "character.gate7.journey-west.taishang-laojun",
+      "distance": 16.124380086929634,
+      "similarity": 83.87561991307037
+    },
+    {
+      "characterA": "character.gate7.journey-west.rulai",
+      "characterB": "character.gate7.journey-west.tang-sanzang",
+      "distance": 16.579832016468778,
+      "similarity": 83.42016798353123
+    },
+    {
+      "characterA": "character.gate7.journey-west.rulai",
+      "characterB": "character.gate7.journey-west.tieshan",
+      "distance": 24.132548822363443,
+      "similarity": 75.86745117763655
+    },
+    {
+      "characterA": "character.gate7.journey-west.rulai",
+      "characterB": "character.gate7.journey-west.white-bone-spirit",
+      "distance": 38.76088380748196,
+      "similarity": 61.23911619251804
+    },
+    {
+      "characterA": "character.gate7.journey-west.rulai",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 15.882345805860771,
+      "similarity": 84.11765419413923
+    },
+    {
+      "characterA": "character.gate7.journey-west.rulai",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 11.501091651243618,
+      "similarity": 88.49890834875639
+    },
+    {
+      "characterA": "character.gate7.journey-west.rulai",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 36.641303918370966,
+      "similarity": 63.358696081629034
+    },
+    {
+      "characterA": "character.gate7.journey-west.scorpion-spirit",
+      "characterB": "character.gate7.journey-west.sha-wujing",
+      "distance": 44.66478737709436,
+      "similarity": 55.33521262290564
+    },
+    {
+      "characterA": "character.gate7.journey-west.scorpion-spirit",
+      "characterB": "character.gate7.journey-west.six-eared-macaque",
+      "distance": 11.44971920481003,
+      "similarity": 88.55028079518996
+    },
+    {
+      "characterA": "character.gate7.journey-west.scorpion-spirit",
+      "characterB": "character.gate7.journey-west.sun-wukong",
+      "distance": 24.89865922978681,
+      "similarity": 75.1013407702132
+    },
+    {
+      "characterA": "character.gate7.journey-west.scorpion-spirit",
+      "characterB": "character.gate7.journey-west.taishang-laojun",
+      "distance": 37.55130406099398,
+      "similarity": 62.44869593900602
+    },
+    {
+      "characterA": "character.gate7.journey-west.scorpion-spirit",
+      "characterB": "character.gate7.journey-west.tang-sanzang",
+      "distance": 42.791869610984435,
+      "similarity": 57.208130389015565
+    },
+    {
+      "characterA": "character.gate7.journey-west.scorpion-spirit",
+      "characterB": "character.gate7.journey-west.tieshan",
+      "distance": 25.358477906742053,
+      "similarity": 74.64152209325795
+    },
+    {
+      "characterA": "character.gate7.journey-west.scorpion-spirit",
+      "characterB": "character.gate7.journey-west.white-bone-spirit",
+      "distance": 15.292918702635374,
+      "similarity": 84.70708129736462
+    },
+    {
+      "characterA": "character.gate7.journey-west.scorpion-spirit",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 43.353679021694994,
+      "similarity": 56.646320978305006
+    },
+    {
+      "characterA": "character.gate7.journey-west.scorpion-spirit",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 36.10277662935837,
+      "similarity": 63.89722337064163
+    },
+    {
+      "characterA": "character.gate7.journey-west.scorpion-spirit",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 25.786662542203906,
+      "similarity": 74.21333745779609
+    },
+    {
+      "characterA": "character.gate7.journey-west.sha-wujing",
+      "characterB": "character.gate7.journey-west.six-eared-macaque",
+      "distance": 38.39026213864963,
+      "similarity": 61.60973786135037
+    },
+    {
+      "characterA": "character.gate7.journey-west.sha-wujing",
+      "characterB": "character.gate7.journey-west.sun-wukong",
+      "distance": 36.5694290918631,
+      "similarity": 63.4305709081369
+    },
+    {
+      "characterA": "character.gate7.journey-west.sha-wujing",
+      "characterB": "character.gate7.journey-west.taishang-laojun",
+      "distance": 21.043415300538,
+      "similarity": 78.956584699462
+    },
+    {
+      "characterA": "character.gate7.journey-west.sha-wujing",
+      "characterB": "character.gate7.journey-west.tang-sanzang",
+      "distance": 12.955752713921312,
+      "similarity": 87.04424728607869
+    },
+    {
+      "characterA": "character.gate7.journey-west.sha-wujing",
+      "characterB": "character.gate7.journey-west.tieshan",
+      "distance": 23.96658882512619,
+      "similarity": 76.0334111748738
+    },
+    {
+      "characterA": "character.gate7.journey-west.sha-wujing",
+      "characterB": "character.gate7.journey-west.white-bone-spirit",
+      "distance": 38.111248325242464,
+      "similarity": 61.888751674757536
+    },
+    {
+      "characterA": "character.gate7.journey-west.sha-wujing",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 18.012247167828182,
+      "similarity": 81.98775283217182
+    },
+    {
+      "characterA": "character.gate7.journey-west.sha-wujing",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 17.282522660759064,
+      "similarity": 82.71747733924093
+    },
+    {
+      "characterA": "character.gate7.journey-west.sha-wujing",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 32.61231851275362,
+      "similarity": 67.38768148724638
+    },
+    {
+      "characterA": "character.gate7.journey-west.six-eared-macaque",
+      "characterB": "character.gate7.journey-west.sun-wukong",
+      "distance": 19.943369606623037,
+      "similarity": 80.05663039337696
+    },
+    {
+      "characterA": "character.gate7.journey-west.six-eared-macaque",
+      "characterB": "character.gate7.journey-west.taishang-laojun",
+      "distance": 30.075596165598395,
+      "similarity": 69.9244038344016
+    },
+    {
+      "characterA": "character.gate7.journey-west.six-eared-macaque",
+      "characterB": "character.gate7.journey-west.tang-sanzang",
+      "distance": 36.826099061024664,
+      "similarity": 63.173900938975336
+    },
+    {
+      "characterA": "character.gate7.journey-west.six-eared-macaque",
+      "characterB": "character.gate7.journey-west.tieshan",
+      "distance": 22.172605939502724,
+      "similarity": 77.82739406049728
+    },
+    {
+      "characterA": "character.gate7.journey-west.six-eared-macaque",
+      "characterB": "character.gate7.journey-west.white-bone-spirit",
+      "distance": 9.280679089744035,
+      "similarity": 90.71932091025596
+    },
+    {
+      "characterA": "character.gate7.journey-west.six-eared-macaque",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 34.21445339269208,
+      "similarity": 65.78554660730792
+    },
+    {
+      "characterA": "character.gate7.journey-west.six-eared-macaque",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 30.363733826354906,
+      "similarity": 69.6362661736451
+    },
+    {
+      "characterA": "character.gate7.journey-west.six-eared-macaque",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 22.47317663620946,
+      "similarity": 77.52682336379054
+    },
+    {
+      "characterA": "character.gate7.journey-west.sun-wukong",
+      "characterB": "character.gate7.journey-west.taishang-laojun",
+      "distance": 31.717503054307407,
+      "similarity": 68.2824969456926
+    },
+    {
+      "characterA": "character.gate7.journey-west.sun-wukong",
+      "characterB": "character.gate7.journey-west.tang-sanzang",
+      "distance": 33.2697720048942,
+      "similarity": 66.73022799510579
+    },
+    {
+      "characterA": "character.gate7.journey-west.sun-wukong",
+      "characterB": "character.gate7.journey-west.tieshan",
+      "distance": 21.715709806537447,
+      "similarity": 78.28429019346255
+    },
+    {
+      "characterA": "character.gate7.journey-west.sun-wukong",
+      "characterB": "character.gate7.journey-west.white-bone-spirit",
+      "distance": 24.984711482429848,
+      "similarity": 75.01528851757016
+    },
+    {
+      "characterA": "character.gate7.journey-west.sun-wukong",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 31.760979602769037,
+      "similarity": 68.23902039723096
+    },
+    {
+      "characterA": "character.gate7.journey-west.sun-wukong",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 28.374753524120436,
+      "similarity": 71.62524647587956
+    },
+    {
+      "characterA": "character.gate7.journey-west.sun-wukong",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 24.42089090643,
+      "similarity": 75.57910909357
+    },
+    {
+      "characterA": "character.gate7.journey-west.taishang-laojun",
+      "characterB": "character.gate7.journey-west.tang-sanzang",
+      "distance": 21.981035891527693,
+      "similarity": 78.0189641084723
+    },
+    {
+      "characterA": "character.gate7.journey-west.taishang-laojun",
+      "characterB": "character.gate7.journey-west.tieshan",
+      "distance": 22.975779918907996,
+      "similarity": 77.02422008109201
+    },
+    {
+      "characterA": "character.gate7.journey-west.taishang-laojun",
+      "characterB": "character.gate7.journey-west.white-bone-spirit",
+      "distance": 29.09943801135031,
+      "similarity": 70.90056198864968
+    },
+    {
+      "characterA": "character.gate7.journey-west.taishang-laojun",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 16.545557062706706,
+      "similarity": 83.4544429372933
+    },
+    {
+      "characterA": "character.gate7.journey-west.taishang-laojun",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 11.17311182919057,
+      "similarity": 88.82688817080943
+    },
+    {
+      "characterA": "character.gate7.journey-west.taishang-laojun",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 35.40847109559393,
+      "similarity": 64.59152890440606
+    },
+    {
+      "characterA": "character.gate7.journey-west.tang-sanzang",
+      "characterB": "character.gate7.journey-west.tieshan",
+      "distance": 18.851638641666735,
+      "similarity": 81.14836135833326
+    },
+    {
+      "characterA": "character.gate7.journey-west.tang-sanzang",
+      "characterB": "character.gate7.journey-west.white-bone-spirit",
+      "distance": 38.921318009969646,
+      "similarity": 61.078681990030354
+    },
+    {
+      "characterA": "character.gate7.journey-west.tang-sanzang",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 21.214953118210282,
+      "similarity": 78.78504688178973
+    },
+    {
+      "characterA": "character.gate7.journey-west.tang-sanzang",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 15.47120158884306,
+      "similarity": 84.52879841115694
+    },
+    {
+      "characterA": "character.gate7.journey-west.tang-sanzang",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 31.87680982104094,
+      "similarity": 68.12319017895906
+    },
+    {
+      "characterA": "character.gate7.journey-west.tieshan",
+      "characterB": "character.gate7.journey-west.white-bone-spirit",
+      "distance": 26.039439351620548,
+      "similarity": 73.96056064837946
+    },
+    {
+      "characterA": "character.gate7.journey-west.tieshan",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 27.293648188562994,
+      "similarity": 72.706351811437
+    },
+    {
+      "characterA": "character.gate7.journey-west.tieshan",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 16.241894182562405,
+      "similarity": 83.7581058174376
+    },
+    {
+      "characterA": "character.gate7.journey-west.tieshan",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 23.065977137551393,
+      "similarity": 76.93402286244861
+    },
+    {
+      "characterA": "character.gate7.journey-west.white-bone-spirit",
+      "characterB": "character.gate7.journey-west.wuchao",
+      "distance": 33.995504454914396,
+      "similarity": 66.0044955450856
+    },
+    {
+      "characterA": "character.gate7.journey-west.white-bone-spirit",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 30.904557965723573,
+      "similarity": 69.09544203427643
+    },
+    {
+      "characterA": "character.gate7.journey-west.white-bone-spirit",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 23.47673753399681,
+      "similarity": 76.52326246600319
+    },
+    {
+      "characterA": "character.gate7.journey-west.wuchao",
+      "characterB": "character.gate7.journey-west.zhenyuanzi",
+      "distance": 17.69489107922614,
+      "similarity": 82.30510892077386
+    },
+    {
+      "characterA": "character.gate7.journey-west.wuchao",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 33.09091617988922,
+      "similarity": 66.90908382011078
+    },
+    {
+      "characterA": "character.gate7.journey-west.zhenyuanzi",
+      "characterB": "character.gate7.journey-west.zhu-bajie",
+      "distance": 30.83233996590148,
+      "similarity": 69.16766003409852
+    }
+  ],
+  "dimensionCoverage": [
+    {
+      "dimensionId": "certaintyVsReflection",
+      "questionCount": 11,
+      "optionCount": 16,
+      "absoluteSignal": 415
+    },
+    {
+      "dimensionId": "decisionWarmth",
+      "questionCount": 15,
+      "optionCount": 30,
+      "absoluteSignal": 720
+    },
+    {
+      "dimensionId": "desireVsDiscipline",
+      "questionCount": 14,
+      "optionCount": 21,
+      "absoluteSignal": 560
+    },
+    {
+      "dimensionId": "dominance",
+      "questionCount": 10,
+      "optionCount": 13,
+      "absoluteSignal": 265
+    },
+    {
+      "dimensionId": "exploration",
+      "questionCount": 10,
+      "optionCount": 10,
+      "absoluteSignal": 300
+    },
+    {
+      "dimensionId": "principle",
+      "questionCount": 15,
+      "optionCount": 28,
+      "absoluteSignal": 645
+    },
+    {
+      "dimensionId": "risk",
+      "questionCount": 8,
+      "optionCount": 11,
+      "absoluteSignal": 265
+    },
+    {
+      "dimensionId": "socialEnergy",
+      "questionCount": 11,
+      "optionCount": 15,
+      "absoluteSignal": 425
+    },
+    {
+      "dimensionId": "soloVsTeam",
+      "questionCount": 13,
+      "optionCount": 27,
+      "absoluteSignal": 795
+    },
+    {
+      "dimensionId": "stress",
+      "questionCount": 9,
+      "optionCount": 11,
+      "absoluteSignal": 260
+    },
+    {
+      "dimensionId": "structure",
+      "questionCount": 13,
+      "optionCount": 19,
+      "absoluteSignal": 505
+    }
+  ],
+  "questionContribution": [],
+  "diagnostics": [
+    {
+      "code": "UNREACHABLE_CHARACTER",
+      "characterIds": ["character.gate7.journey-west.sun-wukong"],
+      "value": 0,
+      "threshold": 0
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.journey-west.bai-long-ma"],
+      "value": 0.0009,
+      "threshold": 0.01
+    },
+    {
+      "code": "UNREACHABLE_CHARACTER",
+      "characterIds": ["character.gate7.journey-west.puti-zushi"],
+      "value": 0,
+      "threshold": 0
+    },
+    {
+      "code": "UNREACHABLE_CHARACTER",
+      "characterIds": ["character.gate7.journey-west.rulai"],
+      "value": 0,
+      "threshold": 0
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.journey-west.huangmei"],
+      "value": 0.0047,
+      "threshold": 0.01
+    },
+    {
+      "code": "UNREACHABLE_CHARACTER",
+      "characterIds": ["character.gate7.journey-west.wuchao"],
+      "value": 0,
+      "threshold": 0
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.journey-west.maori-xingguan"],
+      "value": 0.0007,
+      "threshold": 0.01
+    },
+    {
+      "code": "UNREACHABLE_CHARACTER",
+      "characterIds": ["character.gate7.journey-west.guanyin"],
+      "value": 0,
+      "threshold": 0
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.journey-west.daughter-kingdom-queen"],
+      "value": 0.0077,
+      "threshold": 0.01
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.journey-west.scorpion-spirit"],
+      "value": 0.0057,
+      "threshold": 0.01
+    },
+    {
+      "code": "UNREACHABLE_CHARACTER",
+      "characterIds": ["character.gate7.journey-west.pilanpo"],
+      "value": 0,
+      "threshold": 0
+    },
+    {
+      "code": "CHARACTER_OVERLAP",
+      "characterIds": [
+        "character.gate7.journey-west.jade-rabbit",
+        "character.gate7.journey-west.six-eared-macaque"
+      ],
+      "value": 7.761173098202487,
+      "threshold": 8
+    }
+  ],
+  "deferredDiagnostics": [],
+  "preferenceDistributions": {
+    "unrestricted": {
+      "character.gate7.journey-west.sun-wukong": 0,
+      "character.gate7.journey-west.tang-sanzang": 164,
+      "character.gate7.journey-west.zhu-bajie": 2320,
+      "character.gate7.journey-west.sha-wujing": 327,
+      "character.gate7.journey-west.bai-long-ma": 9,
+      "character.gate7.journey-west.niu-mowang": 585,
+      "character.gate7.journey-west.hong-haier": 667,
+      "character.gate7.journey-west.erlang-shen": 112,
+      "character.gate7.journey-west.nezha": 243,
+      "character.gate7.journey-west.taishang-laojun": 474,
+      "character.gate7.journey-west.zhenyuanzi": 781,
+      "character.gate7.journey-west.puti-zushi": 0,
+      "character.gate7.journey-west.rulai": 0,
+      "character.gate7.journey-west.huangmei": 47,
+      "character.gate7.journey-west.wuchao": 0,
+      "character.gate7.journey-west.maori-xingguan": 7,
+      "character.gate7.journey-west.six-eared-macaque": 1206,
+      "character.gate7.journey-west.guanyin": 0,
+      "character.gate7.journey-west.tieshan": 1803,
+      "character.gate7.journey-west.daughter-kingdom-queen": 77,
+      "character.gate7.journey-west.white-bone-spirit": 479,
+      "character.gate7.journey-west.scorpion-spirit": 57,
+      "character.gate7.journey-west.jade-rabbit": 642,
+      "character.gate7.journey-west.pilanpo": 0
+    },
+    "preferMale": {
+      "character.gate7.journey-west.sun-wukong": 0,
+      "character.gate7.journey-west.tang-sanzang": 486,
+      "character.gate7.journey-west.zhu-bajie": 2631,
+      "character.gate7.journey-west.sha-wujing": 428,
+      "character.gate7.journey-west.bai-long-ma": 45,
+      "character.gate7.journey-west.niu-mowang": 970,
+      "character.gate7.journey-west.hong-haier": 946,
+      "character.gate7.journey-west.erlang-shen": 116,
+      "character.gate7.journey-west.nezha": 677,
+      "character.gate7.journey-west.taishang-laojun": 508,
+      "character.gate7.journey-west.zhenyuanzi": 1159,
+      "character.gate7.journey-west.puti-zushi": 0,
+      "character.gate7.journey-west.rulai": 0,
+      "character.gate7.journey-west.huangmei": 120,
+      "character.gate7.journey-west.wuchao": 0,
+      "character.gate7.journey-west.maori-xingguan": 19,
+      "character.gate7.journey-west.six-eared-macaque": 1895,
+      "character.gate7.journey-west.guanyin": 0,
+      "character.gate7.journey-west.tieshan": 0,
+      "character.gate7.journey-west.daughter-kingdom-queen": 0,
+      "character.gate7.journey-west.white-bone-spirit": 0,
+      "character.gate7.journey-west.scorpion-spirit": 0,
+      "character.gate7.journey-west.jade-rabbit": 0,
+      "character.gate7.journey-west.pilanpo": 0
+    },
+    "preferFemale": {
+      "character.gate7.journey-west.sun-wukong": 0,
+      "character.gate7.journey-west.tang-sanzang": 0,
+      "character.gate7.journey-west.zhu-bajie": 0,
+      "character.gate7.journey-west.sha-wujing": 0,
+      "character.gate7.journey-west.bai-long-ma": 0,
+      "character.gate7.journey-west.niu-mowang": 0,
+      "character.gate7.journey-west.hong-haier": 0,
+      "character.gate7.journey-west.erlang-shen": 0,
+      "character.gate7.journey-west.nezha": 0,
+      "character.gate7.journey-west.taishang-laojun": 0,
+      "character.gate7.journey-west.zhenyuanzi": 0,
+      "character.gate7.journey-west.puti-zushi": 0,
+      "character.gate7.journey-west.rulai": 0,
+      "character.gate7.journey-west.huangmei": 0,
+      "character.gate7.journey-west.wuchao": 0,
+      "character.gate7.journey-west.maori-xingguan": 0,
+      "character.gate7.journey-west.six-eared-macaque": 0,
+      "character.gate7.journey-west.guanyin": 0,
+      "character.gate7.journey-west.tieshan": 4260,
+      "character.gate7.journey-west.daughter-kingdom-queen": 1828,
+      "character.gate7.journey-west.white-bone-spirit": 1108,
+      "character.gate7.journey-west.scorpion-spirit": 652,
+      "character.gate7.journey-west.jade-rabbit": 2152,
+      "character.gate7.journey-west.pilanpo": 0
+    }
+  },
+  "branchVariantVisits": {
+    "question.gate7.journey-west.q01:base": 10000,
+    "question.gate7.journey-west.q02:base": 10000,
+    "question.gate7.journey-west.q03:base": 10000,
+    "question.gate7.journey-west.q04:base": 10000,
+    "question.gate7.journey-west.q05:base": 10000,
+    "question.gate7.journey-west.q06:base": 10000,
+    "question.gate7.journey-west.q07:base": 10000,
+    "question.gate7.journey-west.q08:base": 10000,
+    "question.gate7.journey-west.q09:base": 10000,
+    "question.gate7.journey-west.q10:base": 10000,
+    "question.gate7.journey-west.q11:base": 10000,
+    "question.gate7.journey-west.q12:base": 10000,
+    "question.gate7.journey-west.q13:base": 10000,
+    "question.gate7.journey-west.q14:base": 10000,
+    "question.gate7.journey-west.q15:base": 10000,
+    "question.gate7.journey-west.q16:base": 10000
+  },
+  "unvisitedBranchVariants": [],
+  "goldenAnswers": {
+    "character.gate7.journey-west.tieshan": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 65
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 8,
+            "question.gate7.journey-west.q09.o2": 0,
+            "question.gate7.journey-west.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 73
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.journey-west.zhenyuanzi": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 84
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1",
+            "question.gate7.journey-west.q05.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 2,
+            "question.gate7.journey-west.q09.o2": 0,
+            "question.gate7.journey-west.q09.o3": 6
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 97
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.journey-west.zhu-bajie": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 10
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 1,
+            "question.gate7.journey-west.q09.o2": 2,
+            "question.gate7.journey-west.q09.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 78
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o2"
+        }
+      }
+    ],
+    "character.gate7.journey-west.niu-mowang": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 95
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o1",
+            "question.gate7.journey-west.q05.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 5,
+            "question.gate7.journey-west.q09.o2": 3,
+            "question.gate7.journey-west.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 23
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.journey-west.hong-haier": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 21
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 0,
+            "question.gate7.journey-west.q09.o2": 3,
+            "question.gate7.journey-west.q09.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 37
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o4"
+        }
+      }
+    ],
+    "character.gate7.journey-west.six-eared-macaque": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 33
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o1",
+            "question.gate7.journey-west.q05.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 7,
+            "question.gate7.journey-west.q09.o2": 0,
+            "question.gate7.journey-west.q09.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 44
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o4"
+        }
+      }
+    ],
+    "character.gate7.journey-west.white-bone-spirit": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 5
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 0,
+            "question.gate7.journey-west.q09.o2": 3,
+            "question.gate7.journey-west.q09.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 42
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o4"
+        }
+      }
+    ],
+    "character.gate7.journey-west.tang-sanzang": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 64
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o1",
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 0,
+            "question.gate7.journey-west.q09.o2": 8,
+            "question.gate7.journey-west.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 61
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.journey-west.erlang-shen": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 87
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 4,
+            "question.gate7.journey-west.q09.o2": 3,
+            "question.gate7.journey-west.q09.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 23
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.journey-west.jade-rabbit": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 92
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o1",
+            "question.gate7.journey-west.q05.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 0,
+            "question.gate7.journey-west.q09.o2": 7,
+            "question.gate7.journey-west.q09.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 75
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o4"
+        }
+      }
+    ],
+    "character.gate7.journey-west.taishang-laojun": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 86
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 2,
+            "question.gate7.journey-west.q09.o2": 0,
+            "question.gate7.journey-west.q09.o3": 6
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 7
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.journey-west.nezha": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 92
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 6,
+            "question.gate7.journey-west.q09.o2": 0,
+            "question.gate7.journey-west.q09.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 42
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.journey-west.sha-wujing": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 80
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1",
+            "question.gate7.journey-west.q05.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 2,
+            "question.gate7.journey-west.q09.o2": 3,
+            "question.gate7.journey-west.q09.o3": 3
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 13
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o1"
+        }
+      }
+    ],
+    "character.gate7.journey-west.huangmei": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 93
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 1,
+            "question.gate7.journey-west.q09.o2": 3,
+            "question.gate7.journey-west.q09.o3": 4
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 94
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.journey-west.bai-long-ma": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 70
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o1",
+            "question.gate7.journey-west.q05.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 3,
+            "question.gate7.journey-west.q09.o2": 5,
+            "question.gate7.journey-west.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 80
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o1"
+        }
+      }
+    ],
+    "character.gate7.journey-west.scorpion-spirit": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 22
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 3,
+            "question.gate7.journey-west.q09.o2": 1,
+            "question.gate7.journey-west.q09.o3": 4
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 19
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o2"
+        }
+      }
+    ],
+    "character.gate7.journey-west.daughter-kingdom-queen": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 96
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1",
+            "question.gate7.journey-west.q05.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 2,
+            "question.gate7.journey-west.q09.o2": 6,
+            "question.gate7.journey-west.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 87
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o2"
+        }
+      }
+    ],
+    "character.gate7.journey-west.maori-xingguan": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 69
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 2,
+            "question.gate7.journey-west.q09.o2": 1,
+            "question.gate7.journey-west.q09.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 63
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o3"
+        }
+      }
+    ]
+  },
+  "samplingPolicy": "seeded typed responses; structured_profiles uses independent latent dimension preferences; zero hits means unobserved, not a mathematical impossibility",
+  "rawRankingPreserved": true
+}

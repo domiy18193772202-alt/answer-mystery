@@ -1,0 +1,48 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - button "退出":
+    - generic: ‹
+    - text: 退出
+  - generic: 末日秘境
+  - generic: 探索进度
+  - generic: 08 / 20
+  - progressbar "探索进度：8/20"
+- main:
+  - region "当前旅程":
+    - text: 第二日·互信
+    - paragraph: 短缺、疲惫与违规让合作面对真实成本。
+    - term: 秩序
+    - definition: "1"
+    - term: 电力
+    - definition: "1"
+    - term: 信任
+    - definition: "8"
+    - term: 净水
+    - definition: "4"
+  - paragraph: 稀缺沟通 / 08
+  - heading "储水已经不足四格，延迟的取水队该先向谁说明情况？" [level=1]
+  - paragraph: 开局借出的水减轻了他人的困难，也压缩了本楼余量。此刻你需要面对真实缺口，而不是把互助写成没有成本的善举。
+  - radiogroup "答案选项":
+    - radio "A 公布目前能确认的水量，并说清尚不确定的部分。 选择":
+      - generic: A
+      - strong: 公布目前能确认的水量，并说清尚不确定的部分。
+      - generic: 选择
+    - radio "B 先安抚最焦急的住户，再请队员讲出沿途变化。 选择":
+      - generic: B
+      - strong: 先安抚最焦急的住户，再请队员讲出沿途变化。
+      - generic: 选择
+    - radio "C 按楼层组织临时配给，留下下一次复查时间。 选择":
+      - generic: C
+      - strong: 按楼层组织临时配给，留下下一次复查时间。
+      - generic: 选择
+    - radio "D 请人协助过滤，自己去核对备用路线。 选择":
+      - generic: D
+      - strong: 请人协助过滤，自己去核对备用路线。
+      - generic: 选择
+  - button "连续事件已记录" [disabled]
+  - button "确认这一选择" [disabled]:
+    - generic: 确认这一选择
+    - generic: 继续
+- paragraph
+- alert

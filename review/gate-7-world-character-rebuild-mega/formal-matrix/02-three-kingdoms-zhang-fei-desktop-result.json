@@ -1,0 +1,121 @@
+{
+  "key": "02-three-kingdoms-zhang-fei-desktop-result",
+  "file": "screenshots/formal-matrix/02-three-kingdoms-zhang-fei-desktop-result.jpg",
+  "world": "三国秘境",
+  "name": "张飞",
+  "characterId": "character.gate7.three-kingdoms.zhang-fei",
+  "viewport": "1440x900",
+  "screen": "result",
+  "capture": "local Edge/Chrome CDP · Studio read-only Engine preview · formal Client components",
+  "outerViewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "frameMetrics": {
+    "clientWidth": 1440,
+    "clientHeight": 900,
+    "scrollWidth": 1440,
+    "scrollHeight": 5877,
+    "overflowX": false,
+    "reduced": "false",
+    "roleImages": [
+      {
+        "label": "张飞的独立人物画面",
+        "background": "url(\"http://localhost:3100/assets/gate-7/zhang-fei.webp\")"
+      }
+    ],
+    "images": [
+      {
+        "src": "http://localhost:3100/assets/gate-7/sun-furen.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/guan-yu.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/lu-bu.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      }
+    ]
+  },
+  "assertions": {
+    "exactScreenshotViewport": true,
+    "name": true,
+    "profile": true,
+    "deeds": true,
+    "why": true,
+    "difference": true,
+    "topMatches": true,
+    "revealOpening": true,
+    "honorNameNotGeneric": true,
+    "noHorizontalOverflow": true,
+    "revealFitsViewport": true,
+    "allImagesLoaded": false,
+    "backgroundPresent": true,
+    "referencedAssetsPresent": true
+  },
+  "capturedAt": "2026-08-29T04:53:21.552Z",
+  "sha256": "876dc6fd4009ab247ec2aede68c01bd067dbecaf12d66919117dba057a057a22",
+  "bytes": 160766,
+  "acceptance": {
+    "version": "CHATGPT_F3_SCREEN_AWARE_ASSET_SOURCE_V1",
+    "requiredAssertions": [
+      "exactScreenshotViewport",
+      "name",
+      "honorNameNotGeneric",
+      "noHorizontalOverflow",
+      "backgroundPresent",
+      "referencedAssetsPresent",
+      "profile",
+      "deeds",
+      "why",
+      "difference",
+      "topMatches"
+    ],
+    "failedAssertions": [],
+    "pass": true,
+    "evaluatedAt": "2026-08-29T05:41:51.533Z",
+    "assetAudit": {
+      "checked": [
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/sun-furen.webp",
+          "resolved": "assets/gate-7/sun-furen.webp",
+          "exists": true,
+          "bytes": 228450
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/guan-yu.webp",
+          "resolved": "assets/gate-7/guan-yu.webp",
+          "exists": true,
+          "bytes": 155762
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/lu-bu.webp",
+          "resolved": "assets/gate-7/lu-bu.webp",
+          "exists": true,
+          "bytes": 164018
+        },
+        {
+          "kind": "background",
+          "raw": "url(\"http://localhost:3100/assets/gate-7/zhang-fei.webp\")",
+          "resolved": "assets/gate-7/zhang-fei.webp",
+          "exists": true,
+          "bytes": 230490
+        }
+      ],
+      "missing": [],
+      "pass": true
+    },
+    "lazyImageNote": "Offscreen Next/Image thumbnails may remain unloaded at top-of-page capture; acceptance verifies their source files exist and are non-empty instead of requiring every lazy image to be fetched."
+  }
+}

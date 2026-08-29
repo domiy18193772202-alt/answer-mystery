@@ -1,0 +1,121 @@
+{
+  "key": "06-journey-west-tieshan-desktop-result",
+  "file": "screenshots/formal-matrix/06-journey-west-tieshan-desktop-result.jpg",
+  "world": "西游秘境",
+  "name": "铁扇公主",
+  "characterId": "character.gate7.journey-west.tieshan",
+  "viewport": "1440x900",
+  "screen": "result",
+  "capture": "local Edge/Chrome CDP · Studio read-only Engine preview · formal Client components",
+  "outerViewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "frameMetrics": {
+    "clientWidth": 1440,
+    "clientHeight": 900,
+    "scrollWidth": 1440,
+    "scrollHeight": 5786,
+    "overflowX": false,
+    "reduced": "false",
+    "roleImages": [
+      {
+        "label": "铁扇公主的独立人物画面",
+        "background": "url(\"http://localhost:3100/assets/gate-7/tieshan.webp\")"
+      }
+    ],
+    "images": [
+      {
+        "src": "http://localhost:3100/assets/gate-7/niu-mowang.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/zhu-bajie.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/daughter-kingdom-queen.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      }
+    ]
+  },
+  "assertions": {
+    "exactScreenshotViewport": true,
+    "name": true,
+    "profile": true,
+    "deeds": true,
+    "why": true,
+    "difference": true,
+    "topMatches": true,
+    "revealOpening": true,
+    "honorNameNotGeneric": true,
+    "noHorizontalOverflow": true,
+    "revealFitsViewport": true,
+    "allImagesLoaded": false,
+    "backgroundPresent": true,
+    "referencedAssetsPresent": true
+  },
+  "capturedAt": "2026-08-29T04:53:59.844Z",
+  "sha256": "5244045a59ebbc0f1032af7c88673bdfcb26b268d73931994c12f1948e54464b",
+  "bytes": 139330,
+  "acceptance": {
+    "version": "CHATGPT_F3_SCREEN_AWARE_ASSET_SOURCE_V1",
+    "requiredAssertions": [
+      "exactScreenshotViewport",
+      "name",
+      "honorNameNotGeneric",
+      "noHorizontalOverflow",
+      "backgroundPresent",
+      "referencedAssetsPresent",
+      "profile",
+      "deeds",
+      "why",
+      "difference",
+      "topMatches"
+    ],
+    "failedAssertions": [],
+    "pass": true,
+    "evaluatedAt": "2026-08-29T05:41:51.576Z",
+    "assetAudit": {
+      "checked": [
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/niu-mowang.webp",
+          "resolved": "assets/gate-7/niu-mowang.webp",
+          "exists": true,
+          "bytes": 228870
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/zhu-bajie.webp",
+          "resolved": "assets/gate-7/zhu-bajie.webp",
+          "exists": true,
+          "bytes": 149800
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/daughter-kingdom-queen.webp",
+          "resolved": "assets/gate-7/daughter-kingdom-queen.webp",
+          "exists": true,
+          "bytes": 146958
+        },
+        {
+          "kind": "background",
+          "raw": "url(\"http://localhost:3100/assets/gate-7/tieshan.webp\")",
+          "resolved": "assets/gate-7/tieshan.webp",
+          "exists": true,
+          "bytes": 173236
+        }
+      ],
+      "missing": [],
+      "pass": true
+    },
+    "lazyImageNote": "Offscreen Next/Image thumbnails may remain unloaded at top-of-page capture; acceptance verifies their source files exist and are non-empty instead of requiring every lazy image to be fetched."
+  }
+}

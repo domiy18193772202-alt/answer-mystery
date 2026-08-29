@@ -1,0 +1,4 @@
+$ tsc --noEmit -p tsconfig.json && pnpm --filter "./apps/*" typecheck
+tests/integration/gate-7-review-bootstrap.integration.test.ts(33,223): error TS2551: Property 'testVersionId' does not exist on type 'TestAttempt'. Did you mean 'testVersion'?
+  Property 'testVersionId' does not exist on type '{ readonly anonymousIdentityId: string; readonly userId: null; } & { readonly genderPreference?: "unrestricted" | "preferMale" | "preferFemale" | undefined; readonly id: string; ... 10 more ...; readonly completedAt: string | null; }'.
+[ELIFECYCLE] Command failed with exit code 2.

@@ -75,6 +75,7 @@ export function testGraphFromSnapshot(
   return {
     world,
     test,
+    assets: snapshot.assets,
     questions: snapshot.questions
       .filter((question) => question.testId === testId)
       .sort((left, right) => left.sortOrder - right.sortOrder)

@@ -1,0 +1,155 @@
+{
+  "testId": "test.gate7.shanhai.main",
+  "results": [
+    {
+      "characterId": "character.gate7.shanhai.baize",
+      "relaxedStatus": 0,
+      "relaxedBestMargin": 28.223744804714592,
+      "relaxedDiagnosticVector": {
+        "socialEnergy": 49.61768843861586,
+        "exploration": 35.10587816075579,
+        "decisionWarmth": 57.83478722352199,
+        "structure": 50.15739321623214,
+        "risk": 36.88782509780207,
+        "dominance": 37.601302760112056,
+        "principle": 57.17939471586827,
+        "stress": 76.92480705661018,
+        "guardianVsWanderer": 41.88037558732617,
+        "orderVsMetamorphosis": 37.66233950808824,
+        "reverenceVsTransgression": 20.81373143897151,
+        "selfVsSacrifice": 46.898155680929506
+      },
+      "limitingComparators": [
+        "character.gate7.shanhai.qilin",
+        "character.gate7.shanhai.bifang",
+        "character.gate7.shanhai.zhulong",
+        "character.gate7.shanhai.fenghuang",
+        "character.gate7.shanhai.yingzhao"
+      ],
+      "integerStatus": 0,
+      "integerMargin": 19.66744372317822,
+      "answers": [
+        {
+          "questionId": "question.gate7.shanhai.q01",
+          "optionId": "question.gate7.shanhai.q01.o2",
+          "response": {
+            "type": "image-choice",
+            "optionId": "question.gate7.shanhai.q01.o2"
+          }
+        },
+        {
+          "questionId": "question.gate7.shanhai.q02",
+          "optionId": "question.gate7.shanhai.q02.o3",
+          "response": {
+            "type": "single-choice",
+            "optionId": "question.gate7.shanhai.q02.o3"
+          }
+        },
+        {
+          "questionId": "question.gate7.shanhai.q03",
+          "optionId": "question.gate7.shanhai.q03.o1",
+          "response": {
+            "type": "binary",
+            "optionId": "question.gate7.shanhai.q03.o1"
+          }
+        },
+        {
+          "questionId": "question.gate7.shanhai.q04",
+          "optionId": "question.gate7.shanhai.q04:typed-v1",
+          "response": {
+            "type": "slider",
+            "value": 100
+          }
+        },
+        {
+          "questionId": "question.gate7.shanhai.q05",
+          "optionId": "question.gate7.shanhai.q05.o3",
+          "response": {
+            "type": "single-choice",
+            "optionId": "question.gate7.shanhai.q05.o3"
+          }
+        },
+        {
+          "questionId": "question.gate7.shanhai.q06",
+          "optionId": "question.gate7.shanhai.q06.o1",
+          "response": {
+            "type": "image-choice",
+            "optionId": "question.gate7.shanhai.q06.o1"
+          }
+        },
+        {
+          "questionId": "question.gate7.shanhai.q07",
+          "optionId": "question.gate7.shanhai.q07.o3",
+          "response": {
+            "type": "single-choice",
+            "optionId": "question.gate7.shanhai.q07.o3"
+          }
+        },
+        {
+          "questionId": "question.gate7.shanhai.q08",
+          "optionId": "question.gate7.shanhai.q08.o1",
+          "response": {
+            "type": "binary",
+            "optionId": "question.gate7.shanhai.q08.o1"
+          }
+        },
+        {
+          "questionId": "question.gate7.shanhai.q09",
+          "optionId": "question.gate7.shanhai.q09.o4",
+          "response": {
+            "type": "single-choice",
+            "optionId": "question.gate7.shanhai.q09.o4"
+          }
+        },
+        {
+          "questionId": "question.gate7.shanhai.q10",
+          "optionId": "question.gate7.shanhai.q10:typed-v1",
+          "response": {
+            "type": "slider",
+            "value": 60
+          }
+        },
+        {
+          "questionId": "question.gate7.shanhai.q11",
+          "optionId": "question.gate7.shanhai.q11.o3",
+          "response": {
+            "type": "single-choice",
+            "optionId": "question.gate7.shanhai.q11.o3"
+          }
+        },
+        {
+          "questionId": "question.gate7.shanhai.q12",
+          "optionId": "question.gate7.shanhai.q12.o2",
+          "response": {
+            "type": "image-choice",
+            "optionId": "question.gate7.shanhai.q12.o2"
+          }
+        },
+        {
+          "questionId": "question.gate7.shanhai.q13",
+          "optionId": "question.gate7.shanhai.q13.o2",
+          "response": {
+            "type": "single-choice",
+            "optionId": "question.gate7.shanhai.q13.o2"
+          }
+        },
+        {
+          "questionId": "question.gate7.shanhai.q14",
+          "optionId": "question.gate7.shanhai.q14.o1",
+          "response": {
+            "type": "binary",
+            "optionId": "question.gate7.shanhai.q14.o1"
+          }
+        },
+        {
+          "questionId": "question.gate7.shanhai.q15",
+          "optionId": "question.gate7.shanhai.q15.o1",
+          "response": {
+            "type": "single-choice",
+            "optionId": "question.gate7.shanhai.q15.o1"
+          }
+        }
+      ]
+    }
+  ]
+}

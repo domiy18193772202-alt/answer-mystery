@@ -24,6 +24,7 @@ import { WorldEntryScreen, WorldsScreen, WorldTransition } from './_components/w
 import {
   questionIndexFromPath,
   resultPath,
+  runtimeWorldForPath,
   testIntroPath,
   testQuestionPath,
   testSlugFromPath,
@@ -56,23 +57,13 @@ export default function Prototype({
   const quiz = usePublishedGuestAttempt(selectedTestSlug);
   const moveToQuestion = quiz.moveToQuestion;
   const screen = screenFromPath(path);
-  const archive = isArchiveScreen(screen);
 
-  const world = useMemo(() => {
-    const explicitWorldSlug = worldSlugFromPath(path);
-    const explicitTestSlug = testSlugFromPath(path);
-    return (
-      catalog.worlds.find((candidate) => candidate.path === path) ??
-      catalog.worlds.find((candidate) => candidate.slug === explicitWorldSlug) ??
-      catalog.worlds.find((candidate) => candidate.testSlug === explicitTestSlug) ??
-      catalog.worlds.find((candidate) => candidate.testSlug === selectedTestSlug) ??
-      catalog.worlds.find((candidate) => candidate.slug === 'three-kingdoms') ??
-      catalog.worlds[0]
-    );
-  }, [catalog.worlds, path, selectedTestSlug]);
+  const world = useMemo(
+    () => runtimeWorldForPath(catalog.worlds, path, selectedTestSlug),
+    [catalog.worlds, path, selectedTestSlug],
+  );
 
-  // Keep the selected test slug in sync with the current path (and with the catalog once
-  // it finishes loading) during render, per React's recommended adjustment pattern.
+  // Synchronize test selection with routing and late catalog loads during render.
   const catalogKey = catalog.worlds.map((world) => world.id).join(',');
   const [syncAnchor, setSyncAnchor] = useState(() => ({ path, catalogKey }));
   if (syncAnchor.path !== path || syncAnchor.catalogKey !== catalogKey) {
@@ -188,7 +179,7 @@ export default function Prototype({
     try {
       await animation.finished;
     } catch {
-      // Navigation remains safe if the visual transition is interrupted.
+      // Interrupted motion must not block navigation.
     } finally {
       animation.cancel();
     }
@@ -265,6 +256,9 @@ export default function Prototype({
   } else if (screen === 'intro' && readyDefinition && world) {
     content = (
       <TestIntroScreen
+        genderPreference={quiz.genderPreference}
+        onGenderPreference={quiz.setGenderPreference}
+        preferenceLocked={quiz.serverStatus === 'in_progress'}
         definition={readyDefinition}
         error={
           quiz.runtimeError?.kind === 'session' || quiz.runtimeError?.kind === 'load'
@@ -286,6 +280,12 @@ export default function Prototype({
   } else if (screen === 'question' && readyDefinition) {
     content = (
       <QuestionScreen
+        presentedQuestion={quiz.currentQuestion}
+        response={
+          quiz.attempt.answers.find((a) => a.questionId === quiz.currentQuestion?.id)?.response
+        }
+        onResponse={quiz.selectTypedResponse}
+        branchState={quiz.branchState}
         definition={readyDefinition}
         error={
           quiz.runtimeError?.kind === 'save' || quiz.runtimeError?.kind === 'complete'
@@ -366,7 +366,7 @@ export default function Prototype({
 
   return (
     <div
-      className={`prototype-shell ${archive ? 'theme-archive' : 'theme-immersive'} ${world?.className ?? ''} motion-${initialMotion} ${showPrimaryNavigation ? 'has-primary-navigation' : ''}`}
+      className={`prototype-shell ${isArchiveScreen(screen) ? 'theme-archive' : 'theme-immersive'} ${world?.className ?? ''} motion-${initialMotion} ${showPrimaryNavigation ? 'has-primary-navigation' : ''}`}
     >
       <a className="skip-link" href="#main-content">
         跳到主要内容

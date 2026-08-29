@@ -1,0 +1,54 @@
+$ drizzle-kit generate
+No config path provided, using default 'drizzle.config.ts'
+Reading config file 'D:\Projects2\answer-mystery\drizzle.config.ts'
+48 tables
+anonymous_identities 5 columns 1 indexes 0 fks
+answers 7 columns 2 indexes 1 fks
+attempt_publication_bindings 6 columns 1 indexes 5 fks
+auth_identities 7 columns 2 indexes 1 fks
+auth_session_credentials 8 columns 3 indexes 2 fks
+guest_session_credentials 8 columns 3 indexes 1 fks
+identity_claim_requests 6 columns 1 indexes 3 fks
+identity_claims 7 columns 3 indexes 2 fks
+published_model_versions 6 columns 1 indexes 1 fks
+published_result_template_versions 6 columns 1 indexes 1 fks
+published_test_versions 6 columns 1 indexes 1 fks
+result_snapshots 16 columns 3 indexes 2 fks
+studio_admin_sessions 6 columns 3 indexes 1 fks
+studio_admin_users 6 columns 1 indexes 0 fks
+studio_assets 12 columns 1 indexes 0 fks
+studio_audit_logs 9 columns 3 indexes 1 fks
+studio_canonical_imports 8 columns 2 indexes 3 fks
+studio_character_vectors 4 columns 1 indexes 2 fks
+studio_characters 15 columns 2 indexes 1 fks
+studio_commercial_configs 10 columns 0 indexes 1 fks
+studio_content_pack_imports 8 columns 2 indexes 3 fks
+studio_current_publications 3 columns 0 indexes 2 fks
+studio_global_dimensions 6 columns 1 indexes 0 fks
+studio_local_character_vectors 5 columns 1 indexes 3 fks
+studio_local_dimensions 11 columns 2 indexes 1 fks
+studio_option_weights 5 columns 1 indexes 1 fks
+studio_options 10 columns 3 indexes 1 fks
+studio_publications 12 columns 3 indexes 5 fks
+studio_questions 14 columns 3 indexes 1 fks
+studio_result_templates 13 columns 1 indexes 1 fks
+studio_test_characters 3 columns 1 indexes 2 fks
+studio_test_dimension_weights 5 columns 1 indexes 1 fks
+studio_tests 17 columns 3 indexes 1 fks
+studio_worlds 13 columns 2 indexes 0 fks
+test_attempts 15 columns 4 indexes 4 fks
+users 3 columns 0 indexes 0 fks
+analytics_events 11 columns 4 indexes 3 fks
+entitlements 11 columns 2 indexes 2 fks
+offers 9 columns 0 indexes 1 fks
+orders 13 columns 2 indexes 3 fks
+payment_attempts 7 columns 2 indexes 1 fks
+products 15 columns 0 indexes 0 fks
+profile_snapshots 7 columns 2 indexes 2 fks
+profile_sources 2 columns 0 indexes 2 fks
+referral_attributions 9 columns 3 indexes 5 fks
+reward_ledger 10 columns 4 indexes 2 fks
+reward_rules 10 columns 1 indexes 0 fks
+share_links 9 columns 3 indexes 3 fks
+
+[✓] Your SQL migration file ➜ packages\database\drizzle\0009_large_network.sql 🚀

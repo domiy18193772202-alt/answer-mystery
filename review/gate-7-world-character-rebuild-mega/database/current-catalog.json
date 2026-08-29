@@ -1,0 +1,32 @@
+[
+  {
+    "worldId": "world.afterlight",
+    "testId": "test.gate7.afterlight.main",
+    "questionCount": 20
+  },
+  {
+    "worldId": "three-kingdoms",
+    "testId": "test.gate7.three-kingdoms.main",
+    "questionCount": 18
+  },
+  {
+    "worldId": "world.shanhai",
+    "testId": "test.gate7.shanhai.main",
+    "questionCount": 15
+  },
+  {
+    "worldId": "world.honor-of-kings",
+    "testId": "test.gate7.honor-of-kings.main",
+    "questionCount": 16
+  },
+  {
+    "worldId": "world.journey-west",
+    "testId": "test.gate7.journey-west.main",
+    "questionCount": 16
+  },
+  {
+    "worldId": "world.greek-myth",
+    "testId": "test.gate7.greek-myth.main",
+    "questionCount": 15
+  }
+]

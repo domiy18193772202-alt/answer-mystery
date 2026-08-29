@@ -1,0 +1,33 @@
+{
+  "at": "2026-08-29T03:28:06.976Z",
+  "character": "韩渡",
+  "hasWhy": true,
+  "hasDifference": true,
+  "correctedQ8InRecord": true,
+  "oldQ8Absent": true,
+  "hasTopMatches": true,
+  "screenshot": "afterlight-new-v2-result-record-open-desktop",
+  "geometry": {
+    "height": 900,
+    "images": [
+      {
+        "alt": "阮夏",
+        "loaded": true,
+        "src": "/assets/gate-7/ruan-xia.webp"
+      },
+      {
+        "alt": "罗晴",
+        "loaded": true,
+        "src": "/assets/gate-7/luo-qing.webp"
+      },
+      {
+        "alt": "宋遥",
+        "loaded": true,
+        "src": "/assets/gate-7/song-yao.webp"
+      }
+    ],
+    "scrollHeight": 8331,
+    "scrollWidth": 1425,
+    "width": 1425
+  }
+}

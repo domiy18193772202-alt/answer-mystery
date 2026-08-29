@@ -1,0 +1,5099 @@
+{
+  "testVersion": "draft-1",
+  "modelVersion": "draft-1-answer-mystery-weighted-rms-v1",
+  "sampleCount": 10000,
+  "seed": 20260828,
+  "strategy": "structured_profiles",
+  "characterHitCounts": {
+    "character.gate7.greek-myth.athena": 0,
+    "character.gate7.greek-myth.prometheus": 0,
+    "character.gate7.greek-myth.zeus": 23,
+    "character.gate7.greek-myth.hera": 1408,
+    "character.gate7.greek-myth.poseidon": 1666,
+    "character.gate7.greek-myth.apollo": 34,
+    "character.gate7.greek-myth.artemis": 125,
+    "character.gate7.greek-myth.hermes": 100,
+    "character.gate7.greek-myth.hephaestus": 207,
+    "character.gate7.greek-myth.aphrodite": 366,
+    "character.gate7.greek-myth.demeter": 203,
+    "character.gate7.greek-myth.hestia": 826,
+    "character.gate7.greek-myth.hades": 1047,
+    "character.gate7.greek-myth.persephone": 1340,
+    "character.gate7.greek-myth.dionysus": 86,
+    "character.gate7.greek-myth.hecate": 19,
+    "character.gate7.greek-myth.heracles": 150,
+    "character.gate7.greek-myth.odysseus": 91,
+    "character.gate7.greek-myth.achilles": 202,
+    "character.gate7.greek-myth.penelope": 17,
+    "character.gate7.greek-myth.antigone": 5,
+    "character.gate7.greek-myth.ariadne": 616,
+    "character.gate7.greek-myth.atalanta": 33,
+    "character.gate7.greek-myth.icarus": 1436
+  },
+  "characterHitRates": {
+    "character.gate7.greek-myth.athena": 0,
+    "character.gate7.greek-myth.prometheus": 0,
+    "character.gate7.greek-myth.zeus": 0.0023,
+    "character.gate7.greek-myth.hera": 0.1408,
+    "character.gate7.greek-myth.poseidon": 0.1666,
+    "character.gate7.greek-myth.apollo": 0.0034,
+    "character.gate7.greek-myth.artemis": 0.0125,
+    "character.gate7.greek-myth.hermes": 0.01,
+    "character.gate7.greek-myth.hephaestus": 0.0207,
+    "character.gate7.greek-myth.aphrodite": 0.0366,
+    "character.gate7.greek-myth.demeter": 0.0203,
+    "character.gate7.greek-myth.hestia": 0.0826,
+    "character.gate7.greek-myth.hades": 0.1047,
+    "character.gate7.greek-myth.persephone": 0.134,
+    "character.gate7.greek-myth.dionysus": 0.0086,
+    "character.gate7.greek-myth.hecate": 0.0019,
+    "character.gate7.greek-myth.heracles": 0.015,
+    "character.gate7.greek-myth.odysseus": 0.0091,
+    "character.gate7.greek-myth.achilles": 0.0202,
+    "character.gate7.greek-myth.penelope": 0.0017,
+    "character.gate7.greek-myth.antigone": 0.0005,
+    "character.gate7.greek-myth.ariadne": 0.0616,
+    "character.gate7.greek-myth.atalanta": 0.0033,
+    "character.gate7.greek-myth.icarus": 0.1436
+  },
+  "distribution": [
+    {
+      "characterId": "character.gate7.greek-myth.athena",
+      "count": 0,
+      "rate": 0
+    },
+    {
+      "characterId": "character.gate7.greek-myth.prometheus",
+      "count": 0,
+      "rate": 0
+    },
+    {
+      "characterId": "character.gate7.greek-myth.zeus",
+      "count": 23,
+      "rate": 0.0023
+    },
+    {
+      "characterId": "character.gate7.greek-myth.hera",
+      "count": 1408,
+      "rate": 0.1408
+    },
+    {
+      "characterId": "character.gate7.greek-myth.poseidon",
+      "count": 1666,
+      "rate": 0.1666
+    },
+    {
+      "characterId": "character.gate7.greek-myth.apollo",
+      "count": 34,
+      "rate": 0.0034
+    },
+    {
+      "characterId": "character.gate7.greek-myth.artemis",
+      "count": 125,
+      "rate": 0.0125
+    },
+    {
+      "characterId": "character.gate7.greek-myth.hermes",
+      "count": 100,
+      "rate": 0.01
+    },
+    {
+      "characterId": "character.gate7.greek-myth.hephaestus",
+      "count": 207,
+      "rate": 0.0207
+    },
+    {
+      "characterId": "character.gate7.greek-myth.aphrodite",
+      "count": 366,
+      "rate": 0.0366
+    },
+    {
+      "characterId": "character.gate7.greek-myth.demeter",
+      "count": 203,
+      "rate": 0.0203
+    },
+    {
+      "characterId": "character.gate7.greek-myth.hestia",
+      "count": 826,
+      "rate": 0.0826
+    },
+    {
+      "characterId": "character.gate7.greek-myth.hades",
+      "count": 1047,
+      "rate": 0.1047
+    },
+    {
+      "characterId": "character.gate7.greek-myth.persephone",
+      "count": 1340,
+      "rate": 0.134
+    },
+    {
+      "characterId": "character.gate7.greek-myth.dionysus",
+      "count": 86,
+      "rate": 0.0086
+    },
+    {
+      "characterId": "character.gate7.greek-myth.hecate",
+      "count": 19,
+      "rate": 0.0019
+    },
+    {
+      "characterId": "character.gate7.greek-myth.heracles",
+      "count": 150,
+      "rate": 0.015
+    },
+    {
+      "characterId": "character.gate7.greek-myth.odysseus",
+      "count": 91,
+      "rate": 0.0091
+    },
+    {
+      "characterId": "character.gate7.greek-myth.achilles",
+      "count": 202,
+      "rate": 0.0202
+    },
+    {
+      "characterId": "character.gate7.greek-myth.penelope",
+      "count": 17,
+      "rate": 0.0017
+    },
+    {
+      "characterId": "character.gate7.greek-myth.antigone",
+      "count": 5,
+      "rate": 0.0005
+    },
+    {
+      "characterId": "character.gate7.greek-myth.ariadne",
+      "count": 616,
+      "rate": 0.0616
+    },
+    {
+      "characterId": "character.gate7.greek-myth.atalanta",
+      "count": 33,
+      "rate": 0.0033
+    },
+    {
+      "characterId": "character.gate7.greek-myth.icarus",
+      "count": 1436,
+      "rate": 0.1436
+    }
+  ],
+  "optionSelectionCounts": {
+    "question.gate7.greek-myth.q01": {
+      "question.gate7.greek-myth.q01.o3": 2172,
+      "question.gate7.greek-myth.q01.o1": 1906,
+      "question.gate7.greek-myth.q01.o4": 3189,
+      "question.gate7.greek-myth.q01.o2": 2733
+    },
+    "question.gate7.greek-myth.q02": {
+      "question.gate7.greek-myth.q02.o2": 5018,
+      "question.gate7.greek-myth.q02.o1": 4982
+    },
+    "question.gate7.greek-myth.q03": {
+      "question.gate7.greek-myth.q03:typed-v1": 10000
+    },
+    "question.gate7.greek-myth.q04": {
+      "question.gate7.greek-myth.q04.o1": 2852,
+      "question.gate7.greek-myth.q04.o2": 2166,
+      "question.gate7.greek-myth.q04.o4": 2376,
+      "question.gate7.greek-myth.q04.o3": 2606
+    },
+    "question.gate7.greek-myth.q05": {
+      "question.gate7.greek-myth.q05:typed-v1": 10000
+    },
+    "question.gate7.greek-myth.q06": {
+      "question.gate7.greek-myth.q06.o2": 2310,
+      "question.gate7.greek-myth.q06.o1": 2911,
+      "question.gate7.greek-myth.q06.o3": 1887,
+      "question.gate7.greek-myth.q06.o4": 2892
+    },
+    "question.gate7.greek-myth.q07": {
+      "question.gate7.greek-myth.q07.o1": 4976,
+      "question.gate7.greek-myth.q07.o2": 5024
+    },
+    "question.gate7.greek-myth.q08": {
+      "question.gate7.greek-myth.q08.o2": 2090,
+      "question.gate7.greek-myth.q08.o1": 2823,
+      "question.gate7.greek-myth.q08.o3": 2239,
+      "question.gate7.greek-myth.q08.o4": 2848
+    },
+    "question.gate7.greek-myth.q09": {
+      "question.gate7.greek-myth.q09:typed-v1": 10000
+    },
+    "question.gate7.greek-myth.q10": {
+      "question.gate7.greek-myth.q10.o4": 2514,
+      "question.gate7.greek-myth.q10.o1": 2576,
+      "question.gate7.greek-myth.q10.o2": 1895,
+      "question.gate7.greek-myth.q10.o3": 3015
+    },
+    "question.gate7.greek-myth.q11": {
+      "question.gate7.greek-myth.q11:typed-v1": 10000
+    },
+    "question.gate7.greek-myth.q12": {
+      "question.gate7.greek-myth.q12.o4": 2567,
+      "question.gate7.greek-myth.q12.o1": 2249,
+      "question.gate7.greek-myth.q12.o3": 3143,
+      "question.gate7.greek-myth.q12.o2": 2041
+    },
+    "question.gate7.greek-myth.q13": {
+      "question.gate7.greek-myth.q13.o2": 5029,
+      "question.gate7.greek-myth.q13.o1": 4971
+    },
+    "question.gate7.greek-myth.q14": {
+      "question.gate7.greek-myth.q14.o4": 2759,
+      "question.gate7.greek-myth.q14.o1": 2372,
+      "question.gate7.greek-myth.q14.o2": 2082,
+      "question.gate7.greek-myth.q14.o3": 2787
+    },
+    "question.gate7.greek-myth.q15": {
+      "question.gate7.greek-myth.q15.o3": 1205,
+      "question.gate7.greek-myth.q15.o4": 2974,
+      "question.gate7.greek-myth.q15.o2": 2978,
+      "question.gate7.greek-myth.q15.o1": 2843
+    }
+  },
+  "unreachableCharacters": [
+    "character.gate7.greek-myth.athena",
+    "character.gate7.greek-myth.prometheus"
+  ],
+  "characterPairDistances": [
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.antigone",
+      "distance": 27.82085548648711,
+      "similarity": 72.1791445135129
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.aphrodite",
+      "distance": 19.72806393314403,
+      "similarity": 80.27193606685597
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.apollo",
+      "distance": 24.12648619763229,
+      "similarity": 75.87351380236771
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.ariadne",
+      "distance": 29.9396773442197,
+      "similarity": 70.0603226557803
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.artemis",
+      "distance": 28.26241660119916,
+      "similarity": 71.73758339880084
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.atalanta",
+      "distance": 16.981238041286833,
+      "similarity": 83.01876195871317
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.athena",
+      "distance": 33.76149327188592,
+      "similarity": 66.23850672811409
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.demeter",
+      "distance": 35.57764127864529,
+      "similarity": 64.42235872135471
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.dionysus",
+      "distance": 21.833730565183153,
+      "similarity": 78.16626943481685
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.hades",
+      "distance": 40.67224411128595,
+      "similarity": 59.32775588871405
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.hecate",
+      "distance": 35.398110131380776,
+      "similarity": 64.60188986861922
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.hephaestus",
+      "distance": 38.17204217085391,
+      "similarity": 61.82795782914609
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.hera",
+      "distance": 23.85976130658031,
+      "similarity": 76.14023869341969
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.heracles",
+      "distance": 13.980960228406948,
+      "similarity": 86.01903977159306
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.hermes",
+      "distance": 25.360113784820427,
+      "similarity": 74.63988621517957
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.hestia",
+      "distance": 47.58545519222788,
+      "similarity": 52.41454480777212
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.icarus",
+      "distance": 21.594516528619096,
+      "similarity": 78.4054834713809
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.odysseus",
+      "distance": 22.995632773149655,
+      "similarity": 77.00436722685035
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.penelope",
+      "distance": 40.84580654931122,
+      "similarity": 59.15419345068878
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.persephone",
+      "distance": 32.16388166628516,
+      "similarity": 67.83611833371484
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 9.872329112021633,
+      "similarity": 90.12767088797837
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 29.17220367488387,
+      "similarity": 70.82779632511613
+    },
+    {
+      "characterA": "character.gate7.greek-myth.achilles",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 21.200436676725378,
+      "similarity": 78.79956332327463
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.aphrodite",
+      "distance": 31.833491467938313,
+      "similarity": 68.16650853206168
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.apollo",
+      "distance": 29.765752132274432,
+      "similarity": 70.23424786772557
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.ariadne",
+      "distance": 19.361646687340794,
+      "similarity": 80.6383533126592
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.artemis",
+      "distance": 17.40137524053799,
+      "similarity": 82.59862475946201
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.atalanta",
+      "distance": 21.6840150006916,
+      "similarity": 78.3159849993084
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.athena",
+      "distance": 25.601838771299526,
+      "similarity": 74.39816122870047
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.demeter",
+      "distance": 19.123935024719525,
+      "similarity": 80.87606497528047
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.dionysus",
+      "distance": 33.60995121925497,
+      "similarity": 66.39004878074503
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.hades",
+      "distance": 34.20698618601368,
+      "similarity": 65.79301381398632
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.hecate",
+      "distance": 21.598055063656798,
+      "similarity": 78.4019449363432
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.hephaestus",
+      "distance": 26.768537224750222,
+      "similarity": 73.23146277524978
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.hera",
+      "distance": 27.868766070114088,
+      "similarity": 72.13123392988591
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.heracles",
+      "distance": 19.56648056171708,
+      "similarity": 80.43351943828293
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.hermes",
+      "distance": 29.971310881950636,
+      "similarity": 70.02868911804936
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.hestia",
+      "distance": 32.530536544303445,
+      "similarity": 67.46946345569656
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.icarus",
+      "distance": 35.346445069331956,
+      "similarity": 64.65355493066804
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.odysseus",
+      "distance": 27.33481552412584,
+      "similarity": 72.66518447587416
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.penelope",
+      "distance": 25.039270466652642,
+      "similarity": 74.96072953334736
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.persephone",
+      "distance": 22.053725586101642,
+      "similarity": 77.94627441389835
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 29.47465790327826,
+      "similarity": 70.52534209672174
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 12.897818101926891,
+      "similarity": 87.10218189807311
+    },
+    {
+      "characterA": "character.gate7.greek-myth.antigone",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 32.364733623695265,
+      "similarity": 67.63526637630474
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.apollo",
+      "distance": 24.282903217002044,
+      "similarity": 75.71709678299796
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.ariadne",
+      "distance": 22.224931906606034,
+      "similarity": 77.77506809339397
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.artemis",
+      "distance": 29.20810738678396,
+      "similarity": 70.79189261321604
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.atalanta",
+      "distance": 21.26799263957533,
+      "similarity": 78.73200736042467
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.athena",
+      "distance": 32.60796644966583,
+      "similarity": 67.39203355033416
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.demeter",
+      "distance": 32.82818844121432,
+      "similarity": 67.17181155878568
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.dionysus",
+      "distance": 12.893077252852978,
+      "similarity": 87.10692274714702
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.hades",
+      "distance": 41.01586656458288,
+      "similarity": 58.98413343541712
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.hecate",
+      "distance": 29.97050952266302,
+      "similarity": 70.02949047733698
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.hephaestus",
+      "distance": 34.57357195502451,
+      "similarity": 65.4264280449755
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.hera",
+      "distance": 28.48756719546541,
+      "similarity": 71.5124328045346
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.heracles",
+      "distance": 20.465969197585206,
+      "similarity": 79.53403080241479
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.hermes",
+      "distance": 13.697288801949728,
+      "similarity": 86.30271119805028
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.hestia",
+      "distance": 42.625104848185146,
+      "similarity": 57.374895151814854
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.icarus",
+      "distance": 18.822313247380958,
+      "similarity": 81.17768675261904
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.odysseus",
+      "distance": 19.093769989233312,
+      "similarity": 80.90623001076669
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.penelope",
+      "distance": 36.47413392275198,
+      "similarity": 63.52586607724802
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.persephone",
+      "distance": 24.53924759419251,
+      "similarity": 75.46075240580748
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 16.479045845104793,
+      "similarity": 83.52095415489521
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 28.702890014709432,
+      "similarity": 71.29710998529058
+    },
+    {
+      "characterA": "character.gate7.greek-myth.aphrodite",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 23.824137332769364,
+      "similarity": 76.17586266723063
+    },
+    {
+      "characterA": "character.gate7.greek-myth.apollo",
+      "characterB": "character.gate7.greek-myth.ariadne",
+      "distance": 26.95540551471786,
+      "similarity": 73.04459448528215
+    },
+    {
+      "characterA": "character.gate7.greek-myth.apollo",
+      "characterB": "character.gate7.greek-myth.artemis",
+      "distance": 21.123363997010944,
+      "similarity": 78.87663600298906
+    },
+    {
+      "characterA": "character.gate7.greek-myth.apollo",
+      "characterB": "character.gate7.greek-myth.atalanta",
+      "distance": 20.036538675531506,
+      "similarity": 79.9634613244685
+    },
+    {
+      "characterA": "character.gate7.greek-myth.apollo",
+      "characterB": "character.gate7.greek-myth.athena",
+      "distance": 16.217274740226852,
+      "similarity": 83.78272525977314
+    },
+    {
+      "characterA": "character.gate7.greek-myth.apollo",
+      "characterB": "character.gate7.greek-myth.demeter",
+      "distance": 27.244245416178135,
+      "similarity": 72.75575458382187
+    },
+    {
+      "characterA": "character.gate7.greek-myth.apollo",
+      "characterB": "character.gate7.greek-myth.dionysus",
+      "distance": 31.32189546261814,
+      "similarity": 68.67810453738186
+    },
+    {
+      "characterA": "character.gate7.greek-myth.apollo",
+      "characterB": "character.gate7.greek-myth.hades",
+      "distance": 25.373627267276742,
+      "similarity": 74.62637273272325
+    },
+    {
+      "characterA": "character.gate7.greek-myth.apollo",
+      "characterB": "character.gate7.greek-myth.hecate",
+      "distance": 26.80733458911806,
+      "similarity": 73.19266541088194
+    },
+    {
+      "characterA": "character.gate7.greek-myth.apollo",
+      "characterB": "character.gate7.greek-myth.hephaestus",
+      "distance": 23.535070922323076,
+      "similarity": 76.46492907767693
+    },
+    {
+      "characterA": "character.gate7.greek-myth.apollo",
+      "characterB": "character.gate7.greek-myth.hera",
+      "distance": 12.45130252213866,
+      "similarity": 87.54869747786134
+    },
+    {
+      "characterA": "character.gate7.greek-myth.apollo",
+      "characterB": "character.gate7.greek-myth.heracles",
+      "distance": 17.18102944895224,
+      "similarity": 82.81897055104776
+    },
+    {
+      "characterA": "character.gate7.greek-myth.apollo",
+      "characterB": "character.gate7.greek-myth.hermes",
+      "distance": 26.92152594025764,
+      "similarity": 73.07847405974236
+    },
+    {
+      "characterA": "character.gate7.greek-myth.apollo",
+      "characterB": "character.gate7.greek-myth.hestia",
+      "distance": 34.2315516247446,
+      "similarity": 65.7684483752554
+    },
+    {
+      "characterA": "character.gate7.greek-myth.apollo",
+      "characterB": "character.gate7.greek-myth.icarus",
+      "distance": 33.28256687279275,
+      "similarity": 66.71743312720724
+    },
+    {
+      "characterA": "character.gate7.greek-myth.apollo",
+      "characterB": "character.gate7.greek-myth.odysseus",
+      "distance": 22.473953871539543,
+      "similarity": 77.52604612846045
+    },
+    {
+      "characterA": "character.gate7.greek-myth.apollo",
+      "characterB": "character.gate7.greek-myth.penelope",
+      "distance": 27.075263045732964,
+      "similarity": 72.92473695426703
+    },
+    {
+      "characterA": "character.gate7.greek-myth.apollo",
+      "characterB": "character.gate7.greek-myth.persephone",
+      "distance": 24.648268050796794,
+      "similarity": 75.35173194920321
+    },
+    {
+      "characterA": "character.gate7.greek-myth.apollo",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 23.913143414189573,
+      "similarity": 76.08685658581042
+    },
+    {
+      "characterA": "character.gate7.greek-myth.apollo",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 29.107165341815882,
+      "similarity": 70.89283465818411
+    },
+    {
+      "characterA": "character.gate7.greek-myth.apollo",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 13.135837176998326,
+      "similarity": 86.86416282300168
+    },
+    {
+      "characterA": "character.gate7.greek-myth.ariadne",
+      "characterB": "character.gate7.greek-myth.artemis",
+      "distance": 16.4336697722513,
+      "similarity": 83.5663302277487
+    },
+    {
+      "characterA": "character.gate7.greek-myth.ariadne",
+      "characterB": "character.gate7.greek-myth.atalanta",
+      "distance": 21.686028746516953,
+      "similarity": 78.31397125348305
+    },
+    {
+      "characterA": "character.gate7.greek-myth.ariadne",
+      "characterB": "character.gate7.greek-myth.athena",
+      "distance": 23.862323448259282,
+      "similarity": 76.13767655174073
+    },
+    {
+      "characterA": "character.gate7.greek-myth.ariadne",
+      "characterB": "character.gate7.greek-myth.demeter",
+      "distance": 20.42485428317869,
+      "similarity": 79.57514571682131
+    },
+    {
+      "characterA": "character.gate7.greek-myth.ariadne",
+      "characterB": "character.gate7.greek-myth.dionysus",
+      "distance": 26.114878892373188,
+      "similarity": 73.88512110762682
+    },
+    {
+      "characterA": "character.gate7.greek-myth.ariadne",
+      "characterB": "character.gate7.greek-myth.hades",
+      "distance": 33.81241600333423,
+      "similarity": 66.18758399666578
+    },
+    {
+      "characterA": "character.gate7.greek-myth.ariadne",
+      "characterB": "character.gate7.greek-myth.hecate",
+      "distance": 14.29737203690147,
+      "similarity": 85.70262796309854
+    },
+    {
+      "characterA": "character.gate7.greek-myth.ariadne",
+      "characterB": "character.gate7.greek-myth.hephaestus",
+      "distance": 21.048187591176642,
+      "similarity": 78.95181240882336
+    },
+    {
+      "characterA": "character.gate7.greek-myth.ariadne",
+      "characterB": "character.gate7.greek-myth.hera",
+      "distance": 29.536078153061474,
+      "similarity": 70.46392184693852
+    },
+    {
+      "characterA": "character.gate7.greek-myth.ariadne",
+      "characterB": "character.gate7.greek-myth.heracles",
+      "distance": 21.143097400465937,
+      "similarity": 78.85690259953407
+    },
+    {
+      "characterA": "character.gate7.greek-myth.ariadne",
+      "characterB": "character.gate7.greek-myth.hermes",
+      "distance": 19.7391283437979,
+      "similarity": 80.2608716562021
+    },
+    {
+      "characterA": "character.gate7.greek-myth.ariadne",
+      "characterB": "character.gate7.greek-myth.hestia",
+      "distance": 28.953056418667312,
+      "similarity": 71.04694358133268
+    },
+    {
+      "characterA": "character.gate7.greek-myth.ariadne",
+      "characterB": "character.gate7.greek-myth.icarus",
+      "distance": 28.66124995369701,
+      "similarity": 71.33875004630299
+    },
+    {
+      "characterA": "character.gate7.greek-myth.ariadne",
+      "characterB": "character.gate7.greek-myth.odysseus",
+      "distance": 21.98957672889947,
+      "similarity": 78.01042327110054
+    },
+    {
+      "characterA": "character.gate7.greek-myth.ariadne",
+      "characterB": "character.gate7.greek-myth.penelope",
+      "distance": 21.19147476274569,
+      "similarity": 78.80852523725432
+    },
+    {
+      "characterA": "character.gate7.greek-myth.ariadne",
+      "characterB": "character.gate7.greek-myth.persephone",
+      "distance": 9.86015757600155,
+      "similarity": 90.13984242399845
+    },
+    {
+      "characterA": "character.gate7.greek-myth.ariadne",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 28.0379499527798,
+      "similarity": 71.9620500472202
+    },
+    {
+      "characterA": "character.gate7.greek-myth.ariadne",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 15.469225682995287,
+      "similarity": 84.53077431700471
+    },
+    {
+      "characterA": "character.gate7.greek-myth.ariadne",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 31.290022406246464,
+      "similarity": 68.70997759375354
+    },
+    {
+      "characterA": "character.gate7.greek-myth.artemis",
+      "characterB": "character.gate7.greek-myth.atalanta",
+      "distance": 16.526014955387062,
+      "similarity": 83.47398504461293
+    },
+    {
+      "characterA": "character.gate7.greek-myth.artemis",
+      "characterB": "character.gate7.greek-myth.athena",
+      "distance": 14.556920351880901,
+      "similarity": 85.4430796481191
+    },
+    {
+      "characterA": "character.gate7.greek-myth.artemis",
+      "characterB": "character.gate7.greek-myth.demeter",
+      "distance": 21.44720337832165,
+      "similarity": 78.55279662167835
+    },
+    {
+      "characterA": "character.gate7.greek-myth.artemis",
+      "characterB": "character.gate7.greek-myth.dionysus",
+      "distance": 32.34030297487254,
+      "similarity": 67.65969702512746
+    },
+    {
+      "characterA": "character.gate7.greek-myth.artemis",
+      "characterB": "character.gate7.greek-myth.hades",
+      "distance": 24.00054584532115,
+      "similarity": 75.99945415467886
+    },
+    {
+      "characterA": "character.gate7.greek-myth.artemis",
+      "characterB": "character.gate7.greek-myth.hecate",
+      "distance": 13.20149521768397,
+      "similarity": 86.79850478231603
+    },
+    {
+      "characterA": "character.gate7.greek-myth.artemis",
+      "characterB": "character.gate7.greek-myth.hephaestus",
+      "distance": 13.735492545173441,
+      "similarity": 86.26450745482656
+    },
+    {
+      "characterA": "character.gate7.greek-myth.artemis",
+      "characterB": "character.gate7.greek-myth.hera",
+      "distance": 23.253492013667415,
+      "similarity": 76.74650798633259
+    },
+    {
+      "characterA": "character.gate7.greek-myth.artemis",
+      "characterB": "character.gate7.greek-myth.heracles",
+      "distance": 16.781540076412668,
+      "similarity": 83.21845992358733
+    },
+    {
+      "characterA": "character.gate7.greek-myth.artemis",
+      "characterB": "character.gate7.greek-myth.hermes",
+      "distance": 26.20368653019887,
+      "similarity": 73.79631346980113
+    },
+    {
+      "characterA": "character.gate7.greek-myth.artemis",
+      "characterB": "character.gate7.greek-myth.hestia",
+      "distance": 27.57752074888208,
+      "similarity": 72.42247925111792
+    },
+    {
+      "characterA": "character.gate7.greek-myth.artemis",
+      "characterB": "character.gate7.greek-myth.icarus",
+      "distance": 32.31240788082448,
+      "similarity": 67.68759211917552
+    },
+    {
+      "characterA": "character.gate7.greek-myth.artemis",
+      "characterB": "character.gate7.greek-myth.odysseus",
+      "distance": 21.65610536461528,
+      "similarity": 78.34389463538471
+    },
+    {
+      "characterA": "character.gate7.greek-myth.artemis",
+      "characterB": "character.gate7.greek-myth.penelope",
+      "distance": 17.885858383958098,
+      "similarity": 82.1141416160419
+    },
+    {
+      "characterA": "character.gate7.greek-myth.artemis",
+      "characterB": "character.gate7.greek-myth.persephone",
+      "distance": 14.99126383152453,
+      "similarity": 85.00873616847547
+    },
+    {
+      "characterA": "character.gate7.greek-myth.artemis",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 27.75390920181394,
+      "similarity": 72.24609079818606
+    },
+    {
+      "characterA": "character.gate7.greek-myth.artemis",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 14.951157744600586,
+      "similarity": 85.04884225539942
+    },
+    {
+      "characterA": "character.gate7.greek-myth.artemis",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 26.10350576264492,
+      "similarity": 73.89649423735509
+    },
+    {
+      "characterA": "character.gate7.greek-myth.atalanta",
+      "characterB": "character.gate7.greek-myth.athena",
+      "distance": 24.06650175140164,
+      "similarity": 75.93349824859837
+    },
+    {
+      "characterA": "character.gate7.greek-myth.atalanta",
+      "characterB": "character.gate7.greek-myth.demeter",
+      "distance": 30.759952413634892,
+      "similarity": 69.24004758636511
+    },
+    {
+      "characterA": "character.gate7.greek-myth.atalanta",
+      "characterB": "character.gate7.greek-myth.dionysus",
+      "distance": 20.998440366288964,
+      "similarity": 79.00155963371104
+    },
+    {
+      "characterA": "character.gate7.greek-myth.atalanta",
+      "characterB": "character.gate7.greek-myth.hades",
+      "distance": 34.42211637987805,
+      "similarity": 65.57788362012195
+    },
+    {
+      "characterA": "character.gate7.greek-myth.atalanta",
+      "characterB": "character.gate7.greek-myth.hecate",
+      "distance": 23.077995720228436,
+      "similarity": 76.92200427977156
+    },
+    {
+      "characterA": "character.gate7.greek-myth.atalanta",
+      "characterB": "character.gate7.greek-myth.hephaestus",
+      "distance": 25.824229508241345,
+      "similarity": 74.17577049175866
+    },
+    {
+      "characterA": "character.gate7.greek-myth.atalanta",
+      "characterB": "character.gate7.greek-myth.hera",
+      "distance": 24.91329944192397,
+      "similarity": 75.08670055807603
+    },
+    {
+      "characterA": "character.gate7.greek-myth.atalanta",
+      "characterB": "character.gate7.greek-myth.heracles",
+      "distance": 10.194398667510493,
+      "similarity": 89.8056013324895
+    },
+    {
+      "characterA": "character.gate7.greek-myth.atalanta",
+      "characterB": "character.gate7.greek-myth.hermes",
+      "distance": 18.62277799529406,
+      "similarity": 81.37722200470594
+    },
+    {
+      "characterA": "character.gate7.greek-myth.atalanta",
+      "characterB": "character.gate7.greek-myth.hestia",
+      "distance": 40.246999399939,
+      "similarity": 59.753000600061
+    },
+    {
+      "characterA": "character.gate7.greek-myth.atalanta",
+      "characterB": "character.gate7.greek-myth.icarus",
+      "distance": 19.822685605861302,
+      "similarity": 80.1773143941387
+    },
+    {
+      "characterA": "character.gate7.greek-myth.atalanta",
+      "characterB": "character.gate7.greek-myth.odysseus",
+      "distance": 12.501877588244136,
+      "similarity": 87.49812241175586
+    },
+    {
+      "characterA": "character.gate7.greek-myth.atalanta",
+      "characterB": "character.gate7.greek-myth.penelope",
+      "distance": 31.22855596122851,
+      "similarity": 68.77144403877149
+    },
+    {
+      "characterA": "character.gate7.greek-myth.atalanta",
+      "characterB": "character.gate7.greek-myth.persephone",
+      "distance": 23.77983072574273,
+      "similarity": 76.22016927425727
+    },
+    {
+      "characterA": "character.gate7.greek-myth.atalanta",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 17.056546080380393,
+      "similarity": 82.9434539196196
+    },
+    {
+      "characterA": "character.gate7.greek-myth.atalanta",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 18.190164817006714,
+      "similarity": 81.80983518299328
+    },
+    {
+      "characterA": "character.gate7.greek-myth.atalanta",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 19.303935386272403,
+      "similarity": 80.6960646137276
+    },
+    {
+      "characterA": "character.gate7.greek-myth.athena",
+      "characterB": "character.gate7.greek-myth.demeter",
+      "distance": 20.001964968974608,
+      "similarity": 79.9980350310254
+    },
+    {
+      "characterA": "character.gate7.greek-myth.athena",
+      "characterB": "character.gate7.greek-myth.dionysus",
+      "distance": 38.165463708532826,
+      "similarity": 61.834536291467174
+    },
+    {
+      "characterA": "character.gate7.greek-myth.athena",
+      "characterB": "character.gate7.greek-myth.hades",
+      "distance": 17.38015733518063,
+      "similarity": 82.61984266481937
+    },
+    {
+      "characterA": "character.gate7.greek-myth.athena",
+      "characterB": "character.gate7.greek-myth.hecate",
+      "distance": 17.44360845646716,
+      "similarity": 82.55639154353284
+    },
+    {
+      "characterA": "character.gate7.greek-myth.athena",
+      "characterB": "character.gate7.greek-myth.hephaestus",
+      "distance": 12.138573975798757,
+      "similarity": 87.86142602420125
+    },
+    {
+      "characterA": "character.gate7.greek-myth.athena",
+      "characterB": "character.gate7.greek-myth.hera",
+      "distance": 19.451204203806146,
+      "similarity": 80.54879579619386
+    },
+    {
+      "characterA": "character.gate7.greek-myth.athena",
+      "characterB": "character.gate7.greek-myth.heracles",
+      "distance": 21.837730259395,
+      "similarity": 78.162269740605
+    },
+    {
+      "characterA": "character.gate7.greek-myth.athena",
+      "characterB": "character.gate7.greek-myth.hermes",
+      "distance": 30.752924382546166,
+      "similarity": 69.24707561745383
+    },
+    {
+      "characterA": "character.gate7.greek-myth.athena",
+      "characterB": "character.gate7.greek-myth.hestia",
+      "distance": 24.334190728847908,
+      "similarity": 75.66580927115209
+    },
+    {
+      "characterA": "character.gate7.greek-myth.athena",
+      "characterB": "character.gate7.greek-myth.icarus",
+      "distance": 40.20618258307956,
+      "similarity": 59.79381741692044
+    },
+    {
+      "characterA": "character.gate7.greek-myth.athena",
+      "characterB": "character.gate7.greek-myth.odysseus",
+      "distance": 25.39366905249413,
+      "similarity": 74.60633094750587
+    },
+    {
+      "characterA": "character.gate7.greek-myth.athena",
+      "characterB": "character.gate7.greek-myth.penelope",
+      "distance": 14.430377952786335,
+      "similarity": 85.56962204721367
+    },
+    {
+      "characterA": "character.gate7.greek-myth.athena",
+      "characterB": "character.gate7.greek-myth.persephone",
+      "distance": 18.9371518588202,
+      "similarity": 81.0628481411798
+    },
+    {
+      "characterA": "character.gate7.greek-myth.athena",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 32.45272006013224,
+      "similarity": 67.54727993986776
+    },
+    {
+      "characterA": "character.gate7.greek-myth.athena",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 23.18635346274966,
+      "similarity": 76.81364653725034
+    },
+    {
+      "characterA": "character.gate7.greek-myth.athena",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 23.100218339579484,
+      "similarity": 76.89978166042052
+    },
+    {
+      "characterA": "character.gate7.greek-myth.demeter",
+      "characterB": "character.gate7.greek-myth.dionysus",
+      "distance": 39.62785399472288,
+      "similarity": 60.37214600527712
+    },
+    {
+      "characterA": "character.gate7.greek-myth.demeter",
+      "characterB": "character.gate7.greek-myth.hades",
+      "distance": 25.615054252661892,
+      "similarity": 74.38494574733811
+    },
+    {
+      "characterA": "character.gate7.greek-myth.demeter",
+      "characterB": "character.gate7.greek-myth.hecate",
+      "distance": 19.71787919187374,
+      "similarity": 80.28212080812625
+    },
+    {
+      "characterA": "character.gate7.greek-myth.demeter",
+      "characterB": "character.gate7.greek-myth.hephaestus",
+      "distance": 22.334886647844275,
+      "similarity": 77.66511335215573
+    },
+    {
+      "characterA": "character.gate7.greek-myth.demeter",
+      "characterB": "character.gate7.greek-myth.hera",
+      "distance": 23.60019983632364,
+      "similarity": 76.39980016367636
+    },
+    {
+      "characterA": "character.gate7.greek-myth.demeter",
+      "characterB": "character.gate7.greek-myth.heracles",
+      "distance": 26.581915906779724,
+      "similarity": 73.41808409322027
+    },
+    {
+      "characterA": "character.gate7.greek-myth.demeter",
+      "characterB": "character.gate7.greek-myth.hermes",
+      "distance": 33.91145675967517,
+      "similarity": 66.08854324032484
+    },
+    {
+      "characterA": "character.gate7.greek-myth.demeter",
+      "characterB": "character.gate7.greek-myth.hestia",
+      "distance": 19.113885302410697,
+      "similarity": 80.8861146975893
+    },
+    {
+      "characterA": "character.gate7.greek-myth.demeter",
+      "characterB": "character.gate7.greek-myth.icarus",
+      "distance": 43.798317050078694,
+      "similarity": 56.201682949921306
+    },
+    {
+      "characterA": "character.gate7.greek-myth.demeter",
+      "characterB": "character.gate7.greek-myth.odysseus",
+      "distance": 32.85338609893871,
+      "similarity": 67.1466139010613
+    },
+    {
+      "characterA": "character.gate7.greek-myth.demeter",
+      "characterB": "character.gate7.greek-myth.penelope",
+      "distance": 14.016521754560575,
+      "similarity": 85.98347824543943
+    },
+    {
+      "characterA": "character.gate7.greek-myth.demeter",
+      "characterB": "character.gate7.greek-myth.persephone",
+      "distance": 16.63701875376416,
+      "similarity": 83.36298124623585
+    },
+    {
+      "characterA": "character.gate7.greek-myth.demeter",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 35.429368815609585,
+      "similarity": 64.57063118439041
+    },
+    {
+      "characterA": "character.gate7.greek-myth.demeter",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 22.45558449716173,
+      "similarity": 77.54441550283826
+    },
+    {
+      "characterA": "character.gate7.greek-myth.demeter",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 33.184873178306134,
+      "similarity": 66.81512682169387
+    },
+    {
+      "characterA": "character.gate7.greek-myth.dionysus",
+      "characterB": "character.gate7.greek-myth.hades",
+      "distance": 47.50380357099618,
+      "similarity": 52.49619642900382
+    },
+    {
+      "characterA": "character.gate7.greek-myth.dionysus",
+      "characterB": "character.gate7.greek-myth.hecate",
+      "distance": 33.61313425968821,
+      "similarity": 66.38686574031179
+    },
+    {
+      "characterA": "character.gate7.greek-myth.dionysus",
+      "characterB": "character.gate7.greek-myth.hephaestus",
+      "distance": 39.013489997009046,
+      "similarity": 60.986510002990954
+    },
+    {
+      "characterA": "character.gate7.greek-myth.dionysus",
+      "characterB": "character.gate7.greek-myth.hera",
+      "distance": 36.343340902393635,
+      "similarity": 63.656659097606365
+    },
+    {
+      "characterA": "character.gate7.greek-myth.dionysus",
+      "characterB": "character.gate7.greek-myth.heracles",
+      "distance": 23.756129983446225,
+      "similarity": 76.24387001655377
+    },
+    {
+      "characterA": "character.gate7.greek-myth.dionysus",
+      "characterB": "character.gate7.greek-myth.hermes",
+      "distance": 11.14944140610292,
+      "similarity": 88.85055859389708
+    },
+    {
+      "characterA": "character.gate7.greek-myth.dionysus",
+      "characterB": "character.gate7.greek-myth.hestia",
+      "distance": 50.527220386639115,
+      "similarity": 49.472779613360885
+    },
+    {
+      "characterA": "character.gate7.greek-myth.dionysus",
+      "characterB": "character.gate7.greek-myth.icarus",
+      "distance": 10.762014713736919,
+      "similarity": 89.23798528626308
+    },
+    {
+      "characterA": "character.gate7.greek-myth.dionysus",
+      "characterB": "character.gate7.greek-myth.odysseus",
+      "distance": 16.624546485589565,
+      "similarity": 83.37545351441044
+    },
+    {
+      "characterA": "character.gate7.greek-myth.dionysus",
+      "characterB": "character.gate7.greek-myth.penelope",
+      "distance": 42.63493862158564,
+      "similarity": 57.36506137841436
+    },
+    {
+      "characterA": "character.gate7.greek-myth.dionysus",
+      "characterB": "character.gate7.greek-myth.persephone",
+      "distance": 30.411371695210978,
+      "similarity": 69.58862830478903
+    },
+    {
+      "characterA": "character.gate7.greek-myth.dionysus",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 16.811308317208525,
+      "similarity": 83.18869168279147
+    },
+    {
+      "characterA": "character.gate7.greek-myth.dionysus",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 29.053932683318656,
+      "similarity": 70.94606731668134
+    },
+    {
+      "characterA": "character.gate7.greek-myth.dionysus",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 27.624825870343727,
+      "similarity": 72.37517412965627
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hades",
+      "characterB": "character.gate7.greek-myth.hecate",
+      "distance": 27.195074046631067,
+      "similarity": 72.80492595336894
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hades",
+      "characterB": "character.gate7.greek-myth.hephaestus",
+      "distance": 20.37101288446072,
+      "similarity": 79.62898711553927
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hades",
+      "characterB": "character.gate7.greek-myth.hera",
+      "distance": 22.843687555545213,
+      "similarity": 77.15631244445478
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hades",
+      "characterB": "character.gate7.greek-myth.heracles",
+      "distance": 31.58166789016835,
+      "similarity": 68.41833210983165
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hades",
+      "characterB": "character.gate7.greek-myth.hermes",
+      "distance": 41.26551580629794,
+      "similarity": 58.73448419370206
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hades",
+      "characterB": "character.gate7.greek-myth.hestia",
+      "distance": 22.516466560620604,
+      "similarity": 77.4835334393794
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hades",
+      "characterB": "character.gate7.greek-myth.icarus",
+      "distance": 49.42848037810876,
+      "similarity": 50.57151962189124
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hades",
+      "characterB": "character.gate7.greek-myth.odysseus",
+      "distance": 36.25756960569462,
+      "similarity": 63.74243039430538
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hades",
+      "characterB": "character.gate7.greek-myth.penelope",
+      "distance": 20.58086617229087,
+      "similarity": 79.41913382770913
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hades",
+      "characterB": "character.gate7.greek-myth.persephone",
+      "distance": 26.6140948308997,
+      "similarity": 73.3859051691003
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hades",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 38.83612418206425,
+      "similarity": 61.16387581793575
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hades",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 34.911116083575344,
+      "similarity": 65.08888391642466
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hades",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 30.28344987356198,
+      "similarity": 69.71655012643802
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hecate",
+      "characterB": "character.gate7.greek-myth.hephaestus",
+      "distance": 12.424444141573264,
+      "similarity": 87.57555585842674
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hecate",
+      "characterB": "character.gate7.greek-myth.hera",
+      "distance": 30.049595104408056,
+      "similarity": 69.95040489559194
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hecate",
+      "characterB": "character.gate7.greek-myth.heracles",
+      "distance": 24.350694689838505,
+      "similarity": 75.6493053101615
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hecate",
+      "characterB": "character.gate7.greek-myth.hermes",
+      "distance": 25.328152002125908,
+      "similarity": 74.6718479978741
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hecate",
+      "characterB": "character.gate7.greek-myth.hestia",
+      "distance": 23.087360197159015,
+      "similarity": 76.91263980284099
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hecate",
+      "characterB": "character.gate7.greek-myth.icarus",
+      "distance": 35.55541833428154,
+      "similarity": 64.44458166571846
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hecate",
+      "characterB": "character.gate7.greek-myth.odysseus",
+      "distance": 23.942069823295995,
+      "similarity": 76.057930176704
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hecate",
+      "characterB": "character.gate7.greek-myth.penelope",
+      "distance": 13.086544307852908,
+      "similarity": 86.9134556921471
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hecate",
+      "characterB": "character.gate7.greek-myth.persephone",
+      "distance": 9.807536537059862,
+      "similarity": 90.19246346294014
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hecate",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 33.69047394938958,
+      "similarity": 66.30952605061043
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hecate",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 15.166038824441076,
+      "similarity": 84.83396117555893
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hecate",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 31.996929437834837,
+      "similarity": 68.00307056216516
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hephaestus",
+      "characterB": "character.gate7.greek-myth.hera",
+      "distance": 26.977104962166305,
+      "similarity": 73.02289503783369
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hephaestus",
+      "characterB": "character.gate7.greek-myth.heracles",
+      "distance": 26.48415526969559,
+      "similarity": 73.51584473030441
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hephaestus",
+      "characterB": "character.gate7.greek-myth.hermes",
+      "distance": 31.091286918857865,
+      "similarity": 68.90871308114214
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hephaestus",
+      "characterB": "character.gate7.greek-myth.hestia",
+      "distance": 21.92673389697258,
+      "similarity": 78.07326610302742
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hephaestus",
+      "characterB": "character.gate7.greek-myth.icarus",
+      "distance": 39.80262438956686,
+      "similarity": 60.19737561043314
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hephaestus",
+      "characterB": "character.gate7.greek-myth.odysseus",
+      "distance": 27.073730802446097,
+      "similarity": 72.9262691975539
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hephaestus",
+      "characterB": "character.gate7.greek-myth.penelope",
+      "distance": 12.237461277376278,
+      "similarity": 87.76253872262372
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hephaestus",
+      "characterB": "character.gate7.greek-myth.persephone",
+      "distance": 16.19976278871022,
+      "similarity": 83.80023721128978
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hephaestus",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 36.20767367821043,
+      "similarity": 63.79232632178957
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hephaestus",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 23.25011151778674,
+      "similarity": 76.74988848221327
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hephaestus",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 30.026116725103154,
+      "similarity": 69.97388327489685
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hera",
+      "characterB": "character.gate7.greek-myth.heracles",
+      "distance": 19.286961905995426,
+      "similarity": 80.71303809400457
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hera",
+      "characterB": "character.gate7.greek-myth.hermes",
+      "distance": 33.69650053746851,
+      "similarity": 66.30349946253149
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hera",
+      "characterB": "character.gate7.greek-myth.hestia",
+      "distance": 32.73774313124701,
+      "similarity": 67.26225686875298
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hera",
+      "characterB": "character.gate7.greek-myth.icarus",
+      "distance": 38.26561958104686,
+      "similarity": 61.73438041895314
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hera",
+      "characterB": "character.gate7.greek-myth.odysseus",
+      "distance": 29.561718429525545,
+      "similarity": 70.43828157047446
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hera",
+      "characterB": "character.gate7.greek-myth.penelope",
+      "distance": 27.43233039848607,
+      "similarity": 72.56766960151393
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hera",
+      "characterB": "character.gate7.greek-myth.persephone",
+      "distance": 26.39496776175536,
+      "similarity": 73.60503223824463
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hera",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 25.207609580958405,
+      "similarity": 74.7923904190416
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hera",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 31.17341270038694,
+      "similarity": 68.82658729961307
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hera",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 18.7961949136372,
+      "similarity": 81.20380508636279
+    },
+    {
+      "characterA": "character.gate7.greek-myth.heracles",
+      "characterB": "character.gate7.greek-myth.hermes",
+      "distance": 21.17859181087598,
+      "similarity": 78.82140818912401
+    },
+    {
+      "characterA": "character.gate7.greek-myth.heracles",
+      "characterB": "character.gate7.greek-myth.hestia",
+      "distance": 37.52891170782599,
+      "similarity": 62.47108829217401
+    },
+    {
+      "characterA": "character.gate7.greek-myth.heracles",
+      "characterB": "character.gate7.greek-myth.icarus",
+      "distance": 24.358135751583625,
+      "similarity": 75.64186424841637
+    },
+    {
+      "characterA": "character.gate7.greek-myth.heracles",
+      "characterB": "character.gate7.greek-myth.odysseus",
+      "distance": 15.855102632149135,
+      "similarity": 84.14489736785086
+    },
+    {
+      "characterA": "character.gate7.greek-myth.heracles",
+      "characterB": "character.gate7.greek-myth.penelope",
+      "distance": 29.598108637791327,
+      "similarity": 70.40189136220867
+    },
+    {
+      "characterA": "character.gate7.greek-myth.heracles",
+      "characterB": "character.gate7.greek-myth.persephone",
+      "distance": 22.906493044130215,
+      "similarity": 77.09350695586978
+    },
+    {
+      "characterA": "character.gate7.greek-myth.heracles",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 14.642314704740633,
+      "similarity": 85.35768529525937
+    },
+    {
+      "characterA": "character.gate7.greek-myth.heracles",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 18.728466528663894,
+      "similarity": 81.27153347133611
+    },
+    {
+      "characterA": "character.gate7.greek-myth.heracles",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 16.459557423202043,
+      "similarity": 83.54044257679796
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hermes",
+      "characterB": "character.gate7.greek-myth.hestia",
+      "distance": 42.76686061440829,
+      "similarity": 57.23313938559171
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hermes",
+      "characterB": "character.gate7.greek-myth.icarus",
+      "distance": 17.343435640764127,
+      "similarity": 82.65656435923587
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hermes",
+      "characterB": "character.gate7.greek-myth.odysseus",
+      "distance": 11.146307669918727,
+      "similarity": 88.85369233008127
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hermes",
+      "characterB": "character.gate7.greek-myth.penelope",
+      "distance": 34.608540733510516,
+      "similarity": 65.39145926648948
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hermes",
+      "characterB": "character.gate7.greek-myth.persephone",
+      "distance": 23.154125704027432,
+      "similarity": 76.84587429597256
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hermes",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 20.19328004440995,
+      "similarity": 79.80671995559005
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hermes",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 23.430189908036116,
+      "similarity": 76.56981009196389
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hermes",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 25.32910023623604,
+      "similarity": 74.67089976376396
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hestia",
+      "characterB": "character.gate7.greek-myth.icarus",
+      "distance": 53.75774545594848,
+      "similarity": 46.24225454405152
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hestia",
+      "characterB": "character.gate7.greek-myth.odysseus",
+      "distance": 41.916271293217825,
+      "similarity": 58.083728706782175
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hestia",
+      "characterB": "character.gate7.greek-myth.penelope",
+      "distance": 13.475353532966322,
+      "similarity": 86.52464646703368
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hestia",
+      "characterB": "character.gate7.greek-myth.persephone",
+      "distance": 22.298686980359065,
+      "similarity": 77.70131301964093
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hestia",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 46.92877628564506,
+      "similarity": 53.07122371435494
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hestia",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 33.59708606620131,
+      "similarity": 66.40291393379869
+    },
+    {
+      "characterA": "character.gate7.greek-myth.hestia",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 41.897775367983755,
+      "similarity": 58.102224632016245
+    },
+    {
+      "characterA": "character.gate7.greek-myth.icarus",
+      "characterB": "character.gate7.greek-myth.odysseus",
+      "distance": 19.15815582194217,
+      "similarity": 80.84184417805783
+    },
+    {
+      "characterA": "character.gate7.greek-myth.icarus",
+      "characterB": "character.gate7.greek-myth.penelope",
+      "distance": 45.417375433487734,
+      "similarity": 54.582624566512266
+    },
+    {
+      "characterA": "character.gate7.greek-myth.icarus",
+      "characterB": "character.gate7.greek-myth.persephone",
+      "distance": 33.42906195821404,
+      "similarity": 66.57093804178595
+    },
+    {
+      "characterA": "character.gate7.greek-myth.icarus",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 18.220747327916406,
+      "similarity": 81.7792526720836
+    },
+    {
+      "characterA": "character.gate7.greek-myth.icarus",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 30.7250804341598,
+      "similarity": 69.27491956584021
+    },
+    {
+      "characterA": "character.gate7.greek-myth.icarus",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 29.967813884159668,
+      "similarity": 70.03218611584033
+    },
+    {
+      "characterA": "character.gate7.greek-myth.odysseus",
+      "characterB": "character.gate7.greek-myth.penelope",
+      "distance": 32.66356222066465,
+      "similarity": 67.33643777933534
+    },
+    {
+      "characterA": "character.gate7.greek-myth.odysseus",
+      "characterB": "character.gate7.greek-myth.persephone",
+      "distance": 24.17864733395074,
+      "similarity": 75.82135266604926
+    },
+    {
+      "characterA": "character.gate7.greek-myth.odysseus",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 17.71018506458456,
+      "similarity": 82.28981493541544
+    },
+    {
+      "characterA": "character.gate7.greek-myth.odysseus",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 20.52456191789236,
+      "similarity": 79.47543808210764
+    },
+    {
+      "characterA": "character.gate7.greek-myth.odysseus",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 18.178998391901327,
+      "similarity": 81.82100160809867
+    },
+    {
+      "characterA": "character.gate7.greek-myth.penelope",
+      "characterB": "character.gate7.greek-myth.persephone",
+      "distance": 14.34737472752602,
+      "similarity": 85.65262527247398
+    },
+    {
+      "characterA": "character.gate7.greek-myth.penelope",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 39.74734618039649,
+      "similarity": 60.25265381960351
+    },
+    {
+      "characterA": "character.gate7.greek-myth.penelope",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 23.65379849846771,
+      "similarity": 76.34620150153229
+    },
+    {
+      "characterA": "character.gate7.greek-myth.penelope",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 34.70166048151979,
+      "similarity": 65.29833951848022
+    },
+    {
+      "characterA": "character.gate7.greek-myth.persephone",
+      "characterB": "character.gate7.greek-myth.poseidon",
+      "distance": 30.00778647131935,
+      "similarity": 69.99221352868065
+    },
+    {
+      "characterA": "character.gate7.greek-myth.persephone",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 18.271006932381805,
+      "similarity": 81.72899306761819
+    },
+    {
+      "characterA": "character.gate7.greek-myth.persephone",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 30.45291304068882,
+      "similarity": 69.54708695931117
+    },
+    {
+      "characterA": "character.gate7.greek-myth.poseidon",
+      "characterB": "character.gate7.greek-myth.prometheus",
+      "distance": 28.562197510653036,
+      "similarity": 71.43780248934696
+    },
+    {
+      "characterA": "character.gate7.greek-myth.poseidon",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 18.123424491079017,
+      "similarity": 81.87657550892098
+    },
+    {
+      "characterA": "character.gate7.greek-myth.prometheus",
+      "characterB": "character.gate7.greek-myth.zeus",
+      "distance": 30.63141920960829,
+      "similarity": 69.36858079039172
+    }
+  ],
+  "dimensionCoverage": [
+    {
+      "dimensionId": "decisionWarmth",
+      "questionCount": 14,
+      "optionCount": 18,
+      "absoluteSignal": 510
+    },
+    {
+      "dimensionId": "desireVsResponsibility",
+      "questionCount": 15,
+      "optionCount": 27,
+      "absoluteSignal": 705
+    },
+    {
+      "dimensionId": "dominance",
+      "questionCount": 10,
+      "optionCount": 16,
+      "absoluteSignal": 360
+    },
+    {
+      "dimensionId": "exploration",
+      "questionCount": 11,
+      "optionCount": 14,
+      "absoluteSignal": 400
+    },
+    {
+      "dimensionId": "fateVsRebellion",
+      "questionCount": 13,
+      "optionCount": 28,
+      "absoluteSignal": 700
+    },
+    {
+      "dimensionId": "homeVsGlory",
+      "questionCount": 11,
+      "optionCount": 19,
+      "absoluteSignal": 465
+    },
+    {
+      "dimensionId": "principle",
+      "questionCount": 14,
+      "optionCount": 27,
+      "absoluteSignal": 620
+    },
+    {
+      "dimensionId": "risk",
+      "questionCount": 12,
+      "optionCount": 17,
+      "absoluteSignal": 410
+    },
+    {
+      "dimensionId": "socialEnergy",
+      "questionCount": 11,
+      "optionCount": 17,
+      "absoluteSignal": 445
+    },
+    {
+      "dimensionId": "stress",
+      "questionCount": 6,
+      "optionCount": 7,
+      "absoluteSignal": 170
+    },
+    {
+      "dimensionId": "structure",
+      "questionCount": 13,
+      "optionCount": 20,
+      "absoluteSignal": 485
+    }
+  ],
+  "questionContribution": [],
+  "diagnostics": [
+    {
+      "code": "UNREACHABLE_CHARACTER",
+      "characterIds": ["character.gate7.greek-myth.athena"],
+      "value": 0,
+      "threshold": 0
+    },
+    {
+      "code": "UNREACHABLE_CHARACTER",
+      "characterIds": ["character.gate7.greek-myth.prometheus"],
+      "value": 0,
+      "threshold": 0
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.greek-myth.zeus"],
+      "value": 0.0023,
+      "threshold": 0.01
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.greek-myth.apollo"],
+      "value": 0.0034,
+      "threshold": 0.01
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.greek-myth.dionysus"],
+      "value": 0.0086,
+      "threshold": 0.01
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.greek-myth.hecate"],
+      "value": 0.0019,
+      "threshold": 0.01
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.greek-myth.odysseus"],
+      "value": 0.0091,
+      "threshold": 0.01
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.greek-myth.penelope"],
+      "value": 0.0017,
+      "threshold": 0.01
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.greek-myth.antigone"],
+      "value": 0.0005,
+      "threshold": 0.01
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.greek-myth.atalanta"],
+      "value": 0.0033,
+      "threshold": 0.01
+    }
+  ],
+  "deferredDiagnostics": [],
+  "preferenceDistributions": {
+    "unrestricted": {
+      "character.gate7.greek-myth.athena": 0,
+      "character.gate7.greek-myth.prometheus": 0,
+      "character.gate7.greek-myth.zeus": 23,
+      "character.gate7.greek-myth.hera": 1408,
+      "character.gate7.greek-myth.poseidon": 1666,
+      "character.gate7.greek-myth.apollo": 34,
+      "character.gate7.greek-myth.artemis": 125,
+      "character.gate7.greek-myth.hermes": 100,
+      "character.gate7.greek-myth.hephaestus": 207,
+      "character.gate7.greek-myth.aphrodite": 366,
+      "character.gate7.greek-myth.demeter": 203,
+      "character.gate7.greek-myth.hestia": 826,
+      "character.gate7.greek-myth.hades": 1047,
+      "character.gate7.greek-myth.persephone": 1340,
+      "character.gate7.greek-myth.dionysus": 86,
+      "character.gate7.greek-myth.hecate": 19,
+      "character.gate7.greek-myth.heracles": 150,
+      "character.gate7.greek-myth.odysseus": 91,
+      "character.gate7.greek-myth.achilles": 202,
+      "character.gate7.greek-myth.penelope": 17,
+      "character.gate7.greek-myth.antigone": 5,
+      "character.gate7.greek-myth.ariadne": 616,
+      "character.gate7.greek-myth.atalanta": 33,
+      "character.gate7.greek-myth.icarus": 1436
+    },
+    "preferMale": {
+      "character.gate7.greek-myth.athena": 0,
+      "character.gate7.greek-myth.prometheus": 469,
+      "character.gate7.greek-myth.zeus": 163,
+      "character.gate7.greek-myth.hera": 0,
+      "character.gate7.greek-myth.poseidon": 2049,
+      "character.gate7.greek-myth.apollo": 812,
+      "character.gate7.greek-myth.artemis": 0,
+      "character.gate7.greek-myth.hermes": 574,
+      "character.gate7.greek-myth.hephaestus": 990,
+      "character.gate7.greek-myth.aphrodite": 0,
+      "character.gate7.greek-myth.demeter": 0,
+      "character.gate7.greek-myth.hestia": 0,
+      "character.gate7.greek-myth.hades": 2362,
+      "character.gate7.greek-myth.persephone": 0,
+      "character.gate7.greek-myth.dionysus": 158,
+      "character.gate7.greek-myth.hecate": 0,
+      "character.gate7.greek-myth.heracles": 539,
+      "character.gate7.greek-myth.odysseus": 146,
+      "character.gate7.greek-myth.achilles": 259,
+      "character.gate7.greek-myth.penelope": 0,
+      "character.gate7.greek-myth.antigone": 0,
+      "character.gate7.greek-myth.ariadne": 0,
+      "character.gate7.greek-myth.atalanta": 0,
+      "character.gate7.greek-myth.icarus": 1479
+    },
+    "preferFemale": {
+      "character.gate7.greek-myth.athena": 142,
+      "character.gate7.greek-myth.prometheus": 0,
+      "character.gate7.greek-myth.zeus": 0,
+      "character.gate7.greek-myth.hera": 2254,
+      "character.gate7.greek-myth.poseidon": 0,
+      "character.gate7.greek-myth.apollo": 0,
+      "character.gate7.greek-myth.artemis": 231,
+      "character.gate7.greek-myth.hermes": 0,
+      "character.gate7.greek-myth.hephaestus": 0,
+      "character.gate7.greek-myth.aphrodite": 2442,
+      "character.gate7.greek-myth.demeter": 222,
+      "character.gate7.greek-myth.hestia": 1154,
+      "character.gate7.greek-myth.hades": 0,
+      "character.gate7.greek-myth.persephone": 1673,
+      "character.gate7.greek-myth.dionysus": 0,
+      "character.gate7.greek-myth.hecate": 20,
+      "character.gate7.greek-myth.heracles": 0,
+      "character.gate7.greek-myth.odysseus": 0,
+      "character.gate7.greek-myth.achilles": 0,
+      "character.gate7.greek-myth.penelope": 90,
+      "character.gate7.greek-myth.antigone": 11,
+      "character.gate7.greek-myth.ariadne": 848,
+      "character.gate7.greek-myth.atalanta": 913,
+      "character.gate7.greek-myth.icarus": 0
+    }
+  },
+  "branchVariantVisits": {
+    "question.gate7.greek-myth.q01:base": 10000,
+    "question.gate7.greek-myth.q02:base": 10000,
+    "question.gate7.greek-myth.q03:base": 10000,
+    "question.gate7.greek-myth.q04:base": 10000,
+    "question.gate7.greek-myth.q05:base": 10000,
+    "question.gate7.greek-myth.q06:base": 10000,
+    "question.gate7.greek-myth.q07:base": 10000,
+    "question.gate7.greek-myth.q08:base": 10000,
+    "question.gate7.greek-myth.q09:base": 10000,
+    "question.gate7.greek-myth.q10:base": 10000,
+    "question.gate7.greek-myth.q11:base": 10000,
+    "question.gate7.greek-myth.q12:base": 10000,
+    "question.gate7.greek-myth.q13:base": 10000,
+    "question.gate7.greek-myth.q14:base": 10000,
+    "question.gate7.greek-myth.q15:base": 10000
+  },
+  "unvisitedBranchVariants": [],
+  "goldenAnswers": {
+    "character.gate7.greek-myth.icarus": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 91
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 0,
+            "question.gate7.greek-myth.q09.o2": 12,
+            "question.gate7.greek-myth.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o3"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.hestia": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 21
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 3,
+            "question.gate7.greek-myth.q09.o2": 8,
+            "question.gate7.greek-myth.q09.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.hera": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 41
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 3,
+            "question.gate7.greek-myth.q09.o2": 0,
+            "question.gate7.greek-myth.q09.o3": 9
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o2"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.ariadne": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 88
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 2,
+            "question.gate7.greek-myth.q09.o2": 3,
+            "question.gate7.greek-myth.q09.o3": 7
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o1"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.hephaestus": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 28
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 1,
+            "question.gate7.greek-myth.q09.o2": 4,
+            "question.gate7.greek-myth.q09.o3": 7
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o3"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.persephone": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 14
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 3,
+            "question.gate7.greek-myth.q09.o2": 9,
+            "question.gate7.greek-myth.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o2"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.poseidon": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 69
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 1,
+            "question.gate7.greek-myth.q09.o2": 6,
+            "question.gate7.greek-myth.q09.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o1"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.hades": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 30
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 12,
+            "question.gate7.greek-myth.q09.o2": 0,
+            "question.gate7.greek-myth.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o2"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.aphrodite": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 84
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 5,
+            "question.gate7.greek-myth.q09.o2": 2,
+            "question.gate7.greek-myth.q09.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.dionysus": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 71
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 0,
+            "question.gate7.greek-myth.q09.o2": 12,
+            "question.gate7.greek-myth.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o1"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.demeter": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 3
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 3,
+            "question.gate7.greek-myth.q09.o2": 1,
+            "question.gate7.greek-myth.q09.o3": 8
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.heracles": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 95
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 3,
+            "question.gate7.greek-myth.q09.o2": 1,
+            "question.gate7.greek-myth.q09.o3": 8
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.achilles": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 57
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 5,
+            "question.gate7.greek-myth.q09.o2": 4,
+            "question.gate7.greek-myth.q09.o3": 3
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.artemis": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 57
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 7,
+            "question.gate7.greek-myth.q09.o2": 1,
+            "question.gate7.greek-myth.q09.o3": 4
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.atalanta": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 73
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 4,
+            "question.gate7.greek-myth.q09.o2": 6,
+            "question.gate7.greek-myth.q09.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o3"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.hermes": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 76
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 12,
+            "question.gate7.greek-myth.q09.o2": 0,
+            "question.gate7.greek-myth.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o1"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.zeus": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 74
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 4,
+            "question.gate7.greek-myth.q09.o2": 2,
+            "question.gate7.greek-myth.q09.o3": 6
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.apollo": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 36
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 10,
+            "question.gate7.greek-myth.q09.o2": 2,
+            "question.gate7.greek-myth.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o3"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.odysseus": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 12
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 1,
+            "question.gate7.greek-myth.q09.o2": 9,
+            "question.gate7.greek-myth.q09.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o1"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.hecate": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 88
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 0,
+            "question.gate7.greek-myth.q09.o2": 6,
+            "question.gate7.greek-myth.q09.o3": 6
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.penelope": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 43
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 5,
+            "question.gate7.greek-myth.q09.o2": 2,
+            "question.gate7.greek-myth.q09.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o2"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.antigone": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 96
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 0,
+            "question.gate7.greek-myth.q09.o2": 0,
+            "question.gate7.greek-myth.q09.o3": 12
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o4"
+        }
+      }
+    ]
+  },
+  "samplingPolicy": "seeded typed responses; structured_profiles uses independent latent dimension preferences; zero hits means unobserved, not a mathematical impossibility",
+  "rawRankingPreserved": true
+}

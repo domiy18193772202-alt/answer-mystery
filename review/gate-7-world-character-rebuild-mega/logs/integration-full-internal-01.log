@@ -1,0 +1,717 @@
+$ vitest run --config scripts/vitest.integration.config.ts tests/integration/gate-3c-postgres.integration.test.ts tests/integration/gate-4-studio-postgres.integration.test.ts tests/integration/gate-5-multi-world-postgres.integration.test.ts tests/integration/gate-5-route-version-pin-regression.integration.test.ts tests/integration/gate-6-growth-commerce-postgres.integration.test.ts tests/integration/gate-6-http-security.integration.test.ts tests/integration/gate-7-world-rebuild-postgres.integration.test.ts
+
+ RUN  v4.1.11 D:/Projects2/answer-mystery
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix > 1/2 fresh migration and Gate4-to-Gate5 upgrade are repeat-safe without backfilling old attempts
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'truncate cascades to table "analytics_events"',
+  file: 'tablecmds.c',
+  line: '1857',
+  routine: 'ExecuteTruncateGuts'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix > 1/2 fresh migration and Gate4-to-Gate5 upgrade are repeat-safe without backfilling old attempts
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'truncate cascades to table "entitlements"',
+  file: 'tablecmds.c',
+  line: '1857',
+  routine: 'ExecuteTruncateGuts'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'truncate cascades to table "orders"',
+  file: 'tablecmds.c',
+  line: '1857',
+  routine: 'ExecuteTruncateGuts'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix > 1/2 fresh migration and Gate4-to-Gate5 upgrade are repeat-safe without backfilling old attempts
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'truncate cascades to table "profile_snapshots"',
+  file: 'tablecmds.c',
+  line: '1857',
+  routine: 'ExecuteTruncateGuts'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix > 1/2 fresh migration and Gate4-to-Gate5 upgrade are repeat-safe without backfilling old attempts
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'truncate cascades to table "profile_sources"',
+  file: 'tablecmds.c',
+  line: '1857',
+  routine: 'ExecuteTruncateGuts'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix > 1/2 fresh migration and Gate4-to-Gate5 upgrade are repeat-safe without backfilling old attempts
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'truncate cascades to table "referral_attributions"',
+  file: 'tablecmds.c',
+  line: '1857',
+  routine: 'ExecuteTruncateGuts'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix > 1/2 fresh migration and Gate4-to-Gate5 upgrade are repeat-safe without backfilling old attempts
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'truncate cascades to table "reward_ledger"',
+  file: 'tablecmds.c',
+  line: '1857',
+  routine: 'ExecuteTruncateGuts'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix > 1/2 fresh migration and Gate4-to-Gate5 upgrade are repeat-safe without backfilling old attempts
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'truncate cascades to table "share_links"',
+  file: 'tablecmds.c',
+  line: '1857',
+  routine: 'ExecuteTruncateGuts'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix > 1/2 fresh migration and Gate4-to-Gate5 upgrade are repeat-safe without backfilling old attempts
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'truncate cascades to table "payment_attempts"',
+  file: 'tablecmds.c',
+  line: '1857',
+  routine: 'ExecuteTruncateGuts'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix > 1/2 fresh migration and Gate4-to-Gate5 upgrade are repeat-safe without backfilling old attempts
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42P06',
+  message: 'schema "drizzle" already exists, skipping',
+  file: 'schemacmds.c',
+  line: '132',
+  routine: 'CreateSchemaCommand'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix > 1/2 fresh migration and Gate4-to-Gate5 upgrade are repeat-safe without backfilling old attempts
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42P07',
+  message: 'relation "__drizzle_migrations" already exists, skipping',
+  file: 'parse_utilcmd.c',
+  line: '207',
+  routine: 'transformCreateStmt'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "guest_session_credentials_anonymous_identity_id_anonymous_identities_id_fk" will be truncated to "guest_session_credentials_anonymous_identity_id_anonymous_ident"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "identity_claim_requests_anonymous_identity_id_anonymous_identities_id_fk" will be truncated to "identity_claim_requests_anonymous_identity_id_anonymous_identit"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "identity_claims_anonymous_identity_id_anonymous_identities_id_fk" will be truncated to "identity_claims_anonymous_identity_id_anonymous_identities_id_f"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "result_snapshots_supersedes_result_snapshot_id_result_snapshots_id_fk" will be truncated to "result_snapshots_supersedes_result_snapshot_id_result_snapshots"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "test_attempts_origin_anonymous_identity_id_anonymous_identities_id_fk" will be truncated to "test_attempts_origin_anonymous_identity_id_anonymous_identities"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_character_vectors_dimension_id_studio_global_dimensions_id_fk" will be truncated to "studio_character_vectors_dimension_id_studio_global_dimensions_"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_current_publications_publication_id_studio_publications_id_fk" will be truncated to "studio_current_publications_publication_id_studio_publications_"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_local_character_vectors_character_id_studio_characters_id_fk" will be truncated to "studio_local_character_vectors_character_id_studio_characters_i"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_local_character_vectors_dimension_id_studio_local_dimensions_id_fk" will be truncated to "studio_local_character_vectors_dimension_id_studio_local_dimens"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_publications_test_version_id_published_test_versions_id_fk" will be truncated to "studio_publications_test_version_id_published_test_versions_id_"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_publications_model_version_id_published_model_versions_id_fk" will be truncated to "studio_publications_model_version_id_published_model_versions_i"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_publications_result_template_version_id_published_result_template_versions_id_fk" will be truncated to "studio_publications_result_template_version_id_published_result"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "attempt_publication_bindings_publication_id_studio_publications_id_fk" will be truncated to "attempt_publication_bindings_publication_id_studio_publications"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "attempt_publication_bindings_test_version_id_published_test_versions_id_fk" will be truncated to "attempt_publication_bindings_test_version_id_published_test_ver"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "attempt_publication_bindings_model_version_id_published_model_versions_id_fk" will be truncated to "attempt_publication_bindings_model_version_id_published_model_v"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "attempt_publication_bindings_result_template_version_id_published_result_template_versions_id_fk" will be truncated to "attempt_publication_bindings_result_template_version_id_publish"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_content_pack_imports_imported_by_studio_admin_users_id_fk" will be truncated to "studio_content_pack_imports_imported_by_studio_admin_users_id_f"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "referral_attributions_invitee_anonymous_id_anonymous_identities_id_fk" will be truncated to "referral_attributions_invitee_anonymous_id_anonymous_identities"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+ ❯ tests/integration/gate-5-multi-world-postgres.integration.test.ts (6 tests | 1 failed) 62645ms
+     × 1/2 fresh migration and Gate4-to-Gate5 upgrade are repeat-safe without backfilling old attempts 7409ms
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure > migrates and repeat-migrates all 48 tables with 37 database protection triggers
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'truncate cascades to table "attempt_publication_bindings"',
+  file: 'tablecmds.c',
+  line: '1857',
+  routine: 'ExecuteTruncateGuts'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure > migrates and repeat-migrates all 48 tables with 37 database protection triggers
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'truncate cascades to table "studio_content_pack_imports"',
+  file: 'tablecmds.c',
+  line: '1857',
+  routine: 'ExecuteTruncateGuts'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure > migrates and repeat-migrates all 48 tables with 37 database protection triggers
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'truncate cascades to table "analytics_events"',
+  file: 'tablecmds.c',
+  line: '1857',
+  routine: 'ExecuteTruncateGuts'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure > migrates and repeat-migrates all 48 tables with 37 database protection triggers
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'truncate cascades to table "entitlements"',
+  file: 'tablecmds.c',
+  line: '1857',
+  routine: 'ExecuteTruncateGuts'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure > migrates and repeat-migrates all 48 tables with 37 database protection triggers
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'truncate cascades to table "orders"',
+  file: 'tablecmds.c',
+  line: '1857',
+  routine: 'ExecuteTruncateGuts'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure > migrates and repeat-migrates all 48 tables with 37 database protection triggers
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'truncate cascades to table "profile_snapshots"',
+  file: 'tablecmds.c',
+  line: '1857',
+  routine: 'ExecuteTruncateGuts'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure > migrates and repeat-migrates all 48 tables with 37 database protection triggers
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'truncate cascades to table "profile_sources"',
+  file: 'tablecmds.c',
+  line: '1857',
+  routine: 'ExecuteTruncateGuts'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure > migrates and repeat-migrates all 48 tables with 37 database protection triggers
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'truncate cascades to table "referral_attributions"',
+  file: 'tablecmds.c',
+  line: '1857',
+  routine: 'ExecuteTruncateGuts'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure > migrates and repeat-migrates all 48 tables with 37 database protection triggers
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'truncate cascades to table "reward_ledger"',
+  file: 'tablecmds.c',
+  line: '1857',
+  routine: 'ExecuteTruncateGuts'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure > migrates and repeat-migrates all 48 tables with 37 database protection triggers
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'truncate cascades to table "share_links"',
+  file: 'tablecmds.c',
+  line: '1857',
+  routine: 'ExecuteTruncateGuts'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure > migrates and repeat-migrates all 48 tables with 37 database protection triggers
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'truncate cascades to table "payment_attempts"',
+  file: 'tablecmds.c',
+  line: '1857',
+  routine: 'ExecuteTruncateGuts'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure > migrates and repeat-migrates all 48 tables with 37 database protection triggers
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42P06',
+  message: 'schema "drizzle" already exists, skipping',
+  file: 'schemacmds.c',
+  line: '132',
+  routine: 'CreateSchemaCommand'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure > migrates and repeat-migrates all 48 tables with 37 database protection triggers
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42P07',
+  message: 'relation "__drizzle_migrations" already exists, skipping',
+  file: 'parse_utilcmd.c',
+  line: '207',
+  routine: 'transformCreateStmt'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "guest_session_credentials_anonymous_identity_id_anonymous_identities_id_fk" will be truncated to "guest_session_credentials_anonymous_identity_id_anonymous_ident"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "identity_claim_requests_anonymous_identity_id_anonymous_identities_id_fk" will be truncated to "identity_claim_requests_anonymous_identity_id_anonymous_identit"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "identity_claims_anonymous_identity_id_anonymous_identities_id_fk" will be truncated to "identity_claims_anonymous_identity_id_anonymous_identities_id_f"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "result_snapshots_supersedes_result_snapshot_id_result_snapshots_id_fk" will be truncated to "result_snapshots_supersedes_result_snapshot_id_result_snapshots"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "test_attempts_origin_anonymous_identity_id_anonymous_identities_id_fk" will be truncated to "test_attempts_origin_anonymous_identity_id_anonymous_identities"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_character_vectors_dimension_id_studio_global_dimensions_id_fk" will be truncated to "studio_character_vectors_dimension_id_studio_global_dimensions_"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_current_publications_publication_id_studio_publications_id_fk" will be truncated to "studio_current_publications_publication_id_studio_publications_"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_local_character_vectors_character_id_studio_characters_id_fk" will be truncated to "studio_local_character_vectors_character_id_studio_characters_i"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_local_character_vectors_dimension_id_studio_local_dimensions_id_fk" will be truncated to "studio_local_character_vectors_dimension_id_studio_local_dimens"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_publications_test_version_id_published_test_versions_id_fk" will be truncated to "studio_publications_test_version_id_published_test_versions_id_"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_publications_model_version_id_published_model_versions_id_fk" will be truncated to "studio_publications_model_version_id_published_model_versions_i"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_publications_result_template_version_id_published_result_template_versions_id_fk" will be truncated to "studio_publications_result_template_version_id_published_result"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "attempt_publication_bindings_publication_id_studio_publications_id_fk" will be truncated to "attempt_publication_bindings_publication_id_studio_publications"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "attempt_publication_bindings_test_version_id_published_test_versions_id_fk" will be truncated to "attempt_publication_bindings_test_version_id_published_test_ver"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "attempt_publication_bindings_model_version_id_published_model_versions_id_fk" will be truncated to "attempt_publication_bindings_model_version_id_published_model_v"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "attempt_publication_bindings_result_template_version_id_published_result_template_versions_id_fk" will be truncated to "attempt_publication_bindings_result_template_version_id_publish"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_content_pack_imports_imported_by_studio_admin_users_id_fk" will be truncated to "studio_content_pack_imports_imported_by_studio_admin_users_id_f"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+stdout | tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "referral_attributions_invitee_anonymous_id_anonymous_identities_id_fk" will be truncated to "referral_attributions_invitee_anonymous_id_anonymous_identities"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+
+ ❯ tests/integration/gate-4-studio-postgres.integration.test.ts (21 tests | 1 failed) 51719ms
+     × migrates and repeat-migrates all 48 tables with 37 database protection triggers 1732ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/gate-4-studio-postgres.integration.test.ts > Gate 4 Studio real PostgreSQL closure > migrates and repeat-migrates all 48 tables with 37 database protection triggers
+AssertionError: expected 38 to be 37 // Object.is equality
+
+- Expected
++ Received
+
+- 37
++ 38
+
+ ❯ tests/integration/gate-4-studio-postgres.integration.test.ts:163:32
+    161|     `;
+    162|     expect(tables[0]?.count).toBe(48);
+    163|     expect(triggers[0]?.count).toBe(37);
+       |                                ^
+    164|     await expect(persistence.ping()).resolves.toBeUndefined();
+    165|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/integration/gate-5-multi-world-postgres.integration.test.ts > Gate 5 multi-world real PostgreSQL matrix > 1/2 fresh migration and Gate4-to-Gate5 upgrade are repeat-safe without backfilling old attempts
+AssertionError: expected { tables: 48, triggers: 38 } to deeply equal { tables: 48, triggers: 37 }
+
+- Expected
++ Received
+
+  {
+    "tables": 48,
+-   "triggers": 37,
++   "triggers": 38,
+  }
+
+ ❯ tests/integration/gate-5-multi-world-postgres.integration.test.ts:289:23
+    287|           where trigger_schema = 'public') as triggers
+    288|     `;
+    289|     expect(counts[0]).toEqual({ tables: 48, triggers: 37 });
+       |                       ^
+    290|
+    291|     const root = assertSafeRootDatabaseUrl(ROOT_DATABASE_URL!);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 5 passed (7)
+      Tests  2 failed | 136 passed (138)
+   Start at  00:50:08
+   Duration  328.96s (transform 2.59s, setup 0ms, import 13.25s, tests 310.35s, environment 2ms)
+
+[ELIFECYCLE] Command failed with exit code 1.

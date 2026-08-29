@@ -1,0 +1,37 @@
+{
+  "capturedAt": "2026-08-29T03:42:37.606Z",
+  "beforeRefresh": {
+    "allImagesLoaded": true,
+    "horizontalOverflow": false,
+    "href": "http://127.0.0.1:3100/result/honor-of-kings-rebuild",
+    "identityLink": true,
+    "myMysteryLink": true,
+    "sameResult": true,
+    "saved": true
+  },
+  "afterRefresh": {
+    "allImagesLoaded": true,
+    "controls": [
+      "跳到主要内容",
+      "答案秘境",
+      "王者荣耀官网英雄资料：小乔（106），2026-08-28采集版本",
+      "查看阶段画像",
+      "去另一个世界，看看不同的你",
+      "已保存到我的秘境已保存",
+      "查看我的秘境",
+      "查看身份图鉴",
+      "再测一次",
+      "返回首页",
+      "分享我的身份",
+      "查看本次记录"
+    ],
+    "horizontalOverflow": false,
+    "href": "http://127.0.0.1:3100/result/honor-of-kings-rebuild",
+    "identityLink": true,
+    "myMysteryLink": true,
+    "sameResult": true,
+    "saved": true,
+    "savedCta": false,
+    "unsavedCta": false
+  }
+}

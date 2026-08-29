@@ -1,0 +1,29 @@
+{
+  "PREEXISTING_DIRTY_BASELINE": "YES",
+  "gitDiffCaptureBytes": 0,
+  "files": [
+    {
+      "path": "apps/client/app/styles/pages.css",
+      "headSha256": "e2a972813ab39994151698180cf269d9a2a6a2d6e0ddd870c07ac20a2c3706e4",
+      "worktreeSha256": "e2a972813ab39994151698180cf269d9a2a6a2d6e0ddd870c07ac20a2c3706e4",
+      "byteIdenticalToHead": true,
+      "equalAfterCRLFNormalization": true,
+      "headCRLF": 0,
+      "headLF": 1532,
+      "worktreeCRLF": 0,
+      "worktreeLF": 1532
+    },
+    {
+      "path": "apps/client/app/styles/responsive.css",
+      "headSha256": "a33f617d9955bed5d5b5a7d48af5859edc6e6c04ae1b4d13748abefe242a24a6",
+      "worktreeSha256": "a33f617d9955bed5d5b5a7d48af5859edc6e6c04ae1b4d13748abefe242a24a6",
+      "byteIdenticalToHead": true,
+      "equalAfterCRLFNormalization": true,
+      "headCRLF": 0,
+      "headLF": 869,
+      "worktreeCRLF": 0,
+      "worktreeLF": 869
+    }
+  ],
+  "note": "Original git diff captured exactly, even if empty after Git text normalization; byte snapshots and hashes preserve the actual starting files. No restore, reset, checkout, clean, stash or commit."
+}

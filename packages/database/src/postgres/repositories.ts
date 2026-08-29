@@ -169,6 +169,7 @@ function missing(entity: string): never {
 }
 
 const ATTEMPT_PINNED_FIELDS = [
+  'genderPreference',
   'id',
   'worldId',
   'testId',
@@ -733,11 +734,11 @@ export function createPostgresCloudIdentityRepositories(
         });
       },
 
-      async replaceInProgress(attemptId, questionId, optionId, answeredAt) {
+      async replaceInProgress(attemptId, questionId, optionId, answeredAt, extension) {
         return databaseOperation(async () => {
           const [row] = await database
             .update(answers)
-            .set({ optionId, answeredAt: toDate(answeredAt) })
+            .set({ optionId, answeredAt: toDate(answeredAt), ...extension })
             .where(and(eq(answers.attemptId, attemptId), eq(answers.questionId, questionId)))
             .returning();
           return row ? answerFromRow(row) : missing('Answer');

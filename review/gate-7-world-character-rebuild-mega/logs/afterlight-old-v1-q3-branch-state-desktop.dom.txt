@@ -1,0 +1,44 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - button "退出":
+    - generic: ‹
+    - text: 退出
+  - generic: 末日秘境
+  - generic: 探索进度
+  - generic: 03 / 20
+  - progressbar "探索进度：3/20"
+- main:
+  - region "当前旅程":
+    - text: 第一日·储水
+    - paragraph: 停水与断电之间，先建立能兑现的小约定。
+    - term: 秩序
+    - definition: "2"
+    - term: 电力
+    - definition: "1"
+    - term: 信任
+    - definition: "6"
+    - term: 净水
+    - definition: "4"
+  - paragraph: 互惠回声 / 03
+  - heading "借过水的邻居带回一张水站草图，你让谁与他同行？" [level=1]
+  - paragraph: 昨日借水的人兑现了回应。你们仍须核实路线，但此行多了一份具体的信息与两个愿意同行的人。
+  - radiogroup "答案选项":
+    - radio "A 请自愿者两两结伴，统一约定返程时间。 选择":
+      - generic: A
+      - strong: 请自愿者两两结伴，统一约定返程时间。
+      - generic: 选择
+    - radio "B 自己先探一段，回来再带需要的人同行。 选择":
+      - generic: B
+      - strong: 自己先探一段，回来再带需要的人同行。
+      - generic: 选择
+    - radio "C 与别楼交换路线消息，减少每栋楼独自试错。 选择":
+      - generic: C
+      - strong: 与别楼交换路线消息，减少每栋楼独自试错。
+      - generic: 选择
+  - button "连续事件已记录" [disabled]
+  - button "确认这一选择" [disabled]:
+    - generic: 确认这一选择
+    - generic: 继续
+- paragraph
+- alert

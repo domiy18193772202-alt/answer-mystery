@@ -1,0 +1,4723 @@
+{
+  "testVersion": "draft-1",
+  "modelVersion": "draft-1-answer-mystery-weighted-rms-v1",
+  "sampleCount": 10000,
+  "seed": 20260828,
+  "strategy": "structured_profiles",
+  "characterHitCounts": {
+    "character.gate7.shanhai.jingwei": 328,
+    "character.gate7.shanhai.xingtian": 19,
+    "character.gate7.shanhai.kuafu": 256,
+    "character.gate7.shanhai.yinglong": 60,
+    "character.gate7.shanhai.xiwangmu": 85,
+    "character.gate7.shanhai.gonggong": 206,
+    "character.gate7.shanhai.zhurong": 489,
+    "character.gate7.shanhai.zhulong": 1243,
+    "character.gate7.shanhai.nine-tailed-fox": 1071,
+    "character.gate7.shanhai.baize": 0,
+    "character.gate7.shanhai.bifang": 1034,
+    "character.gate7.shanhai.taotie": 595,
+    "character.gate7.shanhai.qiongqi": 2037,
+    "character.gate7.shanhai.fenghuang": 319,
+    "character.gate7.shanhai.kunpeng": 17,
+    "character.gate7.shanhai.nuwa": 2,
+    "character.gate7.shanhai.fuxi": 0,
+    "character.gate7.shanhai.luwu": 270,
+    "character.gate7.shanhai.yingzhao": 2,
+    "character.gate7.shanhai.xiangliu": 351,
+    "character.gate7.shanhai.qilin": 603,
+    "character.gate7.shanhai.xuanwu": 767,
+    "character.gate7.shanhai.zhuque": 246,
+    "character.gate7.shanhai.qinglong": 0
+  },
+  "characterHitRates": {
+    "character.gate7.shanhai.jingwei": 0.0328,
+    "character.gate7.shanhai.xingtian": 0.0019,
+    "character.gate7.shanhai.kuafu": 0.0256,
+    "character.gate7.shanhai.yinglong": 0.006,
+    "character.gate7.shanhai.xiwangmu": 0.0085,
+    "character.gate7.shanhai.gonggong": 0.0206,
+    "character.gate7.shanhai.zhurong": 0.0489,
+    "character.gate7.shanhai.zhulong": 0.1243,
+    "character.gate7.shanhai.nine-tailed-fox": 0.1071,
+    "character.gate7.shanhai.baize": 0,
+    "character.gate7.shanhai.bifang": 0.1034,
+    "character.gate7.shanhai.taotie": 0.0595,
+    "character.gate7.shanhai.qiongqi": 0.2037,
+    "character.gate7.shanhai.fenghuang": 0.0319,
+    "character.gate7.shanhai.kunpeng": 0.0017,
+    "character.gate7.shanhai.nuwa": 0.0002,
+    "character.gate7.shanhai.fuxi": 0,
+    "character.gate7.shanhai.luwu": 0.027,
+    "character.gate7.shanhai.yingzhao": 0.0002,
+    "character.gate7.shanhai.xiangliu": 0.0351,
+    "character.gate7.shanhai.qilin": 0.0603,
+    "character.gate7.shanhai.xuanwu": 0.0767,
+    "character.gate7.shanhai.zhuque": 0.0246,
+    "character.gate7.shanhai.qinglong": 0
+  },
+  "distribution": [
+    {
+      "characterId": "character.gate7.shanhai.jingwei",
+      "count": 328,
+      "rate": 0.0328
+    },
+    {
+      "characterId": "character.gate7.shanhai.xingtian",
+      "count": 19,
+      "rate": 0.0019
+    },
+    {
+      "characterId": "character.gate7.shanhai.kuafu",
+      "count": 256,
+      "rate": 0.0256
+    },
+    {
+      "characterId": "character.gate7.shanhai.yinglong",
+      "count": 60,
+      "rate": 0.006
+    },
+    {
+      "characterId": "character.gate7.shanhai.xiwangmu",
+      "count": 85,
+      "rate": 0.0085
+    },
+    {
+      "characterId": "character.gate7.shanhai.gonggong",
+      "count": 206,
+      "rate": 0.0206
+    },
+    {
+      "characterId": "character.gate7.shanhai.zhurong",
+      "count": 489,
+      "rate": 0.0489
+    },
+    {
+      "characterId": "character.gate7.shanhai.zhulong",
+      "count": 1243,
+      "rate": 0.1243
+    },
+    {
+      "characterId": "character.gate7.shanhai.nine-tailed-fox",
+      "count": 1071,
+      "rate": 0.1071
+    },
+    {
+      "characterId": "character.gate7.shanhai.baize",
+      "count": 0,
+      "rate": 0
+    },
+    {
+      "characterId": "character.gate7.shanhai.bifang",
+      "count": 1034,
+      "rate": 0.1034
+    },
+    {
+      "characterId": "character.gate7.shanhai.taotie",
+      "count": 595,
+      "rate": 0.0595
+    },
+    {
+      "characterId": "character.gate7.shanhai.qiongqi",
+      "count": 2037,
+      "rate": 0.2037
+    },
+    {
+      "characterId": "character.gate7.shanhai.fenghuang",
+      "count": 319,
+      "rate": 0.0319
+    },
+    {
+      "characterId": "character.gate7.shanhai.kunpeng",
+      "count": 17,
+      "rate": 0.0017
+    },
+    {
+      "characterId": "character.gate7.shanhai.nuwa",
+      "count": 2,
+      "rate": 0.0002
+    },
+    {
+      "characterId": "character.gate7.shanhai.fuxi",
+      "count": 0,
+      "rate": 0
+    },
+    {
+      "characterId": "character.gate7.shanhai.luwu",
+      "count": 270,
+      "rate": 0.027
+    },
+    {
+      "characterId": "character.gate7.shanhai.yingzhao",
+      "count": 2,
+      "rate": 0.0002
+    },
+    {
+      "characterId": "character.gate7.shanhai.xiangliu",
+      "count": 351,
+      "rate": 0.0351
+    },
+    {
+      "characterId": "character.gate7.shanhai.qilin",
+      "count": 603,
+      "rate": 0.0603
+    },
+    {
+      "characterId": "character.gate7.shanhai.xuanwu",
+      "count": 767,
+      "rate": 0.0767
+    },
+    {
+      "characterId": "character.gate7.shanhai.zhuque",
+      "count": 246,
+      "rate": 0.0246
+    },
+    {
+      "characterId": "character.gate7.shanhai.qinglong",
+      "count": 0,
+      "rate": 0
+    }
+  ],
+  "optionSelectionCounts": {
+    "question.gate7.shanhai.q01": {
+      "question.gate7.shanhai.q01.o1": 2936,
+      "question.gate7.shanhai.q01.o3": 3751,
+      "question.gate7.shanhai.q01.o2": 3313
+    },
+    "question.gate7.shanhai.q02": {
+      "question.gate7.shanhai.q02.o4": 2955,
+      "question.gate7.shanhai.q02.o3": 2650,
+      "question.gate7.shanhai.q02.o2": 1620,
+      "question.gate7.shanhai.q02.o1": 2775
+    },
+    "question.gate7.shanhai.q03": {
+      "question.gate7.shanhai.q03.o2": 5094,
+      "question.gate7.shanhai.q03.o1": 4906
+    },
+    "question.gate7.shanhai.q04": {
+      "question.gate7.shanhai.q04:typed-v1": 10000
+    },
+    "question.gate7.shanhai.q05": {
+      "question.gate7.shanhai.q05.o4": 2465,
+      "question.gate7.shanhai.q05.o2": 2380,
+      "question.gate7.shanhai.q05.o3": 2189,
+      "question.gate7.shanhai.q05.o1": 2966
+    },
+    "question.gate7.shanhai.q06": {
+      "question.gate7.shanhai.q06.o3": 2538,
+      "question.gate7.shanhai.q06.o2": 3953,
+      "question.gate7.shanhai.q06.o1": 3509
+    },
+    "question.gate7.shanhai.q07": {
+      "question.gate7.shanhai.q07.o1": 2937,
+      "question.gate7.shanhai.q07.o4": 2035,
+      "question.gate7.shanhai.q07.o2": 2154,
+      "question.gate7.shanhai.q07.o3": 2874
+    },
+    "question.gate7.shanhai.q08": {
+      "question.gate7.shanhai.q08.o2": 4975,
+      "question.gate7.shanhai.q08.o1": 5025
+    },
+    "question.gate7.shanhai.q09": {
+      "question.gate7.shanhai.q09.o2": 2624,
+      "question.gate7.shanhai.q09.o1": 2631,
+      "question.gate7.shanhai.q09.o3": 2922,
+      "question.gate7.shanhai.q09.o4": 1823
+    },
+    "question.gate7.shanhai.q10": {
+      "question.gate7.shanhai.q10:typed-v1": 10000
+    },
+    "question.gate7.shanhai.q11": {
+      "question.gate7.shanhai.q11.o2": 2255,
+      "question.gate7.shanhai.q11.o4": 2185,
+      "question.gate7.shanhai.q11.o1": 2788,
+      "question.gate7.shanhai.q11.o3": 2772
+    },
+    "question.gate7.shanhai.q12": {
+      "question.gate7.shanhai.q12.o3": 3548,
+      "question.gate7.shanhai.q12.o1": 3189,
+      "question.gate7.shanhai.q12.o2": 3263
+    },
+    "question.gate7.shanhai.q13": {
+      "question.gate7.shanhai.q13.o1": 2478,
+      "question.gate7.shanhai.q13.o2": 2729,
+      "question.gate7.shanhai.q13.o3": 1634,
+      "question.gate7.shanhai.q13.o4": 3159
+    },
+    "question.gate7.shanhai.q14": {
+      "question.gate7.shanhai.q14.o1": 4942,
+      "question.gate7.shanhai.q14.o2": 5058
+    },
+    "question.gate7.shanhai.q15": {
+      "question.gate7.shanhai.q15.o3": 2641,
+      "question.gate7.shanhai.q15.o2": 1830,
+      "question.gate7.shanhai.q15.o4": 3335,
+      "question.gate7.shanhai.q15.o1": 2194
+    }
+  },
+  "unreachableCharacters": [
+    "character.gate7.shanhai.baize",
+    "character.gate7.shanhai.fuxi",
+    "character.gate7.shanhai.qinglong"
+  ],
+  "characterPairDistances": [
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.bifang",
+      "distance": 15.351180090101549,
+      "similarity": 84.64881990989845
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.fenghuang",
+      "distance": 13.664198383378276,
+      "similarity": 86.33580161662172
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.fuxi",
+      "distance": 11.518446213556894,
+      "similarity": 88.4815537864431
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.gonggong",
+      "distance": 39.256482631170975,
+      "similarity": 60.743517368829025
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.jingwei",
+      "distance": 20.37758650444237,
+      "similarity": 79.62241349555762
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.kuafu",
+      "distance": 31.398235720326802,
+      "similarity": 68.6017642796732
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.kunpeng",
+      "distance": 33.028847420168354,
+      "similarity": 66.97115257983165
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.luwu",
+      "distance": 22.4260690141757,
+      "similarity": 77.5739309858243
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.nine-tailed-fox",
+      "distance": 25.45997481264106,
+      "similarity": 74.54002518735894
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.nuwa",
+      "distance": 17.00956780242804,
+      "similarity": 82.99043219757196
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.qilin",
+      "distance": 14.978026233161357,
+      "similarity": 85.02197376683864
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.qinglong",
+      "distance": 17.621010186706094,
+      "similarity": 82.37898981329391
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.qiongqi",
+      "distance": 37.785894319491895,
+      "similarity": 62.214105680508105
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.taotie",
+      "distance": 35.16170129694008,
+      "similarity": 64.83829870305992
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.xiangliu",
+      "distance": 37.81560314565723,
+      "similarity": 62.18439685434277
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.xingtian",
+      "distance": 33.66678453539008,
+      "similarity": 66.33321546460992
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.xiwangmu",
+      "distance": 19.8331332522921,
+      "similarity": 80.1668667477079
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.xuanwu",
+      "distance": 20.232968538329114,
+      "similarity": 79.76703146167088
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.yinglong",
+      "distance": 17.258998113245617,
+      "similarity": 82.74100188675439
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.yingzhao",
+      "distance": 10.920164833920778,
+      "similarity": 89.07983516607922
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 19.239303356691313,
+      "similarity": 80.76069664330869
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 22.198866694939234,
+      "similarity": 77.80113330506077
+    },
+    {
+      "characterA": "character.gate7.shanhai.baize",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 18.805077835014465,
+      "similarity": 81.19492216498554
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.fenghuang",
+      "distance": 21.532828388595362,
+      "similarity": 78.46717161140464
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.fuxi",
+      "distance": 15.64765817460256,
+      "similarity": 84.35234182539745
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.gonggong",
+      "distance": 33.60319334787399,
+      "similarity": 66.396806652126
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.jingwei",
+      "distance": 19.908520948307693,
+      "similarity": 80.0914790516923
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.kuafu",
+      "distance": 28.193633188735223,
+      "similarity": 71.80636681126478
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.kunpeng",
+      "distance": 29.120848365454766,
+      "similarity": 70.87915163454524
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.luwu",
+      "distance": 23.70787826996528,
+      "similarity": 76.29212173003472
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.nine-tailed-fox",
+      "distance": 20.86625969479901,
+      "similarity": 79.13374030520099
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.nuwa",
+      "distance": 22.84888243594046,
+      "similarity": 77.15111756405955
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.qilin",
+      "distance": 21.299265953518915,
+      "similarity": 78.70073404648109
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.qinglong",
+      "distance": 19.589639308929815,
+      "similarity": 80.41036069107018
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.qiongqi",
+      "distance": 32.208706798795774,
+      "similarity": 67.79129320120423
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.taotie",
+      "distance": 29.326636140232434,
+      "similarity": 70.67336385976756
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.xiangliu",
+      "distance": 31.562170947522525,
+      "similarity": 68.43782905247747
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.xingtian",
+      "distance": 29.761485711335574,
+      "similarity": 70.23851428866442
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.xiwangmu",
+      "distance": 20.454071663584433,
+      "similarity": 79.54592833641557
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.xuanwu",
+      "distance": 22.65388294969347,
+      "similarity": 77.34611705030653
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.yinglong",
+      "distance": 18.54873460793365,
+      "similarity": 81.45126539206635
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.yingzhao",
+      "distance": 15.498975900628206,
+      "similarity": 84.50102409937179
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 19.318960174456134,
+      "similarity": 80.68103982554386
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 23.28404658552343,
+      "similarity": 76.71595341447657
+    },
+    {
+      "characterA": "character.gate7.shanhai.bifang",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 21.177724895418578,
+      "similarity": 78.82227510458142
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.fuxi",
+      "distance": 16.673688996796862,
+      "similarity": 83.32631100320313
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.gonggong",
+      "distance": 38.36970324336802,
+      "similarity": 61.63029675663198
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.jingwei",
+      "distance": 21.430118991736837,
+      "similarity": 78.56988100826317
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.kuafu",
+      "distance": 32.51025479239845,
+      "similarity": 67.48974520760154
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.kunpeng",
+      "distance": 37.444827137604456,
+      "similarity": 62.555172862395544
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.luwu",
+      "distance": 22.234946753767076,
+      "similarity": 77.76505324623292
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.nine-tailed-fox",
+      "distance": 29.02270594409591,
+      "similarity": 70.97729405590408
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.nuwa",
+      "distance": 15.936754962355376,
+      "similarity": 84.06324503764462
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.qilin",
+      "distance": 13.572117776986055,
+      "similarity": 86.42788222301394
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.qinglong",
+      "distance": 19.405550670501388,
+      "similarity": 80.59444932949862
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.qiongqi",
+      "distance": 39.151212756662595,
+      "similarity": 60.848787243337405
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.taotie",
+      "distance": 34.807064599470976,
+      "similarity": 65.19293540052902
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.xiangliu",
+      "distance": 39.206109825115874,
+      "similarity": 60.793890174884126
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.xingtian",
+      "distance": 33.06769151637625,
+      "similarity": 66.93230848362376
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.xiwangmu",
+      "distance": 20.07841769519842,
+      "similarity": 79.92158230480157
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.xuanwu",
+      "distance": 22.534365290542777,
+      "similarity": 77.46563470945722
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.yinglong",
+      "distance": 17.54438814993431,
+      "similarity": 82.4556118500657
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.yingzhao",
+      "distance": 14.902593787233872,
+      "similarity": 85.09740621276613
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 23.257273994404276,
+      "similarity": 76.74272600559573
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 19.948544920480902,
+      "similarity": 80.0514550795191
+    },
+    {
+      "characterA": "character.gate7.shanhai.fenghuang",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 12.123373725007015,
+      "similarity": 87.87662627499299
+    },
+    {
+      "characterA": "character.gate7.shanhai.fuxi",
+      "characterB": "character.gate7.shanhai.gonggong",
+      "distance": 33.3860297748472,
+      "similarity": 66.6139702251528
+    },
+    {
+      "characterA": "character.gate7.shanhai.fuxi",
+      "characterB": "character.gate7.shanhai.jingwei",
+      "distance": 21.906185253963145,
+      "similarity": 78.09381474603686
+    },
+    {
+      "characterA": "character.gate7.shanhai.fuxi",
+      "characterB": "character.gate7.shanhai.kuafu",
+      "distance": 28.024224215081183,
+      "similarity": 71.97577578491882
+    },
+    {
+      "characterA": "character.gate7.shanhai.fuxi",
+      "characterB": "character.gate7.shanhai.kunpeng",
+      "distance": 27.482317547429975,
+      "similarity": 72.51768245257003
+    },
+    {
+      "characterA": "character.gate7.shanhai.fuxi",
+      "characterB": "character.gate7.shanhai.luwu",
+      "distance": 23.45664694099064,
+      "similarity": 76.54335305900936
+    },
+    {
+      "characterA": "character.gate7.shanhai.fuxi",
+      "characterB": "character.gate7.shanhai.nine-tailed-fox",
+      "distance": 21.590801245268743,
+      "similarity": 78.40919875473125
+    },
+    {
+      "characterA": "character.gate7.shanhai.fuxi",
+      "characterB": "character.gate7.shanhai.nuwa",
+      "distance": 15.559154912375591,
+      "similarity": 84.44084508762441
+    },
+    {
+      "characterA": "character.gate7.shanhai.fuxi",
+      "characterB": "character.gate7.shanhai.qilin",
+      "distance": 21.53089327174711,
+      "similarity": 78.46910672825288
+    },
+    {
+      "characterA": "character.gate7.shanhai.fuxi",
+      "characterB": "character.gate7.shanhai.qinglong",
+      "distance": 11.957597040548196,
+      "similarity": 88.0424029594518
+    },
+    {
+      "characterA": "character.gate7.shanhai.fuxi",
+      "characterB": "character.gate7.shanhai.qiongqi",
+      "distance": 32.37423774919295,
+      "similarity": 67.62576225080704
+    },
+    {
+      "characterA": "character.gate7.shanhai.fuxi",
+      "characterB": "character.gate7.shanhai.taotie",
+      "distance": 30.813507139276144,
+      "similarity": 69.18649286072386
+    },
+    {
+      "characterA": "character.gate7.shanhai.fuxi",
+      "characterB": "character.gate7.shanhai.xiangliu",
+      "distance": 31.652691151667607,
+      "similarity": 68.34730884833239
+    },
+    {
+      "characterA": "character.gate7.shanhai.fuxi",
+      "characterB": "character.gate7.shanhai.xingtian",
+      "distance": 27.496175780273195,
+      "similarity": 72.50382421972681
+    },
+    {
+      "characterA": "character.gate7.shanhai.fuxi",
+      "characterB": "character.gate7.shanhai.xiwangmu",
+      "distance": 16.821306406053875,
+      "similarity": 83.17869359394612
+    },
+    {
+      "characterA": "character.gate7.shanhai.fuxi",
+      "characterB": "character.gate7.shanhai.xuanwu",
+      "distance": 24.17676307978123,
+      "similarity": 75.82323692021876
+    },
+    {
+      "characterA": "character.gate7.shanhai.fuxi",
+      "characterB": "character.gate7.shanhai.yinglong",
+      "distance": 13.405459679039327,
+      "similarity": 86.59454032096068
+    },
+    {
+      "characterA": "character.gate7.shanhai.fuxi",
+      "characterB": "character.gate7.shanhai.yingzhao",
+      "distance": 11.344707177903754,
+      "similarity": 88.65529282209624
+    },
+    {
+      "characterA": "character.gate7.shanhai.fuxi",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 19.38232708357289,
+      "similarity": 80.61767291642711
+    },
+    {
+      "characterA": "character.gate7.shanhai.fuxi",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 18.928122186942094,
+      "similarity": 81.07187781305791
+    },
+    {
+      "characterA": "character.gate7.shanhai.fuxi",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 15.739067760456903,
+      "similarity": 84.2609322395431
+    },
+    {
+      "characterA": "character.gate7.shanhai.gonggong",
+      "characterB": "character.gate7.shanhai.jingwei",
+      "distance": 35.942193447830505,
+      "similarity": 64.0578065521695
+    },
+    {
+      "characterA": "character.gate7.shanhai.gonggong",
+      "characterB": "character.gate7.shanhai.kuafu",
+      "distance": 16.45653245120187,
+      "similarity": 83.54346754879813
+    },
+    {
+      "characterA": "character.gate7.shanhai.gonggong",
+      "characterB": "character.gate7.shanhai.kunpeng",
+      "distance": 19.722479318690905,
+      "similarity": 80.2775206813091
+    },
+    {
+      "characterA": "character.gate7.shanhai.gonggong",
+      "characterB": "character.gate7.shanhai.luwu",
+      "distance": 47.79320533496865,
+      "similarity": 52.20679466503135
+    },
+    {
+      "characterA": "character.gate7.shanhai.gonggong",
+      "characterB": "character.gate7.shanhai.nine-tailed-fox",
+      "distance": 19.351079704096243,
+      "similarity": 80.64892029590376
+    },
+    {
+      "characterA": "character.gate7.shanhai.gonggong",
+      "characterB": "character.gate7.shanhai.nuwa",
+      "distance": 36.68105778191245,
+      "similarity": 63.31894221808755
+    },
+    {
+      "characterA": "character.gate7.shanhai.gonggong",
+      "characterB": "character.gate7.shanhai.qilin",
+      "distance": 45.74992410436934,
+      "similarity": 54.25007589563066
+    },
+    {
+      "characterA": "character.gate7.shanhai.gonggong",
+      "characterB": "character.gate7.shanhai.qinglong",
+      "distance": 26.127738711161555,
+      "similarity": 73.87226128883844
+    },
+    {
+      "characterA": "character.gate7.shanhai.gonggong",
+      "characterB": "character.gate7.shanhai.qiongqi",
+      "distance": 8.700711519891975,
+      "similarity": 91.29928848010803
+    },
+    {
+      "characterA": "character.gate7.shanhai.gonggong",
+      "characterB": "character.gate7.shanhai.taotie",
+      "distance": 15.934513803650557,
+      "similarity": 84.06548619634944
+    },
+    {
+      "characterA": "character.gate7.shanhai.gonggong",
+      "characterB": "character.gate7.shanhai.xiangliu",
+      "distance": 9.607164984927605,
+      "similarity": 90.3928350150724
+    },
+    {
+      "characterA": "character.gate7.shanhai.gonggong",
+      "characterB": "character.gate7.shanhai.xingtian",
+      "distance": 16.38718043287748,
+      "similarity": 83.61281956712253
+    },
+    {
+      "characterA": "character.gate7.shanhai.gonggong",
+      "characterB": "character.gate7.shanhai.xiwangmu",
+      "distance": 39.282503476294366,
+      "similarity": 60.717496523705634
+    },
+    {
+      "characterA": "character.gate7.shanhai.gonggong",
+      "characterB": "character.gate7.shanhai.xuanwu",
+      "distance": 49.625982058172866,
+      "similarity": 50.374017941827134
+    },
+    {
+      "characterA": "character.gate7.shanhai.gonggong",
+      "characterB": "character.gate7.shanhai.yinglong",
+      "distance": 30.974772120816446,
+      "similarity": 69.02522787918355
+    },
+    {
+      "characterA": "character.gate7.shanhai.gonggong",
+      "characterB": "character.gate7.shanhai.yingzhao",
+      "distance": 33.50592224363964,
+      "similarity": 66.49407775636035
+    },
+    {
+      "characterA": "character.gate7.shanhai.gonggong",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 43.15255330965778,
+      "similarity": 56.84744669034222
+    },
+    {
+      "characterA": "character.gate7.shanhai.gonggong",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 23.078282926967134,
+      "similarity": 76.92171707303287
+    },
+    {
+      "characterA": "character.gate7.shanhai.gonggong",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 28.71652640708637,
+      "similarity": 71.28347359291362
+    },
+    {
+      "characterA": "character.gate7.shanhai.jingwei",
+      "characterB": "character.gate7.shanhai.kuafu",
+      "distance": 30.343928029409245,
+      "similarity": 69.65607197059076
+    },
+    {
+      "characterA": "character.gate7.shanhai.jingwei",
+      "characterB": "character.gate7.shanhai.kunpeng",
+      "distance": 34.16265946303509,
+      "similarity": 65.83734053696492
+    },
+    {
+      "characterA": "character.gate7.shanhai.jingwei",
+      "characterB": "character.gate7.shanhai.luwu",
+      "distance": 24.30624715569334,
+      "similarity": 75.69375284430666
+    },
+    {
+      "characterA": "character.gate7.shanhai.jingwei",
+      "characterB": "character.gate7.shanhai.nine-tailed-fox",
+      "distance": 27.3522727647416,
+      "similarity": 72.6477272352584
+    },
+    {
+      "characterA": "character.gate7.shanhai.jingwei",
+      "characterB": "character.gate7.shanhai.nuwa",
+      "distance": 18.73393491662436,
+      "similarity": 81.26606508337564
+    },
+    {
+      "characterA": "character.gate7.shanhai.jingwei",
+      "characterB": "character.gate7.shanhai.qilin",
+      "distance": 18.33744542628293,
+      "similarity": 81.66255457371707
+    },
+    {
+      "characterA": "character.gate7.shanhai.jingwei",
+      "characterB": "character.gate7.shanhai.qinglong",
+      "distance": 24.64171840019047,
+      "similarity": 75.35828159980953
+    },
+    {
+      "characterA": "character.gate7.shanhai.jingwei",
+      "characterB": "character.gate7.shanhai.qiongqi",
+      "distance": 35.95041779566045,
+      "similarity": 64.04958220433954
+    },
+    {
+      "characterA": "character.gate7.shanhai.jingwei",
+      "characterB": "character.gate7.shanhai.taotie",
+      "distance": 33.841894295736594,
+      "similarity": 66.1581057042634
+    },
+    {
+      "characterA": "character.gate7.shanhai.jingwei",
+      "characterB": "character.gate7.shanhai.xiangliu",
+      "distance": 36.74380414242846,
+      "similarity": 63.25619585757154
+    },
+    {
+      "characterA": "character.gate7.shanhai.jingwei",
+      "characterB": "character.gate7.shanhai.xingtian",
+      "distance": 26.899578093109593,
+      "similarity": 73.1004219068904
+    },
+    {
+      "characterA": "character.gate7.shanhai.jingwei",
+      "characterB": "character.gate7.shanhai.xiwangmu",
+      "distance": 23.573003795369562,
+      "similarity": 76.42699620463044
+    },
+    {
+      "characterA": "character.gate7.shanhai.jingwei",
+      "characterB": "character.gate7.shanhai.xuanwu",
+      "distance": 22.077245342314832,
+      "similarity": 77.92275465768518
+    },
+    {
+      "characterA": "character.gate7.shanhai.jingwei",
+      "characterB": "character.gate7.shanhai.yinglong",
+      "distance": 15.837217568672227,
+      "similarity": 84.16278243132777
+    },
+    {
+      "characterA": "character.gate7.shanhai.jingwei",
+      "characterB": "character.gate7.shanhai.yingzhao",
+      "distance": 21.233303431241556,
+      "similarity": 78.76669656875845
+    },
+    {
+      "characterA": "character.gate7.shanhai.jingwei",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 23.536193000406435,
+      "similarity": 76.46380699959357
+    },
+    {
+      "characterA": "character.gate7.shanhai.jingwei",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 26.85565472067643,
+      "similarity": 73.14434527932357
+    },
+    {
+      "characterA": "character.gate7.shanhai.jingwei",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 21.33677427606939,
+      "similarity": 78.66322572393061
+    },
+    {
+      "characterA": "character.gate7.shanhai.kuafu",
+      "characterB": "character.gate7.shanhai.kunpeng",
+      "distance": 15.55813470681995,
+      "similarity": 84.44186529318006
+    },
+    {
+      "characterA": "character.gate7.shanhai.kuafu",
+      "characterB": "character.gate7.shanhai.luwu",
+      "distance": 44.045160806565235,
+      "similarity": 55.954839193434765
+    },
+    {
+      "characterA": "character.gate7.shanhai.kuafu",
+      "characterB": "character.gate7.shanhai.nine-tailed-fox",
+      "distance": 18.409473924007987,
+      "similarity": 81.59052607599202
+    },
+    {
+      "characterA": "character.gate7.shanhai.kuafu",
+      "characterB": "character.gate7.shanhai.nuwa",
+      "distance": 30.368111930480996,
+      "similarity": 69.63188806951901
+    },
+    {
+      "characterA": "character.gate7.shanhai.kuafu",
+      "characterB": "character.gate7.shanhai.qilin",
+      "distance": 38.94012497839899,
+      "similarity": 61.05987502160101
+    },
+    {
+      "characterA": "character.gate7.shanhai.kuafu",
+      "characterB": "character.gate7.shanhai.qinglong",
+      "distance": 18.596594670351163,
+      "similarity": 81.40340532964883
+    },
+    {
+      "characterA": "character.gate7.shanhai.kuafu",
+      "characterB": "character.gate7.shanhai.qiongqi",
+      "distance": 17.817972913049303,
+      "similarity": 82.1820270869507
+    },
+    {
+      "characterA": "character.gate7.shanhai.kuafu",
+      "characterB": "character.gate7.shanhai.taotie",
+      "distance": 24.713677852878817,
+      "similarity": 75.28632214712118
+    },
+    {
+      "characterA": "character.gate7.shanhai.kuafu",
+      "characterB": "character.gate7.shanhai.xiangliu",
+      "distance": 19.686329960192865,
+      "similarity": 80.31367003980714
+    },
+    {
+      "characterA": "character.gate7.shanhai.kuafu",
+      "characterB": "character.gate7.shanhai.xingtian",
+      "distance": 16.767078476434726,
+      "similarity": 83.23292152356527
+    },
+    {
+      "characterA": "character.gate7.shanhai.kuafu",
+      "characterB": "character.gate7.shanhai.xiwangmu",
+      "distance": 36.659360744000026,
+      "similarity": 63.340639255999974
+    },
+    {
+      "characterA": "character.gate7.shanhai.kuafu",
+      "characterB": "character.gate7.shanhai.xuanwu",
+      "distance": 45.22220272219851,
+      "similarity": 54.77779727780149
+    },
+    {
+      "characterA": "character.gate7.shanhai.kuafu",
+      "characterB": "character.gate7.shanhai.yinglong",
+      "distance": 23.210732328776167,
+      "similarity": 76.78926767122383
+    },
+    {
+      "characterA": "character.gate7.shanhai.kuafu",
+      "characterB": "character.gate7.shanhai.yingzhao",
+      "distance": 23.935180324009615,
+      "similarity": 76.06481967599038
+    },
+    {
+      "characterA": "character.gate7.shanhai.kuafu",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 39.90176429245697,
+      "similarity": 60.09823570754303
+    },
+    {
+      "characterA": "character.gate7.shanhai.kuafu",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 16.994280083473836,
+      "similarity": 83.00571991652616
+    },
+    {
+      "characterA": "character.gate7.shanhai.kuafu",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 24.806473169540062,
+      "similarity": 75.19352683045994
+    },
+    {
+      "characterA": "character.gate7.shanhai.kunpeng",
+      "characterB": "character.gate7.shanhai.luwu",
+      "distance": 46.20013399279683,
+      "similarity": 53.79986600720317
+    },
+    {
+      "characterA": "character.gate7.shanhai.kunpeng",
+      "characterB": "character.gate7.shanhai.nine-tailed-fox",
+      "distance": 13.766620546446438,
+      "similarity": 86.23337945355357
+    },
+    {
+      "characterA": "character.gate7.shanhai.kunpeng",
+      "characterB": "character.gate7.shanhai.nuwa",
+      "distance": 32.854295942916835,
+      "similarity": 67.14570405708317
+    },
+    {
+      "characterA": "character.gate7.shanhai.kunpeng",
+      "characterB": "character.gate7.shanhai.qilin",
+      "distance": 42.22755814236322,
+      "similarity": 57.77244185763678
+    },
+    {
+      "characterA": "character.gate7.shanhai.kunpeng",
+      "characterB": "character.gate7.shanhai.qinglong",
+      "distance": 19.527148378847425,
+      "similarity": 80.47285162115257
+    },
+    {
+      "characterA": "character.gate7.shanhai.kunpeng",
+      "characterB": "character.gate7.shanhai.qiongqi",
+      "distance": 16.720033606710356,
+      "similarity": 83.27996639328964
+    },
+    {
+      "characterA": "character.gate7.shanhai.kunpeng",
+      "characterB": "character.gate7.shanhai.taotie",
+      "distance": 25.7383815675012,
+      "similarity": 74.2616184324988
+    },
+    {
+      "characterA": "character.gate7.shanhai.kunpeng",
+      "characterB": "character.gate7.shanhai.xiangliu",
+      "distance": 17.04464259730433,
+      "similarity": 82.95535740269567
+    },
+    {
+      "characterA": "character.gate7.shanhai.kunpeng",
+      "characterB": "character.gate7.shanhai.xingtian",
+      "distance": 20.369016309012697,
+      "similarity": 79.6309836909873
+    },
+    {
+      "characterA": "character.gate7.shanhai.kunpeng",
+      "characterB": "character.gate7.shanhai.xiwangmu",
+      "distance": 37.88322701260927,
+      "similarity": 62.11677298739073
+    },
+    {
+      "characterA": "character.gate7.shanhai.kunpeng",
+      "characterB": "character.gate7.shanhai.xuanwu",
+      "distance": 45.99094113699638,
+      "similarity": 54.00905886300362
+    },
+    {
+      "characterA": "character.gate7.shanhai.kunpeng",
+      "characterB": "character.gate7.shanhai.yinglong",
+      "distance": 27.07631777267699,
+      "similarity": 72.92368222732301
+    },
+    {
+      "characterA": "character.gate7.shanhai.kunpeng",
+      "characterB": "character.gate7.shanhai.yingzhao",
+      "distance": 27.444677397636088,
+      "similarity": 72.55532260236392
+    },
+    {
+      "characterA": "character.gate7.shanhai.kunpeng",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 39.4035893941511,
+      "similarity": 60.5964106058489
+    },
+    {
+      "characterA": "character.gate7.shanhai.kunpeng",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 21.418449990603893,
+      "similarity": 78.58155000939611
+    },
+    {
+      "characterA": "character.gate7.shanhai.kunpeng",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 30.625036443127,
+      "similarity": 69.374963556873
+    },
+    {
+      "characterA": "character.gate7.shanhai.luwu",
+      "characterB": "character.gate7.shanhai.nine-tailed-fox",
+      "distance": 38.06495075775714,
+      "similarity": 61.93504924224286
+    },
+    {
+      "characterA": "character.gate7.shanhai.luwu",
+      "characterB": "character.gate7.shanhai.nuwa",
+      "distance": 27.85777370063077,
+      "similarity": 72.14222629936923
+    },
+    {
+      "characterA": "character.gate7.shanhai.luwu",
+      "characterB": "character.gate7.shanhai.qilin",
+      "distance": 19.651527667907644,
+      "similarity": 80.34847233209236
+    },
+    {
+      "characterA": "character.gate7.shanhai.luwu",
+      "characterB": "character.gate7.shanhai.qinglong",
+      "distance": 32.30103934639167,
+      "similarity": 67.69896065360834
+    },
+    {
+      "characterA": "character.gate7.shanhai.luwu",
+      "characterB": "character.gate7.shanhai.qiongqi",
+      "distance": 46.96879240854995,
+      "similarity": 53.03120759145005
+    },
+    {
+      "characterA": "character.gate7.shanhai.luwu",
+      "characterB": "character.gate7.shanhai.taotie",
+      "distance": 40.983785024331695,
+      "similarity": 59.016214975668305
+    },
+    {
+      "characterA": "character.gate7.shanhai.luwu",
+      "characterB": "character.gate7.shanhai.xiangliu",
+      "distance": 46.24018557385731,
+      "similarity": 53.75981442614269
+    },
+    {
+      "characterA": "character.gate7.shanhai.luwu",
+      "characterB": "character.gate7.shanhai.xingtian",
+      "distance": 39.86047093120129,
+      "similarity": 60.13952906879871
+    },
+    {
+      "characterA": "character.gate7.shanhai.luwu",
+      "characterB": "character.gate7.shanhai.xiwangmu",
+      "distance": 11.543052607177335,
+      "similarity": 88.45694739282267
+    },
+    {
+      "characterA": "character.gate7.shanhai.luwu",
+      "characterB": "character.gate7.shanhai.xuanwu",
+      "distance": 10.76111459383215,
+      "similarity": 89.23888540616785
+    },
+    {
+      "characterA": "character.gate7.shanhai.luwu",
+      "characterB": "character.gate7.shanhai.yinglong",
+      "distance": 25.123030602749076,
+      "similarity": 74.87696939725092
+    },
+    {
+      "characterA": "character.gate7.shanhai.luwu",
+      "characterB": "character.gate7.shanhai.yingzhao",
+      "distance": 25.085172373652785,
+      "similarity": 74.91482762634722
+    },
+    {
+      "characterA": "character.gate7.shanhai.luwu",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 10.652520381402255,
+      "similarity": 89.34747961859775
+    },
+    {
+      "characterA": "character.gate7.shanhai.luwu",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 36.436997158173746,
+      "similarity": 63.563002841826254
+    },
+    {
+      "characterA": "character.gate7.shanhai.luwu",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 24.489793792516917,
+      "similarity": 75.51020620748308
+    },
+    {
+      "characterA": "character.gate7.shanhai.nine-tailed-fox",
+      "characterB": "character.gate7.shanhai.nuwa",
+      "distance": 27.7803887661782,
+      "similarity": 72.21961123382181
+    },
+    {
+      "characterA": "character.gate7.shanhai.nine-tailed-fox",
+      "characterB": "character.gate7.shanhai.qilin",
+      "distance": 33.729844069494014,
+      "similarity": 66.27015593050598
+    },
+    {
+      "characterA": "character.gate7.shanhai.nine-tailed-fox",
+      "characterB": "character.gate7.shanhai.qinglong",
+      "distance": 16.104199393178106,
+      "similarity": 83.8958006068219
+    },
+    {
+      "characterA": "character.gate7.shanhai.nine-tailed-fox",
+      "characterB": "character.gate7.shanhai.qiongqi",
+      "distance": 15.614147024464296,
+      "similarity": 84.3858529755357
+    },
+    {
+      "characterA": "character.gate7.shanhai.nine-tailed-fox",
+      "characterB": "character.gate7.shanhai.taotie",
+      "distance": 17.62461302063067,
+      "similarity": 82.37538697936932
+    },
+    {
+      "characterA": "character.gate7.shanhai.nine-tailed-fox",
+      "characterB": "character.gate7.shanhai.xiangliu",
+      "distance": 15.85424683979478,
+      "similarity": 84.14575316020522
+    },
+    {
+      "characterA": "character.gate7.shanhai.nine-tailed-fox",
+      "characterB": "character.gate7.shanhai.xingtian",
+      "distance": 21.54001444340793,
+      "similarity": 78.45998555659207
+    },
+    {
+      "characterA": "character.gate7.shanhai.nine-tailed-fox",
+      "characterB": "character.gate7.shanhai.xiwangmu",
+      "distance": 30.55258282797573,
+      "similarity": 69.44741717202427
+    },
+    {
+      "characterA": "character.gate7.shanhai.nine-tailed-fox",
+      "characterB": "character.gate7.shanhai.xuanwu",
+      "distance": 36.82061836129231,
+      "similarity": 63.17938163870769
+    },
+    {
+      "characterA": "character.gate7.shanhai.nine-tailed-fox",
+      "characterB": "character.gate7.shanhai.yinglong",
+      "distance": 23.599922652550138,
+      "similarity": 76.40007734744987
+    },
+    {
+      "characterA": "character.gate7.shanhai.nine-tailed-fox",
+      "characterB": "character.gate7.shanhai.yingzhao",
+      "distance": 22.315735782000633,
+      "similarity": 77.68426421799937
+    },
+    {
+      "characterA": "character.gate7.shanhai.nine-tailed-fox",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 31.110721369440853,
+      "similarity": 68.88927863055915
+    },
+    {
+      "characterA": "character.gate7.shanhai.nine-tailed-fox",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 16.270774266705786,
+      "similarity": 83.72922573329421
+    },
+    {
+      "characterA": "character.gate7.shanhai.nine-tailed-fox",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 23.32601926182808,
+      "similarity": 76.67398073817192
+    },
+    {
+      "characterA": "character.gate7.shanhai.nuwa",
+      "characterB": "character.gate7.shanhai.qilin",
+      "distance": 17.76164943005549,
+      "similarity": 82.23835056994452
+    },
+    {
+      "characterA": "character.gate7.shanhai.nuwa",
+      "characterB": "character.gate7.shanhai.qinglong",
+      "distance": 18.098276687232378,
+      "similarity": 81.90172331276761
+    },
+    {
+      "characterA": "character.gate7.shanhai.nuwa",
+      "characterB": "character.gate7.shanhai.qiongqi",
+      "distance": 37.815603145657235,
+      "similarity": 62.184396854342765
+    },
+    {
+      "characterA": "character.gate7.shanhai.nuwa",
+      "characterB": "character.gate7.shanhai.taotie",
+      "distance": 36.34889356627053,
+      "similarity": 63.65110643372947
+    },
+    {
+      "characterA": "character.gate7.shanhai.nuwa",
+      "characterB": "character.gate7.shanhai.xiangliu",
+      "distance": 37.48729943657744,
+      "similarity": 62.51270056342256
+    },
+    {
+      "characterA": "character.gate7.shanhai.nuwa",
+      "characterB": "character.gate7.shanhai.xingtian",
+      "distance": 28.926974284737096,
+      "similarity": 71.0730257152629
+    },
+    {
+      "characterA": "character.gate7.shanhai.nuwa",
+      "characterB": "character.gate7.shanhai.xiwangmu",
+      "distance": 24.56066347793134,
+      "similarity": 75.43933652206866
+    },
+    {
+      "characterA": "character.gate7.shanhai.nuwa",
+      "characterB": "character.gate7.shanhai.xuanwu",
+      "distance": 26.95204441990808,
+      "similarity": 73.04795558009192
+    },
+    {
+      "characterA": "character.gate7.shanhai.nuwa",
+      "characterB": "character.gate7.shanhai.yinglong",
+      "distance": 12.266550206486498,
+      "similarity": 87.7334497935135
+    },
+    {
+      "characterA": "character.gate7.shanhai.nuwa",
+      "characterB": "character.gate7.shanhai.yingzhao",
+      "distance": 18.31611745786095,
+      "similarity": 81.68388254213905
+    },
+    {
+      "characterA": "character.gate7.shanhai.nuwa",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 27.72898889964842,
+      "similarity": 72.27101110035159
+    },
+    {
+      "characterA": "character.gate7.shanhai.nuwa",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 20.31761687687696,
+      "similarity": 79.68238312312303
+    },
+    {
+      "characterA": "character.gate7.shanhai.nuwa",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 18.781851253482348,
+      "similarity": 81.21814874651766
+    },
+    {
+      "characterA": "character.gate7.shanhai.qilin",
+      "characterB": "character.gate7.shanhai.qinglong",
+      "distance": 26.729835895196345,
+      "similarity": 73.27016410480365
+    },
+    {
+      "characterA": "character.gate7.shanhai.qilin",
+      "characterB": "character.gate7.shanhai.qiongqi",
+      "distance": 45.71812359881828,
+      "similarity": 54.28187640118172
+    },
+    {
+      "characterA": "character.gate7.shanhai.qilin",
+      "characterB": "character.gate7.shanhai.taotie",
+      "distance": 41.629173607436584,
+      "similarity": 58.370826392563416
+    },
+    {
+      "characterA": "character.gate7.shanhai.qilin",
+      "characterB": "character.gate7.shanhai.xiangliu",
+      "distance": 45.83973981199877,
+      "similarity": 54.16026018800123
+    },
+    {
+      "characterA": "character.gate7.shanhai.qilin",
+      "characterB": "character.gate7.shanhai.xingtian",
+      "distance": 38.39653175475163,
+      "similarity": 61.60346824524837
+    },
+    {
+      "characterA": "character.gate7.shanhai.qilin",
+      "characterB": "character.gate7.shanhai.xiwangmu",
+      "distance": 23.01285010252467,
+      "similarity": 76.98714989747533
+    },
+    {
+      "characterA": "character.gate7.shanhai.qilin",
+      "characterB": "character.gate7.shanhai.xuanwu",
+      "distance": 15.019563961290672,
+      "similarity": 84.98043603870933
+    },
+    {
+      "characterA": "character.gate7.shanhai.qilin",
+      "characterB": "character.gate7.shanhai.yinglong",
+      "distance": 20.721700916886356,
+      "similarity": 79.27829908311364
+    },
+    {
+      "characterA": "character.gate7.shanhai.qilin",
+      "characterB": "character.gate7.shanhai.yingzhao",
+      "distance": 20.21913677839615,
+      "similarity": 79.78086322160385
+    },
+    {
+      "characterA": "character.gate7.shanhai.qilin",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 21.58942274826204,
+      "similarity": 78.41057725173796
+    },
+    {
+      "characterA": "character.gate7.shanhai.qilin",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 28.68375736384507,
+      "similarity": 71.31624263615493
+    },
+    {
+      "characterA": "character.gate7.shanhai.qilin",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 22.548272731511013,
+      "similarity": 77.45172726848898
+    },
+    {
+      "characterA": "character.gate7.shanhai.qinglong",
+      "characterB": "character.gate7.shanhai.qiongqi",
+      "distance": 25.913546742233194,
+      "similarity": 74.0864532577668
+    },
+    {
+      "characterA": "character.gate7.shanhai.qinglong",
+      "characterB": "character.gate7.shanhai.taotie",
+      "distance": 27.47213595569616,
+      "similarity": 72.52786404430384
+    },
+    {
+      "characterA": "character.gate7.shanhai.qinglong",
+      "characterB": "character.gate7.shanhai.xiangliu",
+      "distance": 25.926866007143648,
+      "similarity": 74.07313399285636
+    },
+    {
+      "characterA": "character.gate7.shanhai.qinglong",
+      "characterB": "character.gate7.shanhai.xingtian",
+      "distance": 22.17874715570799,
+      "similarity": 77.82125284429202
+    },
+    {
+      "characterA": "character.gate7.shanhai.qinglong",
+      "characterB": "character.gate7.shanhai.xiwangmu",
+      "distance": 24.979594847197955,
+      "similarity": 75.02040515280204
+    },
+    {
+      "characterA": "character.gate7.shanhai.qinglong",
+      "characterB": "character.gate7.shanhai.xuanwu",
+      "distance": 32.814896926814505,
+      "similarity": 67.1851030731855
+    },
+    {
+      "characterA": "character.gate7.shanhai.qinglong",
+      "characterB": "character.gate7.shanhai.yinglong",
+      "distance": 13.645453920570494,
+      "similarity": 86.35454607942951
+    },
+    {
+      "characterA": "character.gate7.shanhai.qinglong",
+      "characterB": "character.gate7.shanhai.yingzhao",
+      "distance": 11.32264902539953,
+      "similarity": 88.67735097460047
+    },
+    {
+      "characterA": "character.gate7.shanhai.qinglong",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 28.049983730861364,
+      "similarity": 71.95001626913864
+    },
+    {
+      "characterA": "character.gate7.shanhai.qinglong",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 9.386540515927198,
+      "similarity": 90.6134594840728
+    },
+    {
+      "characterA": "character.gate7.shanhai.qinglong",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 14.923482082286208,
+      "similarity": 85.07651791771379
+    },
+    {
+      "characterA": "character.gate7.shanhai.qiongqi",
+      "characterB": "character.gate7.shanhai.taotie",
+      "distance": 13.169228201704586,
+      "similarity": 86.83077179829542
+    },
+    {
+      "characterA": "character.gate7.shanhai.qiongqi",
+      "characterB": "character.gate7.shanhai.xiangliu",
+      "distance": 5.1976795799542135,
+      "similarity": 94.80232042004579
+    },
+    {
+      "characterA": "character.gate7.shanhai.qiongqi",
+      "characterB": "character.gate7.shanhai.xingtian",
+      "distance": 19.378539103290983,
+      "similarity": 80.62146089670901
+    },
+    {
+      "characterA": "character.gate7.shanhai.qiongqi",
+      "characterB": "character.gate7.shanhai.xiwangmu",
+      "distance": 38.36117001708062,
+      "similarity": 61.63882998291938
+    },
+    {
+      "characterA": "character.gate7.shanhai.qiongqi",
+      "characterB": "character.gate7.shanhai.xuanwu",
+      "distance": 48.04045087876383,
+      "similarity": 51.95954912123617
+    },
+    {
+      "characterA": "character.gate7.shanhai.qiongqi",
+      "characterB": "character.gate7.shanhai.yinglong",
+      "distance": 31.741953111010467,
+      "similarity": 68.25804688898953
+    },
+    {
+      "characterA": "character.gate7.shanhai.qiongqi",
+      "characterB": "character.gate7.shanhai.yingzhao",
+      "distance": 32.74347142003915,
+      "similarity": 67.25652857996084
+    },
+    {
+      "characterA": "character.gate7.shanhai.qiongqi",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 40.815739649975754,
+      "similarity": 59.184260350024246
+    },
+    {
+      "characterA": "character.gate7.shanhai.qiongqi",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 24.337409965103593,
+      "similarity": 75.66259003489641
+    },
+    {
+      "characterA": "character.gate7.shanhai.qiongqi",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 29.837788972939176,
+      "similarity": 70.16221102706082
+    },
+    {
+      "characterA": "character.gate7.shanhai.taotie",
+      "characterB": "character.gate7.shanhai.xiangliu",
+      "distance": 12.30885601946568,
+      "similarity": 87.69114398053432
+    },
+    {
+      "characterA": "character.gate7.shanhai.taotie",
+      "characterB": "character.gate7.shanhai.xingtian",
+      "distance": 24.25108408638837,
+      "similarity": 75.74891591361163
+    },
+    {
+      "characterA": "character.gate7.shanhai.taotie",
+      "characterB": "character.gate7.shanhai.xiwangmu",
+      "distance": 32.719466561414045,
+      "similarity": 67.28053343858596
+    },
+    {
+      "characterA": "character.gate7.shanhai.taotie",
+      "characterB": "character.gate7.shanhai.xuanwu",
+      "distance": 42.45609309945795,
+      "similarity": 57.54390690054205
+    },
+    {
+      "characterA": "character.gate7.shanhai.taotie",
+      "characterB": "character.gate7.shanhai.yinglong",
+      "distance": 31.578511379613524,
+      "similarity": 68.42148862038647
+    },
+    {
+      "characterA": "character.gate7.shanhai.taotie",
+      "characterB": "character.gate7.shanhai.yingzhao",
+      "distance": 31.90822653540808,
+      "similarity": 68.09177346459192
+    },
+    {
+      "characterA": "character.gate7.shanhai.taotie",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 35.62285916708673,
+      "similarity": 64.37714083291327
+    },
+    {
+      "characterA": "character.gate7.shanhai.taotie",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 24.84347827294746,
+      "similarity": 75.15652172705254
+    },
+    {
+      "characterA": "character.gate7.shanhai.taotie",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 26.032488858933103,
+      "similarity": 73.9675111410669
+    },
+    {
+      "characterA": "character.gate7.shanhai.xiangliu",
+      "characterB": "character.gate7.shanhai.xingtian",
+      "distance": 20.159975277132734,
+      "similarity": 79.84002472286727
+    },
+    {
+      "characterA": "character.gate7.shanhai.xiangliu",
+      "characterB": "character.gate7.shanhai.xiwangmu",
+      "distance": 37.11532862642628,
+      "similarity": 62.88467137357372
+    },
+    {
+      "characterA": "character.gate7.shanhai.xiangliu",
+      "characterB": "character.gate7.shanhai.xuanwu",
+      "distance": 47.73243049159471,
+      "similarity": 52.26756950840529
+    },
+    {
+      "characterA": "character.gate7.shanhai.xiangliu",
+      "characterB": "character.gate7.shanhai.yinglong",
+      "distance": 31.74082794651328,
+      "similarity": 68.25917205348672
+    },
+    {
+      "characterA": "character.gate7.shanhai.xiangliu",
+      "characterB": "character.gate7.shanhai.yingzhao",
+      "distance": 33.02512271224332,
+      "similarity": 66.97487728775667
+    },
+    {
+      "characterA": "character.gate7.shanhai.xiangliu",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 40.04357745304601,
+      "similarity": 59.95642254695399
+    },
+    {
+      "characterA": "character.gate7.shanhai.xiangliu",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 24.726600290067413,
+      "similarity": 75.27339970993259
+    },
+    {
+      "characterA": "character.gate7.shanhai.xiangliu",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 29.89996549342384,
+      "similarity": 70.10003450657616
+    },
+    {
+      "characterA": "character.gate7.shanhai.xingtian",
+      "characterB": "character.gate7.shanhai.xiwangmu",
+      "distance": 32.309330806175126,
+      "similarity": 67.69066919382487
+    },
+    {
+      "characterA": "character.gate7.shanhai.xingtian",
+      "characterB": "character.gate7.shanhai.xuanwu",
+      "distance": 42.01388659320472,
+      "similarity": 57.98611340679528
+    },
+    {
+      "characterA": "character.gate7.shanhai.xingtian",
+      "characterB": "character.gate7.shanhai.yinglong",
+      "distance": 21.650360164165747,
+      "similarity": 78.34963983583425
+    },
+    {
+      "characterA": "character.gate7.shanhai.xingtian",
+      "characterB": "character.gate7.shanhai.yingzhao",
+      "distance": 27.533169029833758,
+      "similarity": 72.46683097016624
+    },
+    {
+      "characterA": "character.gate7.shanhai.xingtian",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 36.3446902303006,
+      "similarity": 63.6553097696994
+    },
+    {
+      "characterA": "character.gate7.shanhai.xingtian",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 22.311022971431544,
+      "similarity": 77.68897702856846
+    },
+    {
+      "characterA": "character.gate7.shanhai.xingtian",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 24.12541635466037,
+      "similarity": 75.87458364533963
+    },
+    {
+      "characterA": "character.gate7.shanhai.xiwangmu",
+      "characterB": "character.gate7.shanhai.xuanwu",
+      "distance": 18.09926333675858,
+      "similarity": 81.90073666324142
+    },
+    {
+      "characterA": "character.gate7.shanhai.xiwangmu",
+      "characterB": "character.gate7.shanhai.yinglong",
+      "distance": 20.26030993667566,
+      "similarity": 79.73969006332433
+    },
+    {
+      "characterA": "character.gate7.shanhai.xiwangmu",
+      "characterB": "character.gate7.shanhai.yingzhao",
+      "distance": 20.212560922545638,
+      "similarity": 79.78743907745437
+    },
+    {
+      "characterA": "character.gate7.shanhai.xiwangmu",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 10.325842138683695,
+      "similarity": 89.6741578613163
+    },
+    {
+      "characterA": "character.gate7.shanhai.xiwangmu",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 29.489707647632876,
+      "similarity": 70.51029235236712
+    },
+    {
+      "characterA": "character.gate7.shanhai.xiwangmu",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 18.0763372466318,
+      "similarity": 81.9236627533682
+    },
+    {
+      "characterA": "character.gate7.shanhai.xuanwu",
+      "characterB": "character.gate7.shanhai.yinglong",
+      "distance": 26.573199292424697,
+      "similarity": 73.4268007075753
+    },
+    {
+      "characterA": "character.gate7.shanhai.xuanwu",
+      "characterB": "character.gate7.shanhai.yingzhao",
+      "distance": 25.745010304048346,
+      "similarity": 74.25498969595165
+    },
+    {
+      "characterA": "character.gate7.shanhai.xuanwu",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 12.158673173226317,
+      "similarity": 87.84132682677368
+    },
+    {
+      "characterA": "character.gate7.shanhai.xuanwu",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 36.66563851372354,
+      "similarity": 63.33436148627646
+    },
+    {
+      "characterA": "character.gate7.shanhai.xuanwu",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 27.526394259916803,
+      "similarity": 72.4736057400832
+    },
+    {
+      "characterA": "character.gate7.shanhai.yinglong",
+      "characterB": "character.gate7.shanhai.yingzhao",
+      "distance": 12.378136126584403,
+      "similarity": 87.62186387341559
+    },
+    {
+      "characterA": "character.gate7.shanhai.yinglong",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 23.925313684895226,
+      "similarity": 76.07468631510477
+    },
+    {
+      "characterA": "character.gate7.shanhai.yinglong",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 17.9491123713858,
+      "similarity": 82.05088762861419
+    },
+    {
+      "characterA": "character.gate7.shanhai.yinglong",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 14.059821173420783,
+      "similarity": 85.94017882657921
+    },
+    {
+      "characterA": "character.gate7.shanhai.yingzhao",
+      "characterB": "character.gate7.shanhai.zhulong",
+      "distance": 22.198866694939237,
+      "similarity": 77.80113330506076
+    },
+    {
+      "characterA": "character.gate7.shanhai.yingzhao",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 16.508535550791475,
+      "similarity": 83.49146444920852
+    },
+    {
+      "characterA": "character.gate7.shanhai.yingzhao",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 14.110392432642495,
+      "similarity": 85.8896075673575
+    },
+    {
+      "characterA": "character.gate7.shanhai.zhulong",
+      "characterB": "character.gate7.shanhai.zhuque",
+      "distance": 33.14955289506718,
+      "similarity": 66.85044710493281
+    },
+    {
+      "characterA": "character.gate7.shanhai.zhulong",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 23.716664156878355,
+      "similarity": 76.28333584312165
+    },
+    {
+      "characterA": "character.gate7.shanhai.zhuque",
+      "characterB": "character.gate7.shanhai.zhurong",
+      "distance": 15.102296682272039,
+      "similarity": 84.89770331772796
+    }
+  ],
+  "dimensionCoverage": [
+    {
+      "dimensionId": "decisionWarmth",
+      "questionCount": 12,
+      "optionCount": 17,
+      "absoluteSignal": 390
+    },
+    {
+      "dimensionId": "dominance",
+      "questionCount": 8,
+      "optionCount": 8,
+      "absoluteSignal": 180
+    },
+    {
+      "dimensionId": "exploration",
+      "questionCount": 15,
+      "optionCount": 19,
+      "absoluteSignal": 615
+    },
+    {
+      "dimensionId": "guardianVsWanderer",
+      "questionCount": 14,
+      "optionCount": 25,
+      "absoluteSignal": 655
+    },
+    {
+      "dimensionId": "orderVsMetamorphosis",
+      "questionCount": 13,
+      "optionCount": 28,
+      "absoluteSignal": 740
+    },
+    {
+      "dimensionId": "principle",
+      "questionCount": 13,
+      "optionCount": 19,
+      "absoluteSignal": 415
+    },
+    {
+      "dimensionId": "reverenceVsTransgression",
+      "questionCount": 13,
+      "optionCount": 21,
+      "absoluteSignal": 525
+    },
+    {
+      "dimensionId": "risk",
+      "questionCount": 12,
+      "optionCount": 20,
+      "absoluteSignal": 535
+    },
+    {
+      "dimensionId": "selfVsSacrifice",
+      "questionCount": 10,
+      "optionCount": 14,
+      "absoluteSignal": 360
+    },
+    {
+      "dimensionId": "socialEnergy",
+      "questionCount": 10,
+      "optionCount": 16,
+      "absoluteSignal": 410
+    },
+    {
+      "dimensionId": "stress",
+      "questionCount": 9,
+      "optionCount": 10,
+      "absoluteSignal": 275
+    },
+    {
+      "dimensionId": "structure",
+      "questionCount": 12,
+      "optionCount": 21,
+      "absoluteSignal": 475
+    }
+  ],
+  "questionContribution": [],
+  "diagnostics": [
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.shanhai.xingtian"],
+      "value": 0.0019,
+      "threshold": 0.01
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.shanhai.yinglong"],
+      "value": 0.006,
+      "threshold": 0.01
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.shanhai.xiwangmu"],
+      "value": 0.0085,
+      "threshold": 0.01
+    },
+    {
+      "code": "UNREACHABLE_CHARACTER",
+      "characterIds": ["character.gate7.shanhai.baize"],
+      "value": 0,
+      "threshold": 0
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.shanhai.kunpeng"],
+      "value": 0.0017,
+      "threshold": 0.01
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.shanhai.nuwa"],
+      "value": 0.0002,
+      "threshold": 0.01
+    },
+    {
+      "code": "UNREACHABLE_CHARACTER",
+      "characterIds": ["character.gate7.shanhai.fuxi"],
+      "value": 0,
+      "threshold": 0
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.shanhai.yingzhao"],
+      "value": 0.0002,
+      "threshold": 0.01
+    },
+    {
+      "code": "UNREACHABLE_CHARACTER",
+      "characterIds": ["character.gate7.shanhai.qinglong"],
+      "value": 0,
+      "threshold": 0
+    },
+    {
+      "code": "CHARACTER_OVERLAP",
+      "characterIds": ["character.gate7.shanhai.qiongqi", "character.gate7.shanhai.xiangliu"],
+      "value": 5.1976795799542135,
+      "threshold": 8
+    }
+  ],
+  "deferredDiagnostics": [],
+  "preferenceDistributions": {
+    "unrestricted": {
+      "character.gate7.shanhai.jingwei": 328,
+      "character.gate7.shanhai.xingtian": 19,
+      "character.gate7.shanhai.kuafu": 256,
+      "character.gate7.shanhai.yinglong": 60,
+      "character.gate7.shanhai.xiwangmu": 85,
+      "character.gate7.shanhai.gonggong": 206,
+      "character.gate7.shanhai.zhurong": 489,
+      "character.gate7.shanhai.zhulong": 1243,
+      "character.gate7.shanhai.nine-tailed-fox": 1071,
+      "character.gate7.shanhai.baize": 0,
+      "character.gate7.shanhai.bifang": 1034,
+      "character.gate7.shanhai.taotie": 595,
+      "character.gate7.shanhai.qiongqi": 2037,
+      "character.gate7.shanhai.fenghuang": 319,
+      "character.gate7.shanhai.kunpeng": 17,
+      "character.gate7.shanhai.nuwa": 2,
+      "character.gate7.shanhai.fuxi": 0,
+      "character.gate7.shanhai.luwu": 270,
+      "character.gate7.shanhai.yingzhao": 2,
+      "character.gate7.shanhai.xiangliu": 351,
+      "character.gate7.shanhai.qilin": 603,
+      "character.gate7.shanhai.xuanwu": 767,
+      "character.gate7.shanhai.zhuque": 246,
+      "character.gate7.shanhai.qinglong": 0
+    },
+    "preferMale": {
+      "character.gate7.shanhai.jingwei": 328,
+      "character.gate7.shanhai.xingtian": 19,
+      "character.gate7.shanhai.kuafu": 256,
+      "character.gate7.shanhai.yinglong": 60,
+      "character.gate7.shanhai.xiwangmu": 85,
+      "character.gate7.shanhai.gonggong": 206,
+      "character.gate7.shanhai.zhurong": 489,
+      "character.gate7.shanhai.zhulong": 1243,
+      "character.gate7.shanhai.nine-tailed-fox": 1071,
+      "character.gate7.shanhai.baize": 0,
+      "character.gate7.shanhai.bifang": 1034,
+      "character.gate7.shanhai.taotie": 595,
+      "character.gate7.shanhai.qiongqi": 2037,
+      "character.gate7.shanhai.fenghuang": 319,
+      "character.gate7.shanhai.kunpeng": 17,
+      "character.gate7.shanhai.nuwa": 2,
+      "character.gate7.shanhai.fuxi": 0,
+      "character.gate7.shanhai.luwu": 270,
+      "character.gate7.shanhai.yingzhao": 2,
+      "character.gate7.shanhai.xiangliu": 351,
+      "character.gate7.shanhai.qilin": 603,
+      "character.gate7.shanhai.xuanwu": 767,
+      "character.gate7.shanhai.zhuque": 246,
+      "character.gate7.shanhai.qinglong": 0
+    },
+    "preferFemale": {
+      "character.gate7.shanhai.jingwei": 328,
+      "character.gate7.shanhai.xingtian": 19,
+      "character.gate7.shanhai.kuafu": 256,
+      "character.gate7.shanhai.yinglong": 60,
+      "character.gate7.shanhai.xiwangmu": 85,
+      "character.gate7.shanhai.gonggong": 206,
+      "character.gate7.shanhai.zhurong": 489,
+      "character.gate7.shanhai.zhulong": 1243,
+      "character.gate7.shanhai.nine-tailed-fox": 1071,
+      "character.gate7.shanhai.baize": 0,
+      "character.gate7.shanhai.bifang": 1034,
+      "character.gate7.shanhai.taotie": 595,
+      "character.gate7.shanhai.qiongqi": 2037,
+      "character.gate7.shanhai.fenghuang": 319,
+      "character.gate7.shanhai.kunpeng": 17,
+      "character.gate7.shanhai.nuwa": 2,
+      "character.gate7.shanhai.fuxi": 0,
+      "character.gate7.shanhai.luwu": 270,
+      "character.gate7.shanhai.yingzhao": 2,
+      "character.gate7.shanhai.xiangliu": 351,
+      "character.gate7.shanhai.qilin": 603,
+      "character.gate7.shanhai.xuanwu": 767,
+      "character.gate7.shanhai.zhuque": 246,
+      "character.gate7.shanhai.qinglong": 0
+    }
+  },
+  "branchVariantVisits": {
+    "question.gate7.shanhai.q01:base": 10000,
+    "question.gate7.shanhai.q02:base": 10000,
+    "question.gate7.shanhai.q03:base": 10000,
+    "question.gate7.shanhai.q04:base": 10000,
+    "question.gate7.shanhai.q05:base": 10000,
+    "question.gate7.shanhai.q06:base": 10000,
+    "question.gate7.shanhai.q07:base": 10000,
+    "question.gate7.shanhai.q08:base": 10000,
+    "question.gate7.shanhai.q09:base": 10000,
+    "question.gate7.shanhai.q10:base": 10000,
+    "question.gate7.shanhai.q11:base": 10000,
+    "question.gate7.shanhai.q12:base": 10000,
+    "question.gate7.shanhai.q13:base": 10000,
+    "question.gate7.shanhai.q14:base": 10000,
+    "question.gate7.shanhai.q15:base": 10000
+  },
+  "unvisitedBranchVariants": [],
+  "goldenAnswers": {
+    "character.gate7.shanhai.taotie": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o1",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 44
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o3",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 89
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o3",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o3"
+        }
+      }
+    ],
+    "character.gate7.shanhai.qiongqi": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o3",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 79
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 62
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o3",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o2"
+        }
+      }
+    ],
+    "character.gate7.shanhai.zhurong": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 15
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o3",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 34
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o3",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o1"
+        }
+      }
+    ],
+    "character.gate7.shanhai.zhuque": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o1",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 11
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 38
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o1",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.shanhai.xiangliu": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o3",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 99
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 72
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o3",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.shanhai.zhulong": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 80
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o1",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 25
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o3"
+        }
+      }
+    ],
+    "character.gate7.shanhai.qilin": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o1",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 41
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 19
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o1",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.shanhai.nine-tailed-fox": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 97
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 69
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o1"
+        }
+      }
+    ],
+    "character.gate7.shanhai.bifang": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 59
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 14
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.shanhai.xuanwu": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 25
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o1",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 11
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o1",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o1"
+        }
+      }
+    ],
+    "character.gate7.shanhai.gonggong": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o1",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 75
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 66
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o3",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.shanhai.jingwei": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o1",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 1
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o1",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 45
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o1",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o1"
+        }
+      }
+    ],
+    "character.gate7.shanhai.kuafu": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o3",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 73
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 74
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o1",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o2"
+        }
+      }
+    ],
+    "character.gate7.shanhai.fenghuang": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 33
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o3",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 32
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.shanhai.xiwangmu": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 28
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o3",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 91
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o3",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.shanhai.nuwa": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o1",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 93
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o3",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 91
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o1",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o1"
+        }
+      }
+    ],
+    "character.gate7.shanhai.luwu": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 30
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o3",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 22
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o1",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o1"
+        }
+      }
+    ],
+    "character.gate7.shanhai.yinglong": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o1",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 82
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 67
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o1",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.shanhai.kunpeng": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o3",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 96
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 72
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o3",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o1"
+        }
+      }
+    ],
+    "character.gate7.shanhai.xingtian": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o1",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 98
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o3",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 72
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o3",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.shanhai.yingzhao": [
+      {
+        "questionId": "question.gate7.shanhai.q01",
+        "optionId": "question.gate7.shanhai.q01.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q02",
+        "optionId": "question.gate7.shanhai.q02.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q03",
+        "optionId": "question.gate7.shanhai.q03.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q03.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q04",
+        "optionId": "question.gate7.shanhai.q04:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 88
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q05",
+        "optionId": "question.gate7.shanhai.q05.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q05.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q06",
+        "optionId": "question.gate7.shanhai.q06.o1",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q07",
+        "optionId": "question.gate7.shanhai.q07.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q07.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q08",
+        "optionId": "question.gate7.shanhai.q08.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q09",
+        "optionId": "question.gate7.shanhai.q09.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q09.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q10",
+        "optionId": "question.gate7.shanhai.q10:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 69
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q11",
+        "optionId": "question.gate7.shanhai.q11.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q11.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q12",
+        "optionId": "question.gate7.shanhai.q12.o2",
+        "response": {
+          "type": "image-choice",
+          "optionId": "question.gate7.shanhai.q12.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q13",
+        "optionId": "question.gate7.shanhai.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q14",
+        "optionId": "question.gate7.shanhai.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.shanhai.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.shanhai.q15",
+        "optionId": "question.gate7.shanhai.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.shanhai.q15.o4"
+        }
+      }
+    ]
+  },
+  "samplingPolicy": "seeded typed responses; structured_profiles uses independent latent dimension preferences; zero hits means unobserved, not a mathematical impossibility",
+  "rawRankingPreserved": true
+}

@@ -180,6 +180,7 @@ export class StageProfileService {
           lastAcquiredAt: string;
           acquiredCount: number;
           latestAttemptId: string;
+          portraitAsset?: string | null;
         }
       >();
       for (const { attempt, snapshot } of await ownedObservations(tx, owner)) {
@@ -196,6 +197,9 @@ export class StageProfileService {
           lastAcquiredAt: attempt.completedAt!,
           acquiredCount: (previous?.acquiredCount ?? 0) + 1,
           latestAttemptId: attempt.id,
+          ...(snapshot.resultContentSnapshot.experience
+            ? { portraitAsset: snapshot.resultContentSnapshot.portraitAsset ?? null }
+            : {}),
         });
       }
       return {

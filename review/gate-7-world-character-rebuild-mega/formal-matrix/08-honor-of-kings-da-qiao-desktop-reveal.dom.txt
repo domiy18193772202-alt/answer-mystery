@@ -1,0 +1,76 @@
+- RootWebArea "答案秘境｜回响门庭"
+- none
+- none
+- none
+- complementary
+- main
+- generic
+- generic
+- strong
+- none
+- StaticText "正式 Client 组件 / 合成回答 / 无用户记录"
+- generic
+- image "大乔的独立人物画面"
+- generic
+- button "立即查看完整结果"
+- generic
+- alert
+- StaticText "DRAFT · 只读预览"
+- InlineTextBox "正式 Client 组件 / 合成回答 / 无用户记录"
+- StaticText "地图渐静，你的协作节奏浮现。"
+- status
+- paragraph
+- heading "大乔"
+- paragraph
+- none
+- strong "契合度 84.8%"
+- none
+- StaticText "%"
+- LineBreak "
+"
+- StaticText "契合度"
+- list "身份关键词"
+- StaticText "立即查看完整结果"
+- generic
+- InlineTextBox "DRAFT · 只读预览"
+- InlineTextBox "地图渐静，你的协作节奏浮现。"
+- StaticText "视野展开"
+- StaticText "你在"
+- StaticText "王者荣耀秘境"
+- StaticText "最接近"
+- StaticText "在漫长守望中为自己点灯"
+- InlineTextBox "%"
+- InlineTextBox "
+"
+- InlineTextBox "契合度"
+- listitem
+- listitem
+- listitem
+- listitem
+- InlineTextBox "立即查看完整结果"
+- none
+- InlineTextBox "视野展开"
+- InlineTextBox "你在"
+- InlineTextBox "王者荣耀秘境"
+- InlineTextBox "最接近"
+- InlineTextBox "在漫长守望中为自己点灯"
+- StaticText "守望"
+- generic
+- StaticText "调度"
+- generic
+- StaticText "隐韧"
+- generic
+- StaticText "自主"
+- InlineTextBox "守望"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "调度"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "隐韧"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "自主"
+- InlineTextBox "·"
+- InlineTextBox "·"
+- InlineTextBox "·"

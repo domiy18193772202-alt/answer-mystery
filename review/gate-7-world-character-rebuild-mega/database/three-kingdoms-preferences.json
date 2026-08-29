@@ -1,0 +1,692 @@
+[
+  {
+    "characterId": "character.gate7.three-kingdoms.lu-bu",
+    "preference": "unrestricted",
+    "selectedRawRank": 1,
+    "rawRanking": [
+      {
+        "characterId": "character.gate7.three-kingdoms.lu-bu",
+        "distance": 22.618309594115072,
+        "similarity": 77.38169040588492
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.pang-tong",
+        "distance": 23.228643714444928,
+        "similarity": 76.77135628555507
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.guo-jia",
+        "distance": 23.233508675884607,
+        "similarity": 76.76649132411539
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.sun-furen",
+        "distance": 23.43243562061767,
+        "similarity": 76.56756437938233
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.deng-ai",
+        "distance": 25.094919687616734,
+        "similarity": 74.90508031238326
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.huang-zhong",
+        "distance": 25.190568869764512,
+        "similarity": 74.80943113023548
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.zhang-fei",
+        "distance": 25.427102200330506,
+        "similarity": 74.57289779966949
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.jiang-wei",
+        "distance": 27.076448421064956,
+        "similarity": 72.92355157893505
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.diaochan",
+        "distance": 28.5219718455067,
+        "similarity": 71.4780281544933
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.cao-cao",
+        "distance": 28.756663099674668,
+        "similarity": 71.24333690032533
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.guan-yu",
+        "distance": 30.0339040605964,
+        "similarity": 69.9660959394036
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.zhou-yu",
+        "distance": 30.52315141630712,
+        "similarity": 69.47684858369288
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.sun-quan",
+        "distance": 32.185612121328255,
+        "similarity": 67.81438787867174
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.zhao-yun",
+        "distance": 33.7119597458401,
+        "similarity": 66.28804025415991
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.liu-bei",
+        "distance": 35.15060202162937,
+        "similarity": 64.84939797837063
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.lu-xun",
+        "distance": 35.90916353372903,
+        "similarity": 64.09083646627097
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.lu-su",
+        "distance": 36.04382661324524,
+        "similarity": 63.95617338675476
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.huang-yueying",
+        "distance": 36.382686277500746,
+        "similarity": 63.617313722499254
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.zhuge-liang",
+        "distance": 37.17960862863425,
+        "similarity": 62.82039137136575
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.sima-yi",
+        "distance": 38.12012209918622,
+        "similarity": 61.87987790081378
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.xun-yu",
+        "distance": 39.86365136129806,
+        "similarity": 60.13634863870194
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.cai-wenji",
+        "distance": 40.495918712175325,
+        "similarity": 59.504081287824675
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.xin-xianying",
+        "distance": 41.02722145641296,
+        "similarity": 58.97277854358704
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.zhen-shi",
+        "distance": 42.15320242280308,
+        "similarity": 57.84679757719692
+      }
+    ],
+    "normalized": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "socialEnergy",
+          "normalized": 23.779193205944797,
+          "coverage": 0.5555555555555556,
+          "measured": true
+        },
+        {
+          "dimensionId": "exploration",
+          "normalized": 70.34805890227574,
+          "coverage": 0.7777777777777778,
+          "measured": true
+        },
+        {
+          "dimensionId": "decisionWarmth",
+          "normalized": 16.07216072160722,
+          "coverage": 0.9444444444444444,
+          "measured": true
+        },
+        {
+          "dimensionId": "structure",
+          "normalized": 15.61314791403287,
+          "coverage": 1,
+          "measured": true
+        },
+        {
+          "dimensionId": "risk",
+          "normalized": 70.98844672657253,
+          "coverage": 0.7777777777777778,
+          "measured": true
+        },
+        {
+          "dimensionId": "dominance",
+          "normalized": 42.50474383301708,
+          "coverage": 0.6666666666666666,
+          "measured": true
+        },
+        {
+          "dimensionId": "principle",
+          "normalized": 41.11111111111111,
+          "coverage": 0.8888888888888888,
+          "measured": true
+        },
+        {
+          "dimensionId": "stress",
+          "normalized": 30.303030303030297,
+          "coverage": 0.3333333333333333,
+          "measured": true
+        }
+      ]
+    },
+    "local": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "allianceVsAutocracy",
+          "raw": -165.23809523809524,
+          "possibleMin": -419.99999999999994,
+          "possibleMax": 113.57142857142858,
+          "coverage": 0.7777777777777778,
+          "measured": true,
+          "normalized": 47.74654172244533
+        },
+        {
+          "dimensionId": "benevolenceVsUtility",
+          "raw": 39.52380952380953,
+          "possibleMin": -372.8571428571429,
+          "possibleMax": 157.85714285714283,
+          "coverage": 0.7777777777777778,
+          "measured": true,
+          "normalized": 77.70300583221174
+        },
+        {
+          "dimensionId": "patienceVsDirectness",
+          "raw": 51.66666666666667,
+          "possibleMin": -305,
+          "possibleMax": 275,
+          "coverage": 0.8888888888888888,
+          "measured": true,
+          "normalized": 61.49425287356323
+        },
+        {
+          "dimensionId": "stabilityVsExpansion",
+          "raw": 190,
+          "possibleMin": -302.85714285714283,
+          "possibleMax": 294.99999999999994,
+          "coverage": 0.7222222222222222,
+          "measured": true,
+          "normalized": 82.43727598566309
+        },
+        {
+          "dimensionId": "strategyVsForce",
+          "raw": -41.78571428571429,
+          "possibleMin": -342.1428571428572,
+          "possibleMax": 40.71428571428571,
+          "coverage": 0.7777777777777778,
+          "measured": true,
+          "normalized": 78.45149253731344
+        }
+      ]
+    }
+  },
+  {
+    "characterId": "character.gate7.three-kingdoms.lu-bu",
+    "preference": "preferMale",
+    "selectedRawRank": 1,
+    "rawRanking": [
+      {
+        "characterId": "character.gate7.three-kingdoms.lu-bu",
+        "distance": 22.618309594115072,
+        "similarity": 77.38169040588492
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.pang-tong",
+        "distance": 23.228643714444928,
+        "similarity": 76.77135628555507
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.guo-jia",
+        "distance": 23.233508675884607,
+        "similarity": 76.76649132411539
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.sun-furen",
+        "distance": 23.43243562061767,
+        "similarity": 76.56756437938233
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.deng-ai",
+        "distance": 25.094919687616734,
+        "similarity": 74.90508031238326
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.huang-zhong",
+        "distance": 25.190568869764512,
+        "similarity": 74.80943113023548
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.zhang-fei",
+        "distance": 25.427102200330506,
+        "similarity": 74.57289779966949
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.jiang-wei",
+        "distance": 27.076448421064956,
+        "similarity": 72.92355157893505
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.diaochan",
+        "distance": 28.5219718455067,
+        "similarity": 71.4780281544933
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.cao-cao",
+        "distance": 28.756663099674668,
+        "similarity": 71.24333690032533
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.guan-yu",
+        "distance": 30.0339040605964,
+        "similarity": 69.9660959394036
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.zhou-yu",
+        "distance": 30.52315141630712,
+        "similarity": 69.47684858369288
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.sun-quan",
+        "distance": 32.185612121328255,
+        "similarity": 67.81438787867174
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.zhao-yun",
+        "distance": 33.7119597458401,
+        "similarity": 66.28804025415991
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.liu-bei",
+        "distance": 35.15060202162937,
+        "similarity": 64.84939797837063
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.lu-xun",
+        "distance": 35.90916353372903,
+        "similarity": 64.09083646627097
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.lu-su",
+        "distance": 36.04382661324524,
+        "similarity": 63.95617338675476
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.huang-yueying",
+        "distance": 36.382686277500746,
+        "similarity": 63.617313722499254
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.zhuge-liang",
+        "distance": 37.17960862863425,
+        "similarity": 62.82039137136575
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.sima-yi",
+        "distance": 38.12012209918622,
+        "similarity": 61.87987790081378
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.xun-yu",
+        "distance": 39.86365136129806,
+        "similarity": 60.13634863870194
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.cai-wenji",
+        "distance": 40.495918712175325,
+        "similarity": 59.504081287824675
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.xin-xianying",
+        "distance": 41.02722145641296,
+        "similarity": 58.97277854358704
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.zhen-shi",
+        "distance": 42.15320242280308,
+        "similarity": 57.84679757719692
+      }
+    ],
+    "normalized": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "socialEnergy",
+          "normalized": 23.779193205944797,
+          "coverage": 0.5555555555555556,
+          "measured": true
+        },
+        {
+          "dimensionId": "exploration",
+          "normalized": 70.34805890227574,
+          "coverage": 0.7777777777777778,
+          "measured": true
+        },
+        {
+          "dimensionId": "decisionWarmth",
+          "normalized": 16.07216072160722,
+          "coverage": 0.9444444444444444,
+          "measured": true
+        },
+        {
+          "dimensionId": "structure",
+          "normalized": 15.61314791403287,
+          "coverage": 1,
+          "measured": true
+        },
+        {
+          "dimensionId": "risk",
+          "normalized": 70.98844672657253,
+          "coverage": 0.7777777777777778,
+          "measured": true
+        },
+        {
+          "dimensionId": "dominance",
+          "normalized": 42.50474383301708,
+          "coverage": 0.6666666666666666,
+          "measured": true
+        },
+        {
+          "dimensionId": "principle",
+          "normalized": 41.11111111111111,
+          "coverage": 0.8888888888888888,
+          "measured": true
+        },
+        {
+          "dimensionId": "stress",
+          "normalized": 30.303030303030297,
+          "coverage": 0.3333333333333333,
+          "measured": true
+        }
+      ]
+    },
+    "local": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "allianceVsAutocracy",
+          "raw": -165.23809523809524,
+          "possibleMin": -419.99999999999994,
+          "possibleMax": 113.57142857142858,
+          "coverage": 0.7777777777777778,
+          "measured": true,
+          "normalized": 47.74654172244533
+        },
+        {
+          "dimensionId": "benevolenceVsUtility",
+          "raw": 39.52380952380953,
+          "possibleMin": -372.8571428571429,
+          "possibleMax": 157.85714285714283,
+          "coverage": 0.7777777777777778,
+          "measured": true,
+          "normalized": 77.70300583221174
+        },
+        {
+          "dimensionId": "patienceVsDirectness",
+          "raw": 51.66666666666667,
+          "possibleMin": -305,
+          "possibleMax": 275,
+          "coverage": 0.8888888888888888,
+          "measured": true,
+          "normalized": 61.49425287356323
+        },
+        {
+          "dimensionId": "stabilityVsExpansion",
+          "raw": 190,
+          "possibleMin": -302.85714285714283,
+          "possibleMax": 294.99999999999994,
+          "coverage": 0.7222222222222222,
+          "measured": true,
+          "normalized": 82.43727598566309
+        },
+        {
+          "dimensionId": "strategyVsForce",
+          "raw": -41.78571428571429,
+          "possibleMin": -342.1428571428572,
+          "possibleMax": 40.71428571428571,
+          "coverage": 0.7777777777777778,
+          "measured": true,
+          "normalized": 78.45149253731344
+        }
+      ]
+    }
+  },
+  {
+    "characterId": "character.gate7.three-kingdoms.sun-furen",
+    "preference": "preferFemale",
+    "selectedRawRank": 4,
+    "rawRanking": [
+      {
+        "characterId": "character.gate7.three-kingdoms.lu-bu",
+        "distance": 22.618309594115072,
+        "similarity": 77.38169040588492
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.pang-tong",
+        "distance": 23.228643714444928,
+        "similarity": 76.77135628555507
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.guo-jia",
+        "distance": 23.233508675884607,
+        "similarity": 76.76649132411539
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.sun-furen",
+        "distance": 23.43243562061767,
+        "similarity": 76.56756437938233
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.deng-ai",
+        "distance": 25.094919687616734,
+        "similarity": 74.90508031238326
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.huang-zhong",
+        "distance": 25.190568869764512,
+        "similarity": 74.80943113023548
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.zhang-fei",
+        "distance": 25.427102200330506,
+        "similarity": 74.57289779966949
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.jiang-wei",
+        "distance": 27.076448421064956,
+        "similarity": 72.92355157893505
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.diaochan",
+        "distance": 28.5219718455067,
+        "similarity": 71.4780281544933
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.cao-cao",
+        "distance": 28.756663099674668,
+        "similarity": 71.24333690032533
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.guan-yu",
+        "distance": 30.0339040605964,
+        "similarity": 69.9660959394036
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.zhou-yu",
+        "distance": 30.52315141630712,
+        "similarity": 69.47684858369288
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.sun-quan",
+        "distance": 32.185612121328255,
+        "similarity": 67.81438787867174
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.zhao-yun",
+        "distance": 33.7119597458401,
+        "similarity": 66.28804025415991
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.liu-bei",
+        "distance": 35.15060202162937,
+        "similarity": 64.84939797837063
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.lu-xun",
+        "distance": 35.90916353372903,
+        "similarity": 64.09083646627097
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.lu-su",
+        "distance": 36.04382661324524,
+        "similarity": 63.95617338675476
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.huang-yueying",
+        "distance": 36.382686277500746,
+        "similarity": 63.617313722499254
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.zhuge-liang",
+        "distance": 37.17960862863425,
+        "similarity": 62.82039137136575
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.sima-yi",
+        "distance": 38.12012209918622,
+        "similarity": 61.87987790081378
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.xun-yu",
+        "distance": 39.86365136129806,
+        "similarity": 60.13634863870194
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.cai-wenji",
+        "distance": 40.495918712175325,
+        "similarity": 59.504081287824675
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.xin-xianying",
+        "distance": 41.02722145641296,
+        "similarity": 58.97277854358704
+      },
+      {
+        "characterId": "character.gate7.three-kingdoms.zhen-shi",
+        "distance": 42.15320242280308,
+        "similarity": 57.84679757719692
+      }
+    ],
+    "normalized": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "socialEnergy",
+          "normalized": 23.779193205944797,
+          "coverage": 0.5555555555555556,
+          "measured": true
+        },
+        {
+          "dimensionId": "exploration",
+          "normalized": 70.34805890227574,
+          "coverage": 0.7777777777777778,
+          "measured": true
+        },
+        {
+          "dimensionId": "decisionWarmth",
+          "normalized": 16.07216072160722,
+          "coverage": 0.9444444444444444,
+          "measured": true
+        },
+        {
+          "dimensionId": "structure",
+          "normalized": 15.61314791403287,
+          "coverage": 1,
+          "measured": true
+        },
+        {
+          "dimensionId": "risk",
+          "normalized": 70.98844672657253,
+          "coverage": 0.7777777777777778,
+          "measured": true
+        },
+        {
+          "dimensionId": "dominance",
+          "normalized": 42.50474383301708,
+          "coverage": 0.6666666666666666,
+          "measured": true
+        },
+        {
+          "dimensionId": "principle",
+          "normalized": 41.11111111111111,
+          "coverage": 0.8888888888888888,
+          "measured": true
+        },
+        {
+          "dimensionId": "stress",
+          "normalized": 30.303030303030297,
+          "coverage": 0.3333333333333333,
+          "measured": true
+        }
+      ]
+    },
+    "local": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "allianceVsAutocracy",
+          "raw": -165.23809523809524,
+          "possibleMin": -419.99999999999994,
+          "possibleMax": 113.57142857142858,
+          "coverage": 0.7777777777777778,
+          "measured": true,
+          "normalized": 47.74654172244533
+        },
+        {
+          "dimensionId": "benevolenceVsUtility",
+          "raw": 39.52380952380953,
+          "possibleMin": -372.8571428571429,
+          "possibleMax": 157.85714285714283,
+          "coverage": 0.7777777777777778,
+          "measured": true,
+          "normalized": 77.70300583221174
+        },
+        {
+          "dimensionId": "patienceVsDirectness",
+          "raw": 51.66666666666667,
+          "possibleMin": -305,
+          "possibleMax": 275,
+          "coverage": 0.8888888888888888,
+          "measured": true,
+          "normalized": 61.49425287356323
+        },
+        {
+          "dimensionId": "stabilityVsExpansion",
+          "raw": 190,
+          "possibleMin": -302.85714285714283,
+          "possibleMax": 294.99999999999994,
+          "coverage": 0.7222222222222222,
+          "measured": true,
+          "normalized": 82.43727598566309
+        },
+        {
+          "dimensionId": "strategyVsForce",
+          "raw": -41.78571428571429,
+          "possibleMin": -342.1428571428572,
+          "possibleMax": 40.71428571428571,
+          "coverage": 0.7777777777777778,
+          "measured": true,
+          "normalized": 78.45149253731344
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,7 @@
+review/gate-7-world-character-rebuild-mega/source-manifest.json 158ms
+review/gate-7-world-character-rebuild-mega/production-build-size.json 21ms
+review/gate-7-world-character-rebuild-mega/verification.md 103ms
+review/gate-7-world-character-rebuild-mega/regression-report.md 15ms
+Checking formatting...
+All matched files use Prettier code style!
+EXIT_CODE=0

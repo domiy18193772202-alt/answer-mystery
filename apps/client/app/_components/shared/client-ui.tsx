@@ -294,19 +294,21 @@ export function QuestionCard({
   context,
   children,
   onKeyDown,
+  answerRole = 'radiogroup',
 }: {
   eyebrow: string;
   title: string;
   context: string;
   children: ReactNode;
   onKeyDown?: (event: KeyboardEvent<HTMLDivElement>) => void;
+  answerRole?: 'radiogroup' | 'group';
 }) {
   return (
     <section className="question-card">
       <Eyebrow>{eyebrow}</Eyebrow>
       <h1>{title}</h1>
       <p className="question-card__context">{context}</p>
-      <div aria-label="答案选项" className="choice-list" onKeyDown={onKeyDown} role="radiogroup">
+      <div aria-label="答案选项" className="choice-list" onKeyDown={onKeyDown} role={answerRole}>
         {children}
       </div>
     </section>

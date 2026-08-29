@@ -7,6 +7,7 @@ import {
 } from '@answer-mystery/domain';
 import { simulateModel, validateModel } from '@answer-mystery/personality-engine';
 import { engineModelFromGraph } from './studio-graph';
+import { validateWorldExperience } from './world-experience-quality';
 
 const KNOWN_ALGORITHMS = new Set(['answer-mystery-weighted-rms-v1']);
 
@@ -29,6 +30,8 @@ export function validateStudioGraph(graph: TestAuthoringGraph): PublicationValid
     severity: 'blocker',
   }));
   const warnings: PublicationValidationFinding[] = [];
+  for (const issue of validateWorldExperience(graph))
+    (issue.severity === 'blocker' ? blockers : warnings).push(issue);
   const dimensions = new Set<string>([
     ...graph.globalDimensions.map((dimension) => dimension.id),
     ...graph.localDimensions.map((dimension) => dimension.id),
@@ -258,7 +261,7 @@ export function validateStudioGraph(graph: TestAuthoringGraph): PublicationValid
     for (const issue of modelValidation.issues) {
       blockers.push(finding(issue.code, 'blocker', issue.path, issue.message));
     }
-    if (modelValidation.valid) {
+    if (modelValidation.valid && !graph.test.experience) {
       const simulation = simulateModel({
         model,
         seed: 42,

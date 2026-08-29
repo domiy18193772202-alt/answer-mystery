@@ -1,0 +1,719 @@
+[
+  {
+    "characterId": "character.gate7.honor-of-kings.hok-150",
+    "preference": "unrestricted",
+    "selectedRawRank": 1,
+    "rawRanking": [
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-150",
+        "distance": 23.063748863003227,
+        "similarity": 76.93625113699677
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-131",
+        "distance": 25.153396759795122,
+        "similarity": 74.84660324020487
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-111",
+        "distance": 27.666144361920836,
+        "similarity": 72.33385563807917
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-513",
+        "distance": 30.749577816057144,
+        "similarity": 69.25042218394286
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-154",
+        "distance": 31.706362705903945,
+        "similarity": 68.29363729409606
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-190",
+        "distance": 33.20413789679593,
+        "similarity": 66.79586210320407
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-169",
+        "distance": 33.474395802215646,
+        "similarity": 66.52560419778436
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-146",
+        "distance": 33.673413231470306,
+        "similarity": 66.3265867685297
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-141",
+        "distance": 35.533675984447385,
+        "similarity": 64.46632401555262
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-107",
+        "distance": 35.77037264908315,
+        "similarity": 64.22962735091684
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-136",
+        "distance": 37.535621846738096,
+        "similarity": 62.464378153261904
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-106",
+        "distance": 38.00285444323217,
+        "similarity": 61.99714555676783
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-171",
+        "distance": 39.74544098319794,
+        "similarity": 60.25455901680206
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-133",
+        "distance": 45.948966708490474,
+        "similarity": 54.051033291509526
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-194",
+        "distance": 46.57989229484534,
+        "similarity": 53.42010770515466
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-505",
+        "distance": 49.16762901003919,
+        "similarity": 50.83237098996081
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-197",
+        "distance": 49.50161004876873,
+        "similarity": 50.49838995123127
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-196",
+        "distance": 50.493201530067594,
+        "similarity": 49.506798469932406
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-113",
+        "distance": 51.39229502926486,
+        "similarity": 48.60770497073514
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-152",
+        "distance": 52.13792132507918,
+        "similarity": 47.86207867492082
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-508",
+        "distance": 52.266812936217185,
+        "similarity": 47.733187063782815
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-118",
+        "distance": 52.54442303837529,
+        "similarity": 47.45557696162471
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-191",
+        "distance": 53.21223595060895,
+        "similarity": 46.78776404939105
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-184",
+        "distance": 53.341443307786534,
+        "similarity": 46.658556692213466
+      }
+    ],
+    "normalized": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "socialEnergy",
+          "normalized": 59.563294637921494,
+          "coverage": 0.75,
+          "measured": true
+        },
+        {
+          "dimensionId": "exploration",
+          "normalized": 19.081106422878573,
+          "coverage": 0.5,
+          "measured": true
+        },
+        {
+          "dimensionId": "decisionWarmth",
+          "normalized": 3.449131513647642,
+          "coverage": 0.6875,
+          "measured": true
+        },
+        {
+          "dimensionId": "structure",
+          "normalized": 14.412837345003645,
+          "coverage": 0.875,
+          "measured": true
+        },
+        {
+          "dimensionId": "risk",
+          "normalized": 84.91091314031182,
+          "coverage": 0.9375,
+          "measured": true
+        },
+        {
+          "dimensionId": "dominance",
+          "normalized": 86.50443312582533,
+          "coverage": 0.75,
+          "measured": true
+        },
+        {
+          "dimensionId": "principle",
+          "normalized": 20,
+          "coverage": 0.3125,
+          "measured": true
+        },
+        {
+          "dimensionId": "stress",
+          "normalized": 22.641509433962266,
+          "coverage": 0.625,
+          "measured": true
+        }
+      ]
+    },
+    "local": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "burstVsSustain",
+          "raw": -120.17460317460319,
+          "possibleMin": -177.14285714285717,
+          "possibleMax": 234.2857142857143,
+          "coverage": 0.625,
+          "measured": true,
+          "normalized": 13.846450617283951
+        },
+        {
+          "dimensionId": "controlVsSingleTarget",
+          "raw": -10.388888888888888,
+          "possibleMin": -225,
+          "possibleMax": 110,
+          "coverage": 0.6875,
+          "measured": true,
+          "normalized": 64.06301824212271
+        },
+        {
+          "dimensionId": "engageVsCounterEngage",
+          "raw": -138.6904761904762,
+          "possibleMin": -247.85714285714283,
+          "possibleMax": 294.2857142857143,
+          "coverage": 0.875,
+          "measured": true,
+          "normalized": 20.13614404918752
+        },
+        {
+          "dimensionId": "protectVsExecute",
+          "raw": 126.23015873015875,
+          "possibleMin": -302.1428571428571,
+          "possibleMax": 205.71428571428572,
+          "coverage": 0.875,
+          "measured": true,
+          "normalized": 84.34911704953899
+        },
+        {
+          "dimensionId": "riskDiveVsStableMacro",
+          "raw": 26.66666666666666,
+          "possibleMin": -60.71428571428571,
+          "possibleMax": 466.42857142857144,
+          "coverage": 0.9375,
+          "measured": true,
+          "normalized": 16.576332429990963
+        },
+        {
+          "dimensionId": "roamVsFarm",
+          "raw": -27.619047619047624,
+          "possibleMin": -151.42857142857144,
+          "possibleMax": 246.42857142857144,
+          "coverage": 0.6875,
+          "measured": true,
+          "normalized": 31.119090365050866
+        }
+      ]
+    }
+  },
+  {
+    "characterId": "character.gate7.honor-of-kings.hok-150",
+    "preference": "preferMale",
+    "selectedRawRank": 1,
+    "rawRanking": [
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-150",
+        "distance": 23.063748863003227,
+        "similarity": 76.93625113699677
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-131",
+        "distance": 25.153396759795122,
+        "similarity": 74.84660324020487
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-111",
+        "distance": 27.666144361920836,
+        "similarity": 72.33385563807917
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-513",
+        "distance": 30.749577816057144,
+        "similarity": 69.25042218394286
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-154",
+        "distance": 31.706362705903945,
+        "similarity": 68.29363729409606
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-190",
+        "distance": 33.20413789679593,
+        "similarity": 66.79586210320407
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-169",
+        "distance": 33.474395802215646,
+        "similarity": 66.52560419778436
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-146",
+        "distance": 33.673413231470306,
+        "similarity": 66.3265867685297
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-141",
+        "distance": 35.533675984447385,
+        "similarity": 64.46632401555262
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-107",
+        "distance": 35.77037264908315,
+        "similarity": 64.22962735091684
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-136",
+        "distance": 37.535621846738096,
+        "similarity": 62.464378153261904
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-106",
+        "distance": 38.00285444323217,
+        "similarity": 61.99714555676783
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-171",
+        "distance": 39.74544098319794,
+        "similarity": 60.25455901680206
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-133",
+        "distance": 45.948966708490474,
+        "similarity": 54.051033291509526
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-194",
+        "distance": 46.57989229484534,
+        "similarity": 53.42010770515466
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-505",
+        "distance": 49.16762901003919,
+        "similarity": 50.83237098996081
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-197",
+        "distance": 49.50161004876873,
+        "similarity": 50.49838995123127
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-196",
+        "distance": 50.493201530067594,
+        "similarity": 49.506798469932406
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-113",
+        "distance": 51.39229502926486,
+        "similarity": 48.60770497073514
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-152",
+        "distance": 52.13792132507918,
+        "similarity": 47.86207867492082
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-508",
+        "distance": 52.266812936217185,
+        "similarity": 47.733187063782815
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-118",
+        "distance": 52.54442303837529,
+        "similarity": 47.45557696162471
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-191",
+        "distance": 53.21223595060895,
+        "similarity": 46.78776404939105
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-184",
+        "distance": 53.341443307786534,
+        "similarity": 46.658556692213466
+      }
+    ],
+    "normalized": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "socialEnergy",
+          "normalized": 59.563294637921494,
+          "coverage": 0.75,
+          "measured": true
+        },
+        {
+          "dimensionId": "exploration",
+          "normalized": 19.081106422878573,
+          "coverage": 0.5,
+          "measured": true
+        },
+        {
+          "dimensionId": "decisionWarmth",
+          "normalized": 3.449131513647642,
+          "coverage": 0.6875,
+          "measured": true
+        },
+        {
+          "dimensionId": "structure",
+          "normalized": 14.412837345003645,
+          "coverage": 0.875,
+          "measured": true
+        },
+        {
+          "dimensionId": "risk",
+          "normalized": 84.91091314031182,
+          "coverage": 0.9375,
+          "measured": true
+        },
+        {
+          "dimensionId": "dominance",
+          "normalized": 86.50443312582533,
+          "coverage": 0.75,
+          "measured": true
+        },
+        {
+          "dimensionId": "principle",
+          "normalized": 20,
+          "coverage": 0.3125,
+          "measured": true
+        },
+        {
+          "dimensionId": "stress",
+          "normalized": 22.641509433962266,
+          "coverage": 0.625,
+          "measured": true
+        }
+      ]
+    },
+    "local": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "burstVsSustain",
+          "raw": -120.17460317460319,
+          "possibleMin": -177.14285714285717,
+          "possibleMax": 234.2857142857143,
+          "coverage": 0.625,
+          "measured": true,
+          "normalized": 13.846450617283951
+        },
+        {
+          "dimensionId": "controlVsSingleTarget",
+          "raw": -10.388888888888888,
+          "possibleMin": -225,
+          "possibleMax": 110,
+          "coverage": 0.6875,
+          "measured": true,
+          "normalized": 64.06301824212271
+        },
+        {
+          "dimensionId": "engageVsCounterEngage",
+          "raw": -138.6904761904762,
+          "possibleMin": -247.85714285714283,
+          "possibleMax": 294.2857142857143,
+          "coverage": 0.875,
+          "measured": true,
+          "normalized": 20.13614404918752
+        },
+        {
+          "dimensionId": "protectVsExecute",
+          "raw": 126.23015873015875,
+          "possibleMin": -302.1428571428571,
+          "possibleMax": 205.71428571428572,
+          "coverage": 0.875,
+          "measured": true,
+          "normalized": 84.34911704953899
+        },
+        {
+          "dimensionId": "riskDiveVsStableMacro",
+          "raw": 26.66666666666666,
+          "possibleMin": -60.71428571428571,
+          "possibleMax": 466.42857142857144,
+          "coverage": 0.9375,
+          "measured": true,
+          "normalized": 16.576332429990963
+        },
+        {
+          "dimensionId": "roamVsFarm",
+          "raw": -27.619047619047624,
+          "possibleMin": -151.42857142857144,
+          "possibleMax": 246.42857142857144,
+          "coverage": 0.6875,
+          "measured": true,
+          "normalized": 31.119090365050866
+        }
+      ]
+    }
+  },
+  {
+    "characterId": "character.gate7.honor-of-kings.hok-111",
+    "preference": "preferFemale",
+    "selectedRawRank": 3,
+    "rawRanking": [
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-150",
+        "distance": 23.063748863003227,
+        "similarity": 76.93625113699677
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-131",
+        "distance": 25.153396759795122,
+        "similarity": 74.84660324020487
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-111",
+        "distance": 27.666144361920836,
+        "similarity": 72.33385563807917
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-513",
+        "distance": 30.749577816057144,
+        "similarity": 69.25042218394286
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-154",
+        "distance": 31.706362705903945,
+        "similarity": 68.29363729409606
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-190",
+        "distance": 33.20413789679593,
+        "similarity": 66.79586210320407
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-169",
+        "distance": 33.474395802215646,
+        "similarity": 66.52560419778436
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-146",
+        "distance": 33.673413231470306,
+        "similarity": 66.3265867685297
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-141",
+        "distance": 35.533675984447385,
+        "similarity": 64.46632401555262
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-107",
+        "distance": 35.77037264908315,
+        "similarity": 64.22962735091684
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-136",
+        "distance": 37.535621846738096,
+        "similarity": 62.464378153261904
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-106",
+        "distance": 38.00285444323217,
+        "similarity": 61.99714555676783
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-171",
+        "distance": 39.74544098319794,
+        "similarity": 60.25455901680206
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-133",
+        "distance": 45.948966708490474,
+        "similarity": 54.051033291509526
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-194",
+        "distance": 46.57989229484534,
+        "similarity": 53.42010770515466
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-505",
+        "distance": 49.16762901003919,
+        "similarity": 50.83237098996081
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-197",
+        "distance": 49.50161004876873,
+        "similarity": 50.49838995123127
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-196",
+        "distance": 50.493201530067594,
+        "similarity": 49.506798469932406
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-113",
+        "distance": 51.39229502926486,
+        "similarity": 48.60770497073514
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-152",
+        "distance": 52.13792132507918,
+        "similarity": 47.86207867492082
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-508",
+        "distance": 52.266812936217185,
+        "similarity": 47.733187063782815
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-118",
+        "distance": 52.54442303837529,
+        "similarity": 47.45557696162471
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-191",
+        "distance": 53.21223595060895,
+        "similarity": 46.78776404939105
+      },
+      {
+        "characterId": "character.gate7.honor-of-kings.hok-184",
+        "distance": 53.341443307786534,
+        "similarity": 46.658556692213466
+      }
+    ],
+    "normalized": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "socialEnergy",
+          "normalized": 59.563294637921494,
+          "coverage": 0.75,
+          "measured": true
+        },
+        {
+          "dimensionId": "exploration",
+          "normalized": 19.081106422878573,
+          "coverage": 0.5,
+          "measured": true
+        },
+        {
+          "dimensionId": "decisionWarmth",
+          "normalized": 3.449131513647642,
+          "coverage": 0.6875,
+          "measured": true
+        },
+        {
+          "dimensionId": "structure",
+          "normalized": 14.412837345003645,
+          "coverage": 0.875,
+          "measured": true
+        },
+        {
+          "dimensionId": "risk",
+          "normalized": 84.91091314031182,
+          "coverage": 0.9375,
+          "measured": true
+        },
+        {
+          "dimensionId": "dominance",
+          "normalized": 86.50443312582533,
+          "coverage": 0.75,
+          "measured": true
+        },
+        {
+          "dimensionId": "principle",
+          "normalized": 20,
+          "coverage": 0.3125,
+          "measured": true
+        },
+        {
+          "dimensionId": "stress",
+          "normalized": 22.641509433962266,
+          "coverage": 0.625,
+          "measured": true
+        }
+      ]
+    },
+    "local": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "burstVsSustain",
+          "raw": -120.17460317460319,
+          "possibleMin": -177.14285714285717,
+          "possibleMax": 234.2857142857143,
+          "coverage": 0.625,
+          "measured": true,
+          "normalized": 13.846450617283951
+        },
+        {
+          "dimensionId": "controlVsSingleTarget",
+          "raw": -10.388888888888888,
+          "possibleMin": -225,
+          "possibleMax": 110,
+          "coverage": 0.6875,
+          "measured": true,
+          "normalized": 64.06301824212271
+        },
+        {
+          "dimensionId": "engageVsCounterEngage",
+          "raw": -138.6904761904762,
+          "possibleMin": -247.85714285714283,
+          "possibleMax": 294.2857142857143,
+          "coverage": 0.875,
+          "measured": true,
+          "normalized": 20.13614404918752
+        },
+        {
+          "dimensionId": "protectVsExecute",
+          "raw": 126.23015873015875,
+          "possibleMin": -302.1428571428571,
+          "possibleMax": 205.71428571428572,
+          "coverage": 0.875,
+          "measured": true,
+          "normalized": 84.34911704953899
+        },
+        {
+          "dimensionId": "riskDiveVsStableMacro",
+          "raw": 26.66666666666666,
+          "possibleMin": -60.71428571428571,
+          "possibleMax": 466.42857142857144,
+          "coverage": 0.9375,
+          "measured": true,
+          "normalized": 16.576332429990963
+        },
+        {
+          "dimensionId": "roamVsFarm",
+          "raw": -27.619047619047624,
+          "possibleMin": -151.42857142857144,
+          "possibleMax": 246.42857142857144,
+          "coverage": 0.6875,
+          "measured": true,
+          "normalized": 31.119090365050866
+        }
+      ]
+    }
+  }
+]

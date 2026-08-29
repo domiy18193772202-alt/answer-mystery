@@ -1,0 +1,26 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- main:
+  - img "王者荣耀秘境已发布的世界主题画面":
+    - button "返回":
+      - generic: ‹
+      - text: 返回
+    - button "答案秘境"
+    - paragraph: WORLD / 王者荣耀
+    - heading "王者荣耀秘境" [level=1]
+  - paragraph: 选择 · 看见不同的你
+  - heading "团战之外，谁与你的节奏相近？" [level=2]
+  - paragraph: 同一场对局可以有不同的贡献方式：开团或反手、游走或发育、爆发或持续、保护或收割、范围控制或单点、冒险切入或稳健运营。这里比较战术偏好与团队气质，不评定段位、英雄强度或胜率。 没有知识问答，也没有标准答案。
+  - term: 题数
+  - definition: 16 道选择
+  - term: 时间
+  - definition: 约 8 分钟
+  - term: 记录
+  - definition: 完成后可保存
+  - button "开始探索":
+    - generic: 开始探索
+    - generic: 进入
+  - paragraph: 无需登录即可开始。完成所有选择后，将揭晓与你最接近的世界身份；你也可以随后保存这次探索。
+  - button "分享这个世界"
+- paragraph
+- alert

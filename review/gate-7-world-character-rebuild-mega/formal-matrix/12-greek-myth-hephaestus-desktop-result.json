@@ -1,0 +1,121 @@
+{
+  "key": "12-greek-myth-hephaestus-desktop-result",
+  "file": "screenshots/formal-matrix/12-greek-myth-hephaestus-desktop-result.jpg",
+  "world": "希腊神话秘境",
+  "name": "赫淮斯托斯",
+  "characterId": "character.gate7.greek-myth.hephaestus",
+  "viewport": "1440x900",
+  "screen": "result",
+  "capture": "local Edge/Chrome CDP · Studio read-only Engine preview · formal Client components",
+  "outerViewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "frameMetrics": {
+    "clientWidth": 1440,
+    "clientHeight": 900,
+    "scrollWidth": 1440,
+    "scrollHeight": 5720,
+    "overflowX": false,
+    "reduced": "false",
+    "roleImages": [
+      {
+        "label": "赫淮斯托斯的独立人物画面",
+        "background": "url(\"http://localhost:3100/assets/gate-7/hephaestus.webp\")"
+      }
+    ],
+    "images": [
+      {
+        "src": "http://localhost:3100/assets/gate-7/persephone.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/apollo.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/hera.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      }
+    ]
+  },
+  "assertions": {
+    "exactScreenshotViewport": true,
+    "name": true,
+    "profile": true,
+    "deeds": true,
+    "why": true,
+    "difference": true,
+    "topMatches": true,
+    "revealOpening": true,
+    "honorNameNotGeneric": true,
+    "noHorizontalOverflow": true,
+    "revealFitsViewport": true,
+    "allImagesLoaded": false,
+    "backgroundPresent": true,
+    "referencedAssetsPresent": true
+  },
+  "capturedAt": "2026-08-29T04:54:56.245Z",
+  "sha256": "4cb53f74d0b8be9d76706e14526dc9cbc53536776ee41a4c70c78a6cb606cbfd",
+  "bytes": 150132,
+  "acceptance": {
+    "version": "CHATGPT_F3_SCREEN_AWARE_ASSET_SOURCE_V1",
+    "requiredAssertions": [
+      "exactScreenshotViewport",
+      "name",
+      "honorNameNotGeneric",
+      "noHorizontalOverflow",
+      "backgroundPresent",
+      "referencedAssetsPresent",
+      "profile",
+      "deeds",
+      "why",
+      "difference",
+      "topMatches"
+    ],
+    "failedAssertions": [],
+    "pass": true,
+    "evaluatedAt": "2026-08-29T05:41:51.634Z",
+    "assetAudit": {
+      "checked": [
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/persephone.webp",
+          "resolved": "assets/gate-7/persephone.webp",
+          "exists": true,
+          "bytes": 205946
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/apollo.webp",
+          "resolved": "assets/gate-7/apollo.webp",
+          "exists": true,
+          "bytes": 156306
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/hera.webp",
+          "resolved": "assets/gate-7/hera.webp",
+          "exists": true,
+          "bytes": 164006
+        },
+        {
+          "kind": "background",
+          "raw": "url(\"http://localhost:3100/assets/gate-7/hephaestus.webp\")",
+          "resolved": "assets/gate-7/hephaestus.webp",
+          "exists": true,
+          "bytes": 167006
+        }
+      ],
+      "missing": [],
+      "pass": true
+    },
+    "lazyImageNote": "Offscreen Next/Image thumbnails may remain unloaded at top-of-page capture; acceptance verifies their source files exist and are non-empty instead of requiring every lazy image to be fetched."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "at": "2026-08-29T04:55:27.678Z",
+  "checks": [
+    {
+      "route": "/experience-preview",
+      "bodyHasContent": false,
+      "noHorizontalOverflow": true,
+      "screenshot": "screenshots/studio-final-experience-preview-1440.jpg"
+    },
+    {
+      "route": "/assets",
+      "bodyHasContent": false,
+      "noHorizontalOverflow": true,
+      "screenshot": "screenshots/studio-final-assets-1440.jpg"
+    },
+    {
+      "route": "/simulator",
+      "bodyHasContent": false,
+      "noHorizontalOverflow": true,
+      "screenshot": "screenshots/studio-final-simulator-1440.jpg"
+    },
+    {
+      "route": "/commerce",
+      "bodyHasContent": false,
+      "noHorizontalOverflow": true,
+      "screenshot": "screenshots/studio-final-commerce-1440.jpg"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "scope": "local synthetic review only",
+  "attemptId": "testAttempt-ca65f169-540f-4b30-b617-60c3207d6c69",
+  "worldId": "world.jianghu",
+  "testId": "test.jianghu.main",
+  "testVersion": "test.jianghu.main:test:v1",
+  "modelVersion": "test.jianghu.main:model:v1",
+  "resultTemplateVersion": "test.jianghu.main:result:v1",
+  "status": "completed",
+  "resultSnapshotId": "resultSnapshot-2c9f6980-bbbd-46da-83a9-87d8be0b4c37",
+  "answerSetDigest": "sha256:988649197c36756051ee455ed4e935848db4d38b4650a24483b1a7d596b1caee",
+  "finalCharacterId": "character.jianghu.farwatch-escort",
+  "matchScore": 84.40804216664992
+}

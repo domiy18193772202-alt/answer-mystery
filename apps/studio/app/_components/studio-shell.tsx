@@ -17,6 +17,7 @@ const navigation = [
       { label: '题库', href: '/questions' },
       { label: '角色', href: '/characters' },
       { label: '素材', href: '/assets' },
+      { label: '世界人物预览', href: '/experience-preview' },
     ],
   },
   {
@@ -96,7 +97,7 @@ export function StudioShell({ children }: { readonly children: ReactNode }) {
         </nav>
         <div className="studio-sidebar__footer">
           <span>LOCAL POSTGRESQL</span>
-          <strong>Gate 6 Growth / Commerce</strong>
+          <strong>Gate 7 World / Character</strong>
           <button
             aria-pressed={compact}
             onClick={() => setCompact((value) => !value)}

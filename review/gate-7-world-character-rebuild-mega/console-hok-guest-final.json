@@ -1,0 +1,546 @@
+{
+  "capturedAt": "2026-08-29T03:43:44.867Z",
+  "issues": [],
+  "all": [
+    {
+      "level": "info",
+      "message": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": "2026-08-29T03:33:15.870Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[HMR] connected",
+      "timestamp": "2026-08-29T03:33:15.957Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:33:16.817Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 867ms",
+      "timestamp": "2026-08-29T03:33:17.683Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:33:17.908Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 577ms",
+      "timestamp": "2026-08-29T03:33:18.486Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:33:20.263Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:33:21.164Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 582ms",
+      "timestamp": "2026-08-29T03:33:21.746Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 1447ms",
+      "timestamp": "2026-08-29T03:33:22.611Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "info",
+      "message": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": "2026-08-29T03:33:27.438Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[HMR] connected",
+      "timestamp": "2026-08-29T03:33:27.514Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[HMR] connected",
+      "timestamp": "2026-08-29T03:34:27.057Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "info",
+      "message": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": "2026-08-29T03:34:34.833Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[HMR] connected",
+      "timestamp": "2026-08-29T03:34:34.919Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:34:36.554Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:34:37.736Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 578ms",
+      "timestamp": "2026-08-29T03:34:38.315Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "info",
+      "message": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": "2026-08-29T03:34:47.873Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[HMR] connected",
+      "timestamp": "2026-08-29T03:34:47.972Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:34:48.356Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:34:49.510Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 562ms",
+      "timestamp": "2026-08-29T03:34:50.072Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 2535ms",
+      "timestamp": "2026-08-29T03:34:52.046Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "info",
+      "message": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": "2026-08-29T03:34:55.667Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[HMR] connected",
+      "timestamp": "2026-08-29T03:34:55.745Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:35:12.713Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:35:13.888Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 634ms",
+      "timestamp": "2026-08-29T03:35:14.522Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 2573ms",
+      "timestamp": "2026-08-29T03:35:16.460Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:35:44.221Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 1289ms",
+      "timestamp": "2026-08-29T03:35:45.508Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:36:03.007Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 1152ms",
+      "timestamp": "2026-08-29T03:36:04.158Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "info",
+      "message": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": "2026-08-29T03:36:18.203Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[HMR] connected",
+      "timestamp": "2026-08-29T03:36:18.280Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:36:18.781Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 735ms",
+      "timestamp": "2026-08-29T03:36:19.516Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:36:19.725Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 594ms",
+      "timestamp": "2026-08-29T03:36:20.318Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:36:24.486Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 663ms",
+      "timestamp": "2026-08-29T03:36:25.149Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:36:25.366Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 529ms",
+      "timestamp": "2026-08-29T03:36:25.895Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:37:57.165Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 1361ms",
+      "timestamp": "2026-08-29T03:37:58.525Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:37:59.659Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 591ms",
+      "timestamp": "2026-08-29T03:38:00.250Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:38:00.396Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 489ms",
+      "timestamp": "2026-08-29T03:38:00.886Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:38:01.972Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 507ms",
+      "timestamp": "2026-08-29T03:38:02.479Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "info",
+      "message": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": "2026-08-29T03:38:35.837Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[HMR] connected",
+      "timestamp": "2026-08-29T03:38:35.915Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:38:36.946Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 590ms",
+      "timestamp": "2026-08-29T03:38:37.535Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:38:37.715Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 541ms",
+      "timestamp": "2026-08-29T03:38:38.257Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:38:40.013Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 876ms",
+      "timestamp": "2026-08-29T03:38:40.889Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:41:32.248Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 1141ms",
+      "timestamp": "2026-08-29T03:41:33.390Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:41:33.652Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 1026ms",
+      "timestamp": "2026-08-29T03:41:34.678Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:41:35.059Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 509ms",
+      "timestamp": "2026-08-29T03:41:35.567Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "info",
+      "message": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": "2026-08-29T03:41:59.677Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[HMR] connected",
+      "timestamp": "2026-08-29T03:41:59.757Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:42:00.286Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 607ms",
+      "timestamp": "2026-08-29T03:42:00.892Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:42:01.609Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 630ms",
+      "timestamp": "2026-08-29T03:42:02.240Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:42:03.358Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 914ms",
+      "timestamp": "2026-08-29T03:42:04.272Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:42:04.500Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 621ms",
+      "timestamp": "2026-08-29T03:42:05.122Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:42:05.365Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 591ms",
+      "timestamp": "2026-08-29T03:42:05.955Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:42:46.760Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 825ms",
+      "timestamp": "2026-08-29T03:42:47.585Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:42:47.792Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 595ms",
+      "timestamp": "2026-08-29T03:42:48.386Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:42:50.834Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:42:51.807Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 708ms",
+      "timestamp": "2026-08-29T03:42:52.514Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 1378ms",
+      "timestamp": "2026-08-29T03:42:53.185Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:43:08.891Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] rebuilding",
+      "timestamp": "2026-08-29T03:43:09.828Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 595ms",
+      "timestamp": "2026-08-29T03:43:10.424Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    },
+    {
+      "level": "log",
+      "message": "[Fast Refresh] done in 1714ms",
+      "timestamp": "2026-08-29T03:43:11.542Z",
+      "url": "webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/next-devtools/shared/forward-logs-shared.js"
+    }
+  ]
+}

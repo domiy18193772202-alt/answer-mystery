@@ -1,0 +1,28 @@
+$ vitest run
+
+ RUN  v4.1.11 D:/Projects2/answer-mystery
+
+ ❯ tests/gate-1d-client-refactor.test.ts (4 tests | 1 failed) 23ms
+     × keeps orchestration small while preserving result and collection responsibilities 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gate-1d-client-refactor.test.ts > Gate 1D Client refactor contract > keeps orchestration small while preserving result and collection responsibilities
+AssertionError: expected 400 to be less than 400
+ ❯ tests/gate-1d-client-refactor.test.ts:126:42
+    124|     // orchestration shell. The cap still keeps the file bounded while…
+    125|     // below remain enforced.
+    126|     expect(prototype.split('\n').length).toBeLessThan(400);
+       |                                          ^
+    127|     expect(prototype).not.toContain('function HomeScreen');
+    128|     expect(prototype).not.toContain('function ResultScreen');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 26 passed (27)
+      Tests  1 failed | 412 passed | 2 skipped (415)
+   Start at  00:51:37
+   Duration  33.54s (transform 20.40s, setup 0ms, import 48.34s, tests 54.16s, environment 11ms)
+
+[ELIFECYCLE] Test failed. See above for more details.

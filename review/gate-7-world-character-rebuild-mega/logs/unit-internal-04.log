@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 D:/Projects2/answer-mystery
+
+
+ Test Files  1 passed (1)
+      Tests  45 passed | 1 skipped (46)
+   Start at  19:47:24
+   Duration  3.00s (transform 636ms, setup 0ms, import 1.06s, tests 1.17s, environment 0ms)
+

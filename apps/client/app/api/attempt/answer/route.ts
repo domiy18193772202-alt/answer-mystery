@@ -1,4 +1,5 @@
 import { type NextRequest } from 'next/server';
+import { typedResponseSchema } from '@answer-mystery/schemas';
 import { attemptRecordDto, readOwnedAttempt } from '../../../_server/attempt-record';
 import {
   HttpBoundaryError,
@@ -16,7 +17,15 @@ export async function PUT(request: NextRequest) {
   const runtime = getServerRuntime();
   try {
     requireSameOriginJsonMutation(request, runtime.config.applicationOrigin);
-    const body = await parseExactJsonObject(request, ['attemptId', 'questionId', 'optionId']);
+    const body = await parseExactJsonObject(request, [
+      'attemptId',
+      'questionId',
+      'optionId',
+      'response',
+    ]);
+    const response =
+      body.response === undefined ? undefined : typedResponseSchema.safeParse(body.response);
+    if (response && !response.success) throw new HttpBoundaryError(400, 'invalid_body');
     if (
       typeof body.attemptId !== 'string' ||
       typeof body.questionId !== 'string' ||
@@ -27,6 +36,7 @@ export async function PUT(request: NextRequest) {
     const authority = await resolveAttemptAuthority(request, runtime);
     runtime.rateLimiter.consume('answer_mutation', authority.rateSubject);
     await runtime.attempts.saveAnswer({
+      ...(response?.success ? { response: response.data } : {}),
       principal: authority.principal,
       attemptId: body.attemptId,
       questionId: body.questionId,

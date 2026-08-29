@@ -1,0 +1,64 @@
+
+ RUN  v4.1.11 D:/Projects2/answer-mystery
+
+stdout | tests/gate-7-world-experience.test.ts > Gate 7 authored Content Packs > records 10k/world real typed simulations and actual Engine-winning character examples
+{"key":"three-kingdoms","samples":10000,"zeroSampleHits":3,"low":5,"high":0,"overlap":3,"unvisitedBranches":[],"actualExamples":22,"unresolved":["character.gate7.three-kingdoms.zhuge-liang","character.gate7.three-kingdoms.cai-wenji"]}
+{"key":"shanhai","samples":10000,"zeroSampleHits":3,"low":6,"high":0,"overlap":1,"unvisitedBranches":[],"actualExamples":23,"unresolved":["character.gate7.shanhai.baize"]}
+{"key":"journey-west","samples":10000,"zeroSampleHits":6,"low":5,"high":0,"overlap":1,"unvisitedBranches":[],"actualExamples":19,"unresolved":["character.gate7.journey-west.puti-zushi","character.gate7.journey-west.rulai","character.gate7.journey-west.wuchao","character.gate7.journey-west.guanyin","character.gate7.journey-west.pilanpo"]}
+{"key":"honor-of-kings","samples":10000,"zeroSampleHits":1,"low":5,"high":0,"overlap":1,"unvisitedBranches":[],"actualExamples":23,"unresolved":["character.gate7.honor-of-kings.hok-191"]}
+{"key":"afterlight","samples":10000,"zeroSampleHits":0,"low":7,"high":0,"overlap":2,"unvisitedBranches":[],"actualExamples":16,"unresolved":[]}
+{"key":"greek-myth","samples":10000,"zeroSampleHits":3,"low":7,"high":0,"overlap":0,"unvisitedBranches":[],"actualExamples":22,"unresolved":["character.gate7.greek-myth.prometheus","character.gate7.greek-myth.antigone"]}
+
+ ❯ tests/gate-7-world-experience.test.ts (46 tests | 7 failed) 72098ms
+     × validates complete contracts, dimension coverage and deterministic typed scores: three-kingdoms 321ms
+     × validates complete contracts, dimension coverage and deterministic typed scores: shanhai 147ms
+     × validates complete contracts, dimension coverage and deterministic typed scores: journey-west 139ms
+     × validates complete contracts, dimension coverage and deterministic typed scores: honor-of-kings 162ms
+     × validates complete contracts, dimension coverage and deterministic typed scores: afterlight 145ms
+     × validates complete contracts, dimension coverage and deterministic typed scores: greek-myth 129ms
+     × records 10k/world real typed simulations and actual Engine-winning character examples 70944ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 authored Content Packs > validates complete contracts, dimension coverage and deterministic typed scores: three-kingdoms
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 authored Content Packs > validates complete contracts, dimension coverage and deterministic typed scores: shanhai
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 authored Content Packs > validates complete contracts, dimension coverage and deterministic typed scores: journey-west
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 authored Content Packs > validates complete contracts, dimension coverage and deterministic typed scores: honor-of-kings
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 authored Content Packs > validates complete contracts, dimension coverage and deterministic typed scores: afterlight
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 authored Content Packs > validates complete contracts, dimension coverage and deterministic typed scores: greek-myth
+TypeError: Cannot read properties of undefined (reading '0')
+ ❯ tests/gate-7-world-experience.test.ts:44:47
+     42|     const preview=buildStudioExperiencePreview(graph,characterId,'unre…
+     43|     expect(preview.record.result?.characterId).toBe(characterId);
+     44|     expect(preview.record.result?.experience?.rawTopMatches[0].charact…
+       |                                               ^
+     45|     expect(preview.record.answers).toHaveLength(pack.questions.length);
+     46|     expect(JSON.stringify(graph)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 authored Content Packs > records 10k/world real typed simulations and actual Engine-winning character examples
+AssertionError: Unresolved characters must be reviewed and repaired; thresholds remain unchanged: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/gate-7-world-experience.test.ts:86:140
+     84|     }
+     85|     writeFileSync(resolve(root,'summary.json'),JSON.stringify({summari…
+     86|     expect(summaries.every(s=>s.unresolved.length===0),'Unresolved cha…
+       |                                                                                                                                            ^
+     87|   },600_000);
+     88| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 39 passed (46)
+   Start at  19:44:04
+   Duration  73.90s (transform 618ms, setup 0ms, import 1.03s, tests 72.10s, environment 0ms)
+

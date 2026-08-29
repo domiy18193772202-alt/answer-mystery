@@ -1,0 +1,76 @@
+- RootWebArea "答案秘境｜回响门庭"
+- none
+- none
+- none
+- complementary
+- main
+- generic
+- generic
+- strong
+- none
+- StaticText "正式 Client 组件 / 合成回答 / 无用户记录"
+- generic
+- image "赫淮斯托斯的独立人物画面"
+- generic
+- button "立即查看完整结果"
+- generic
+- alert
+- StaticText "DRAFT · 只读预览"
+- InlineTextBox "正式 Client 组件 / 合成回答 / 无用户记录"
+- StaticText "神谕退去，选择留在石上。"
+- status
+- paragraph
+- heading "赫淮斯托斯"
+- paragraph
+- none
+- strong "契合度 78.6%"
+- none
+- StaticText "%"
+- LineBreak "
+"
+- StaticText "契合度"
+- list "身份关键词"
+- StaticText "立即查看完整结果"
+- generic
+- InlineTextBox "DRAFT · 只读预览"
+- InlineTextBox "神谕退去，选择留在石上。"
+- StaticText "海风静止"
+- StaticText "你在"
+- StaticText "希腊神话秘境"
+- StaticText "最接近"
+- StaticText "让不被看好的手做出真正的作品"
+- InlineTextBox "%"
+- InlineTextBox "
+"
+- InlineTextBox "契合度"
+- listitem
+- listitem
+- listitem
+- listitem
+- InlineTextBox "立即查看完整结果"
+- none
+- InlineTextBox "海风静止"
+- InlineTextBox "你在"
+- InlineTextBox "希腊神话秘境"
+- InlineTextBox "最接近"
+- InlineTextBox "让不被看好的手做出真正的作品"
+- StaticText "制器"
+- generic
+- StaticText "耐心"
+- generic
+- StaticText "独创"
+- generic
+- StaticText "实作"
+- InlineTextBox "制器"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "耐心"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "独创"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "实作"
+- InlineTextBox "·"
+- InlineTextBox "·"
+- InlineTextBox "·"

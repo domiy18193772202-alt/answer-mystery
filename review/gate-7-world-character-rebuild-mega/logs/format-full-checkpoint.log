@@ -1,0 +1,13 @@
+$ prettier --check .
+Checking formatting...
+[warn] review/gate-6-growth-commerce-mega/final-receipt.md
+[warn] review/gate-6-growth-commerce-mega/keyboard-tab-evidence.md
+[warn] review/gate-6-growth-commerce-mega/package-plan.json
+[warn] review/gate-6-growth-commerce-mega/package-readme.md
+[warn] review/gate-6-growth-commerce-mega/screenshot-manifest.json
+[warn] review/gate-6-growth-commerce-mega/verification.md
+[warn] review/gate-7-world-character-rebuild-mega/preexisting/preexisting-byte-analysis.json
+[warn] review/gate-7-world-character-rebuild-mega/preexisting/preexisting-dirty-baseline.json
+[warn] Code style issues found in 8 files. Run Prettier with --write to fix.
+[ELIFECYCLE] Command failed with exit code 1.
+EXIT_CODE=1

@@ -1,0 +1,56 @@
+{
+  "at": "2026-08-29T03:26:32.378Z",
+  "url": "http://localhost:3100/test/afterlight-rebuild/question/8",
+  "answers": [
+    {
+      "question": "停水第二天，门外的人借走了你最后两桶清水。",
+      "selected": "A借出两桶，登记对方所在楼层，约好一起找水。选择",
+      "next": "http://localhost:3100/test/afterlight-rebuild/question/2"
+    },
+    {
+      "question": "备用电池只能同时照亮楼道或维持广播，你先接哪条线？",
+      "selected": "2先开广播，让大家有机会接上外部信息。选择",
+      "next": "http://localhost:3100/test/afterlight-rebuild/question/3"
+    },
+    {
+      "question": "借过水的邻居带回一张水站草图，你让谁与他同行？",
+      "selected": "C与别楼交换路线消息，减少每栋楼独自试错。选择",
+      "next": "http://localhost:3100/test/afterlight-rebuild/question/4"
+    },
+    {
+      "question": "取水前的三项准备，哪一项先完成？",
+      "selected": "complete ranking, first movable item down",
+      "next": "http://localhost:3100/test/afterlight-rebuild/question/5"
+    },
+    {
+      "question": "走到水站，过滤泵比约定时间晚了一个钟头。",
+      "selected": "A加入维修需要的搬运工作，让等待变成可做的事。选择",
+      "next": "http://localhost:3100/test/afterlight-rebuild/question/6"
+    },
+    {
+      "question": "带回十份备用电量，你为明天怎样预留？",
+      "selected": [
+        4,
+        3,
+        3
+      ],
+      "next": "http://localhost:3100/test/afterlight-rebuild/question/7"
+    },
+    {
+      "question": "有人把公共储水藏进自己房间，你先敲门还是先公开账目？",
+      "selected": "1先私下核实是否有急用，再要求归还与说明。选择",
+      "next": "http://localhost:3100/test/afterlight-rebuild/question/8"
+    }
+  ],
+  "correctedPromptVisible": true,
+  "oldPromptAbsent": true,
+  "resourceWater4": true,
+  "screenshot": "afterlight-new-v2-q8-corrected-desktop",
+  "geometry": {
+    "height": 900,
+    "images": [],
+    "scrollHeight": 1117,
+    "scrollWidth": 1425,
+    "width": 1425
+  }
+}

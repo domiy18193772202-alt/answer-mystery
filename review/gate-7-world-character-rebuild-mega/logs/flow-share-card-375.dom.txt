@@ -1,0 +1,19 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - button "答案秘境"
+  - generic: ANSWER MYSTERY / AN INVITATION
+- main:
+  - img "三国秘境的世界意象"
+  - paragraph: 三国秘境 / 来自一位旅人的发现
+  - heading "辛宪英" [level=1]
+  - paragraph: 在风向改变前守住职责
+  - text: 答案秘境
+  - generic: 在不同世界里，发现不同侧面的自己
+  - button "看看你在这个世界是谁":
+    - generic: 看看你在这个世界是谁
+    - generic: 进入
+  - text: 无需先注册 · 完成后再决定是否保存
+  - text: 趣味探索与阶段观察，不是心理诊断。
+- paragraph
+- alert

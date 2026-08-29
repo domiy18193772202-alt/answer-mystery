@@ -1,0 +1,10 @@
+$ tsc --noEmit -p tsconfig.json && pnpm --filter "./apps/*" typecheck
+Scope: 2 of 14 workspace projects
+apps/client typecheck$ tsc --noEmit
+apps/studio typecheck$ tsc --noEmit
+apps/client typecheck: app/_components/test/typed-question-input.tsx(18,105): error TS2741: Property 'id' is missing in type '{ key: string; code: string; title: string; description: string; selected: boolean; onClick: () => void; }' but required in type '{ code: string; title: string; description?: string | undefined; selected: boolean; onClick: () => void; id: string; }'.
+apps/client typecheck: Failed
+D:\Projects2\answer-mystery\apps\client:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @answer-mystery/client@0.0.0 typecheck: `tsc --noEmit`
+Exit status 2
+[ELIFECYCLE] Command failed with exit code 2.

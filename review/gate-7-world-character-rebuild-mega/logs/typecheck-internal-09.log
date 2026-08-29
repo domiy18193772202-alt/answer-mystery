@@ -1,0 +1,6 @@
+$ tsc --noEmit -p tsconfig.json && pnpm --filter "./apps/*" typecheck
+node_modules/@answer-mystery/application/src/world-experience-example.ts(48,94): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ socialEnergy: number; exploration: number; decisionWarmth: number; structure: number; risk: number; dominance: number; principle: number; stress: number; }'.
+  No index signature with a parameter of type 'string' was found on type '{ socialEnergy: number; exploration: number; decisionWarmth: number; structure: number; risk: number; dominance: number; principle: number; stress: number; }'.
+packages/application/src/world-experience-example.ts(48,94): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ socialEnergy: number; exploration: number; decisionWarmth: number; structure: number; risk: number; dominance: number; principle: number; stress: number; }'.
+  No index signature with a parameter of type 'string' was found on type '{ socialEnergy: number; exploration: number; decisionWarmth: number; structure: number; risk: number; dominance: number; principle: number; stress: number; }'.
+[ELIFECYCLE] Command failed with exit code 2.

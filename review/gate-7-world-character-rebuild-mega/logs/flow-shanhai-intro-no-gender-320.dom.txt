@@ -1,0 +1,42 @@
+- alert: 答案秘境｜回响门庭
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - button "答案秘境"
+  - generic: THRESHOLD / 02
+- main:
+  - button "返回世界":
+    - generic: ‹
+    - text: 返回世界
+  - paragraph: 山海经秘境 / 进入之前
+  - heading "山海之间，你愿成为什么？" [level=1]
+  - paragraph: 十五次意象、边界与变化，翻开属于你的异兽图志。
+  - paragraph: 面对不能完全解释的自然与异类，你会守望、试探、跨越还是变形？这里借山海经及明确标注的后世神话传统讨论敬畏、守护、自我与牺牲，不把神兽当作穿不同衣服的人。
+  - list:
+    - strong: 入山
+    - paragraph: 用意象找到观察的位置，辨认无言的边界。
+    - strong: 异变
+    - paragraph: 他者与自己的形态都可能改变。
+    - strong: 归图
+    - paragraph: 选择带回人间的力量，也接受它的限制。
+  - paragraph: 此世界的神话生命不套用人类性别偏好。
+  - list:
+    - generic: "01"
+    - strong: 没有标准答案
+    - paragraph: 每个选择只代表此刻的你。
+    - generic: "02"
+    - strong: 按第一反应选择
+    - paragraph: 不用替更理想的自己作答。
+    - generic: "03"
+    - strong: 完成后留下探索记录
+    - paragraph: 刷新页面后，你仍可继续本次尚未完成的探索。
+  - term: 正式题数
+  - definition: 15 道
+  - term: 预计时间
+  - definition: 约 8 分钟
+  - term: 记录方式
+  - definition: 本次会话保留
+  - button "我准备好了":
+    - generic: 我准备好了
+    - generic: 开始
+- paragraph

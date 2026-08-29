@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "fileCount": 516,
+  "failedPaths": [],
+  "sourceManifestSha256": "a41c9bd2ad70ee815351e7857f5843a49bea6442c9df000a595dcfe4c803ac7b",
+  "preexistingCss": [
+    {
+      "path": "apps/client/app/styles/pages.css",
+      "unchanged": true
+    },
+    {
+      "path": "apps/client/app/styles/responsive.css",
+      "unchanged": true
+    }
+  ],
+  "rawPreexistingPatchSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "archiveCreated": false,
+  "archiveReverseVerification": "NOT_RUN",
+  "verifiedAt": "2026-08-28T18:07:06.431361+00:00"
+}

@@ -91,6 +91,7 @@ function claimRequestKey(targetUserId: string, idempotencyKey: string): string {
 }
 
 const ATTEMPT_UPDATE_IMMUTABLE_FIELDS = [
+  'genderPreference',
   'id',
   'worldId',
   'testId',
@@ -705,7 +706,7 @@ export function createInMemoryCloudIdentityRepositories(
         return clone(answer);
       },
 
-      async replaceInProgress(attemptId, questionId, optionId, answeredAt) {
+      async replaceInProgress(attemptId, questionId, optionId, answeredAt, extension) {
         const attempt = requireAttempt(attemptId);
         if (attempt.status !== 'in_progress') {
           throw new CloudIdentityContractError(
@@ -717,7 +718,7 @@ export function createInMemoryCloudIdentityRepositories(
         const answerId = answerIdsByQuestion.get(answerQuestionKey(attemptId, questionId));
         if (!answerId) missingReference('Answer', `${attemptId}/${questionId}`);
         const current = answers.get(answerId)!;
-        const updated = answerSchema.parse({ ...current, optionId, answeredAt });
+        const updated = answerSchema.parse({ ...current, optionId, answeredAt, ...extension });
         beforeMutation('answers.replaceInProgress');
         answers.set(answerId, clone(updated));
         return clone(updated);

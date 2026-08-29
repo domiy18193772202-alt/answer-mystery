@@ -1,0 +1,121 @@
+{
+  "key": "01-three-kingdoms-cai-wenji-desktop-result",
+  "file": "screenshots/formal-matrix/01-three-kingdoms-cai-wenji-desktop-result.jpg",
+  "world": "三国秘境",
+  "name": "蔡文姬",
+  "characterId": "character.gate7.three-kingdoms.cai-wenji",
+  "viewport": "1440x900",
+  "screen": "result",
+  "capture": "local Edge/Chrome CDP · Studio read-only Engine preview · formal Client components",
+  "outerViewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "frameMetrics": {
+    "clientWidth": 1440,
+    "clientHeight": 900,
+    "scrollWidth": 1440,
+    "scrollHeight": 5877,
+    "overflowX": false,
+    "reduced": "false",
+    "roleImages": [
+      {
+        "label": "蔡文姬的独立人物画面",
+        "background": "url(\"http://localhost:3100/assets/gate-7/cai-wenji.webp\")"
+      }
+    ],
+    "images": [
+      {
+        "src": "http://localhost:3100/assets/gate-7/zhen-shi.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/huang-yueying.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/diaochan.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      }
+    ]
+  },
+  "assertions": {
+    "exactScreenshotViewport": true,
+    "name": true,
+    "profile": true,
+    "deeds": true,
+    "why": true,
+    "difference": true,
+    "topMatches": true,
+    "revealOpening": true,
+    "honorNameNotGeneric": true,
+    "noHorizontalOverflow": true,
+    "revealFitsViewport": true,
+    "allImagesLoaded": false,
+    "backgroundPresent": true,
+    "referencedAssetsPresent": true
+  },
+  "capturedAt": "2026-08-29T04:53:11.737Z",
+  "sha256": "66589632ab21c2f647dfde3963539ca330d06e3d1f5cb5d302d7d5708c70abc9",
+  "bytes": 149847,
+  "acceptance": {
+    "version": "CHATGPT_F3_SCREEN_AWARE_ASSET_SOURCE_V1",
+    "requiredAssertions": [
+      "exactScreenshotViewport",
+      "name",
+      "honorNameNotGeneric",
+      "noHorizontalOverflow",
+      "backgroundPresent",
+      "referencedAssetsPresent",
+      "profile",
+      "deeds",
+      "why",
+      "difference",
+      "topMatches"
+    ],
+    "failedAssertions": [],
+    "pass": true,
+    "evaluatedAt": "2026-08-29T05:41:51.521Z",
+    "assetAudit": {
+      "checked": [
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/zhen-shi.webp",
+          "resolved": "assets/gate-7/zhen-shi.webp",
+          "exists": true,
+          "bytes": 156350
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/huang-yueying.webp",
+          "resolved": "assets/gate-7/huang-yueying.webp",
+          "exists": true,
+          "bytes": 166124
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/diaochan.webp",
+          "resolved": "assets/gate-7/diaochan.webp",
+          "exists": true,
+          "bytes": 112344
+        },
+        {
+          "kind": "background",
+          "raw": "url(\"http://localhost:3100/assets/gate-7/cai-wenji.webp\")",
+          "resolved": "assets/gate-7/cai-wenji.webp",
+          "exists": true,
+          "bytes": 225116
+        }
+      ],
+      "missing": [],
+      "pass": true
+    },
+    "lazyImageNote": "Offscreen Next/Image thumbnails may remain unloaded at top-of-page capture; acceptance verifies their source files exist and are non-empty instead of requiring every lazy image to be fetched."
+  }
+}

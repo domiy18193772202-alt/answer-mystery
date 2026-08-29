@@ -1,5 +1,11 @@
 import { z } from 'zod';
 import { contentPackSchema } from './content-pack';
+import {
+  worldExperienceSchema,
+  questionPresentationSchema,
+  characterProfileSchema,
+  assetSourceMetadataSchema,
+} from './world-experience';
 
 const id = z
   .string()
@@ -38,6 +44,7 @@ const worldFields = {
 } as const;
 
 const testEditableFields = {
+  experience: worldExperienceSchema.nullable().optional(),
   slug,
   name: requiredShortText,
   subtitle: shortText,
@@ -59,7 +66,16 @@ const createTestFields = { worldId: id, ...testEditableFields } as const;
 const questionFields = {
   stableKey,
   sortOrder,
-  type: z.enum(['single-choice', 'binary', 'slider', 'image-choice', 'ranking', 'multi-select']),
+  type: z.enum([
+    'single-choice',
+    'binary',
+    'slider',
+    'image-choice',
+    'ranking',
+    'allocation',
+    'multi-select',
+  ]),
+  presentation: questionPresentationSchema.nullable().optional(),
   prompt: requiredShortText,
   context: longText,
   helperText: z.string().max(512),
@@ -76,6 +92,7 @@ const optionFields = {
 } as const;
 
 const characterEditableFields = {
+  profile: characterProfileSchema.nullable().optional(),
   stableKey,
   name: requiredShortText,
   shortTitle: shortText,
@@ -289,6 +306,7 @@ export const studioCommandSchema = z.discriminatedUnion('action', [
       action: z.literal('createAsset'),
       value: z
         .object({
+          sourceMetadata: assetSourceMetadataSchema.nullable().optional(),
           stableKey,
           kind: z.enum(['image', 'video', 'audio', 'document']),
           url: z.string().trim().min(1).max(2_048),

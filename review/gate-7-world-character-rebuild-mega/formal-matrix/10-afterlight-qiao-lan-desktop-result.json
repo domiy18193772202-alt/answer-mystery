@@ -1,0 +1,121 @@
+{
+  "key": "10-afterlight-qiao-lan-desktop-result",
+  "file": "screenshots/formal-matrix/10-afterlight-qiao-lan-desktop-result.jpg",
+  "world": "末日秘境",
+  "name": "乔岚",
+  "characterId": "character.gate7.afterlight.qiao-lan",
+  "viewport": "1440x900",
+  "screen": "result",
+  "capture": "local Edge/Chrome CDP · Studio read-only Engine preview · formal Client components",
+  "outerViewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "frameMetrics": {
+    "clientWidth": 1440,
+    "clientHeight": 900,
+    "scrollWidth": 1440,
+    "scrollHeight": 5786,
+    "overflowX": false,
+    "reduced": "false",
+    "roleImages": [
+      {
+        "label": "乔岚的独立人物画面",
+        "background": "url(\"http://localhost:3100/assets/gate-7/qiao-lan.webp\")"
+      }
+    ],
+    "images": [
+      {
+        "src": "http://localhost:3100/assets/gate-7/xu-wei.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/he-yan.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/han-du.webp",
+        "complete": true,
+        "naturalWidth": 960,
+        "naturalHeight": 1440
+      }
+    ]
+  },
+  "assertions": {
+    "exactScreenshotViewport": true,
+    "name": true,
+    "profile": true,
+    "deeds": true,
+    "why": true,
+    "difference": true,
+    "topMatches": true,
+    "revealOpening": true,
+    "honorNameNotGeneric": true,
+    "noHorizontalOverflow": true,
+    "revealFitsViewport": true,
+    "allImagesLoaded": false,
+    "backgroundPresent": true,
+    "referencedAssetsPresent": true
+  },
+  "capturedAt": "2026-08-29T04:54:37.170Z",
+  "sha256": "bae096457db80bd7db111477495cf9ebed1c44bb9b55c68f43e28d98314a8d9e",
+  "bytes": 132739,
+  "acceptance": {
+    "version": "CHATGPT_F3_SCREEN_AWARE_ASSET_SOURCE_V1",
+    "requiredAssertions": [
+      "exactScreenshotViewport",
+      "name",
+      "honorNameNotGeneric",
+      "noHorizontalOverflow",
+      "backgroundPresent",
+      "referencedAssetsPresent",
+      "profile",
+      "deeds",
+      "why",
+      "difference",
+      "topMatches"
+    ],
+    "failedAssertions": [],
+    "pass": true,
+    "evaluatedAt": "2026-08-29T05:41:51.614Z",
+    "assetAudit": {
+      "checked": [
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/xu-wei.webp",
+          "resolved": "assets/gate-7/xu-wei.webp",
+          "exists": true,
+          "bytes": 174026
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/he-yan.webp",
+          "resolved": "assets/gate-7/he-yan.webp",
+          "exists": true,
+          "bytes": 88434
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/han-du.webp",
+          "resolved": "assets/gate-7/han-du.webp",
+          "exists": true,
+          "bytes": 217938
+        },
+        {
+          "kind": "background",
+          "raw": "url(\"http://localhost:3100/assets/gate-7/qiao-lan.webp\")",
+          "resolved": "assets/gate-7/qiao-lan.webp",
+          "exists": true,
+          "bytes": 125618
+        }
+      ],
+      "missing": [],
+      "pass": true
+    },
+    "lazyImageNote": "Offscreen Next/Image thumbnails may remain unloaded at top-of-page capture; acceptance verifies their source files exist and are non-empty instead of requiring every lazy image to be fetched."
+  }
+}

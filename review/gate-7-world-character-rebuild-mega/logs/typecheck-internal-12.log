@@ -1,0 +1,14 @@
+$ tsc --noEmit -p tsconfig.json && pnpm --filter "./apps/*" typecheck
+tests/integration/gate-7-world-rebuild-postgres.integration.test.ts(129,96): error TS2322: Type '{ stableKey: string; sortOrder: number; type: "binary" | "single-choice" | "image-choice" | "slider" | "ranking" | "allocation" | "multi-select"; prompt: string; context: string; helperText: string; required: boolean; questionWeight: number; presentation: { ...; }; }' is not assignable to type '{ stableKey: string; sortOrder: number; type: "binary" | "single-choice" | "image-choice" | "slider" | "ranking" | "allocation" | "multi-select"; prompt: string; context: string; helperText: string; required: boolean; questionWeight: number; presentation?: { ...; } | ... 1 more ... | undefined; }'.
+  The types of 'presentation.ranking' are incompatible between these types.
+    Type '{ readonly multipliers: readonly number[]; } | undefined' is not assignable to type '{ multipliers: number[]; } | undefined'.
+      Type '{ readonly multipliers: readonly number[]; }' is not assignable to type '{ multipliers: number[]; }'.
+        Types of property 'multipliers' are incompatible.
+          The type 'readonly number[]' is 'readonly' and cannot be assigned to the mutable type 'number[]'.
+tests/integration/gate-7-world-rebuild-postgres.integration.test.ts(130,103): error TS2322: Type '{ stableKey: string; sortOrder: number; type: "binary" | "single-choice" | "image-choice" | "slider" | "ranking" | "allocation" | "multi-select"; prompt: string; context: string; helperText: string; required: boolean; questionWeight: number; presentation: { ...; }; }' is not assignable to type '{ stableKey: string; sortOrder: number; type: "binary" | "single-choice" | "image-choice" | "slider" | "ranking" | "allocation" | "multi-select"; prompt: string; context: string; helperText: string; required: boolean; questionWeight: number; presentation?: { ...; } | ... 1 more ... | undefined; }'.
+  The types of 'presentation.ranking' are incompatible between these types.
+    Type '{ readonly multipliers: readonly number[]; } | undefined' is not assignable to type '{ multipliers: number[]; } | undefined'.
+      Type '{ readonly multipliers: readonly number[]; }' is not assignable to type '{ multipliers: number[]; }'.
+        Types of property 'multipliers' are incompatible.
+          The type 'readonly number[]' is 'readonly' and cannot be assigned to the mutable type 'number[]'.
+[ELIFECYCLE] Command failed with exit code 2.

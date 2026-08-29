@@ -1,0 +1,37 @@
+▲ Next.js 16.3.1 (webpack)
+- Local:         http://127.0.0.1:3100
+- Network:       http://127.0.0.1:3100
+✓ Ready in 2.4s
+✓ Running next.config.ts took 212ms
+
+○ Compiling / ...
+ GET / 200 in 6.7s (next.js: 5.9s, application-code: 788ms)
+○ Compiling /api/public/catalog ...
+ GET /api/identity/status 200 in 4.2s (next.js: 3.7s, application-code: 504ms)
+ GET /api/identity/status 200 in 4.0s (next.js: 3.4s, application-code: 565ms)
+ GET /api/identity/status 200 in 4.2s (next.js: 3.7s, application-code: 569ms)
+ GET /api/public/catalog 200 in 4.1s (next.js: 3.4s, application-code: 753ms)
+ GET /api/attempt/current?testSlug=three-kingdoms 200 in 4.6s (next.js: 3.7s, application-code: 925ms)
+ GET /api/attempt/current?testSlug=three-kingdoms 200 in 436ms (next.js: 14ms, application-code: 422ms)
+ GET /favicon.ico 200 in 6.5s (next.js: 6.0s, application-code: 461ms)
+ POST /api/analytics/events 200 in 2.7s (next.js: 2.2s, application-code: 483ms)
+ POST /api/analytics/events 200 in 3.5s (next.js: 2.3s, application-code: 1239ms)
+ POST /api/analytics/events 200 in 3.2s (next.js: 1863ms, application-code: 1313ms)
+ GET /api/me/profile 200 in 3.5s (next.js: 1880ms, application-code: 1628ms)
+ GET /api/me/profile 200 in 3.5s (next.js: 1887ms, application-code: 1660ms)
+ GET /api/public/tests/three-kingdoms 404 in 3.8s (next.js: 3.5s, application-code: 237ms)
+ GET /api/public/tests/three-kingdoms 404 in 3.5s (next.js: 3.2s, application-code: 239ms)
+ GET /api/attempt/current?testSlug=afterlight-rebuild 200 in 958ms (next.js: 38ms, application-code: 920ms)
+ POST /api/analytics/events 200 in 1148ms (next.js: 38ms, application-code: 1110ms)
+ GET /favicon.ico 200 in 3.4s (next.js: 2.7s, application-code: 775ms)
+ GET /api/public/tests/afterlight-rebuild 200 in 2.7s (next.js: 1856ms, application-code: 812ms)
+ GET /api/worlds/access 200 in 3.9s (next.js: 2.8s, application-code: 1023ms)
+ GET /api/worlds/access 200 in 3.8s (next.js: 2.8s, application-code: 1094ms)
+ GET /favicon.ico 200 in 77ms (next.js: 22ms, application-code: 54ms)
+ POST /api/attempt/start 200 in 1888ms (next.js: 1192ms, application-code: 696ms)
+ GET /api/public/tests/afterlight-rebuild?version=1 200 in 900ms (next.js: 669ms, application-code: 231ms)
+ GET /favicon.ico 200 in 1175ms (next.js: 788ms, application-code: 386ms)
+ PUT /api/attempt/answer 200 in 1557ms (next.js: 1080ms, application-code: 476ms)
+ GET /favicon.ico 200 in 1174ms (next.js: 762ms, application-code: 412ms)
+ PUT /api/attempt/answer 200 in 280ms (next.js: 39ms, application-code: 240ms)
+ GET /favicon.ico 200 in 76ms (next.js: 24ms, application-code: 52ms)

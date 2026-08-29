@@ -1,0 +1,36 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - button "退出":
+    - generic: ‹
+    - text: 退出
+  - generic: 三国秘境
+  - generic: 05 / 18
+  - progressbar "探索进度：5/18"
+- main:
+  - region "当前旅程":
+    - text: 入局
+    - paragraph: 情报并不完整，先决定如何判断与聚人。
+  - paragraph: 基础设施预算 / 05
+  - heading "十队工匠，如何分到汛期前的三个工地？" [level=1]
+  - paragraph: 旧城墙、河堤和前沿浮桥都能用上工匠。分配总数为十队；多给一处，就少一处的进度。
+  - radiogroup "答案选项":
+    - group "分配有限资源":
+      - generic: 分配有限资源
+      - status: 总共 10 队 · 已分配 10 · 剩余 0
+      - strong: 城墙与仓门。
+      - spinbutton "分配给城墙与仓门。": "3"
+      - generic: 队
+      - strong: 河堤与民居排水。
+      - spinbutton "分配给河堤与民居排水。": "5"
+      - generic: 队
+      - strong: 浮桥与侦察道路。
+      - spinbutton "分配给浮桥与侦察道路。" [active]: "2"
+      - generic: 队
+      - button "保存这份分配"
+  - button "上一题"
+  - button "确认这一选择" [disabled]:
+    - generic: 确认这一选择
+    - generic: 继续
+- paragraph
+- alert

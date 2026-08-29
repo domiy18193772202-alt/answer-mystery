@@ -1,0 +1,39 @@
+{
+  "capturedAt": "2026-08-29T03:41:25.191Z",
+  "refresh": {
+    "allImagesLoaded": true,
+    "answerRecordVisible": true,
+    "differenceVisible": true,
+    "horizontalOverflow": false,
+    "href": "http://127.0.0.1:3100/result/honor-of-kings-rebuild",
+    "images": [
+      {
+        "complete": true,
+        "naturalWidth": 1440,
+        "src": "http://127.0.0.1:3100/assets/gate-7/hok-107.webp"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 1440,
+        "src": "http://127.0.0.1:3100/assets/gate-7/hok-171.webp"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 1440,
+        "src": "http://127.0.0.1:3100/assets/gate-7/hok-146.webp"
+      }
+    ],
+    "officialBoundaryVisible": true,
+    "remainsUnsaved": true,
+    "resultRestored": true,
+    "topMatchesVisible": true,
+    "viewport": {
+      "clientWidth": 1440,
+      "height": 900,
+      "scrollHeight": 6251,
+      "scrollWidth": 1440,
+      "width": 1440
+    },
+    "whyVisible": true
+  }
+}

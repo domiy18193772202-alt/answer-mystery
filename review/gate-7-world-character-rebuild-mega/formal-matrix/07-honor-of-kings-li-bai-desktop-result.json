@@ -1,0 +1,121 @@
+{
+  "key": "07-honor-of-kings-li-bai-desktop-result",
+  "file": "screenshots/formal-matrix/07-honor-of-kings-li-bai-desktop-result.jpg",
+  "world": "王者荣耀秘境",
+  "name": "李白",
+  "characterId": "character.gate7.honor-of-kings.hok-131",
+  "viewport": "1440x900",
+  "screen": "result",
+  "capture": "local Edge/Chrome CDP · Studio read-only Engine preview · formal Client components",
+  "outerViewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "frameMetrics": {
+    "clientWidth": 1440,
+    "clientHeight": 900,
+    "scrollWidth": 1440,
+    "scrollHeight": 5963,
+    "overflowX": false,
+    "reduced": "false",
+    "roleImages": [
+      {
+        "label": "李白的独立人物画面",
+        "background": "url(\"http://localhost:3100/assets/gate-7/hok-131.webp\")"
+      }
+    ],
+    "images": [
+      {
+        "src": "http://localhost:3100/assets/gate-7/hok-150.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/hok-111.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/hok-513.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      }
+    ]
+  },
+  "assertions": {
+    "exactScreenshotViewport": true,
+    "name": true,
+    "profile": true,
+    "deeds": true,
+    "why": true,
+    "difference": true,
+    "topMatches": true,
+    "revealOpening": true,
+    "honorNameNotGeneric": true,
+    "noHorizontalOverflow": true,
+    "revealFitsViewport": true,
+    "allImagesLoaded": false,
+    "backgroundPresent": true,
+    "referencedAssetsPresent": true
+  },
+  "capturedAt": "2026-08-29T04:54:09.138Z",
+  "sha256": "1962e94e1978c6c759cb3b5cb0996070f75a133b5ec3fe5a454dababf70ea6b2",
+  "bytes": 109574,
+  "acceptance": {
+    "version": "CHATGPT_F3_SCREEN_AWARE_ASSET_SOURCE_V1",
+    "requiredAssertions": [
+      "exactScreenshotViewport",
+      "name",
+      "honorNameNotGeneric",
+      "noHorizontalOverflow",
+      "backgroundPresent",
+      "referencedAssetsPresent",
+      "profile",
+      "deeds",
+      "why",
+      "difference",
+      "topMatches"
+    ],
+    "failedAssertions": [],
+    "pass": true,
+    "evaluatedAt": "2026-08-29T05:41:51.585Z",
+    "assetAudit": {
+      "checked": [
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/hok-150.webp",
+          "resolved": "assets/gate-7/hok-150.webp",
+          "exists": true,
+          "bytes": 91356
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/hok-111.webp",
+          "resolved": "assets/gate-7/hok-111.webp",
+          "exists": true,
+          "bytes": 87204
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/hok-513.webp",
+          "resolved": "assets/gate-7/hok-513.webp",
+          "exists": true,
+          "bytes": 136130
+        },
+        {
+          "kind": "background",
+          "raw": "url(\"http://localhost:3100/assets/gate-7/hok-131.webp\")",
+          "resolved": "assets/gate-7/hok-131.webp",
+          "exists": true,
+          "bytes": 89470
+        }
+      ],
+      "missing": [],
+      "pass": true
+    },
+    "lazyImageNote": "Offscreen Next/Image thumbnails may remain unloaded at top-of-page capture; acceptance verifies their source files exist and are non-empty instead of requiring every lazy image to be fetched."
+  }
+}

@@ -1,0 +1,3125 @@
+{
+  "projectRoot": "D:\\Projects2\\answer-mystery",
+  "branch": "codex/v1-gate7-world-character-rebuild",
+  "baselineHead": "d3a8b660c7e989b79c301930af4303af4d1448a6",
+  "currentHead": "d3a8b660c7e989b79c301930af4303af4d1448a6",
+  "commitCount": 14,
+  "stagedFileCount": 0,
+  "preexistingDirtyBaseline": true,
+  "preexistingCssAdditionalGate7Edits": false,
+  "excluded": [
+    ".git",
+    "node_modules",
+    ".next",
+    "coverage",
+    "old review directories",
+    "raw generated PNG source files",
+    "secrets/env files",
+    "review source manifest itself"
+  ],
+  "status": "FINAL_BROWSER_REFRESHED_PENDING_PACKAGE",
+  "reviewZipCreated": false,
+  "files": [
+    {
+      "path": ".editorconfig",
+      "bytes": 189,
+      "sha256": "889c5f681fff829fd86dfba5e755ce74b5b9793ef9ef97fda00801c84bc42db4",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": ".env.example",
+      "bytes": 1246,
+      "sha256": "a35c43d8a83399cf2f6a95ced835e2bdf74631f156e18ceda4c163c5e1160ed1",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 108,
+      "sha256": "dac4aa50ed5fff2f0aa59f78d0938ff481951e5137906f071efd81f063cbeee7",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": ".prettierignore",
+      "bytes": 1447,
+      "sha256": "f1eae18213b45793a4a29761460e8a92cf9324b892c2fb17d6aea809a6e11b03",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "DESIGN.md",
+      "bytes": 22754,
+      "sha256": "b5c0ec6bc19812ceff9ede342b0a2803ccae51ca26fb9042bfa0991e6ccc1290",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "README.md",
+      "bytes": 32122,
+      "sha256": "a6ddbc932c76d28f7f549ad1e584a69f8c42dfb5ee4a17d98d4e8fc3a7b4b668",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/DESIGN.md",
+      "bytes": 4632,
+      "sha256": "609d18ae5b49f51bd05e86e31e1ec892702392a4da696d50c97c7da4f9c5e672",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/[...slug]/page.tsx",
+      "bytes": 469,
+      "sha256": "18bc7dbd85d60f2aab99e7ece7ec3208e2ffd0cfa8f525eb293fe20807e47218",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_components/archive/mystery-screen.tsx",
+      "bytes": 11050,
+      "sha256": "b69a0825e781d97bad558c40cc92f78a310f7fa9a9e18c6088e4eb3ceb972995",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/client/app/_components/client-contract.ts",
+      "bytes": 5180,
+      "sha256": "ecf54e43c1e6317a74673b7389ffe153c20d7fd8acf0b79c9c01c0e87a8545ca",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_components/collection/collection-screen.tsx",
+      "bytes": 7058,
+      "sha256": "90f8ef6b774a7e82cf11936e12df881a4accf63e272be6128d9fab4598b70494",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/client/app/_components/growth/commerce-screen.tsx",
+      "bytes": 15065,
+      "sha256": "df54dab9b26c50464e540959680c286b286c9995415d14576164bf582caf87b8",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_components/growth/energy-screen.tsx",
+      "bytes": 4434,
+      "sha256": "101f4a2bab152b837352f2aab7455129925fecd8ff9361e53d7d912b82730790",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_components/growth/growth-route.tsx",
+      "bytes": 1859,
+      "sha256": "d2ac9d331afde4acb9731ddacd97aafbc039ae23fe6e79e51efa0dedbf6c1270",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_components/growth/home-progress.tsx",
+      "bytes": 1985,
+      "sha256": "5742206d8df2f279e61ad03e7d98139a4166dc5166a55f2a611724c11bb593e1",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_components/growth/profile-panel.tsx",
+      "bytes": 3197,
+      "sha256": "110cca8205cab93f13ae24f94605f44c9d26085375b0f72ce5cbdc0c14c66a9f",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_components/growth/public-share-screen.tsx",
+      "bytes": 4312,
+      "sha256": "422a2b35ca57bd7b305191fbb0ce3f53ba749e0f90760e1506cc10b34b8cbcee",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/client/app/_components/growth/session-recovery.tsx",
+      "bytes": 2289,
+      "sha256": "1762d11b98244fe1f7300e9bdeae3b3724af56ddcd115bb0f84692b4b270bb93",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_components/growth/share-action.tsx",
+      "bytes": 2542,
+      "sha256": "9b1a070db05afea98d549cc57f89050cdc368aeb53ebbea53aee38208c73d09b",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_components/home/home-screen.tsx",
+      "bytes": 6080,
+      "sha256": "9e5efbd1ace08008b80c7c7e54a626ed18a001735a0cc90c20feb46173de390b",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/client/app/_components/navigation/client-chrome.tsx",
+      "bytes": 1912,
+      "sha256": "32c55e48c6335cc593b70b6e0fab817e48bb12339b1aa43e0413d30ec9608ede",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_components/result/character-result-details.tsx",
+      "bytes": 9240,
+      "sha256": "de1d6c4db739f575352f13f3ff94bac64d2adf7b2349348af98971e9f04f6e7a",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/app/_components/result/result-screens.tsx",
+      "bytes": 17730,
+      "sha256": "47fc2643ae421738eed3bf288e24d9c7fae1a40ae482432b16c47300fe678748",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/client/app/_components/shared/client-ui.tsx",
+      "bytes": 12508,
+      "sha256": "481d18eba51320cf306c751cd82ab76a42cec5e86b5c8d106cfa980509ba76a1",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/client/app/_components/test/test-screens.tsx",
+      "bytes": 10547,
+      "sha256": "3bf6c6d9a74bb99adcc06365b6f2719cacf15bd466e5444aaf265b503ae98e80",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/client/app/_components/test/typed-question-input.tsx",
+      "bytes": 7500,
+      "sha256": "927ad729258b48c9265765b1842f7e42ef7fa3b2c76f1f0f71f9eac474f4278b",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/app/_components/world/world-screens.tsx",
+      "bytes": 6733,
+      "sha256": "1712460431bc9c85ed05e283d97a25768ab218fda29df042948e505d34985912",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_lib/growth-client.ts",
+      "bytes": 7487,
+      "sha256": "252d4bc3f7f531a971c13ca7ae83f911ffe2a183c4345f095513633b20d4e69d",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_lib/guest-attempt.ts",
+      "bytes": 4343,
+      "sha256": "45b51d2cf996365e3e3ac5217d1fd57e92ef478257201433a46b48019dcb3c17",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_lib/published-client.ts",
+      "bytes": 26237,
+      "sha256": "addd98320ae20ea5be1157e6fcd6c69425c928028809a227d96edd24e38e4d51",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/client/app/_lib/three-kingdoms-integration.ts",
+      "bytes": 1844,
+      "sha256": "f4fcd7f70baf28774a49a7faa72753f2bf54669f40ffd3ff3266ff5fec003a98",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_lib/use-published-catalog.ts",
+      "bytes": 1891,
+      "sha256": "eb5e22e85ea640f408ef6cc91008d814b9600c8e1f44d37f7c8ba9b9d862628e",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_lib/use-published-guest-attempt.ts",
+      "bytes": 23342,
+      "sha256": "e59c1b7a39726e7402d05cbc15ab9ada35ad319ad45bbb84cbf620df849d183a",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/client/app/_lib/use-three-kingdoms-guest-attempt.ts",
+      "bytes": 16546,
+      "sha256": "44252cbec73220db64ac14817d5f74c303ae546a2335056b24ea318d64792192",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_lib/use-user-archive.ts",
+      "bytes": 2308,
+      "sha256": "da93f8ad8ba6106b490de0d39937c632f8135d39d013006cc738e3809cca68b2",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_server/attempt-record.ts",
+      "bytes": 5630,
+      "sha256": "1b924fc305dfced629f6878174e386ac2907f9e96784a37becb1f2457dbf7529",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/client/app/_server/config.ts",
+      "bytes": 7524,
+      "sha256": "138a6d95c338e333a659847e024cb4fdc162b8c41a6bd944cb8da722c3c4a2c7",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_server/growth-http.ts",
+      "bytes": 1995,
+      "sha256": "b5afc38cb17a6fc263f9b1025f141509d8f2f6071730f5daa85c2aa460c6b43c",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_server/http.ts",
+      "bytes": 4557,
+      "sha256": "7cc42850071afc790d2f5fe1b61620a332ae830cf5dbd5194c75874f1e8ec5a3",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_server/route-support.ts",
+      "bytes": 12438,
+      "sha256": "376db0e0a01aba8c1c5c2b2443ce01e40c67a4ea1f883f4df9eca2aa721538c4",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/_server/runtime.ts",
+      "bytes": 5840,
+      "sha256": "5d65f58f48ec88c90b0574aaa5385c95f0ffacfa84860aea0d6e17b56bf0d93d",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/answer-record.ts",
+      "bytes": 3191,
+      "sha256": "ea39208c5b26ed4d383b47d8c614565766b995fef078d21c0aa05b71ef06ee5f",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/access/route.ts",
+      "bytes": 904,
+      "sha256": "3269c7472ff51b24c94c1e4223faf9e781ad92bb43dc937f9b7eade5ca231087",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/analytics/events/route.ts",
+      "bytes": 627,
+      "sha256": "15067666effa3ff030e372e29808d3088e76c90e3c4caa1c0e70e5b009fd2949",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/attempt/answer/route.ts",
+      "bytes": 1892,
+      "sha256": "15f2c279bfc0141cff3d3adb671523f39bfceebb2bb530ce3cf1cd6ee5d6214d",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/client/app/api/attempt/complete/route.ts",
+      "bytes": 1437,
+      "sha256": "01ae3d15c494d99a79c0494c01db88b490fb3940cc4a50110322d5d00677319b",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/attempt/current/route.ts",
+      "bytes": 1791,
+      "sha256": "051646c5f5c3ac32d43edfefb3a301ae8276981fc0d082aec5f30495fb879e75",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/attempt/start/route.ts",
+      "bytes": 3191,
+      "sha256": "6448d51b8c9e0a84ea830d5082944b4ee6078b42d7f51f39f7863fd6e1dd311b",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/client/app/api/claim/route.ts",
+      "bytes": 1717,
+      "sha256": "500238259930e9e4825f234f8a1e9913afc1d01a7c674296049c6cebbc8760f9",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/commerce/catalog/route.ts",
+      "bytes": 331,
+      "sha256": "21db7cd3f1f4297de57a704615b3d725a035152808158b015b49ec09188f9674",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/commerce/orders/[id]/cancel/route.ts",
+      "bytes": 536,
+      "sha256": "aaea72c5ebedbc33988939234a271ae636e61a81862479cb0da47ce4edad9e0d",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/commerce/orders/[id]/pay/route.ts",
+      "bytes": 532,
+      "sha256": "a2dc53e28c4dc5af5329260b7fe45bb0136a82ab2d40fdf205e2aab45bd420ae",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/commerce/orders/[id]/route.ts",
+      "bytes": 518,
+      "sha256": "05bab636cb8b5dd8f28ee4f6f9d33fd15a4b9ce76e3213e616d69b59f4384058",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/commerce/orders/route.ts",
+      "bytes": 636,
+      "sha256": "ac77c59ef850495a84d5759fc91acfa00fba8a294c3b8e8826e40599c4ea1a5b",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/commerce/redeem/route.ts",
+      "bytes": 609,
+      "sha256": "a9077fb4bfbb008661d22225b5c55d4386280b3350696c23b087e3afcd31a6b1",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/guest/session/route.ts",
+      "bytes": 1584,
+      "sha256": "6e091ea8a4e655b0cb13f9cf0c5f99771edf01075917ad07b4c5d08846f30dd1",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/identity/status/route.ts",
+      "bytes": 1132,
+      "sha256": "965dbeeb919ac06f15013708b41e1a858e44c13a091de9f32bd2e28afc9c4ef1",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/me/attempts/route.ts",
+      "bytes": 750,
+      "sha256": "bb291d54c9a960738e66bb72631feecae836e1024343195d3bce0208f926dd17",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/me/collection/route.ts",
+      "bytes": 753,
+      "sha256": "f3bc3a768388e7f65e7f10e195bda4c9ad40e43fc2b46b9027727b69ba4e84e2",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/me/entitlements/route.ts",
+      "bytes": 438,
+      "sha256": "ac3da4057e46b701d0199a4e677074f97c42450a46d965c1cb7269f998818499",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/me/identities/route.ts",
+      "bytes": 733,
+      "sha256": "64a4789695b9b3b294a51669f06ce7a7ab63c06901c1c8e2f53bfc791592668d",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/me/profile/route.ts",
+      "bytes": 855,
+      "sha256": "8741532a67e50536aae996daea69136631552d6f015e3fe8359cdd4a32e4ed1f",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/me/rewards/route.ts",
+      "bytes": 516,
+      "sha256": "65749b662e65ae3c3f94e351b0b7f043079e97c6330c1fa525acf8cb05148bb7",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/mock-auth/logout/route.ts",
+      "bytes": 960,
+      "sha256": "67056c5b464936a0ab40ee73aed4be7b9068221c286b0901dcff05ba0cab9692",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/mock-auth/register/route.ts",
+      "bytes": 1292,
+      "sha256": "accc657f51d5040cafec158c572cf8e5332bbc71e7a48bf3c56c5048a1305048",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/payments/mock/callback/route.ts",
+      "bytes": 1260,
+      "sha256": "45cd5d324fc40db7627e8ff17390d52d653cc0e2e9688b2f92376316f0cc89b2",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/public/catalog/route.ts",
+      "bytes": 1318,
+      "sha256": "6959c9c2f595e416f6787846827c1abc32c9fc0b16dce16201f078ad1e21d03a",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/public/tests/[slug]/route.ts",
+      "bytes": 2266,
+      "sha256": "310b61c0a308d52c6fe21708e78273aefd4138703c059e30ad2ebee9ae890056",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/share/[code]/open/route.ts",
+      "bytes": 526,
+      "sha256": "181e528a39b205abfc48310ed879a3e95bf0fb372595f024a196a20289527650",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/share/[code]/route.ts",
+      "bytes": 705,
+      "sha256": "c64c68687fe20a1a2c3f1623e99127819567148da16eb07ea4985a7eba928287",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/share/route.ts",
+      "bytes": 925,
+      "sha256": "53f4d6780f33586c1afc57f53b0ccc3b9e8d9c1846b9825c6836f3000d4a8f3d",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/api/worlds/access/route.ts",
+      "bytes": 1146,
+      "sha256": "27e09e6cf8572794385dd9f9d6b3dbb508938349c7a58ce5fb413f8d1a477f33",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/globals.css",
+      "bytes": 317,
+      "sha256": "6e952cffc4c726ac01962624e95bb0161bbcce9b2b788db9101c2bb756395e12",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/client/app/layout.tsx",
+      "bytes": 511,
+      "sha256": "b932b17c3828abb5912ed434948edfeae411d3d99811b34b0a298b76b5f1aa97",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/page.tsx",
+      "bytes": 346,
+      "sha256": "afcbee0cbf6cfc2ee91fbef34984f60e35392b672e9fb406373323a0e91fec18",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/prototype.tsx",
+      "bytes": 14088,
+      "sha256": "d6b0ec8815795c6fdb1a894769b617512d5903606649a9fa807c6f96501b6742",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/client/app/studio-preview/page.tsx",
+      "bytes": 481,
+      "sha256": "32832bec0297394235fa2e88b98bc60ced26963cc4c3571edf4967099e5d77be",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/app/studio-preview/preview-frame.tsx",
+      "bytes": 4407,
+      "sha256": "8877663985711500202ebda579f312473e0afa86a133e475cd851d8fc2f2385d",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/app/styles/base.css",
+      "bytes": 3409,
+      "sha256": "8b3cd19a4f4ab5c617358db7388d939a98b2fd2c1d6e413f3753aa0cf1abeb8b",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/styles/components.css",
+      "bytes": 23515,
+      "sha256": "06c1038b9d82a20e6b67ffe4000421fa76d630feb1a6052471ba78e4629d5728",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/styles/gate-1x.css",
+      "bytes": 14888,
+      "sha256": "b32ad6709be0f08d10a542e1296afa5d458f7468327b6f35e4a28baaace2a870",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/styles/gate-5-5.css",
+      "bytes": 30891,
+      "sha256": "b27bf7035d6ebafb3780de2e3aaf1b014bb7b160f7614663ba1898a54142174c",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/styles/gate-6.css",
+      "bytes": 14671,
+      "sha256": "e6d26c64193be9cb6e2b664d81990436bc830d150707a9cc8cdcc314e068021f",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/styles/gate-7.css",
+      "bytes": 17515,
+      "sha256": "ae055220cf6e599124987b6e8e9b9f21f3b278eba421c9ae40b4b531405dfe4f",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/app/styles/pages.css",
+      "bytes": 35006,
+      "sha256": "e2a972813ab39994151698180cf269d9a2a6a2d6e0ddd870c07ac20a2c3706e4",
+      "classification": "PREEXISTING_DIRTY_BASELINE"
+    },
+    {
+      "path": "apps/client/app/styles/reset.css",
+      "bytes": 522,
+      "sha256": "88ef14663bb48bd9c6fd27e39a6e2f70a1049926d81c130372f0e7067a71893a",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/app/styles/responsive.css",
+      "bytes": 18087,
+      "sha256": "a33f617d9955bed5d5b5a7d48af5859edc6e6c04ae1b4d13748abefe242a24a6",
+      "classification": "PREEXISTING_DIRTY_BASELINE"
+    },
+    {
+      "path": "apps/client/app/styles/tokens.css",
+      "bytes": 3961,
+      "sha256": "c19bdca289d4045ab84f09027037a6d7ae3c3887076abf59a50d25c9706f9d16",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/next-env.d.ts",
+      "bytes": 296,
+      "sha256": "0f70629890b72a0a82e91972cc032c04b658b26c265373cb711cf576bfbf8fcc",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/next.config.ts",
+      "bytes": 1005,
+      "sha256": "8f167b9c356d9ad6f3eb2a7c118b048bc3d355418107f2ad2b20cd60b68587b1",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/package.json",
+      "bytes": 560,
+      "sha256": "b35d0c1b93c48f7034d1a4d8de52b0847084960939834d533bbb29acb02acf8b",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/public/assets/gate-1b/share-result-optimized.png",
+      "bytes": 588513,
+      "sha256": "e4af56786e9bcffdb1414985f9dc2c263c65a6f12dd9879427acf293a2aac6f4",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/public/assets/gate-1b/world-greek-threshold.png",
+      "bytes": 2242540,
+      "sha256": "40b8ffa1822b9f0caa6c4dd31f88ede7d19b0e00299db024cb99e371227b26fd",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/public/assets/gate-1b/world-rpg-threshold.png",
+      "bytes": 1993374,
+      "sha256": "e78e7b4f6c151089097cb9b23b6fa9fa177e2d69ef80297b8c4eb98671213c49",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/public/assets/gate-1b/world-three-kingdoms-threshold.png",
+      "bytes": 2015863,
+      "sha256": "141ea2f0a6c35577c477fc757612324bfabdc5a924d22e35ead7e3631ba498fe",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/public/assets/gate-1b/zhuge-liang-luminous-relief.png",
+      "bytes": 1819827,
+      "sha256": "532d0f089c041dbe51572e13d08a84ba18ba417b3bdb787a3e99af51ff3a349a",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/public/assets/gate-5-5/world-afterlight-editorial.webp",
+      "bytes": 156592,
+      "sha256": "321aaa6de79e263ee010f1d94ef7cd575c79b86047de9f5554b3ef94758af9a9",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/public/assets/gate-5-5/world-jianghu-editorial.webp",
+      "bytes": 180622,
+      "sha256": "999ea9466741615b710b68030bdec201d97373c27b7017419f478449224c2562",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/public/assets/gate-5-5/world-journey-west-editorial.webp",
+      "bytes": 202396,
+      "sha256": "233e0ffa5f47f94733c945c421d5c40c492736b269e9f93838e388264234d204",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/public/assets/gate-5-5/world-shanhai-editorial.webp",
+      "bytes": 191316,
+      "sha256": "3d1f9f1ac11f89e7b92cb31bed3999b99e4bfb36104cb8fcc153fa0cb1a8e5f0",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/achilles.webp",
+      "bytes": 126000,
+      "sha256": "86feab9d88116a8dc42dbab3ef8d68284432d65bab4787df4a49149843aefea7",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/antigone.webp",
+      "bytes": 88740,
+      "sha256": "5c1d2aeec93e76b4269e632f4247c59b390836987075ff0eb627d28a4014b415",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/aphrodite.webp",
+      "bytes": 121664,
+      "sha256": "67a28efb5fde0eb7da3c92c6b3429e6d639fad8c2a7db35cefcb059f137f52ba",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/apollo.webp",
+      "bytes": 156306,
+      "sha256": "d42af0781cde76621f3a0c84f32ec892cb9145ad19991ba7e94648bef5304482",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/ariadne.webp",
+      "bytes": 285858,
+      "sha256": "4a6ac00b54a390ca21fd8d302352472ff063d5f9803f1c77ecb71bbc4b5badc4",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/artemis.webp",
+      "bytes": 177964,
+      "sha256": "39f1af2ccf6d6dd13fc0e8a74129d210855d21285a9d10393993a81dfffd1883",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/atalanta.webp",
+      "bytes": 227578,
+      "sha256": "565c7c28cbb6acbcce305d1215e98d67f7d32f54c00189b8df219e903198a9d1",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/athena.webp",
+      "bytes": 266618,
+      "sha256": "1b19652a2a2789233be0d5b846bc27a24b47f1b7e24b32b4067d25d1546339a8",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/bai-long-ma.webp",
+      "bytes": 243316,
+      "sha256": "049b36604389600dfc0ae2c2800afbefe1426e32e98a5c993cce415a5873def0",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/baize.webp",
+      "bytes": 300528,
+      "sha256": "314dc1790f9e39d576dafa3d8d7b6847819376d1199204e62f53976827079f87",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/bifang.webp",
+      "bytes": 73762,
+      "sha256": "b0b0ccf423d0b4a59546a8d7c6830b377abd47af8643a6b9fa776dd08fba106b",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/cai-wenji.webp",
+      "bytes": 225116,
+      "sha256": "85428d14de4a945e99cc382b657c22002af0b365b5cebcb4ddd81d4dce812b65",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/cao-cao.webp",
+      "bytes": 136698,
+      "sha256": "11258d8325036bedf67a4e23f859ce98ae016e361dd1376a0aebb6f8ead01a9e",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/cen-an.webp",
+      "bytes": 133334,
+      "sha256": "140674f771cd2d5b6f6354218fc002cd7a363dec50b203c07a2f45c456e1a7b7",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/daughter-kingdom-queen.webp",
+      "bytes": 146958,
+      "sha256": "3f8f93e5b5308c64fc14924eba0ecc49a4e649b5f4c2076d77c9bb701513f96f",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/demeter.webp",
+      "bytes": 179920,
+      "sha256": "29f85620dc20ff22c64d13c234b4fdae9f321dfbda581fdc148291adacd2199f",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/deng-ai.webp",
+      "bytes": 231500,
+      "sha256": "02e5a574fc80448c284941dd99becd302c12595adae5cdb6041f7c3be86524ea",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/diaochan.webp",
+      "bytes": 112344,
+      "sha256": "7580fed2f5542e0383c935f681e06013956f1d3524d41e07d002713bcd7925f0",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/dionysus.webp",
+      "bytes": 96992,
+      "sha256": "a813ccceff98280e9df17e1a6ab5fffdfa355dfea099e744255bc0616603176e",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/du-xue.webp",
+      "bytes": 133964,
+      "sha256": "3d0d00436020e5dc28300a172bf1fbc817d9fc3a938f2e619c5239f3ea867e17",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/erlang-shen.webp",
+      "bytes": 247742,
+      "sha256": "5039b933610e4dd889945a8d44bf6f0ad200e0ca4e04d69deb2171f4568a261c",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/fenghuang.webp",
+      "bytes": 301676,
+      "sha256": "d3e5e0f9d34253af2f1cb5790c852bf7c7245dcfc9d7b868ab96cada373ca714",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/fuxi.webp",
+      "bytes": 252134,
+      "sha256": "40e3e62ebba39b4e3019a9ba0e66c2527007aec8915019626f1cf832ec324ea4",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/gonggong.webp",
+      "bytes": 250700,
+      "sha256": "f467a7ec374bd87f5318067d589deb7b14b46f851e95034438ba1f9fc5812b77",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/gu-zhou.webp",
+      "bytes": 140118,
+      "sha256": "c4d0387e00db70b8213941ddd6c1adb0533adfa90f61bb0884b00c6acfe39ac1",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/guan-yu.webp",
+      "bytes": 155762,
+      "sha256": "fa6977d32cc7f75fec7719f5cdfd17419915b95e030dce61a3bbe3d8ed37568c",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/guanyin.webp",
+      "bytes": 135262,
+      "sha256": "552af3336024b248026dd6037423cf8977d57f5db5b5d5c9d70678d4e1c22479",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/guo-jia.webp",
+      "bytes": 132728,
+      "sha256": "e241284a4336ee9bff8d6c10c782169ac405fe175957a5a8cc696ba0c3738d93",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hades.webp",
+      "bytes": 136810,
+      "sha256": "5cf0de5854bcfbc42c2de7c931ab951dbb815d685f67fcb368b4624410a49b5b",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/han-du.webp",
+      "bytes": 217938,
+      "sha256": "da75c1cc563428f8004ed813cbec3dfa7f211cb8d306996072dc4490a02cd527",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/he-yan.webp",
+      "bytes": 88434,
+      "sha256": "28d7a064636c987a1c05a8418f1d7b8e98f3ad8065d1edf15ca9962ac1e7e734",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hecate.webp",
+      "bytes": 140782,
+      "sha256": "b487fdf062531d6f17dbdd8e13010686bb9482c21788466d8fa76a08252c1943",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hephaestus.webp",
+      "bytes": 167006,
+      "sha256": "6f739cdf98321395a538069f2dbf39a6e3275ced2f8243f9b1f0293b45ca1b2a",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hera.webp",
+      "bytes": 164006,
+      "sha256": "cae49f659587a7ab69d405283dd26f497cf97fd2412d604130ddb4dac933af9a",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/heracles.webp",
+      "bytes": 197934,
+      "sha256": "6c9f9e388189db2ba2fd5a91430b3eea3ec818d1d899c916ae1d5ea69e6f9c0a",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hermes.webp",
+      "bytes": 250446,
+      "sha256": "15af173adc09665d7b0975607ee36f19eb648ede8b948e1121100d93bdb96fa9",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hestia.webp",
+      "bytes": 130906,
+      "sha256": "ea68de14bd87070b1993413ab8179b928d8e0237ed66fc230b6cac49ce10cf0e",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-106.webp",
+      "bytes": 126286,
+      "sha256": "741327ededf4d1cf2c36161221f42110ceb549254d0fdc94b18b8d4f3c4ea6d3",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-107.webp",
+      "bytes": 127288,
+      "sha256": "1b9b79adbce89648063a560b69e5c910bfd2a620c3c2cf78759aa4c9d0379f2e",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-111.webp",
+      "bytes": 87204,
+      "sha256": "e1646cbfe7c149b10905254273c7af0fc6581e97628014c3e477201b2cf7aa2a",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-113.webp",
+      "bytes": 96092,
+      "sha256": "af26d71557572e105ebdad654cbe106aeba3581de4ff826e617f96bf01189f41",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-118.webp",
+      "bytes": 131166,
+      "sha256": "b4b8348ce4aff5238bdcbba5d0cc7a3f66ca4bbac93ba4fdf41f64091b51ff42",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-131.webp",
+      "bytes": 89470,
+      "sha256": "37ed694a26907fcb87fc1427b294aa23cf11f4aba1b85f48cb0661ef50905391",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-133.webp",
+      "bytes": 76452,
+      "sha256": "18a1246d7afdd9d51d9c7cce609444056cfd441cc0bc88b2982076152f30d356",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-136.webp",
+      "bytes": 124402,
+      "sha256": "9d600e27c0399bb92ce71fe28904c24009a600fb3f2082816817420b136283bb",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-141.webp",
+      "bytes": 111098,
+      "sha256": "ae726897f7ccb8fd4f07dc67f06cbac5fa2fe9fdae9a00f674e6f8a4c2b3f550",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-146.webp",
+      "bytes": 116962,
+      "sha256": "23ecd5decc1e6ef973735f78e6e9be8c57e3592a4ab0aa510484a8bdf069111f",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-150.webp",
+      "bytes": 91356,
+      "sha256": "c0429579c59fdbe966f9117d6d01defc51fe405ad2195e8c3c653ac5398f8f16",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-152.webp",
+      "bytes": 111358,
+      "sha256": "e7e6becdbd85782c5d9bb126d3914d9d458fc1240f8e1ccd800377d91b11c403",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-154.webp",
+      "bytes": 92668,
+      "sha256": "d0dd77b8220fce7ca16fb77175e8bcac3b93622087dd2b14adaac1b469e6f7b2",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-169.webp",
+      "bytes": 127424,
+      "sha256": "a072803c0016d0f3f733aa83d0e40a5c0c227179f5391ff1312e1f80e002db67",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-171.webp",
+      "bytes": 111630,
+      "sha256": "ff3a2a15257661caccfd4bca327b84634ee39ee69d499ce2ed17034291437640",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-184.webp",
+      "bytes": 122496,
+      "sha256": "9ec641f352a29bbfd4b4e8f4d380da2860faf2003e38e6d73c92f838bd7c9ecb",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-190.webp",
+      "bytes": 169610,
+      "sha256": "db09251aa1c26333ba2d88199d6e1b62172e4b7ce6553917c841526ce30c8ca0",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-191.webp",
+      "bytes": 131484,
+      "sha256": "2d9beb6d4bba410cd9e5914b07d1dee09d247a0913b3899929cfa753da009b4c",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-194.webp",
+      "bytes": 81154,
+      "sha256": "a624685e67806317ee301d804f41c88e517738ad3242f054bd65496d5ec49e5e",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-196.webp",
+      "bytes": 83774,
+      "sha256": "783c3c1fd58ca1a9b65cc4b48b9614a27ec19b9de91cc376bfcb0afd56c8ec93",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-197.webp",
+      "bytes": 135538,
+      "sha256": "f9ab31663d97e030635c4e31f03ca48b57ca5071fb29c25adf01ffadaa6714ac",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-505.webp",
+      "bytes": 115648,
+      "sha256": "073f3842800663f908cb9afdd1147d730e20a42b11233e1a94874840bd790493",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-508.webp",
+      "bytes": 125142,
+      "sha256": "353d05b5ee690461e7b1ad50f3532c0ae7a3bab5b1d9568bde3b2dbf75b9a5eb",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hok-513.webp",
+      "bytes": 136130,
+      "sha256": "53dd0f79d552b211bf95e16186c9175cb2057b87f92c8454ae0a84e3ff94f070",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/hong-haier.webp",
+      "bytes": 128376,
+      "sha256": "f569146c5dcd00713527a3ec6d57f5e75d11fdda9eeb66d4ddd21bd272a4a9ca",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/huang-yueying.webp",
+      "bytes": 166124,
+      "sha256": "e001483219e6612ff0bf5abcf9a2e8862d391b591f586bec09286523bf362369",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/huang-zhong.webp",
+      "bytes": 246866,
+      "sha256": "ec5412e59e578d2859cbec2ccca3e8153efb2d2df4055467999b1fb3a5d3662b",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/huangmei.webp",
+      "bytes": 145250,
+      "sha256": "2f29c8fad8c4f8ad3dd5660675591f5577363061a18b89357f8a1febd0c7bc47",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/icarus.webp",
+      "bytes": 205000,
+      "sha256": "0c4e1662864c955ed757c1cc8d7fc98c792a34e1c1ce023cf6b6b30ac1182a1c",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/jade-rabbit.webp",
+      "bytes": 92004,
+      "sha256": "c61491510e437bfd7e4827bd926f0e2ade2442e1ddfa8b2a5e3062e52db431bd",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/jiang-wei.webp",
+      "bytes": 215880,
+      "sha256": "b9b54d1a48185c82c5ce807568f783561a27571117795606213cd9408df3d184",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/jingwei.webp",
+      "bytes": 207456,
+      "sha256": "3fec5a4f6c9e6566545a8ae14b8d0962bdcacd19302c603ac048cbd97950daf0",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/kuafu.webp",
+      "bytes": 273886,
+      "sha256": "a183aba6f3e1ca4bd69b9c55b50af713a6c0bc5d01ed27908540b85aeb92e1c4",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/kunpeng.webp",
+      "bytes": 368548,
+      "sha256": "7471ea3cb6c9eddebb27fb9b6dbb703da7cf6e2030900af4c264f9baac23019b",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/lin-ce.webp",
+      "bytes": 253632,
+      "sha256": "0ca9106659d3282ec9587a90bb0edfa78b22e8ece33b153a0d0b7fab486ca13c",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/liu-bei.webp",
+      "bytes": 139688,
+      "sha256": "d31208d79a68d99af2ab86140651b95f1c06d2f921618e6e82cef06233e14490",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/lu-bu.webp",
+      "bytes": 164018,
+      "sha256": "bc06e1a42df37d4618dd894e1614a34d426e7afd86763f6ba2b3c02ffd392c62",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/lu-su.webp",
+      "bytes": 182262,
+      "sha256": "5fe012089a6fcec665ad088e1ac85e9a3b03acad2284e56f992c0cf339449264",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/lu-xun.webp",
+      "bytes": 184712,
+      "sha256": "a9e524cfdc4b2895f509f5603df017bc772e6577ee682f2782f54463c064acba",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/luo-qing.webp",
+      "bytes": 173018,
+      "sha256": "b31d54a734cc9c8701bd3c9f106a57e761f25467540e78a6162ed039f00fbd6b",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/luwu.webp",
+      "bytes": 336796,
+      "sha256": "0641f43133a06b5d21a99fd7ff19c77bef036e4441c62e8211689ace52158bf6",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/maori-xingguan.webp",
+      "bytes": 195098,
+      "sha256": "d6e4874fee04178709901ee63704c1d678a2ff68060d6e7edb54cf50915978b6",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/meng-yun.webp",
+      "bytes": 112382,
+      "sha256": "c5c649382e13b45dc691e1aa8657de9f13646486f6aaf4ad6e438d3f96ac3ba4",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/nezha.webp",
+      "bytes": 178784,
+      "sha256": "e9db5b1e83b21ae202d0edc24d3235daf3bc0876027615f42e6ff1012edd64b1",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/nine-tailed-fox.webp",
+      "bytes": 172374,
+      "sha256": "dfe8c469f5dcfd40100aba77edfdfb3ab767e66b3b0d258212780d9a5b444f9b",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/niu-mowang.webp",
+      "bytes": 228870,
+      "sha256": "c2c8f06556ab189a5c683a6f45fcc03875f5e2a1d1d564b2fb2c6e5b0619abe0",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/nuwa.webp",
+      "bytes": 220128,
+      "sha256": "098c9dc1d8173bc0cf8fa1453aab561f7cafee1afce0b9f0dd585f2c02e2bf3c",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/odysseus.webp",
+      "bytes": 114054,
+      "sha256": "36b1107829ebde561bb34f8c5cb05a8b9298ae75070fab0f1a528c79acae98e0",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/pang-tong.webp",
+      "bytes": 232106,
+      "sha256": "809f24eb04638722fbfe7705cc2c1424edaa506a3907f41b909e86ab6c485abd",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/penelope.webp",
+      "bytes": 170370,
+      "sha256": "de5be1b807ed47bb1bdbf5207b2011f4f65a7a002ae45cc0143b33e4c4012dcb",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/persephone.webp",
+      "bytes": 205946,
+      "sha256": "38b73b62f1395145d3dd355c2440e721fff8aaee5f1ce6459ec8b76c526aff18",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/pilanpo.webp",
+      "bytes": 153488,
+      "sha256": "d278719a3a4d7ff9824e9b4a082c6c08b85d9ef5a8af0e891cdfea42fc7d1b66",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/poseidon.webp",
+      "bytes": 273362,
+      "sha256": "4dbf7bfc2a4d12b7340666be7152bd9f9dcbd2616375ef7574db0ddfbe5140c2",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/prometheus.webp",
+      "bytes": 121354,
+      "sha256": "5f6c4947c6ce6a80ad8ff39aef0f0f94123d61c93d8cec4341ab6b951f005234",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/puti-zushi.webp",
+      "bytes": 236550,
+      "sha256": "ab4a6c4057ccfaccc03ef9e502fa7af057a716488881eba6ba7138f77eeb3a42",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/qiao-lan.webp",
+      "bytes": 125618,
+      "sha256": "5f2373b469925841e46aa1e126b42d37c8d6e354c46b5d6eacfeb0239e86e1c0",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/qilin.webp",
+      "bytes": 212308,
+      "sha256": "54b1fa4d54bdddead9a0d75ac7249e1a31c9ac158fe6a305d9cbc7d307623050",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/qinglong.webp",
+      "bytes": 317806,
+      "sha256": "d84a0ada9f7bc259eeadffb946b45ea9aee23ac0f82d6f2824177a0b4acd1545",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/qiongqi.webp",
+      "bytes": 202814,
+      "sha256": "33358f2798ca22c2424d798c817bf0c9fecde28509133271fd666a16f3715f1a",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/ruan-xia.webp",
+      "bytes": 233562,
+      "sha256": "31341d404045de97c2f8d9752f938dd7958eb2a8b436c4714a68999b0cea31b7",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/rulai.webp",
+      "bytes": 165412,
+      "sha256": "77dbb435b83380cb7077a5d0d15a76d4abf7d953565728363e3c2ae546ba20f5",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/scorpion-spirit.webp",
+      "bytes": 154798,
+      "sha256": "07068cff531f3c78aea594807c9b92f9d25993e34411bcd856ba38d64a9bc27d",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/sha-wujing.webp",
+      "bytes": 184930,
+      "sha256": "2721842697e73a18c2f98e3dd23f864457ce46caadd36c50647e8fe603dddfa1",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/shen-ke.webp",
+      "bytes": 110792,
+      "sha256": "112538b48beae80748ec17d12c02e321a258f335e68160bfd4df48e5050be31d",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/sima-yi.webp",
+      "bytes": 52474,
+      "sha256": "c1f2ee31e4528af2acdb4f8e59351cdfa7841db677b120be232f7a432285c3f1",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/six-eared-macaque.webp",
+      "bytes": 114670,
+      "sha256": "d907693f13943b11f15e0cf87ac3f7fa0435150d8588f0ebc4ce628069091f08",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/song-yao.webp",
+      "bytes": 166742,
+      "sha256": "fec4a1ae287cf52539c263bac05874b3206772916965c9d05033dcecae301a81",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/sun-furen.webp",
+      "bytes": 228450,
+      "sha256": "9cf0b9b0b3470fa9f116ffc708ebd30cdb3539db1cf78c4793710437da8315d5",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/sun-quan.webp",
+      "bytes": 173298,
+      "sha256": "33d0b95a35c4c19fee5046041bbc13345d9f7c8226ef2347837f46fa546c060f",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/sun-wukong.webp",
+      "bytes": 191122,
+      "sha256": "7918e5871287807b64df4822f4be6d9f419c55414e2dba00f9056b643d96b5d8",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/taishang-laojun.webp",
+      "bytes": 131810,
+      "sha256": "19f94127984c75985d1f62254b375583f29fb635e59cb28ff16ed6e75ce4f913",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/tang-li.webp",
+      "bytes": 103722,
+      "sha256": "e109591969a80b90117b8a07b0a143e45cea77f6c4ecc9265591bc4893a21ed0",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/tang-sanzang.webp",
+      "bytes": 214166,
+      "sha256": "46cfbe6b55fdadcbea34b7b2bb36386099c4d645ea86c8dbfca6fa9bd1810860",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/taotie.webp",
+      "bytes": 235860,
+      "sha256": "85e40369d93d6591c7a28ff45f8eebfa53471eb9f245a8d1bab076f431ae62b4",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/tieshan.webp",
+      "bytes": 173236,
+      "sha256": "76419c3eb54c067fd82aa7f172bd9e6da83439d77c6a7d3842c26532638f98ac",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/white-bone-spirit.webp",
+      "bytes": 162928,
+      "sha256": "53ceab28c17a90c34a47a6bb86ada5faacb6539ecb71f7abd8442a8d4cebf11f",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/wuchao.webp",
+      "bytes": 285246,
+      "sha256": "6d084a3414572662a7864f533ca7cd564afa6fe06938cc22208702c259f3e242",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/xiangliu.webp",
+      "bytes": 178740,
+      "sha256": "8ef912324b90a641870cae541fe99f130c7137df870f8b4b3284831d929d4e2a",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/xin-xianying.webp",
+      "bytes": 83728,
+      "sha256": "5780e722af4bcddd880f3784cfba63b9d2ff8e0dc997684fb55e0e79768f9101",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/xingtian.webp",
+      "bytes": 197166,
+      "sha256": "552dfb54867e40f5e5b468f577d0dec4a7550bf20ee30592ab8026176e50a83d",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/xiwangmu.webp",
+      "bytes": 238254,
+      "sha256": "5a50575fccc0c7a9ea33f0b1f9c7239b83cb9caf71072c42528b541447aee6e5",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/xu-wei.webp",
+      "bytes": 174026,
+      "sha256": "2252f3e16c276c96fec97eb5f13cd787f6efa9c543bc1c18ecbe1a80320d085c",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/xu-zhi.webp",
+      "bytes": 161334,
+      "sha256": "48fcc14dee13a6c1a567454dc4620b07d13b584790c8ecdaa35a0b3a2b5e9143",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/xuanwu.webp",
+      "bytes": 120848,
+      "sha256": "1fee4a86543e141b8d95fd2e6135fbb2f464296b2c6649edf4da429ef1645741",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/xun-yu.webp",
+      "bytes": 159836,
+      "sha256": "fbad09e15ebe075487651a61d431a1131eec7564a16ca7a897a33f25c69c0d29",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/yinglong.webp",
+      "bytes": 251886,
+      "sha256": "79185871af79e51c2e1c171fe78b1e7c6d48a325084690f653021fae22a7cfb0",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/yingzhao.webp",
+      "bytes": 233504,
+      "sha256": "1e429d7dce76be2500cbf662752207c33eb58a26f66fb1cdb4e4972500937f4a",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/yu-mian.webp",
+      "bytes": 123294,
+      "sha256": "f1b7cdf8bb63aead8186c4da381cd3ed7e72a2b8f3401381b5f8e73946bc5c40",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/zeus.webp",
+      "bytes": 194432,
+      "sha256": "e63d48555f725883e9c14b41408da503f5058a368fc9078400edb3e5c6ea247a",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/zhang-fei.webp",
+      "bytes": 230490,
+      "sha256": "5dc0549e4939d39c0782c536ba511161dfa2d2c31e87b3e44ce45615f77e5e80",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/zhao-yun.webp",
+      "bytes": 209350,
+      "sha256": "09503094c1ee8eea588a889f16fc8b2f9aa8ad3219c6f4c78d33e57e63ab1def",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/zhen-shi.webp",
+      "bytes": 156350,
+      "sha256": "0935e0c6aded24ba796893da33d55a3cf6cfe31b49ea6516cb59c4448da20bf1",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/zhenyuanzi.webp",
+      "bytes": 228874,
+      "sha256": "4bf7eac900782926c030dedbe21157216b19d470b79b0b13e631a69b55abcf46",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/zhou-yu.webp",
+      "bytes": 111998,
+      "sha256": "06f4bee5f54a910de6ccf2fb2b42822d603eb0dc1a5895f46e7bd5c2c678d32e",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/zhu-bajie.webp",
+      "bytes": 149800,
+      "sha256": "97e4eb9717c0b78e8ecb4769a7dd2c82986dc263b9a9b584fab12b71085f1af1",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/zhuge-liang.webp",
+      "bytes": 94786,
+      "sha256": "6b61fdaf45725e65152945de8f516cce4d3ab99e6a22b8a1b624d33a1eeca77a",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/zhulong.webp",
+      "bytes": 326614,
+      "sha256": "16493193807ed5c3b90b3d68113575f77290a952cef6061ecf52fa4707c07e25",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/zhuque.webp",
+      "bytes": 225060,
+      "sha256": "e30fcf9491713c8070c8db7626d312c0951d93b1c60dd33d18aaaadb39f9a5f7",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/public/assets/gate-7/zhurong.webp",
+      "bytes": 238398,
+      "sha256": "e9eb5114f8692e010bf3e589009f39e2a66a2edc11ee93de4fd76b24beba90bd",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/client/scripts/build-design-qa-comparison.py",
+      "bytes": 3090,
+      "sha256": "0bda63a6baa30c56546a50c10d8da38c2493c7a429e9ab64fd0b7695b6f2d07b",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/scripts/build-gate-1b-f1-review.py",
+      "bytes": 7901,
+      "sha256": "916898289e48bca8f475f047bcd8e371978d0abbf33fdfee46af0e0a01feb048",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/scripts/build-responsive-review.py",
+      "bytes": 3988,
+      "sha256": "f229ee9c35dc5e76c39f8373cb8dc41f7582f5edeb7a03042849d0406e9295cd",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/scripts/check-gate-1b-f1-browser.mjs",
+      "bytes": 9213,
+      "sha256": "625413d5b11e2aeff5ed084fba3a0bc96589781e67a1c1e3c729f4196401de85",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/scripts/check-gate-3b-browser.mjs",
+      "bytes": 7552,
+      "sha256": "447d1e209b1230024b07f9b064fd53a1933dd61034441dc82d1c6d45a1458c24",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/scripts/check-gate-3b-f1-browser.mjs",
+      "bytes": 7084,
+      "sha256": "207dd0c9efc719ea0793abd8aa399af155a6ac7628c5a30a2435a38bfed3f73c",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/scripts/generate-share-card.py",
+      "bytes": 2108,
+      "sha256": "812a909bbbe4a03e07f78628db3f0f060bf845255c93abcf27d1dc192f2ea9bf",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/client/tsconfig.json",
+      "bytes": 311,
+      "sha256": "e1b26c882ad03ecc6e742a9a04983d7a43520626fc418355e7461f6af68321d5",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/DESIGN.md",
+      "bytes": 3979,
+      "sha256": "bb1ab907d34c54038d9433b69bf4314481a63fc930a9a1a0adc63ef963579cd2",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/app/[...studioPath]/page.tsx",
+      "bytes": 150,
+      "sha256": "cb27d8eb0c0f54a94f955277af274f7bc29f679017e9dc6af8ee424679275eae",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/app/_components/character-live-views.tsx",
+      "bytes": 23380,
+      "sha256": "81dc3852ffeb36f08244289a239d68f657eef6072c2b6b04f5d5c2b423985bb2",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-application.tsx",
+      "bytes": 4521,
+      "sha256": "f449f12ce97aa1b025e16e7fafb710b1aed6be136fac1c24e5d85c412313853e",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-content-views.tsx",
+      "bytes": 25584,
+      "sha256": "b71560c5b8993e905cad58316fa4bfb32e38d69a365aadd48d5f1495ef059d17",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-engine-system-views.tsx",
+      "bytes": 31514,
+      "sha256": "31dd2ccbd09283a52bb113c461d0836dbfb27fbcd975f6967154040adf792689",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-live-context.tsx",
+      "bytes": 4351,
+      "sha256": "4295c462993ba6a700534ccbb9b3571cf7cee27403eb685be5b2e52acf0bb51c",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-live-types.ts",
+      "bytes": 1116,
+      "sha256": "67c265489a6dc4aeff1040a909935ed8edbc1cd5e1ffa76784ef1741f91fa8bb",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-operation-editor.tsx",
+      "bytes": 16015,
+      "sha256": "ab4058d9043e4adf4cab4a9a0db467cdac04f34c5affefb50a19d6ecf92b1e6f",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-operations-view.tsx",
+      "bytes": 20146,
+      "sha256": "2a47b19f856e10d09d91d0c33cdaa518883422f114412e9881249bf5e64e677e",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-portfolio-views.tsx",
+      "bytes": 15447,
+      "sha256": "c378d138c5881e94d4d3efd011eab3d8b6ea26758b38c55aa79b48394b7a2fe2",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-shell.tsx",
+      "bytes": 4618,
+      "sha256": "f2d462327c38103efdafce9722d0c346e0d6859ef6b1f0bb3161b14c4d39817c",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-ui.tsx",
+      "bytes": 4974,
+      "sha256": "e7ef021a6e87106e70c816279e692f869d99ec5d76f7bbd7273e3b2c8d47cd36",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/app/_components/test-editor-live.tsx",
+      "bytes": 37096,
+      "sha256": "eb2ea2efdfe64c804839a939829e222c023007e0ce78193bea9354bee757756f",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/studio/app/_components/world-experience-fields.tsx",
+      "bytes": 6935,
+      "sha256": "b1609767112e82e705fddb488026c367440fd533d9702c0ec3fffa5e5e1ae505",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/studio/app/_components/world-experience-preview.tsx",
+      "bytes": 8726,
+      "sha256": "7aa8817f19098330e959580aa3ee07fb32cc8a4944f4bfa3814e1a9e6e36237c",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/studio/app/_server/config.ts",
+      "bytes": 1458,
+      "sha256": "434d8c5df8f5e39f965164df62a41118bab9993eda19e065244206f1210253ef",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/studio/app/_server/content-type.ts",
+      "bytes": 159,
+      "sha256": "5d914fc7eb558314f9f562a87f6b65a0a76251ebf1f6d38b908ccbac6a85091c",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/app/_server/http.ts",
+      "bytes": 7361,
+      "sha256": "fd3ffc73371c21933b00d53d82a08a94e62fcfdf80cd8950253d152ecece510a",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/app/_server/runtime.ts",
+      "bytes": 1775,
+      "sha256": "74f548b895ff1193497c5793622253f5fd10e4e6d320a75bcf7f4732b2cc7399",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/app/api/published/tests/[slug]/route.ts",
+      "bytes": 1476,
+      "sha256": "a6da9c8a4623c6ca84f28972b7b24a0c4d03fe2161726c20edf4996b11d3b06a",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/app/api/studio/audit/route.ts",
+      "bytes": 1294,
+      "sha256": "c634eba43ce4afc003af9820144bd7d742fddbe65b5c773111c43a15ffa75f27",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/app/api/studio/commands/route.ts",
+      "bytes": 2694,
+      "sha256": "1013e5ab6d0c35c2def0b30c4746b14e273f897d44cbf4de5506ec8a1173c1fc",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/app/api/studio/operations/route.ts",
+      "bytes": 2293,
+      "sha256": "ec8534bf86493225b365402b96acbaa38dd624bad7122ba1e1254847b3d1304a",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/app/api/studio/preview/route.ts",
+      "bytes": 1755,
+      "sha256": "c665d3cf959a447a52b75c767bba9d8e5d6d7c348ae886921c9c563e9bdd9ff0",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "apps/studio/app/api/studio/session/route.ts",
+      "bytes": 1380,
+      "sha256": "6409b1d975e5bc4749ea7679ce2c90574870a7c73d5fe51c66b2b044af61df91",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/app/api/studio/state/route.ts",
+      "bytes": 2375,
+      "sha256": "0e49eda13db2eeb0398150165c0727c15625b34a7b499edd2c55d5861362d7fd",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/studio/app/globals.css",
+      "bytes": 77872,
+      "sha256": "2f12830d6693097b1f8df4fe8b3e440780f9023b13c0d30d316c472a77fdbb0a",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "apps/studio/app/layout.tsx",
+      "bytes": 445,
+      "sha256": "41623ee2019392a08d980fff827be3db5968a03b2512e0b033a3d4f0cc39c878",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/app/operations.css",
+      "bytes": 4532,
+      "sha256": "b76c57c4bb087f66072f284cac6d2ab4da37baf3121827155a515c4388732fea",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/app/page.tsx",
+      "bytes": 148,
+      "sha256": "95286f0ad3b7dd48aeb0fcfc706666d2ecb9d3094c06bd6045a6f3aad9174e00",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/next-env.d.ts",
+      "bytes": 296,
+      "sha256": "0f70629890b72a0a82e91972cc032c04b658b26c265373cb711cf576bfbf8fcc",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/next.config.ts",
+      "bytes": 856,
+      "sha256": "96a8e3db38c051282459da22e018d80df537bf92a9ed659ba35135da05c74450",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/package.json",
+      "bytes": 594,
+      "sha256": "25b883c795b1fc3c948dbe6d8588eda448582183a83ee9f781af13a56322a0d0",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/public/assets/gate-1b/world-three-kingdoms-threshold.png",
+      "bytes": 2015863,
+      "sha256": "141ea2f0a6c35577c477fc757612324bfabdc5a924d22e35ead7e3631ba498fe",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/public/assets/gate-1b/zhuge-liang-luminous-relief.png",
+      "bytes": 1819827,
+      "sha256": "532d0f089c041dbe51572e13d08a84ba18ba417b3bdb787a3e99af51ff3a349a",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "apps/studio/tsconfig.json",
+      "bytes": 311,
+      "sha256": "e1b26c882ad03ecc6e742a9a04983d7a43520626fc418355e7461f6af68321d5",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "content-packs/gate-5/afterlight.content-pack.json",
+      "bytes": 132445,
+      "sha256": "1b227a74001dbcb550dcc6e9745e254b4bbb0be13c5850353f64894d7f26fd68",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "content-packs/gate-5/greek-myth.content-pack.json",
+      "bytes": 131078,
+      "sha256": "b54c023c0e999de279a2209c6977bd299365ac5b8455466734441f5c81e53acc",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "content-packs/gate-5/jianghu.content-pack.json",
+      "bytes": 129560,
+      "sha256": "a23d3048fe3cce7f6a49fb466295204f51718c632d1dbaae55959529d4444c22",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "content-packs/gate-5/journey-west.content-pack.json",
+      "bytes": 133138,
+      "sha256": "58a5e768501e1d13159761e3d55f3e320bff4a67f2fc5077e6ff6c203a9fa58a",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "content-packs/gate-5/manifest.json",
+      "bytes": 1388,
+      "sha256": "4865623e3f2001ace156de4ca75533cc4a63cc983268fba50b3ceee72f3cd56c",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "content-packs/gate-5/shanhai.content-pack.json",
+      "bytes": 129991,
+      "sha256": "1f2fc11827f413a43e06e374408397d53b1b2d3b3a4025f202c5fa87098c460d",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "content-packs/gate-7/afterlight.content-pack.json",
+      "bytes": 248084,
+      "sha256": "9c9bb2f81ab0dd34a50dbd8e0ab3c220dbf5db5cab91900f5f5f3f42a65520d5",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "content-packs/gate-7/greek-myth.content-pack.json",
+      "bytes": 296853,
+      "sha256": "18217b9a7b2166432ac708abce3a1f6c82b5bed60a978fabebf1dfaf6a8f2f72",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "content-packs/gate-7/honor-of-kings.content-pack.json",
+      "bytes": 315598,
+      "sha256": "602d237cbc7fb13bb5bd5b3777f8cdb72002f346a680d39af8d81d0a73c8a6c6",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "content-packs/gate-7/journey-west.content-pack.json",
+      "bytes": 295671,
+      "sha256": "833fea17b930a2625f6f4d4cef142fa05826a7febc116f3fad9ea25f05d80c92",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "content-packs/gate-7/manifest.json",
+      "bytes": 3575,
+      "sha256": "11e2bebbd76bf783580f4dcd33b68c1d72c4db22b0ca1ba2c0cee68ea5730314",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "content-packs/gate-7/shanhai.content-pack.json",
+      "bytes": 296608,
+      "sha256": "3ed5c304b1d0325705fa24614e306a7dcd2d8a0e2415bdeacfe2869aec143ba1",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "content-packs/gate-7/source-assets.json",
+      "bytes": 183192,
+      "sha256": "2d2ce7de3e80c666106f3ffd400fd33d7ff4e462065955be131e1dbd8ecbe920",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "content-packs/gate-7/three-kingdoms.content-pack.json",
+      "bytes": 319190,
+      "sha256": "22e15796ab268926d94b159424840427b25608b9b88611de10e0efac82a0f495",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "design-qa.md",
+      "bytes": 5300,
+      "sha256": "6bd71b7c0ca568b563bde1858f1762f2e885b0f8e0c365ac1f7edac5b4046ab4",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "docs/gate-7/character-art-direction.md",
+      "bytes": 2472,
+      "sha256": "f94b0e0b995669a3c99d9944995dccea99fc691291ff378c561506d41d3a0e06",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "docs/gate-7/character-profile-spec.md",
+      "bytes": 2955,
+      "sha256": "b1b65f93402d9e133be9dd45c41d95cd517026a15897df7bac64357e49d11ed6",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "docs/gate-7/compatibility-report.md",
+      "bytes": 2310,
+      "sha256": "12e3116d3bd1dec95ee4c77cef7950530e5fb830389b8fac81fc4cc989b3de83",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "docs/gate-7/content-provenance.md",
+      "bytes": 2393,
+      "sha256": "7d85e1604f2550c38ac898e30d3f7995111b763eaf88ead2e290c73819d5ce67",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "docs/gate-7/gender-preference-policy.md",
+      "bytes": 2163,
+      "sha256": "c026c2b9c26b8ceb2352a7f1b514655dc019434c812291e8dfa25b2e19fb9ca0",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "docs/gate-7/honor-of-kings-fan-asset-policy.md",
+      "bytes": 1839,
+      "sha256": "40a76407e7dda5ec466288e3effaefae2f41bc93fbef8f5a3d6a8014b88fa7d4",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "docs/gate-7/migration-plan.md",
+      "bytes": 2631,
+      "sha256": "ad9fbb8bb9305cfc3a5db9059c1c91278454497cc85d0825b2ca9066adc6b882",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "docs/gate-7/question-system.md",
+      "bytes": 3826,
+      "sha256": "ff89fc4ffac4c392a98801f723033840e31dbef80bf95a73f539bc2df776fc9d",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "docs/gate-7/world-experience-spec.md",
+      "bytes": 4263,
+      "sha256": "4440d1ad5243911389641c21820c3714f775ed6fb9a443b91cc9116cb6c2c916",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "drizzle.config.ts",
+      "bytes": 299,
+      "sha256": "6a2674fbe207c3c7d957b7b90b7508f27d8e44515d9607dcc5eca2c3d6772b78",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "bytes": 1093,
+      "sha256": "e8ff48bed1ce91304049c34e2d92ea2aaa45943292b5ea21cf9f1403cfaefef2",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "package.json",
+      "bytes": 2224,
+      "sha256": "b6dce06216ecc7cd7c6cd2abfda590b50006f00160c441ceb478e31dfe55812c",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/analytics/package.json",
+      "bytes": 247,
+      "sha256": "d2f74423659aa35ccf04c2b6547bc6f9e5292a08123c905a7a63e194ef926ebd",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/analytics/src/index.ts",
+      "bytes": 4463,
+      "sha256": "e19b3f77b7b07375a70dd26e901aa8bf85534d7ad44214ca1a22d350bb1ba302",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/package.json",
+      "bytes": 1482,
+      "sha256": "fff471339167c04400e00243df7357e4392143b0a5452e25117ac87e18773c31",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/access-resolver.ts",
+      "bytes": 2817,
+      "sha256": "c1218d5dc8ccc6d9b1f19deb5e4c4428df24a82724da4bff606aae6777caabb9",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/anonymous-attempt-service.ts",
+      "bytes": 33105,
+      "sha256": "5446784bc7f73bc421db6218ee73b4d7ee1eaa0f5412b554fc160e6af18f6f6d",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/application/src/anonymous-retention-service.ts",
+      "bytes": 8344,
+      "sha256": "d271931ecab2a11764659e18532e886400b9112d30bd8586479c10c05f54425d",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/asset-url-security.ts",
+      "bytes": 1291,
+      "sha256": "fd2fbd95e32934614fe8e9ac2645ad7017ca10f2418936c1151e4eb2599567d8",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/attempt-runtime-definition.ts",
+      "bytes": 11439,
+      "sha256": "0d45b4ff2c4d3c91e71a73a516a3cf51228dabc479b73e2b7f2d151e642c2d07",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/application/src/commerce-service.ts",
+      "bytes": 12734,
+      "sha256": "87d41079a6be2cd7251c6db88d55fec929d608c7086de352068245f978ad09f4",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/content-pack-service.ts",
+      "bytes": 31248,
+      "sha256": "e8d687db5b1f1341e6d91013f6a90ce9fa8526474198aa524c6eb413f78f22ff",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/application/src/growth-lifecycle-service.ts",
+      "bytes": 8482,
+      "sha256": "dfaba441c0fb1e8022f9b19e22d3a4097be13ec79b7b4bf9d4d805fb6c59bde8",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/growth-operations-service.ts",
+      "bytes": 6881,
+      "sha256": "3af5190823d982dcc3d053233b4bfc41c573624b7a48bf7177d991177ac082e2",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/growth-runtime.ts",
+      "bytes": 1610,
+      "sha256": "de23f40ec258ce38dd2209de504dd947b614425e6c225d4e46249ca8d3e9d3f8",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/growth-support.ts",
+      "bytes": 3015,
+      "sha256": "b7f154e3a541fe4da08858b273207111b23238767808bc9f2fdbf01213a62a83",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/guest-session-service.ts",
+      "bytes": 7575,
+      "sha256": "03b0e45aa4cc75fe61b6b8949ea8d274e293d0a0d673e3c0daf89884d1ca408d",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/identity-claim-service.ts",
+      "bytes": 8307,
+      "sha256": "6bdae5792d19bd43ae823d1e4275764c5497cdd1f9d3102af1fe2ef377386cf7",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/index.ts",
+      "bytes": 1301,
+      "sha256": "33b38ee3346ff43ea1bf72764f733f9d5b1cdeb95357e3e2732ad474936588e5",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/application/src/published-content-service.ts",
+      "bytes": 4952,
+      "sha256": "4d87a7efdad38da5a73a07fc2308649d2a47b3f932cd59377edbbe2d4c5d0cde",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/application/src/rate-limit.ts",
+      "bytes": 1894,
+      "sha256": "bba21af830f09e71e77b11f33babf557a2b69ba37bbb429ee7fefe35dbccb9ca",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/reward-ledger-service.ts",
+      "bytes": 3206,
+      "sha256": "5f9d6df000104bb6e2d7ae9b78f979452caef04dd449b1087c48df620d5939d0",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/runtime-experience.ts",
+      "bytes": 11710,
+      "sha256": "c638ea9ecc87953be4e4a54938ebc0a4ba5f3198f1bbffcb7b7c35a204042b5d",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "packages/application/src/security-event.ts",
+      "bytes": 774,
+      "sha256": "915b431804f1d71621a49a70c91fafc243cc1e8b3225370a95a1b7c24ea8a05e",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/sharing-service.ts",
+      "bytes": 7319,
+      "sha256": "05b6c5bcaea78fbf4e4d870770068afb4c9a234a606d78a82e07d018a81c6cf0",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/stage-profile-service.ts",
+      "bytes": 8285,
+      "sha256": "d68a50c1a9940cf3822ee511da8d253cb690861bb17cf334c187928866060d78",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/application/src/studio-auth-service.ts",
+      "bytes": 3572,
+      "sha256": "049a4c90523285c3ed0be385f037fc1315444c8bd95ecb3c5b7a46ab5fdef3f9",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/studio-authoring-service.ts",
+      "bytes": 31895,
+      "sha256": "c4e8961c272f32ec7135df2492a874282d1ed465085829689c813e5e9b889a1e",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/studio-errors.ts",
+      "bytes": 466,
+      "sha256": "67a1537d818d78d1e5109546927b83a27ff44c596aada9adeecbb363723acd15",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/studio-experience-preview.ts",
+      "bytes": 6090,
+      "sha256": "7e2db681d2403af46ff9b32f2e07c9d99c4cef13de9630bfa0537e3ec3ca2c18",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "packages/application/src/studio-graph.ts",
+      "bytes": 7386,
+      "sha256": "f088eb05d953236f7258d92f44a53c35f28dfa281e36bcde609e70a4799d775e",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/application/src/studio-publication-service.ts",
+      "bytes": 15443,
+      "sha256": "d683e5fe9b799ad868a467d7ccd567979a315658966a3fb6457004ed0c9f132e",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/application/src/studio-simulation-service.ts",
+      "bytes": 1625,
+      "sha256": "7696262b9b9469f219da4c292141c5d02b9e7b4e2ee53fb1be2bc1b627d4f324",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/application/src/studio-validation.ts",
+      "bytes": 9975,
+      "sha256": "c25d14411efc77f35150c5a811b820af2d19ce3071d0262035d80931c13f39b7",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/application/src/three-kingdoms-canonical-importer.ts",
+      "bytes": 12138,
+      "sha256": "381d6a332790f90b2a15dbf44ffd75243a9fe87b98dd73caf6a7bdcf51fc46a6",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/three-kingdoms.ts",
+      "bytes": 4170,
+      "sha256": "1a6e902ab072ca0247f373d4fca55a87feaf0fb7b4e881a69b38dd514dbd5d43",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/user-archive-service.ts",
+      "bytes": 6584,
+      "sha256": "b0464fd4c7d5429263d77dc392fd908684cc684e61644d78ec7e0a123e9885d2",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/application/src/world-experience-example.ts",
+      "bytes": 5961,
+      "sha256": "441fe6b5902e0b8764862dffe7d79a3a4e48ae89d89030bbcbab7de98de0fccf",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "packages/application/src/world-experience-quality.ts",
+      "bytes": 13448,
+      "sha256": "4171552783ab6d5e36318c82b77d52d191997a44c4393dc8f29b21cfd1972569",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "packages/application/src/world-experience-simulator.ts",
+      "bytes": 7916,
+      "sha256": "b76883c37be466cd7d4825a1df667997b18ac5ac68535de10db282046b05a409",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "packages/application/tsconfig.json",
+      "bytes": 74,
+      "sha256": "88020c5d0c639e9fca3c8cc0425dc6233bbb30b14c5a0cb5dcb7d7530d4b788f",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/auth/package.json",
+      "bytes": 347,
+      "sha256": "8293939d026b10360c9d58f9b870821a55011f156ea6440808cb12a06c130f97",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/auth/src/index.ts",
+      "bytes": 61,
+      "sha256": "3d53f939980cd0b29345cc5587e06fe0c899728b8fb33d7cf96c049e44544b8d",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/auth/src/mock-auth.ts",
+      "bytes": 6939,
+      "sha256": "c91e6e42889d22acf4bf8208388aa7fd2719dd5172318aae8314be3415744738",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/auth/src/opaque-token.ts",
+      "bytes": 3411,
+      "sha256": "c5f4d89a2bf197d8434f2085256e455b05ab9f0854943b745ce083d31a89214b",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/auth/tsconfig.json",
+      "bytes": 74,
+      "sha256": "88020c5d0c639e9fca3c8cc0425dc6233bbb30b14c5a0cb5dcb7d7530d4b788f",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/config/package.json",
+      "bytes": 100,
+      "sha256": "fea51b8d829c5ace7dc26c3abba0d88c26e39062710debdd47a39dabefaec99e",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/drizzle/0000_colossal_nebula.sql",
+      "bytes": 13103,
+      "sha256": "303f349d6f32d0bcfd9f6b0e9877f76d731117384857bebb7977bf6e41e4f89d",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/drizzle/0001_gate_3c_immutability.sql",
+      "bytes": 5959,
+      "sha256": "88335e60ef54232ae8fa5aaf2f082af210ef95551a8b657521a37815e5d810a9",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/drizzle/0002_hesitant_imperial_guard.sql",
+      "bytes": 30129,
+      "sha256": "196b972763224ea08dae35b5857cb2c34b2bd7a6c6c16ca432606e0ec110b61f",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/drizzle/0003_bumpy_scarecrow.sql",
+      "bytes": 1864,
+      "sha256": "6d28499e1ecc1f717d7af3a91345e35f79a331587895388abc172f516333f66b",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/drizzle/0004_stiff_vapor.sql",
+      "bytes": 5784,
+      "sha256": "d88acee546d660051c9e3b2ae7e4c2529a43a5daf604e6a2c26cfacb591efe02",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/drizzle/0005_abnormal_joystick.sql",
+      "bytes": 4689,
+      "sha256": "3b95814c61d3baf5feb6f6ef5f4a2e9d7566e645c848c76bb3893a3adf621d44",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/drizzle/0006_low_nico_minoru.sql",
+      "bytes": 2114,
+      "sha256": "8b5c8bbf172ae93400562adeab2be993082a80fc4e25b858e5e8408e0e9137f7",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/drizzle/0007_burly_forgotten_one.sql",
+      "bytes": 16658,
+      "sha256": "5a22f3735d08838c2240531ab9a1678ab34f5abe06466dcef90ddedb03db15e0",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/drizzle/0008_curved_synch.sql",
+      "bytes": 12131,
+      "sha256": "012dccfbf5a1cb5736cc9de4de512b8cc434186519b58ab155fc6fd0a598f79c",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/drizzle/0009_large_network.sql",
+      "bytes": 1628,
+      "sha256": "dbcb049c7a13850e7b85e14d181f0e72bde6bcaa87f4384a0a391aec24016b47",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "packages/database/drizzle/meta/0000_snapshot.json",
+      "bytes": 38193,
+      "sha256": "d8436e840022be08326bd5ec9275fde5d87b0adbfb29540f445f0241bec93b0a",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/drizzle/meta/0002_snapshot.json",
+      "bytes": 115520,
+      "sha256": "db269151d9db77fe331b64929c895813c26b70743153fe3dcf08990c79c024ae",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/drizzle/meta/0003_snapshot.json",
+      "bytes": 118131,
+      "sha256": "61cee3407d5fa463fef836aaedbcb7c92b1973ce349c4182aa0d2adb29919079",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/drizzle/meta/0004_snapshot.json",
+      "bytes": 118517,
+      "sha256": "bbb0887f66531f85f20dcb351859641acea15704c914084cdf72812cc3eb0ca2",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/drizzle/meta/0005_snapshot.json",
+      "bytes": 122683,
+      "sha256": "d9a0fcaf1e539377ba3667f1e84e78c4a49a0c65f2d554b28a3a467e7f920156",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/drizzle/meta/0006_snapshot.json",
+      "bytes": 127200,
+      "sha256": "fbd5f5bf1641459315e7bb7dc11443c36611e89c6f2cc883c9834da396871f4d",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/drizzle/meta/0007_snapshot.json",
+      "bytes": 175589,
+      "sha256": "aadfbe51a424fd1e3bcc5dd8edd104b3ac3e44cb3c353c1c92d6a7a3e822b8ac",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/drizzle/meta/0008_snapshot.json",
+      "bytes": 175740,
+      "sha256": "a828d70b08cef4a079242952ac619e2b1e083f86a4866e0d37f36bc03ccc317f",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/drizzle/meta/0009_snapshot.json",
+      "bytes": 176857,
+      "sha256": "a8efc848640a88ff6838c9b4a4f99c13dfa836ca9bd081820fb29a1c72b17722",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "packages/database/drizzle/meta/_journal.json",
+      "bytes": 1507,
+      "sha256": "a698c8f21a5ef6be47df9a8520888e2c1912e2ba6e7eb3737726223616d8f822",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/database/package.json",
+      "bytes": 598,
+      "sha256": "d15fcc85c6258b092386928542ca8b2e0eb98fc19eb624bdd9b315e096a96734",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/scripts/check.mjs",
+      "bytes": 3792,
+      "sha256": "447f46d26be102050d3749aa5d5526f4a6bd02f223fbea3383adbe7af9f7c9e6",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/scripts/database-url-guard.mjs",
+      "bytes": 1005,
+      "sha256": "ba20467314a045d6d248ef6394ac0a135d57462ff87d8b57505594e53c7a4e7d",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/scripts/guarded-reset.mjs",
+      "bytes": 716,
+      "sha256": "932ce0beaf5bdba1417065d73b6066a7d6898afb3de3bd93b8c52edf7cf895bb",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/scripts/migrate.mjs",
+      "bytes": 759,
+      "sha256": "3a52eeca91bc30239de0fd5c9b4bfa8f1a80ed3c0ceafde03ceb10b7070a07fb",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/src/in-memory-cloud-identity-repositories.ts",
+      "bytes": 32674,
+      "sha256": "5fa2be30de802798947b2e59f9ab1daf14e9c72a02894149e78f2f53ecf8f580",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/database/src/index.ts",
+      "bytes": 85,
+      "sha256": "64e8c7204933fbf41eb49a2a75efcd37179ed24dd07c6520ccf6690cc9d964a9",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/src/postgres/connection.ts",
+      "bytes": 2169,
+      "sha256": "3854f7e99f9dcfd3e0e818ea90d2c588ef7b2a512a89bc782039aabf920a06cb",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/src/postgres/growth-commerce-repositories.ts",
+      "bytes": 5322,
+      "sha256": "c223885110b17f60f94f4e48099b855b176ec139ab5eb59aa6ed093115972e21",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/src/postgres/growth-connection.ts",
+      "bytes": 1834,
+      "sha256": "7b018c25949c193c2d67962a1fe78c40fd0fd49ae72301bb64b3b9211952b21d",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/src/postgres/growth-repositories.ts",
+      "bytes": 10952,
+      "sha256": "497acfd4370fa08cd5be8f4fca8cbbaa421b2079ba6f7a13c8402dd39d96e3da",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/src/postgres/growth-schema.ts",
+      "bytes": 12771,
+      "sha256": "28755053879d684f665908a45d3ccda6770f116c3a8b98f6b0d6d07a14d69a61",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/src/postgres/index.ts",
+      "bytes": 234,
+      "sha256": "6ecb4c8ae567d9478f0e703f4eb839a0266064687bcf8326b60a83c17df93350",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/src/postgres/mappers.ts",
+      "bytes": 3187,
+      "sha256": "707cb638a8f6d3cb0d66bccf2588b9fc7138b78919747fff98f1685695d82792",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/src/postgres/repositories.ts",
+      "bytes": 31461,
+      "sha256": "7af9ba111749980ac6600346e26ebfc15be5426df93177ae3d43fad9bc09c8f2",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/database/src/postgres/schema.ts",
+      "bytes": 38016,
+      "sha256": "769c85ad565098b902f339b30d1401524430dbeabd2a37fc2030c34d82128999",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/database/src/postgres/studio-connection.ts",
+      "bytes": 1674,
+      "sha256": "798a838b793076b514fc813df9a228cb20e5ec95cb39dad1f39dd382f77e2671",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/database/src/postgres/studio-repositories.ts",
+      "bytes": 36275,
+      "sha256": "7a3545ec56e27232003e51c52ee730f286628ce7bb24558f05c85a15350a2037",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/database/tsconfig.json",
+      "bytes": 74,
+      "sha256": "88020c5d0c639e9fca3c8cc0425dc6233bbb30b14c5a0cb5dcb7d7530d4b788f",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/domain/package.json",
+      "bytes": 583,
+      "sha256": "50f76d2eac42397fc594ba2ade99dca77a426d47790ae3b5699520597b401439",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/domain/src/character-profile.ts",
+      "bytes": 4223,
+      "sha256": "5da5b0e133558cfe002b96218e6129dc9335c07f4427475dea2be8d8ce315e64",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "packages/domain/src/cloud-identity/contracts.ts",
+      "bytes": 9973,
+      "sha256": "2399d70547936c170ff91ef95ad413423019b0c4259fbc80fc60c9c188b990c2",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/domain/src/cloud-identity/index.ts",
+      "bytes": 61,
+      "sha256": "ac14eada7e9c083b59a44318611a4da844b0111a906a290a1e901dfe1181aaad",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/domain/src/cloud-identity/repositories.ts",
+      "bytes": 7878,
+      "sha256": "14f80afe9ac2c8ae18da79a2b973bdb6606b280b17f028ce2c094ab9b807b8e7",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/domain/src/growth/analytics.ts",
+      "bytes": 1909,
+      "sha256": "b669a55b23744c27596e88b86d38a98db42af56249e9960b66d2786a39d01895",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/domain/src/growth/commerce.ts",
+      "bytes": 3205,
+      "sha256": "08db9a8efc3c32a830405e0bcfc8646946ce65b35512dea17840cef37d55aab5",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/domain/src/growth/index.ts",
+      "bytes": 143,
+      "sha256": "7541eb64c190f2870db0f3234680227242bdcea8d926d5052eafef8074d783c1",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/domain/src/growth/profile.ts",
+      "bytes": 2342,
+      "sha256": "ca242cd8fe1eb37a45fa7775884ff4cfbae2f7b98b671529aaf1c97f59294e55",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/domain/src/growth/repositories.ts",
+      "bytes": 3744,
+      "sha256": "d3770fd6db05767ff7d7284aae07aeacfac393cc31864c7df3e09fc0976e0a44",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/domain/src/growth/sharing.ts",
+      "bytes": 2225,
+      "sha256": "712891682d6c8d192d177b67cebe1678d8361b9e82f111f7f6f7d473698d2014",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/domain/src/index.ts",
+      "bytes": 177,
+      "sha256": "6e7f80ae54497a721994199d91938b877cd53cbf123bc098ee49c791b53be326",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/domain/src/studio-authoring/audit-sanitization.ts",
+      "bytes": 2786,
+      "sha256": "e001727e3c54c30c37331a5f8dd9ea784aec320a77a37a984df98c77bf4f3429",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/domain/src/studio-authoring/contracts.ts",
+      "bytes": 15705,
+      "sha256": "180657f95c4aa9a1f91acd10d7b7c56e2b34d59314177167455a8cd865492d0d",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/domain/src/studio-authoring/index.ts",
+      "bytes": 99,
+      "sha256": "1acb3524c6e603fd6744121d93993dfd898112f567fbd200bc4dac70e6b1cb69",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/domain/src/studio-authoring/repositories.ts",
+      "bytes": 5921,
+      "sha256": "0068d7fa9c67307ef95d74caf6f27c1e929c8378361041f988d55a2c01f0e4d1",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/domain/src/three-kingdoms/contracts.ts",
+      "bytes": 3077,
+      "sha256": "d47720def5dac00d118806c350b260509e0e77dd1a028b045c7142cbddea4f52",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/domain/src/three-kingdoms/index.ts",
+      "bytes": 81,
+      "sha256": "62b937067b38f54e84187cc122b6a3d20b6ebded1ac28b54e502ccdaa818d2e3",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/domain/src/three-kingdoms/v1.ts",
+      "bytes": 41854,
+      "sha256": "60a5da613310d1f80d1c5f4701d2192175bbd2e86a168f6e235d81ac72da459b",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/domain/src/world-experience.ts",
+      "bytes": 5120,
+      "sha256": "38508e2ad2d08192303fea5ca0fec5cc8491a9d41c0ad9df0e64a8f6f3b39334",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "packages/domain/tsconfig.json",
+      "bytes": 74,
+      "sha256": "88020c5d0c639e9fca3c8cc0425dc6233bbb30b14c5a0cb5dcb7d7530d4b788f",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/payments/package.json",
+      "bytes": 246,
+      "sha256": "33fbb81b91d89c05296471960c2be95b11f3a868fac85fb30f344ff3ddac91cb",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/payments/src/index.ts",
+      "bytes": 2053,
+      "sha256": "fe338a735eb122df1a86cc42a7067084780388f13ec2c81310e204a67114a7c7",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/personality-engine/fixtures/three-kingdoms.ts",
+      "bytes": 6063,
+      "sha256": "9300a5a8ccc40b5f30031e97f7149e17c84f475ffa99e69fcb91cd46d384cb40",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/personality-engine/package.json",
+      "bytes": 666,
+      "sha256": "e22c9c43eda30f07ff5e282f0bfc006f45084deecc95c13996903fccd8e3332c",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/personality-engine/src/engine.ts",
+      "bytes": 11622,
+      "sha256": "0580c450468a9a34d8c5e6192cd47b7454c40f4b293be2341f1e7e4545f3d14e",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/personality-engine/src/gender-preference.ts",
+      "bytes": 1767,
+      "sha256": "a71d8a4ebf5bb02109c6e8d715323e404adc421a99606673968a7477fad09d04",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "packages/personality-engine/src/index.ts",
+      "bytes": 332,
+      "sha256": "5f0b51a02e4ab5ae7c08b315856aa5df2b983232bf9ac6608db5cf956cefb3a1",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/personality-engine/src/numerics.ts",
+      "bytes": 2659,
+      "sha256": "11065f7b9d88eeae182345435ff58b532ba1008d83602a500f3e656cb849a54e",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/personality-engine/src/simulator.ts",
+      "bytes": 10710,
+      "sha256": "085e074546b675ae5bd4cef8c4f943d67583a348848c94221e9462b41980c737",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/personality-engine/src/typed-responses.ts",
+      "bytes": 9538,
+      "sha256": "9a4518208575a288f91b6832532a6a841bca9979c61d0bd8cb5d10b7c35848d6",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "packages/personality-engine/src/types.ts",
+      "bytes": 6918,
+      "sha256": "03888995111af3b84a8719ae89cd575aeb02e34a232e437d0a3929a3ad345d09",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/personality-engine/src/validation.ts",
+      "bytes": 29158,
+      "sha256": "34d767eb4c128304ed9c83f290060bdc9e9eacd955c62b9ba05234ba20cc8b7b",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/personality-engine/tsconfig.json",
+      "bytes": 94,
+      "sha256": "29bdd57d15dab4bf030873212dbbdf8c447e75ecc3e3cc06ce0e3ceb5bf51ca6",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/referrals/package.json",
+      "bytes": 247,
+      "sha256": "9e41291e04a17068d918f2ac8b0d906787be877797da89ffb4dc078c8806d677",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/referrals/src/index.ts",
+      "bytes": 901,
+      "sha256": "7e8a03a0df2d99737b64be90075dae0d0d64b1e0a69bf615652104c4e4fcb452",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/schemas/package.json",
+      "bytes": 373,
+      "sha256": "ea8088d1db7ff0e232f9ce81669e2256e93b73dc1fc0ad65a69691028f477c33",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/schemas/src/attempt-api.ts",
+      "bytes": 8619,
+      "sha256": "74e09ddf5576f965936204a63bffbf5ce68edb8e7db1bd77890f7975e039af9c",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/schemas/src/cloud-identity.ts",
+      "bytes": 27683,
+      "sha256": "609a9d9d7572076572fe27729b79019b3966e9462988719fc2cbb22810b5b8a6",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/schemas/src/content-pack.ts",
+      "bytes": 6574,
+      "sha256": "777ed7a1aebbd0dc02e6b5ceda4e59aefb7cd976ecb640d8b4b2ad5480654d04",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/schemas/src/growth.ts",
+      "bytes": 4942,
+      "sha256": "f8b5cebad1fa103add5e85723661f4b0982dc0b14b577ff0898404aa74638fd4",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/schemas/src/index.ts",
+      "bytes": 261,
+      "sha256": "0c9eb1b75132d51ff6ed568bb5273ba3bc49f32c3818b58e8f02ce625b49325a",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/schemas/src/runtime-schema.ts",
+      "bytes": 1065,
+      "sha256": "4d761bb3cd7305a4dba61eb36731153c265e5ba8c0f54f822929289bedb830be",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/schemas/src/studio-authoring.ts",
+      "bytes": 9678,
+      "sha256": "0ce2a46611ef258997dc6cfac7e90a137f3a18f488cdbebcb35af67b1a41e3de",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "packages/schemas/src/user-archive.ts",
+      "bytes": 6662,
+      "sha256": "2c785c67c87c1458829f9c2d714f2b26fa71f1a1bb0da1e1f0cc72acd9c62750",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/schemas/src/world-experience.ts",
+      "bytes": 11274,
+      "sha256": "a555417d4532eacd5d2080b76120e573a00e87e1a8151faa2cea9ba5b06626fe",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "packages/schemas/tsconfig.json",
+      "bytes": 74,
+      "sha256": "88020c5d0c639e9fca3c8cc0425dc6233bbb30b14c5a0cb5dcb7d7530d4b788f",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/ui/package.json",
+      "bytes": 155,
+      "sha256": "4d42a951357a5558aa445175851f17e0cd11b3efb0c14e924d6140913cba36bf",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "packages/ui/src/tokens.css",
+      "bytes": 586,
+      "sha256": "d4b3ef24b60fbd1d75ef1de5ae2b017d3025f5899360b5fed641305bc37679de",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "bytes": 123670,
+      "sha256": "340a4269dcb965b55b24221fba2e603fa268448c4c568888a840be4f498eec04",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "bytes": 65,
+      "sha256": "21417825f8ee4ea58653e65ffb9149afd6c2c1d3cf197eb09e9a275c20200250",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "prettier.config.mjs",
+      "bytes": 163,
+      "sha256": "d4696b2a7aba3349c127ce6f290d33a884062c1afd2b8b03da724dfb07c87b9e",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "scripts/check-foundation.mjs",
+      "bytes": 562,
+      "sha256": "6863f4e360adbae608145564d8d109f77478962c7d42a68994ab7d14e5dc2007",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "scripts/gate-5/generate-content-packs.mjs",
+      "bytes": 97909,
+      "sha256": "5a2037476c80fb7957e9fc7214b58c85bbd4565576add7ff4b8340290335d1e5",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "scripts/gate-6/package-review.py",
+      "bytes": 15824,
+      "sha256": "e69126738bd05273b8f8d545c57ef4584761da2222cd0679d21807292a83d42d",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "scripts/gate-6/run-local.ps1",
+      "bytes": 3740,
+      "sha256": "6f2443155be2cf805e40306d162c069db0227252e41878312f75f0681643ba70",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "scripts/gate-7/authoring.mjs",
+      "bytes": 1970,
+      "sha256": "7c950f22d09b1eb51aea6c19093234e3842857be1372dc13b9267bf01e8c858d",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "scripts/gate-7/character-feasibility.ts",
+      "bytes": 4536,
+      "sha256": "b7faf8de23b624c90b9f14e3ddf8bf76d8e810cfaca2e22c907ebd0195b8c1ed",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "scripts/gate-7/characters-afterlight.mjs",
+      "bytes": 24284,
+      "sha256": "de98e29f1f5816299cd4e99dd0e71411ba0a1da3f4f9ba62ee49f23df5d93608",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "scripts/gate-7/characters-greek-myth.mjs",
+      "bytes": 38246,
+      "sha256": "7641a53cf8fc2f33b48bd4467a018b0122f48058e27fc60ebfc14ae02d420696",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "scripts/gate-7/characters-honor-of-kings.mjs",
+      "bytes": 31025,
+      "sha256": "99e4245a6c5d25e22437abe55dee7f53045dea0abe61de42909e0723a95eff5e",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "scripts/gate-7/characters-journey-west.mjs",
+      "bytes": 34351,
+      "sha256": "6d337ac503e2a9060733a53cf197d7497298dabcc5674cf09d44761d4033819f",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "scripts/gate-7/characters-shanhai.mjs",
+      "bytes": 37619,
+      "sha256": "da756beb0ddd817baff430521796c42f7259c96b4344fb778f046302e870fcb1",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "scripts/gate-7/characters-three-kingdoms.mjs",
+      "bytes": 33620,
+      "sha256": "f9f620bcbb90c0427cf7c177fa253b2776514a82eba0ba6239067371001a9347",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "scripts/gate-7/content-fixtures.ts",
+      "bytes": 2195,
+      "sha256": "c7e4d5e1648b2e3b55eb10e1497cbc7ad3aaa3fbd5c5fd8dd4736078ee5319cd",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "scripts/gate-7/export-asset-ledger.mjs",
+      "bytes": 1133,
+      "sha256": "02d135246e3a71d0560a9cbf6e7e115547d0082c492a8f733c078a524e21c9c7",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "scripts/gate-7/generate-content-packs.mjs",
+      "bytes": 16312,
+      "sha256": "a2ed57b9ae3b8af633501902131fd76a6876af0c40a445e28d402541cc5754e0",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "scripts/gate-7/prepare-assets.py",
+      "bytes": 2054,
+      "sha256": "f6d25602917057575d8cd0fde7dfbfe78664526f656526563f5ae82aa7bc2c3e",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "scripts/gate-7/questions-afterlight.mjs",
+      "bytes": 13758,
+      "sha256": "03a6ac37827a489e7337f9a4010fbcfd936bfedb6e57bbe8263705298a8b16dc",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "scripts/gate-7/questions-greek-myth.mjs",
+      "bytes": 8629,
+      "sha256": "b3a9130f88bbecbe37764d362453cf3b482f639ca72af6bc1e8e7288ccd8056b",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "scripts/gate-7/questions-honor-of-kings.mjs",
+      "bytes": 8959,
+      "sha256": "1f8d1aacdc100b203afb64d4f1c3c370fdaf1502d38e0b52dc457d8136618204",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "scripts/gate-7/questions-journey-west.mjs",
+      "bytes": 8712,
+      "sha256": "13ff3954bd02ca33e854d425ac81a34eaa170e0368ddbdff6753ec75720df7c7",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "scripts/gate-7/questions-shanhai.mjs",
+      "bytes": 8462,
+      "sha256": "6f874a2d402eaad61cea9e432dcd995488f887d08b76ed30e526275cec455539",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "scripts/gate-7/questions-three-kingdoms.mjs",
+      "bytes": 10370,
+      "sha256": "344f1a9e2a30337b852eced7b1643b8b480bf2906235d279bc4b8ffaa97f0a1b",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "scripts/gate-7/solve-character-feasibility.py",
+      "bytes": 2628,
+      "sha256": "fa237150ae70fbfa540580bab7201d3d3080a8e337d47e590f944757a6758378",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "scripts/gate-7/world-specs.mjs",
+      "bytes": 10667,
+      "sha256": "1988dfeed88a9e47b80b64b8867a4172f2c945a71e9e04cc7dc5bfb51c64342c",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "scripts/package-gate-3c-mega-review.ps1",
+      "bytes": 5916,
+      "sha256": "c9bf8972efbbf711ecf567f12f1f50280b0190c7c906087b796f7e42ca5612cf",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "scripts/vitest.integration.config.ts",
+      "bytes": 1648,
+      "sha256": "f258765a69f86f3cbac100263b96ef47c1b8c5075280d3b625ca2d2465a47340",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/fixtures/gate-6-harness.ts",
+      "bytes": 6292,
+      "sha256": "8038222a70a48ae614dd512ab5dad10ecfd5e74d3b484c4faceb3150e1144cac",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/fixtures/gate-6-postgres.ts",
+      "bytes": 3913,
+      "sha256": "a25877fd90e724eac6bee21fdc93f0a920c266ab38b8cdded863bd372d428158",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "tests/fixtures/gate-7-baseline-adapter.ts",
+      "bytes": 1473,
+      "sha256": "19f48565fc96abc631672b247c2c36092c4a1aec09bb73fdbc940ef01a50379b",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "tests/fixtures/server-only-stub.ts",
+      "bytes": 318,
+      "sha256": "3d9a5b5d8d480807be6c5370710b45589123dc99d346d426aff7e16a5686732d",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/foundation.test.ts",
+      "bytes": 758,
+      "sha256": "9055100145385382e1ec5fec0f39dfcc7eb02cbbe17fa3498fd84004ce53aaaa",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/gate-1b-f1-answer-record.test.ts",
+      "bytes": 1270,
+      "sha256": "59fb9c02f63ff7131e128c172ea4c8ba5bc9b001892fa38bb64745caf60f0564",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/gate-1b-f1-fonts.test.ts",
+      "bytes": 995,
+      "sha256": "a33711e2dd97063ab41e9e897be58c734f67136dbf112062e3f2cf0e910819be",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/gate-1c-studio-prototype.test.ts",
+      "bytes": 2940,
+      "sha256": "dbb3615029396e50890608aea2990e0b19ab080a159d28163b3f56b416a05ab5",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/gate-1d-client-refactor.test.ts",
+      "bytes": 5197,
+      "sha256": "09b8aadfe7f7a930a4c36e92e488766402686f6db39b29d94e677efb0a110809",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/gate-3a-three-kingdoms-helpers.ts",
+      "bytes": 7841,
+      "sha256": "a9d3ed254ff00f593f3700a24bfb6b4f3133ce63c5fc66e1908e74853ba2ce6b",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/gate-3a-three-kingdoms.test.ts",
+      "bytes": 13474,
+      "sha256": "6534c36252a57ac805f91c84089c79bdf5cc943c79439fca382dc12dabc8092b",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/gate-3b-client-integration.test.ts",
+      "bytes": 9766,
+      "sha256": "0035283232eb09f9db241703deafb3d3732b12586bc9af764dd6552648f0c36b",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/gate-3b-f1-truthfulness-readability.test.ts",
+      "bytes": 4747,
+      "sha256": "e982b268ff5ca0ee43fcf66c14d9ecbae0f6d50950143f24e4424a15ed801abb",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/gate-3c-1-cloud-identity.test.ts",
+      "bytes": 23161,
+      "sha256": "42945150b3ea3aedf8b1e84912f64932b7c2c18e5e6d6a69ca31e82d608dd6fe",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/gate-3c-2a-anonymous-attempt.test.ts",
+      "bytes": 18783,
+      "sha256": "2896c3020d90fce025a2aa2cef5d530e282f90478633fe45126d102e5c92a19c",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/gate-3c-mega-boundaries.test.ts",
+      "bytes": 21673,
+      "sha256": "7116406468e523ae4ca32f0cad4622086565aebc9e0cf25e90733da7d2e808c7",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/gate-3c-mega-f1-motion-contract.test.ts",
+      "bytes": 5373,
+      "sha256": "4201a548872a62fa3d69b9f86f63ab596a70f80360a5aca5a1820a67ad646aee",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "tests/gate-3c-r1-client-contract.test.ts",
+      "bytes": 3454,
+      "sha256": "edef5097e3ad610ec90154dcc06c4eb1011ed162aab0ebe9e9c44e59364e64e9",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/gate-3c-r1-identity-runtime.test.ts",
+      "bytes": 17731,
+      "sha256": "7c3942635bb7f29e5c70afea0509c705e3901d7881b88607c1a08ff1205d8060",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/gate-3c-r1-server-api.test.ts",
+      "bytes": 13269,
+      "sha256": "05194afa3e1c626431f91cfe2325012714acf874395571e2f795a82e6c7febad",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/gate-4-studio-boundaries.test.ts",
+      "bytes": 10080,
+      "sha256": "2bb7a1d7fb9327b0f81f8511854cb3798874134db153ff4c4f2f452781b95941",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/gate-5-5-client-regressions.test.ts",
+      "bytes": 6592,
+      "sha256": "1735fe2a9cbde9df97020eef7c739e9860ed7727131452b51b365f2acaabd366",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/gate-5-content-pack-and-model.test.ts",
+      "bytes": 9325,
+      "sha256": "cb69be1f19a11438a657c5b6610633d56e02b4bc72a397d18a7900e60fd4456f",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "tests/gate-6-domain.test.ts",
+      "bytes": 15311,
+      "sha256": "e1ff6842f384bf0ec38172efa02d44b84370f5159f3a03bbb92e1791738d4378",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/gate-7-world-experience.test.ts",
+      "bytes": 19209,
+      "sha256": "0753467cf1b42e736384f6fb5d9b4c8df28c3ed9e9742a2edea28f4dface14fb",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "tests/integration/gate-3c-postgres.integration.test.ts",
+      "bytes": 46846,
+      "sha256": "52b8f0df930d73dc177e02406574b9bd5111fb3f6eb3a98a6c2f281c0f713219",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/integration/gate-4-studio-postgres.integration.test.ts",
+      "bytes": 67578,
+      "sha256": "827c4ba6d190838fd881b83009143a1a6348df7650743e1d136ec8478a7927ac",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "tests/integration/gate-5-multi-world-postgres.integration.test.ts",
+      "bytes": 30899,
+      "sha256": "18a74bb5cbab899ba6c09f3ce8d1cd1dbdb3ce1d3804646af9a11abc50348f1c",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "tests/integration/gate-5-review-database-bootstrap.integration.test.ts",
+      "bytes": 5223,
+      "sha256": "76cb7e971a3e6139d32963bf8f027ea05baa10cab077157fad7db107e4da158a",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/integration/gate-5-route-version-pin-regression.integration.test.ts",
+      "bytes": 24100,
+      "sha256": "f4d9d08e041a7cc093633d6556823add13899f1e847e363afda5e70ec7f03270",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/integration/gate-6-growth-commerce-postgres.integration.test.ts",
+      "bytes": 41171,
+      "sha256": "222c5e4b9fb37d2ce1485bfabab1acd8e97d22df750c09de83a14479ae9f1621",
+      "classification": "GATE7_MODIFIED"
+    },
+    {
+      "path": "tests/integration/gate-6-http-security.integration.test.ts",
+      "bytes": 17500,
+      "sha256": "bd960b5bf978014978dc46ed4282a06170adc1546561d0daf1c4bbef9b022c53",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/integration/gate-6-review-bootstrap.integration.test.ts",
+      "bytes": 3370,
+      "sha256": "28c342fe382c9f5d62f9361201a4a7198651a38662ee0619f97c600fbfb1840e",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/integration/gate-7-review-bootstrap.integration.test.ts",
+      "bytes": 6211,
+      "sha256": "56795d7db550f6d154c9082a4f1f3a6cd6b7a5e6d47139aae03e3016e6a747ca",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "tests/integration/gate-7-world-rebuild-postgres.integration.test.ts",
+      "bytes": 31319,
+      "sha256": "1ed29ad1ada61072f73b22369754248ee262ef477cce31558742ac59e318e2c4",
+      "classification": "GATE7_NEW"
+    },
+    {
+      "path": "tests/personality-engine-correctness.test.ts",
+      "bytes": 8095,
+      "sha256": "166e2d7b4f5a6ad8559ef23c71e93b2154d6f4f00a94a42a2db95e933bf8a3ac",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/personality-engine-determinism.test.ts",
+      "bytes": 7256,
+      "sha256": "080e5c4302896bd9f3ac40a4dc9e1b58eba7e3326aa567f7be216f95e6d057f8",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/personality-engine-performance.test.ts",
+      "bytes": 973,
+      "sha256": "57b66df14e9e2ddef50a8537be9d26317fe0ebd302b5056394762d17aabff582",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/personality-engine-scoring.test.ts",
+      "bytes": 6643,
+      "sha256": "6308542ff17afa6bb589f3c8e2134d13837366262a932e371c6cb88f4ccd8ab3",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/personality-engine-simulator.test.ts",
+      "bytes": 5760,
+      "sha256": "8dca68100de7412bfcefdd20b3da26a96e895d10428343943931d7ce86a13b14",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/personality-engine-test-helpers.ts",
+      "bytes": 2605,
+      "sha256": "5ee374d05677421fc3691bc0e0adf99b570af4112d38af661f633b94f4948e73",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/personality-engine-validation.test.ts",
+      "bytes": 8904,
+      "sha256": "b8ea52a1719e06bda338e8c970f468e4a0638d07e2170b58771d0198e63dc963",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tests/unit/gate-5-cross-bundle-error-mapping.test.ts",
+      "bytes": 16358,
+      "sha256": "9964584add766bf4461d2051a5c26aa02c5fadfd3683c315ea84e32468cdf88d",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tsconfig.base.json",
+      "bytes": 424,
+      "sha256": "65310ce3b818b9b63bcd081bfa270f64fc6084814ea907bc6c99acaf7a7a8fa3",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 160,
+      "sha256": "e8e91bc4a6c4afd2347e14b90c3e13b1cf64f9dcb20978b1e56bfa4d31f4626a",
+      "classification": "BASELINE_UNCHANGED"
+    },
+    {
+      "path": "vitest.config.ts",
+      "bytes": 2050,
+      "sha256": "63ecd22d13c9a7b0030493e5075b21b340b2cf7b17e41a55dd4d404705f3f862",
+      "classification": "BASELINE_UNCHANGED"
+    }
+  ],
+  "fileCount": 516,
+  "totalBytes": 43343019,
+  "scope": "Refreshed against the uploaded Codex handoff after Q8/browser continuation; review helper scripts from ChatGPT continuation are not yet included until applied locally.",
+  "generatedAt": "2026-08-29T05:42:23.368Z",
+  "takeoverMissingPaths": []
+}

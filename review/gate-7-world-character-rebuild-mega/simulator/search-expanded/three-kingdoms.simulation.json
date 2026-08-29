@@ -1,0 +1,5683 @@
+{
+  "testVersion": "draft-1",
+  "modelVersion": "draft-1-answer-mystery-weighted-rms-v1",
+  "sampleCount": 10000,
+  "seed": 20260828,
+  "strategy": "structured_profiles",
+  "characterHitCounts": {
+    "character.gate7.three-kingdoms.zhuge-liang": 0,
+    "character.gate7.three-kingdoms.cao-cao": 4,
+    "character.gate7.three-kingdoms.liu-bei": 554,
+    "character.gate7.three-kingdoms.guan-yu": 761,
+    "character.gate7.three-kingdoms.zhang-fei": 1154,
+    "character.gate7.three-kingdoms.zhao-yun": 200,
+    "character.gate7.three-kingdoms.sun-quan": 755,
+    "character.gate7.three-kingdoms.zhou-yu": 0,
+    "character.gate7.three-kingdoms.lu-xun": 273,
+    "character.gate7.three-kingdoms.sima-yi": 982,
+    "character.gate7.three-kingdoms.xun-yu": 11,
+    "character.gate7.three-kingdoms.guo-jia": 528,
+    "character.gate7.three-kingdoms.pang-tong": 160,
+    "character.gate7.three-kingdoms.lu-su": 12,
+    "character.gate7.three-kingdoms.jiang-wei": 70,
+    "character.gate7.three-kingdoms.deng-ai": 365,
+    "character.gate7.three-kingdoms.huang-zhong": 244,
+    "character.gate7.three-kingdoms.lu-bu": 1326,
+    "character.gate7.three-kingdoms.cai-wenji": 0,
+    "character.gate7.three-kingdoms.zhen-shi": 1029,
+    "character.gate7.three-kingdoms.diaochan": 681,
+    "character.gate7.three-kingdoms.sun-furen": 524,
+    "character.gate7.three-kingdoms.huang-yueying": 43,
+    "character.gate7.three-kingdoms.xin-xianying": 324
+  },
+  "characterHitRates": {
+    "character.gate7.three-kingdoms.zhuge-liang": 0,
+    "character.gate7.three-kingdoms.cao-cao": 0.0004,
+    "character.gate7.three-kingdoms.liu-bei": 0.0554,
+    "character.gate7.three-kingdoms.guan-yu": 0.0761,
+    "character.gate7.three-kingdoms.zhang-fei": 0.1154,
+    "character.gate7.three-kingdoms.zhao-yun": 0.02,
+    "character.gate7.three-kingdoms.sun-quan": 0.0755,
+    "character.gate7.three-kingdoms.zhou-yu": 0,
+    "character.gate7.three-kingdoms.lu-xun": 0.0273,
+    "character.gate7.three-kingdoms.sima-yi": 0.0982,
+    "character.gate7.three-kingdoms.xun-yu": 0.0011,
+    "character.gate7.three-kingdoms.guo-jia": 0.0528,
+    "character.gate7.three-kingdoms.pang-tong": 0.016,
+    "character.gate7.three-kingdoms.lu-su": 0.0012,
+    "character.gate7.three-kingdoms.jiang-wei": 0.007,
+    "character.gate7.three-kingdoms.deng-ai": 0.0365,
+    "character.gate7.three-kingdoms.huang-zhong": 0.0244,
+    "character.gate7.three-kingdoms.lu-bu": 0.1326,
+    "character.gate7.three-kingdoms.cai-wenji": 0,
+    "character.gate7.three-kingdoms.zhen-shi": 0.1029,
+    "character.gate7.three-kingdoms.diaochan": 0.0681,
+    "character.gate7.three-kingdoms.sun-furen": 0.0524,
+    "character.gate7.three-kingdoms.huang-yueying": 0.0043,
+    "character.gate7.three-kingdoms.xin-xianying": 0.0324
+  },
+  "distribution": [
+    {
+      "characterId": "character.gate7.three-kingdoms.zhuge-liang",
+      "count": 0,
+      "rate": 0
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.cao-cao",
+      "count": 4,
+      "rate": 0.0004
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.liu-bei",
+      "count": 554,
+      "rate": 0.0554
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.guan-yu",
+      "count": 761,
+      "rate": 0.0761
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.zhang-fei",
+      "count": 1154,
+      "rate": 0.1154
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.zhao-yun",
+      "count": 200,
+      "rate": 0.02
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.sun-quan",
+      "count": 755,
+      "rate": 0.0755
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.zhou-yu",
+      "count": 0,
+      "rate": 0
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.lu-xun",
+      "count": 273,
+      "rate": 0.0273
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.sima-yi",
+      "count": 982,
+      "rate": 0.0982
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.xun-yu",
+      "count": 11,
+      "rate": 0.0011
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.guo-jia",
+      "count": 528,
+      "rate": 0.0528
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.pang-tong",
+      "count": 160,
+      "rate": 0.016
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.lu-su",
+      "count": 12,
+      "rate": 0.0012
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.jiang-wei",
+      "count": 70,
+      "rate": 0.007
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.deng-ai",
+      "count": 365,
+      "rate": 0.0365
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.huang-zhong",
+      "count": 244,
+      "rate": 0.0244
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.lu-bu",
+      "count": 1326,
+      "rate": 0.1326
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.cai-wenji",
+      "count": 0,
+      "rate": 0
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.zhen-shi",
+      "count": 1029,
+      "rate": 0.1029
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.diaochan",
+      "count": 681,
+      "rate": 0.0681
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.sun-furen",
+      "count": 524,
+      "rate": 0.0524
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.huang-yueying",
+      "count": 43,
+      "rate": 0.0043
+    },
+    {
+      "characterId": "character.gate7.three-kingdoms.xin-xianying",
+      "count": 324,
+      "rate": 0.0324
+    }
+  ],
+  "optionSelectionCounts": {
+    "question.gate7.three-kingdoms.q01": {
+      "question.gate7.three-kingdoms.q01.o4": 2941,
+      "question.gate7.three-kingdoms.q01.o1": 2146,
+      "question.gate7.three-kingdoms.q01.o3": 2086,
+      "question.gate7.three-kingdoms.q01.o2": 2827
+    },
+    "question.gate7.three-kingdoms.q02": {
+      "question.gate7.three-kingdoms.q02.o2": 5111,
+      "question.gate7.three-kingdoms.q02.o1": 4889
+    },
+    "question.gate7.three-kingdoms.q03": {
+      "question.gate7.three-kingdoms.q03:typed-v1": 10000
+    },
+    "question.gate7.three-kingdoms.q04": {
+      "question.gate7.three-kingdoms.q04.o4": 2325,
+      "question.gate7.three-kingdoms.q04.o1": 1590,
+      "question.gate7.three-kingdoms.q04.o3": 2925,
+      "question.gate7.three-kingdoms.q04.o2": 3160
+    },
+    "question.gate7.three-kingdoms.q05": {
+      "question.gate7.three-kingdoms.q05:typed-v1": 10000
+    },
+    "question.gate7.three-kingdoms.q06": {
+      "question.gate7.three-kingdoms.q06.o2": 2854,
+      "question.gate7.three-kingdoms.q06.o4": 1997,
+      "question.gate7.three-kingdoms.q06.o3": 2971,
+      "question.gate7.three-kingdoms.q06.o1": 2178
+    },
+    "question.gate7.three-kingdoms.q07": {
+      "question.gate7.three-kingdoms.q07.o3": 3059,
+      "question.gate7.three-kingdoms.q07.o1": 2961,
+      "question.gate7.three-kingdoms.q07.o2": 2503,
+      "question.gate7.three-kingdoms.q07.o4": 1477
+    },
+    "question.gate7.three-kingdoms.q08": {
+      "question.gate7.three-kingdoms.q08.o1": 4942,
+      "question.gate7.three-kingdoms.q08.o2": 5058
+    },
+    "question.gate7.three-kingdoms.q09": {
+      "question.gate7.three-kingdoms.q09:typed-v1": 10000
+    },
+    "question.gate7.three-kingdoms.q10": {
+      "question.gate7.three-kingdoms.q10.o1": 2380,
+      "question.gate7.three-kingdoms.q10.o4": 2231,
+      "question.gate7.three-kingdoms.q10.o3": 2512,
+      "question.gate7.three-kingdoms.q10.o2": 2877
+    },
+    "question.gate7.three-kingdoms.q11": {
+      "question.gate7.three-kingdoms.q11.o3": 2909,
+      "question.gate7.three-kingdoms.q11.o1": 2367,
+      "question.gate7.three-kingdoms.q11.o2": 2785,
+      "question.gate7.three-kingdoms.q11.o4": 1939
+    },
+    "question.gate7.three-kingdoms.q12": {
+      "question.gate7.three-kingdoms.q12:typed-v1": 10000
+    },
+    "question.gate7.three-kingdoms.q13": {
+      "question.gate7.three-kingdoms.q13.o3": 2300,
+      "question.gate7.three-kingdoms.q13.o2": 2419,
+      "question.gate7.three-kingdoms.q13.o1": 2631,
+      "question.gate7.three-kingdoms.q13.o4": 2650
+    },
+    "question.gate7.three-kingdoms.q14": {
+      "question.gate7.three-kingdoms.q14.o2": 5090,
+      "question.gate7.three-kingdoms.q14.o1": 4910
+    },
+    "question.gate7.three-kingdoms.q15": {
+      "question.gate7.three-kingdoms.q15.o3": 2188,
+      "question.gate7.three-kingdoms.q15.o4": 2777,
+      "question.gate7.three-kingdoms.q15.o2": 2802,
+      "question.gate7.three-kingdoms.q15.o1": 2233
+    },
+    "question.gate7.three-kingdoms.q16": {
+      "question.gate7.three-kingdoms.q16:typed-v1": 10000
+    },
+    "question.gate7.three-kingdoms.q17": {
+      "question.gate7.three-kingdoms.q17.o2": 1973,
+      "question.gate7.three-kingdoms.q17.o1": 2339,
+      "question.gate7.three-kingdoms.q17.o4": 3191,
+      "question.gate7.three-kingdoms.q17.o3": 2497
+    },
+    "question.gate7.three-kingdoms.q18": {
+      "question.gate7.three-kingdoms.q18.o1": 2497,
+      "question.gate7.three-kingdoms.q18.o4": 2636,
+      "question.gate7.three-kingdoms.q18.o2": 2205,
+      "question.gate7.three-kingdoms.q18.o3": 2662
+    }
+  },
+  "unreachableCharacters": [
+    "character.gate7.three-kingdoms.zhuge-liang",
+    "character.gate7.three-kingdoms.zhou-yu",
+    "character.gate7.three-kingdoms.cai-wenji"
+  ],
+  "characterPairDistances": [
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.cao-cao",
+      "distance": 37.718478712212615,
+      "similarity": 62.281521287787385
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.deng-ai",
+      "distance": 31.788505641333487,
+      "similarity": 68.21149435866651
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.diaochan",
+      "distance": 22.72187572282791,
+      "similarity": 77.27812427717208
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.guan-yu",
+      "distance": 27.92385750897999,
+      "similarity": 72.07614249102001
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.guo-jia",
+      "distance": 33.57856459111973,
+      "similarity": 66.42143540888027
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.huang-yueying",
+      "distance": 11.775166472476958,
+      "similarity": 88.22483352752305
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.huang-zhong",
+      "distance": 27.51779589482215,
+      "similarity": 72.48220410517786
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.jiang-wei",
+      "distance": 27.199264695943526,
+      "similarity": 72.80073530405647
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.liu-bei",
+      "distance": 21.704880054536538,
+      "similarity": 78.29511994546345
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.lu-bu",
+      "distance": 48.38523441186277,
+      "similarity": 51.61476558813723
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.lu-su",
+      "distance": 15.61269879413433,
+      "similarity": 84.38730120586567
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.lu-xun",
+      "distance": 17.211201426555164,
+      "similarity": 82.78879857344484
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.pang-tong",
+      "distance": 31.941309815461118,
+      "similarity": 68.05869018453888
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.sima-yi",
+      "distance": 32.85339334902035,
+      "similarity": 67.14660665097965
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.sun-furen",
+      "distance": 30.92207214037483,
+      "similarity": 69.07792785962516
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.sun-quan",
+      "distance": 20.58384185361288,
+      "similarity": 79.41615814638712
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.xin-xianying",
+      "distance": 10.469349202661679,
+      "similarity": 89.53065079733832
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.xun-yu",
+      "distance": 9.301026336329283,
+      "similarity": 90.69897366367071
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.zhang-fei",
+      "distance": 38.40156246821215,
+      "similarity": 61.59843753178785
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.zhao-yun",
+      "distance": 17.419320516964124,
+      "similarity": 82.58067948303588
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 8.128513226459514,
+      "similarity": 91.87148677354048
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 25.155227181352476,
+      "similarity": 74.84477281864753
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cai-wenji",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 14.97415956057149,
+      "similarity": 85.0258404394285
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.deng-ai",
+      "distance": 14.752503639598386,
+      "similarity": 85.24749636040161
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.diaochan",
+      "distance": 24.69125719395798,
+      "similarity": 75.30874280604202
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.guan-yu",
+      "distance": 26.263628496804888,
+      "similarity": 73.73637150319512
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.guo-jia",
+      "distance": 14.377507686408213,
+      "similarity": 85.62249231359179
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.huang-yueying",
+      "distance": 31.129640946444358,
+      "similarity": 68.87035905355565
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.huang-zhong",
+      "distance": 22.59122919107405,
+      "similarity": 77.40877080892595
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.jiang-wei",
+      "distance": 17.35689540735376,
+      "similarity": 82.64310459264624
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.liu-bei",
+      "distance": 29.526136341768915,
+      "similarity": 70.47386365823108
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.lu-bu",
+      "distance": 22.47447036487886,
+      "similarity": 77.52552963512113
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.lu-su",
+      "distance": 29.513325187724334,
+      "similarity": 70.48667481227567
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.lu-xun",
+      "distance": 27.146605346123515,
+      "similarity": 72.85339465387648
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.pang-tong",
+      "distance": 17.22007285382118,
+      "similarity": 82.77992714617882
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.sima-yi",
+      "distance": 25.15580540262119,
+      "similarity": 74.84419459737882
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.sun-furen",
+      "distance": 16.847335910247864,
+      "similarity": 83.15266408975214
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.sun-quan",
+      "distance": 22.75258227103025,
+      "similarity": 77.24741772896975
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.xin-xianying",
+      "distance": 35.93863456707077,
+      "similarity": 64.06136543292922
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.xun-yu",
+      "distance": 33.96415222500977,
+      "similarity": 66.03584777499023
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.zhang-fei",
+      "distance": 23.75733379592308,
+      "similarity": 76.24266620407693
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.zhao-yun",
+      "distance": 30.62452968098968,
+      "similarity": 69.37547031901032
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 41.96717331872182,
+      "similarity": 58.03282668127818
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 17.898095378609927,
+      "similarity": 82.10190462139008
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.cao-cao",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 27.590644000523735,
+      "similarity": 72.40935599947626
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.diaochan",
+      "distance": 23.284641836509863,
+      "similarity": 76.71535816349014
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.guan-yu",
+      "distance": 23.053534534761788,
+      "similarity": 76.94646546523822
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.guo-jia",
+      "distance": 14.634703463157201,
+      "similarity": 85.3652965368428
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.huang-yueying",
+      "distance": 24.48762210512969,
+      "similarity": 75.51237789487031
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.huang-zhong",
+      "distance": 16.633810037500016,
+      "similarity": 83.36618996249999
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.jiang-wei",
+      "distance": 10.999669416520083,
+      "similarity": 89.00033058347992
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.liu-bei",
+      "distance": 28.593260490097055,
+      "similarity": 71.40673950990295
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.lu-bu",
+      "distance": 27.930107573922964,
+      "similarity": 72.06989242607703
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.lu-su",
+      "distance": 27.144127106312265,
+      "similarity": 72.85587289368773
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.lu-xun",
+      "distance": 21.40348314898981,
+      "similarity": 78.5965168510102
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.pang-tong",
+      "distance": 14.31337581679204,
+      "similarity": 85.68662418320795
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.sima-yi",
+      "distance": 24.10160311529656,
+      "similarity": 75.89839688470344
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.sun-furen",
+      "distance": 17.688825440219183,
+      "similarity": 82.31117455978082
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.sun-quan",
+      "distance": 23.05108950294383,
+      "similarity": 76.94891049705618
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.xin-xianying",
+      "distance": 30.04493604283726,
+      "similarity": 69.95506395716274
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.xun-yu",
+      "distance": 29.081828128106512,
+      "similarity": 70.91817187189349
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.zhang-fei",
+      "distance": 26.429941698418826,
+      "similarity": 73.57005830158117
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.zhao-yun",
+      "distance": 24.356145388419286,
+      "similarity": 75.64385461158071
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 36.129363530110915,
+      "similarity": 63.870636469889085
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 16.110753043739564,
+      "similarity": 83.88924695626044
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.deng-ai",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 22.439575429462685,
+      "similarity": 77.56042457053732
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.diaochan",
+      "characterB": "character.gate7.three-kingdoms.guan-yu",
+      "distance": 27.60217382743613,
+      "similarity": 72.39782617256387
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.diaochan",
+      "characterB": "character.gate7.three-kingdoms.guo-jia",
+      "distance": 16.477863939236784,
+      "similarity": 83.52213606076322
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.diaochan",
+      "characterB": "character.gate7.three-kingdoms.huang-yueying",
+      "distance": 19.246156641120464,
+      "similarity": 80.75384335887954
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.diaochan",
+      "characterB": "character.gate7.three-kingdoms.huang-zhong",
+      "distance": 23.269332138714642,
+      "similarity": 76.73066786128535
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.diaochan",
+      "characterB": "character.gate7.three-kingdoms.jiang-wei",
+      "distance": 20.893061049066024,
+      "similarity": 79.10693895093398
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.diaochan",
+      "characterB": "character.gate7.three-kingdoms.liu-bei",
+      "distance": 19.95950445732103,
+      "similarity": 80.04049554267897
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.diaochan",
+      "characterB": "character.gate7.three-kingdoms.lu-bu",
+      "distance": 34.93417186132174,
+      "similarity": 65.06582813867826
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.diaochan",
+      "characterB": "character.gate7.three-kingdoms.lu-su",
+      "distance": 14.02685735554216,
+      "similarity": 85.97314264445784
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.diaochan",
+      "characterB": "character.gate7.three-kingdoms.lu-xun",
+      "distance": 22.090557423313864,
+      "similarity": 77.90944257668613
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.diaochan",
+      "characterB": "character.gate7.three-kingdoms.pang-tong",
+      "distance": 16.722331285929112,
+      "similarity": 83.27766871407088
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.diaochan",
+      "characterB": "character.gate7.three-kingdoms.sima-yi",
+      "distance": 31.16046446147017,
+      "similarity": 68.83953553852983
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.diaochan",
+      "characterB": "character.gate7.three-kingdoms.sun-furen",
+      "distance": 21.91753138056797,
+      "similarity": 78.08246861943203
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.diaochan",
+      "characterB": "character.gate7.three-kingdoms.sun-quan",
+      "distance": 16.959202382616507,
+      "similarity": 83.04079761738349
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.diaochan",
+      "characterB": "character.gate7.three-kingdoms.xin-xianying",
+      "distance": 25.766645105639967,
+      "similarity": 74.23335489436003
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.diaochan",
+      "characterB": "character.gate7.three-kingdoms.xun-yu",
+      "distance": 21.792909605899553,
+      "similarity": 78.20709039410045
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.diaochan",
+      "characterB": "character.gate7.three-kingdoms.zhang-fei",
+      "distance": 28.575068599297275,
+      "similarity": 71.42493140070272
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.diaochan",
+      "characterB": "character.gate7.three-kingdoms.zhao-yun",
+      "distance": 23.54183896423943,
+      "similarity": 76.45816103576057
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.diaochan",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 26.656194913616744,
+      "similarity": 73.34380508638326
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.diaochan",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 15.103280799518059,
+      "similarity": 84.89671920048194
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.diaochan",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 22.348967842752014,
+      "similarity": 77.65103215724798
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guan-yu",
+      "characterB": "character.gate7.three-kingdoms.guo-jia",
+      "distance": 28.18387675765896,
+      "similarity": 71.81612324234104
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guan-yu",
+      "characterB": "character.gate7.three-kingdoms.huang-yueying",
+      "distance": 28.905803129223973,
+      "similarity": 71.09419687077603
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guan-yu",
+      "characterB": "character.gate7.three-kingdoms.huang-zhong",
+      "distance": 10.107243127399459,
+      "similarity": 89.89275687260054
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guan-yu",
+      "characterB": "character.gate7.three-kingdoms.jiang-wei",
+      "distance": 17.479546488812154,
+      "similarity": 82.52045351118784
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guan-yu",
+      "characterB": "character.gate7.three-kingdoms.liu-bei",
+      "distance": 18.828411799965785,
+      "similarity": 81.17158820003422
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guan-yu",
+      "characterB": "character.gate7.three-kingdoms.lu-bu",
+      "distance": 28.582512135919753,
+      "similarity": 71.41748786408024
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guan-yu",
+      "characterB": "character.gate7.three-kingdoms.lu-su",
+      "distance": 25.507360791454975,
+      "similarity": 74.49263920854503
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guan-yu",
+      "characterB": "character.gate7.three-kingdoms.lu-xun",
+      "distance": 24.451287380124885,
+      "similarity": 75.54871261987512
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guan-yu",
+      "characterB": "character.gate7.three-kingdoms.pang-tong",
+      "distance": 27.119868597160877,
+      "similarity": 72.88013140283913
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guan-yu",
+      "characterB": "character.gate7.three-kingdoms.sima-yi",
+      "distance": 33.30110563275094,
+      "similarity": 66.69889436724907
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guan-yu",
+      "characterB": "character.gate7.three-kingdoms.sun-furen",
+      "distance": 12.449315424771537,
+      "similarity": 87.55068457522846
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guan-yu",
+      "characterB": "character.gate7.three-kingdoms.sun-quan",
+      "distance": 19.179629345171968,
+      "similarity": 80.82037065482803
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guan-yu",
+      "characterB": "character.gate7.three-kingdoms.xin-xianying",
+      "distance": 27.771469990883546,
+      "similarity": 72.22853000911645
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guan-yu",
+      "characterB": "character.gate7.three-kingdoms.xun-yu",
+      "distance": 25.395418341253457,
+      "similarity": 74.60458165874654
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guan-yu",
+      "characterB": "character.gate7.three-kingdoms.zhang-fei",
+      "distance": 16.796319943260297,
+      "similarity": 83.2036800567397
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guan-yu",
+      "characterB": "character.gate7.three-kingdoms.zhao-yun",
+      "distance": 13.821853579156318,
+      "similarity": 86.17814642084369
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guan-yu",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 28.559793734931244,
+      "similarity": 71.44020626506875
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guan-yu",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 21.774463775883728,
+      "similarity": 78.22553622411627
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guan-yu",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 23.073715861047685,
+      "similarity": 76.92628413895231
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guo-jia",
+      "characterB": "character.gate7.three-kingdoms.huang-yueying",
+      "distance": 26.92332547337818,
+      "similarity": 73.07667452662182
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guo-jia",
+      "characterB": "character.gate7.three-kingdoms.huang-zhong",
+      "distance": 22.50268670827795,
+      "similarity": 77.49731329172205
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guo-jia",
+      "characterB": "character.gate7.three-kingdoms.jiang-wei",
+      "distance": 16.687828988925922,
+      "similarity": 83.31217101107407
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guo-jia",
+      "characterB": "character.gate7.three-kingdoms.liu-bei",
+      "distance": 26.952955648348066,
+      "similarity": 73.04704435165193
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guo-jia",
+      "characterB": "character.gate7.three-kingdoms.lu-bu",
+      "distance": 26.48148581384909,
+      "similarity": 73.51851418615091
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guo-jia",
+      "characterB": "character.gate7.three-kingdoms.lu-su",
+      "distance": 25.6741114744016,
+      "similarity": 74.3258885255984
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guo-jia",
+      "characterB": "character.gate7.three-kingdoms.lu-xun",
+      "distance": 26.90724809414742,
+      "similarity": 73.09275190585258
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guo-jia",
+      "characterB": "character.gate7.three-kingdoms.pang-tong",
+      "distance": 4.951400169281779,
+      "similarity": 95.04859983071822
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guo-jia",
+      "characterB": "character.gate7.three-kingdoms.sima-yi",
+      "distance": 29.829698441166126,
+      "similarity": 70.17030155883387
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guo-jia",
+      "characterB": "character.gate7.three-kingdoms.sun-furen",
+      "distance": 18.740330840195963,
+      "similarity": 81.25966915980403
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guo-jia",
+      "characterB": "character.gate7.three-kingdoms.sun-quan",
+      "distance": 23.786627259105824,
+      "similarity": 76.21337274089417
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guo-jia",
+      "characterB": "character.gate7.three-kingdoms.xin-xianying",
+      "distance": 34.16994958359545,
+      "similarity": 65.83005041640456
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guo-jia",
+      "characterB": "character.gate7.three-kingdoms.xun-yu",
+      "distance": 31.72529819331168,
+      "similarity": 68.27470180668831
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guo-jia",
+      "characterB": "character.gate7.three-kingdoms.zhang-fei",
+      "distance": 25.692800548013444,
+      "similarity": 74.30719945198655
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guo-jia",
+      "characterB": "character.gate7.three-kingdoms.zhao-yun",
+      "distance": 29.450111899771976,
+      "similarity": 70.54988810022803
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guo-jia",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 38.13373595888315,
+      "similarity": 61.86626404111685
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guo-jia",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 15.659327745932949,
+      "similarity": 84.34067225406704
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.guo-jia",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 27.260227438522953,
+      "similarity": 72.73977256147705
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-yueying",
+      "characterB": "character.gate7.three-kingdoms.huang-zhong",
+      "distance": 25.774123739624095,
+      "similarity": 74.22587626037591
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-yueying",
+      "characterB": "character.gate7.three-kingdoms.jiang-wei",
+      "distance": 23.01517286092333,
+      "similarity": 76.98482713907667
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-yueying",
+      "characterB": "character.gate7.three-kingdoms.liu-bei",
+      "distance": 25.180439739101963,
+      "similarity": 74.81956026089804
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-yueying",
+      "characterB": "character.gate7.three-kingdoms.lu-bu",
+      "distance": 44.92551411149146,
+      "similarity": 55.07448588850854
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-yueying",
+      "characterB": "character.gate7.three-kingdoms.lu-su",
+      "distance": 15.664319617873899,
+      "similarity": 84.3356803821261
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-yueying",
+      "characterB": "character.gate7.three-kingdoms.lu-xun",
+      "distance": 11.396331148065311,
+      "similarity": 88.60366885193469
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-yueying",
+      "characterB": "character.gate7.three-kingdoms.pang-tong",
+      "distance": 25.81204792692393,
+      "similarity": 74.18795207307608
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-yueying",
+      "characterB": "character.gate7.three-kingdoms.sima-yi",
+      "distance": 24.935990783677237,
+      "similarity": 75.06400921632276
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-yueying",
+      "characterB": "character.gate7.three-kingdoms.sun-furen",
+      "distance": 28.668512977893293,
+      "similarity": 71.3314870221067
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-yueying",
+      "characterB": "character.gate7.three-kingdoms.sun-quan",
+      "distance": 18.54468804120076,
+      "similarity": 81.45531195879924
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-yueying",
+      "characterB": "character.gate7.three-kingdoms.xin-xianying",
+      "distance": 11.23177311348156,
+      "similarity": 88.76822688651843
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-yueying",
+      "characterB": "character.gate7.three-kingdoms.xun-yu",
+      "distance": 11.840147419229663,
+      "similarity": 88.15985258077033
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-yueying",
+      "characterB": "character.gate7.three-kingdoms.zhang-fei",
+      "distance": 37.98703127982687,
+      "similarity": 62.01296872017313
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-yueying",
+      "characterB": "character.gate7.three-kingdoms.zhao-yun",
+      "distance": 19.897190299592097,
+      "similarity": 80.1028097004079
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-yueying",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 18.49874688630655,
+      "similarity": 81.50125311369345
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-yueying",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 20.088531327827102,
+      "similarity": 79.9114686721729
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-yueying",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 10.986603412586373,
+      "similarity": 89.01339658741362
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-zhong",
+      "characterB": "character.gate7.three-kingdoms.jiang-wei",
+      "distance": 14.252400116854322,
+      "similarity": 85.74759988314568
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-zhong",
+      "characterB": "character.gate7.three-kingdoms.liu-bei",
+      "distance": 20.28496980525236,
+      "similarity": 79.71503019474764
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-zhong",
+      "characterB": "character.gate7.three-kingdoms.lu-bu",
+      "distance": 26.867418592380282,
+      "similarity": 73.13258140761971
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-zhong",
+      "characterB": "character.gate7.three-kingdoms.lu-su",
+      "distance": 23.427179242766876,
+      "similarity": 76.57282075723313
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-zhong",
+      "characterB": "character.gate7.three-kingdoms.lu-xun",
+      "distance": 22.614556856551086,
+      "similarity": 77.38544314344891
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-zhong",
+      "characterB": "character.gate7.three-kingdoms.pang-tong",
+      "distance": 21.802251760269666,
+      "similarity": 78.19774823973033
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-zhong",
+      "characterB": "character.gate7.three-kingdoms.sima-yi",
+      "distance": 31.023392933251337,
+      "similarity": 68.97660706674867
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-zhong",
+      "characterB": "character.gate7.three-kingdoms.sun-furen",
+      "distance": 11.239540592358422,
+      "similarity": 88.76045940764158
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-zhong",
+      "characterB": "character.gate7.three-kingdoms.sun-quan",
+      "distance": 19.135307679783985,
+      "similarity": 80.86469232021602
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-zhong",
+      "characterB": "character.gate7.three-kingdoms.xin-xianying",
+      "distance": 27.492941242832096,
+      "similarity": 72.5070587571679
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-zhong",
+      "characterB": "character.gate7.three-kingdoms.xun-yu",
+      "distance": 25.23676971116837,
+      "similarity": 74.76323028883164
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-zhong",
+      "characterB": "character.gate7.three-kingdoms.zhang-fei",
+      "distance": 18.362907276255676,
+      "similarity": 81.63709272374433
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-zhong",
+      "characterB": "character.gate7.three-kingdoms.zhao-yun",
+      "distance": 13.562783302445368,
+      "similarity": 86.43721669755463
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-zhong",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 29.22701116806475,
+      "similarity": 70.77298883193525
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-zhong",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 18.05587287988441,
+      "similarity": 81.94412712011558
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.huang-zhong",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 22.616647127121368,
+      "similarity": 77.38335287287863
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.jiang-wei",
+      "characterB": "character.gate7.three-kingdoms.liu-bei",
+      "distance": 20.37931214826358,
+      "similarity": 79.62068785173642
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.jiang-wei",
+      "characterB": "character.gate7.three-kingdoms.lu-bu",
+      "distance": 29.318439745165648,
+      "similarity": 70.68156025483435
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.jiang-wei",
+      "characterB": "character.gate7.three-kingdoms.lu-su",
+      "distance": 21.897612987388705,
+      "similarity": 78.1023870126113
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.jiang-wei",
+      "characterB": "character.gate7.three-kingdoms.lu-xun",
+      "distance": 19.337857359922975,
+      "similarity": 80.66214264007702
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.jiang-wei",
+      "characterB": "character.gate7.three-kingdoms.pang-tong",
+      "distance": 14.995635728740908,
+      "similarity": 85.00436427125909
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.jiang-wei",
+      "characterB": "character.gate7.three-kingdoms.sima-yi",
+      "distance": 28.00733670113795,
+      "similarity": 71.99266329886206
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.jiang-wei",
+      "characterB": "character.gate7.three-kingdoms.sun-furen",
+      "distance": 14.336602868817346,
+      "similarity": 85.66339713118265
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.jiang-wei",
+      "characterB": "character.gate7.three-kingdoms.sun-quan",
+      "distance": 19.767098467356856,
+      "similarity": 80.23290153264314
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.jiang-wei",
+      "characterB": "character.gate7.three-kingdoms.xin-xianying",
+      "distance": 26.641662519786216,
+      "similarity": 73.35833748021378
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.jiang-wei",
+      "characterB": "character.gate7.three-kingdoms.xun-yu",
+      "distance": 23.99916665219857,
+      "similarity": 76.00083334780143
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.jiang-wei",
+      "characterB": "character.gate7.three-kingdoms.zhang-fei",
+      "distance": 22.134465104324192,
+      "similarity": 77.86553489567581
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.jiang-wei",
+      "characterB": "character.gate7.three-kingdoms.zhao-yun",
+      "distance": 19.291166136578962,
+      "similarity": 80.70883386342103
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.jiang-wei",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 31.250832716178067,
+      "similarity": 68.74916728382193
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.jiang-wei",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 11.401594784781805,
+      "similarity": 88.5984052152182
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.jiang-wei",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 18.225556482338447,
+      "similarity": 81.77444351766155
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.liu-bei",
+      "characterB": "character.gate7.three-kingdoms.lu-bu",
+      "distance": 35.96462908823814,
+      "similarity": 64.03537091176186
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.liu-bei",
+      "characterB": "character.gate7.three-kingdoms.lu-su",
+      "distance": 14.756693396557372,
+      "similarity": 85.24330660344263
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.liu-bei",
+      "characterB": "character.gate7.three-kingdoms.lu-xun",
+      "distance": 25.158190424880427,
+      "similarity": 74.84180957511957
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.liu-bei",
+      "characterB": "character.gate7.three-kingdoms.pang-tong",
+      "distance": 25.548029634040628,
+      "similarity": 74.45197036595937
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.liu-bei",
+      "characterB": "character.gate7.three-kingdoms.sima-yi",
+      "distance": 38.11327614075991,
+      "similarity": 61.88672385924009
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.liu-bei",
+      "characterB": "character.gate7.three-kingdoms.sun-furen",
+      "distance": 19.268910428223727,
+      "similarity": 80.73108957177627
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.liu-bei",
+      "characterB": "character.gate7.three-kingdoms.sun-quan",
+      "distance": 18.83989963300808,
+      "similarity": 81.16010036699191
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.liu-bei",
+      "characterB": "character.gate7.three-kingdoms.xin-xianying",
+      "distance": 26.54759020051623,
+      "similarity": 73.45240979948377
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.liu-bei",
+      "characterB": "character.gate7.three-kingdoms.xun-yu",
+      "distance": 21.451764072406302,
+      "similarity": 78.5482359275937
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.liu-bei",
+      "characterB": "character.gate7.three-kingdoms.zhang-fei",
+      "distance": 23.03751880579314,
+      "similarity": 76.96248119420686
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.liu-bei",
+      "characterB": "character.gate7.three-kingdoms.zhao-yun",
+      "distance": 15.845963064911688,
+      "similarity": 84.15403693508831
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.liu-bei",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 23.556894377809495,
+      "similarity": 76.4431056221905
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.liu-bei",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 18.293863849538578,
+      "similarity": 81.70613615046142
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.liu-bei",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 21.918609776750312,
+      "similarity": 78.08139022324968
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-bu",
+      "characterB": "character.gate7.three-kingdoms.lu-su",
+      "distance": 41.19099636835921,
+      "similarity": 58.80900363164079
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-bu",
+      "characterB": "character.gate7.three-kingdoms.lu-xun",
+      "distance": 41.606599126930455,
+      "similarity": 58.393400873069545
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-bu",
+      "characterB": "character.gate7.three-kingdoms.pang-tong",
+      "distance": 28.185166956461977,
+      "similarity": 71.81483304353802
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-bu",
+      "characterB": "character.gate7.three-kingdoms.sima-yi",
+      "distance": 39.86071203122648,
+      "similarity": 60.13928796877352
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-bu",
+      "characterB": "character.gate7.three-kingdoms.sun-furen",
+      "distance": 19.49368196015407,
+      "similarity": 80.50631803984592
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-bu",
+      "characterB": "character.gate7.three-kingdoms.sun-quan",
+      "distance": 33.276964459462995,
+      "similarity": 66.72303554053701
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-bu",
+      "characterB": "character.gate7.three-kingdoms.xin-xianying",
+      "distance": 48.46933426029662,
+      "similarity": 51.53066573970338
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-bu",
+      "characterB": "character.gate7.three-kingdoms.xun-yu",
+      "distance": 46.39463135085587,
+      "similarity": 53.60536864914413
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-bu",
+      "characterB": "character.gate7.three-kingdoms.zhang-fei",
+      "distance": 16.61981292969875,
+      "similarity": 83.38018707030125
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-bu",
+      "characterB": "character.gate7.three-kingdoms.zhao-yun",
+      "distance": 37.400486141711625,
+      "similarity": 62.599513858288375
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-bu",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 50.07503460716818,
+      "similarity": 49.92496539283182
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-bu",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 32.888406357366605,
+      "similarity": 67.1115936426334
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-bu",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 41.98142446368393,
+      "similarity": 58.01857553631607
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-su",
+      "characterB": "character.gate7.three-kingdoms.lu-xun",
+      "distance": 16.703293088490064,
+      "similarity": 83.29670691150994
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-su",
+      "characterB": "character.gate7.three-kingdoms.pang-tong",
+      "distance": 25.129265807022694,
+      "similarity": 74.87073419297731
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-su",
+      "characterB": "character.gate7.three-kingdoms.sima-yi",
+      "distance": 30.88836203314946,
+      "similarity": 69.11163796685054
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-su",
+      "characterB": "character.gate7.three-kingdoms.sun-furen",
+      "distance": 24.70634809848749,
+      "similarity": 75.2936519015125
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-su",
+      "characterB": "character.gate7.three-kingdoms.sun-quan",
+      "distance": 14.538850773640322,
+      "similarity": 85.46114922635968
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-su",
+      "characterB": "character.gate7.three-kingdoms.xin-xianying",
+      "distance": 18.534783025926735,
+      "similarity": 81.46521697407326
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-su",
+      "characterB": "character.gate7.three-kingdoms.xun-yu",
+      "distance": 13.57979782953005,
+      "similarity": 86.42020217046995
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-su",
+      "characterB": "character.gate7.three-kingdoms.zhang-fei",
+      "distance": 31.841539478543375,
+      "similarity": 68.15846052145662
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-su",
+      "characterB": "character.gate7.three-kingdoms.zhao-yun",
+      "distance": 17.577154594426357,
+      "similarity": 82.42284540557364
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-su",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 19.508972294818605,
+      "similarity": 80.4910277051814
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-su",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 15.126256521811216,
+      "similarity": 84.87374347818879
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-su",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 15.76244097386396,
+      "similarity": 84.23755902613604
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-xun",
+      "characterB": "character.gate7.three-kingdoms.pang-tong",
+      "distance": 26.386084486817182,
+      "similarity": 73.61391551318282
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-xun",
+      "characterB": "character.gate7.three-kingdoms.sima-yi",
+      "distance": 18.347553713580652,
+      "similarity": 81.65244628641935
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-xun",
+      "characterB": "character.gate7.three-kingdoms.sun-furen",
+      "distance": 25.65533791701765,
+      "similarity": 74.34466208298235
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-xun",
+      "characterB": "character.gate7.three-kingdoms.sun-quan",
+      "distance": 14.537475084008976,
+      "similarity": 85.46252491599103
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-xun",
+      "characterB": "character.gate7.three-kingdoms.xin-xianying",
+      "distance": 11.050627296057161,
+      "similarity": 88.94937270394284
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-xun",
+      "characterB": "character.gate7.three-kingdoms.xun-yu",
+      "distance": 11.983321743156193,
+      "similarity": 88.0166782568438
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-xun",
+      "characterB": "character.gate7.three-kingdoms.zhang-fei",
+      "distance": 34.974328247496565,
+      "similarity": 65.02567175250343
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-xun",
+      "characterB": "character.gate7.three-kingdoms.zhao-yun",
+      "distance": 18.54468804120076,
+      "similarity": 81.45531195879924
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-xun",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 21.614305027416027,
+      "similarity": 78.38569497258398
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-xun",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 17.57539602553938,
+      "similarity": 82.42460397446062
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.lu-xun",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 6.61403466466986,
+      "similarity": 93.38596533533014
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.pang-tong",
+      "characterB": "character.gate7.three-kingdoms.sima-yi",
+      "distance": 31.264153158645968,
+      "similarity": 68.73584684135403
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.pang-tong",
+      "characterB": "character.gate7.three-kingdoms.sun-furen",
+      "distance": 18.945855867325037,
+      "similarity": 81.05414413267496
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.pang-tong",
+      "characterB": "character.gate7.three-kingdoms.sun-quan",
+      "distance": 24.343003474958017,
+      "similarity": 75.65699652504199
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.pang-tong",
+      "characterB": "character.gate7.three-kingdoms.xin-xianying",
+      "distance": 33.18773048199371,
+      "similarity": 66.81226951800629
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.pang-tong",
+      "characterB": "character.gate7.three-kingdoms.xun-yu",
+      "distance": 30.704930015760127,
+      "similarity": 69.29506998423987
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.pang-tong",
+      "characterB": "character.gate7.three-kingdoms.zhang-fei",
+      "distance": 25.86095688309098,
+      "similarity": 74.13904311690902
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.pang-tong",
+      "characterB": "character.gate7.three-kingdoms.zhao-yun",
+      "distance": 28.069653623538972,
+      "similarity": 71.93034637646103
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.pang-tong",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 36.56476197354248,
+      "similarity": 63.43523802645752
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.pang-tong",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 15.099909692686001,
+      "similarity": 84.900090307314
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.pang-tong",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 26.148248681143237,
+      "similarity": 73.85175131885677
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sima-yi",
+      "characterB": "character.gate7.three-kingdoms.sun-furen",
+      "distance": 30.943349997873675,
+      "similarity": 69.05665000212633
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sima-yi",
+      "characterB": "character.gate7.three-kingdoms.sun-quan",
+      "distance": 22.38830863724108,
+      "similarity": 77.61169136275892
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sima-yi",
+      "characterB": "character.gate7.three-kingdoms.xin-xianying",
+      "distance": 26.19687698250239,
+      "similarity": 73.80312301749761
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sima-yi",
+      "characterB": "character.gate7.three-kingdoms.xun-yu",
+      "distance": 28.694883927912368,
+      "similarity": 71.30511607208763
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sima-yi",
+      "characterB": "character.gate7.three-kingdoms.zhang-fei",
+      "distance": 39.970943992309756,
+      "similarity": 60.029056007690244
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sima-yi",
+      "characterB": "character.gate7.three-kingdoms.zhao-yun",
+      "distance": 32.387876519687815,
+      "similarity": 67.61212348031219
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sima-yi",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 36.269095284102036,
+      "similarity": 63.730904715897964
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sima-yi",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 27.226591279983484,
+      "similarity": 72.77340872001652
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sima-yi",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 22.321127374591256,
+      "similarity": 77.67887262540874
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sun-furen",
+      "characterB": "character.gate7.three-kingdoms.sun-quan",
+      "distance": 17.813171837409833,
+      "similarity": 82.18682816259016
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sun-furen",
+      "characterB": "character.gate7.three-kingdoms.xin-xianying",
+      "distance": 31.270898466610944,
+      "similarity": 68.72910153338906
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sun-furen",
+      "characterB": "character.gate7.three-kingdoms.xun-yu",
+      "distance": 28.417536199261953,
+      "similarity": 71.58246380073805
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sun-furen",
+      "characterB": "character.gate7.three-kingdoms.zhang-fei",
+      "distance": 10.585238435069504,
+      "similarity": 89.4147615649305
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sun-furen",
+      "characterB": "character.gate7.three-kingdoms.zhao-yun",
+      "distance": 19.405903506641756,
+      "similarity": 80.59409649335825
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sun-furen",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 33.33466664000106,
+      "similarity": 66.66533335999894
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sun-furen",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 17.555936576865076,
+      "similarity": 82.44406342313492
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sun-furen",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 24.675788649089725,
+      "similarity": 75.32421135091028
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sun-quan",
+      "characterB": "character.gate7.three-kingdoms.xin-xianying",
+      "distance": 19.076687343456673,
+      "similarity": 80.92331265654333
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sun-quan",
+      "characterB": "character.gate7.three-kingdoms.xun-yu",
+      "distance": 16.2970159008552,
+      "similarity": 83.7029840991448
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sun-quan",
+      "characterB": "character.gate7.three-kingdoms.zhang-fei",
+      "distance": 25.711758894609783,
+      "similarity": 74.28824110539021
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sun-quan",
+      "characterB": "character.gate7.three-kingdoms.zhao-yun",
+      "distance": 17.446437510798066,
+      "similarity": 82.55356248920194
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sun-quan",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 23.143662002999676,
+      "similarity": 76.85633799700032
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sun-quan",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 15.547697871096835,
+      "similarity": 84.45230212890317
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.sun-quan",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 14.870348776248413,
+      "similarity": 85.12965122375158
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.xin-xianying",
+      "characterB": "character.gate7.three-kingdoms.xun-yu",
+      "distance": 7.102368362992471,
+      "similarity": 92.89763163700754
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.xin-xianying",
+      "characterB": "character.gate7.three-kingdoms.zhang-fei",
+      "distance": 39.75547989671589,
+      "similarity": 60.24452010328411
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.xin-xianying",
+      "characterB": "character.gate7.three-kingdoms.zhao-yun",
+      "distance": 19.10640064100367,
+      "similarity": 80.89359935899633
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.xin-xianying",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 14.186293000319324,
+      "similarity": 85.81370699968068
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.xin-xianying",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 25.02900136024026,
+      "similarity": 74.97099863975974
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.xin-xianying",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 10.77606775979236,
+      "similarity": 89.22393224020765
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.xun-yu",
+      "characterB": "character.gate7.three-kingdoms.zhang-fei",
+      "distance": 36.27536103447928,
+      "similarity": 63.72463896552072
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.xun-yu",
+      "characterB": "character.gate7.three-kingdoms.zhao-yun",
+      "distance": 16.68815584342816,
+      "similarity": 83.31184415657184
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.xun-yu",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 13.472126106082209,
+      "similarity": 86.52787389391779
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.xun-yu",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 21.049033663848277,
+      "similarity": 78.95096633615172
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.xun-yu",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 10.200534745341006,
+      "similarity": 89.799465254659
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.zhang-fei",
+      "characterB": "character.gate7.three-kingdoms.zhao-yun",
+      "distance": 26.14539764818692,
+      "similarity": 73.85460235181309
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.zhang-fei",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 39.54537095079983,
+      "similarity": 60.45462904920017
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.zhang-fei",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 25.812118366098016,
+      "similarity": 74.18788163390198
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.zhang-fei",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 33.74336298377127,
+      "similarity": 66.25663701622872
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.zhao-yun",
+      "characterB": "character.gate7.three-kingdoms.zhen-shi",
+      "distance": 18.932607753915896,
+      "similarity": 81.0673922460841
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.zhao-yun",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 20.546532554180523,
+      "similarity": 79.45346744581948
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.zhao-yun",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 16.810602714845285,
+      "similarity": 83.18939728515471
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.zhen-shi",
+      "characterB": "character.gate7.three-kingdoms.zhou-yu",
+      "distance": 29.850171310609376,
+      "similarity": 70.14982868939063
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.zhen-shi",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 20.32535362546,
+      "similarity": 79.67464637454
+    },
+    {
+      "characterA": "character.gate7.three-kingdoms.zhou-yu",
+      "characterB": "character.gate7.three-kingdoms.zhuge-liang",
+      "distance": 16.822495761222935,
+      "similarity": 83.17750423877706
+    }
+  ],
+  "dimensionCoverage": [
+    {
+      "dimensionId": "allianceVsAutocracy",
+      "questionCount": 14,
+      "optionCount": 26,
+      "absoluteSignal": 720
+    },
+    {
+      "dimensionId": "benevolenceVsUtility",
+      "questionCount": 14,
+      "optionCount": 24,
+      "absoluteSignal": 660
+    },
+    {
+      "dimensionId": "decisionWarmth",
+      "questionCount": 17,
+      "optionCount": 27,
+      "absoluteSignal": 725
+    },
+    {
+      "dimensionId": "dominance",
+      "questionCount": 12,
+      "optionCount": 19,
+      "absoluteSignal": 475
+    },
+    {
+      "dimensionId": "exploration",
+      "questionCount": 14,
+      "optionCount": 15,
+      "absoluteSignal": 430
+    },
+    {
+      "dimensionId": "patienceVsDirectness",
+      "questionCount": 16,
+      "optionCount": 24,
+      "absoluteSignal": 600
+    },
+    {
+      "dimensionId": "principle",
+      "questionCount": 16,
+      "optionCount": 27,
+      "absoluteSignal": 745
+    },
+    {
+      "dimensionId": "risk",
+      "questionCount": 14,
+      "optionCount": 24,
+      "absoluteSignal": 600
+    },
+    {
+      "dimensionId": "socialEnergy",
+      "questionCount": 10,
+      "optionCount": 15,
+      "absoluteSignal": 400
+    },
+    {
+      "dimensionId": "stabilityVsExpansion",
+      "questionCount": 13,
+      "optionCount": 22,
+      "absoluteSignal": 675
+    },
+    {
+      "dimensionId": "strategyVsForce",
+      "questionCount": 14,
+      "optionCount": 19,
+      "absoluteSignal": 480
+    },
+    {
+      "dimensionId": "stress",
+      "questionCount": 6,
+      "optionCount": 7,
+      "absoluteSignal": 195
+    },
+    {
+      "dimensionId": "structure",
+      "questionCount": 18,
+      "optionCount": 24,
+      "absoluteSignal": 715
+    }
+  ],
+  "questionContribution": [],
+  "diagnostics": [
+    {
+      "code": "UNREACHABLE_CHARACTER",
+      "characterIds": ["character.gate7.three-kingdoms.zhuge-liang"],
+      "value": 0,
+      "threshold": 0
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.three-kingdoms.cao-cao"],
+      "value": 0.0004,
+      "threshold": 0.01
+    },
+    {
+      "code": "UNREACHABLE_CHARACTER",
+      "characterIds": ["character.gate7.three-kingdoms.zhou-yu"],
+      "value": 0,
+      "threshold": 0
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.three-kingdoms.xun-yu"],
+      "value": 0.0011,
+      "threshold": 0.01
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.three-kingdoms.lu-su"],
+      "value": 0.0012,
+      "threshold": 0.01
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.three-kingdoms.jiang-wei"],
+      "value": 0.007,
+      "threshold": 0.01
+    },
+    {
+      "code": "UNREACHABLE_CHARACTER",
+      "characterIds": ["character.gate7.three-kingdoms.cai-wenji"],
+      "value": 0,
+      "threshold": 0
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.three-kingdoms.huang-yueying"],
+      "value": 0.0043,
+      "threshold": 0.01
+    },
+    {
+      "code": "CHARACTER_OVERLAP",
+      "characterIds": [
+        "character.gate7.three-kingdoms.guo-jia",
+        "character.gate7.three-kingdoms.pang-tong"
+      ],
+      "value": 4.951400169281779,
+      "threshold": 8
+    },
+    {
+      "code": "CHARACTER_OVERLAP",
+      "characterIds": [
+        "character.gate7.three-kingdoms.lu-xun",
+        "character.gate7.three-kingdoms.zhuge-liang"
+      ],
+      "value": 6.61403466466986,
+      "threshold": 8
+    },
+    {
+      "code": "CHARACTER_OVERLAP",
+      "characterIds": [
+        "character.gate7.three-kingdoms.xin-xianying",
+        "character.gate7.three-kingdoms.xun-yu"
+      ],
+      "value": 7.102368362992471,
+      "threshold": 8
+    }
+  ],
+  "deferredDiagnostics": [],
+  "preferenceDistributions": {
+    "unrestricted": {
+      "character.gate7.three-kingdoms.zhuge-liang": 0,
+      "character.gate7.three-kingdoms.cao-cao": 4,
+      "character.gate7.three-kingdoms.liu-bei": 554,
+      "character.gate7.three-kingdoms.guan-yu": 761,
+      "character.gate7.three-kingdoms.zhang-fei": 1154,
+      "character.gate7.three-kingdoms.zhao-yun": 200,
+      "character.gate7.three-kingdoms.sun-quan": 755,
+      "character.gate7.three-kingdoms.zhou-yu": 0,
+      "character.gate7.three-kingdoms.lu-xun": 273,
+      "character.gate7.three-kingdoms.sima-yi": 982,
+      "character.gate7.three-kingdoms.xun-yu": 11,
+      "character.gate7.three-kingdoms.guo-jia": 528,
+      "character.gate7.three-kingdoms.pang-tong": 160,
+      "character.gate7.three-kingdoms.lu-su": 12,
+      "character.gate7.three-kingdoms.jiang-wei": 70,
+      "character.gate7.three-kingdoms.deng-ai": 365,
+      "character.gate7.three-kingdoms.huang-zhong": 244,
+      "character.gate7.three-kingdoms.lu-bu": 1326,
+      "character.gate7.three-kingdoms.cai-wenji": 0,
+      "character.gate7.three-kingdoms.zhen-shi": 1029,
+      "character.gate7.three-kingdoms.diaochan": 681,
+      "character.gate7.three-kingdoms.sun-furen": 524,
+      "character.gate7.three-kingdoms.huang-yueying": 43,
+      "character.gate7.three-kingdoms.xin-xianying": 324
+    },
+    "preferMale": {
+      "character.gate7.three-kingdoms.zhuge-liang": 0,
+      "character.gate7.three-kingdoms.cao-cao": 5,
+      "character.gate7.three-kingdoms.liu-bei": 825,
+      "character.gate7.three-kingdoms.guan-yu": 853,
+      "character.gate7.three-kingdoms.zhang-fei": 1384,
+      "character.gate7.three-kingdoms.zhao-yun": 602,
+      "character.gate7.three-kingdoms.sun-quan": 1215,
+      "character.gate7.three-kingdoms.zhou-yu": 0,
+      "character.gate7.three-kingdoms.lu-xun": 557,
+      "character.gate7.three-kingdoms.sima-yi": 997,
+      "character.gate7.three-kingdoms.xun-yu": 241,
+      "character.gate7.three-kingdoms.guo-jia": 682,
+      "character.gate7.three-kingdoms.pang-tong": 237,
+      "character.gate7.three-kingdoms.lu-su": 112,
+      "character.gate7.three-kingdoms.jiang-wei": 105,
+      "character.gate7.three-kingdoms.deng-ai": 398,
+      "character.gate7.three-kingdoms.huang-zhong": 383,
+      "character.gate7.three-kingdoms.lu-bu": 1404,
+      "character.gate7.three-kingdoms.cai-wenji": 0,
+      "character.gate7.three-kingdoms.zhen-shi": 0,
+      "character.gate7.three-kingdoms.diaochan": 0,
+      "character.gate7.three-kingdoms.sun-furen": 0,
+      "character.gate7.three-kingdoms.huang-yueying": 0,
+      "character.gate7.three-kingdoms.xin-xianying": 0
+    },
+    "preferFemale": {
+      "character.gate7.three-kingdoms.zhuge-liang": 0,
+      "character.gate7.three-kingdoms.cao-cao": 0,
+      "character.gate7.three-kingdoms.liu-bei": 0,
+      "character.gate7.three-kingdoms.guan-yu": 0,
+      "character.gate7.three-kingdoms.zhang-fei": 0,
+      "character.gate7.three-kingdoms.zhao-yun": 0,
+      "character.gate7.three-kingdoms.sun-quan": 0,
+      "character.gate7.three-kingdoms.zhou-yu": 0,
+      "character.gate7.three-kingdoms.lu-xun": 0,
+      "character.gate7.three-kingdoms.sima-yi": 0,
+      "character.gate7.three-kingdoms.xun-yu": 0,
+      "character.gate7.three-kingdoms.guo-jia": 0,
+      "character.gate7.three-kingdoms.pang-tong": 0,
+      "character.gate7.three-kingdoms.lu-su": 0,
+      "character.gate7.three-kingdoms.jiang-wei": 0,
+      "character.gate7.three-kingdoms.deng-ai": 0,
+      "character.gate7.three-kingdoms.huang-zhong": 0,
+      "character.gate7.three-kingdoms.lu-bu": 0,
+      "character.gate7.three-kingdoms.cai-wenji": 0,
+      "character.gate7.three-kingdoms.zhen-shi": 1640,
+      "character.gate7.three-kingdoms.diaochan": 1766,
+      "character.gate7.three-kingdoms.sun-furen": 4881,
+      "character.gate7.three-kingdoms.huang-yueying": 446,
+      "character.gate7.three-kingdoms.xin-xianying": 1267
+    }
+  },
+  "branchVariantVisits": {
+    "question.gate7.three-kingdoms.q01:base": 10000,
+    "question.gate7.three-kingdoms.q02:base": 10000,
+    "question.gate7.three-kingdoms.q03:base": 10000,
+    "question.gate7.three-kingdoms.q04:base": 10000,
+    "question.gate7.three-kingdoms.q05:base": 10000,
+    "question.gate7.three-kingdoms.q06:base": 10000,
+    "question.gate7.three-kingdoms.q07:base": 10000,
+    "question.gate7.three-kingdoms.q08:base": 10000,
+    "question.gate7.three-kingdoms.q09:base": 10000,
+    "question.gate7.three-kingdoms.q10:base": 10000,
+    "question.gate7.three-kingdoms.q11:base": 10000,
+    "question.gate7.three-kingdoms.q12:base": 10000,
+    "question.gate7.three-kingdoms.q13:base": 10000,
+    "question.gate7.three-kingdoms.q14:base": 10000,
+    "question.gate7.three-kingdoms.q15:base": 10000,
+    "question.gate7.three-kingdoms.q16:base": 10000,
+    "question.gate7.three-kingdoms.q17:base": 10000,
+    "question.gate7.three-kingdoms.q18:base": 10000
+  },
+  "unvisitedBranchVariants": [],
+  "goldenAnswers": {
+    "character.gate7.three-kingdoms.huang-zhong": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o2",
+            "question.gate7.three-kingdoms.q03.o3",
+            "question.gate7.three-kingdoms.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 1,
+            "question.gate7.three-kingdoms.q05.o2": 1,
+            "question.gate7.three-kingdoms.q05.o3": 8
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o1",
+            "question.gate7.three-kingdoms.q09.o2",
+            "question.gate7.three-kingdoms.q09.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 10,
+            "question.gate7.three-kingdoms.q12.o2": 1,
+            "question.gate7.three-kingdoms.q12.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o2",
+            "question.gate7.three-kingdoms.q16.o1",
+            "question.gate7.three-kingdoms.q16.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o1"
+        }
+      }
+    ],
+    "character.gate7.three-kingdoms.sima-yi": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o2",
+            "question.gate7.three-kingdoms.q03.o3",
+            "question.gate7.three-kingdoms.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 6,
+            "question.gate7.three-kingdoms.q05.o2": 3,
+            "question.gate7.three-kingdoms.q05.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o1",
+            "question.gate7.three-kingdoms.q09.o3",
+            "question.gate7.three-kingdoms.q09.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 9,
+            "question.gate7.three-kingdoms.q12.o2": 0,
+            "question.gate7.three-kingdoms.q12.o3": 3
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o2",
+            "question.gate7.three-kingdoms.q16.o3",
+            "question.gate7.three-kingdoms.q16.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o1"
+        }
+      }
+    ],
+    "character.gate7.three-kingdoms.lu-bu": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o1",
+            "question.gate7.three-kingdoms.q03.o2",
+            "question.gate7.three-kingdoms.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 0,
+            "question.gate7.three-kingdoms.q05.o2": 0,
+            "question.gate7.three-kingdoms.q05.o3": 10
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o2",
+            "question.gate7.three-kingdoms.q09.o1",
+            "question.gate7.three-kingdoms.q09.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 3,
+            "question.gate7.three-kingdoms.q12.o2": 6,
+            "question.gate7.three-kingdoms.q12.o3": 3
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o2",
+            "question.gate7.three-kingdoms.q16.o3",
+            "question.gate7.three-kingdoms.q16.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o4"
+        }
+      }
+    ],
+    "character.gate7.three-kingdoms.guan-yu": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o2",
+            "question.gate7.three-kingdoms.q03.o3",
+            "question.gate7.three-kingdoms.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 1,
+            "question.gate7.three-kingdoms.q05.o2": 7,
+            "question.gate7.three-kingdoms.q05.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o2",
+            "question.gate7.three-kingdoms.q09.o3",
+            "question.gate7.three-kingdoms.q09.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 9,
+            "question.gate7.three-kingdoms.q12.o2": 1,
+            "question.gate7.three-kingdoms.q12.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o3",
+            "question.gate7.three-kingdoms.q16.o1",
+            "question.gate7.three-kingdoms.q16.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o1"
+        }
+      }
+    ],
+    "character.gate7.three-kingdoms.sun-furen": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o2",
+            "question.gate7.three-kingdoms.q03.o1",
+            "question.gate7.three-kingdoms.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 1,
+            "question.gate7.three-kingdoms.q05.o2": 5,
+            "question.gate7.three-kingdoms.q05.o3": 4
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o1",
+            "question.gate7.three-kingdoms.q09.o2",
+            "question.gate7.three-kingdoms.q09.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 3,
+            "question.gate7.three-kingdoms.q12.o2": 3,
+            "question.gate7.three-kingdoms.q12.o3": 6
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o2",
+            "question.gate7.three-kingdoms.q16.o1",
+            "question.gate7.three-kingdoms.q16.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o2"
+        }
+      }
+    ],
+    "character.gate7.three-kingdoms.guo-jia": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o2",
+            "question.gate7.three-kingdoms.q03.o3",
+            "question.gate7.three-kingdoms.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 1,
+            "question.gate7.three-kingdoms.q05.o2": 4,
+            "question.gate7.three-kingdoms.q05.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o1",
+            "question.gate7.three-kingdoms.q09.o3",
+            "question.gate7.three-kingdoms.q09.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 0,
+            "question.gate7.three-kingdoms.q12.o2": 0,
+            "question.gate7.three-kingdoms.q12.o3": 12
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o2",
+            "question.gate7.three-kingdoms.q16.o3",
+            "question.gate7.three-kingdoms.q16.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o2"
+        }
+      }
+    ],
+    "character.gate7.three-kingdoms.diaochan": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o1",
+            "question.gate7.three-kingdoms.q03.o3",
+            "question.gate7.three-kingdoms.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 0,
+            "question.gate7.three-kingdoms.q05.o2": 1,
+            "question.gate7.three-kingdoms.q05.o3": 9
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o1",
+            "question.gate7.three-kingdoms.q09.o3",
+            "question.gate7.three-kingdoms.q09.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 7,
+            "question.gate7.three-kingdoms.q12.o2": 0,
+            "question.gate7.three-kingdoms.q12.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o3",
+            "question.gate7.three-kingdoms.q16.o2",
+            "question.gate7.three-kingdoms.q16.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o2"
+        }
+      }
+    ],
+    "character.gate7.three-kingdoms.huang-yueying": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o3",
+            "question.gate7.three-kingdoms.q03.o2",
+            "question.gate7.three-kingdoms.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 4,
+            "question.gate7.three-kingdoms.q05.o2": 4,
+            "question.gate7.three-kingdoms.q05.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o1",
+            "question.gate7.three-kingdoms.q09.o3",
+            "question.gate7.three-kingdoms.q09.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 3,
+            "question.gate7.three-kingdoms.q12.o2": 4,
+            "question.gate7.three-kingdoms.q12.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o3",
+            "question.gate7.three-kingdoms.q16.o1",
+            "question.gate7.three-kingdoms.q16.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o1"
+        }
+      }
+    ],
+    "character.gate7.three-kingdoms.sun-quan": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o3",
+            "question.gate7.three-kingdoms.q03.o2",
+            "question.gate7.three-kingdoms.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 9,
+            "question.gate7.three-kingdoms.q05.o2": 1,
+            "question.gate7.three-kingdoms.q05.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o3",
+            "question.gate7.three-kingdoms.q09.o2",
+            "question.gate7.three-kingdoms.q09.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 8,
+            "question.gate7.three-kingdoms.q12.o2": 0,
+            "question.gate7.three-kingdoms.q12.o3": 4
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o3",
+            "question.gate7.three-kingdoms.q16.o1",
+            "question.gate7.three-kingdoms.q16.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o1"
+        }
+      }
+    ],
+    "character.gate7.three-kingdoms.xin-xianying": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o1",
+            "question.gate7.three-kingdoms.q03.o2",
+            "question.gate7.three-kingdoms.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 5,
+            "question.gate7.three-kingdoms.q05.o2": 0,
+            "question.gate7.three-kingdoms.q05.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o1",
+            "question.gate7.three-kingdoms.q09.o3",
+            "question.gate7.three-kingdoms.q09.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 0,
+            "question.gate7.three-kingdoms.q12.o2": 11,
+            "question.gate7.three-kingdoms.q12.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o2",
+            "question.gate7.three-kingdoms.q16.o1",
+            "question.gate7.three-kingdoms.q16.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o3"
+        }
+      }
+    ],
+    "character.gate7.three-kingdoms.deng-ai": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o2",
+            "question.gate7.three-kingdoms.q03.o3",
+            "question.gate7.three-kingdoms.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 7,
+            "question.gate7.three-kingdoms.q05.o2": 3,
+            "question.gate7.three-kingdoms.q05.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o2",
+            "question.gate7.three-kingdoms.q09.o1",
+            "question.gate7.three-kingdoms.q09.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 0,
+            "question.gate7.three-kingdoms.q12.o2": 8,
+            "question.gate7.three-kingdoms.q12.o3": 4
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o3",
+            "question.gate7.three-kingdoms.q16.o2",
+            "question.gate7.three-kingdoms.q16.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o2"
+        }
+      }
+    ],
+    "character.gate7.three-kingdoms.liu-bei": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o3",
+            "question.gate7.three-kingdoms.q03.o2",
+            "question.gate7.three-kingdoms.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 7,
+            "question.gate7.three-kingdoms.q05.o2": 2,
+            "question.gate7.three-kingdoms.q05.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o3",
+            "question.gate7.three-kingdoms.q09.o1",
+            "question.gate7.three-kingdoms.q09.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 0,
+            "question.gate7.three-kingdoms.q12.o2": 11,
+            "question.gate7.three-kingdoms.q12.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o3",
+            "question.gate7.three-kingdoms.q16.o1",
+            "question.gate7.three-kingdoms.q16.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o1"
+        }
+      }
+    ],
+    "character.gate7.three-kingdoms.zhen-shi": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o1",
+            "question.gate7.three-kingdoms.q03.o2",
+            "question.gate7.three-kingdoms.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 6,
+            "question.gate7.three-kingdoms.q05.o2": 4,
+            "question.gate7.three-kingdoms.q05.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o3",
+            "question.gate7.three-kingdoms.q09.o1",
+            "question.gate7.three-kingdoms.q09.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 1,
+            "question.gate7.three-kingdoms.q12.o2": 11,
+            "question.gate7.three-kingdoms.q12.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o1",
+            "question.gate7.three-kingdoms.q16.o2",
+            "question.gate7.three-kingdoms.q16.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o3"
+        }
+      }
+    ],
+    "character.gate7.three-kingdoms.lu-xun": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o3",
+            "question.gate7.three-kingdoms.q03.o2",
+            "question.gate7.three-kingdoms.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 0,
+            "question.gate7.three-kingdoms.q05.o2": 4,
+            "question.gate7.three-kingdoms.q05.o3": 6
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o2",
+            "question.gate7.three-kingdoms.q09.o1",
+            "question.gate7.three-kingdoms.q09.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 0,
+            "question.gate7.three-kingdoms.q12.o2": 4,
+            "question.gate7.three-kingdoms.q12.o3": 8
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o3",
+            "question.gate7.three-kingdoms.q16.o1",
+            "question.gate7.three-kingdoms.q16.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o1"
+        }
+      }
+    ],
+    "character.gate7.three-kingdoms.zhang-fei": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o1",
+            "question.gate7.three-kingdoms.q03.o3",
+            "question.gate7.three-kingdoms.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 0,
+            "question.gate7.three-kingdoms.q05.o2": 10,
+            "question.gate7.three-kingdoms.q05.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o3",
+            "question.gate7.three-kingdoms.q09.o1",
+            "question.gate7.three-kingdoms.q09.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 0,
+            "question.gate7.three-kingdoms.q12.o2": 0,
+            "question.gate7.three-kingdoms.q12.o3": 12
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o1",
+            "question.gate7.three-kingdoms.q16.o2",
+            "question.gate7.three-kingdoms.q16.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o4"
+        }
+      }
+    ],
+    "character.gate7.three-kingdoms.jiang-wei": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o3",
+            "question.gate7.three-kingdoms.q03.o1",
+            "question.gate7.three-kingdoms.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 2,
+            "question.gate7.three-kingdoms.q05.o2": 6,
+            "question.gate7.three-kingdoms.q05.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o2",
+            "question.gate7.three-kingdoms.q09.o1",
+            "question.gate7.three-kingdoms.q09.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 0,
+            "question.gate7.three-kingdoms.q12.o2": 12,
+            "question.gate7.three-kingdoms.q12.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o3",
+            "question.gate7.three-kingdoms.q16.o1",
+            "question.gate7.three-kingdoms.q16.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o2"
+        }
+      }
+    ],
+    "character.gate7.three-kingdoms.zhao-yun": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o1",
+            "question.gate7.three-kingdoms.q03.o3",
+            "question.gate7.three-kingdoms.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 9,
+            "question.gate7.three-kingdoms.q05.o2": 0,
+            "question.gate7.three-kingdoms.q05.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o3",
+            "question.gate7.three-kingdoms.q09.o2",
+            "question.gate7.three-kingdoms.q09.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 1,
+            "question.gate7.three-kingdoms.q12.o2": 11,
+            "question.gate7.three-kingdoms.q12.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o1",
+            "question.gate7.three-kingdoms.q16.o3",
+            "question.gate7.three-kingdoms.q16.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o3"
+        }
+      }
+    ],
+    "character.gate7.three-kingdoms.pang-tong": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o3",
+            "question.gate7.three-kingdoms.q03.o1",
+            "question.gate7.three-kingdoms.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 1,
+            "question.gate7.three-kingdoms.q05.o2": 0,
+            "question.gate7.three-kingdoms.q05.o3": 9
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o3",
+            "question.gate7.three-kingdoms.q09.o1",
+            "question.gate7.three-kingdoms.q09.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 0,
+            "question.gate7.three-kingdoms.q12.o2": 1,
+            "question.gate7.three-kingdoms.q12.o3": 11
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o3",
+            "question.gate7.three-kingdoms.q16.o1",
+            "question.gate7.three-kingdoms.q16.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o2"
+        }
+      }
+    ],
+    "character.gate7.three-kingdoms.cao-cao": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o2",
+            "question.gate7.three-kingdoms.q03.o1",
+            "question.gate7.three-kingdoms.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 0,
+            "question.gate7.three-kingdoms.q05.o2": 2,
+            "question.gate7.three-kingdoms.q05.o3": 8
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o1",
+            "question.gate7.three-kingdoms.q09.o2",
+            "question.gate7.three-kingdoms.q09.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 6,
+            "question.gate7.three-kingdoms.q12.o2": 1,
+            "question.gate7.three-kingdoms.q12.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o2",
+            "question.gate7.three-kingdoms.q16.o1",
+            "question.gate7.three-kingdoms.q16.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o1"
+        }
+      }
+    ],
+    "character.gate7.three-kingdoms.lu-su": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o3",
+            "question.gate7.three-kingdoms.q03.o2",
+            "question.gate7.three-kingdoms.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 1,
+            "question.gate7.three-kingdoms.q05.o2": 3,
+            "question.gate7.three-kingdoms.q05.o3": 6
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o1",
+            "question.gate7.three-kingdoms.q09.o3",
+            "question.gate7.three-kingdoms.q09.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 1,
+            "question.gate7.three-kingdoms.q12.o2": 7,
+            "question.gate7.three-kingdoms.q12.o3": 4
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o2",
+            "question.gate7.three-kingdoms.q16.o3",
+            "question.gate7.three-kingdoms.q16.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o1"
+        }
+      }
+    ],
+    "character.gate7.three-kingdoms.xun-yu": [
+      {
+        "questionId": "question.gate7.three-kingdoms.q01",
+        "optionId": "question.gate7.three-kingdoms.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q02",
+        "optionId": "question.gate7.three-kingdoms.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q03",
+        "optionId": "question.gate7.three-kingdoms.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q03.o2",
+            "question.gate7.three-kingdoms.q03.o1",
+            "question.gate7.three-kingdoms.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q04",
+        "optionId": "question.gate7.three-kingdoms.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q05",
+        "optionId": "question.gate7.three-kingdoms.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q05.o1": 7,
+            "question.gate7.three-kingdoms.q05.o2": 2,
+            "question.gate7.three-kingdoms.q05.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q06",
+        "optionId": "question.gate7.three-kingdoms.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q07",
+        "optionId": "question.gate7.three-kingdoms.q07.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q08",
+        "optionId": "question.gate7.three-kingdoms.q08.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q09",
+        "optionId": "question.gate7.three-kingdoms.q09:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q09.o1",
+            "question.gate7.three-kingdoms.q09.o3",
+            "question.gate7.three-kingdoms.q09.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q10",
+        "optionId": "question.gate7.three-kingdoms.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q11",
+        "optionId": "question.gate7.three-kingdoms.q11.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q11.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q12",
+        "optionId": "question.gate7.three-kingdoms.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.three-kingdoms.q12.o1": 3,
+            "question.gate7.three-kingdoms.q12.o2": 1,
+            "question.gate7.three-kingdoms.q12.o3": 8
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q13",
+        "optionId": "question.gate7.three-kingdoms.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q14",
+        "optionId": "question.gate7.three-kingdoms.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.three-kingdoms.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q15",
+        "optionId": "question.gate7.three-kingdoms.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q15.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q16",
+        "optionId": "question.gate7.three-kingdoms.q16:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.three-kingdoms.q16.o2",
+            "question.gate7.three-kingdoms.q16.o1",
+            "question.gate7.three-kingdoms.q16.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q17",
+        "optionId": "question.gate7.three-kingdoms.q17.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q17.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.three-kingdoms.q18",
+        "optionId": "question.gate7.three-kingdoms.q18.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.three-kingdoms.q18.o1"
+        }
+      }
+    ]
+  },
+  "samplingPolicy": "seeded typed responses; structured_profiles uses independent latent dimension preferences; zero hits means unobserved, not a mathematical impossibility",
+  "rawRankingPreserved": true
+}

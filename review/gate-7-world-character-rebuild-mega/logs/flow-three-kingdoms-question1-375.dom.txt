@@ -1,0 +1,39 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - button "退出":
+    - generic: ‹
+    - text: 退出
+  - generic: 三国秘境
+  - generic: 01 / 18
+  - progressbar "探索进度：1/18"
+- main:
+  - region "当前旅程":
+    - text: 入局
+    - paragraph: 情报并不完整，先决定如何判断与聚人。
+  - paragraph: 证据链取舍 / 01
+  - heading "粮册少了三百石，第一封军令写给谁？" [level=1]
+  - paragraph: 秋雨封路。县仓说粮已出库，前营说从未收到；你只有一夜能查清下一批粮的去向。
+  - radiogroup "答案选项":
+    - radio "A 派亲信沿运粮路线逐站核验，暂缓追责。 选择":
+      - generic: A
+      - strong: 派亲信沿运粮路线逐站核验，暂缓追责。
+      - generic: 选择
+    - radio "B 请两方主事同席对账，先把争执变成共同责任。 选择":
+      - generic: B
+      - strong: 请两方主事同席对账，先把争执变成共同责任。
+      - generic: 选择
+    - radio "C 设临时转运点绕开争议节点，保住下一批供给。 选择":
+      - generic: C
+      - strong: 设临时转运点绕开争议节点，保住下一批供给。
+      - generic: 选择
+    - radio "D 以军法封存账册，另派人接管粮道。 选择":
+      - generic: D
+      - strong: 以军法封存账册，另派人接管粮道。
+      - generic: 选择
+  - button "上一题" [disabled]
+  - button "确认这一选择" [disabled]:
+    - generic: 确认这一选择
+    - generic: 继续
+- paragraph
+- alert

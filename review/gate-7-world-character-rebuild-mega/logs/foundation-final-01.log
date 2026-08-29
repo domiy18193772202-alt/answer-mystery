@@ -1,0 +1,3 @@
+$ node scripts/check-foundation.mjs
+Gate 0 foundation structure is present.
+EXIT_CODE=0

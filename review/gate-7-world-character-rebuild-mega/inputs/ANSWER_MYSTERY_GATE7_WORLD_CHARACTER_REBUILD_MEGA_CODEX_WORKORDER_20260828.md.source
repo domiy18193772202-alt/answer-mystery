@@ -1,0 +1,1583 @@
+# 答案秘境 Gate 7 MEGA｜世界体验 + 角色系统 + 结果揭晓全量重构工单
+
+> 执行对象：Codex
+> 项目：答案秘境 / Answer Mystery
+> Gate：Gate 7 — World Experience & Character System Rebuild MEGA
+> 工作方式：一个大 Gate，一次性尽可能完成；内部自行检查，最终只停在人工总审门槛。
+> 目标：彻底解决“六个世界同一套 12 题模板换皮、角色结果薄、人物剪影模板化、性别偏好缺失、结果链路不完整”的问题。
+
+---
+
+## 0. 开工前必须读取的输入
+
+把以下文件视为 Gate 7 的正式产品规格输入，优先级从高到低：
+
+1. `ANSWER_MYSTERY_GATE7_WORLD_CHARACTER_REBUILD_SPEC_F1_20260828-1645.md`
+2. `README_GATE7_WORLD_CHARACTER_REBUILD_F1_20260828-1645.md`
+3. `architecture_GATE7_WORLD_CHARACTER_REBUILD_F1_20260828-1645.md`
+4. `答案秘境_国内版完整产品方案_V3_F1_王者荣耀口径修正_20260828-1645.pptx`
+5. 当前仓库中已 PASS_LOCKED 的 Gate 0–6 实现与 review 证据
+
+如这些文档和当前仓库存在冲突：
+
+- 不得覆盖 Gate 0–6 已锁定的数据不可变、版本绑定、身份认领、Engine、支付/增长安全语义。
+- Gate 7 新产品方向优先用于“新增版本/新增内容/新增字段/新增 UI 能力”。
+- 历史已发布版本、Attempt、Answer、ResultSnapshot 必须保持可回放与不被反向篡改。
+
+---
+
+# 1. 基线与 Git 门禁
+
+项目根目录：
+
+```text
+D:\Projects2\answer-mystery
+```
+
+Gate 6 已正式 PASS_LOCKED_COMMITTED。
+
+要求的 Gate 7 baseline：
+
+```text
+BASELINE_HEAD=d3a8b660c7e989b79c301930af4303af4d1448a6
+BASELINE_COMMIT_COUNT=14
+BASELINE_COMMIT_MESSAGE=feat(gate6): complete growth profile sharing and commerce foundation
+```
+
+开工前必须验证：
+
+```powershell
+cd D:\Projects2\answer-mystery
+
+git status --short
+git branch --show-current
+git rev-parse HEAD
+git rev-list --count HEAD
+git log -1 --pretty=%s
+```
+
+硬门禁：
+
+```text
+HEAD 必须精确等于 d3a8b660c7e989b79c301930af4303af4d1448a6
+worktree 必须 clean
+staged = 0
+untracked = 0
+```
+
+如不满足，立即 STOP，不得自动 reset、stash、clean、覆盖或删除任何用户工作。
+
+若满足，创建并切换新分支：
+
+```text
+codex/v1-gate7-world-character-rebuild
+```
+
+本 Gate 实施期间：
+
+```text
+NO PUSH
+NO PRODUCTION DEPLOY
+NO REAL PAYMENT
+NO REAL USER DATA MUTATION
+NO FINAL COMMIT BEFORE HUMAN PASS_LOCKED
+```
+
+可以在本地开发数据库执行 Gate 7 migration/seed/验证，但不得碰正式生产数据库。
+
+---
+
+# 2. 必须保护的 Gate 0–6 冻结语义
+
+以下不是 Gate 7 的重写对象。
+
+## 2.1 Personality Engine
+
+保持：
+
+```text
+GLOBAL_DIMENSIONS=8
+socialEnergy
+exploration
+decisionWarmth
+structure
+risk
+dominance
+principle
+stress
+
+ALGORITHM=WEIGHTED_RMS_DISTANCE_V1
+SORT=distance ASC + characterId ASC
+AI_DECIDES_FINAL_CHARACTER=NO
+DETERMINISTIC=YES
+```
+
+允许 Gate 7 增加：
+
+- 新的题型 → Engine 输入适配层
+- 新的 local dimensions
+- 性别偏好后的 deterministic selection/rerank 层
+- 更完整的 match evidence / difference evidence
+- 新 Simulator diagnostics
+
+但不得偷换既有核心距离算法。
+
+## 2.2 发布/版本/历史不可变
+
+必须继续保持：
+
+```text
+Authoring Truth
+Published Truth
+Runtime Truth
+Historical Attempt Truth
+```
+
+Draft 可以改。
+Published TestVersion / ModelVersion / ResultTemplateVersion 不可变。
+旧 Attempt / Answer / ResultSnapshot 不得被新内容重算覆盖。
+新 Attempt 只绑定当时 current publication。
+
+## 2.3 Guest / Claim
+
+不得破坏：
+
+- Anonymous Guest identity
+- lazy guest session
+- persistent Attempt
+- Guest → User claim 原子、幂等、跨用户保护
+- immutable completed answers
+- claim audit
+
+## 2.4 Gate 6
+
+不得破坏：
+
+- Stage Profile
+- Sharing / Referral
+- Reward Ledger / Energy
+- Product / Order / MockPayment / Entitlement
+- AccessResolver
+- Analytics
+- Growth/Commerce Studio
+
+Gate 7 需要让这些能力继续消费新的世界、人物、结果，不得重新造第二套。
+
+---
+
+# 3. Gate 7 产品目标：从“模板测试”升级为“独立秘境体验”
+
+当前已知问题：
+
+```text
+6 世界 × 每世界 12 题
+72 题 / 288 选项 / 72 角色
+题目句式和节奏高度相似
+角色池数量几乎完全一致
+结果人物介绍不足
+剪影像统一模板换装
+结果页没有把人物本身讲完整
+性别处理规则没有真正落地
+```
+
+Gate 7 结束后必须明确不再成立：
+
+```text
+ALL_WORLDS_FIXED_12_QUESTIONS=NO
+ALL_WORLDS_SAME_QUESTION_FLOW=NO
+ALL_WORLDS_SAME_REVEAL=NO
+SINGLE_SILHOUETTE_TEMPLATE_USED=NO
+CHARACTER_RESULT_IS_ONLY_A_LABEL=NO
+GENDER_INFERENCE_FROM_ANSWERS=NO
+```
+
+---
+
+# 4. 六个当前主线世界
+
+Gate 7 当前客户端主线世界锁为：
+
+1. 三国秘境
+2. 山海经秘境
+3. 西游秘境
+4. 王者荣耀秘境
+5. 末日秘境
+6. 希腊神话秘境
+
+## 4.1 江湖如何处理
+
+不要硬删除已有 `江湖秘境`。
+
+如果江湖已经存在于 published data / historical attempts：
+
+- 保留旧 world/test/version/result 的历史真实性。
+- 从当前首页/秘境主列表下架或标记 retired/hidden。
+- 不得把旧 `jianghu` ID 原地改名成王者荣耀。
+- 新建独立 `honor-of-kings` / `hok-heroes` world。
+- 旧用户若已有江湖历史，仍可在历史/图鉴中看到原记录。
+
+这样既完成“江湖换成王者荣耀”的产品方向，又不破坏 immutable history。
+
+---
+
+# 5. 六世界内容必须真正独立
+
+不要只修改标题、背景与角色名。
+
+每个世界必须定义：
+
+```text
+world thesis
+three-act structure
+question count
+question type mix
+local dimensions
+scenario grammar
+character pool
+reveal language
+result art direction
+share-card language
+```
+
+## 5.1 三国秘境
+
+核心命题：
+
+```text
+权力 / 联盟 / 用人 / 风险 / 长期局势 / 仁义与利益
+```
+
+目标题量：
+
+```text
+18 题
+```
+
+三幕：
+
+1. 入局：判断乱世局势
+2. 掌局：用人、联盟、资源、战争、内部冲突
+3. 定局：忠诚/利益、仁义/胜利、退让/夺权
+
+题型目标：
+
+```text
+情境单选 10
+二选一 3
+排序 3
+资源分配 2
+```
+
+local dimensions 至少：
+
+```text
+strategyVsForce
+benevolenceVsUtility
+stabilityVsExpansion
+patienceVsDirectness
+allianceVsAutocracy
+```
+
+角色池不能只 12 人。
+目标不少于 24，并扩充女性候选，避免“女性偏好只有 2–3 个可选”。
+
+每个角色必须有完整资料，不只是 vector。
+
+## 5.2 山海经秘境
+
+核心命题：
+
+```text
+未知 / 禁忌 / 边界 / 敬畏 / 探索 / 牺牲 / 改变规则
+```
+
+目标题量：
+
+```text
+15 题
+```
+
+题型目标：
+
+```text
+情境单选 7
+图片/意象选择 3
+二选一 3
+滑杆 2
+```
+
+首批角色/存在建议至少覆盖：
+
+```text
+精卫、刑天、夸父、应龙、西王母、共工、祝融、烛龙、九尾狐、白泽、毕方、饕餮、穷奇、凤凰、鲲鹏、女娲、伏羲、陆吾、英招、相柳、麒麟、玄武、朱雀、青龙
+```
+
+注意：山海经混合神祇、异兽、后世神话形象时，必须记录内容来源/文化来源，不得把后世混成“山海经原文事实”。
+
+## 5.3 西游秘境
+
+核心命题：
+
+```text
+欲望 / 纪律 / 团队 / 误解 / 规则 / 信念 / 成长
+```
+
+目标题量：
+
+```text
+16 题
+```
+
+必须有明显旅程感，不能像独立问卷。
+
+三幕：
+
+1. 启程
+2. 试炼
+3. 成道
+
+角色池不少于 24。
+
+## 5.4 王者荣耀秘境
+
+产品名：
+
+```text
+王者荣耀秘境
+```
+
+内部建议 ID：
+
+```text
+honor-of-kings
+```
+
+目标题量：
+
+```text
+16 题
+```
+
+核心命题：
+
+```text
+团队对抗 / 资源判断 / 节奏 / 团战 / 逆风 / 协同 / 风险
+```
+
+三幕：
+
+1. 对线与资源
+2. 团战与协同
+3. 逆风与决胜
+
+题型目标：
+
+```text
+情境单选 7
+二选一 3
+排序 3
+地图/资源决策 3
+```
+
+local dimensions：
+
+```text
+engageVsCounterEngage
+roamVsFarm
+burstVsSustain
+protectVsExecute
+controlVsSingleTarget
+riskDiveVsStableMacro
+```
+
+英雄池：
+
+- 不能凭记忆随意编当前英雄资料。
+- 使用当前可访问的官方英雄资料/官方公开背景作为内容源。
+- 第一批至少 24 名英雄，覆盖多个位置/战术人格/性别。
+- 角色资料字段至少：heroName、heroRole、faction/camp、backgroundSummary、representativeStory、traits、strengths、blindSpots、vector、art/source metadata。
+
+王者素材：
+
+用户已确认按官方二创素材方向推进。
+
+要求：
+
+```text
+assetMode=official-fan-creation-guideline
+```
+
+Studio 每个真实素材记录：
+
+```text
+sourceUrl/sourceReference
+sourceOwner
+assetName
+usageScope
+retrievedAt
+versionOrDate
+notes
+```
+
+不得伪造 URL 或素材来源。
+不得把答案秘境写成王者荣耀官方产品、官方合作产品。
+如果 Codex 当前环境无法取得真实官方素材，不得用假素材冒充；先完成 source registry、页面能力和可替换 asset slot，并在最终风险里明确“待人工导入官方二创素材”。但只要环境能访问正式来源，就尽量完成真实接入。
+
+## 5.5 末日秘境
+
+核心命题：
+
+```text
+生存 / 资源 / 信任 / 秩序 / 牺牲 / 人性代价
+```
+
+目标题量：
+
+```text
+20 题
+```
+
+这是 Gate 7 的 branching showcase。
+
+要求：
+
+- 至少 4 个关键决策影响后续场景文案或资源状态。
+- 分支不能改变评分确定性。
+- 允许“不同路径看到不同题目变体”，但最终模型覆盖要可解释。
+- 恢复/刷新后分支状态必须可还原。
+- 历史答案必须保存实际呈现版本/branch state。
+
+角色使用原创人物，至少 16–20 个，必须写完整原创履历。
+
+## 5.6 希腊神话秘境
+
+核心命题：
+
+```text
+命运 / 荣耀 / 欲望 / 智慧 / 代价 / 反抗 / 责任
+```
+
+目标题量：
+
+```text
+15 题
+```
+
+角色池至少 24，必须区分神祇、英雄、凡人/半神等背景，并记录 myth source lens。
+
+---
+
+# 6. 题目系统：支持多题型，而不是所有题都是 4 选 1
+
+在不破坏既有单选题兼容性的前提下，扩展 question schema。
+
+最低支持：
+
+```text
+singleChoice
+binaryChoice
+imageChoice
+slider
+ranking
+allocation
+```
+
+另有：
+
+```text
+branching/conditional presentation
+```
+
+branching 是流程能力，不应被写成“随机跳题”。
+
+## 6.1 Scoring adapter
+
+不得为每种题型复制一套人物算法。
+
+建立统一 response → weighted dimension contribution adapter：
+
+- singleChoice / binaryChoice / imageChoice：现有 option weights
+- slider：两个 anchor vector 之间 deterministic interpolation，配置化
+- ranking：按题目配置的 rank multipliers 聚合，不硬编码人物
+- allocation：按用户分配比例聚合 option vectors
+- branch：只控制呈现路径；评分仍由实际回答信号进入同一 Engine
+
+所有计算必须：
+
+```text
+deterministic
+versioned
+schema-validated
+unit-tested
+replayable
+```
+
+旧 published v1/v2 单选模型必须继续 PASS。
+
+---
+
+# 7. 题库“去模板化”质量门禁
+
+Studio 增加 Question Quality / Template Detector。
+
+至少检查：
+
+1. 每世界题量不能被全局硬编码为 12。
+2. 标准化题干后重复/近重复检查。
+3. “你会怎样 / 你会如何 / 你会选择”类固定句式占比报警。
+4. 同一世界题型多样性。
+5. 跨世界场景词汇高度重复报警。
+6. global 8 dimension coverage。
+7. local dimension coverage。
+8. question contribution 太低。
+9. 选项向量近乎相同。
+10. 明显“正确答案/坏答案”式失衡提示。
+
+实现可以先使用 deterministic 文本 normalization + token/Jaccard/编辑距离等，不要求用 AI。
+
+输出：
+
+```text
+QUESTION_TEMPLATE_DUPLICATE_COUNT
+REPEATED_STEM_WARNING_COUNT
+QUESTION_TYPE_DIVERSITY
+GLOBAL_DIMENSION_COVERAGE
+LOCAL_DIMENSION_COVERAGE
+LOW_CONTRIBUTION_QUESTION_COUNT
+```
+
+最终六世界必须生成 QA report。
+
+---
+
+# 8. 角色系统：从 CharacterVector 升级为完整 Character Profile
+
+保留 CharacterVector，但角色领域实体必须扩展为完整 profile。
+
+建议 schema：
+
+```text
+CharacterProfile {
+  characterId
+  worldId
+  displayName
+  aliases[]
+  resultTitle
+  identityLine
+  genderPresentation
+  genderPreferenceEligibility
+  sourceLens
+  sourceNotes[]
+  biographySummary
+  representativeEvents[]
+  traits[]
+  strengths[]
+  blindSpots[]
+  values[]
+  relationships[]
+  keywords[]
+  freeResultSummary
+  premiumHooks[]
+  visualDirection
+  assetRefs[]
+  vectorVersion
+}
+```
+
+`sourceLens` 至少支持：
+
+```text
+historical
+romance-literature
+mythological
+religious-literary
+official-game-lore
+original-fiction
+mixed-with-notes
+```
+
+目的：
+
+- 三国“演义形象”和史实不能悄悄混成一个事实层。
+- 山海经/西游/希腊神话要保留来源差异。
+- 王者荣耀只能用官方公开英雄设定/允许的二创素材范围，不能由模型乱编英雄履历。
+- 末日原创角色明确标记 original-fiction。
+
+---
+
+# 9. “为什么你像他 / 你和他哪里不同”必须由真实计算证据生成
+
+不能再只放通用文案。
+
+结果系统必须生成：
+
+```text
+matchEvidence
+contrastEvidence
+```
+
+## 9.1 matchEvidence
+
+从用户向量与最终角色向量中找出：
+
+- 最接近的 2–4 个 global/local dimensions
+- 贡献最大的实际题目选择（不暴露后台原始权重）
+- 对应到 character traits 的解释
+
+## 9.2 contrastEvidence
+
+找出：
+
+- 用户与角色差异最大的 1–3 个维度
+- 用“你比他更……”或“你没有完全走到他的……”表达
+
+禁止：
+
+- AI 随机补原因
+- 每个角色一套固定“你像他因为……”不看答案
+- 伪造 87% 等 fixture
+
+最终内容必须来自实际 Engine output + versioned character profile。
+
+---
+
+# 10. 性别偏好：不猜用户性别，只处理角色偏好
+
+新增：
+
+```text
+genderPreference = unrestricted | preferMale | preferFemale
+```
+
+角色字段建议：
+
+```text
+genderPresentation = male | female | neutral | notApplicable | unknown
+```
+
+规则：
+
+1. 默认 `unrestricted`。
+2. 禁止从答案推断用户性别。
+3. 禁止把 gender 写进 8 维人格得分。
+4. Engine 先生成原始完整 ranking。
+5. `preferMale`：从原始 ranking 中选择排名最高的 eligible male 作为 primary result。
+6. `preferFemale`：同理。
+7. similarity/distance 使用原始 Engine 真分，不修改分数伪装匹配。
+8. 保存：rawTopMatches + preference + selectedPrimaryCharacterId。
+9. 如果某世界没有足够偏好候选，必须显式 fallback，并记录 diagnostic，不得 silent fake。
+10. Studio simulator 要分别跑 unrestricted / male / female 三种模式。
+
+世界内容发布前设最低池要求，例如：
+
+```text
+MIN_PREFERRED_GENDER_CANDIDATES=6
+```
+
+不适用于无性别意义的世界/角色时，可由 world config 标记 `genderPreferenceMode=notApplicable`，前台不得硬套性别。
+
+---
+
+# 11. 人物视觉：禁止“同一剪影换头发/武器”
+
+每个角色必须有独立 `CharacterArtDirection`：
+
+```text
+pose
+silhouette
+bodyShape
+costumeMass
+signatureProps
+backgroundSymbols
+lighting
+cameraAngle
+composition
+negativeSpace
+mobileCrop
+shareCardCrop
+revealMotion
+forbiddenSimilarityTo[]
+```
+
+## 11.1 世界级视觉语言
+
+三国：
+
+```text
+墨影 / 战旗 / 卷轴 / 军阵 / 星图
+```
+
+山海经：
+
+```text
+古图谱 / 山海异象 / 云气 / 图腾 / 岩色
+```
+
+西游：
+
+```text
+云层 / 经卷 / 法器 / 金光 / 旅途地景
+```
+
+王者荣耀：
+
+```text
+战报 / 小地图路线 / 团战节奏 / 英雄显现
+```
+
+末日：
+
+```text
+档案恢复 / 信号噪声 / 应急照明 / 避难所结构
+```
+
+希腊：
+
+```text
+神谕 / 石像 / 星辰 / 月桂 / 古典建筑比例
+```
+
+## 11.2 视觉验收硬门禁
+
+最终随机抽取至少 12 个角色（每世界至少 2 个）：
+
+- 1440 desktop result/reveal
+- 375×812 mobile result/reveal
+
+人工一眼若像同一人物模板换装：FAIL。
+
+不得使用一个通用 SVG 人形 silhouette 只改颜色/道具冒充最终角色美术。
+
+如果某些正式人物资产暂时确实无法合法/真实获得：
+
+- 必须用明确 `DRAFT_ART_SLOT` 标记，而不是假装最终。
+- 但布局、Art Direction、裁切、动画、asset contract 必须完成。
+- 不得声称视觉正式 PASS。
+
+尽可能使用已批准/官方二创/可生成的真实资产完成视觉闭环。
+
+---
+
+# 12. 六世界揭晓必须不同，但共享可靠基础组件
+
+不要复制 6 套页面。
+
+建立：
+
+```text
+RevealCore
+WorldRevealThemeConfig
+CharacterArtDirection
+```
+
+同一数据与可访问性框架，不同世界 choreography。
+
+至少包括：
+
+- world-specific opening
+- character reveal
+- name lockup
+- match percentage/score appearance
+- trait emergence
+- CTA transition to full result
+
+必须支持：
+
+```text
+prefers-reduced-motion
+keyboard
+screen-reader semantics
+mobile performance
+```
+
+Reduced motion 下不能丢信息。
+
+---
+
+# 13. 结果页完整链路
+
+免费结果页必须提供完整“人物认识 + 用户匹配解释”，不能只剩付费墙。
+
+顺序建议：
+
+1. 人物姓名 + 角色图
+2. 匹配度
+3. 一句话身份定位
+4. 四个关键词
+5. 人物特点
+6. 代表事迹 / 原创履历
+7. 为什么你像他（动态 evidence）
+8. 你和他哪里不同（动态 contrast）
+9. 另外 2–3 个高度相似角色
+10. 本次人格维度简图
+11. 本次秘境记录
+12. 阶段画像变化
+13. 保存到我的秘境
+14. 分享卡
+15. 深度报告入口
+16. 推荐下一秘境
+
+付费内容继续是：
+
+- TOP5 完整分析
+- 反面人物
+- 压力状态
+- 关系图
+- 长期档案影响
+- 复测对比
+- 高级卡面
+
+绝对禁止“付款才告诉你是谁”。
+
+---
+
+# 14. 图鉴 / 我的秘境 / Stage Profile 联动
+
+Gate 7 新结果必须自动进入既有：
+
+- Collection
+- My Mystery
+- Stage Profile
+- Timeline
+- Share
+- Growth/Rewards
+
+Collection 卡片升级：
+
+```text
+人物名
+世界
+人物缩略像
+匹配度
+获得时间
+角色关键词
+```
+
+历史旧角色必须继续显示。
+
+王者荣耀新世界加入后：
+
+- 当前多世界首页展示 6 主线时用王者替代江湖。
+- 已有江湖历史不消失。
+
+---
+
+# 15. Studio 必须真正能生产 Gate 7 内容
+
+禁止把新能力写死到 Client。
+
+Studio 至少新增/升级：
+
+## World Experience Editor
+
+- thesis
+- act structure
+- question count
+- question type mix
+- local dimensions
+- reveal theme
+- gender preference mode
+
+## Question Editor
+
+- question type
+- options/anchors/items
+- dimension weights
+- ranking multiplier config
+- allocation config
+- slider anchors
+- branch conditions
+- branch state
+- preview
+
+## Character Biography Editor
+
+- name / title
+- identity line
+- source lens
+- biography
+- representative events
+- traits / strengths / blind spots / values
+- keywords
+- result copy
+- gender presentation
+
+## Character Art Direction Editor
+
+- pose / silhouette / props / crop / lighting / background / reveal
+- asset slots
+- source metadata
+
+## Honor of Kings Asset Registry
+
+- official/fan creation source registry
+- source reference
+- usage notes
+- version/date
+- review status
+
+## Simulator
+
+新增：
+
+- gender preference modes
+- variable question path coverage
+- branching path coverage
+- role distribution after preference
+- unselectable role
+- overdominant role
+- near-duplicate character vectors
+- question template detector
+
+## Result Preview
+
+可以选择：
+
+```text
+world
+character
+viewport
+gender preference
+reduced motion
+```
+
+预览真实 result component，不做另一个假后台预览。
+
+---
+
+# 16. 数据库迁移原则
+
+Gate 7 migration 必须 additive-first。
+
+可以增加：
+
+- question type/config
+- branching metadata
+- character profile fields/tables
+- character art direction
+- source/provenance
+- asset registry
+- result evidence snapshot
+- gender preference metadata
+- world reveal config
+
+不得：
+
+- 删除旧问题/角色/结果以“清理数据”
+- 改旧 published records
+- 原地把江湖 ID 改成王者
+- 重写旧 ResultSnapshot
+
+新六世界内容通过新 Draft → validate → simulator → immutable publish。
+
+所有新 migration：
+
+- forward test
+- rollback strategy documented
+- schema snapshot
+- clean DB bootstrap
+- existing Gate 6 DB upgrade
+
+都要验证。
+
+---
+
+# 17. 内容准确性与“人物事迹”门禁
+
+用户要求人物必须有姓名、特点和事迹。
+
+因此内容不能只求数量。
+
+必须区分：
+
+```text
+事实/原典信息
+文学形象
+神话叙事
+官方游戏设定
+答案秘境的解释性人格标签
+```
+
+要求：
+
+- 不得把模型生成内容当历史事实。
+- 王者英雄背景优先官方公开资料。
+- 三国的文学/史实 lens 要有 provenance。
+- 山海经/西游/希腊来源不明确的内容要加 source notes。
+- 末日是原创，明确标注原创。
+
+Studio 至少能看到 provenance；前台不必变成学术论文，但不能明显错乱。
+
+---
+
+# 18. 内容规模与禁止偷工减料
+
+Gate 7 不是只做 schema demo。
+
+要求至少完成真实可玩的六世界当前版本：
+
+```text
+三国：18题
+山海经：15题
+西游：16题
+王者荣耀：16题
+末日：20题
+希腊神话：15题
+```
+
+总计目标：
+
+```text
+100 questions
+```
+
+不是所有题都必须 4 选项。
+
+人物池目标：
+
+```text
+三国 >= 24
+山海经 >= 24
+西游 >= 24
+王者荣耀 >= 24
+末日 >= 16
+希腊神话 >= 24
+```
+
+合计至少：
+
+```text
+136 character profiles
+```
+
+如果实际内容验证表明某世界需要略微调整数量，可以调整，但必须在 review report 解释，不得把六世界又统一成同一数量。
+
+每个角色至少有：
+
+- 名字
+- 身份定位
+- 4+ traits/keywords
+- biography summary
+- representative event(s)
+- strengths
+- blind spots
+- values
+- vector
+- visual direction
+
+不要生成 136 个只有两句话的空角色。
+
+---
+
+# 19. 自动化测试最低要求
+
+必须新增覆盖：
+
+## Domain/Schema
+
+- all question types parse/validate
+- branch config validity
+- character profile validity
+- provenance validity
+- art direction validity
+- gender preference validity
+
+## Engine
+
+- legacy singleChoice regression
+- slider deterministic
+- ranking deterministic
+- allocation deterministic
+- preference never changes raw distance
+- preference selection deterministic
+- no gender inference
+- fallback diagnostics
+- match evidence deterministic
+- contrast evidence deterministic
+
+## Content
+
+每个世界：
+
+- exact intended question count
+- type mix
+- no duplicate IDs
+- character count
+- min gender pool where applicable
+- dimension coverage
+- local dimension coverage
+- no unreachable character in deterministic/golden diagnostics as applicable
+
+## Publication
+
+- old versions still replay
+- new versions pin correctly
+- old Jianghu attempt remains Jianghu
+- new HOK attempt binds HOK
+- no mixed version tuples
+
+## Guest / Claim
+
+- complete → result → save → claim
+- variable-length tests
+- branch resume after refresh
+- typed answer serialization
+
+## Result
+
+- biography from published snapshot/profile version
+- dynamic match evidence
+- dynamic contrast evidence
+- related characters real
+- share card uses actual result
+
+## Gate 6 Regression
+
+- profile accumulation
+- referral
+- energy
+- mock checkout/entitlement
+- analytics
+
+全部不得因 Gate 7 回归。
+
+---
+
+# 20. Simulator / Content QA
+
+每个世界至少跑：
+
+```text
+10,000 seeded simulations
+```
+
+必要时增加 50k diagnostic，但不要把 synthetic distribution 当真实用户分布。
+
+输出：
+
+```text
+UNREACHABLE_CHARACTER_COUNT
+LOW_HIT_CHARACTER_COUNT
+HIGH_HIT_CHARACTER_COUNT
+CHARACTER_OVERLAP_WARNINGS
+DIMENSION_COVERAGE
+LOCAL_DIMENSION_COVERAGE
+QUESTION_CONTRIBUTION_WARNINGS
+BRANCH_PATH_COVERAGE
+PREFERENCE_MALE_DISTRIBUTION
+PREFERENCE_FEMALE_DISTRIBUTION
+PREFERENCE_UNRESTRICTED_DISTRIBUTION
+TEMPLATE_DUPLICATE_WARNINGS
+```
+
+不得为了 0 warning 人工作弊改阈值。
+
+---
+
+# 21. Browser / UX 验收矩阵
+
+至少真实浏览器验证：
+
+## 关键完整流程
+
+- 三国完整测试
+- 王者荣耀完整测试
+- 末日分支测试
+- 一个神话世界完整测试
+- guest → claim
+- second world → Stage Profile
+- share card
+- collection
+- my mystery
+- commerce entitlement 页面仍可用
+
+## Viewports
+
+至少：
+
+```text
+320x568
+375x812
+1280x720
+1440x900
+```
+
+## Character visual matrix
+
+随机/固定抽样至少 12 个不同角色：
+
+```text
+每世界至少 2 个
+```
+
+每个做：
+
+- reveal desktop
+- result desktop
+- reveal mobile
+- result mobile
+
+检查：
+
+```text
+没有同模板人物感
+没有文字溢出
+没有底部遮挡
+没有图像错误裁切
+没有 skeleton 残留
+没有横向滚动
+```
+
+## Keyboard / A11y
+
+- Tab / Shift+Tab
+- Enter/Space for controls where applicable
+- focus visible
+- dialog focus trap if any
+- reduced motion
+- contrast
+- accessible labels for ranking/slider/allocation
+
+Native keyboard 无法自动证明的项目，明确留作最终人工总审，不得伪造 PASS。
+
+---
+
+# 22. 性能要求
+
+100 题 / 136+ 人物不能让首页或答题 bundle 粗暴加载全部内容。
+
+要求：
+
+- current world/test 按需取 published snapshot
+- image lazy load
+- reveal/result asset prefetch only when useful
+- no N+1 per-character DB reads
+- Studio large character list pagination/virtualization as needed
+- mobile result first meaningful content 不被大图无限阻塞
+
+记录：
+
+- Client build size变化
+- 关键 route payload
+- large asset inventory
+
+不要为了图像效果重新引入几十 MB PNG。
+
+---
+
+# 23. 视觉方向
+
+继续沿用答案秘境平台母设计：
+
+```text
+Editorial Fantasy
+Premium Digital Product
+Dark Immersive Surface
+Bone / Archive Surface
+```
+
+不要因为王者荣耀加入，就把整个平台变成“王者荣耀网站”。
+
+首页仍然首先表达：
+
+```text
+答案秘境 = 多世界人格探索平台
+```
+
+王者荣耀只是一个世界。
+
+当前参考图中的平台结构继续有效：
+
+- 首页左侧品牌 Hero
+- 多世界卡片并列
+- 预览档案
+- 移动端统一导航
+
+Gate 7 主要增强世界内部体验、角色结果和内容质量，不允许把平台 IA 再打散。
+
+---
+
+# 24. 工具 / Skills / MCP 规划
+
+开始长任务前，先确认并使用最少但足够的能力：
+
+1. 仓库 / 文件 / Terminal
+2. PostgreSQL 本地数据库
+3. 浏览器自动化（Playwright 或环境已有浏览器能力）
+4. 页面截图/视觉检查
+5. 如环境有 Product Design / Figma / image generation 能力，用于角色 reveal/result art direction 验证
+6. 如需要核对王者荣耀官方公开资料/二创素材来源，使用浏览器访问官方来源并登记；不得从不明搬运站伪造来源
+
+不要因为某个非核心工具不可用就整单停止。
+
+只有以下情况允许停：
+
+- baseline 不匹配
+- 工作树已有用户改动
+- 需要真实生产凭据/真实支付/正式数据
+- 无法安全迁移 DB
+- 官方素材必须由用户登录/授权且无法继续
+- 真实技术阻塞已经尝试合理替代仍无法推进
+
+其它问题自行解决后继续。
+
+---
+
+# 25. 不允许的“完成方式”
+
+以下均视为 Gate 7 FAIL：
+
+```text
+只改 README/PPT，不改产品
+只把 12 改成 16，题目仍一套句式
+只给旧 12 角色加 biography
+只在结果页写一个通用人物简介
+性别通过答案猜
+偏好通过修改人格分数作弊
+6 世界复制 6 套 page components
+角色继续一个 silhouette 模板
+王者荣耀只是把江湖标题改名
+删除旧江湖 published history
+新题型只做 UI，评分仍硬转 A/B/C/D
+用 Math.random 决定分支/结果
+用 AI 决定最终角色
+假装所有王者素材都有官方来源
+用 fixture 假装动态结果
+为了视觉效果破坏 reduced motion / keyboard
+破坏 Gate 6 growth/commerce/profile
+```
+
+---
+
+# 26. 文档交付
+
+至少输出：
+
+```text
+docs/gate-7/world-experience-spec.md
+docs/gate-7/question-system.md
+docs/gate-7/character-profile-spec.md
+docs/gate-7/gender-preference-policy.md
+docs/gate-7/character-art-direction.md
+docs/gate-7/honor-of-kings-fan-asset-policy.md
+docs/gate-7/content-provenance.md
+docs/gate-7/migration-plan.md
+docs/gate-7/compatibility-report.md
+```
+
+以及 review 目录：
+
+```text
+review/gate-7-world-character-rebuild-mega/
+```
+
+至少包含：
+
+- baseline.md
+- architecture.md
+- content-inventory.md
+- world-by-world-report.md
+- question-quality-report.md
+- character-profile-report.md
+- gender-preference-report.md
+- character-art-direction-report.md
+- honor-of-kings-asset-report.md
+- migration-report.md
+- simulator-report.md
+- browser-evidence.md
+- a11y-keyboard-report.md
+- performance-report.md
+- regression-report.md
+- verification.md
+- final-receipt.md
+- source-manifest.json
+- screenshots/
+- logs/
+
+---
+
+# 27. 最终检查
+
+运行仓库现有完整质量门禁，并在必要处补充 Gate 7 专项命令。
+
+最低：
+
+```text
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm format:check
+Client build
+Studio build
+PostgreSQL integration
+Gate 7 content validation
+Gate 7 simulator
+Playwright/browser flows
+git diff --check
+```
+
+如果全仓历史 format debt 存在，必须区分：
+
+- Gate 7 新改文件必须 clean
+- 历史冻结文件不得为了格式化产生无关改动
+
+---
+
+# 28. Review ZIP
+
+完成全部实现和验证后：
+
+1. 不 commit。
+2. 不 push。
+3. 不 deploy。
+4. 生成唯一一个 Gate 7 MEGA 人工审阅 ZIP。
+5. ZIP 必须有 source manifest + SHA256 + 反向解压校验。
+6. ZIP 必须包含足够源码、migration、seed/content、文档、测试日志、browser evidence、screenshots。
+7. 不要创建多个“final/final2/final3”包；发现问题就在生成最终包前修完。
+
+建议文件名：
+
+```text
+ANSWER_MYSTERY_GATE_7_WORLD_CHARACTER_REBUILD_MEGA_REVIEW_<timestamp>.zip
+```
+
+---
+
+# 29. 最终回执格式
+
+完成后只在人工总审门槛停下，并输出：
+
+```text
+ANSWER_MYSTERY_RESULT=READY_FOR_GATE_7_WORLD_CHARACTER_REBUILD_MEGA_REVIEW
+
+PROJECT_ROOT=D:\Projects2\answer-mystery
+BRANCH=codex/v1-gate7-world-character-rebuild
+BASELINE_HEAD=d3a8b660c7e989b79c301930af4303af4d1448a6
+CURRENT_HEAD=<仍应为 baseline，因为未 commit>
+COMMIT_COUNT=14
+
+GATE=GATE_7_WORLD_CHARACTER_REBUILD_MEGA
+GATE_STATUS=READY_FOR_HUMAN_MEGA_REVIEW
+
+CURRENT_MAIN_WORLD_COUNT=6
+JIANGHU_CURRENT_CATALOG_VISIBLE=NO
+JIANGHU_HISTORICAL_DATA_PRESERVED=YES
+HONOR_OF_KINGS_WORLD_PRESENT=YES
+
+QUESTION_COUNT_THREE_KINGDOMS=
+QUESTION_COUNT_SHANHAI=
+QUESTION_COUNT_JOURNEY_WEST=
+QUESTION_COUNT_HONOR_OF_KINGS=
+QUESTION_COUNT_AFTERLIGHT=
+QUESTION_COUNT_GREEK=
+TOTAL_CURRENT_QUESTION_COUNT=
+
+CHARACTER_COUNT_THREE_KINGDOMS=
+CHARACTER_COUNT_SHANHAI=
+CHARACTER_COUNT_JOURNEY_WEST=
+CHARACTER_COUNT_HONOR_OF_KINGS=
+CHARACTER_COUNT_AFTERLIGHT=
+CHARACTER_COUNT_GREEK=
+TOTAL_CURRENT_CHARACTER_COUNT=
+
+ALL_WORLDS_FIXED_12_QUESTIONS=NO
+QUESTION_TYPE_SYSTEM=PASS
+BRANCHING_RUNTIME=PASS
+QUESTION_TEMPLATE_DETECTOR=PASS
+
+CHARACTER_PROFILE_SYSTEM=PASS
+CHARACTER_BIOGRAPHY_PRESENT=YES
+REPRESENTATIVE_EVENTS_PRESENT=YES
+MATCH_EVIDENCE_DYNAMIC=YES
+CONTRAST_EVIDENCE_DYNAMIC=YES
+
+GENDER_INFERENCE_FROM_ANSWERS=NO
+GENDER_PREFERENCE_SYSTEM=PASS
+RAW_RANKING_PRESERVED=YES
+PREFERENCE_CHANGES_DISTANCE=NO
+
+SINGLE_SILHOUETTE_TEMPLATE_USED=NO
+CHARACTER_ART_DIRECTION_SYSTEM=PASS
+WORLD_SPECIFIC_REVEALS=PASS
+RANDOM_12_CHARACTER_VISUAL_REVIEW_READY=YES
+
+HONOR_OF_KINGS_FAN_ASSET_MODE=official-fan-creation-guideline
+HONOR_OF_KINGS_FAN_ASSET_SOURCES_REGISTERED=<YES/PARTIAL with reason>
+OFFICIAL_ENDORSEMENT_CLAIMED=NO
+
+OLD_PUBLISHED_VERSIONS_PRESERVED=YES
+OLD_RESULT_SNAPSHOTS_UNCHANGED=YES
+OLD_JIANGHU_HISTORY_PRESERVED=YES
+NEW_ATTEMPTS_PIN_CURRENT_VERSION=PASS
+
+GATE6_PROFILE_REGRESSION=PASS
+GATE6_GROWTH_REGRESSION=PASS
+GATE6_COMMERCE_REGRESSION=PASS
+
+TESTS=
+- lint:
+- typecheck:
+- unit:
+- postgres:
+- simulator:
+- browser:
+- client_build:
+- studio_build:
+- diff_check:
+
+DATABASE_MIGRATIONS=
+DATABASE_TABLES_ADDED=
+DATABASE_COLUMNS_ADDED=
+
+SCREENSHOT_COUNT=
+REVIEW_ZIP=
+REVIEW_ZIP_SHA256=
+PACKAGE_REVERSE_VERIFY=
+
+STAGED_FILE_COUNT=0
+GIT_COMMIT_PERFORMED=NO
+GIT_PUSH_PERFORMED=NO
+PRODUCTION_DEPLOYED=NO
+REAL_PAYMENT_CONNECTED=NO
+REAL_USER_DATA_MODIFIED=NO
+
+KNOWN_RISKS=
+- ...
+
+HUMAN_REVIEW_NEEDED=
+- 12-character visual diversity
+- six-world reveal differentiation
+- question/content quality
+- character biographies/events accuracy and tone
+- Honor of Kings asset provenance/usage presentation
+- mobile/desktop result experience
+- any native keyboard evidence not fully automatable
+
+NEXT_SAFEST_STEP=WAIT_FOR_CHATGPT_AND_HUMAN_GATE_7_MEGA_REVIEW
+```
+
+然后停止。
+
+---
+
+# 30. Gate 7 的最终产品判断标准
+
+这轮不是看“新增了多少代码”。
+
+人工打开产品后必须能明显感觉：
+
+> 三国、山海经、西游、王者荣耀、末日、希腊神话，真的是六个不同的世界。
+
+连续做两个世界后不能产生：
+
+> “这不就是同一套性格题换皮吗？”
+
+拿到结果后必须产生：
+
+> “我是这个具体人物，而且我知道他是谁、为什么像、哪里不像、发生过什么。”
+
+浏览 12 个结果人物时不能产生：
+
+> “这不是一个剪影模板换了衣服吗？”
+
+如果上述任一核心感受仍成立，即使所有自动测试通过，Gate 7 也不能 PASS_LOCKED。

@@ -1,0 +1,741 @@
+- RootWebArea "答案秘境｜回响门庭"
+- none
+- none
+- none
+- complementary
+- none
+- banner
+- main
+- generic
+- generic
+- strong
+- none
+- StaticText "正式 Client 组件 / 合成回答 / 无用户记录"
+- button "查看示例回答"
+- button "答案秘境"
+- none
+- StaticText "RESULT / 01"
+- region "01 Identity / 身份"
+- none
+- region "王者荣耀英雄；辅助；江东乔氏"
+- region "为什么你像大乔"
+- region "你和大乔哪里不同"
+- region "本次倾向与人物参照"
+- region "与你相近的另外几位"
+- generic
+- none
+- generic
+- paragraph
+- generic
+- alert
+- StaticText "DRAFT · 只读预览"
+- InlineTextBox "正式 Client 组件 / 合成回答 / 无用户记录"
+- StaticText "查看示例回答"
+- StaticText "答案秘境"
+- InlineTextBox "RESULT / 01"
+- none
+- StaticText "01 / IDENTITY"
+- generic
+- paragraph
+- heading "王者荣耀英雄；辅助；江东乔氏"
+- paragraph
+- DescriptionList
+- heading "留下这些事迹的人"
+- list
+- none
+- generic
+- generic
+- generic
+- paragraph
+- paragraph
+- heading "为什么你像大乔"
+- none
+- article
+- article
+- article
+- paragraph
+- heading "你和大乔哪里不同"
+- article
+- article
+- heading "本次倾向与人物参照"
+- paragraph
+- none
+- none
+- strong
+- none
+- meter "社交动能本次倾向": 34.57711410522461
+- none
+- StaticText "你 "
+- StaticText "34.6"
+- StaticText " · 人物 "
+- StaticText "42.0"
+- none
+- strong
+- none
+- meter "探索倾向本次倾向": 44.86638641357422
+- none
+- StaticText "你 "
+- StaticText "44.9"
+- StaticText " · 人物 "
+- StaticText "65.0"
+- none
+- strong
+- none
+- meter "决策温度本次倾向": 50.84367370605469
+- none
+- StaticText "你 "
+- StaticText "50.8"
+- StaticText " · 人物 "
+- StaticText "74.0"
+- none
+- strong
+- none
+- meter "行动秩序本次倾向": 49.55506896972656
+- none
+- StaticText "你 "
+- StaticText "49.6"
+- StaticText " · 人物 "
+- StaticText "73.0"
+- none
+- strong
+- none
+- meter "风险姿态本次倾向": 41.22865676879883
+- none
+- StaticText "你 "
+- StaticText "41.2"
+- StaticText " · 人物 "
+- StaticText "34.0"
+- none
+- strong
+- none
+- meter "主导倾向本次倾向": 33.98981475830078
+- none
+- StaticText "你 "
+- StaticText "34.0"
+- StaticText " · 人物 "
+- StaticText "40.0"
+- none
+- strong
+- none
+- meter "原则弹性本次倾向": 60
+- none
+- StaticText "你 "
+- StaticText "60.0"
+- StaticText " · 人物 "
+- StaticText "67.0"
+- none
+- strong
+- none
+- meter "压力节奏本次倾向": 75.47169494628906
+- none
+- StaticText "你 "
+- StaticText "75.5"
+- StaticText " · 人物 "
+- StaticText "76.0"
+- none
+- strong
+- none
+- meter "爆发与持续本次倾向": 78.50694274902344
+- none
+- StaticText "你 "
+- StaticText "78.5"
+- StaticText " · 人物 "
+- StaticText "81.0"
+- none
+- strong
+- none
+- meter "控场与单点本次倾向": 24.797441482543945
+- none
+- StaticText "你 "
+- StaticText "24.8"
+- StaticText " · 人物 "
+- StaticText "21.0"
+- none
+- strong
+- none
+- meter "先手与反手本次倾向": 74.98902130126953
+- none
+- StaticText "你 "
+- StaticText "75.0"
+- StaticText " · 人物 "
+- StaticText "77.0"
+- none
+- strong
+- none
+- meter "保护与收割本次倾向": 38.495079040527344
+- none
+- StaticText "你 "
+- StaticText "38.5"
+- StaticText " · 人物 "
+- StaticText "14.0"
+- none
+- strong
+- none
+- meter "切入与运营本次倾向": 53.61336898803711
+- none
+- StaticText "你 "
+- StaticText "53.6"
+- StaticText " · 人物 "
+- StaticText "80.0"
+- none
+- strong
+- none
+- meter "游走与发育本次倾向": 32.1962890625
+- none
+- StaticText "你 "
+- StaticText "32.2"
+- StaticText " · 人物 "
+- StaticText "18.0"
+- group
+- heading "与你相近的另外几位"
+- paragraph
+- none
+- article
+- article
+- article
+- group
+- paragraph
+- link "查看阶段画像"
+- link "去另一个世界，看看不同的你"
+- group
+- none
+- none
+- StaticText "03"
+- none
+- paragraph
+- heading "守望、调度、隐韧、自主"
+- list "身份关键词"
+- StaticText "本页为 Studio 合成回答的只读预览；没有创建用户测试、Guest Claim、阶段画像、分享或付费记录。"
+- generic
+- InlineTextBox "DRAFT · 只读预览"
+- InlineTextBox "查看示例回答"
+- InlineTextBox "答案秘境"
+- InlineTextBox "01 / IDENTITY"
+- image "大乔的独立人物画面"
+- generic
+- generic
+- StaticText "人物档案 · "
+- StaticText "官方游戏设定"
+- StaticText "王者荣耀英雄；辅助；江东乔氏"
+- StaticText "官方背景中的大乔受家族传统束缚，却以海边灯火为孙策的船队引路。失去所爱之后，她仍不完全顺从被安排的命运。档案关注调度、撤回与重新集结，也看见守望背后的自主，而不是只用被动等待描述她。"
+- none
+- term "所属"
+- definition
+- none
+- term "身份类型"
+- definition
+- none
+- term "人物称号"
+- definition
+- StaticText "留下这些事迹的人"
+- listitem
+- listitem
+- heading "优势"
+- list
+- heading "盲点"
+- list
+- heading "珍视之物"
+- list
+- StaticText "王者荣耀官方公开设定的二创人格解读。角色与相关素材权益归其权利人；答案秘境并非官方产品，也不代表官方合作。当前素材用途为本地人工审阅，外部商业发布须另行确认。"
+- StaticText "从你的实际回答出发"
+- StaticText "为什么你像"
+- StaticText "大乔"
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "75.5"
+- none
+- StaticText "人物 "
+- StaticText "76.0"
+- none
+- StaticText "差值 "
+- StaticText "0.5"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "75.0"
+- none
+- StaticText "人物 "
+- StaticText "77.0"
+- none
+- StaticText "差值 "
+- StaticText "2.0"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "78.5"
+- none
+- StaticText "人物 "
+- StaticText "81.0"
+- none
+- StaticText "差值 "
+- StaticText "2.5"
+- group
+- StaticText "相似，仍保留距离"
+- StaticText "你和"
+- StaticText "大乔"
+- StaticText "哪里不同"
+- heading "切入与运营"
+- paragraph
+- StaticText "本次 "
+- StaticText "53.6"
+- StaticText " / 人物 "
+- StaticText "80.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "26.4"
+- heading "保护与收割"
+- paragraph
+- StaticText "本次 "
+- StaticText "38.5"
+- StaticText " / 人物 "
+- StaticText "14.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "24.5"
+- StaticText "本次倾向与人物参照"
+- StaticText "数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。"
+- StaticText "社交动能"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "34.6"
+- InlineTextBox " · 人物 "
+- InlineTextBox "42.0"
+- StaticText "探索倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "44.9"
+- InlineTextBox " · 人物 "
+- InlineTextBox "65.0"
+- StaticText "决策温度"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "50.8"
+- InlineTextBox " · 人物 "
+- InlineTextBox "74.0"
+- StaticText "行动秩序"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "49.6"
+- InlineTextBox " · 人物 "
+- InlineTextBox "73.0"
+- StaticText "风险姿态"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "41.2"
+- InlineTextBox " · 人物 "
+- InlineTextBox "34.0"
+- StaticText "主导倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "34.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "40.0"
+- StaticText "原则弹性"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "60.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "67.0"
+- StaticText "压力节奏"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "75.5"
+- InlineTextBox " · 人物 "
+- InlineTextBox "76.0"
+- StaticText "爆发与持续"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "78.5"
+- InlineTextBox " · 人物 "
+- InlineTextBox "81.0"
+- StaticText "控场与单点"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "24.8"
+- InlineTextBox " · 人物 "
+- InlineTextBox "21.0"
+- StaticText "先手与反手"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "75.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "77.0"
+- StaticText "保护与收割"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "38.5"
+- InlineTextBox " · 人物 "
+- InlineTextBox "14.0"
+- StaticText "切入与运营"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "53.6"
+- InlineTextBox " · 人物 "
+- InlineTextBox "80.0"
+- StaticText "游走与发育"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "32.2"
+- InlineTextBox " · 人物 "
+- InlineTextBox "18.0"
+- none
+- DisclosureTriangle "人物偏好与原始排序"
+- none
+- StaticText "与你相近的另外几位"
+- StaticText "取自本次原始排名，不是预先固定的推荐名单。"
+- image "孙膑"
+- heading "孙膑"
+- paragraph
+- StaticText "相似度 "
+- StaticText "84.7"
+- StaticText "%"
+- image "苏烈"
+- heading "苏烈"
+- paragraph
+- StaticText "相似度 "
+- StaticText "84.7"
+- StaticText "%"
+- image "弈星"
+- heading "弈星"
+- paragraph
+- StaticText "相似度 "
+- StaticText "84.6"
+- StaticText "%"
+- none
+- DisclosureTriangle "人物来源与解读边界"
+- none
+- StaticText "保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。"
+- StaticText "查看阶段画像"
+- StaticText "去另一个世界，看看不同的你"
+- none
+- DisclosureTriangle "深入解读与报告预留"
+- none
+- InlineTextBox "03"
+- StaticText "TRAITS / 身份关键词"
+- StaticText "守望、调度、隐韧、自主"
+- listitem
+- listitem
+- listitem
+- listitem
+- InlineTextBox "本页为 Studio 合成回答的只读预览；没有创建用户测试、Guest Claim、阶段画像、分"
+- InlineTextBox "享或付费记录。"
+- none
+- paragraph
+- heading "大乔"
+- paragraph
+- none
+- strong
+- none
+- StaticText "%"
+- LineBreak "
+"
+- StaticText "契合度"
+- InlineTextBox "人物档案 · "
+- InlineTextBox "官方游戏设定"
+- InlineTextBox "王者荣耀英雄；辅助；江东"
+- InlineTextBox "乔氏"
+- InlineTextBox "官方背景中的大乔受家族传统束缚，却以海边灯火为孙策的船队引路。失去所爱之"
+- InlineTextBox "后，她仍不完全顺从被安排的命运。档案关注调度、撤回与重新集结，也看见守望"
+- InlineTextBox "背后的自主，而不是只用被动等待描述她。"
+- StaticText "所属"
+- StaticText "江东乔氏"
+- StaticText "身份类型"
+- StaticText "游戏英雄／辅助"
+- StaticText "人物称号"
+- StaticText "在漫长守望中为自己点灯"
+- InlineTextBox "留下这些事迹的人"
+- none
+- StaticText "01"
+- none
+- heading "海边引航"
+- paragraph
+- StaticText "王者荣耀官网英雄资料：大乔（191），2026-08-28采集版本"
+- none
+- StaticText "02"
+- none
+- heading "再度点灯"
+- paragraph
+- StaticText "王者荣耀官网英雄资料：大乔（191），2026-08-28采集版本"
+- StaticText "优势"
+- listitem
+- listitem
+- StaticText "盲点"
+- listitem
+- listitem
+- StaticText "珍视之物"
+- listitem
+- listitem
+- InlineTextBox "王者荣耀官方公开设定的二创人格解读。角色与相关素材权益归其权利人；答案秘境并非官方产品，也不代表官方合作。当前素材用途为本地人工审阅，外部商业发布须另行确认。"
+- InlineTextBox "从你的实际回答出发"
+- InlineTextBox "为什么你像"
+- InlineTextBox "大乔"
+- heading "更重视稳定"
+- none
+- StaticText "压力节奏"
+- StaticText "在「第一波兵线将到，队友发来“河道有人”的信号。」中，你选择「标明自己无法支援的位置，请队友先退一步。」。这题的信号位于稳定恢复节奏（100.0）。综合本次回答，你的压力节奏为 75.5，接近大乔在「更重视稳定」上的参照值 76.0，差值 0.5。"
+- InlineTextBox "本次 "
+- InlineTextBox "75.5"
+- InlineTextBox "人物 "
+- InlineTextBox "76.0"
+- InlineTextBox "差值 "
+- InlineTextBox "0.5"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "更重视等待反手"
+- none
+- StaticText "先手与反手"
+- StaticText "在「队友让出一片野区资源，你怎样回应？」中，你选择「把资源拆开，保持两个人都能持续参战。」。这题的信号位于等待反手（100.0）。综合本次回答，你的先手与反手为 75.0，接近大乔在「更重视等待反手」上的参照值 77.0，差值 2.0。"
+- InlineTextBox "本次 "
+- InlineTextBox "75.0"
+- InlineTextBox "人物 "
+- InlineTextBox "77.0"
+- InlineTextBox "差值 "
+- InlineTextBox "2.0"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "更重视持续"
+- none
+- StaticText "爆发与持续"
+- StaticText "在「对方关键控制刚落空，你更自然地盯住谁？」中，你选择「可维持输出又保留退路的位置。」。这题的信号位于持续（100.0）。综合本次回答，你的爆发与持续为 78.5，接近大乔在「更重视持续」上的参照值 81.0，差值 2.5。"
+- InlineTextBox "本次 "
+- InlineTextBox "78.5"
+- InlineTextBox "人物 "
+- InlineTextBox "81.0"
+- InlineTextBox "差值 "
+- InlineTextBox "2.5"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- InlineTextBox "相似，仍保留距离"
+- InlineTextBox "你和"
+- InlineTextBox "大乔"
+- InlineTextBox "哪里不同"
+- StaticText "切入与运营"
+- StaticText "在「塔下兵线与一次远处支援，你保哪一个窗口？」中，你选择「放掉部分兵线，赶去创造人数上的短暂优势。」。这题的信号位于冒险切入（0.0）。综合本次回答，你在切入与运营上比大乔更倾向于冒险切入：你的 53.6 与人物的 80.0 相差 26.4。差异对应人物档案中的「更重视稳健运营」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "53.6"
+- InlineTextBox " / 人物 "
+- InlineTextBox "80.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "26.4"
+- StaticText "保护与收割"
+- StaticText "在「准备进入河道前，你先确认哪三条信息？」中，你选择「最近出现的敌方位置与可能的包夹路线。 → 各路兵线与撤退后可获得的资源。 → 队友关键技能是否能跟上这次行动。」。这题的信号位于收割（100.0）。综合本次回答，你在保护与收割上比大乔更倾向于收割：你的 38.5 与人物的 14.0 相差 24.5。差异对应人物档案中的「更重视保护」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "38.5"
+- InlineTextBox " / 人物 "
+- InlineTextBox "14.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "24.5"
+- InlineTextBox "本次倾向与人物参照"
+- InlineTextBox "数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。"
+- InlineTextBox "社交动能"
+- generic
+- InlineTextBox "探索倾向"
+- generic
+- InlineTextBox "决策温度"
+- generic
+- InlineTextBox "行动秩序"
+- generic
+- InlineTextBox "风险姿态"
+- generic
+- InlineTextBox "主导倾向"
+- generic
+- InlineTextBox "原则弹性"
+- generic
+- InlineTextBox "压力节奏"
+- generic
+- InlineTextBox "爆发与持续"
+- generic
+- InlineTextBox "控场与单点"
+- generic
+- InlineTextBox "先手与反手"
+- generic
+- InlineTextBox "保护与收割"
+- generic
+- InlineTextBox "切入与运营"
+- generic
+- InlineTextBox "游走与发育"
+- generic
+- none
+- none
+- StaticText "人物偏好与原始排序"
+- InlineTextBox "与你相近的另外几位"
+- InlineTextBox "取自本次原始排名，不是预先固定的推荐名单。"
+- StaticText "孙膑"
+- StaticText "王者荣耀英雄；辅助；稷下／星之队"
+- InlineTextBox "相似度 "
+- InlineTextBox "84.7"
+- InlineTextBox "%"
+- StaticText "苏烈"
+- StaticText "王者荣耀英雄；坦克；长城守卫军"
+- InlineTextBox "相似度 "
+- InlineTextBox "84.7"
+- InlineTextBox "%"
+- StaticText "弈星"
+- StaticText "王者荣耀英雄；法师；尧天／长安"
+- InlineTextBox "相似度 "
+- InlineTextBox "84.6"
+- InlineTextBox "%"
+- none
+- none
+- StaticText "人物来源与解读边界"
+- InlineTextBox "保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。"
+- InlineTextBox "查看阶段画像"
+- InlineTextBox "去另一个世界，看看不同的你"
+- none
+- none
+- StaticText "深入解读与报告预留"
+- InlineTextBox "TRAITS / 身份关键词"
+- InlineTextBox "守望、调度、隐韧、自"
+- InlineTextBox "主"
+- StaticText "守望"
+- generic
+- StaticText "调度"
+- generic
+- StaticText "隐韧"
+- generic
+- StaticText "自主"
+- StaticText "你在王者荣耀秘境最接近"
+- StaticText "大乔"
+- StaticText "在漫长守望中为自己点灯"
+- StaticText "84.8"
+- InlineTextBox "%"
+- InlineTextBox "
+"
+- InlineTextBox "契合度"
+- InlineTextBox "所属"
+- InlineTextBox "江东乔氏"
+- InlineTextBox "身份类型"
+- InlineTextBox "游戏英雄／辅助"
+- InlineTextBox "人物称号"
+- InlineTextBox "在漫长守望中为自己点灯"
+- InlineTextBox "01"
+- StaticText "海边引航"
+- StaticText "在被安排出嫁前守住灯火，引导船队穿过夜海。"
+- InlineTextBox "王者荣耀官网英雄资料：大乔（191），2026-08-28采集版本"
+- InlineTextBox "02"
+- StaticText "再度点灯"
+- StaticText "经历失去后走出隐居，在新的契机中重新寻找改变的可能。"
+- InlineTextBox "王者荣耀官网英雄资料：大乔（191），2026-08-28采集版本"
+- InlineTextBox "优势"
+- ListMarker "• "
+- StaticText "能为队伍提供清晰的返回与集结方向"
+- ListMarker "• "
+- StaticText "不易因外部安排而完全放弃自己的愿望"
+- InlineTextBox "盲点"
+- ListMarker "• "
+- StaticText "长期等待会压缩当下生活"
+- ListMarker "• "
+- StaticText "容易把关系中的牵挂独自消化"
+- InlineTextBox "珍视之物"
+- ListMarker "• "
+- StaticText "守望也应有自己的选择"
+- ListMarker "• "
+- StaticText "撤回是为了能够再次出发"
+- StaticText "更重视稳定"
+- InlineTextBox "压力节奏"
+- InlineTextBox "在「第一波兵线将到，队友发来“河道有人”的信号。」中，你选择「标明自己无法支援的位置，请队友先退一步。」。这题的信号位于稳定恢复节奏（100.0）。综合"
+- InlineTextBox "本次回答，你的压力节奏为 75.5，接近大乔在「更重视稳定」上的参照值 76.0，差值 0.5。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "更重视等待反手"
+- InlineTextBox "先手与反手"
+- InlineTextBox "在「队友让出一片野区资源，你怎样回应？」中，你选择「把资源拆开，保持两个人都能持续参战。」。这题的信号位于等待反手（100.0）。综合本次回答，你的先手"
+- InlineTextBox "与反手为 75.0，接近大乔在「更重视等待反手」上的参照值 77.0，差值 2.0。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "更重视持续"
+- InlineTextBox "爆发与持续"
+- InlineTextBox "在「对方关键控制刚落空，你更自然地盯住谁？」中，你选择「可维持输出又保留退路的位置。」。这题的信号位于持续（100.0）。综合本次回答，你的爆发与持续为 "
+- InlineTextBox "78.5，接近大乔在「更重视持续」上的参照值 81.0，差值 2.5。"
+- none
+- none
+- StaticText "查看回答依据"
+- InlineTextBox "切入与运营"
+- InlineTextBox "在「塔下兵线与一次远处支援，你保哪一个窗口？」中，你选择「放掉部分兵线，"
+- InlineTextBox "赶去创造人数上的短暂优势。」。这题的信号位于冒险切入（0.0）。综合本次回答，"
+- InlineTextBox "你在切入与运营上比大乔更倾向于冒险切入：你的 53.6 与人物的 80.0 相差 26.4。"
+- InlineTextBox "差异对应人物档案中的「更重视稳健运营」，不表示能力高低。"
+- InlineTextBox "保护与收割"
+- InlineTextBox "在「准备进入河道前，你先确认哪三条信息？」中，你选择「最近出现的敌方位置"
+- InlineTextBox "与可能的包夹路线。 → 各路兵线与撤退后可获得的资源。 → 队友关键技能是否能"
+- InlineTextBox "跟上这次行动。」。这题的信号位于收割（100.0）。综合本次回答，你在保护与收割"
+- InlineTextBox "上比大乔更倾向于收割：你的 38.5 与人物的 14.0 相差 24.5。差异对应人物档案中"
+- InlineTextBox "的「更重视保护」，不表示能力高低。"
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- InlineTextBox "人物偏好与原始排序"
+- InlineTextBox "孙膑"
+- InlineTextBox "王者荣耀英雄；辅助；稷下／星之队"
+- InlineTextBox "苏烈"
+- InlineTextBox "王者荣耀英雄；坦克；长城守卫军"
+- InlineTextBox "弈星"
+- InlineTextBox "王者荣耀英雄；法师；尧天／长安"
+- InlineTextBox "人物来源与解读边界"
+- InlineTextBox "深入解读与报告预留"
+- InlineTextBox "守望"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "调度"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "隐韧"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "自主"
+- InlineTextBox "你在王者荣耀秘境最接近"
+- InlineTextBox "大乔"
+- InlineTextBox "在漫长守望中为自己点灯"
+- InlineTextBox "84.8"
+- InlineTextBox "海边引航"
+- InlineTextBox "在被安排出嫁前守住灯火，引导船队穿过夜海。"
+- InlineTextBox "再度点灯"
+- InlineTextBox "经历失去后走出隐居，在新的契机中重新寻找改变的可能。"
+- none
+- InlineTextBox "能为队伍提供清晰的返回与集结方向"
+- none
+- InlineTextBox "不易因外部安排而完全放弃自己的愿望"
+- none
+- InlineTextBox "长期等待会压缩当下生活"
+- none
+- InlineTextBox "容易把关系中的牵挂独自消化"
+- none
+- InlineTextBox "守望也应有自己的选择"
+- none
+- InlineTextBox "撤回是为了能够再次出发"
+- InlineTextBox "更重视稳定"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "更重视等待反手"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "更重视持续"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "·"
+- InlineTextBox "·"
+- InlineTextBox "·"

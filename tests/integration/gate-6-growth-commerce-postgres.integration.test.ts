@@ -991,7 +991,15 @@ postgresSuite('Gate 5.5 baseline database to Gate 6 upgrade', () => {
       };
       await db.upgrade();
       await db.upgrade();
-      expect(await db.sql`select * from test_attempts order by id`).toEqual(before.attempts);
+      // Gate 7 adds one nullable preference field; every pre-existing column stays byte-equivalent.
+      expect(
+        (await db.sql`select * from test_attempts order by id`).map(
+          ({ gender_preference: added, ...row }) => {
+            void added;
+            return row;
+          },
+        ),
+      ).toEqual(before.attempts);
       expect(await db.sql`select * from result_snapshots order by id`).toEqual(before.results);
       expect(await db.sql`select * from studio_publications order by id`).toEqual(
         before.publications,

@@ -1,0 +1,177 @@
+- alert: 正在打开秘境目录
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - button "答案秘境"
+  - generic: RESULT / 01
+- main:
+  - region "01 Identity / 身份":
+    - generic: 01 / IDENTITY
+    - img "辛宪英的独立人物画面"
+    - paragraph: 你在三国秘境最接近
+    - heading "辛宪英" [level=1]
+    - paragraph: 在风向改变前守住职责
+    - strong: "75.2"
+    - text: "%"
+    - text: 契合度
+  - region "曹魏至西晋时期的女性；以识见与劝诫见于史传":
+    - paragraph: 人物档案 · 历史资料
+    - heading "曹魏至西晋时期的女性；以识见与劝诫见于史传" [level=2]
+    - paragraph: 辛宪英对政治行为与人心变化有敏锐判断，但她的劝诫不只是趋利避害。在政变与出征等高压事件中，她关注亲人应当怎样既守住职责，又避免卷入不必要的野心。这里呈现的是清醒与有边界的责任，而不是神秘预言能力。
+    - term: 所属
+    - definition: 曹魏至西晋时期的女性
+    - term: 身份类型
+    - definition: 人类／文学人物
+    - term: 人物称号
+    - definition: 在风向改变前守住职责
+    - heading "留下这些事迹的人" [level=3]
+    - list:
+      - generic: "01"
+      - heading "劝弟尽职" [level=4]
+      - paragraph: 高平陵事件中劝辛敞不因局势危险就放弃自己所负职责。
+      - text: 《晋书》卷九十六《列女传》及《三国志》辛毗传注
+      - generic: "02"
+      - heading "戒慎随军" [level=4]
+      - paragraph: 对钟会出征流露警惕，并劝随军亲人谨慎自守。
+      - text: 《晋书》卷九十六《列女传》及《三国志》辛毗传注
+    - heading "优势" [level=3]
+    - list:
+      - listitem: 能从行为变化中察觉潜在风险
+      - listitem: 在避险与责任之间保留清楚尺度
+    - heading "盲点" [level=3]
+    - list:
+      - listitem: 长期警惕容易压缩轻松与信任
+      - listitem: 劝诫式表达可能让他人感到距离
+    - heading "珍视之物" [level=3]
+    - list:
+      - listitem: 判断局势不能取消职责
+      - listitem: 谨慎要服务于守住自己
+  - region "为什么你像辛宪英":
+    - paragraph: 从你的实际回答出发
+    - heading "为什么你像辛宪英" [level=2]
+    - article:
+      - heading "更重视审慎" [level=3]
+      - generic: 风险姿态
+      - paragraph: 你在「山道忽然让出一条近路，你是否拆分队伍？」中选择了「全军同速，错过窗口也保住队伍完整。」。这一选择与本次风险姿态的整体倾向共同接近辛宪英的「更重视审慎」；这里比较的是回答中的倾向，不是经历或身份。
+      - generic: 本次 26.1
+      - generic: 人物 26.0
+      - generic: 差值 0.1
+      - generic "查看回答依据"
+    - article:
+      - heading "更重视守成" [level=3]
+      - generic: 守成与拓展
+      - paragraph: 你在「再守一季，还是趁新援未到主动出击？」中选择了「守住粮道与城池，把余力用来恢复生产。」。这一选择与本次守成与拓展的整体倾向共同接近辛宪英的「更重视守成」；这里比较的是回答中的倾向，不是经历或身份。
+      - generic: 本次 22.4
+      - generic: 人物 22.0
+      - generic: 差值 0.4
+      - generic "查看回答依据"
+    - article:
+      - heading "更重视稳定" [level=3]
+      - generic: 压力节奏
+      - paragraph: 你在「对岸愿意结盟，却要你先交出渡口的钥匙。」中选择了「先做三日联合巡河，再决定正式交接。」。这一选择与本次压力节奏的整体倾向共同接近辛宪英的「更重视稳定」；这里比较的是回答中的倾向，不是经历或身份。
+      - generic: 本次 69.7
+      - generic: 人物 77.0
+      - generic: 差值 7.3
+      - generic "查看回答依据"
+  - region "你和辛宪英哪里不同":
+    - paragraph: 相似，仍保留距离
+    - heading "你和辛宪英哪里不同" [level=2]
+    - article:
+      - heading "谋略与武勇" [level=3]
+      - paragraph: 在谋略与武勇上，你比辛宪英更倾向于武勇，相差 50.6 分。你在「粮册少了三百石，第一封军令写给谁？」中选择了「派亲信沿运粮路线逐站核验，暂缓追责。」。这是本次整体回答与人物「更重视谋略」设定之间的差异，不是缺点或能力差距。
+      - generic: 本次 74.6 / 人物 24.0 · 差值 50.6
+    - article:
+      - heading "原则弹性" [level=3]
+      - paragraph: 在原则弹性上，你比辛宪英更倾向于灵活权衡，相差 36.1 分。你在「撤军前，旧部请求你替一位敌方故友说情。」中选择了「说明旧恩但退出裁决，让独立官员审理。」。这是本次整体回答与人物「更重视守则」设定之间的差异，不是缺点或能力差距。
+      - generic: 本次 45.9 / 人物 82.0 · 差值 36.1
+  - region "本次倾向与人物参照":
+    - heading "本次倾向与人物参照" [level=2]
+    - paragraph: 数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。
+    - strong: 社交动能
+    - meter "社交动能本次倾向"
+    - generic: 你 22.5 · 人物 31.0
+    - strong: 探索倾向
+    - meter "探索倾向本次倾向"
+    - generic: 你 26.7 · 人物 58.0
+    - strong: 决策温度
+    - meter "决策温度本次倾向"
+    - generic: 你 49.2 · 人物 57.0
+    - strong: 行动秩序
+    - meter "行动秩序本次倾向"
+    - generic: 你 41.7 · 人物 75.0
+    - strong: 风险姿态
+    - meter "风险姿态本次倾向"
+    - generic: 你 26.1 · 人物 26.0
+    - strong: 主导倾向
+    - meter "主导倾向本次倾向"
+    - generic: 你 19.0 · 人物 42.0
+    - strong: 原则弹性
+    - meter "原则弹性本次倾向"
+    - generic: 你 45.9 · 人物 82.0
+    - strong: 压力节奏
+    - meter "压力节奏本次倾向"
+    - generic: 你 69.7 · 人物 77.0
+    - strong: 结盟与独断
+    - meter "结盟与独断本次倾向"
+    - generic: 你 67.5 · 人物 40.0
+    - strong: 仁义与功利
+    - meter "仁义与功利本次倾向"
+    - generic: 你 52.3 · 人物 37.0
+    - strong: 耐候与直进
+    - meter "耐候与直进本次倾向"
+    - generic: 你 32.2 · 人物 17.0
+    - strong: 守成与拓展
+    - meter "守成与拓展本次倾向"
+    - generic: 你 22.4 · 人物 22.0
+    - strong: 谋略与武勇
+    - meter "谋略与武勇本次倾向"
+    - generic: 你 74.6 · 人物 24.0
+    - generic "人物偏好与原始排序"
+  - region "与你相近的另外几位":
+    - heading "与你相近的另外几位" [level=2]
+    - paragraph: 取自本次原始排名，不是预先固定的推荐名单。
+    - article:
+      - img "孙权"
+      - heading "孙权" [level=3]
+      - paragraph: 东吴君主；经营江东的长期统合者
+      - generic: 相似度 76.0%
+    - article:
+      - img "赵云"
+      - heading "赵云" [level=3]
+      - paragraph: 蜀汉将领；勇于行动也重视克制
+      - generic: 相似度 75.7%
+    - article:
+      - img "甄氏"
+      - heading "甄氏" [level=3]
+      - paragraph: 魏文帝甄夫人；史传中的家庭与宫廷人物
+      - generic: 相似度 75.1%
+  - generic "人物来源与解读边界"
+  - paragraph: 保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。
+  - link "查看阶段画像":
+    - /url: /my-mystery
+  - link "去另一个世界，看看不同的你":
+    - /url: /worlds
+  - generic "深入解读与报告预留"
+  - generic: "03"
+  - paragraph: TRAITS / 身份关键词
+  - heading "识微、持义、清醒、审慎" [level=2]
+  - list "身份关键词":
+    - listitem: 识微 ·
+    - listitem: 持义 ·
+    - listitem: 清醒 ·
+    - listitem: 审慎
+  - generic: "04"
+  - paragraph: THIS JOURNEY / 本次探索
+  - heading "这次探索暂留在当前会话中。" [level=2]
+  - paragraph: 刷新页面后仍会显示同一份结果；若会话失效，这次未保存的探索将无法找回。
+  - generic: "05"
+  - paragraph: WHAT NEXT / 接下来
+  - heading "先看完整结果，再决定是否保存。" [level=2]
+  - button "保存到我的秘境":
+    - generic: 保存到我的秘境
+    - generic: 保存
+  - paragraph: 保存结果，累积阶段画像，收藏不同世界的身份。当前为本地账号演练，未接入真实登录。
+  - button "返回首页"
+  - button "分享我的身份"
+  - button "查看本次记录"
+- paragraph

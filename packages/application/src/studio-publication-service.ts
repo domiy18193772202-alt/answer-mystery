@@ -64,7 +64,7 @@ export function publicationRequestFingerprint(
     .join('|');
 }
 
-function publishedSnapshots(graph: TestAuthoringGraph): {
+export function publishedSnapshots(graph: TestAuthoringGraph): {
   readonly test: PublishedTestSnapshot;
   readonly model: PublishedModelSnapshot;
   readonly result: PublishedResultTemplateSnapshot;
@@ -73,6 +73,8 @@ function publishedSnapshots(graph: TestAuthoringGraph): {
     graph.localDimensions.map((dimension) => [dimension.id, dimension.stableKey]),
   );
   const dimensionKey = (id: string): string => localStableKeyById.get(id) ?? id;
+  const assetUrl = (id: string | null): string | null =>
+    graph.test.experience ? (graph.assets?.find((asset) => asset.id === id)?.url ?? id) : id;
 
   return {
     test: {
@@ -81,11 +83,17 @@ function publishedSnapshots(graph: TestAuthoringGraph): {
         id: graph.world.id,
         slug: graph.world.slug,
         name: graph.world.name,
-        shortDescription: graph.world.shortDescription,
-        longDescription: graph.world.longDescription,
+        shortDescription: graph.test.experience
+          ? graph.test.subtitle
+          : graph.world.shortDescription,
+        longDescription: graph.test.experience
+          ? graph.test.description
+          : graph.world.longDescription,
         themeKey: graph.world.themeKey,
-        coverAsset: graph.world.coverAsset,
-        heroAsset: graph.world.heroAsset,
+        coverAsset: assetUrl(
+          graph.test.experience ? graph.test.coverAsset : graph.world.coverAsset,
+        ),
+        heroAsset: assetUrl(graph.test.experience ? graph.test.heroAsset : graph.world.heroAsset),
       },
       test: {
         id: graph.test.id,
@@ -96,9 +104,10 @@ function publishedSnapshots(graph: TestAuthoringGraph): {
         description: graph.test.description,
         testType: graph.test.testType,
         estimatedMinutes: graph.test.estimatedMinutes,
-        coverAsset: graph.test.coverAsset,
-        heroAsset: graph.test.heroAsset,
+        coverAsset: assetUrl(graph.test.coverAsset),
+        heroAsset: assetUrl(graph.test.heroAsset),
         locale: graph.test.locale,
+        ...(graph.test.experience ? { experience: graph.test.experience } : {}),
       },
       questions: graph.questions.map((question) => ({
         id: question.id,
@@ -110,13 +119,14 @@ function publishedSnapshots(graph: TestAuthoringGraph): {
         helperText: question.helperText,
         required: question.required,
         questionWeight: question.questionWeight,
+        ...(question.presentation ? { presentation: question.presentation } : {}),
         options: question.options.map((option) => ({
           id: option.id,
           stableKey: option.stableKey,
           sortOrder: option.sortOrder,
           label: option.label,
           description: option.description,
-          asset: option.asset,
+          asset: assetUrl(option.asset),
         })),
       })),
     },
@@ -152,8 +162,9 @@ function publishedSnapshots(graph: TestAuthoringGraph): {
         summary: character.summary,
         keywords: character.keywords,
         freeExplanation: character.freeExplanation,
-        portraitAsset: character.portraitAsset,
-        shareAsset: character.shareAsset,
+        portraitAsset: assetUrl(character.portraitAsset),
+        shareAsset: assetUrl(character.shareAsset),
+        ...(character.profile ? { profile: character.profile } : {}),
         sortOrder: character.sortOrder,
         globalVector: Object.fromEntries(
           ANSWER_MYSTERY_GLOBAL_DIMENSION_IDS.map((dimensionId) => [

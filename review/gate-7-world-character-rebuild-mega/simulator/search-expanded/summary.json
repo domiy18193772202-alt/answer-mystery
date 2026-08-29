@@ -1,0 +1,78 @@
+{
+  "summaries": [
+    {
+      "key": "three-kingdoms",
+      "samples": 10000,
+      "zeroSampleHits": 3,
+      "low": 5,
+      "high": 0,
+      "overlap": 3,
+      "unvisitedBranches": [],
+      "actualExamples": 24,
+      "unresolved": []
+    },
+    {
+      "key": "shanhai",
+      "samples": 10000,
+      "zeroSampleHits": 3,
+      "low": 6,
+      "high": 0,
+      "overlap": 1,
+      "unvisitedBranches": [],
+      "actualExamples": 23,
+      "unresolved": ["character.gate7.shanhai.baize"]
+    },
+    {
+      "key": "journey-west",
+      "samples": 10000,
+      "zeroSampleHits": 6,
+      "low": 5,
+      "high": 0,
+      "overlap": 1,
+      "unvisitedBranches": [],
+      "actualExamples": 19,
+      "unresolved": [
+        "character.gate7.journey-west.puti-zushi",
+        "character.gate7.journey-west.rulai",
+        "character.gate7.journey-west.wuchao",
+        "character.gate7.journey-west.guanyin",
+        "character.gate7.journey-west.pilanpo"
+      ]
+    },
+    {
+      "key": "honor-of-kings",
+      "samples": 10000,
+      "zeroSampleHits": 1,
+      "low": 5,
+      "high": 0,
+      "overlap": 1,
+      "unvisitedBranches": [],
+      "actualExamples": 23,
+      "unresolved": ["character.gate7.honor-of-kings.hok-191"]
+    },
+    {
+      "key": "afterlight",
+      "samples": 10000,
+      "zeroSampleHits": 0,
+      "low": 7,
+      "high": 0,
+      "overlap": 2,
+      "unvisitedBranches": [],
+      "actualExamples": 16,
+      "unresolved": []
+    },
+    {
+      "key": "greek-myth",
+      "samples": 10000,
+      "zeroSampleHits": 3,
+      "low": 7,
+      "high": 0,
+      "overlap": 0,
+      "unvisitedBranches": [],
+      "actualExamples": 22,
+      "unresolved": ["character.gate7.greek-myth.prometheus", "character.gate7.greek-myth.antigone"]
+    }
+  ],
+  "templateFindings": [],
+  "syntheticOnly": true
+}

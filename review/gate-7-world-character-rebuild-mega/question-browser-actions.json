@@ -1,0 +1,190 @@
+[
+  {
+    "at": "2026-08-28T17:19:04.525Z",
+    "url": "http://localhost:3100/test/three-kingdoms-rebuild/question/6",
+    "title": "一个无名书吏指出主将算错了路程。",
+    "method": "B\n私下再核两处驿站，确认后由主将更正。\n选择",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:19:08.282Z",
+    "url": "http://localhost:3100/test/three-kingdoms-rebuild/question/7",
+    "title": "城门已开，守将提出只带亲兵离城。",
+    "method": "C\n坚持先交亲兵名册，保证逐人安全后再放行。\n选择",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:19:11.990Z",
+    "url": "http://localhost:3100/test/three-kingdoms-rebuild/question/8",
+    "title": "盟友越过约定的边线，却替你挡住了一次突袭。",
+    "method": "2\n认可这次临机行动，暂不把边线争议写进庆功文。\n选择",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:19:27.527Z",
+    "url": "http://localhost:3100/test/three-kingdoms-rebuild/question/9",
+    "title": "一份敌营来信，要先拿什么判断可信度？",
+    "method": "下移 书信细节与近日斥候观察是否吻合。",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:19:31.220Z",
+    "url": "http://localhost:3100/test/three-kingdoms-rebuild/question/10",
+    "title": "军中两人争同一份战功，你怎样安排庆功席？",
+    "method": "A\n按已公布的军功规则定首功，另设守援之赏。\n选择",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:19:34.930Z",
+    "url": "http://localhost:3100/test/three-kingdoms-rebuild/question/11",
+    "title": "山道忽然让出一条近路，你是否拆分队伍？",
+    "method": "B\n全军同速，错过窗口也保住队伍完整。\n选择",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:19:38.955Z",
+    "url": "http://localhost:3100/test/three-kingdoms-rebuild/question/12",
+    "title": "战后剩下十二袋种粮，哪一项先恢复？",
+    "method": "allocation 12, 3 recipients",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:19:42.651Z",
+    "url": "http://localhost:3100/test/three-kingdoms-rebuild/question/13",
+    "title": "你举荐的人犯了错，朝议先问你的责任。",
+    "method": "D\n请他自己提交补救方案，决定是否留任。\n选择",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:20:06.333Z",
+    "url": "http://localhost:3100/test/three-kingdoms-rebuild/question/14",
+    "title": "再守一季，还是趁新援未到主动出击？",
+    "method": "1\n守住粮道与城池，把余力用来恢复生产。\n选择",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:20:19.102Z",
+    "url": "http://localhost:3100/test/three-kingdoms-rebuild/question/15",
+    "title": "撤军前，旧部请求你替一位敌方故友说情。",
+    "method": "A\n说明旧恩但退出裁决，让独立官员审理。\n选择",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:20:23.236Z",
+    "url": "http://localhost:3100/test/three-kingdoms-rebuild/question/16",
+    "title": "把印信交给继任者时，你最先交代什么？",
+    "method": "下移 哪些承诺还没兑现，谁一直在等答复。",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:20:26.981Z",
+    "url": "http://localhost:3100/test/three-kingdoms-rebuild/question/17",
+    "title": "没有人见证你守住的那座小城。",
+    "method": "C\n留在当地完成复耕，比等一纸诏书更踏实。\n选择",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:20:27.911Z",
+    "url": "http://localhost:3100/test/three-kingdoms-rebuild/question/18",
+    "title": "天下尚未安定，你愿留下怎样的一条规矩？",
+    "method": "D\n遇到局势突变，前线有权在限定范围内改令。\n选择",
+    "completedFinal": true
+  },
+  {
+    "at": "2026-08-28T17:26:18.091Z",
+    "url": "http://localhost:3100/test/shanhai-rebuild/question/1",
+    "title": "雾散后，哪幅山海意象让你愿意停留？",
+    "method": "仰望山脊，等巨大的眼睛缓缓睁开。",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:26:21.783Z",
+    "url": "http://localhost:3100/test/shanhai-rebuild/question/2",
+    "title": "泉眼旁的石刻只刻了“不可取尽”。",
+    "method": "C\n留在泉边等人，商量共同分配的方法。\n选择",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:26:25.486Z",
+    "url": "http://localhost:3100/test/shanhai-rebuild/question/3",
+    "title": "没有路标的边界，是否仍然算边界？",
+    "method": "2\n留一根回绳，走进林内验证自己的判断。\n选择",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:29:37.092Z",
+    "url": "http://localhost:3100/test/shanhai-rebuild/question/5",
+    "title": "山神没有开口，却把一块裂石推到你面前。",
+    "method": "C\n把自己的种子放在旁边，试着建立交换。\n选择",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:29:40.967Z",
+    "url": "http://localhost:3100/test/shanhai-rebuild/question/6",
+    "title": "为暂居的山谷留一个记号，你选择哪种守望？",
+    "method": "龟蛇相依，在水边等季节归来。",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:29:44.714Z",
+    "url": "http://localhost:3100/test/shanhai-rebuild/question/7",
+    "title": "一条河开始倒流，沿岸的人却说生活更好了。",
+    "method": "A\n把“灾兆”改为“变化”，逐段记下受益与受损。\n选择",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:29:48.477Z",
+    "url": "http://localhost:3100/test/shanhai-rebuild/question/8",
+    "title": "古树愿意让路，条件是你不再记住它的名字。",
+    "method": "2\n留下名字，另寻道路并承担更长的等待。\n选择",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:30:00.653Z",
+    "url": "http://localhost:3100/test/shanhai-rebuild/question/9",
+    "title": "异兽留下的足迹越来越像你的脚印。",
+    "method": "C\n让它先走一段，试着跟随一个不同的向导。\n选择",
+    "completedFinal": false
+  },
+  {
+    "url": "http://localhost:3100/test/shanhai-rebuild/question/10",
+    "title": "新生的角能劈开山石，也会让你再进不了旧屋。",
+    "method": "slider fill 67 via rendered input",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:30:08.161Z",
+    "url": "http://localhost:3100/test/shanhai-rebuild/question/11",
+    "title": "会发光的种子只能种在没有人居住的地方。",
+    "method": "A\n自己去荒地住一季，先证明它能成活。\n选择",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:30:12.026Z",
+    "url": "http://localhost:3100/test/shanhai-rebuild/question/12",
+    "title": "旅程尽头，你想把哪种力量带回人间？",
+    "method": "不服终局，让失败后仍有继续行动的身体。",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:30:15.776Z",
+    "url": "http://localhost:3100/test/shanhai-rebuild/question/13",
+    "title": "你的图册与另一位旅人的图册互相矛盾。",
+    "method": "C\n寻找两次经历共有的地标，先建立可以沟通的部分。\n选择",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:30:19.529Z",
+    "url": "http://localhost:3100/test/shanhai-rebuild/question/14",
+    "title": "最后一座门，只准你带着疑问或答案离开。",
+    "method": "2\n保留尚未解释的疑问，给下一次相遇留空。\n选择",
+    "completedFinal": false
+  },
+  {
+    "at": "2026-08-28T17:30:43.246Z",
+    "url": "http://localhost:3100/test/shanhai-rebuild/question/15",
+    "title": "归乡时，村口的小兽认不出你了。",
+    "method": "D\n邀请邻人听见你的变化，不把它藏成秘密。\n选择",
+    "completedFinal": true
+  }
+]

@@ -1,0 +1,748 @@
+- RootWebArea "答案秘境｜回响门庭"
+- none
+- none
+- none
+- complementary
+- none
+- banner
+- main
+- generic
+- generic
+- strong
+- none
+- StaticText "正式 Client 组件 / 合成回答 / 无用户记录"
+- button "查看示例回答"
+- button "答案秘境"
+- none
+- StaticText "RESULT / 01"
+- region "01 Identity / 身份"
+- none
+- region "蔡琰，字文姬；汉末文士与音乐家"
+- region "为什么你像蔡文姬"
+- region "你和蔡文姬哪里不同"
+- region "本次倾向与人物参照"
+- region "与你相近的另外几位"
+- generic
+- none
+- generic
+- paragraph
+- generic
+- alert
+- StaticText "DRAFT · 只读预览"
+- InlineTextBox "正式 Client 组件 / 合成回答 / 无用户记录"
+- StaticText "查看示例回答"
+- StaticText "答案秘境"
+- InlineTextBox "RESULT / 01"
+- none
+- StaticText "01 / IDENTITY"
+- generic
+- paragraph
+- heading "蔡琰，字文姬；汉末文士与音乐家"
+- paragraph
+- DescriptionList
+- heading "留下这些事迹的人"
+- list
+- none
+- generic
+- generic
+- generic
+- paragraph
+- heading "为什么你像蔡文姬"
+- none
+- article
+- article
+- article
+- paragraph
+- heading "你和蔡文姬哪里不同"
+- article
+- article
+- heading "本次倾向与人物参照"
+- paragraph
+- none
+- none
+- strong
+- none
+- meter "社交动能本次倾向": 38.8535041809082
+- none
+- StaticText "你 "
+- StaticText "38.9"
+- StaticText " · 人物 "
+- StaticText "36.0"
+- none
+- strong
+- none
+- meter "探索倾向本次倾向": 34.30388259887695
+- none
+- StaticText "你 "
+- StaticText "34.3"
+- StaticText " · 人物 "
+- StaticText "63.0"
+- none
+- strong
+- none
+- meter "决策温度本次倾向": 50.717506408691406
+- none
+- StaticText "你 "
+- StaticText "50.7"
+- StaticText " · 人物 "
+- StaticText "78.0"
+- none
+- strong
+- none
+- meter "行动秩序本次倾向": 42.05646896362305
+- none
+- StaticText "你 "
+- StaticText "42.1"
+- StaticText " · 人物 "
+- StaticText "67.0"
+- none
+- strong
+- none
+- meter "风险姿态本次倾向": 38.36114501953125
+- none
+- StaticText "你 "
+- StaticText "38.4"
+- StaticText " · 人物 "
+- StaticText "35.0"
+- none
+- strong
+- none
+- meter "主导倾向本次倾向": 19.92409896850586
+- none
+- StaticText "你 "
+- StaticText "19.9"
+- StaticText " · 人物 "
+- StaticText "35.0"
+- none
+- strong
+- none
+- meter "原则弹性本次倾向": 47.68199157714844
+- none
+- StaticText "你 "
+- StaticText "47.7"
+- StaticText " · 人物 "
+- StaticText "73.0"
+- none
+- strong
+- none
+- meter "压力节奏本次倾向": 51.51515197753906
+- none
+- StaticText "你 "
+- StaticText "51.5"
+- StaticText " · 人物 "
+- StaticText "63.0"
+- none
+- strong
+- none
+- meter "结盟与独断本次倾向": 46.54172134399414
+- none
+- StaticText "你 "
+- StaticText "46.5"
+- StaticText " · 人物 "
+- StaticText "26.0"
+- none
+- strong
+- none
+- meter "仁义与功利本次倾向": 42.08164978027344
+- none
+- StaticText "你 "
+- StaticText "42.1"
+- StaticText " · 人物 "
+- StaticText "24.0"
+- none
+- strong
+- none
+- meter "耐候与直进本次倾向": 36.042694091796875
+- none
+- StaticText "你 "
+- StaticText "36.0"
+- StaticText " · 人物 "
+- StaticText "27.0"
+- none
+- strong
+- none
+- meter "守成与拓展本次倾向": 38.86897659301758
+- none
+- StaticText "你 "
+- StaticText "38.9"
+- StaticText " · 人物 "
+- StaticText "25.0"
+- none
+- strong
+- none
+- meter "谋略与武勇本次倾向": 26.119403839111328
+- none
+- StaticText "你 "
+- StaticText "26.1"
+- StaticText " · 人物 "
+- StaticText "24.0"
+- group
+- heading "与你相近的另外几位"
+- paragraph
+- none
+- article
+- article
+- article
+- group
+- paragraph
+- link "查看阶段画像"
+- link "去另一个世界，看看不同的你"
+- group
+- none
+- none
+- StaticText "03"
+- none
+- paragraph
+- heading "记忆、表达、韧性、珍惜"
+- list "身份关键词"
+- StaticText "本页为 Studio 合成回答的只读预览；没有创建用户测试、Guest Claim、阶段画像、分享或付费记录。"
+- generic
+- InlineTextBox "DRAFT · 只读预览"
+- InlineTextBox "查看示例回答"
+- InlineTextBox "答案秘境"
+- InlineTextBox "01 / IDENTITY"
+- image "蔡文姬的独立人物画面"
+- generic
+- StaticText "人物档案 · "
+- StaticText "历史资料"
+- StaticText "蔡琰，字文姬；汉末文士与音乐家"
+- StaticText "蔡琰经历战乱、离散与返乡，她的才学并不只是被动苦难的装饰。关于诗作归属存在讨论，本档案只将史传所述的记忆、文字和求情行动作为主要依据。这里看见的是在失去之后继续保存文化与表达自身经验的能力。"
+- none
+- term "所属"
+- definition
+- none
+- term "身份类型"
+- definition
+- none
+- term "人物称号"
+- definition
+- StaticText "留下这些事迹的人"
+- listitem
+- listitem
+- heading "优势"
+- list
+- heading "盲点"
+- list
+- heading "珍视之物"
+- list
+- StaticText "从你的实际回答出发"
+- StaticText "为什么你像"
+- StaticText "蔡文姬"
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "26.1"
+- none
+- StaticText "人物 "
+- StaticText "24.0"
+- none
+- StaticText "差值 "
+- StaticText "2.1"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "38.9"
+- none
+- StaticText "人物 "
+- StaticText "36.0"
+- none
+- StaticText "差值 "
+- StaticText "2.9"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "38.4"
+- none
+- StaticText "人物 "
+- StaticText "35.0"
+- none
+- StaticText "差值 "
+- StaticText "3.4"
+- group
+- StaticText "相似，仍保留距离"
+- StaticText "你和"
+- StaticText "蔡文姬"
+- StaticText "哪里不同"
+- heading "探索倾向"
+- paragraph
+- StaticText "本次 "
+- StaticText "34.3"
+- StaticText " / 人物 "
+- StaticText "63.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "28.7"
+- heading "决策温度"
+- paragraph
+- StaticText "本次 "
+- StaticText "50.7"
+- StaticText " / 人物 "
+- StaticText "78.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "27.3"
+- StaticText "本次倾向与人物参照"
+- StaticText "数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。"
+- StaticText "社交动能"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "38.9"
+- InlineTextBox " · 人物 "
+- InlineTextBox "36.0"
+- StaticText "探索倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "34.3"
+- InlineTextBox " · 人物 "
+- InlineTextBox "63.0"
+- StaticText "决策温度"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "50.7"
+- InlineTextBox " · 人物 "
+- InlineTextBox "78.0"
+- StaticText "行动秩序"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "42.1"
+- InlineTextBox " · 人物 "
+- InlineTextBox "67.0"
+- StaticText "风险姿态"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "38.4"
+- InlineTextBox " · 人物 "
+- InlineTextBox "35.0"
+- StaticText "主导倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "19.9"
+- InlineTextBox " · 人物 "
+- InlineTextBox "35.0"
+- StaticText "原则弹性"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "47.7"
+- InlineTextBox " · 人物 "
+- InlineTextBox "73.0"
+- StaticText "压力节奏"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "51.5"
+- InlineTextBox " · 人物 "
+- InlineTextBox "63.0"
+- StaticText "结盟与独断"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "46.5"
+- InlineTextBox " · 人物 "
+- InlineTextBox "26.0"
+- StaticText "仁义与功利"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "42.1"
+- InlineTextBox " · 人物 "
+- InlineTextBox "24.0"
+- StaticText "耐候与直进"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "36.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "27.0"
+- StaticText "守成与拓展"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "38.9"
+- InlineTextBox " · 人物 "
+- InlineTextBox "25.0"
+- StaticText "谋略与武勇"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "26.1"
+- InlineTextBox " · 人物 "
+- InlineTextBox "24.0"
+- none
+- DisclosureTriangle "人物偏好与原始排序"
+- none
+- StaticText "与你相近的另外几位"
+- StaticText "取自本次原始排名，不是预先固定的推荐名单。"
+- image "甄氏"
+- heading "甄氏"
+- paragraph
+- generic
+- image "黄月英"
+- heading "黄月英"
+- paragraph
+- generic
+- image "貂蝉"
+- heading "貂蝉"
+- paragraph
+- generic
+- none
+- DisclosureTriangle "人物来源与解读边界"
+- none
+- StaticText "保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。"
+- StaticText "查看阶段画像"
+- StaticText "去另一个世界，看看不同的你"
+- none
+- DisclosureTriangle "深入解读与报告预留"
+- none
+- InlineTextBox "03"
+- StaticText "TRAITS / 身份关键词"
+- StaticText "记忆、表达、韧性、珍惜"
+- listitem
+- listitem
+- listitem
+- listitem
+- InlineTextBox "本页为 Studio 合成回答的只读预览；没有创建用户"
+- InlineTextBox "测试、Guest Claim、阶段画像、分享或付费记录。"
+- none
+- paragraph
+- heading "蔡文姬"
+- paragraph
+- none
+- strong
+- none
+- StaticText "%"
+- LineBreak "
+"
+- StaticText "契合度"
+- InlineTextBox "人物档案 · "
+- InlineTextBox "历史资料"
+- InlineTextBox "蔡琰，字文姬；汉末文士与"
+- InlineTextBox "音乐家"
+- InlineTextBox "蔡琰经历战乱、离散与返乡，她的才学并不只"
+- InlineTextBox "是被动苦难的装饰。关于诗作归属存在讨论，"
+- InlineTextBox "本档案只将史传所述的记忆、文字和求情行动"
+- InlineTextBox "作为主要依据。这里看见的是在失去之后继续"
+- InlineTextBox "保存文化与表达自身经验的能力。"
+- StaticText "所属"
+- StaticText "蔡琰，字文姬"
+- StaticText "身份类型"
+- StaticText "人类／文学人物"
+- StaticText "人物称号"
+- StaticText "把失散的记忆重新写回"
+- InlineTextBox "留下这些事迹的人"
+- none
+- StaticText "01"
+- none
+- heading "归汉以后"
+- paragraph
+- StaticText "《后汉书》卷八十四《列女传·董祀妻》"
+- none
+- StaticText "02"
+- none
+- heading "追记旧书"
+- paragraph
+- StaticText "《后汉书》卷八十四《列女传·董祀妻》"
+- StaticText "优势"
+- listitem
+- listitem
+- StaticText "盲点"
+- listitem
+- listitem
+- StaticText "珍视之物"
+- listitem
+- listitem
+- InlineTextBox "从你的实际回答出发"
+- InlineTextBox "为什么你像"
+- InlineTextBox "蔡文姬"
+- heading "更重视谋略"
+- none
+- StaticText "谋略与武勇"
+- StaticText "在「粮册少了三百石，第一封军令写给谁？」中，你选择「派亲信沿运粮路线逐站核验，暂缓追责。」。这题的信号位于谋略（0.0）。综合本次回答，你的谋略与武勇为 26.1，接近蔡文姬在「更重视谋略」上的参照值 24.0，差值 2.1。"
+- InlineTextBox "本次 "
+- InlineTextBox "26.1"
+- InlineTextBox "人物 "
+- InlineTextBox "24.0"
+- InlineTextBox "差值 "
+- InlineTextBox "2.1"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "更重视内敛"
+- none
+- StaticText "社交动能"
+- StaticText "在「对岸愿意结盟，却要你先交出渡口的钥匙。」中，你选择「设双方轮值，钥匙与调兵令分开保管。」。这题的信号位于独立蓄能（0.0）。综合本次回答，你的社交动能为 38.9，接近蔡文姬在「更重视内敛」上的参照值 36.0，差值 2.9。"
+- InlineTextBox "本次 "
+- InlineTextBox "38.9"
+- InlineTextBox "人物 "
+- InlineTextBox "36.0"
+- InlineTextBox "差值 "
+- InlineTextBox "2.9"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "更重视审慎"
+- none
+- StaticText "风险姿态"
+- StaticText "在「一个无名书吏指出主将算错了路程。」中，你选择「让书吏当场讲完，接受临时改令带来的难堪。」。这题的信号位于保留安全余量（0.0）。综合本次回答，你的风险姿态为 38.4，接近蔡文姬在「更重视审慎」上的参照值 35.0，差值 3.4。"
+- InlineTextBox "本次 "
+- InlineTextBox "38.4"
+- InlineTextBox "人物 "
+- InlineTextBox "35.0"
+- InlineTextBox "差值 "
+- InlineTextBox "3.4"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- InlineTextBox "相似，仍保留距离"
+- InlineTextBox "你和"
+- InlineTextBox "蔡文姬"
+- InlineTextBox "哪里不同"
+- StaticText "探索倾向"
+- StaticText "在「新任县令上任七日，你把哪三件事排在最前？」中，你选择「重开粥棚和登记失散家属。 → 核实税籍、军粮与仓门钥匙。 → 与邻县互通道路和警报。」。这题的信号位于信任已验证的办法（0.0）。综合本次回答，你在探索倾向上比蔡文姬更倾向于信任已验证的办法：你的 34.3 与人物的 63.0 相差 28.7。差异对应人物档案中的「更重视探索」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "34.3"
+- InlineTextBox " / 人物 "
+- InlineTextBox "63.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "28.7"
+- StaticText "决策温度"
+- StaticText "在「城门已开，守将提出只带亲兵离城。」中，你选择「允许离城，派骑兵远距跟随至约定边界。」。这题的信号位于先做理性权衡（0.0）。综合本次回答，你在决策温度上比蔡文姬更倾向于先做理性权衡：你的 50.7 与人物的 78.0 相差 27.3。差异对应人物档案中的「更重视温情」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "50.7"
+- InlineTextBox " / 人物 "
+- InlineTextBox "78.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "27.3"
+- InlineTextBox "本次倾向与人物参照"
+- InlineTextBox "数值来自本次 Engine；人物向量是内容作者的解释"
+- InlineTextBox "性设定，并非真实人物的心理测量。"
+- InlineTextBox "社交动能"
+- generic
+- InlineTextBox "探索倾向"
+- generic
+- InlineTextBox "决策温度"
+- generic
+- InlineTextBox "行动秩序"
+- generic
+- InlineTextBox "风险姿态"
+- generic
+- InlineTextBox "主导倾向"
+- generic
+- InlineTextBox "原则弹性"
+- generic
+- InlineTextBox "压力节奏"
+- generic
+- InlineTextBox "结盟与独断"
+- generic
+- InlineTextBox "仁义与功利"
+- generic
+- InlineTextBox "耐候与直进"
+- generic
+- InlineTextBox "守成与拓展"
+- generic
+- InlineTextBox "谋略与武勇"
+- generic
+- none
+- none
+- StaticText "人物偏好与原始排序"
+- InlineTextBox "与你相近的另外几位"
+- InlineTextBox "取自本次原始排名，不是预先固定的推荐名单。"
+- StaticText "甄氏"
+- StaticText "魏文帝甄夫人；史传中的家庭与宫廷人物"
+- StaticText "相似度 "
+- StaticText "82.1"
+- StaticText "%"
+- StaticText "黄月英"
+- StaticText "诸葛亮之妻的后世通称；以才学见长的文化形象"
+- StaticText "相似度 "
+- StaticText "82.1"
+- StaticText "%"
+- StaticText "貂蝉"
+- StaticText "《三国演义》中的文学人物；连环计的重要执行者"
+- StaticText "相似度 "
+- StaticText "82.0"
+- StaticText "%"
+- none
+- none
+- StaticText "人物来源与解读边界"
+- InlineTextBox "保存后，本次全局八维可加入阶段画像；世界独有的"
+- InlineTextBox "局部维度不会混入跨世界平均。"
+- InlineTextBox "查看阶段画像"
+- InlineTextBox "去另一个世界，看看不同的你"
+- none
+- none
+- StaticText "深入解读与报告预留"
+- InlineTextBox "TRAITS / 身份关键词"
+- InlineTextBox "记忆、表达、韧性、珍"
+- InlineTextBox "惜"
+- StaticText "记忆"
+- generic
+- StaticText "表达"
+- generic
+- StaticText "韧性"
+- generic
+- StaticText "珍惜"
+- StaticText "你在三国秘境最接近"
+- StaticText "蔡文姬"
+- StaticText "把失散的记忆重新写回"
+- StaticText "82.1"
+- InlineTextBox "%"
+- InlineTextBox "
+"
+- InlineTextBox "契合度"
+- InlineTextBox "所属"
+- InlineTextBox "蔡琰，字文姬"
+- InlineTextBox "身份类型"
+- InlineTextBox "人类／文学人物"
+- InlineTextBox "人物称号"
+- InlineTextBox "把失散的记忆重新写回"
+- InlineTextBox "01"
+- StaticText "归汉以后"
+- StaticText "被迎回后重新进入中原社会，生活与亲缘仍承担离散的代价。"
+- InlineTextBox "《后汉书》卷八十四《列女传·董祀妻》"
+- InlineTextBox "02"
+- StaticText "追记旧书"
+- StaticText "向曹操说明家藏散失情况，并凭记忆追写尚能记得的篇章。"
+- InlineTextBox "《后汉书》卷八十四《列女传·董祀妻》"
+- InlineTextBox "优势"
+- ListMarker "• "
+- StaticText "能够把细微经验保存成可传递的文字"
+- ListMarker "• "
+- StaticText "在剧烈变化后仍维护内在秩序"
+- InlineTextBox "盲点"
+- ListMarker "• "
+- StaticText "容易长期背负已经失去的关系"
+- ListMarker "• "
+- StaticText "可能把照顾记忆放在自己的恢复之前"
+- InlineTextBox "珍视之物"
+- ListMarker "• "
+- StaticText "人的经历值得被认真记录"
+- ListMarker "• "
+- StaticText "流离不能抹去学识与声音"
+- StaticText "更重视谋略"
+- InlineTextBox "谋略与武勇"
+- InlineTextBox "在「粮册少了三百石，第一封军令写给谁？」"
+- InlineTextBox "中，你选择「派亲信沿运粮路线逐站核验，暂"
+- InlineTextBox "缓追责。」。这题的信号位于谋略（0.0）。综合"
+- InlineTextBox "本次回答，你的谋略与武勇为 26.1，接近蔡文"
+- InlineTextBox "姬在「更重视谋略」上的参照值 24.0，差值 "
+- InlineTextBox "2.1。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "更重视内敛"
+- InlineTextBox "社交动能"
+- InlineTextBox "在「对岸愿意结盟，却要你先交出渡口的钥"
+- InlineTextBox "匙。」中，你选择「设双方轮值，钥匙与调兵令"
+- InlineTextBox "分开保管。」。这题的信号位于独立蓄能"
+- InlineTextBox "（0.0）。综合本次回答，你的社交动能为 "
+- InlineTextBox "38.9，接近蔡文姬在「更重视内敛」上的参照"
+- InlineTextBox "值 36.0，差值 2.9。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "更重视审慎"
+- InlineTextBox "风险姿态"
+- InlineTextBox "在「一个无名书吏指出主将算错了路程。」中，"
+- InlineTextBox "你选择「让书吏当场讲完，接受临时改令带来"
+- InlineTextBox "的难堪。」。这题的信号位于保留安全余量"
+- InlineTextBox "（0.0）。综合本次回答，你的风险姿态为 "
+- InlineTextBox "38.4，接近蔡文姬在「更重视审慎」上的参照"
+- InlineTextBox "值 35.0，差值 3.4。"
+- none
+- none
+- StaticText "查看回答依据"
+- InlineTextBox "探索倾向"
+- InlineTextBox "在「新任县令上任七日，你把哪三件事排在最前？」"
+- InlineTextBox "中，你选择「重开粥棚和登记失散家属。 → 核实税"
+- InlineTextBox "籍、军粮与仓门钥匙。 → 与邻县互通道路和警"
+- InlineTextBox "报。」。这题的信号位于信任已验证的办法（0.0）。"
+- InlineTextBox "综合本次回答，你在探索倾向上比蔡文姬更倾向于"
+- InlineTextBox "信任已验证的办法：你的 34.3 与人物的 63.0 相差 "
+- InlineTextBox "28.7。差异对应人物档案中的「更重视探索」，不表"
+- InlineTextBox "示能力高低。"
+- InlineTextBox "决策温度"
+- InlineTextBox "在「城门已开，守将提出只带亲兵离城。」中，你选"
+- InlineTextBox "择「允许离城，派骑兵远距跟随至约定边界。」。这"
+- InlineTextBox "题的信号位于先做理性权衡（0.0）。综合本次回"
+- InlineTextBox "答，你在决策温度上比蔡文姬更倾向于先做理性权"
+- InlineTextBox "衡：你的 50.7 与人物的 78.0 相差 27.3。差异对应"
+- InlineTextBox "人物档案中的「更重视温情」，不表示能力高低。"
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- InlineTextBox "人物偏好与原始排序"
+- InlineTextBox "甄氏"
+- InlineTextBox "魏文帝甄夫人；史传中的家庭与宫廷人"
+- InlineTextBox "物"
+- InlineTextBox "相似度 "
+- InlineTextBox "82.1"
+- InlineTextBox "%"
+- InlineTextBox "黄月英"
+- InlineTextBox "诸葛亮之妻的后世通称；以才学见长的"
+- InlineTextBox "文化形象"
+- InlineTextBox "相似度 "
+- InlineTextBox "82.1"
+- InlineTextBox "%"
+- InlineTextBox "貂蝉"
+- InlineTextBox "《三国演义》中的文学人物；连环计的"
+- InlineTextBox "重要执行者"
+- InlineTextBox "相似度 "
+- InlineTextBox "82.0"
+- InlineTextBox "%"
+- InlineTextBox "人物来源与解读边界"
+- InlineTextBox "深入解读与报告预留"
+- InlineTextBox "记忆"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "表达"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "韧性"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "珍惜"
+- InlineTextBox "你在三国秘境最接近"
+- InlineTextBox "蔡文姬"
+- InlineTextBox "把失散的记忆重新写回"
+- InlineTextBox "82.1"
+- InlineTextBox "归汉以后"
+- InlineTextBox "被迎回后重新进入中原社会，生活与亲缘仍"
+- InlineTextBox "承担离散的代价。"
+- InlineTextBox "追记旧书"
+- InlineTextBox "向曹操说明家藏散失情况，并凭记忆追写尚"
+- InlineTextBox "能记得的篇章。"
+- none
+- InlineTextBox "能够把细微经验保存成可传递的文字"
+- none
+- InlineTextBox "在剧烈变化后仍维护内在秩序"
+- none
+- InlineTextBox "容易长期背负已经失去的关系"
+- none
+- InlineTextBox "可能把照顾记忆放在自己的恢复之前"
+- none
+- InlineTextBox "人的经历值得被认真记录"
+- none
+- InlineTextBox "流离不能抹去学识与声音"
+- InlineTextBox "更重视谋略"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "更重视内敛"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "更重视审慎"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "·"
+- InlineTextBox "·"
+- InlineTextBox "·"

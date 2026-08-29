@@ -1,0 +1,26 @@
+
+ RUN  v4.1.11 D:/Projects2/answer-mystery
+
+ ❯ tests/integration/gate-7-world-rebuild-postgres.integration.test.ts (12 tests | 1 failed | 11 skipped) 25ms
+     × preserves historical rows byte-for-byte and reads them with the new adapter after two migration runs 5ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/gate-7-world-rebuild-postgres.integration.test.ts > Gate 7 real PostgreSQL typed experience, historical identity and publication
+Error: connect ECONNREFUSED 127.0.0.1:55435
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/gate-7-world-rebuild-postgres.integration.test.ts > Gate 6 formal database to Gate 7 additive migration > preserves historical rows byte-for-byte and reads them with the new adapter after two migration runs
+Error: connect ECONNREFUSED 127.0.0.1:55435
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+   Start at  11:07:48
+   Duration  3.60s (transform 1.30s, setup 0ms, import 2.83s, tests 25ms, environment 0ms)
+
+EXIT_CODE=1

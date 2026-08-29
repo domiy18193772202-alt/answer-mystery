@@ -1,0 +1,638 @@
+[
+  {
+    "characterId": "character.gate7.greek-myth.icarus",
+    "preference": "unrestricted",
+    "selectedRawRank": 1,
+    "rawRanking": [
+      {
+        "characterId": "character.gate7.greek-myth.icarus",
+        "distance": 14.71446682569163,
+        "similarity": 85.28553317430837
+      },
+      {
+        "characterId": "character.gate7.greek-myth.poseidon",
+        "distance": 17.99249401351151,
+        "similarity": 82.0075059864885
+      },
+      {
+        "characterId": "character.gate7.greek-myth.dionysus",
+        "distance": 18.178917907257407,
+        "similarity": 81.82108209274259
+      },
+      {
+        "characterId": "character.gate7.greek-myth.odysseus",
+        "distance": 21.58449730760977,
+        "similarity": 78.41550269239023
+      },
+      {
+        "characterId": "character.gate7.greek-myth.hermes",
+        "distance": 23.052388626392858,
+        "similarity": 76.94761137360715
+      },
+      {
+        "characterId": "character.gate7.greek-myth.atalanta",
+        "distance": 23.952920850559604,
+        "similarity": 76.04707914944039
+      },
+      {
+        "characterId": "character.gate7.greek-myth.achilles",
+        "distance": 24.571330735714497,
+        "similarity": 75.4286692642855
+      },
+      {
+        "characterId": "character.gate7.greek-myth.aphrodite",
+        "distance": 24.706644757214644,
+        "similarity": 75.29335524278535
+      },
+      {
+        "characterId": "character.gate7.greek-myth.heracles",
+        "distance": 26.70169713332001,
+        "similarity": 73.29830286667999
+      },
+      {
+        "characterId": "character.gate7.greek-myth.zeus",
+        "distance": 28.752544236632104,
+        "similarity": 71.2474557633679
+      },
+      {
+        "characterId": "character.gate7.greek-myth.ariadne",
+        "distance": 32.092574952511654,
+        "similarity": 67.90742504748835
+      },
+      {
+        "characterId": "character.gate7.greek-myth.artemis",
+        "distance": 33.723535985442126,
+        "similarity": 66.27646401455787
+      },
+      {
+        "characterId": "character.gate7.greek-myth.apollo",
+        "distance": 34.03809032836306,
+        "similarity": 65.96190967163693
+      },
+      {
+        "characterId": "character.gate7.greek-myth.prometheus",
+        "distance": 34.3208726060397,
+        "similarity": 65.6791273939603
+      },
+      {
+        "characterId": "character.gate7.greek-myth.persephone",
+        "distance": 35.58895476028598,
+        "similarity": 64.41104523971401
+      },
+      {
+        "characterId": "character.gate7.greek-myth.antigone",
+        "distance": 36.97508018667686,
+        "similarity": 63.02491981332314
+      },
+      {
+        "characterId": "character.gate7.greek-myth.hera",
+        "distance": 36.98558141946243,
+        "similarity": 63.01441858053757
+      },
+      {
+        "characterId": "character.gate7.greek-myth.hecate",
+        "distance": 38.11481401569216,
+        "similarity": 61.88518598430784
+      },
+      {
+        "characterId": "character.gate7.greek-myth.hephaestus",
+        "distance": 39.54226501115263,
+        "similarity": 60.45773498884737
+      },
+      {
+        "characterId": "character.gate7.greek-myth.athena",
+        "distance": 40.12144637442595,
+        "similarity": 59.87855362557405
+      },
+      {
+        "characterId": "character.gate7.greek-myth.demeter",
+        "distance": 44.11087227339189,
+        "similarity": 55.88912772660811
+      },
+      {
+        "characterId": "character.gate7.greek-myth.penelope",
+        "distance": 46.06133976204778,
+        "similarity": 53.93866023795222
+      },
+      {
+        "characterId": "character.gate7.greek-myth.hades",
+        "distance": 46.63205903292755,
+        "similarity": 53.36794096707245
+      },
+      {
+        "characterId": "character.gate7.greek-myth.hestia",
+        "distance": 54.38893895029203,
+        "similarity": 45.61106104970797
+      }
+    ],
+    "normalized": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "socialEnergy",
+          "normalized": 60.462962962962976,
+          "coverage": 0.7333333333333333,
+          "measured": true
+        },
+        {
+          "dimensionId": "exploration",
+          "normalized": 75.54098360655736,
+          "coverage": 0.7333333333333333,
+          "measured": true
+        },
+        {
+          "dimensionId": "decisionWarmth",
+          "normalized": 15.122901678657072,
+          "coverage": 0.9333333333333333,
+          "measured": true
+        },
+        {
+          "dimensionId": "structure",
+          "normalized": 38.43805874840358,
+          "coverage": 0.8666666666666667,
+          "measured": true
+        },
+        {
+          "dimensionId": "risk",
+          "normalized": 77.44888888888889,
+          "coverage": 0.8,
+          "measured": true
+        },
+        {
+          "dimensionId": "dominance",
+          "normalized": 64.17910447761194,
+          "coverage": 0.6666666666666666,
+          "measured": true
+        },
+        {
+          "dimensionId": "principle",
+          "normalized": 12.29700854700855,
+          "coverage": 0.9333333333333333,
+          "measured": true
+        },
+        {
+          "dimensionId": "stress",
+          "normalized": 17.24137931034483,
+          "coverage": 0.4,
+          "measured": true
+        }
+      ]
+    },
+    "local": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "desireVsResponsibility",
+          "raw": 169.8190476190476,
+          "possibleMin": 51.42857142857143,
+          "possibleMax": 431.4285714285714,
+          "coverage": 1,
+          "measured": true,
+          "normalized": 31.155388471177947
+        },
+        {
+          "dimensionId": "fateVsRebellion",
+          "raw": 313.3285714285714,
+          "possibleMin": -102.14285714285714,
+          "possibleMax": 360.71428571428567,
+          "coverage": 0.8666666666666667,
+          "measured": true,
+          "normalized": 89.76234567901236
+        },
+        {
+          "dimensionId": "homeVsGlory",
+          "raw": 46.09285714285715,
+          "possibleMin": -196.42857142857142,
+          "possibleMax": 202.85714285714283,
+          "coverage": 0.7333333333333333,
+          "measured": true,
+          "normalized": 60.738819320214674
+        }
+      ]
+    }
+  },
+  {
+    "characterId": "character.gate7.greek-myth.icarus",
+    "preference": "preferMale",
+    "selectedRawRank": 1,
+    "rawRanking": [
+      {
+        "characterId": "character.gate7.greek-myth.icarus",
+        "distance": 14.71446682569163,
+        "similarity": 85.28553317430837
+      },
+      {
+        "characterId": "character.gate7.greek-myth.poseidon",
+        "distance": 17.99249401351151,
+        "similarity": 82.0075059864885
+      },
+      {
+        "characterId": "character.gate7.greek-myth.dionysus",
+        "distance": 18.178917907257407,
+        "similarity": 81.82108209274259
+      },
+      {
+        "characterId": "character.gate7.greek-myth.odysseus",
+        "distance": 21.58449730760977,
+        "similarity": 78.41550269239023
+      },
+      {
+        "characterId": "character.gate7.greek-myth.hermes",
+        "distance": 23.052388626392858,
+        "similarity": 76.94761137360715
+      },
+      {
+        "characterId": "character.gate7.greek-myth.atalanta",
+        "distance": 23.952920850559604,
+        "similarity": 76.04707914944039
+      },
+      {
+        "characterId": "character.gate7.greek-myth.achilles",
+        "distance": 24.571330735714497,
+        "similarity": 75.4286692642855
+      },
+      {
+        "characterId": "character.gate7.greek-myth.aphrodite",
+        "distance": 24.706644757214644,
+        "similarity": 75.29335524278535
+      },
+      {
+        "characterId": "character.gate7.greek-myth.heracles",
+        "distance": 26.70169713332001,
+        "similarity": 73.29830286667999
+      },
+      {
+        "characterId": "character.gate7.greek-myth.zeus",
+        "distance": 28.752544236632104,
+        "similarity": 71.2474557633679
+      },
+      {
+        "characterId": "character.gate7.greek-myth.ariadne",
+        "distance": 32.092574952511654,
+        "similarity": 67.90742504748835
+      },
+      {
+        "characterId": "character.gate7.greek-myth.artemis",
+        "distance": 33.723535985442126,
+        "similarity": 66.27646401455787
+      },
+      {
+        "characterId": "character.gate7.greek-myth.apollo",
+        "distance": 34.03809032836306,
+        "similarity": 65.96190967163693
+      },
+      {
+        "characterId": "character.gate7.greek-myth.prometheus",
+        "distance": 34.3208726060397,
+        "similarity": 65.6791273939603
+      },
+      {
+        "characterId": "character.gate7.greek-myth.persephone",
+        "distance": 35.58895476028598,
+        "similarity": 64.41104523971401
+      },
+      {
+        "characterId": "character.gate7.greek-myth.antigone",
+        "distance": 36.97508018667686,
+        "similarity": 63.02491981332314
+      },
+      {
+        "characterId": "character.gate7.greek-myth.hera",
+        "distance": 36.98558141946243,
+        "similarity": 63.01441858053757
+      },
+      {
+        "characterId": "character.gate7.greek-myth.hecate",
+        "distance": 38.11481401569216,
+        "similarity": 61.88518598430784
+      },
+      {
+        "characterId": "character.gate7.greek-myth.hephaestus",
+        "distance": 39.54226501115263,
+        "similarity": 60.45773498884737
+      },
+      {
+        "characterId": "character.gate7.greek-myth.athena",
+        "distance": 40.12144637442595,
+        "similarity": 59.87855362557405
+      },
+      {
+        "characterId": "character.gate7.greek-myth.demeter",
+        "distance": 44.11087227339189,
+        "similarity": 55.88912772660811
+      },
+      {
+        "characterId": "character.gate7.greek-myth.penelope",
+        "distance": 46.06133976204778,
+        "similarity": 53.93866023795222
+      },
+      {
+        "characterId": "character.gate7.greek-myth.hades",
+        "distance": 46.63205903292755,
+        "similarity": 53.36794096707245
+      },
+      {
+        "characterId": "character.gate7.greek-myth.hestia",
+        "distance": 54.38893895029203,
+        "similarity": 45.61106104970797
+      }
+    ],
+    "normalized": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "socialEnergy",
+          "normalized": 60.462962962962976,
+          "coverage": 0.7333333333333333,
+          "measured": true
+        },
+        {
+          "dimensionId": "exploration",
+          "normalized": 75.54098360655736,
+          "coverage": 0.7333333333333333,
+          "measured": true
+        },
+        {
+          "dimensionId": "decisionWarmth",
+          "normalized": 15.122901678657072,
+          "coverage": 0.9333333333333333,
+          "measured": true
+        },
+        {
+          "dimensionId": "structure",
+          "normalized": 38.43805874840358,
+          "coverage": 0.8666666666666667,
+          "measured": true
+        },
+        {
+          "dimensionId": "risk",
+          "normalized": 77.44888888888889,
+          "coverage": 0.8,
+          "measured": true
+        },
+        {
+          "dimensionId": "dominance",
+          "normalized": 64.17910447761194,
+          "coverage": 0.6666666666666666,
+          "measured": true
+        },
+        {
+          "dimensionId": "principle",
+          "normalized": 12.29700854700855,
+          "coverage": 0.9333333333333333,
+          "measured": true
+        },
+        {
+          "dimensionId": "stress",
+          "normalized": 17.24137931034483,
+          "coverage": 0.4,
+          "measured": true
+        }
+      ]
+    },
+    "local": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "desireVsResponsibility",
+          "raw": 169.8190476190476,
+          "possibleMin": 51.42857142857143,
+          "possibleMax": 431.4285714285714,
+          "coverage": 1,
+          "measured": true,
+          "normalized": 31.155388471177947
+        },
+        {
+          "dimensionId": "fateVsRebellion",
+          "raw": 313.3285714285714,
+          "possibleMin": -102.14285714285714,
+          "possibleMax": 360.71428571428567,
+          "coverage": 0.8666666666666667,
+          "measured": true,
+          "normalized": 89.76234567901236
+        },
+        {
+          "dimensionId": "homeVsGlory",
+          "raw": 46.09285714285715,
+          "possibleMin": -196.42857142857142,
+          "possibleMax": 202.85714285714283,
+          "coverage": 0.7333333333333333,
+          "measured": true,
+          "normalized": 60.738819320214674
+        }
+      ]
+    }
+  },
+  {
+    "characterId": "character.gate7.greek-myth.atalanta",
+    "preference": "preferFemale",
+    "selectedRawRank": 6,
+    "rawRanking": [
+      {
+        "characterId": "character.gate7.greek-myth.icarus",
+        "distance": 14.71446682569163,
+        "similarity": 85.28553317430837
+      },
+      {
+        "characterId": "character.gate7.greek-myth.poseidon",
+        "distance": 17.99249401351151,
+        "similarity": 82.0075059864885
+      },
+      {
+        "characterId": "character.gate7.greek-myth.dionysus",
+        "distance": 18.178917907257407,
+        "similarity": 81.82108209274259
+      },
+      {
+        "characterId": "character.gate7.greek-myth.odysseus",
+        "distance": 21.58449730760977,
+        "similarity": 78.41550269239023
+      },
+      {
+        "characterId": "character.gate7.greek-myth.hermes",
+        "distance": 23.052388626392858,
+        "similarity": 76.94761137360715
+      },
+      {
+        "characterId": "character.gate7.greek-myth.atalanta",
+        "distance": 23.952920850559604,
+        "similarity": 76.04707914944039
+      },
+      {
+        "characterId": "character.gate7.greek-myth.achilles",
+        "distance": 24.571330735714497,
+        "similarity": 75.4286692642855
+      },
+      {
+        "characterId": "character.gate7.greek-myth.aphrodite",
+        "distance": 24.706644757214644,
+        "similarity": 75.29335524278535
+      },
+      {
+        "characterId": "character.gate7.greek-myth.heracles",
+        "distance": 26.70169713332001,
+        "similarity": 73.29830286667999
+      },
+      {
+        "characterId": "character.gate7.greek-myth.zeus",
+        "distance": 28.752544236632104,
+        "similarity": 71.2474557633679
+      },
+      {
+        "characterId": "character.gate7.greek-myth.ariadne",
+        "distance": 32.092574952511654,
+        "similarity": 67.90742504748835
+      },
+      {
+        "characterId": "character.gate7.greek-myth.artemis",
+        "distance": 33.723535985442126,
+        "similarity": 66.27646401455787
+      },
+      {
+        "characterId": "character.gate7.greek-myth.apollo",
+        "distance": 34.03809032836306,
+        "similarity": 65.96190967163693
+      },
+      {
+        "characterId": "character.gate7.greek-myth.prometheus",
+        "distance": 34.3208726060397,
+        "similarity": 65.6791273939603
+      },
+      {
+        "characterId": "character.gate7.greek-myth.persephone",
+        "distance": 35.58895476028598,
+        "similarity": 64.41104523971401
+      },
+      {
+        "characterId": "character.gate7.greek-myth.antigone",
+        "distance": 36.97508018667686,
+        "similarity": 63.02491981332314
+      },
+      {
+        "characterId": "character.gate7.greek-myth.hera",
+        "distance": 36.98558141946243,
+        "similarity": 63.01441858053757
+      },
+      {
+        "characterId": "character.gate7.greek-myth.hecate",
+        "distance": 38.11481401569216,
+        "similarity": 61.88518598430784
+      },
+      {
+        "characterId": "character.gate7.greek-myth.hephaestus",
+        "distance": 39.54226501115263,
+        "similarity": 60.45773498884737
+      },
+      {
+        "characterId": "character.gate7.greek-myth.athena",
+        "distance": 40.12144637442595,
+        "similarity": 59.87855362557405
+      },
+      {
+        "characterId": "character.gate7.greek-myth.demeter",
+        "distance": 44.11087227339189,
+        "similarity": 55.88912772660811
+      },
+      {
+        "characterId": "character.gate7.greek-myth.penelope",
+        "distance": 46.06133976204778,
+        "similarity": 53.93866023795222
+      },
+      {
+        "characterId": "character.gate7.greek-myth.hades",
+        "distance": 46.63205903292755,
+        "similarity": 53.36794096707245
+      },
+      {
+        "characterId": "character.gate7.greek-myth.hestia",
+        "distance": 54.38893895029203,
+        "similarity": 45.61106104970797
+      }
+    ],
+    "normalized": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "socialEnergy",
+          "normalized": 60.462962962962976,
+          "coverage": 0.7333333333333333,
+          "measured": true
+        },
+        {
+          "dimensionId": "exploration",
+          "normalized": 75.54098360655736,
+          "coverage": 0.7333333333333333,
+          "measured": true
+        },
+        {
+          "dimensionId": "decisionWarmth",
+          "normalized": 15.122901678657072,
+          "coverage": 0.9333333333333333,
+          "measured": true
+        },
+        {
+          "dimensionId": "structure",
+          "normalized": 38.43805874840358,
+          "coverage": 0.8666666666666667,
+          "measured": true
+        },
+        {
+          "dimensionId": "risk",
+          "normalized": 77.44888888888889,
+          "coverage": 0.8,
+          "measured": true
+        },
+        {
+          "dimensionId": "dominance",
+          "normalized": 64.17910447761194,
+          "coverage": 0.6666666666666666,
+          "measured": true
+        },
+        {
+          "dimensionId": "principle",
+          "normalized": 12.29700854700855,
+          "coverage": 0.9333333333333333,
+          "measured": true
+        },
+        {
+          "dimensionId": "stress",
+          "normalized": 17.24137931034483,
+          "coverage": 0.4,
+          "measured": true
+        }
+      ]
+    },
+    "local": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "desireVsResponsibility",
+          "raw": 169.8190476190476,
+          "possibleMin": 51.42857142857143,
+          "possibleMax": 431.4285714285714,
+          "coverage": 1,
+          "measured": true,
+          "normalized": 31.155388471177947
+        },
+        {
+          "dimensionId": "fateVsRebellion",
+          "raw": 313.3285714285714,
+          "possibleMin": -102.14285714285714,
+          "possibleMax": 360.71428571428567,
+          "coverage": 0.8666666666666667,
+          "measured": true,
+          "normalized": 89.76234567901236
+        },
+        {
+          "dimensionId": "homeVsGlory",
+          "raw": 46.09285714285715,
+          "possibleMin": -196.42857142857142,
+          "possibleMax": 202.85714285714283,
+          "coverage": 0.7333333333333333,
+          "measured": true,
+          "normalized": 60.738819320214674
+        }
+      ]
+    }
+  }
+]

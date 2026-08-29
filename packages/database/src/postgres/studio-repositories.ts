@@ -77,10 +77,15 @@ function nullableInstant(value: string | Date | null): string | null {
 
 function dated<T>(row: Record<string, unknown>): T {
   return Object.fromEntries(
-    Object.entries(row).map(([key, value]) => [
-      key,
-      value instanceof Date ? value.toISOString() : value,
-    ]),
+    Object.entries(row)
+      .filter(
+        ([key, value]) =>
+          !(
+            value === null &&
+            ['experience', 'presentation', 'profile', 'sourceMetadata'].includes(key)
+          ),
+      )
+      .map(([key, value]) => [key, value instanceof Date ? value.toISOString() : value]),
   ) as T;
 }
 

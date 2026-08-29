@@ -1,0 +1,78 @@
+{
+  "key": "03-shanhai-kunpeng-mobile-reveal",
+  "file": "screenshots/formal-matrix/03-shanhai-kunpeng-mobile-reveal.jpg",
+  "world": "山海经秘境",
+  "name": "鲲鹏",
+  "characterId": "character.gate7.shanhai.kunpeng",
+  "viewport": "375x812",
+  "screen": "reveal",
+  "capture": "local Edge/Chrome CDP · Studio read-only Engine preview · formal Client components",
+  "outerViewport": {
+    "width": 375,
+    "height": 812
+  },
+  "frameMetrics": {
+    "clientWidth": 375,
+    "clientHeight": 812,
+    "scrollWidth": 375,
+    "scrollHeight": 812,
+    "overflowX": false,
+    "reduced": "false",
+    "roleImages": [
+      {
+        "label": "鲲鹏的独立人物画面",
+        "background": "url(\"http://localhost:3100/assets/gate-7/kunpeng.webp\")"
+      }
+    ],
+    "images": []
+  },
+  "assertions": {
+    "exactScreenshotViewport": true,
+    "name": true,
+    "profile": false,
+    "deeds": false,
+    "why": false,
+    "difference": false,
+    "topMatches": true,
+    "revealOpening": true,
+    "honorNameNotGeneric": true,
+    "noHorizontalOverflow": true,
+    "revealFitsViewport": true,
+    "allImagesLoaded": true,
+    "backgroundPresent": true,
+    "referencedAssetsPresent": true
+  },
+  "capturedAt": "2026-08-29T04:53:33.642Z",
+  "sha256": "9eb94eb75c2b3470d7c695c66f2a4a2daf5ebce005d4f6076ff2270c75c16b35",
+  "bytes": 48192,
+  "acceptance": {
+    "version": "CHATGPT_F3_SCREEN_AWARE_ASSET_SOURCE_V1",
+    "requiredAssertions": [
+      "exactScreenshotViewport",
+      "name",
+      "honorNameNotGeneric",
+      "noHorizontalOverflow",
+      "backgroundPresent",
+      "referencedAssetsPresent",
+      "revealOpening",
+      "revealFitsViewport"
+    ],
+    "failedAssertions": [],
+    "pass": true,
+    "evaluatedAt": "2026-08-29T05:41:51.546Z",
+    "assetAudit": {
+      "checked": [
+        {
+          "kind": "background",
+          "raw": "url(\"http://localhost:3100/assets/gate-7/kunpeng.webp\")",
+          "resolved": "assets/gate-7/kunpeng.webp",
+          "exists": true,
+          "bytes": 368548
+        }
+      ],
+      "missing": [],
+      "pass": true
+    },
+    "lazyImageNote": "Offscreen Next/Image thumbnails may remain unloaded at top-of-page capture; acceptance verifies their source files exist and are non-empty instead of requiring every lazy image to be fetched."
+  }
+}

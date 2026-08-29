@@ -1,0 +1,11 @@
+{
+  "status": "LOCALHOST_ACCESS_RESTORED",
+  "browserId": "-1520-45e1-bab4-63e010f51f25",
+  "observedAt": "2026-08-28T19:06:02.911Z",
+  "clientUrl": "http://localhost:3100/",
+  "studioUrl": "http://localhost:3101/",
+  "clientVisible": "六世界目录及2世界/2探索历史",
+  "studioNavigationAllowed": true,
+  "originalBlockerEvidencePreserved": true,
+  "workaroundUsed": false
+}

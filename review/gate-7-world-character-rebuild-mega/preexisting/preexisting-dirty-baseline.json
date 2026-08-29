@@ -1,0 +1,28 @@
+{
+  "PREEXISTING_DIRTY_BASELINE": "YES",
+  "capturedAt": "2026-08-28T17:20:21.3964246+08:00",
+  "projectRoot": "D:\\Projects2\\answer-mystery",
+  "baselineHead": "d3a8b660c7e989b79c301930af4303af4d1448a6",
+  "baselineCommitCount": 14,
+  "originalBranch": "codex/v1-gate6-growth-commerce",
+  "baselineCommitIncludesTheseChanges": false,
+  "authorization": "User explicitly authorized preserving both existing CSS changes and relaxing clean-worktree gate",
+  "patch": "preexisting-dirty-baseline.patch",
+  "patchSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+  "files": [
+    {
+      "path": "apps/client/app/styles/pages.css",
+      "sha256": "E2A972813AB39994151698180CF269D9A2A6A2D6E0DDD870C07AC20A2C3706E4",
+      "bytes": 35006,
+      "savedFile": "pages.css.before-gate7",
+      "savedSha256": "E2A972813AB39994151698180CF269D9A2A6A2D6E0DDD870C07AC20A2C3706E4"
+    },
+    {
+      "path": "apps/client/app/styles/responsive.css",
+      "sha256": "A33F617D9955BED5D5B5A7D48AF5859EDC6E6C04AE1B4D13748ABEFE242A24A6",
+      "bytes": 18087,
+      "savedFile": "responsive.css.before-gate7",
+      "savedSha256": "A33F617D9955BED5D5B5A7D48AF5859EDC6E6C04AE1B4D13748ABEFE242A24A6"
+    }
+  ]
+}

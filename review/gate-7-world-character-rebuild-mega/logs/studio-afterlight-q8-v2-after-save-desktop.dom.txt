@@ -1,0 +1,261 @@
+- alert
+- link "跳到主要内容":
+  - /url: "#studio-main"
+- complementary:
+  - link "答案秘境 Studio 总览":
+    - /url: /
+    - generic: 答案秘境
+    - strong: STUDIO
+  - navigation "Studio 主导航":
+    - generic: 工作台
+    - link "总览":
+      - /url: /
+      - generic: 总览
+    - generic: 内容
+    - link "内容组合":
+      - /url: /portfolio
+      - generic: 内容组合
+    - link "Content Pack":
+      - /url: /content-packs
+      - generic: Content Pack
+    - link "世界":
+      - /url: /worlds
+      - generic: 世界
+    - link "测试":
+      - /url: /tests
+      - generic: 测试
+    - link "题库":
+      - /url: /questions
+      - generic: 题库
+    - link "角色":
+      - /url: /characters
+      - generic: 角色
+    - link "素材":
+      - /url: /assets
+      - generic: 素材
+    - link "世界人物预览":
+      - /url: /experience-preview
+      - generic: 世界人物预览
+    - generic: 人格引擎
+    - link "维度":
+      - /url: /dimensions
+      - generic: 维度
+    - link "角色模型":
+      - /url: /matrix
+      - generic: 角色模型
+    - link "模型模拟器":
+      - /url: /simulator
+      - generic: 模型模拟器
+    - link "发布验证":
+      - /url: /validation
+      - generic: 发布验证
+    - generic: 商业
+    - link "商品与权益":
+      - /url: /commerce
+      - generic: 商品与权益
+    - link "增长与奖励":
+      - /url: /growth
+      - generic: 增长与奖励
+    - link "内容展示配置":
+      - /url: /commercial
+      - generic: 内容展示配置
+    - generic: 数据
+    - link "转化与回访":
+      - /url: /analytics
+      - generic: 转化与回访
+    - link "画像聚合":
+      - /url: /profiles
+      - generic: 画像聚合
+    - link "内容统计":
+      - /url: /data
+      - generic: 内容统计
+    - generic: 系统
+    - link "发布记录":
+      - /url: /publications
+      - generic: 发布记录
+    - link "审计日志":
+      - /url: /audit
+      - generic: 审计日志
+  - generic: LOCAL POSTGRESQL
+  - strong: Gate 7 World / Character
+  - button "收窄导航"
+- banner:
+  - generic: 当前工作空间
+  - strong: 国内版 V1 · Relational Authoring
+  - generic: 已保存，数据库修订号已更新。
+  - strong: Studio 开发管理员 / owner
+- main:
+  - paragraph: CONTENT / TEST / R3
+  - heading "回灯城三日：你怎样重建生活？" [level=1]
+  - generic: 20 道题 · 16 个角色 · Draft 与 Published 分层保存
+  - generic: published
+  - link "发布验证":
+    - /url: /validation
+  - generic: SAVED
+  - strong: 已保存，数据库修订号已更新。
+  - generic: Draft R3
+  - complementary:
+    - text: STRUCTURE TREE
+    - heading "测试结构" [level=2]
+    - generic: 20 Q
+    - button "00 Cover / Intro":
+      - generic: "00"
+      - strong: Cover / Intro
+    - button "01 停水第二天，门外的人借走了你最后两桶清水。 3":
+      - generic: "01"
+      - strong: 停水第二天，门外的人借走了你最后两桶清水。
+      - generic: "3"
+    - button "02 备用电池只能同时照亮楼道或维持广播，你先接哪条线？ 2":
+      - generic: "02"
+      - strong: 备用电池只能同时照亮楼道或维持广播，你先接哪条线？
+      - generic: "2"
+    - button "03 天亮后，你准备怎样组织第一次取水？ 3":
+      - generic: "03"
+      - strong: 天亮后，你准备怎样组织第一次取水？
+      - generic: "3"
+    - button "04 取水前的三项准备，哪一项先完成？ 3":
+      - generic: "04"
+      - strong: 取水前的三项准备，哪一项先完成？
+      - generic: "3"
+    - button "05 走到水站，过滤泵比约定时间晚了一个钟头。 4":
+      - generic: "05"
+      - strong: 走到水站，过滤泵比约定时间晚了一个钟头。
+      - generic: "4"
+    - button "06 带回十份备用电量，你为明天怎样预留？ 3":
+      - generic: "06"
+      - strong: 带回十份备用电量，你为明天怎样预留？
+      - generic: "3"
+    - button "07 有人把公共储水藏进自己房间，你先敲门还是先公开账目？ 2":
+      - generic: "07"
+      - strong: 有人把公共储水藏进自己房间，你先敲门还是先公开账目？
+      - generic: "2"
+    - button "08 下午的取水队回来得比约定晚，楼里出现了议论。 4":
+      - generic: "08"
+      - strong: 下午的取水队回来得比约定晚，楼里出现了议论。
+      - generic: "4"
+    - button "09 暴雨将至，地下库房里有电缆，也有人不愿离开的旧物。 4":
+      - generic: "09"
+      - strong: 暴雨将至，地下库房里有电缆，也有人不愿离开的旧物。
+      - generic: "4"
+    - button "10 你找到了能修复水泵的零件，却要用备用电池交换。 3":
+      - generic: "10"
+      - strong: 你找到了能修复水泵的零件，却要用备用电池交换。
+      - generic: "3"
+    - button "11 第二夜，值守的人说自己撑不住了。 4":
+      - generic: "11"
+      - strong: 第二夜，值守的人说自己撑不住了。
+      - generic: "4"
+    - button "12 一项规则要多稳定，才能让你在混乱里安心？ 2":
+      - generic: "12"
+      - strong: 一项规则要多稳定，才能让你在混乱里安心？
+      - generic: "2"
+    - button "13 凌晨，楼道里响起一声求助。 4":
+      - generic: "13"
+      - strong: 凌晨，楼道里响起一声求助。
+      - generic: "4"
+    - button "14 邻楼提出合并储备，你愿先合并账目还是先合并仓库？ 2":
+      - generic: "14"
+      - strong: 邻楼提出合并储备，你愿先合并账目还是先合并仓库？
+      - generic: "2"
+    - button "15 第三日的重建会，你希望先讨论哪一件？ 3":
+      - generic: "15"
+      - strong: 第三日的重建会，你希望先讨论哪一件？
+      - generic: "3"
+    - button "16 修好的水泵第一次稳定运转，谁来保管钥匙？ 4":
+      - generic: "16"
+      - strong: 修好的水泵第一次稳定运转，谁来保管钥匙？
+      - generic: "4"
+    - button "17 十二份重建工时，要怎样分到下一周？ 3":
+      - generic: "17"
+      - strong: 十二份重建工时，要怎样分到下一周？
+      - generic: "3"
+    - button "18 外部车队邀请你离开，名额只够一部分人。 4":
+      - generic: "18"
+      - strong: 外部车队邀请你离开，名额只够一部分人。
+      - generic: "4"
+    - button "19 有人说你这几天变得太严厉了。 4":
+      - generic: "19"
+      - strong: 有人说你这几天变得太严厉了。
+      - generic: "4"
+    - button "20 回灯城的第一份记录，最后一行你写什么？ 4":
+      - generic: "20"
+      - strong: 回灯城的第一份记录，最后一行你写什么？
+      - generic: "4"
+    - button "添加题目"
+    - button "R Result":
+      - generic: R
+      - strong: Result
+    - button "¥ Paywall":
+      - generic: ¥
+      - strong: Paywall
+    - button "S Share":
+      - generic: S
+      - strong: Share
+  - text: DRAFT PREVIEW / AUTHORIZED
+  - heading "Preview Canvas" [level=2]
+  - button "375 × 812"
+  - button "1440 × 900"
+  - generic: QUESTION 8 / 20
+  - progressbar
+  - generic: 他们带回一桶混浊水，暂时不能饮用。你必须解释等待与安排，而不能只许诺一切会好。
+  - heading "下午的取水队回来得比约定晚，楼里出现了议论。" [level=2]
+  - button "A 公布目前能确认的水量，并说清尚不确定的部分。":
+    - generic: A
+    - strong: 公布目前能确认的水量，并说清尚不确定的部分。
+  - button "B 先安抚最焦急的住户，再请队员讲出沿途变化。":
+    - generic: B
+    - strong: 先安抚最焦急的住户，再请队员讲出沿途变化。
+  - button "C 按楼层组织临时配给，留下下一次复查时间。":
+    - generic: C
+    - strong: 按楼层组织临时配给，留下下一次复查时间。
+  - button "D 请人协助过滤，自己去核对备用路线。":
+    - generic: D
+    - strong: 请人协助过滤，自己去核对备用路线。
+  - paragraph: 选择此刻更自然的一项；每种做法都有代价。
+  - complementary:
+    - text: PROPERTY INSPECTOR
+    - heading "题目与权重" [level=2]
+    - generic: QUESTION INSPECTOR
+    - generic: Saved
+    - generic: Prompt
+    - textbox "Prompt 结果会按 React 结构化文本安全渲染。": 下午的取水队回来得比约定晚，楼里出现了议论。
+    - generic: 结果会按 React 结构化文本安全渲染。
+    - generic: Context
+    - textbox "Context": 他们带回一桶混浊水，暂时不能饮用。你必须解释等待与安排，而不能只许诺一切会好。
+    - generic: Helper text
+    - textbox "Helper text": 选择此刻更自然的一项；每种做法都有代价。
+    - generic: Question type
+    - combobox "Question type":
+      - option "single-choice" [selected]
+      - option "binary"
+      - option "image-choice"
+      - option "slider"
+      - option "ranking"
+      - option "allocation"
+    - generic: 题型配置与分支条件
+    - textbox "题型配置与分支条件": "{ \"actId\": \"day-two\", \"branch\": { \"effects\": [], \"variants\": [ { \"id\": \"water-short\", \"when\": [ { \"key\": \"water\", \"value\": 4, \"operator\": \"lte\" } ], \"prompt\": \"储水只剩四格或更少，延迟的取水队该先向谁说明情况？\", \"context\": \"开局借出的水减轻了他人的困难，也压缩了本楼余量。此刻你需要面对真实缺口，而不是把互助写成没有成本的善举。\" } ] }, \"version\": 1, \"sceneKind\": \"稀缺沟通\", \"decisionStructure\": \"稀缺沟通\" }"
+    - generic: slider 的两个锚点、ranking 的 multipliers、allocation 的 total/step/unit、branch 的 conditions/effects 都是发布内容。
+    - generic: Stable key
+    - textbox "Stable key": q8
+    - checkbox "Required question" [checked]
+    - generic: Required question
+    - button "保存题目"
+    - generic: OPTIONS / 4
+    - button "添加选项"
+    - button "A 公布目前能确认的水量，并说清尚不确定的部分。 R2":
+      - generic: A
+      - strong: 公布目前能确认的水量，并说清尚不确定的部分。
+      - generic: R2
+    - button "B 先安抚最焦急的住户，再请队员讲出沿途变化。 R2":
+      - generic: B
+      - strong: 先安抚最焦急的住户，再请队员讲出沿途变化。
+      - generic: R2
+    - button "C 按楼层组织临时配给，留下下一次复查时间。 R2":
+      - generic: C
+      - strong: 按楼层组织临时配给，留下下一次复查时间。
+      - generic: R2
+    - button "D 请人协助过滤，自己去核对备用路线。 R2":
+      - generic: D
+      - strong: 请人协助过滤，自己去核对备用路线。
+      - generic: R2
+    - paragraph: 选择一个选项以编辑文案和人格权重。

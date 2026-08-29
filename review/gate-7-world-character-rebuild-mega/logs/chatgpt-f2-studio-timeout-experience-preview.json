@@ -1,0 +1,14 @@
+{
+  "capturedAt": "2026-08-29T05:20:02.122Z",
+  "last": {
+    "url": "http://localhost:3101/experience-preview",
+    "body": "答案秘境 Studio 建议使用桌面设备\n请将窗口宽度调整到 900px 以上，以使用完整编辑工作台。",
+    "ready": "complete",
+    "hasLogin": false,
+    "boot": "",
+    "alert": "",
+    "hasPage": true,
+    "expected": false,
+    "hasControls": true
+  }
+}

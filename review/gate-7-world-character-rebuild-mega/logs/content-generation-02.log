@@ -1,0 +1,130 @@
+[
+  {
+    "world": "three-kingdoms",
+    "worldId": "three-kingdoms",
+    "testId": "test.gate7.three-kingdoms.main",
+    "filename": "three-kingdoms.content-pack.json",
+    "contentHash": "sha256:1025e14edc80440dbdbb3887bdd188e81b589b5c06a59457563f27e02069ce59",
+    "questions": 18,
+    "questionTypeMix": {
+      "single-choice": 10,
+      "binary": 3,
+      "ranking": 3,
+      "allocation": 2
+    },
+    "characters": 24,
+    "artReady": 24,
+    "genders": {
+      "male": 18,
+      "female": 6
+    },
+    "bytes": 243247
+  },
+  {
+    "world": "shanhai",
+    "worldId": "world.shanhai",
+    "testId": "test.gate7.shanhai.main",
+    "filename": "shanhai.content-pack.json",
+    "contentHash": "sha256:41d52d226721bea799eb42f0f81ebf1b396bc5a98cf902f8f7dfddfb2b9cfb68",
+    "questions": 15,
+    "questionTypeMix": {
+      "image-choice": 3,
+      "single-choice": 7,
+      "binary": 3,
+      "slider": 2
+    },
+    "characters": 24,
+    "artReady": 24,
+    "genders": {
+      "notApplicable": 24
+    },
+    "bytes": 227906
+  },
+  {
+    "world": "journey-west",
+    "worldId": "world.journey-west",
+    "testId": "test.gate7.journey-west.main",
+    "filename": "journey-west.content-pack.json",
+    "contentHash": "sha256:2ff9a7c06d09bbdb62435f6eb44e59f87e9eeef38a3c0d76ad12d46587210f2e",
+    "questions": 16,
+    "questionTypeMix": {
+      "single-choice": 8,
+      "binary": 3,
+      "slider": 2,
+      "ranking": 2,
+      "allocation": 1
+    },
+    "characters": 24,
+    "artReady": 2,
+    "genders": {
+      "male": 17,
+      "female": 7
+    },
+    "bytes": 196355
+  },
+  {
+    "world": "honor-of-kings",
+    "worldId": "world.honor-of-kings",
+    "testId": "test.gate7.honor-of-kings.main",
+    "filename": "honor-of-kings.content-pack.json",
+    "contentHash": "sha256:e2c001ccc9be49d547a069d8c643106891551e788c5fd06b272adab75402d15d",
+    "questions": 16,
+    "questionTypeMix": {
+      "single-choice": 7,
+      "binary": 3,
+      "ranking": 3,
+      "allocation": 3
+    },
+    "characters": 24,
+    "artReady": 24,
+    "genders": {
+      "male": 12,
+      "female": 12
+    },
+    "bytes": 243795
+  },
+  {
+    "world": "afterlight",
+    "worldId": "world.afterlight",
+    "testId": "test.gate7.afterlight.main",
+    "filename": "afterlight.content-pack.json",
+    "contentHash": "sha256:9f91e5705de2e830791039225a49a708213083808e9e002ec56dfbd1e9c3ff54",
+    "questions": 20,
+    "questionTypeMix": {
+      "single-choice": 12,
+      "binary": 3,
+      "ranking": 2,
+      "allocation": 2,
+      "slider": 1
+    },
+    "characters": 16,
+    "artReady": 2,
+    "genders": {
+      "male": 8,
+      "female": 8
+    },
+    "bytes": 165153
+  },
+  {
+    "world": "greek-myth",
+    "worldId": "world.greek-myth",
+    "testId": "test.gate7.greek-myth.main",
+    "filename": "greek-myth.content-pack.json",
+    "contentHash": "sha256:890e107f87adb49b8708bbce66c8cb034a00718594eb670ec3f2c89e89b22470",
+    "questions": 15,
+    "questionTypeMix": {
+      "single-choice": 8,
+      "binary": 3,
+      "ranking": 2,
+      "slider": 1,
+      "allocation": 1
+    },
+    "characters": 24,
+    "artReady": 2,
+    "genders": {
+      "female": 12,
+      "male": 12
+    },
+    "bytes": 197637
+  }
+]

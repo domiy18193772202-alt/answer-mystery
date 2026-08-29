@@ -1,0 +1,726 @@
+- RootWebArea "答案秘境｜回响门庭"
+- none
+- none
+- none
+- complementary
+- none
+- banner
+- main
+- generic
+- generic
+- strong
+- none
+- StaticText "正式 Client 组件 / 合成回答 / 无用户记录"
+- button "查看示例回答"
+- button "答案秘境"
+- none
+- StaticText "RESULT / 01"
+- region "01 Identity / 身份"
+- none
+- region "古代器物与寓言中的贪食意象"
+- region "为什么你像饕餮"
+- region "你和饕餮哪里不同"
+- region "本次倾向与人物参照"
+- region "与你相近的另外几位"
+- generic
+- none
+- generic
+- paragraph
+- generic
+- alert
+- StaticText "DRAFT · 只读预览"
+- InlineTextBox "正式 Client 组件 / 合成回答 / 无用户记录"
+- StaticText "查看示例回答"
+- StaticText "答案秘境"
+- InlineTextBox "RESULT / 01"
+- none
+- StaticText "01 / IDENTITY"
+- generic
+- paragraph
+- heading "古代器物与寓言中的贪食意象"
+- paragraph
+- DescriptionList
+- heading "留下这些事迹的人"
+- list
+- none
+- generic
+- generic
+- generic
+- paragraph
+- heading "为什么你像饕餮"
+- none
+- article
+- article
+- article
+- paragraph
+- heading "你和饕餮哪里不同"
+- article
+- article
+- heading "本次倾向与人物参照"
+- paragraph
+- none
+- none
+- strong
+- none
+- meter "社交动能本次倾向": 63.235294342041016
+- none
+- StaticText "你 "
+- StaticText "63.2"
+- StaticText " · 人物 "
+- StaticText "61.0"
+- none
+- strong
+- none
+- meter "探索倾向本次倾向": 46.403507232666016
+- none
+- StaticText "你 "
+- StaticText "46.4"
+- StaticText " · 人物 "
+- StaticText "57.0"
+- none
+- strong
+- none
+- meter "决策温度本次倾向": 46.96923065185547
+- none
+- StaticText "你 "
+- StaticText "47.0"
+- StaticText " · 人物 "
+- StaticText "24.0"
+- none
+- strong
+- none
+- meter "行动秩序本次倾向": 52.625
+- none
+- StaticText "你 "
+- StaticText "52.6"
+- StaticText " · 人物 "
+- StaticText "25.0"
+- none
+- strong
+- none
+- meter "风险姿态本次倾向": 51.261680603027344
+- none
+- StaticText "你 "
+- StaticText "51.3"
+- StaticText " · 人物 "
+- StaticText "71.0"
+- none
+- strong
+- none
+- meter "主导倾向本次倾向": 54.08333206176758
+- none
+- StaticText "你 "
+- StaticText "54.1"
+- StaticText " · 人物 "
+- StaticText "74.0"
+- none
+- strong
+- none
+- meter "原则弹性本次倾向": 25.301204681396484
+- none
+- StaticText "你 "
+- StaticText "25.3"
+- StaticText " · 人物 "
+- StaticText "28.0"
+- none
+- strong
+- none
+- meter "压力节奏本次倾向": 14
+- none
+- StaticText "你 "
+- StaticText "14.0"
+- StaticText " · 人物 "
+- StaticText "34.0"
+- none
+- strong
+- none
+- meter "守护与游历本次倾向": 41
+- none
+- StaticText "你 "
+- StaticText "41.0"
+- StaticText " · 人物 "
+- StaticText "36.0"
+- none
+- strong
+- none
+- meter "定形与变化本次倾向": 45.54838562011719
+- none
+- StaticText "你 "
+- StaticText "45.5"
+- StaticText " · 人物 "
+- StaticText "61.0"
+- none
+- strong
+- none
+- meter "敬畏与越界本次倾向": 55.913978576660156
+- none
+- StaticText "你 "
+- StaticText "55.9"
+- StaticText " · 人物 "
+- StaticText "70.0"
+- none
+- strong
+- none
+- meter "自我与奉献本次倾向": 55.55555725097656
+- none
+- StaticText "你 "
+- StaticText "55.6"
+- StaticText " · 人物 "
+- StaticText "16.0"
+- group
+- heading "与你相近的另外几位"
+- paragraph
+- none
+- article
+- article
+- article
+- group
+- paragraph
+- link "查看阶段画像"
+- link "去另一个世界，看看不同的你"
+- group
+- none
+- none
+- StaticText "03"
+- none
+- paragraph
+- heading "强欲、感官、占有、直面"
+- list "身份关键词"
+- StaticText "本页为 Studio 合成回答的只读预览；没有创建用户测试、Guest Claim、阶段画像、分享或付费记录。"
+- generic
+- InlineTextBox "DRAFT · 只读预览"
+- InlineTextBox "查看示例回答"
+- InlineTextBox "答案秘境"
+- InlineTextBox "01 / IDENTITY"
+- image "饕餮的独立人物画面"
+- generic
+- StaticText "人物档案 · "
+- StaticText "多来源，详见说明"
+- StaticText "古代器物与寓言中的贪食意象"
+- StaticText "饕餮在《吕氏春秋》的鼎纹寓言中象征不知节制的吞食，《山海经》的狍鸮又在后世解释中常与它相联系。本档案明确区分这两层材料，不把所有兽面纹都断定为同一种生物。它在结果中是理解需求与失控的镜子，不是鼓励伤害。"
+- none
+- term "所属"
+- definition
+- none
+- term "身份类型"
+- definition
+- none
+- term "人物称号"
+- definition
+- StaticText "留下这些事迹的人"
+- listitem
+- listitem
+- heading "优势"
+- list
+- heading "盲点"
+- list
+- heading "珍视之物"
+- list
+- StaticText "从你的实际回答出发"
+- StaticText "为什么你像"
+- StaticText "饕餮"
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "63.2"
+- none
+- StaticText "人物 "
+- StaticText "61.0"
+- none
+- StaticText "差值 "
+- StaticText "2.2"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "25.3"
+- none
+- StaticText "人物 "
+- StaticText "28.0"
+- none
+- StaticText "差值 "
+- StaticText "2.7"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "41.0"
+- none
+- StaticText "人物 "
+- StaticText "36.0"
+- none
+- StaticText "差值 "
+- StaticText "5.0"
+- group
+- StaticText "相似，仍保留距离"
+- StaticText "你和"
+- StaticText "饕餮"
+- StaticText "哪里不同"
+- heading "自我与奉献"
+- paragraph
+- StaticText "本次 "
+- StaticText "55.6"
+- StaticText " / 人物 "
+- StaticText "16.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "39.6"
+- heading "行动秩序"
+- paragraph
+- StaticText "本次 "
+- StaticText "52.6"
+- StaticText " / 人物 "
+- StaticText "25.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "27.6"
+- StaticText "本次倾向与人物参照"
+- StaticText "数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。"
+- StaticText "社交动能"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "63.2"
+- InlineTextBox " · 人物 "
+- InlineTextBox "61.0"
+- StaticText "探索倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "46.4"
+- InlineTextBox " · 人物 "
+- InlineTextBox "57.0"
+- StaticText "决策温度"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "47.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "24.0"
+- StaticText "行动秩序"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "52.6"
+- InlineTextBox " · 人物 "
+- InlineTextBox "25.0"
+- StaticText "风险姿态"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "51.3"
+- InlineTextBox " · 人物 "
+- InlineTextBox "71.0"
+- StaticText "主导倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "54.1"
+- InlineTextBox " · 人物 "
+- InlineTextBox "74.0"
+- StaticText "原则弹性"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "25.3"
+- InlineTextBox " · 人物 "
+- InlineTextBox "28.0"
+- StaticText "压力节奏"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "14.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "34.0"
+- StaticText "守护与游历"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "41.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "36.0"
+- StaticText "定形与变化"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "45.5"
+- InlineTextBox " · 人物 "
+- InlineTextBox "61.0"
+- StaticText "敬畏与越界"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "55.9"
+- InlineTextBox " · 人物 "
+- InlineTextBox "70.0"
+- StaticText "自我与奉献"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "55.6"
+- InlineTextBox " · 人物 "
+- InlineTextBox "16.0"
+- none
+- DisclosureTriangle "人物偏好与原始排序"
+- none
+- StaticText "与你相近的另外几位"
+- StaticText "取自本次原始排名，不是预先固定的推荐名单。"
+- image "祝融"
+- heading "祝融"
+- paragraph
+- generic
+- image "九尾狐"
+- heading "九尾狐"
+- paragraph
+- generic
+- image "朱雀"
+- heading "朱雀"
+- paragraph
+- generic
+- none
+- DisclosureTriangle "人物来源与解读边界"
+- none
+- StaticText "保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。"
+- StaticText "查看阶段画像"
+- StaticText "去另一个世界，看看不同的你"
+- none
+- DisclosureTriangle "深入解读与报告预留"
+- none
+- InlineTextBox "03"
+- StaticText "TRAITS / 身份关键词"
+- StaticText "强欲、感官、占有、直面"
+- listitem
+- listitem
+- listitem
+- listitem
+- InlineTextBox "本页为 Studio 合成回答的只读预览；没有创建用户"
+- InlineTextBox "测试、Guest Claim、阶段画像、分享或付费记录。"
+- none
+- paragraph
+- heading "饕餮"
+- paragraph
+- none
+- strong
+- none
+- StaticText "%"
+- LineBreak "
+"
+- StaticText "契合度"
+- InlineTextBox "人物档案 · "
+- InlineTextBox "多来源，详见说明"
+- InlineTextBox "古代器物与寓言中的贪食意"
+- InlineTextBox "象"
+- InlineTextBox "饕餮在《吕氏春秋》的鼎纹寓言中象征不知节"
+- InlineTextBox "制的吞食，《山海经》的狍鸮又在后世解释中"
+- InlineTextBox "常与它相联系。本档案明确区分这两层材料，"
+- InlineTextBox "不把所有兽面纹都断定为同一种生物。它在结"
+- InlineTextBox "果中是理解需求与失控的镜子，不是鼓励伤"
+- InlineTextBox "害。"
+- StaticText "所属"
+- StaticText "古代器物与寓言中的贪食意象"
+- StaticText "身份类型"
+- StaticText "器物与异兽文化意象"
+- StaticText "人物称号"
+- StaticText "看见欲望，也看见边界"
+- InlineTextBox "留下这些事迹的人"
+- none
+- StaticText "01"
+- none
+- heading "鼎纹寓言"
+- paragraph
+- StaticText "《吕氏春秋·先识》；《山海经·北山经》狍鸮及后世关联"
+- none
+- StaticText "02"
+- none
+- heading "狍鸮关联"
+- paragraph
+- StaticText "《吕氏春秋·先识》；《山海经·北山经》狍鸮及后世关联"
+- StaticText "优势"
+- listitem
+- listitem
+- StaticText "盲点"
+- listitem
+- listitem
+- StaticText "珍视之物"
+- listitem
+- listitem
+- InlineTextBox "从你的实际回答出发"
+- InlineTextBox "为什么你像"
+- InlineTextBox "饕餮"
+- heading "更重视外放"
+- none
+- StaticText "社交动能"
+- StaticText "在「雾散后，哪幅山海意象让你愿意停留？」中，你选择「仰望山脊，等巨大的眼睛缓缓睁开。」。这题的信号位于在协作中获得动能（100.0）。综合本次回答，你的社交动能为 63.2，接近饕餮在「更重视外放」上的参照值 61.0，差值 2.2。"
+- InlineTextBox "本次 "
+- InlineTextBox "63.2"
+- InlineTextBox "人物 "
+- InlineTextBox "61.0"
+- InlineTextBox "差值 "
+- InlineTextBox "2.2"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "更重视变通"
+- none
+- StaticText "原则弹性"
+- StaticText "在「泉眼旁的石刻只刻了“不可取尽”。」中，你选择「留在泉边等人，商量共同分配的方法。」。这题的信号位于灵活权衡（0.0）。综合本次回答，你的原则弹性为 25.3，接近饕餮在「更重视变通」上的参照值 28.0，差值 2.7。"
+- InlineTextBox "本次 "
+- InlineTextBox "25.3"
+- InlineTextBox "人物 "
+- InlineTextBox "28.0"
+- InlineTextBox "差值 "
+- InlineTextBox "2.7"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "更重视守护"
+- none
+- StaticText "守护与游历"
+- StaticText "在「古树愿意让路，条件是你不再记住它的名字。」中，你选择「接受遗忘，把重逢放在记录之前。」。这题的信号位于守护（0.0）。综合本次回答，你的守护与游历为 41.0，接近饕餮在「更重视守护」上的参照值 36.0，差值 5.0。"
+- InlineTextBox "本次 "
+- InlineTextBox "41.0"
+- InlineTextBox "人物 "
+- InlineTextBox "36.0"
+- InlineTextBox "差值 "
+- InlineTextBox "5.0"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- InlineTextBox "相似，仍保留距离"
+- InlineTextBox "你和"
+- InlineTextBox "饕餮"
+- InlineTextBox "哪里不同"
+- StaticText "自我与奉献"
+- StaticText "在「山神没有开口，却把一块裂石推到你面前。」中，你选择「把石放回土里，接受自己可能错过礼物。」。这题的信号位于奉献（100.0）。综合本次回答，你在自我与奉献上比饕餮更倾向于奉献：你的 55.6 与人物的 16.0 相差 39.6。差异对应人物档案中的「更重视保全自我」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "55.6"
+- InlineTextBox " / 人物 "
+- InlineTextBox "16.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "39.6"
+- StaticText "行动秩序"
+- StaticText "在「为暂居的山谷留一个记号，你选择哪种守望？」中，你选择「伏在关口的陆吾，逐一看清来者。」。这题的信号位于事先建立秩序（100.0）。综合本次回答，你在行动秩序上比饕餮更倾向于事先建立秩序：你的 52.6 与人物的 25.0 相差 27.6。差异对应人物档案中的「更重视灵活」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "52.6"
+- InlineTextBox " / 人物 "
+- InlineTextBox "25.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "27.6"
+- InlineTextBox "本次倾向与人物参照"
+- InlineTextBox "数值来自本次 Engine；人物向量是内容作者的解释"
+- InlineTextBox "性设定，并非真实人物的心理测量。"
+- InlineTextBox "社交动能"
+- generic
+- InlineTextBox "探索倾向"
+- generic
+- InlineTextBox "决策温度"
+- generic
+- InlineTextBox "行动秩序"
+- generic
+- InlineTextBox "风险姿态"
+- generic
+- InlineTextBox "主导倾向"
+- generic
+- InlineTextBox "原则弹性"
+- generic
+- InlineTextBox "压力节奏"
+- generic
+- InlineTextBox "守护与游历"
+- generic
+- InlineTextBox "定形与变化"
+- generic
+- InlineTextBox "敬畏与越界"
+- generic
+- InlineTextBox "自我与奉献"
+- generic
+- none
+- none
+- StaticText "人物偏好与原始排序"
+- InlineTextBox "与你相近的另外几位"
+- InlineTextBox "取自本次原始排名，不是预先固定的推荐名单。"
+- StaticText "祝融"
+- StaticText "古籍中的南方与火相关神祇"
+- StaticText "相似度 "
+- StaticText "79.3"
+- StaticText "%"
+- StaticText "九尾狐"
+- StaticText "《山海经》与后世文化中的狐形异兽"
+- StaticText "相似度 "
+- StaticText "78.9"
+- StaticText "%"
+- StaticText "朱雀"
+- StaticText "南方星象与四象传统中的赤鸟"
+- StaticText "相似度 "
+- StaticText "78.7"
+- StaticText "%"
+- none
+- none
+- StaticText "人物来源与解读边界"
+- InlineTextBox "保存后，本次全局八维可加入阶段画像；世界独有的"
+- InlineTextBox "局部维度不会混入跨世界平均。"
+- InlineTextBox "查看阶段画像"
+- InlineTextBox "去另一个世界，看看不同的你"
+- none
+- none
+- StaticText "深入解读与报告预留"
+- InlineTextBox "TRAITS / 身份关键词"
+- InlineTextBox "强欲、感官、占有、直"
+- InlineTextBox "面"
+- StaticText "强欲"
+- generic
+- StaticText "感官"
+- generic
+- StaticText "占有"
+- generic
+- StaticText "直面"
+- StaticText "你在山海经秘境最接近"
+- StaticText "饕餮"
+- StaticText "看见欲望，也看见边界"
+- StaticText "80.2"
+- InlineTextBox "%"
+- InlineTextBox "
+"
+- InlineTextBox "契合度"
+- InlineTextBox "所属"
+- InlineTextBox "古代器物与寓言中的贪食意象"
+- InlineTextBox "身份类型"
+- InlineTextBox "器物与异兽文化意象"
+- InlineTextBox "人物称号"
+- InlineTextBox "看见欲望，也看见边界"
+- InlineTextBox "01"
+- StaticText "鼎纹寓言"
+- StaticText "《吕氏春秋·先识》借饕餮图像说明吞食失度的后果。"
+- InlineTextBox "《吕氏春秋·先识》；《山海经·北山经》狍鸮及后世"
+- InlineTextBox "关联"
+- InlineTextBox "02"
+- StaticText "狍鸮关联"
+- StaticText "《北山经》有羊身人面、目在腋下的狍鸮，后世注释将其与饕餮关联。"
+- InlineTextBox "《吕氏春秋·先识》；《山海经·北山经》狍鸮及后世"
+- InlineTextBox "关联"
+- InlineTextBox "优势"
+- ListMarker "• "
+- StaticText "能直接承认自己想要什么"
+- ListMarker "• "
+- StaticText "对匮乏与满足的感受鲜明"
+- InlineTextBox "盲点"
+- ListMarker "• "
+- StaticText "容易用更多占有填补不安"
+- ListMarker "• "
+- StaticText "短期满足会压过长期关系"
+- InlineTextBox "珍视之物"
+- ListMarker "• "
+- StaticText "需求可以被承认"
+- ListMarker "• "
+- StaticText "满足仍需照顾他人的界线"
+- StaticText "更重视外放"
+- InlineTextBox "社交动能"
+- InlineTextBox "在「雾散后，哪幅山海意象让你愿意停留？」"
+- InlineTextBox "中，你选择「仰望山脊，等巨大的眼睛缓缓睁"
+- InlineTextBox "开。」。这题的信号位于在协作中获得动能"
+- InlineTextBox "（100.0）。综合本次回答，你的社交动能为 "
+- InlineTextBox "63.2，接近饕餮在「更重视外放」上的参照值 "
+- InlineTextBox "61.0，差值 2.2。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "更重视变通"
+- InlineTextBox "原则弹性"
+- InlineTextBox "在「泉眼旁的石刻只刻了“不可取尽”。」中，"
+- InlineTextBox "你选择「留在泉边等人，商量共同分配的方"
+- InlineTextBox "法。」。这题的信号位于灵活权衡（0.0）。综合"
+- InlineTextBox "本次回答，你的原则弹性为 25.3，接近饕餮在"
+- InlineTextBox "「更重视变通」上的参照值 28.0，差值 2.7。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "更重视守护"
+- InlineTextBox "守护与游历"
+- InlineTextBox "在「古树愿意让路，条件是你不再记住它的名"
+- InlineTextBox "字。」中，你选择「接受遗忘，把重逢放在记录"
+- InlineTextBox "之前。」。这题的信号位于守护（0.0）。综合本"
+- InlineTextBox "次回答，你的守护与游历为 41.0，接近饕餮在"
+- InlineTextBox "「更重视守护」上的参照值 36.0，差值 5.0。"
+- none
+- none
+- StaticText "查看回答依据"
+- InlineTextBox "自我与奉献"
+- InlineTextBox "在「山神没有开口，却把一块裂石推到你面前。」"
+- InlineTextBox "中，你选择「把石放回土里，接受自己可能错过礼"
+- InlineTextBox "物。」。这题的信号位于奉献（100.0）。综合本次回"
+- InlineTextBox "答，你在自我与奉献上比饕餮更倾向于奉献：你的 "
+- InlineTextBox "55.6 与人物的 16.0 相差 39.6。差异对应人物档案中"
+- InlineTextBox "的「更重视保全自我」，不表示能力高低。"
+- InlineTextBox "行动秩序"
+- InlineTextBox "在「为暂居的山谷留一个记号，你选择哪种守望？」"
+- InlineTextBox "中，你选择「伏在关口的陆吾，逐一看清来者。」。"
+- InlineTextBox "这题的信号位于事先建立秩序（100.0）。综合本次"
+- InlineTextBox "回答，你在行动秩序上比饕餮更倾向于事先建立秩"
+- InlineTextBox "序：你的 52.6 与人物的 25.0 相差 27.6。差异对应"
+- InlineTextBox "人物档案中的「更重视灵活」，不表示能力高低。"
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- InlineTextBox "人物偏好与原始排序"
+- InlineTextBox "祝融"
+- InlineTextBox "古籍中的南方与火相关神祇"
+- InlineTextBox "相似度 "
+- InlineTextBox "79.3"
+- InlineTextBox "%"
+- InlineTextBox "九尾狐"
+- InlineTextBox "《山海经》与后世文化中的狐形异兽"
+- InlineTextBox "相似度 "
+- InlineTextBox "78.9"
+- InlineTextBox "%"
+- InlineTextBox "朱雀"
+- InlineTextBox "南方星象与四象传统中的赤鸟"
+- InlineTextBox "相似度 "
+- InlineTextBox "78.7"
+- InlineTextBox "%"
+- InlineTextBox "人物来源与解读边界"
+- InlineTextBox "深入解读与报告预留"
+- InlineTextBox "强欲"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "感官"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "占有"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "直面"
+- InlineTextBox "你在山海经秘境最接近"
+- InlineTextBox "饕餮"
+- InlineTextBox "看见欲望，也看见边界"
+- InlineTextBox "80.2"
+- InlineTextBox "鼎纹寓言"
+- InlineTextBox "《吕氏春秋·先识》借饕餮图像说明吞食失"
+- InlineTextBox "度的后果。"
+- InlineTextBox "狍鸮关联"
+- InlineTextBox "《北山经》有羊身人面、目在腋下的狍鸮，"
+- InlineTextBox "后世注释将其与饕餮关联。"
+- none
+- InlineTextBox "能直接承认自己想要什么"
+- none
+- InlineTextBox "对匮乏与满足的感受鲜明"
+- none
+- InlineTextBox "容易用更多占有填补不安"
+- none
+- InlineTextBox "短期满足会压过长期关系"
+- none
+- InlineTextBox "需求可以被承认"
+- none
+- InlineTextBox "满足仍需照顾他人的界线"
+- InlineTextBox "更重视外放"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "更重视变通"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "更重视守护"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "·"
+- InlineTextBox "·"
+- InlineTextBox "·"

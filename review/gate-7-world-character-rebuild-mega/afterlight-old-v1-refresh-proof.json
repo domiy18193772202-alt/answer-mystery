@@ -1,0 +1,32 @@
+{
+  "at": "2026-08-29T03:19:00.679Z",
+  "url": "http://localhost:3100/test/afterlight-rebuild/question/8",
+  "expectedOldPrompt": "储水已经不足四格，延迟的取水队该先向谁说明情况？",
+  "promptPreserved": true,
+  "resourceStatePreserved": true,
+  "domEqual": true,
+  "before": {
+    "key": "afterlight-old-v1-q8-before-publication-desktop",
+    "url": "http://localhost:3100/test/afterlight-rebuild/question/8",
+    "at": "2026-08-29T03:18:57.775Z",
+    "geometry": {
+      "height": 720,
+      "images": [],
+      "scrollHeight": 1106,
+      "scrollWidth": 1265,
+      "width": 1265
+    }
+  },
+  "after": {
+    "key": "afterlight-old-v1-q8-refresh-recovery-desktop",
+    "url": "http://localhost:3100/test/afterlight-rebuild/question/8",
+    "at": "2026-08-29T03:19:00.678Z",
+    "geometry": {
+      "height": 720,
+      "images": [],
+      "scrollHeight": 1106,
+      "scrollWidth": 1265,
+      "width": 1265
+    }
+  }
+}

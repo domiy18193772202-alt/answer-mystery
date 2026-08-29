@@ -1,0 +1,340 @@
+
+ RUN  v4.1.11 D:/Projects2/answer-mystery
+
+ ❯ tests/gate-7-world-experience.test.ts (38 tests | 26 failed) 80ms
+     × retains slider position 0, not a choice bucket 12ms
+     × retains slider position 1, not a choice bucket 2ms
+     × retains slider position 2, not a choice bucket 2ms
+     × retains slider position 3, not a choice bucket 1ms
+     × retains slider position 4, not a choice bucket 1ms
+     × retains slider position 5, not a choice bucket 1ms
+     × retains slider position 6, not a choice bucket 1ms
+     × retains slider position 7, not a choice bucket 1ms
+     × retains slider position 8, not a choice bucket 1ms
+     × retains slider position 9, not a choice bucket 1ms
+     × retains slider position 10, not a choice bucket 1ms
+     × retains slider position 11, not a choice bucket 1ms
+     × retains slider position 12, not a choice bucket 1ms
+     × retains slider position 13, not a choice bucket 1ms
+     × retains slider position 14, not a choice bucket 1ms
+     × retains slider position 15, not a choice bucket 1ms
+     × retains slider position 16, not a choice bucket 1ms
+     × retains slider position 17, not a choice bucket 1ms
+     × retains slider position 18, not a choice bucket 1ms
+     × retains slider position 19, not a choice bucket 1ms
+     × retains slider position 20, not a choice bucket 1ms
+     × uses the full ranking permutation and configured multipliers 2ms
+     × uses every allocation amount and enforces total, step and ownership 2ms
+     × uses original option weights for single-choice 5ms
+     × uses original option weights for binary 1ms
+     × uses original option weights for image-choice 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 26 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 0, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to +0, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 1, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 5, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 2, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 10, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 3, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 15, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 4, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 20, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 5, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 25, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 6, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 30, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 7, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 35, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 8, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 40, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 9, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 45, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 10, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 50, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 11, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 55, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 12, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 60, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 13, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 65, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 14, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 70, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 15, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 75, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 16, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 80, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 17, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 85, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 18, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 90, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 19, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 95, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > retains slider position 20, not a choice bucket
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 100, received difference is NaN, but expected 5e-9
+ ❯ tests/gate-7-world-experience.test.ts:21:52
+     19|     const input={questionId:'q',optionId:typedResponseOptionId('q'),re…
+     20|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     21|     expect(output.score.globalVector.socialEnergy).toBeCloseTo(value*5…
+       |                                                    ^
+     22|     expect(scoreTypedAttempt(model([-10,10]),[{questionId:'q',type:'sl…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > uses the full ranking permutation and configured multipliers
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to +0, received difference is NaN, but expected 0.005
+ ❯ tests/gate-7-world-experience.test.ts:30:64
+     28|     const config={questionId:'q',type:'ranking',presentation:{version:…
+     29|     const result=(optionIds:string[])=>scoreTypedAttempt(model([-8,0,1…
+     30|     expect(result(['o0','o1','o2']).globalVector.socialEnergy).toBeClo…
+       |                                                                ^
+     31|     expect(result(['o2','o1','o0']).globalVector.socialEnergy).toBeClo…
+     32|     expect(result(['o1','o0','o2']).globalVector.socialEnergy).toBeGre…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > uses every allocation amount and enforces total, step and ownership
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be close to 60, received difference is NaN, but expected 0.005
+ ❯ tests/gate-7-world-experience.test.ts:39:64
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/26]⎯
+
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > uses original option weights for single-choice
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > uses original option weights for binary
+ FAIL  tests/gate-7-world-experience.test.ts > Gate 7 typed responses keep the existing Engine > uses original option weights for image-choice
+AssertionError: expected { dimensionId: 'socialEnergy', …(7) } to be 100 // Object.is equality
+
+- Expected:
+100
+
++ Received:
+{
+  "coverage": 1,
+  "dimensionId": "socialEnergy",
+  "measured": true,
+  "normalized": 100,
+  "possibleMax": 10,
+  "possibleMin": -10,
+  "raw": 10,
+  "scope": "global",
+}
+
+ ❯ tests/gate-7-world-experience.test.ts:45:52
+     43|   it.each(['single-choice','binary','image-choice'] as const)('uses or…
+     44|     const output=scoreTypedAttempt(model([-10,10]),[{questionId:'q',ty…
+     45|     expect(output.score.globalVector.socialEnergy).toBe(100);
+       |                                                    ^
+     46|   });
+     47| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/26]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  26 failed | 12 passed (38)
+   Start at  18:07:57
+   Duration  1.87s (transform 446ms, setup 0ms, import 830ms, tests 80ms, environment 0ms)
+

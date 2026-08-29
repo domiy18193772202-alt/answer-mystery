@@ -1,0 +1,138 @@
+{
+  "required": 48,
+  "strategy": "rerun-all-48-from-current-source",
+  "targets": [
+    {
+      "key": "01-three-kingdoms-cai-wenji",
+      "world": "三国秘境",
+      "name": "蔡文姬",
+      "captures": [
+        "desktop-reveal",
+        "desktop-result",
+        "mobile-reveal",
+        "mobile-result"
+      ]
+    },
+    {
+      "key": "02-three-kingdoms-zhang-fei",
+      "world": "三国秘境",
+      "name": "张飞",
+      "captures": [
+        "desktop-reveal",
+        "desktop-result",
+        "mobile-reveal",
+        "mobile-result"
+      ]
+    },
+    {
+      "key": "03-shanhai-kunpeng",
+      "world": "山海经秘境",
+      "name": "鲲鹏",
+      "captures": [
+        "desktop-reveal",
+        "desktop-result",
+        "mobile-reveal",
+        "mobile-result"
+      ]
+    },
+    {
+      "key": "04-shanhai-taotie",
+      "world": "山海经秘境",
+      "name": "饕餮",
+      "captures": [
+        "desktop-reveal",
+        "desktop-result",
+        "mobile-reveal",
+        "mobile-result"
+      ]
+    },
+    {
+      "key": "05-journey-west-sun-wukong",
+      "world": "西游秘境",
+      "name": "孙悟空",
+      "captures": [
+        "desktop-reveal",
+        "desktop-result",
+        "mobile-reveal",
+        "mobile-result"
+      ]
+    },
+    {
+      "key": "06-journey-west-tieshan",
+      "world": "西游秘境",
+      "name": "铁扇公主",
+      "captures": [
+        "desktop-reveal",
+        "desktop-result",
+        "mobile-reveal",
+        "mobile-result"
+      ]
+    },
+    {
+      "key": "07-honor-of-kings-li-bai",
+      "world": "王者荣耀秘境",
+      "name": "李白",
+      "captures": [
+        "desktop-reveal",
+        "desktop-result",
+        "mobile-reveal",
+        "mobile-result"
+      ]
+    },
+    {
+      "key": "08-honor-of-kings-da-qiao",
+      "world": "王者荣耀秘境",
+      "name": "大乔",
+      "captures": [
+        "desktop-reveal",
+        "desktop-result",
+        "mobile-reveal",
+        "mobile-result"
+      ]
+    },
+    {
+      "key": "09-afterlight-han-du",
+      "world": "末日秘境",
+      "name": "韩渡",
+      "captures": [
+        "desktop-reveal",
+        "desktop-result",
+        "mobile-reveal",
+        "mobile-result"
+      ]
+    },
+    {
+      "key": "10-afterlight-qiao-lan",
+      "world": "末日秘境",
+      "name": "乔岚",
+      "captures": [
+        "desktop-reveal",
+        "desktop-result",
+        "mobile-reveal",
+        "mobile-result"
+      ]
+    },
+    {
+      "key": "11-greek-myth-athena",
+      "world": "希腊神话秘境",
+      "name": "雅典娜",
+      "captures": [
+        "desktop-reveal",
+        "desktop-result",
+        "mobile-reveal",
+        "mobile-result"
+      ]
+    },
+    {
+      "key": "12-greek-myth-hephaestus",
+      "world": "希腊神话秘境",
+      "name": "赫淮斯托斯",
+      "captures": [
+        "desktop-reveal",
+        "desktop-result",
+        "mobile-reveal",
+        "mobile-result"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - button "答案秘境"
+  - generic: RESULT / 01
+- main:
+  - region "01 Identity / 身份":
+    - generic: 01 / IDENTITY
+    - img "韩渡的独立人物画面"
+    - paragraph: 你在末日秘境最接近
+    - heading "韩渡" [level=1]
+    - paragraph: 把断开的地方重新走通
+    - strong: "79.4"
+    - text: "%"
+    - text: 契合度
+  - region "27岁，原快递骑手，跨楼联络员":
+    - paragraph: 人物档案 · 答案秘境原创履历
+    - heading "27岁，原快递骑手，跨楼联络员" [level=2]
+    - paragraph: 韩渡认识回灯城多数后巷，比起会议更相信亲自走一遍。他最初急于证明路线可用，曾带人走进刚封闭的地下通道。此后他开始在每条消息后写上核实时间和可撤回的条件。速度仍是他的长处，但不再以别人承担风险换取自己先到。
+    - term: 所属
+    - definition: 跨楼联络网
+    - term: 身份类型
+    - definition: 人类／文学人物
+    - term: 人物称号
+    - definition: 把断开的地方重新走通
+    - heading "留下这些事迹的人" [level=3]
+    - list:
+      - generic: "01"
+      - heading "找到旧步道" [level=4]
+      - paragraph: 沿送件经验找到绕开主路积水的步行路线，连接两处安置点。
+      - text: 答案秘境原创设定《回灯城·人物档案》v1
+      - generic: "02"
+      - heading "给消息加时间" [level=4]
+      - paragraph: 在一次路线失效后，建立带时间标记的路况传递办法。
+      - text: 答案秘境原创设定《回灯城·人物档案》v1
+    - heading "优势" [level=3]
+    - list:
+      - listitem: 能迅速把信息带到真正需要的人面前
+      - listitem: 对现场变化反应敏捷
+    - heading "盲点" [level=3]
+    - list:
+      - listitem: 容易高估自己熟悉路况的程度
+      - listitem: 行动过快时忘记确认同行者体力
+    - heading "珍视之物" [level=3]
+    - list:
+      - listitem: 消息要能帮助实际行动
+      - listitem: 快也需要说清楚已知与未知
+  - region "为什么你像韩渡":
+    - paragraph: 从你的实际回答出发
+    - heading "为什么你像韩渡" [level=2]
+    - article:
+      - heading "兼顾向外探索与原地重建" [level=3]
+      - generic: 探索与重建
+      - paragraph: 在「备用电池只能同时照亮楼道或维持广播，你先接哪条线？」中，你选择「先开广播，让大家有机会接上外部信息。」。这题的信号位于向外探索（0.0）。综合本次回答，你的探索与重建为 48.1，接近韩渡在「兼顾向外探索与原地重建」上的参照值 48.0，差值 0.1。
+      - generic: 本次 48.1
+      - generic: 人物 48.0
+      - generic: 差值 0.1
+      - generic "查看回答依据"
+    - article:
+      - heading "更重视互信" [level=3]
+      - generic: 控制与互信
+      - paragraph: 在「停水第二天，门外的人借走了你最后两桶清水。」中，你选择「借出两桶，登记对方所在楼层，约好一起找水。」。这题的信号位于互信（100.0）。综合本次回答，你的控制与互信为 65.5，接近韩渡在「更重视互信」上的参照值 66.0，差值 0.5。
+      - generic: 本次 65.5
+      - generic: 人物 66.0
+      - generic: 差值 0.5
+      - generic "查看回答依据"
+    - article:
+      - heading "兼顾理性与温情" [level=3]
+      - generic: 决策温度
+      - paragraph: 在「借过水的邻居带回一张水站草图，你让谁与他同行？」中，你选择「与别楼交换路线消息，减少每栋楼独自试错。」。这题的信号位于优先感受他人的处境（100.0）。综合本次回答，你的决策温度为 64.7，接近韩渡在「兼顾理性与温情」上的参照值 49.0，差值 15.7。
+      - generic: 本次 64.7
+      - generic: 人物 49.0
+      - generic: 差值 15.7
+      - generic "查看回答依据"
+  - region "你和韩渡哪里不同":
+    - paragraph: 相似，仍保留距离
+    - heading "你和韩渡哪里不同" [level=2]
+    - article:
+      - heading "探索倾向" [level=3]
+      - paragraph: 在「走到水站，过滤泵比约定时间晚了一个钟头。」中，你选择「加入维修需要的搬运工作，让等待变成可做的事。」。这题的信号位于信任已验证的办法（0.0）。综合本次回答，你在探索倾向上比韩渡更倾向于信任已验证的办法：你的 46.2 与人物的 82.0 相差 35.8。差异对应人物档案中的「更重视探索」，不表示能力高低。
+      - generic: 本次 46.2 / 人物 82.0 · 差值 35.8
+    - article:
+      - heading "社交动能" [level=3]
+      - paragraph: 在「暴雨将至，地下库房里有电缆，也有人不愿离开的旧物。」中，你选择「请住户自己决定一件最重要的物品，其余人集中搬电缆。」。这题的信号位于独立蓄能（0.0）。综合本次回答，你在社交动能上比韩渡更倾向于独立蓄能：你的 43.4 与人物的 73.0 相差 29.6。差异对应人物档案中的「更重视外放」，不表示能力高低。
+      - generic: 本次 43.4 / 人物 73.0 · 差值 29.6
+  - region "本次倾向与人物参照":
+    - heading "本次倾向与人物参照" [level=2]
+    - paragraph: 数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。
+    - strong: 社交动能
+    - meter "社交动能本次倾向"
+    - generic: 你 43.4 · 人物 73.0
+    - strong: 探索倾向
+    - meter "探索倾向本次倾向"
+    - generic: 你 46.2 · 人物 82.0
+    - strong: 决策温度
+    - meter "决策温度本次倾向"
+    - generic: 你 64.7 · 人物 49.0
+    - strong: 行动秩序
+    - meter "行动秩序本次倾向"
+    - generic: 你 20.9 · 人物 38.0
+    - strong: 风险姿态
+    - meter "风险姿态本次倾向"
+    - generic: 你 59.3 · 人物 78.0
+    - strong: 主导倾向
+    - meter "主导倾向本次倾向"
+    - generic: 你 33.7 · 人物 55.0
+    - strong: 原则弹性
+    - meter "原则弹性本次倾向"
+    - generic: 你 23.6 · 人物 50.0
+    - strong: 压力节奏
+    - meter "压力节奏本次倾向"
+    - generic: 你 42.2 · 人物 59.0
+    - strong: 控制与互信
+    - meter "控制与互信本次倾向"
+    - generic: 你 65.5 · 人物 66.0
+    - strong: 探索与重建
+    - meter "探索与重建本次倾向"
+    - generic: 你 48.1 · 人物 48.0
+    - strong: 弹性与秩序
+    - meter "弹性与秩序本次倾向"
+    - generic: 你 20.4 · 人物 38.0
+    - generic "人物偏好与原始排序"
+  - region "与你相近的另外几位":
+    - heading "与你相近的另外几位" [level=2]
+    - paragraph: 取自本次原始排名，不是预先固定的推荐名单。
+    - article:
+      - img "阮夏"
+      - heading "阮夏" [level=3]
+      - paragraph: 29岁，原旅行摄影师，外部路线记录者
+      - generic: 相似度 78.7%
+    - article:
+      - img "罗晴"
+      - heading "罗晴" [level=3]
+      - paragraph: 19岁，休学学生，纸质地图记录员
+      - generic: 相似度 78.0%
+    - article:
+      - img "宋遥"
+      - heading "宋遥" [level=3]
+      - paragraph: 22岁，园艺专业学生，屋顶种植试验发起者
+      - generic: 相似度 77.4%
+  - generic "人物来源与解读边界"
+  - paragraph: 保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。
+  - link "查看阶段画像":
+    - /url: /my-mystery
+  - link "去另一个世界，看看不同的你":
+    - /url: /worlds
+  - generic "深入解读与报告预留"
+  - generic: "03"
+  - paragraph: TRAITS / 身份关键词
+  - heading "机动、熟路、直率、求变" [level=2]
+  - list "身份关键词":
+    - listitem: 机动 ·
+    - listitem: 熟路 ·
+    - listitem: 直率 ·
+    - listitem: 求变
+  - generic: "04"
+  - paragraph: SAVED / 已收入秘境
+  - heading "这次探索已收入你的秘境。" [level=2]
+  - paragraph: 这次探索已经保留；你可以在“我的秘境”重新查看它。
+  - generic: "05"
+  - paragraph: WHAT NEXT / 接下来
+  - heading "已保存到我的秘境；现在可以查看档案、身份图鉴，或新增一次测试。" [level=2]
+  - button "已保存到我的秘境" [disabled]:
+    - generic: 已保存到我的秘境
+    - generic: 已保存
+  - paragraph: 保存结果，累积阶段画像，收藏不同世界的身份。当前为本地账号演练，未接入真实登录。
+  - button "查看我的秘境"
+  - button "查看身份图鉴"
+  - button "再测一次"
+  - button "返回首页"
+  - button "分享我的身份"
+  - button "收起本次记录" [expanded] [active]
+  - generic: "06"
+  - paragraph: 本次记录 / ANSWER RECORD
+  - heading "20 次选择留下的线索" [level=2]
+  - list:
+    - generic: "01"
+    - strong:
+      - generic: A
+      - text: 停水第二天，门外的人借走了你最后两桶清水。
+    - paragraph: 借出两桶，登记对方所在楼层，约好一起找水。
+    - generic: "02"
+    - strong:
+      - generic: B
+      - text: 备用电池只能同时照亮楼道或维持广播，你先接哪条线？
+    - paragraph: 先开广播，让大家有机会接上外部信息。
+    - generic: "03"
+    - strong:
+      - generic: C
+      - text: 借过水的邻居带回一张水站草图，你让谁与他同行？
+    - paragraph: 与别楼交换路线消息，减少每栋楼独自试错。
+    - generic: "04"
+    - strong:
+      - generic: 顺序
+      - text: 取水前的三项准备，哪一项先完成？
+    - paragraph: 清点容器并教会轮换搬运。 → 核实路线与回程时间。 → 建立一旦失联就能执行的求援约定。
+    - generic: "05"
+    - strong:
+      - generic: A
+      - text: 走到水站，过滤泵比约定时间晚了一个钟头。
+    - paragraph: 加入维修需要的搬运工作，让等待变成可做的事。
+    - generic: "06"
+    - strong:
+      - generic: 分配
+      - text: 带回十份备用电量，你为明天怎样预留？
+    - paragraph: 水泵与维修照明。 4份；诊室与老人房间。 3份；广播和跨楼联络。 3份
+    - generic: "07"
+    - strong:
+      - generic: A
+      - text: 有人把公共储水藏进自己房间，你先敲门还是先公开账目？
+    - paragraph: 先私下核实是否有急用，再要求归还与说明。
+    - generic: "08"
+    - strong:
+      - generic: B
+      - text: 储水只剩四格或更少，延迟的取水队该先向谁说明情况？
+    - paragraph: 先安抚最焦急的住户，再请队员讲出沿途变化。
+    - generic: "09"
+    - strong:
+      - generic: C
+      - text: 暴雨将至，地下库房里有电缆，也有人不愿离开的旧物。
+    - paragraph: 请住户自己决定一件最重要的物品，其余人集中搬电缆。
+    - generic: "10"
+    - strong:
+      - generic: A
+      - text: 你找到了能修复水泵的零件，却要用备用电池交换。
+    - paragraph: 交换并立刻修泵，把黑暗时间安排进今晚的计划。
+    - generic: "11"
+    - strong:
+      - generic: A
+      - text: 第二夜，值守的人说自己撑不住了。
+    - paragraph: 接下这一班，明天明确减少自己的一项工作。
+    - generic: "12"
+    - strong:
+      - generic: 位置
+      - text: 一项规则要多稳定，才能让你在混乱里安心？
+    - paragraph: 43（随情况调整 — 先执行后复核）
+    - generic: "13"
+    - strong:
+      - generic: C
+      - text: 广播电池几乎耗尽，求助声来自没有照明的楼梯间。
+    - paragraph: 自己立即前往，让其他人随后带照明跟上。
+    - generic: "14"
+    - strong:
+      - generic: B
+      - text: 邻楼提出合并储备，你愿先合并账目还是先合并仓库？
+    - paragraph: 合并仓库与轮值，让资源真正由共同需求调度。
+    - generic: "15"
+    - strong:
+      - generic: 顺序
+      - text: 第三日的重建会，你希望先讨论哪一件？
+    - paragraph: 水、电、诊室怎样维持可轮换的职责。 → 每个人如何参与决定，而不是只等通知。 → 孩子和住户如何重新拥有学习与休息的时间。
+    - generic: "16"
+    - strong:
+      - generic: B
+      - text: 愿意轮值的人已经排出名单，水泵钥匙还需要由你独自保管吗？
+    - paragraph: 自己先保管一周，把维修方法教给两名接班人。
+    - generic: "17"
+    - strong:
+      - generic: 分配
+      - text: 十二份重建工时，要怎样分到下一周？
+    - paragraph: 巩固储水、线路与防雨设施。 4工时；培训照护与维修接班人。 4工时；探索外部交通与新的交换点。 4工时
+    - generic: "18"
+    - strong:
+      - generic: D
+      - text: 外部车队邀请你离开，名额只够一部分人。
+    - paragraph: 选择离开，把已有方法与物资清单完整留下。
+    - generic: "19"
+    - strong:
+      - generic: A
+      - text: 有人说你这几天变得太严厉了。
+    - paragraph: 请他指出具体时刻，把下一次决定交给小组。
+    - generic: "20"
+    - strong:
+      - generic: D
+      - text: 回灯城的第一份记录，最后一行你写什么？
+    - paragraph: 留出一页空白，让新来的人也能写下自己的安排。
+- paragraph
+- alert

@@ -96,6 +96,7 @@ export interface AnswerRepository {
     questionId: string,
     optionId: string,
     answeredAt: Instant,
+    extension?: Pick<Answer, 'response' | 'presentationSnapshot'>,
   ): Promise<Answer>;
   findByAttemptId(attemptId: TestAttemptId): Promise<readonly Answer[]>;
 }

@@ -1,0 +1,48 @@
+{
+  "at": "2026-08-29T03:36:36.478Z",
+  "answers": [
+    {
+      "question": "第一波兵线将到，队友发来“河道有人”的信号。",
+      "selected": "A先处理兵线，再带着等级与经济去确认。选择",
+      "next": "http://127.0.0.1:3100/test/honor-of-kings-rebuild/question/2"
+    },
+    {
+      "question": "塔下兵线与一次远处支援，你保哪一个窗口？",
+      "selected": "2放掉部分兵线，赶去创造人数上的短暂优势。选择",
+      "next": "http://127.0.0.1:3100/test/honor-of-kings-rebuild/question/3"
+    },
+    {
+      "question": "准备进入河道前，你先确认哪三条信息？",
+      "selected": "complete ranking, first movable item down",
+      "next": "http://127.0.0.1:3100/test/honor-of-kings-rebuild/question/4"
+    }
+  ],
+  "url": "http://127.0.0.1:3100/test/honor-of-kings-rebuild/question/4",
+  "heading": "队友让出一片野区资源，你怎样回应？",
+  "domEqual": true,
+  "progressPreserved": true,
+  "before": {
+    "key": "hok-guest-q4-before-refresh-desktop",
+    "url": "http://127.0.0.1:3100/test/honor-of-kings-rebuild/question/4",
+    "at": "2026-08-29T03:36:17.048Z",
+    "geometry": {
+      "height": 900,
+      "images": [],
+      "scrollHeight": 1056,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  "after": {
+    "key": "hok-guest-q4-after-refresh-desktop",
+    "url": "http://127.0.0.1:3100/test/honor-of-kings-rebuild/question/4",
+    "at": "2026-08-29T03:36:36.477Z",
+    "geometry": {
+      "height": 900,
+      "images": [],
+      "scrollHeight": 1056,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  }
+}

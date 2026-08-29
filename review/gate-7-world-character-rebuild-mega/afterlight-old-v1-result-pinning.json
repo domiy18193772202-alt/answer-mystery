@@ -1,0 +1,34 @@
+{
+  "at": "2026-08-29T03:25:19.958Z",
+  "primaryCharacter": "徐惟",
+  "oldQ8PromptInEvidence": true,
+  "correctedQ8PromptAbsent": true,
+  "hasWhy": true,
+  "hasDifference": true,
+  "topMatches": true,
+  "screenshot": "afterlight-old-v1-result-after-v2-publication-desktop",
+  "geometry": {
+    "height": 900,
+    "images": [
+      {
+        "alt": "罗晴",
+        "loaded": true,
+        "src": "/assets/gate-7/luo-qing.webp"
+      },
+      {
+        "alt": "乔岚",
+        "loaded": true,
+        "src": "/assets/gate-7/qiao-lan.webp"
+      },
+      {
+        "alt": "何砚",
+        "loaded": true,
+        "src": "/assets/gate-7/he-yan.webp"
+      }
+    ],
+    "scrollHeight": 6363,
+    "scrollWidth": 1425,
+    "width": 1425
+  },
+  "imagesLoaded": true
+}

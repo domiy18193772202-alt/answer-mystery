@@ -1,0 +1,26 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- main:
+  - img "从三国城门望向远处山川与城池，一位人物站在门槛前":
+    - button "返回":
+      - generic: ‹
+      - text: 返回
+    - button "答案秘境"
+    - paragraph: WORLD / 三国
+    - heading "三国秘境" [level=1]
+  - paragraph: 选择 · 看见不同的你
+  - heading "乱世之中，你怎样成事？" [level=2]
+  - paragraph: 当资源、关系与时机不能同时保全，你怎样把一个目标变成众人能承担的行动？此处比较谋略、仁义与功利、守成与拓展、耐候与直进、结盟与独断，不把胜败当成人格高低。 没有知识问答，也没有标准答案。
+  - term: 题数
+  - definition: 18 道选择
+  - term: 时间
+  - definition: 约 10 分钟
+  - term: 记录
+  - definition: 完成后可保存
+  - button "开始探索":
+    - generic: 开始探索
+    - generic: 进入
+  - paragraph: 无需登录即可开始。完成所有选择后，将揭晓与你最接近的世界身份；你也可以随后保存这次探索。
+  - button "分享这个世界"
+- paragraph
+- alert

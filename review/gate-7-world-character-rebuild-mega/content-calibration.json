@@ -1,0 +1,57 @@
+{
+  "phase": "authoring-before-first-publication",
+  "engineChanged": false,
+  "thresholdsChanged": false,
+  "reason": "Initial 10k diagnostics plus linearized RMS feasibility exposed seven over-idealized or semantically inconsistent profiles. These are editorial vector corrections with explicit reasons, not inferred user traits or forced ranking.",
+  "changes": [
+    {
+      "world": "journey-west",
+      "id": "puti-zushi",
+      "before": [20, 73, 45, 76, 27, 48, 80, 87, 43, 81, 76],
+      "after": [22, 65, 44, 66, 30, 44, 67, 77, 35, 69, 70],
+      "reason": "保留隐退、授业和边界意识；降低把导师解释成各项纪律与稳定性都接近满值的过度理想化。"
+    },
+    {
+      "world": "journey-west",
+      "id": "rulai",
+      "before": [32, 52, 66, 83, 22, 69, 78, 91, 69, 87, 75],
+      "after": [35, 50, 62, 76, 25, 70, 66, 85, 62, 72, 60],
+      "reason": "保留裁断、秩序和定力；小说中的权威裁断更接近确信端，不应同时赋予极高反省、自律与原则分。"
+    },
+    {
+      "world": "journey-west",
+      "id": "wuchao",
+      "before": [16, 69, 61, 65, 24, 28, 72, 84, 62, 76, 80],
+      "after": [15, 65, 60, 50, 26, 26, 62, 73, 28, 64, 79],
+      "reason": "依据独居、简短点拨和不随队同行，明确独行端；点拨不等同于高制度秩序或长期团队组织。"
+    },
+    {
+      "world": "journey-west",
+      "id": "guanyin",
+      "before": [55, 63, 86, 71, 33, 48, 74, 86, 89, 74, 80],
+      "after": [50, 60, 84, 59, 35, 48, 62, 76, 83, 60, 68],
+      "reason": "保留明显慈护与同行取向；因地制宜地引导比高秩序、高守则、高自律同时极高更符合本档案的明辨与灵活帮助。"
+    },
+    {
+      "world": "journey-west",
+      "id": "pilanpo",
+      "before": [18, 55, 74, 76, 28, 33, 73, 86, 75, 78, 69],
+      "after": [16, 50, 70, 63, 26, 32, 64, 79, 47, 66, 55],
+      "reason": "保留沉静、专精和救援；隐居专家的短时应援不同于高强度长期同行，也不应被泛化为全维度完美导师。"
+    },
+    {
+      "world": "greek-myth",
+      "id": "prometheus",
+      "before": [37, 81, 76, 48, 78, 63, 79, 69, 87, 37, 85],
+      "after": [35, 76, 73, 40, 76, 60, 70, 65, 85, 30, 80],
+      "reason": "保留反抗、探索、赠予与承担；降低制度秩序与一般守则倾向，明确其违反神界禁令来帮助人的张力。"
+    },
+    {
+      "world": "greek-myth",
+      "id": "antigone",
+      "before": [42, 48, 69, 67, 79, 60, 92, 58, 88, 38, 87],
+      "after": [40, 44, 69, 51, 77, 60, 90, 48, 89, 30, 83],
+      "reason": "保留强原则、亲情责任与反抗；将私人义务与服从城邦秩序区分，保留悲剧处境中的压力敏感。"
+    }
+  ]
+}

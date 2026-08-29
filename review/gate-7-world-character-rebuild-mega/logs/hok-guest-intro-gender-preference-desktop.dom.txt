@@ -1,0 +1,50 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - button "答案秘境"
+  - generic: THRESHOLD / 02
+- main:
+  - button "返回世界":
+    - generic: ‹
+    - text: 返回世界
+  - paragraph: 王者荣耀秘境 / 进入之前
+  - heading "团战之外，谁与你的节奏相近？" [level=1]
+  - paragraph: 十六次开团、游走与资源判断，形成你的英雄气质档案。
+  - paragraph: 同一场对局可以有不同的贡献方式：开团或反手、游走或发育、爆发或持续、保护或收割、范围控制或单点、冒险切入或稳健运营。这里比较战术偏好与团队气质，不评定段位、英雄强度或胜率。
+  - list:
+    - strong: 开局
+    - paragraph: 先决定信息、资源与队友之间的节奏。
+    - strong: 交锋
+    - paragraph: 窗口稍纵即逝，保护与执行需要取舍。
+    - strong: 运营
+    - paragraph: 一次团战之后，怎样让优势继续有用？
+  - group "结果人物偏好（可不选）":
+    - generic: 结果人物偏好（可不选）
+    - radio "不限定" [checked]
+    - text: 不限定
+    - radio "更希望看到男性人物"
+    - text: 更希望看到男性人物
+    - radio "更希望看到女性人物"
+    - text: 更希望看到女性人物
+    - paragraph: 不推断你的性别，不改变人格分数。偏好只在原始排名产生后选择人物；开始后本次偏好固定。
+  - list:
+    - generic: "01"
+    - strong: 没有标准答案
+    - paragraph: 每个选择只代表此刻的你。
+    - generic: "02"
+    - strong: 按第一反应选择
+    - paragraph: 不用替更理想的自己作答。
+    - generic: "03"
+    - strong: 完成后留下探索记录
+    - paragraph: 刷新页面后，你仍可继续本次尚未完成的探索。
+  - term: 正式题数
+  - definition: 16 道
+  - term: 预计时间
+  - definition: 约 8 分钟
+  - term: 记录方式
+  - definition: 本次会话保留
+  - button "我准备好了":
+    - generic: 我准备好了
+    - generic: 开始
+- paragraph
+- alert

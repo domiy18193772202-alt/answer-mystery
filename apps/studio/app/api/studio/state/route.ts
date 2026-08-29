@@ -1,5 +1,6 @@
 import { STUDIO_SESSION_COOKIE, privateJson, safeRouteError } from '../../../_server/http';
 import { getStudioRuntime } from '../../../_server/runtime';
+import { detectQuestionTemplates, testGraphFromSnapshot } from '@answer-mystery/application';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -40,6 +41,15 @@ export async function GET(request: Request) {
     };
     return privateJson({
       ok: true,
+      clientOrigin: runtimeState.config.clientOrigin,
+      templateFindings: detectQuestionTemplates(
+        snapshot.tests
+          .filter((test) => test.experience)
+          .flatMap((test) => {
+            const graph = testGraphFromSnapshot(snapshot, test.id);
+            return graph ? [graph] : [];
+          }),
+      ),
       actor,
       snapshot,
       validations: Object.fromEntries(validations),

@@ -1,5 +1,12 @@
 import { ANSWER_MYSTERY_GLOBAL_DIMENSION_IDS } from '@answer-mystery/domain/three-kingdoms';
 import { z } from 'zod';
+import { PLAYABLE_QUESTION_TYPES } from '@answer-mystery/domain';
+import {
+  worldExperienceSchema,
+  questionPresentationSchema,
+  characterProfileSchema,
+  assetSourceMetadataSchema,
+} from './world-experience';
 
 const portableId = z
   .string()
@@ -25,6 +32,7 @@ const dimensionId = z.union([globalDimensionId, portableId]);
 
 export const contentPackAssetSchema = z
   .object({
+    sourceMetadata: assetSourceMetadataSchema.optional(),
     id: portableId,
     stableKey: portableId,
     kind: z.enum(['image', 'video', 'audio', 'document']),
@@ -60,6 +68,7 @@ const worldSchema = z
 
 const testSchema = z
   .object({
+    experience: worldExperienceSchema.optional(),
     id: portableId,
     worldId: portableId,
     slug,
@@ -129,7 +138,8 @@ const questionSchema = z
     testId: portableId,
     stableKey: portableId,
     sortOrder,
-    type: z.literal('single-choice'),
+    type: z.enum(PLAYABLE_QUESTION_TYPES),
+    presentation: questionPresentationSchema.optional(),
     prompt: mediumText,
     context: optionalText,
     helperText: z.string().max(512),
@@ -156,6 +166,7 @@ const resultTemplateSchema = z
 
 const characterSchema = z
   .object({
+    profile: characterProfileSchema.optional(),
     id: portableId,
     worldId: portableId,
     testId: portableId,
@@ -188,7 +199,8 @@ const commercialSchema = z
 
 export const contentPackSchema = z
   .object({
-    packSchemaVersion: z.literal(1),
+    packSchemaVersion: z.union([z.literal(1), z.literal(2)]),
+    reuseWorldRevision: z.number().int().positive().optional(),
     packId: portableId,
     packRevision: z.number().int().positive().max(1_000_000),
     contentHash: z.string().regex(/^sha256:[a-f0-9]{64}$/),

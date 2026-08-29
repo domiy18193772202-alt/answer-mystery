@@ -1,0 +1,684 @@
+- RootWebArea "答案秘境｜回响门庭"
+- none
+- none
+- none
+- complementary
+- none
+- banner
+- main
+- generic
+- generic
+- strong
+- none
+- StaticText "正式 Client 组件 / 合成回答 / 无用户记录"
+- button "查看示例回答"
+- button "答案秘境"
+- none
+- StaticText "RESULT / 01"
+- region "01 Identity / 身份"
+- none
+- region "取经队伍的行者；由反叛走向承担的石猴"
+- region "为什么你像孙悟空"
+- region "你和孙悟空哪里不同"
+- region "本次倾向与人物参照"
+- region "与你相近的另外几位"
+- generic
+- none
+- generic
+- paragraph
+- generic
+- alert
+- StaticText "DRAFT · 只读预览"
+- InlineTextBox "正式 Client 组件 / 合成回答 / 无用户记录"
+- StaticText "查看示例回答"
+- StaticText "答案秘境"
+- InlineTextBox "RESULT / 01"
+- none
+- StaticText "01 / IDENTITY"
+- generic
+- paragraph
+- heading "取经队伍的行者；由反叛走向承担的石猴"
+- paragraph
+- DescriptionList
+- heading "留下这些事迹的人"
+- list
+- none
+- generic
+- generic
+- generic
+- paragraph
+- heading "为什么你像孙悟空"
+- none
+- article
+- article
+- article
+- paragraph
+- heading "你和孙悟空哪里不同"
+- article
+- article
+- heading "本次倾向与人物参照"
+- paragraph
+- none
+- none
+- strong
+- none
+- meter "社交动能本次倾向": 54.375
+- none
+- StaticText "你 "
+- StaticText "54.4"
+- StaticText " · 人物 "
+- StaticText "72.0"
+- none
+- strong
+- none
+- meter "探索倾向本次倾向": 62.09027862548828
+- none
+- StaticText "你 "
+- StaticText "62.1"
+- StaticText " · 人物 "
+- StaticText "85.0"
+- none
+- strong
+- none
+- meter "决策温度本次倾向": 30.403457641601562
+- none
+- StaticText "你 "
+- StaticText "30.4"
+- StaticText " · 人物 "
+- StaticText "53.0"
+- none
+- strong
+- none
+- meter "行动秩序本次倾向": 31.894563674926758
+- none
+- StaticText "你 "
+- StaticText "31.9"
+- StaticText " · 人物 "
+- StaticText "38.0"
+- none
+- strong
+- none
+- meter "风险姿态本次倾向": 68.98967742919922
+- none
+- StaticText "你 "
+- StaticText "69.0"
+- StaticText " · 人物 "
+- StaticText "82.0"
+- none
+- strong
+- none
+- meter "主导倾向本次倾向": 80
+- none
+- StaticText "你 "
+- StaticText "80.0"
+- StaticText " · 人物 "
+- StaticText "73.0"
+- none
+- strong
+- none
+- meter "原则弹性本次倾向": 52.00830841064453
+- none
+- StaticText "你 "
+- StaticText "52.0"
+- StaticText " · 人物 "
+- StaticText "57.0"
+- none
+- strong
+- none
+- meter "压力节奏本次倾向": 33.38078308105469
+- none
+- StaticText "你 "
+- StaticText "33.4"
+- StaticText " · 人物 "
+- StaticText "60.0"
+- none
+- strong
+- none
+- meter "确信与反省本次倾向": 73.62068939208984
+- none
+- StaticText "你 "
+- StaticText "73.6"
+- StaticText " · 人物 "
+- StaticText "74.0"
+- none
+- strong
+- none
+- meter "欲望与自律本次倾向": 47.971832275390625
+- none
+- StaticText "你 "
+- StaticText "48.0"
+- StaticText " · 人物 "
+- StaticText "45.0"
+- none
+- strong
+- none
+- meter "独行与同行本次倾向": 49.11870574951172
+- none
+- StaticText "你 "
+- StaticText "49.1"
+- StaticText " · 人物 "
+- StaticText "57.0"
+- group
+- heading "与你相近的另外几位"
+- paragraph
+- none
+- article
+- article
+- article
+- group
+- paragraph
+- link "查看阶段画像"
+- link "去另一个世界，看看不同的你"
+- group
+- none
+- none
+- StaticText "03"
+- none
+- paragraph
+- heading "机变、不屈、护持、求真"
+- list "身份关键词"
+- StaticText "本页为 Studio 合成回答的只读预览；没有创建用户测试、Guest Claim、阶段画像、分享或付费记录。"
+- generic
+- InlineTextBox "DRAFT · 只读预览"
+- InlineTextBox "查看示例回答"
+- InlineTextBox "答案秘境"
+- InlineTextBox "01 / IDENTITY"
+- image "孙悟空的独立人物画面"
+- generic
+- generic
+- StaticText "人物档案 · "
+- StaticText "古典小说中的宗教形象"
+- StaticText "取经队伍的行者；由反叛走向承担的石猴"
+- StaticText "孙悟空从求长生、闹天宫走到护送取经，变化不在于失去锋芒，而在于逐渐学会让力量与关系共同存在。他能识破危险，也会急躁、受误解和求助。这里保留顽强与成长，不把绝对无敌当成人格目标。"
+- none
+- term "所属"
+- definition
+- none
+- term "身份类型"
+- definition
+- none
+- term "人物称号"
+- definition
+- StaticText "留下这些事迹的人"
+- listitem
+- listitem
+- heading "优势"
+- list
+- heading "盲点"
+- list
+- heading "珍视之物"
+- list
+- StaticText "从你的实际回答出发"
+- StaticText "为什么你像"
+- StaticText "孙悟空"
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "73.6"
+- none
+- StaticText "人物 "
+- StaticText "74.0"
+- none
+- StaticText "差值 "
+- StaticText "0.4"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "48.0"
+- none
+- StaticText "人物 "
+- StaticText "45.0"
+- none
+- StaticText "差值 "
+- StaticText "3.0"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "52.0"
+- none
+- StaticText "人物 "
+- StaticText "57.0"
+- none
+- StaticText "差值 "
+- StaticText "5.0"
+- group
+- StaticText "相似，仍保留距离"
+- StaticText "你和"
+- StaticText "孙悟空"
+- StaticText "哪里不同"
+- heading "压力节奏"
+- paragraph
+- StaticText "本次 "
+- StaticText "33.4"
+- StaticText " / 人物 "
+- StaticText "60.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "26.6"
+- heading "探索倾向"
+- paragraph
+- StaticText "本次 "
+- StaticText "62.1"
+- StaticText " / 人物 "
+- StaticText "85.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "22.9"
+- StaticText "本次倾向与人物参照"
+- StaticText "数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。"
+- StaticText "社交动能"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "54.4"
+- InlineTextBox " · 人物 "
+- InlineTextBox "72.0"
+- StaticText "探索倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "62.1"
+- InlineTextBox " · 人物 "
+- InlineTextBox "85.0"
+- StaticText "决策温度"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "30.4"
+- InlineTextBox " · 人物 "
+- InlineTextBox "53.0"
+- StaticText "行动秩序"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "31.9"
+- InlineTextBox " · 人物 "
+- InlineTextBox "38.0"
+- StaticText "风险姿态"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "69.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "82.0"
+- StaticText "主导倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "80.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "73.0"
+- StaticText "原则弹性"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "52.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "57.0"
+- StaticText "压力节奏"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "33.4"
+- InlineTextBox " · 人物 "
+- InlineTextBox "60.0"
+- StaticText "确信与反省"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "73.6"
+- InlineTextBox " · 人物 "
+- InlineTextBox "74.0"
+- StaticText "欲望与自律"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "48.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "45.0"
+- StaticText "独行与同行"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "49.1"
+- InlineTextBox " · 人物 "
+- InlineTextBox "57.0"
+- none
+- DisclosureTriangle "人物偏好与原始排序"
+- none
+- StaticText "与你相近的另外几位"
+- StaticText "取自本次原始排名，不是预先固定的推荐名单。"
+- image "红孩儿"
+- heading "红孩儿"
+- paragraph
+- StaticText "相似度 "
+- StaticText "85.0"
+- StaticText "%"
+- image "六耳猕猴"
+- heading "六耳猕猴"
+- paragraph
+- StaticText "相似度 "
+- StaticText "84.6"
+- StaticText "%"
+- image "哪吒"
+- heading "哪吒"
+- paragraph
+- StaticText "相似度 "
+- StaticText "84.1"
+- StaticText "%"
+- none
+- DisclosureTriangle "人物来源与解读边界"
+- none
+- StaticText "保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。"
+- StaticText "查看阶段画像"
+- StaticText "去另一个世界，看看不同的你"
+- none
+- DisclosureTriangle "深入解读与报告预留"
+- none
+- InlineTextBox "03"
+- StaticText "TRAITS / 身份关键词"
+- StaticText "机变、不屈、护持、求真"
+- listitem
+- listitem
+- listitem
+- listitem
+- InlineTextBox "本页为 Studio 合成回答的只读预览；没有创建用户测试、Guest Claim、阶段画像、分"
+- InlineTextBox "享或付费记录。"
+- none
+- paragraph
+- heading "孙悟空"
+- paragraph
+- none
+- strong
+- none
+- StaticText "%"
+- LineBreak "
+"
+- StaticText "契合度"
+- InlineTextBox "人物档案 · "
+- InlineTextBox "古典小说中的宗教形象"
+- InlineTextBox "取经队伍的行者；由反叛走"
+- InlineTextBox "向承担的石猴"
+- InlineTextBox "孙悟空从求长生、闹天宫走到护送取经，变化不在于失去锋芒，而在于逐渐学会让"
+- InlineTextBox "力量与关系共同存在。他能识破危险，也会急躁、受误解和求助。这里保留顽强与"
+- InlineTextBox "成长，不把绝对无敌当成人格目标。"
+- StaticText "所属"
+- StaticText "取经队伍的行者"
+- StaticText "身份类型"
+- StaticText "石猴修行者"
+- StaticText "人物称号"
+- StaticText "把不服输练成能保护人的本领"
+- InlineTextBox "留下这些事迹的人"
+- none
+- StaticText "01"
+- none
+- heading "大闹天宫"
+- paragraph
+- StaticText "《西游记》第007、014回"
+- none
+- StaticText "02"
+- none
+- heading "踏上取经路"
+- paragraph
+- StaticText "《西游记》第007、014回"
+- StaticText "优势"
+- listitem
+- listitem
+- StaticText "盲点"
+- listitem
+- listitem
+- StaticText "珍视之物"
+- listitem
+- listitem
+- InlineTextBox "从你的实际回答出发"
+- InlineTextBox "为什么你像"
+- InlineTextBox "孙悟空"
+- heading "更重视反省"
+- none
+- StaticText "确信与反省"
+- StaticText "在「行囊还空着，你先接下队伍里的哪一件事？」中，你选择「前路探查，替队伍看见地图以外的危险。」。这题的信号位于反省（100.0）。综合本次回答，你的确信与反省为 73.6，接近孙悟空在「更重视反省」上的参照值 74.0，差值 0.4。"
+- InlineTextBox "本次 "
+- InlineTextBox "73.6"
+- InlineTextBox "人物 "
+- InlineTextBox "74.0"
+- InlineTextBox "差值 "
+- InlineTextBox "0.4"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "兼顾顺从欲望与自律"
+- none
+- StaticText "欲望与自律"
+- StaticText "在「师兄认定渡河人是妖，你只看见一个递船桨的人。」中，你选择「请师兄说出具体破绽，先查能共同验证的一点。」。这题的信号位于顺从欲望（0.0）。综合本次回答，你的欲望与自律为 48.0，接近孙悟空在「兼顾顺从欲望与自律」上的参照值 45.0，差值 3.0。"
+- InlineTextBox "本次 "
+- InlineTextBox "48.0"
+- InlineTextBox "人物 "
+- InlineTextBox "45.0"
+- InlineTextBox "差值 "
+- InlineTextBox "3.0"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "更重视守则"
+- none
+- StaticText "原则弹性"
+- StaticText "在「路边的旧友邀请你多住一晚，取经队伍已约好晨起。」中，你选择「如约出发，把未尽的话写成信。」。这题的信号位于守住既定原则（100.0）。综合本次回答，你的原则弹性为 52.0，接近孙悟空在「更重视守则」上的参照值 57.0，差值 5.0。"
+- InlineTextBox "本次 "
+- InlineTextBox "52.0"
+- InlineTextBox "人物 "
+- InlineTextBox "57.0"
+- InlineTextBox "差值 "
+- InlineTextBox "5.0"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- InlineTextBox "相似，仍保留距离"
+- InlineTextBox "你和"
+- InlineTextBox "孙悟空"
+- InlineTextBox "哪里不同"
+- StaticText "压力节奏"
+- StaticText "在「山洞里的庆功宴只允许你一个人入席。」中，你选择「把宴席搬到门外，明确功劳是一起完成的。」。这题的信号位于敏锐感受压力（0.0）。综合本次回答，你在压力节奏上比孙悟空更倾向于敏锐感受压力：你的 33.4 与人物的 60.0 相差 26.6。差异对应人物档案中的「更重视稳定」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "33.4"
+- InlineTextBox " / 人物 "
+- InlineTextBox "60.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "26.6"
+- StaticText "探索倾向"
+- StaticText "在「入山前最后一顿热饭，大家谈起为什么上路。」中，你选择「兑现已经向别人作出的承诺。 → 练成能真正保护同伴的本领。 → 看看自己还没有见过的天地。」。这题的信号位于信任已验证的办法（0.0）。综合本次回答，你在探索倾向上比孙悟空更倾向于信任已验证的办法：你的 62.1 与人物的 85.0 相差 22.9。差异对应人物档案中的「更重视探索」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "62.1"
+- InlineTextBox " / 人物 "
+- InlineTextBox "85.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "22.9"
+- InlineTextBox "本次倾向与人物参照"
+- InlineTextBox "数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。"
+- InlineTextBox "社交动能"
+- generic
+- InlineTextBox "探索倾向"
+- generic
+- InlineTextBox "决策温度"
+- generic
+- InlineTextBox "行动秩序"
+- generic
+- InlineTextBox "风险姿态"
+- generic
+- InlineTextBox "主导倾向"
+- generic
+- InlineTextBox "原则弹性"
+- generic
+- InlineTextBox "压力节奏"
+- generic
+- InlineTextBox "确信与反省"
+- generic
+- InlineTextBox "欲望与自律"
+- generic
+- InlineTextBox "独行与同行"
+- generic
+- none
+- none
+- StaticText "人物偏好与原始排序"
+- InlineTextBox "与你相近的另外几位"
+- InlineTextBox "取自本次原始排名，不是预先固定的推荐名单。"
+- StaticText "红孩儿"
+- StaticText "火云洞的圣婴大王；后来成为善财童子"
+- InlineTextBox "相似度 "
+- InlineTextBox "85.0"
+- InlineTextBox "%"
+- StaticText "六耳猕猴"
+- StaticText "真假美猴王情节中的模仿者"
+- InlineTextBox "相似度 "
+- InlineTextBox "84.6"
+- InlineTextBox "%"
+- StaticText "哪吒"
+- StaticText "天庭少年神将；足踏风火轮的战斗形象"
+- InlineTextBox "相似度 "
+- InlineTextBox "84.1"
+- InlineTextBox "%"
+- none
+- none
+- StaticText "人物来源与解读边界"
+- InlineTextBox "保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。"
+- InlineTextBox "查看阶段画像"
+- InlineTextBox "去另一个世界，看看不同的你"
+- none
+- none
+- StaticText "深入解读与报告预留"
+- InlineTextBox "TRAITS / 身份关键词"
+- InlineTextBox "机变、不屈、护持、求"
+- InlineTextBox "真"
+- StaticText "机变"
+- generic
+- StaticText "不屈"
+- generic
+- StaticText "护持"
+- generic
+- StaticText "求真"
+- StaticText "你在西游秘境最接近"
+- StaticText "孙悟空"
+- StaticText "把不服输练成能保护人的本领"
+- StaticText "85.5"
+- InlineTextBox "%"
+- InlineTextBox "
+"
+- InlineTextBox "契合度"
+- InlineTextBox "所属"
+- InlineTextBox "取经队伍的行者"
+- InlineTextBox "身份类型"
+- InlineTextBox "石猴修行者"
+- InlineTextBox "人物称号"
+- InlineTextBox "把不服输练成能保护人的本领"
+- InlineTextBox "01"
+- StaticText "大闹天宫"
+- StaticText "挑战天庭安排，在力量与秩序的冲突中受困五行山。"
+- InlineTextBox "《西游记》第007、014回"
+- InlineTextBox "02"
+- StaticText "踏上取经路"
+- StaticText "被唐僧救出后护送西行，在反复试炼中学习协作与承担。"
+- InlineTextBox "《西游记》第007、014回"
+- InlineTextBox "优势"
+- ListMarker "• "
+- StaticText "面对新局面能快速找到办法"
+- ListMarker "• "
+- StaticText "受挫后仍愿意再次行动"
+- InlineTextBox "盲点"
+- ListMarker "• "
+- StaticText "容易让判断正确变成表达强硬"
+- ListMarker "• "
+- StaticText "对迟疑者缺少耐心"
+- InlineTextBox "珍视之物"
+- ListMarker "• "
+- StaticText "本领应当保护具体的人"
+- ListMarker "• "
+- StaticText "成长不必抹去自己的锋芒"
+- StaticText "更重视反省"
+- InlineTextBox "确信与反省"
+- InlineTextBox "在「行囊还空着，你先接下队伍里的哪一件事？」中，你选择「前路探查，替队伍看见地图以外的危险。」。这题的信号位于反省（100.0）。综合本次回答，你的确信"
+- InlineTextBox "与反省为 73.6，接近孙悟空在「更重视反省」上的参照值 74.0，差值 0.4。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "兼顾顺从欲望与自律"
+- InlineTextBox "欲望与自律"
+- InlineTextBox "在「师兄认定渡河人是妖，你只看见一个递船桨的人。」中，你选择「请师兄说出具体破绽，先查能共同验证的一点。」。这题的信号位于顺从欲望（0.0）。综合本次"
+- InlineTextBox "回答，你的欲望与自律为 48.0，接近孙悟空在「兼顾顺从欲望与自律」上的参照值 45.0，差值 3.0。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "更重视守则"
+- InlineTextBox "原则弹性"
+- InlineTextBox "在「路边的旧友邀请你多住一晚，取经队伍已约好晨起。」中，你选择「如约出发，把未尽的话写成信。」。这题的信号位于守住既定原则（100.0）。综合本次回答，"
+- InlineTextBox "你的原则弹性为 52.0，接近孙悟空在「更重视守则」上的参照值 57.0，差值 5.0。"
+- none
+- none
+- StaticText "查看回答依据"
+- InlineTextBox "压力节奏"
+- InlineTextBox "在「山洞里的庆功宴只允许你一个人入席。」中，你选择「把宴席搬到门外，明确"
+- InlineTextBox "功劳是一起完成的。」。这题的信号位于敏锐感受压力（0.0）。综合本次回答，你在"
+- InlineTextBox "压力节奏上比孙悟空更倾向于敏锐感受压力：你的 33.4 与人物的 60.0 相差 26.6。"
+- InlineTextBox "差异对应人物档案中的「更重视稳定」，不表示能力高低。"
+- InlineTextBox "探索倾向"
+- InlineTextBox "在「入山前最后一顿热饭，大家谈起为什么上路。」中，你选择「兑现已经向别人"
+- InlineTextBox "作出的承诺。 → 练成能真正保护同伴的本领。 → 看看自己还没有见过的天地。」。"
+- InlineTextBox "这题的信号位于信任已验证的办法（0.0）。综合本次回答，你在探索倾向上比孙悟"
+- InlineTextBox "空更倾向于信任已验证的办法：你的 62.1 与人物的 85.0 相差 22.9。差异对应人物"
+- InlineTextBox "档案中的「更重视探索」，不表示能力高低。"
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- InlineTextBox "人物偏好与原始排序"
+- InlineTextBox "红孩儿"
+- InlineTextBox "火云洞的圣婴大王；后来成为善财童子"
+- InlineTextBox "六耳猕猴"
+- InlineTextBox "真假美猴王情节中的模仿者"
+- InlineTextBox "哪吒"
+- InlineTextBox "天庭少年神将；足踏风火轮的战斗形象"
+- InlineTextBox "人物来源与解读边界"
+- InlineTextBox "深入解读与报告预留"
+- InlineTextBox "机变"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "不屈"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "护持"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "求真"
+- InlineTextBox "你在西游秘境最接近"
+- InlineTextBox "孙悟空"
+- InlineTextBox "把不服输练成能保护人的本领"
+- InlineTextBox "85.5"
+- InlineTextBox "大闹天宫"
+- InlineTextBox "挑战天庭安排，在力量与秩序的冲突中受困五行山。"
+- InlineTextBox "踏上取经路"
+- InlineTextBox "被唐僧救出后护送西行，在反复试炼中学习协作与承担。"
+- none
+- InlineTextBox "面对新局面能快速找到办法"
+- none
+- InlineTextBox "受挫后仍愿意再次行动"
+- none
+- InlineTextBox "容易让判断正确变成表达强硬"
+- none
+- InlineTextBox "对迟疑者缺少耐心"
+- none
+- InlineTextBox "本领应当保护具体的人"
+- none
+- InlineTextBox "成长不必抹去自己的锋芒"
+- InlineTextBox "更重视反省"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "兼顾顺从欲望与自律"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "更重视守则"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "·"
+- InlineTextBox "·"
+- InlineTextBox "·"

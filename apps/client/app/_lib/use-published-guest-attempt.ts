@@ -2,6 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  advanceBranchState,
+  presentQuestion,
+  type GenderPreference,
+  type TypedResponse,
+} from '@answer-mystery/domain';
+import {
   attemptRecordDtoSchema,
   type AttemptAnswerDto,
   type AttemptRecordDto,
@@ -22,6 +28,7 @@ export interface PublishedRuntimeError {
 
 export interface PublishedGuestAttempt {
   readonly serverAttemptId?: string;
+  readonly genderPreference?: GenderPreference;
   readonly testId: string;
   readonly testVersion: string;
   readonly publicationVersion: number;
@@ -162,8 +169,15 @@ function validAttemptFor(server: AttemptRecordDto, definition: PublishedClientDe
     return false;
   }
   const questionById = new Map(definition.questions.map((question) => [question.id, question]));
-  return server.answers.every((answer) =>
-    questionById.get(answer.questionId)?.options.some((option) => option.id === answer.optionId),
+  return server.answers.every(
+    (answer) =>
+      questionById.has(answer.questionId) &&
+      (answer.response && !('optionId' in answer.response)
+        ? answer.response.type === questionById.get(answer.questionId)?.type &&
+          answer.optionId === `${answer.questionId}:typed-v1`
+        : questionById
+            .get(answer.questionId)
+            ?.options.some((option) => option.id === answer.optionId)),
   );
 }
 
@@ -189,6 +203,7 @@ function cachedAttempt(
     local.currentQuestionIndex < definition.questions.length;
   return {
     serverAttemptId: server.attemptId,
+    ...(server.genderPreference ? { genderPreference: server.genderPreference } : {}),
     testId: server.testId,
     testVersion: server.testVersion,
     publicationVersion: definition.publicationVersion,
@@ -249,8 +264,9 @@ function updateAnswer(
   attempt: PublishedGuestAttempt,
   questionId: string,
   optionId: string,
+  response?: TypedResponse,
 ): PublishedGuestAttempt {
-  const answer = { questionId, optionId };
+  const answer = { questionId, optionId, ...(response ? { response } : {}) };
   return {
     ...attempt,
     answers: [
@@ -287,6 +303,7 @@ function messageFor(error: unknown, operation: RuntimeErrorKind): string {
 }
 
 export function usePublishedGuestAttempt(testSlug: string) {
+  const [genderPreference, setGenderPreference] = useState<GenderPreference>('unrestricted');
   const [definition, setDefinition] = useState<PublishedClientDefinition | null>(null);
   const [attempt, setAttempt] = useState<PublishedGuestAttempt>(() => emptyAttempt());
   const [serverStatus, setServerStatus] = useState<AttemptRecordDto['status'] | 'none'>('none');
@@ -301,7 +318,11 @@ export function usePublishedGuestAttempt(testSlug: string) {
   const [runtimeError, setRuntimeError] = useState<PublishedRuntimeError | null>(null);
   const attemptIdRef = useRef<string | null>(null);
   const saveChainRef = useRef<Promise<void>>(Promise.resolve());
-  const lastFailedAnswerRef = useRef<{ questionId: string; optionId: string } | null>(null);
+  const lastFailedAnswerRef = useRef<{
+    questionId: string;
+    optionId: string;
+    response?: TypedResponse;
+  } | null>(null);
   const claimIdempotencyKeyRef = useRef<string | null>(null);
 
   const applyServerAttempt = useCallback(
@@ -313,6 +334,7 @@ export function usePublishedGuestAttempt(testSlug: string) {
       if (!validAttemptFor(server, published)) throw new Error('Attempt publication mismatch');
       attemptIdRef.current = server.attemptId;
       setDefinition(published);
+      setGenderPreference(server.genderPreference ?? 'unrestricted');
       setAttempt(cachedAttempt(server, published, local));
       setServerStatus(server.status);
       setResult(server.result);
@@ -328,6 +350,7 @@ export function usePublishedGuestAttempt(testSlug: string) {
   const [resetTestSlug, setResetTestSlug] = useState(testSlug);
   if (resetTestSlug !== testSlug) {
     setResetTestSlug(testSlug);
+    setGenderPreference('unrestricted');
     setReady(false);
     setRuntimeError(null);
     setDefinition(null);
@@ -393,7 +416,7 @@ export function usePublishedGuestAttempt(testSlug: string) {
       const requestStart = () =>
         apiRequest('/api/attempt/start', {
           method: 'POST',
-          body: JSON.stringify({ testSlug, ...(retake ? { retake: true } : {}) }),
+          body: JSON.stringify({ testSlug, genderPreference, ...(retake ? { retake: true } : {}) }),
         });
       let body: unknown;
       try {
@@ -409,7 +432,7 @@ export function usePublishedGuestAttempt(testSlug: string) {
       applyServerAttempt(server, published);
       return server;
     },
-    [applyServerAttempt, ensureSession, testSlug],
+    [applyServerAttempt, ensureSession, testSlug, genderPreference],
   );
 
   const begin = useCallback(async () => {
@@ -427,7 +450,7 @@ export function usePublishedGuestAttempt(testSlug: string) {
   }, [startServerAttempt]);
 
   const persistAnswer = useCallback(
-    async (questionId: string, optionId: string) => {
+    async (questionId: string, optionId: string, response?: TypedResponse) => {
       try {
         let attemptId = attemptIdRef.current;
         if (!attemptId) {
@@ -436,7 +459,12 @@ export function usePublishedGuestAttempt(testSlug: string) {
         }
         const body = await apiRequest('/api/attempt/answer', {
           method: 'PUT',
-          body: JSON.stringify({ attemptId, questionId, optionId }),
+          body: JSON.stringify({
+            attemptId,
+            questionId,
+            optionId,
+            ...(response ? { response } : {}),
+          }),
         });
         const server = parseAttemptEnvelope(body);
         if (!server || !definition || !validAttemptFor(server, definition)) {
@@ -451,7 +479,7 @@ export function usePublishedGuestAttempt(testSlug: string) {
         setSaved(server.saved);
         setClaimedFromGuest(server.claimedFromGuest);
       } catch (error) {
-        lastFailedAnswerRef.current = { questionId, optionId };
+        lastFailedAnswerRef.current = { questionId, optionId, response };
         setRuntimeError({ kind: 'save', message: messageFor(error, 'save') });
       } finally {
         setPendingSaves((count) => Math.max(0, count - 1));
@@ -473,13 +501,27 @@ export function usePublishedGuestAttempt(testSlug: string) {
     [attempt.currentQuestionIndex, definition, persistAnswer],
   );
 
+  const selectTypedResponse = useCallback(
+    (response: TypedResponse) => {
+      const question = definition?.questions[attempt.currentQuestionIndex];
+      if (!question || response.type !== question.type) return;
+      const optionId = 'optionId' in response ? response.optionId : `${question.id}:typed-v1`;
+      setAttempt((current) => updateAnswer(current, question.id, optionId, response));
+      setPendingSaves((count) => count + 1);
+      saveChainRef.current = saveChainRef.current
+        .catch(() => undefined)
+        .then(() => persistAnswer(question.id, optionId, response));
+    },
+    [attempt.currentQuestionIndex, definition, persistAnswer],
+  );
+
   const retryAnswer = useCallback(() => {
     const failed = lastFailedAnswerRef.current;
     if (!failed) return;
     setPendingSaves((count) => count + 1);
     saveChainRef.current = saveChainRef.current
       .catch(() => undefined)
-      .then(() => persistAnswer(failed.questionId, failed.optionId));
+      .then(() => persistAnswer(failed.questionId, failed.optionId, failed.response));
   }, [persistAnswer]);
 
   const moveToQuestion = useCallback(
@@ -567,7 +609,26 @@ export function usePublishedGuestAttempt(testSlug: string) {
     }
   }, [startServerAttempt]);
 
-  const currentQuestion = definition?.questions[attempt.currentQuestionIndex] ?? null;
+  const rawQuestion = definition?.questions[attempt.currentQuestionIndex] ?? null;
+  const branchState = useMemo(() => {
+    let state = { ...definition?.test.experience?.initialBranchState };
+    for (const q of definition?.questions.slice(0, attempt.currentQuestionIndex) ?? []) {
+      const answer = attempt.answers.find((a) => a.questionId === q.id);
+      if (answer)
+        state = {
+          ...advanceBranchState(
+            q.presentation,
+            answer.response ?? { type: 'single-choice', optionId: answer.optionId },
+            state,
+          ),
+        };
+    }
+    return state;
+  }, [definition, attempt.currentQuestionIndex, attempt.answers]);
+  const currentQuestion = useMemo(
+    () => (rawQuestion ? { ...rawQuestion, ...presentQuestion(rawQuestion, branchState) } : null),
+    [rawQuestion, branchState],
+  );
   const selectedOptionId = useMemo(
     () =>
       currentQuestion
@@ -578,6 +639,10 @@ export function usePublishedGuestAttempt(testSlug: string) {
 
   return {
     attempt,
+    genderPreference,
+    setGenderPreference,
+    branchState,
+    selectTypedResponse,
     begin,
     claimError: runtimeError?.kind === 'claim' ? runtimeError.message : null,
     claimedFromGuest,

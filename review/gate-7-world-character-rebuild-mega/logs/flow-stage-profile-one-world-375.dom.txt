@@ -1,0 +1,95 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - button "答案秘境"
+- main:
+  - paragraph: 我的秘境 / 一段由你写下的旅程
+  - heading "我的秘境" [level=1]
+  - paragraph: 在不同世界里，发现不同侧面的自己。每次探索，都留下真实的观察。
+  - region "真实探索统计":
+    - generic: 当前阶段
+    - strong: 初次形成
+    - generic: 完成测试
+    - strong: 1 次
+    - generic: 已探索世界
+    - strong: 1 个
+  - paragraph: 你的探索已保存。新增结果会继续累积，过去的身份不会被覆盖。
+  - region "这是当前阶段的你":
+    - paragraph: 当前阶段 / YOUR CURRENT CHAPTER
+    - heading "这是当前阶段的你" [level=2]
+    - generic: 初次形成
+    - paragraph: 来自你真实完成的 1 次探索。它是阶段观察，不是永久标签，也不是心理诊断。
+    - generic: 社交能量
+    - strong: 23 / 100
+    - meter "社交能量观察值"
+    - generic: 1 次有效观察
+    - generic: 探索倾向
+    - strong: 27 / 100
+    - meter "探索倾向观察值"
+    - generic: 1 次有效观察
+    - generic: 决策温度
+    - strong: 49 / 100
+    - meter "决策温度观察值"
+    - generic: 1 次有效观察
+    - generic: 结构偏好
+    - strong: 42 / 100
+    - meter "结构偏好观察值"
+    - generic: 1 次有效观察
+    - generic: 风险倾向
+    - strong: 26 / 100
+    - meter "风险倾向观察值"
+    - generic: 1 次有效观察
+    - generic: 主导倾向
+    - strong: 19 / 100
+    - meter "主导倾向观察值"
+    - generic: 1 次有效观察
+    - generic: 原则坚持
+    - strong: 46 / 100
+    - meter "原则坚持观察值"
+    - generic: 1 次有效观察
+    - generic: 压力反应
+    - strong: 70 / 100
+    - meter "压力反应观察值"
+    - generic: 1 次有效观察
+    - heading "近期变化" [level=3]
+    - paragraph: 暂无足够历史判断变化。完成至少 6 次探索，并在不同日期留下观察后，再回看此刻与先前的你。
+    - generic "这份画像从何而来？"
+  - paragraph: 已留下足迹
+  - heading "你的世界版图" [level=2]
+  - button "查看阶段画像"
+  - list:
+    - generic: 三国秘境
+    - strong: 1 次探索
+  - paragraph: 最近的你
+  - heading "新获得的身份" [level=2]
+  - button "查看全部图鉴"
+  - article:
+    - img "辛宪英的历史人物画面"
+    - generic: 三国秘境 · 8月29日
+    - heading "辛宪英" [level=3]
+    - paragraph: 在风向改变前守住职责
+    - button "分享我的身份"
+  - region "能量与权益":
+    - article:
+      - paragraph: 秘境能量
+      - strong: "0"
+      - paragraph: 不可提现，只用于产品内体验。
+      - button "查看能量明细"
+    - article:
+      - paragraph: 我的权益
+      - strong: "0"
+      - paragraph: 已解锁的内容与会员体验。
+      - button "查看我的权益"
+  - paragraph: 下一扇门
+  - heading "去山海经秘境，再发现一种自己。" [level=2]
+  - paragraph: 十五次意象、边界与变化，翻开属于你的异兽图志。
+  - button "探索山海经秘境":
+    - generic: 探索山海经秘境
+    - generic: 进入
+- navigation "主导航":
+  - button "首页"
+  - button "秘境"
+  - button "图鉴"
+  - button "我的"
+- paragraph
+- alert

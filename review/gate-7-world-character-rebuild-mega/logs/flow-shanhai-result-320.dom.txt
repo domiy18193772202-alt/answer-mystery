@@ -1,0 +1,177 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - button "答案秘境"
+  - generic: RESULT / 01
+- main:
+  - region "01 Identity / 身份":
+    - generic: 01 / IDENTITY
+    - img "九尾狐的独立人物画面"
+    - paragraph: 你在山海经秘境最接近
+    - heading "九尾狐" [level=1]
+    - paragraph: 不急着给自己一个解释
+    - strong: "87.2"
+    - text: "%"
+    - text: 契合度
+  - region "《山海经》与后世文化中的狐形异兽":
+    - paragraph: 人物档案 · 神话叙事
+    - heading "《山海经》与后世文化中的狐形异兽" [level=2]
+    - paragraph: 青丘九尾狐在早期记述中兼有危险与神异属性，后世又出现瑞兽、狐仙等不同形象。本档案保留这些来源差异，不把它固定为诱惑或欺骗的女性象征。这里使用非人形白狐，讨论的是多面、距离与自主显露。
+    - term: 所属
+    - definition: 《山海经》与后世文化中的狐形异兽
+    - term: 身份类型
+    - definition: 狐形异兽
+    - term: 人物称号
+    - definition: 不急着给自己一个解释
+    - heading "留下这些事迹的人" [level=3]
+    - list:
+      - generic: "01"
+      - heading "青丘记述" [level=4]
+      - paragraph: 《南山经》记青丘山有九尾之狐，并写其声音与神异属性。
+      - text: 《山海经·南山經》
+      - generic: "02"
+      - heading "文化形象变迁" [level=4]
+      - paragraph: 后世九尾狐在祥瑞与狐仙叙事中获得不同含义，不能与早期文本直接等同。
+      - text: 《山海经·南山經》
+    - heading "优势" [level=3]
+    - list:
+      - listitem: 能根据环境调整接近与退后的距离
+      - listitem: 不容易被单一标签完全框住
+    - heading "盲点" [level=3]
+    - list:
+      - listitem: 过多保留可能使关系难以建立信任
+      - listitem: 适应变化时容易隐藏真实需要
+    - heading "珍视之物" [level=3]
+    - list:
+      - listitem: 复杂不等于不真诚
+      - listitem: 每个人有选择显露多少的权利
+  - region "为什么你像九尾狐":
+    - paragraph: 从你的实际回答出发
+    - heading "为什么你像九尾狐" [level=2]
+    - article:
+      - heading "更重视协同" [level=3]
+      - generic: 主导倾向
+      - paragraph: 在「泉眼旁的石刻只刻了“不可取尽”。」中，你选择「留在泉边等人，商量共同分配的方法。」。这题的信号位于配合与支持（0.0）。综合本次回答，你的主导倾向为 44.5，接近九尾狐在「更重视协同」上的参照值 43.0，差值 1.5。
+      - generic: 本次 44.5
+      - generic: 人物 43.0
+      - generic: 差值 1.5
+      - generic "查看回答依据"
+    - article:
+      - heading "兼顾内敛与外放" [level=3]
+      - generic: 社交动能
+      - paragraph: 在「雾散后，哪幅山海意象让你愿意停留？」中，你选择「仰望山脊，等巨大的眼睛缓缓睁开。」。这题的信号位于在协作中获得动能（100.0）。综合本次回答，你的社交动能为 51.5，接近九尾狐在「兼顾内敛与外放」上的参照值 49.0，差值 2.5。
+      - generic: 本次 51.5
+      - generic: 人物 49.0
+      - generic: 差值 2.5
+      - generic "查看回答依据"
+    - article:
+      - heading "更重视变通" [level=3]
+      - generic: 原则弹性
+      - paragraph: 在「雾散后，哪幅山海意象让你愿意停留？」中，你选择「仰望山脊，等巨大的眼睛缓缓睁开。」。这题的信号位于灵活权衡（0.0）。综合本次回答，你的原则弹性为 33.7，接近九尾狐在「更重视变通」上的参照值 38.0，差值 4.3。
+      - generic: 本次 33.7
+      - generic: 人物 38.0
+      - generic: 差值 4.3
+      - generic "查看回答依据"
+  - region "你和九尾狐哪里不同":
+    - paragraph: 相似，仍保留距离
+    - heading "你和九尾狐哪里不同" [level=2]
+    - article:
+      - heading "探索倾向" [level=3]
+      - paragraph: 在「雾散后，哪幅山海意象让你愿意停留？」中，你选择「仰望山脊，等巨大的眼睛缓缓睁开。」。这题的信号位于信任已验证的办法（0.0）。综合本次回答，你在探索倾向上比九尾狐更倾向于信任已验证的办法：你的 38.1 与人物的 69.0 相差 30.9。差异对应人物档案中的「更重视探索」，不表示能力高低。
+      - generic: 本次 38.1 / 人物 69.0 · 差值 30.9
+    - article:
+      - heading "定形与变化" [level=3]
+      - paragraph: 在「雾散后，哪幅山海意象让你愿意停留？」中，你选择「仰望山脊，等巨大的眼睛缓缓睁开。」。这题的信号位于定形（0.0）。综合本次回答，你在定形与变化上比九尾狐更倾向于定形：你的 53.9 与人物的 74.0 相差 20.1。差异对应人物档案中的「更重视变化」，不表示能力高低。
+      - generic: 本次 53.9 / 人物 74.0 · 差值 20.1
+  - region "本次倾向与人物参照":
+    - heading "本次倾向与人物参照" [level=2]
+    - paragraph: 数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。
+    - strong: 社交动能
+    - meter "社交动能本次倾向"
+    - generic: 你 51.5 · 人物 49.0
+    - strong: 探索倾向
+    - meter "探索倾向本次倾向"
+    - generic: 你 38.1 · 人物 69.0
+    - strong: 决策温度
+    - meter "决策温度本次倾向"
+    - generic: 你 32.3 · 人物 48.0
+    - strong: 行动秩序
+    - meter "行动秩序本次倾向"
+    - generic: 你 27.1 · 人物 33.0
+    - strong: 风险姿态
+    - meter "风险姿态本次倾向"
+    - generic: 你 63.8 · 人物 58.0
+    - strong: 主导倾向
+    - meter "主导倾向本次倾向"
+    - generic: 你 44.5 · 人物 43.0
+    - strong: 原则弹性
+    - meter "原则弹性本次倾向"
+    - generic: 你 33.7 · 人物 38.0
+    - strong: 压力节奏
+    - meter "压力节奏本次倾向"
+    - generic: 你 50.0 · 人物 56.0
+    - strong: 守护与游历
+    - meter "守护与游历本次倾向"
+    - generic: 你 56.5 · 人物 63.0
+    - strong: 定形与变化
+    - meter "定形与变化本次倾向"
+    - generic: 你 53.9 · 人物 74.0
+    - strong: 敬畏与越界
+    - meter "敬畏与越界本次倾向"
+    - generic: 你 72.0 · 人物 62.0
+    - strong: 自我与奉献
+    - meter "自我与奉献本次倾向"
+    - generic: 你 38.1 · 人物 28.0
+    - generic "人物偏好与原始排序"
+  - region "与你相近的另外几位":
+    - heading "与你相近的另外几位" [level=2]
+    - paragraph: 取自本次原始排名，不是预先固定的推荐名单。
+    - article:
+      - img "饕餮"
+      - heading "饕餮" [level=3]
+      - paragraph: 古代器物与寓言中的贪食意象
+      - generic: 相似度 85.0%
+    - article:
+      - img "穷奇"
+      - heading "穷奇" [level=3]
+      - paragraph: 古籍中有不同外形记述的异兽
+      - generic: 相似度 83.9%
+    - article:
+      - img "相柳"
+      - heading "相柳" [level=3]
+      - paragraph: 共工之臣；九首蛇身的神话存在
+      - generic: 相似度 81.8%
+  - generic "人物来源与解读边界"
+  - paragraph: 保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。
+  - link "查看阶段画像":
+    - /url: /my-mystery
+  - link "去另一个世界，看看不同的你":
+    - /url: /worlds
+  - generic "深入解读与报告预留"
+  - generic: "03"
+  - paragraph: TRAITS / 身份关键词
+  - heading "多面、灵动、警觉、自主" [level=2]
+  - list "身份关键词":
+    - listitem: 多面 ·
+    - listitem: 灵动 ·
+    - listitem: 警觉 ·
+    - listitem: 自主
+  - generic: "04"
+  - paragraph: SAVED / 已收入秘境
+  - heading "这次探索已收入你的秘境。" [level=2]
+  - paragraph: 这次探索已经保留；你可以在“我的秘境”重新查看它。
+  - generic: "05"
+  - paragraph: WHAT NEXT / 接下来
+  - heading "已保存到我的秘境；现在可以查看档案、身份图鉴，或新增一次测试。" [level=2]
+  - button "已保存到我的秘境" [disabled]:
+    - generic: 已保存到我的秘境
+    - generic: 已保存
+  - paragraph: 保存结果，累积阶段画像，收藏不同世界的身份。当前为本地账号演练，未接入真实登录。
+  - button "查看我的秘境"
+  - button "查看身份图鉴"
+  - button "再测一次"
+  - button "返回首页"
+  - button "分享我的身份"
+  - button "查看本次记录"
+- paragraph
+- alert

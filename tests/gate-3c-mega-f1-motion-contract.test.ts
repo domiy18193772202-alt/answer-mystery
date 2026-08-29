@@ -66,7 +66,8 @@ describe('Gate 3C MEGA F1 motion and consumer-copy contract', () => {
     expect(reveal).toContain('RESULT_PARTICLES.map');
     expect(reveal).toContain('setParticlesVisible(false), 1700');
     expect(reveal).toContain('window.cancelAnimationFrame(animationFrame)');
-    expect(reveal).toContain('reducedMotion ? 1 : 2150');
+    expect(reveal).toContain('const revealDurationMs = theme?.durationMs ?? 2150;');
+    expect(reveal).toContain('reducedMotion ? 1 : revealDurationMs');
   });
 
   it('makes every new effect immediately readable under reduced motion', () => {

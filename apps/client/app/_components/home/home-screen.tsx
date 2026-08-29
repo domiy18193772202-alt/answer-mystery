@@ -70,7 +70,7 @@ export function HomeScreen({
               <span>发现不同侧面的自己</span>
             </h1>
             <p className="platform-hero__lead">
-              进入三国、神话、江湖、末日等不同世界做出选择。每一次探索都会留下一个身份，多个世界会逐渐拼出这个阶段的你。
+              进入三国、山海、西游、王者荣耀、末日与希腊神话做出选择。每一次探索都会留下一个身份，多个世界会逐渐拼出这个阶段的你。
             </p>
             <div className="platform-hero__actions">
               <PrimaryCTA onClick={() => onWorld(startWorld)} trail="进入">

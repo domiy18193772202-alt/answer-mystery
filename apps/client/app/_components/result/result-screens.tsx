@@ -19,6 +19,7 @@ import {
 } from '../shared/client-ui';
 import { Topbar, BackButton } from '../navigation/client-chrome';
 import { ShareAction } from '../growth/share-action';
+import { CharacterResultDetails } from './character-result-details';
 
 const RESULT_PARTICLES = [
   { x: 21, y: 34, size: 2, delay: 0 },
@@ -36,11 +37,13 @@ const RESULT_PARTICLES = [
 ] as const;
 
 export function ResultRevealScreen({
+  autoComplete = true,
   result,
   world,
   reducedMotion,
   onComplete,
 }: {
+  autoComplete?: boolean;
   result: AttemptResultDto;
   world: RuntimeWorld;
   reducedMotion: boolean;
@@ -50,6 +53,16 @@ export function ResultRevealScreen({
   const visual = resultVisualForWorld(world, result);
   const [displayScore, setDisplayScore] = useState(0);
   const [particlesVisible, setParticlesVisible] = useState(!reducedMotion);
+  const theme = result.experience?.worldExperience.reveal;
+  const revealDurationMs = theme?.durationMs ?? 2150;
+  const [phase, setPhase] = useState(0);
+  useEffect(() => {
+    if (!theme || reducedMotion) return;
+    const timers = theme.phases.map((_, index) =>
+      window.setTimeout(() => setPhase(index), (index * theme.durationMs) / 6),
+    );
+    return () => timers.forEach(window.clearTimeout);
+  }, [theme, reducedMotion]);
 
   const finish = useCallback(() => {
     if (completed.current) return;
@@ -58,9 +71,10 @@ export function ResultRevealScreen({
   }, [onComplete]);
 
   useEffect(() => {
-    const timeout = window.setTimeout(finish, reducedMotion ? 1 : 2150);
+    if (!autoComplete) return;
+    const timeout = window.setTimeout(finish, reducedMotion ? 1 : revealDurationMs);
     return () => window.clearTimeout(timeout);
-  }, [finish, reducedMotion]);
+  }, [autoComplete, finish, reducedMotion, revealDurationMs]);
 
   useEffect(() => {
     const target = result.displaySimilarity;
@@ -104,7 +118,36 @@ export function ResultRevealScreen({
   }, [reducedMotion, result.displaySimilarity]);
 
   return (
-    <main className="reveal-screen" id="main-content">
+    <main
+      className={`reveal-screen ${theme ? 'experience-reveal' : ''}`}
+      data-motif={theme?.motif}
+      data-phase={phase}
+      data-reduced-motion={reducedMotion}
+      style={
+        theme
+          ? ({
+              '--world-accent': theme.accent,
+              '--world-secondary': theme.secondary,
+              '--world-background': theme.background,
+              '--reveal-duration': `${theme.durationMs}ms`,
+            } as CSSProperties)
+          : undefined
+      }
+      id="main-content"
+    >
+      {theme ? (
+        <div className="world-reveal-caption">
+          <span>{theme.opening}</span>
+          <p role="status">{theme.phases[reducedMotion ? 5 : phase]}</p>
+          <ol aria-hidden="true">
+            {theme.phases.map((item, index) => (
+              <li className={index <= phase ? 'is-revealed' : ''} key={item}>
+                {item}
+              </li>
+            ))}
+          </ol>
+        </div>
+      ) : null}
       <div
         aria-label={visual.imageAlt}
         className="reveal-screen__image"
@@ -167,6 +210,7 @@ export function ResultRevealScreen({
 }
 
 export function ResultScreen({
+  previewOnly = false,
   attemptId,
   answers,
   result,
@@ -185,6 +229,7 @@ export function ResultScreen({
   definition,
   world,
 }: {
+  previewOnly?: boolean;
   answers: readonly AttemptAnswerDto[];
   attemptId?: string;
   result: AttemptResultDto;
@@ -207,7 +252,10 @@ export function ResultScreen({
   const visual = resultVisualForWorld(world, result);
 
   return (
-    <div className="page-frame result-page">
+    <div
+      className={`page-frame result-page ${result.experience ? 'experience-result' : ''}`}
+      data-motif={result.experience?.worldExperience.reveal.motif}
+    >
       <Topbar meta="RESULT / 01" onHome={onHome} />
       <main id="main-content">
         <section aria-label="01 Identity / 身份" className="result-identity-chapter">
@@ -221,24 +269,27 @@ export function ResultScreen({
             statement={result.oneLineResult}
           />
         </section>
+        {result.experience ? <CharacterResultDetails experience={result.experience} /> : null}
         <div className="result-chapters">
-          <section className="result-chapter result-chapter--why">
-            <div className="result-chapter__heading">
-              <span>02</span>
-              <div>
-                <Eyebrow>WHY / 为什么是这个身份</Eyebrow>
-                <h2>你的 {definition.questions.length} 次取舍，汇成了这三条线索。</h2>
+          {!result.experience ? (
+            <section className="result-chapter result-chapter--why">
+              <div className="result-chapter__heading">
+                <span>02</span>
+                <div>
+                  <Eyebrow>WHY / 为什么是这个身份</Eyebrow>
+                  <h2>你的 {definition.questions.length} 次取舍，汇成了这三条线索。</h2>
+                </div>
               </div>
-            </div>
-            <div className="reason-list">
-              {result.threeReasons.map((reason, index) => (
-                <article key={reason}>
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                  <h2>{reason}</h2>
-                </article>
-              ))}
-            </div>
-          </section>
+              <div className="reason-list">
+                {result.threeReasons.map((reason, index) => (
+                  <article key={reason}>
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                    <h2>{reason}</h2>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ) : null}
 
           <section className="result-chapter result-chapter--traits">
             <div className="result-chapter__heading">
@@ -251,77 +302,90 @@ export function ResultScreen({
             <TraitRow traits={result.fourKeywords} />
           </section>
 
-          <section className="result-chapter result-chapter--archive">
-            <div className="result-chapter__heading">
-              <span>04</span>
-              <div>
-                <Eyebrow>{saved ? 'SAVED / 已收入秘境' : 'THIS JOURNEY / 本次探索'}</Eyebrow>
-                <h2>{saved ? '这次探索已收入你的秘境。' : '这次探索暂留在当前会话中。'}</h2>
-              </div>
-            </div>
-            <p className="discovery-note">
-              {saved
-                ? claimedFromGuest
-                  ? '保存前后的答案、身份与契合度保持不变；你可以在“我的秘境”重新查看这次探索。'
-                  : '这次探索已经保留；你可以在“我的秘境”重新查看它。'
-                : '刷新页面后仍会显示同一份结果；若会话失效，这次未保存的探索将无法找回。'}
-            </p>
-          </section>
-
-          <section className="result-chapter result-chapter--next">
-            <div className="result-chapter__heading">
-              <span>05</span>
-              <div>
-                <Eyebrow>WHAT NEXT / 接下来</Eyebrow>
-                <h2>
+          {!previewOnly ? (
+            <>
+              <section className="result-chapter result-chapter--archive">
+                <div className="result-chapter__heading">
+                  <span>04</span>
+                  <div>
+                    <Eyebrow>{saved ? 'SAVED / 已收入秘境' : 'THIS JOURNEY / 本次探索'}</Eyebrow>
+                    <h2>{saved ? '这次探索已收入你的秘境。' : '这次探索暂留在当前会话中。'}</h2>
+                  </div>
+                </div>
+                <p className="discovery-note">
                   {saved
-                    ? '已保存到我的秘境；现在可以查看档案、身份图鉴，或新增一次测试。'
-                    : '先看完整结果，再决定是否保存。'}
-                </h2>
-              </div>
-            </div>
-            <div className="result-actions">
-              {mockAuthEnabled ? (
-                <>
-                  <PrimaryCTA
-                    ariaLabel={saved ? '已保存到我的秘境' : '保存到我的秘境'}
-                    disabled={saved || claiming}
-                    onClick={onSave}
-                    trail={saved ? '已保存' : claiming ? '保存中' : '保存'}
-                  >
-                    {saved ? '已保存到我的秘境' : claiming ? '正在收入我的秘境' : '保存到我的秘境'}
-                  </PrimaryCTA>
-                  <p className="runtime-note">
-                    保存结果，累积阶段画像，收藏不同世界的身份。当前为本地账号演练，未接入真实登录。
-                  </p>
-                </>
-              ) : (
-                <p className="runtime-note">保存功能尚未开放；你仍可查看并重新完成本次测试。</p>
-              )}
-              {claimError ? (
-                <p aria-live="polite" className="runtime-message runtime-message--error">
-                  {claimError}
+                    ? claimedFromGuest
+                      ? '保存前后的答案、身份与契合度保持不变；你可以在“我的秘境”重新查看这次探索。'
+                      : '这次探索已经保留；你可以在“我的秘境”重新查看它。'
+                    : '刷新页面后仍会显示同一份结果；若会话失效，这次未保存的探索将无法找回。'}
                 </p>
-              ) : null}
-              {saved ? (
-                <>
-                  <SecondaryCTA onClick={onMystery}>查看我的秘境</SecondaryCTA>
-                  <SecondaryCTA onClick={onCollection}>查看身份图鉴</SecondaryCTA>
-                  <SecondaryCTA onClick={onRetake}>再测一次</SecondaryCTA>
-                </>
-              ) : null}
-              <SecondaryCTA onClick={onHome}>返回首页</SecondaryCTA>
-              {attemptId ? <ShareAction target={{ kind: 'RESULT', attemptId }} /> : null}
-              <button
-                aria-expanded={recordOpen}
-                className="text-action"
-                onClick={onToggleRecord}
-                type="button"
-              >
-                {recordOpen ? '收起本次记录' : '查看本次记录'}
-              </button>
-            </div>
-          </section>
+              </section>
+
+              <section className="result-chapter result-chapter--next">
+                <div className="result-chapter__heading">
+                  <span>05</span>
+                  <div>
+                    <Eyebrow>WHAT NEXT / 接下来</Eyebrow>
+                    <h2>
+                      {saved
+                        ? '已保存到我的秘境；现在可以查看档案、身份图鉴，或新增一次测试。'
+                        : '先看完整结果，再决定是否保存。'}
+                    </h2>
+                  </div>
+                </div>
+                <div className="result-actions">
+                  {mockAuthEnabled ? (
+                    <>
+                      <PrimaryCTA
+                        ariaLabel={saved ? '已保存到我的秘境' : '保存到我的秘境'}
+                        disabled={saved || claiming}
+                        onClick={onSave}
+                        trail={saved ? '已保存' : claiming ? '保存中' : '保存'}
+                      >
+                        {saved
+                          ? '已保存到我的秘境'
+                          : claiming
+                            ? '正在收入我的秘境'
+                            : '保存到我的秘境'}
+                      </PrimaryCTA>
+                      <p className="runtime-note">
+                        保存结果，累积阶段画像，收藏不同世界的身份。当前为本地账号演练，未接入真实登录。
+                      </p>
+                    </>
+                  ) : (
+                    <p className="runtime-note">保存功能尚未开放；你仍可查看并重新完成本次测试。</p>
+                  )}
+                  {claimError ? (
+                    <p aria-live="polite" className="runtime-message runtime-message--error">
+                      {claimError}
+                    </p>
+                  ) : null}
+                  {saved ? (
+                    <>
+                      <SecondaryCTA onClick={onMystery}>查看我的秘境</SecondaryCTA>
+                      <SecondaryCTA onClick={onCollection}>查看身份图鉴</SecondaryCTA>
+                      <SecondaryCTA onClick={onRetake}>再测一次</SecondaryCTA>
+                    </>
+                  ) : null}
+                  <SecondaryCTA onClick={onHome}>返回首页</SecondaryCTA>
+                  {attemptId ? <ShareAction target={{ kind: 'RESULT', attemptId }} /> : null}
+                  <button
+                    aria-expanded={recordOpen}
+                    className="text-action"
+                    onClick={onToggleRecord}
+                    type="button"
+                  >
+                    {recordOpen ? '收起本次记录' : '查看本次记录'}
+                  </button>
+                </div>
+              </section>
+            </>
+          ) : (
+            <p className="runtime-note">
+              本页为 Studio 合成回答的只读预览；没有创建用户测试、Guest
+              Claim、阶段画像、分享或付费记录。
+            </p>
+          )}
         </div>
         {recordOpen ? (
           <section className="record-panel result-chapter">

@@ -1,0 +1,518 @@
+[
+  {
+    "characterId": "character.gate7.afterlight.he-yan",
+    "preference": "unrestricted",
+    "selectedRawRank": 1,
+    "rawRanking": [
+      {
+        "characterId": "character.gate7.afterlight.he-yan",
+        "distance": 18.57490281444352,
+        "similarity": 81.42509718555648
+      },
+      {
+        "characterId": "character.gate7.afterlight.xu-wei",
+        "distance": 19.074901473926094,
+        "similarity": 80.92509852607391
+      },
+      {
+        "characterId": "character.gate7.afterlight.qiao-lan",
+        "distance": 19.688853277045034,
+        "similarity": 80.31114672295496
+      },
+      {
+        "characterId": "character.gate7.afterlight.lin-ce",
+        "distance": 21.195691308404903,
+        "similarity": 78.8043086915951
+      },
+      {
+        "characterId": "character.gate7.afterlight.shen-ke",
+        "distance": 22.04098038870003,
+        "similarity": 77.95901961129996
+      },
+      {
+        "characterId": "character.gate7.afterlight.tang-li",
+        "distance": 23.829723660226097,
+        "similarity": 76.1702763397739
+      },
+      {
+        "characterId": "character.gate7.afterlight.xu-zhi",
+        "distance": 25.78599005099542,
+        "similarity": 74.21400994900458
+      },
+      {
+        "characterId": "character.gate7.afterlight.du-xue",
+        "distance": 26.98904562580745,
+        "similarity": 73.01095437419255
+      },
+      {
+        "characterId": "character.gate7.afterlight.cen-an",
+        "distance": 27.395644887472347,
+        "similarity": 72.60435511252766
+      },
+      {
+        "characterId": "character.gate7.afterlight.han-du",
+        "distance": 29.074387195575113,
+        "similarity": 70.92561280442489
+      },
+      {
+        "characterId": "character.gate7.afterlight.gu-zhou",
+        "distance": 30.45248640477656,
+        "similarity": 69.54751359522344
+      },
+      {
+        "characterId": "character.gate7.afterlight.song-yao",
+        "distance": 30.66043041079664,
+        "similarity": 69.33956958920336
+      },
+      {
+        "characterId": "character.gate7.afterlight.luo-qing",
+        "distance": 30.798731662065673,
+        "similarity": 69.20126833793432
+      },
+      {
+        "characterId": "character.gate7.afterlight.meng-yun",
+        "distance": 30.941364802922756,
+        "similarity": 69.05863519707725
+      },
+      {
+        "characterId": "character.gate7.afterlight.yu-mian",
+        "distance": 31.374306028312485,
+        "similarity": 68.62569397168751
+      },
+      {
+        "characterId": "character.gate7.afterlight.ruan-xia",
+        "distance": 33.771603744132705,
+        "similarity": 66.2283962558673
+      }
+    ],
+    "normalized": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "socialEnergy",
+          "normalized": 47.207207207207226,
+          "coverage": 0.75,
+          "measured": true
+        },
+        {
+          "dimensionId": "exploration",
+          "normalized": 15.117206982543644,
+          "coverage": 0.55,
+          "measured": true
+        },
+        {
+          "dimensionId": "decisionWarmth",
+          "normalized": 28.84615384615384,
+          "coverage": 0.9,
+          "measured": true
+        },
+        {
+          "dimensionId": "structure",
+          "normalized": 62.19298245614034,
+          "coverage": 0.9,
+          "measured": true
+        },
+        {
+          "dimensionId": "risk",
+          "normalized": 57.95379537953795,
+          "coverage": 0.65,
+          "measured": true
+        },
+        {
+          "dimensionId": "dominance",
+          "normalized": 62.785862785862776,
+          "coverage": 0.65,
+          "measured": true
+        },
+        {
+          "dimensionId": "principle",
+          "normalized": 70.5231103860794,
+          "coverage": 0.85,
+          "measured": true
+        },
+        {
+          "dimensionId": "stress",
+          "normalized": 90.16216216216215,
+          "coverage": 0.5,
+          "measured": true
+        }
+      ]
+    },
+    "local": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "controlVsTrust",
+          "raw": 186.48809523809524,
+          "possibleMin": -41.42857142857143,
+          "possibleMax": 542.1428571428571,
+          "coverage": 0.95,
+          "measured": true,
+          "normalized": 39.05548755609956
+        },
+        {
+          "dimensionId": "escapeVsRebuild",
+          "raw": 93.57142857142857,
+          "possibleMin": -252.1428571428571,
+          "possibleMax": 243.57142857142856,
+          "coverage": 0.75,
+          "measured": true,
+          "normalized": 69.7406340057637
+        },
+        {
+          "dimensionId": "flexibilityVsOrder",
+          "raw": 228.58571428571435,
+          "possibleMin": -130,
+          "possibleMax": 527.1428571428571,
+          "coverage": 0.95,
+          "measured": true,
+          "normalized": 54.56739130434784
+        }
+      ]
+    }
+  },
+  {
+    "characterId": "character.gate7.afterlight.he-yan",
+    "preference": "preferMale",
+    "selectedRawRank": 1,
+    "rawRanking": [
+      {
+        "characterId": "character.gate7.afterlight.he-yan",
+        "distance": 18.57490281444352,
+        "similarity": 81.42509718555648
+      },
+      {
+        "characterId": "character.gate7.afterlight.xu-wei",
+        "distance": 19.074901473926094,
+        "similarity": 80.92509852607391
+      },
+      {
+        "characterId": "character.gate7.afterlight.qiao-lan",
+        "distance": 19.688853277045034,
+        "similarity": 80.31114672295496
+      },
+      {
+        "characterId": "character.gate7.afterlight.lin-ce",
+        "distance": 21.195691308404903,
+        "similarity": 78.8043086915951
+      },
+      {
+        "characterId": "character.gate7.afterlight.shen-ke",
+        "distance": 22.04098038870003,
+        "similarity": 77.95901961129996
+      },
+      {
+        "characterId": "character.gate7.afterlight.tang-li",
+        "distance": 23.829723660226097,
+        "similarity": 76.1702763397739
+      },
+      {
+        "characterId": "character.gate7.afterlight.xu-zhi",
+        "distance": 25.78599005099542,
+        "similarity": 74.21400994900458
+      },
+      {
+        "characterId": "character.gate7.afterlight.du-xue",
+        "distance": 26.98904562580745,
+        "similarity": 73.01095437419255
+      },
+      {
+        "characterId": "character.gate7.afterlight.cen-an",
+        "distance": 27.395644887472347,
+        "similarity": 72.60435511252766
+      },
+      {
+        "characterId": "character.gate7.afterlight.han-du",
+        "distance": 29.074387195575113,
+        "similarity": 70.92561280442489
+      },
+      {
+        "characterId": "character.gate7.afterlight.gu-zhou",
+        "distance": 30.45248640477656,
+        "similarity": 69.54751359522344
+      },
+      {
+        "characterId": "character.gate7.afterlight.song-yao",
+        "distance": 30.66043041079664,
+        "similarity": 69.33956958920336
+      },
+      {
+        "characterId": "character.gate7.afterlight.luo-qing",
+        "distance": 30.798731662065673,
+        "similarity": 69.20126833793432
+      },
+      {
+        "characterId": "character.gate7.afterlight.meng-yun",
+        "distance": 30.941364802922756,
+        "similarity": 69.05863519707725
+      },
+      {
+        "characterId": "character.gate7.afterlight.yu-mian",
+        "distance": 31.374306028312485,
+        "similarity": 68.62569397168751
+      },
+      {
+        "characterId": "character.gate7.afterlight.ruan-xia",
+        "distance": 33.771603744132705,
+        "similarity": 66.2283962558673
+      }
+    ],
+    "normalized": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "socialEnergy",
+          "normalized": 47.207207207207226,
+          "coverage": 0.75,
+          "measured": true
+        },
+        {
+          "dimensionId": "exploration",
+          "normalized": 15.117206982543644,
+          "coverage": 0.55,
+          "measured": true
+        },
+        {
+          "dimensionId": "decisionWarmth",
+          "normalized": 28.84615384615384,
+          "coverage": 0.9,
+          "measured": true
+        },
+        {
+          "dimensionId": "structure",
+          "normalized": 62.19298245614034,
+          "coverage": 0.9,
+          "measured": true
+        },
+        {
+          "dimensionId": "risk",
+          "normalized": 57.95379537953795,
+          "coverage": 0.65,
+          "measured": true
+        },
+        {
+          "dimensionId": "dominance",
+          "normalized": 62.785862785862776,
+          "coverage": 0.65,
+          "measured": true
+        },
+        {
+          "dimensionId": "principle",
+          "normalized": 70.5231103860794,
+          "coverage": 0.85,
+          "measured": true
+        },
+        {
+          "dimensionId": "stress",
+          "normalized": 90.16216216216215,
+          "coverage": 0.5,
+          "measured": true
+        }
+      ]
+    },
+    "local": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "controlVsTrust",
+          "raw": 186.48809523809524,
+          "possibleMin": -41.42857142857143,
+          "possibleMax": 542.1428571428571,
+          "coverage": 0.95,
+          "measured": true,
+          "normalized": 39.05548755609956
+        },
+        {
+          "dimensionId": "escapeVsRebuild",
+          "raw": 93.57142857142857,
+          "possibleMin": -252.1428571428571,
+          "possibleMax": 243.57142857142856,
+          "coverage": 0.75,
+          "measured": true,
+          "normalized": 69.7406340057637
+        },
+        {
+          "dimensionId": "flexibilityVsOrder",
+          "raw": 228.58571428571435,
+          "possibleMin": -130,
+          "possibleMax": 527.1428571428571,
+          "coverage": 0.95,
+          "measured": true,
+          "normalized": 54.56739130434784
+        }
+      ]
+    }
+  },
+  {
+    "characterId": "character.gate7.afterlight.qiao-lan",
+    "preference": "preferFemale",
+    "selectedRawRank": 3,
+    "rawRanking": [
+      {
+        "characterId": "character.gate7.afterlight.he-yan",
+        "distance": 18.57490281444352,
+        "similarity": 81.42509718555648
+      },
+      {
+        "characterId": "character.gate7.afterlight.xu-wei",
+        "distance": 19.074901473926094,
+        "similarity": 80.92509852607391
+      },
+      {
+        "characterId": "character.gate7.afterlight.qiao-lan",
+        "distance": 19.688853277045034,
+        "similarity": 80.31114672295496
+      },
+      {
+        "characterId": "character.gate7.afterlight.lin-ce",
+        "distance": 21.195691308404903,
+        "similarity": 78.8043086915951
+      },
+      {
+        "characterId": "character.gate7.afterlight.shen-ke",
+        "distance": 22.04098038870003,
+        "similarity": 77.95901961129996
+      },
+      {
+        "characterId": "character.gate7.afterlight.tang-li",
+        "distance": 23.829723660226097,
+        "similarity": 76.1702763397739
+      },
+      {
+        "characterId": "character.gate7.afterlight.xu-zhi",
+        "distance": 25.78599005099542,
+        "similarity": 74.21400994900458
+      },
+      {
+        "characterId": "character.gate7.afterlight.du-xue",
+        "distance": 26.98904562580745,
+        "similarity": 73.01095437419255
+      },
+      {
+        "characterId": "character.gate7.afterlight.cen-an",
+        "distance": 27.395644887472347,
+        "similarity": 72.60435511252766
+      },
+      {
+        "characterId": "character.gate7.afterlight.han-du",
+        "distance": 29.074387195575113,
+        "similarity": 70.92561280442489
+      },
+      {
+        "characterId": "character.gate7.afterlight.gu-zhou",
+        "distance": 30.45248640477656,
+        "similarity": 69.54751359522344
+      },
+      {
+        "characterId": "character.gate7.afterlight.song-yao",
+        "distance": 30.66043041079664,
+        "similarity": 69.33956958920336
+      },
+      {
+        "characterId": "character.gate7.afterlight.luo-qing",
+        "distance": 30.798731662065673,
+        "similarity": 69.20126833793432
+      },
+      {
+        "characterId": "character.gate7.afterlight.meng-yun",
+        "distance": 30.941364802922756,
+        "similarity": 69.05863519707725
+      },
+      {
+        "characterId": "character.gate7.afterlight.yu-mian",
+        "distance": 31.374306028312485,
+        "similarity": 68.62569397168751
+      },
+      {
+        "characterId": "character.gate7.afterlight.ruan-xia",
+        "distance": 33.771603744132705,
+        "similarity": 66.2283962558673
+      }
+    ],
+    "normalized": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "socialEnergy",
+          "normalized": 47.207207207207226,
+          "coverage": 0.75,
+          "measured": true
+        },
+        {
+          "dimensionId": "exploration",
+          "normalized": 15.117206982543644,
+          "coverage": 0.55,
+          "measured": true
+        },
+        {
+          "dimensionId": "decisionWarmth",
+          "normalized": 28.84615384615384,
+          "coverage": 0.9,
+          "measured": true
+        },
+        {
+          "dimensionId": "structure",
+          "normalized": 62.19298245614034,
+          "coverage": 0.9,
+          "measured": true
+        },
+        {
+          "dimensionId": "risk",
+          "normalized": 57.95379537953795,
+          "coverage": 0.65,
+          "measured": true
+        },
+        {
+          "dimensionId": "dominance",
+          "normalized": 62.785862785862776,
+          "coverage": 0.65,
+          "measured": true
+        },
+        {
+          "dimensionId": "principle",
+          "normalized": 70.5231103860794,
+          "coverage": 0.85,
+          "measured": true
+        },
+        {
+          "dimensionId": "stress",
+          "normalized": 90.16216216216215,
+          "coverage": 0.5,
+          "measured": true
+        }
+      ]
+    },
+    "local": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "controlVsTrust",
+          "raw": 186.48809523809524,
+          "possibleMin": -41.42857142857143,
+          "possibleMax": 542.1428571428571,
+          "coverage": 0.95,
+          "measured": true,
+          "normalized": 39.05548755609956
+        },
+        {
+          "dimensionId": "escapeVsRebuild",
+          "raw": 93.57142857142857,
+          "possibleMin": -252.1428571428571,
+          "possibleMax": 243.57142857142856,
+          "coverage": 0.75,
+          "measured": true,
+          "normalized": 69.7406340057637
+        },
+        {
+          "dimensionId": "flexibilityVsOrder",
+          "raw": 228.58571428571435,
+          "possibleMin": -130,
+          "possibleMax": 527.1428571428571,
+          "coverage": 0.95,
+          "measured": true,
+          "normalized": 54.56739130434784
+        }
+      ]
+    }
+  }
+]

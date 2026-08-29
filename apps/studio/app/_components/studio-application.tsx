@@ -23,6 +23,7 @@ import { StudioShell } from './studio-shell';
 import { TestEditorView } from './test-editor-live';
 import { ContentPackView, PortfolioView } from './studio-portfolio-views';
 import { OperationsView } from './studio-operations-view';
+import { WorldExperiencePreview } from './world-experience-preview';
 
 export function StudioApplication() {
   return (
@@ -107,6 +108,7 @@ function RouteView({ pathname }: { readonly pathname: string }) {
   if (pathname === '/dimensions') return <DimensionsView />;
   if (pathname === '/matrix') return <CharacterMatrixView />;
   if (pathname === '/simulator') return <SimulatorView />;
+  if (pathname === '/experience-preview') return <WorldExperiencePreview />;
   if (pathname === '/validation') return <ValidationView />;
   if (pathname === '/commercial') return <CommercialView />;
   if (pathname === '/data') return <DataView />;

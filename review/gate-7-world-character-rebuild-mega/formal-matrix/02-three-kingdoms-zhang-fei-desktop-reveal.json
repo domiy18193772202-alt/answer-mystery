@@ -1,0 +1,78 @@
+{
+  "key": "02-three-kingdoms-zhang-fei-desktop-reveal",
+  "file": "screenshots/formal-matrix/02-three-kingdoms-zhang-fei-desktop-reveal.jpg",
+  "world": "三国秘境",
+  "name": "张飞",
+  "characterId": "character.gate7.three-kingdoms.zhang-fei",
+  "viewport": "1440x900",
+  "screen": "reveal",
+  "capture": "local Edge/Chrome CDP · Studio read-only Engine preview · formal Client components",
+  "outerViewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "frameMetrics": {
+    "clientWidth": 1440,
+    "clientHeight": 900,
+    "scrollWidth": 1440,
+    "scrollHeight": 900,
+    "overflowX": false,
+    "reduced": "false",
+    "roleImages": [
+      {
+        "label": "张飞的独立人物画面",
+        "background": "url(\"http://localhost:3100/assets/gate-7/zhang-fei.webp\")"
+      }
+    ],
+    "images": []
+  },
+  "assertions": {
+    "exactScreenshotViewport": true,
+    "name": true,
+    "profile": false,
+    "deeds": false,
+    "why": false,
+    "difference": false,
+    "topMatches": true,
+    "revealOpening": true,
+    "honorNameNotGeneric": true,
+    "noHorizontalOverflow": true,
+    "revealFitsViewport": true,
+    "allImagesLoaded": true,
+    "backgroundPresent": true,
+    "referencedAssetsPresent": true
+  },
+  "capturedAt": "2026-08-29T04:53:19.321Z",
+  "sha256": "9551e841ac0881f8a1ef7cfa823e31d0fd497f3adf969bd35a322ad171327c22",
+  "bytes": 200348,
+  "acceptance": {
+    "version": "CHATGPT_F3_SCREEN_AWARE_ASSET_SOURCE_V1",
+    "requiredAssertions": [
+      "exactScreenshotViewport",
+      "name",
+      "honorNameNotGeneric",
+      "noHorizontalOverflow",
+      "backgroundPresent",
+      "referencedAssetsPresent",
+      "revealOpening",
+      "revealFitsViewport"
+    ],
+    "failedAssertions": [],
+    "pass": true,
+    "evaluatedAt": "2026-08-29T05:41:51.530Z",
+    "assetAudit": {
+      "checked": [
+        {
+          "kind": "background",
+          "raw": "url(\"http://localhost:3100/assets/gate-7/zhang-fei.webp\")",
+          "resolved": "assets/gate-7/zhang-fei.webp",
+          "exists": true,
+          "bytes": 230490
+        }
+      ],
+      "missing": [],
+      "pass": true
+    },
+    "lazyImageNote": "Offscreen Next/Image thumbnails may remain unloaded at top-of-page capture; acceptance verifies their source files exist and are non-empty instead of requiring every lazy image to be fetched."
+  }
+}

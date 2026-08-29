@@ -1,0 +1,121 @@
+{
+  "key": "09-afterlight-han-du-desktop-result",
+  "file": "screenshots/formal-matrix/09-afterlight-han-du-desktop-result.jpg",
+  "world": "末日秘境",
+  "name": "韩渡",
+  "characterId": "character.gate7.afterlight.han-du",
+  "viewport": "1440x900",
+  "screen": "result",
+  "capture": "local Edge/Chrome CDP · Studio read-only Engine preview · formal Client components",
+  "outerViewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "frameMetrics": {
+    "clientWidth": 1440,
+    "clientHeight": 900,
+    "scrollWidth": 1440,
+    "scrollHeight": 5786,
+    "overflowX": false,
+    "reduced": "false",
+    "roleImages": [
+      {
+        "label": "韩渡的独立人物画面",
+        "background": "url(\"http://localhost:3100/assets/gate-7/han-du.webp\")"
+      }
+    ],
+    "images": [
+      {
+        "src": "http://localhost:3100/assets/gate-7/luo-qing.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/he-yan.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/song-yao.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      }
+    ]
+  },
+  "assertions": {
+    "exactScreenshotViewport": true,
+    "name": true,
+    "profile": true,
+    "deeds": true,
+    "why": true,
+    "difference": true,
+    "topMatches": true,
+    "revealOpening": true,
+    "honorNameNotGeneric": true,
+    "noHorizontalOverflow": true,
+    "revealFitsViewport": true,
+    "allImagesLoaded": false,
+    "backgroundPresent": true,
+    "referencedAssetsPresent": true
+  },
+  "capturedAt": "2026-08-29T04:54:28.007Z",
+  "sha256": "c0ab92332f4084229a3d99321055a1e2f1ea24158dde6e92fc9b8e5d93f870df",
+  "bytes": 165207,
+  "acceptance": {
+    "version": "CHATGPT_F3_SCREEN_AWARE_ASSET_SOURCE_V1",
+    "requiredAssertions": [
+      "exactScreenshotViewport",
+      "name",
+      "honorNameNotGeneric",
+      "noHorizontalOverflow",
+      "backgroundPresent",
+      "referencedAssetsPresent",
+      "profile",
+      "deeds",
+      "why",
+      "difference",
+      "topMatches"
+    ],
+    "failedAssertions": [],
+    "pass": true,
+    "evaluatedAt": "2026-08-29T05:41:51.604Z",
+    "assetAudit": {
+      "checked": [
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/luo-qing.webp",
+          "resolved": "assets/gate-7/luo-qing.webp",
+          "exists": true,
+          "bytes": 173018
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/he-yan.webp",
+          "resolved": "assets/gate-7/he-yan.webp",
+          "exists": true,
+          "bytes": 88434
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/song-yao.webp",
+          "resolved": "assets/gate-7/song-yao.webp",
+          "exists": true,
+          "bytes": 166742
+        },
+        {
+          "kind": "background",
+          "raw": "url(\"http://localhost:3100/assets/gate-7/han-du.webp\")",
+          "resolved": "assets/gate-7/han-du.webp",
+          "exists": true,
+          "bytes": 217938
+        }
+      ],
+      "missing": [],
+      "pass": true
+    },
+    "lazyImageNote": "Offscreen Next/Image thumbnails may remain unloaded at top-of-page capture; acceptance verifies their source files exist and are non-empty instead of requiring every lazy image to be fetched."
+  }
+}

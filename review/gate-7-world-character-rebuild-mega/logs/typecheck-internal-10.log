@@ -1,0 +1,11 @@
+$ tsc --noEmit -p tsconfig.json && pnpm --filter "./apps/*" typecheck
+Scope: 2 of 14 workspace projects
+apps/client typecheck$ tsc --noEmit
+apps/studio typecheck$ tsc --noEmit
+apps/client typecheck: Done
+apps/studio typecheck: app/api/studio/preview/route.ts(19,64): error TS2559: Type '404' has no properties in common with type 'ResponseInit'.
+apps/studio typecheck: Failed
+D:\Projects2\answer-mystery\apps\studio:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @answer-mystery/studio@0.0.0 typecheck: `tsc --noEmit`
+Exit status 2
+[ELIFECYCLE] Command failed with exit code 2.

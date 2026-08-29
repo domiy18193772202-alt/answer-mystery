@@ -1,0 +1,570 @@
+{
+  "oldVersion": "test.gate7.afterlight.main:test:v1",
+  "newVersion": "test.gate7.afterlight.main:test:v2",
+  "oldContentVersion": "gate7.afterlight.v1",
+  "newContentVersion": "gate7.afterlight.v2",
+  "oldQ8Prompt": "储水已经不足四格，延迟的取水队该先向谁说明情况？",
+  "newQ8Prompt": "储水只剩四格或更少，延迟的取水队该先向谁说明情况？",
+  "completedV1ResultUnchanged": true,
+  "answers": [
+    {
+      "questionId": "question.gate7.afterlight.q01",
+      "response": {
+        "type": "single-choice",
+        "optionId": "question.gate7.afterlight.q01.o1"
+      },
+      "presentation": {
+        "schemaVersion": 1,
+        "testVersion": "test.gate7.afterlight.main:test:v1",
+        "questionId": "question.gate7.afterlight.q01",
+        "variantId": "base",
+        "prompt": "停水第二天，门外的人借走了你最后两桶清水。",
+        "context": "回灯城原创连续事件。你不是拯救全城的英雄，只管理一栋临时安置楼。初始储水六格、互信两格、供电三格、秩序两格。",
+        "stateBefore": {
+          "order": 2,
+          "power": 3,
+          "trust": 2,
+          "water": 6
+        },
+        "stateAfter": {
+          "order": 2,
+          "power": 3,
+          "trust": 5,
+          "water": 4
+        }
+      }
+    },
+    {
+      "questionId": "question.gate7.afterlight.q02",
+      "response": {
+        "type": "binary",
+        "optionId": "question.gate7.afterlight.q02.o1"
+      },
+      "presentation": {
+        "schemaVersion": 1,
+        "testVersion": "test.gate7.afterlight.main:test:v1",
+        "questionId": "question.gate7.afterlight.q02",
+        "variantId": "base",
+        "prompt": "备用电池只能同时照亮楼道或维持广播，你先接哪条线？",
+        "context": "楼道有人夜间搬运物资，广播可能收到外部水站消息。你可以明天再切换，但今晚只能保一个。",
+        "stateBefore": {
+          "order": 2,
+          "power": 3,
+          "trust": 5,
+          "water": 4
+        },
+        "stateAfter": {
+          "order": 4,
+          "power": 2,
+          "trust": 5,
+          "water": 4
+        }
+      }
+    },
+    {
+      "questionId": "question.gate7.afterlight.q03",
+      "response": {
+        "type": "single-choice",
+        "optionId": "question.gate7.afterlight.q03.o2"
+      },
+      "presentation": {
+        "schemaVersion": 1,
+        "testVersion": "test.gate7.afterlight.main:test:v1",
+        "questionId": "question.gate7.afterlight.q03",
+        "variantId": "neighbors-return",
+        "prompt": "借过水的邻居带回一张水站草图，你让谁与他同行？",
+        "context": "昨日借水的人兑现了回应。你们仍须核实路线，但此行多了一份具体的信息与两个愿意同行的人。",
+        "stateBefore": {
+          "order": 4,
+          "power": 2,
+          "trust": 5,
+          "water": 4
+        },
+        "stateAfter": {
+          "order": 4,
+          "power": 2,
+          "trust": 5,
+          "water": 4
+        }
+      }
+    },
+    {
+      "questionId": "question.gate7.afterlight.q04",
+      "response": {
+        "type": "ranking",
+        "optionIds": [
+          "question.gate7.afterlight.q04.o3",
+          "question.gate7.afterlight.q04.o2",
+          "question.gate7.afterlight.q04.o1"
+        ]
+      },
+      "presentation": {
+        "schemaVersion": 1,
+        "testVersion": "test.gate7.afterlight.main:test:v1",
+        "questionId": "question.gate7.afterlight.q04",
+        "variantId": "base",
+        "prompt": "取水前的三项准备，哪一项先完成？",
+        "context": "大家体力不同，所有准备都能做，排序决定出门前最先解决的风险。",
+        "stateBefore": {
+          "order": 4,
+          "power": 2,
+          "trust": 5,
+          "water": 4
+        },
+        "stateAfter": {
+          "order": 4,
+          "power": 2,
+          "trust": 5,
+          "water": 4
+        }
+      }
+    },
+    {
+      "questionId": "question.gate7.afterlight.q05",
+      "response": {
+        "type": "single-choice",
+        "optionId": "question.gate7.afterlight.q05.o4"
+      },
+      "presentation": {
+        "schemaVersion": 1,
+        "testVersion": "test.gate7.afterlight.main:test:v1",
+        "questionId": "question.gate7.afterlight.q05",
+        "variantId": "base",
+        "prompt": "走到水站，过滤泵比约定时间晚了一个钟头。",
+        "context": "工程师正在拆泵，没有人能准确说出何时恢复。等待会耗掉白天，离开可能错过供水。",
+        "stateBefore": {
+          "order": 4,
+          "power": 2,
+          "trust": 5,
+          "water": 4
+        },
+        "stateAfter": {
+          "order": 4,
+          "power": 2,
+          "trust": 5,
+          "water": 4
+        }
+      }
+    },
+    {
+      "questionId": "question.gate7.afterlight.q06",
+      "response": {
+        "type": "allocation",
+        "allocations": {
+          "question.gate7.afterlight.q06.o1": 3,
+          "question.gate7.afterlight.q06.o2": 7,
+          "question.gate7.afterlight.q06.o3": 0
+        }
+      },
+      "presentation": {
+        "schemaVersion": 1,
+        "testVersion": "test.gate7.afterlight.main:test:v1",
+        "questionId": "question.gate7.afterlight.q06",
+        "variantId": "base",
+        "prompt": "带回十份备用电量，你为明天怎样预留？",
+        "context": "这题记录资源分配倾向；电量属于刚带回的独立充电包，不凭空增加楼内既有电网状态。",
+        "stateBefore": {
+          "order": 4,
+          "power": 2,
+          "trust": 5,
+          "water": 4
+        },
+        "stateAfter": {
+          "order": 4,
+          "power": 2,
+          "trust": 5,
+          "water": 4
+        }
+      }
+    },
+    {
+      "questionId": "question.gate7.afterlight.q07",
+      "response": {
+        "type": "binary",
+        "optionId": "question.gate7.afterlight.q07.o1"
+      },
+      "presentation": {
+        "schemaVersion": 1,
+        "testVersion": "test.gate7.afterlight.main:test:v1",
+        "questionId": "question.gate7.afterlight.q07",
+        "variantId": "base",
+        "prompt": "有人把公共储水藏进自己房间，你先敲门还是先公开账目？",
+        "context": "水确实少了，但你还没听见那个人的解释。你的处置会影响今晚大家对配给的信任。",
+        "stateBefore": {
+          "order": 4,
+          "power": 2,
+          "trust": 5,
+          "water": 4
+        },
+        "stateAfter": {
+          "order": 3,
+          "power": 2,
+          "trust": 7,
+          "water": 4
+        }
+      }
+    },
+    {
+      "questionId": "question.gate7.afterlight.q08",
+      "response": {
+        "type": "single-choice",
+        "optionId": "question.gate7.afterlight.q08.o4"
+      },
+      "presentation": {
+        "schemaVersion": 1,
+        "testVersion": "test.gate7.afterlight.main:test:v1",
+        "questionId": "question.gate7.afterlight.q08",
+        "variantId": "water-short",
+        "prompt": "储水已经不足四格，延迟的取水队该先向谁说明情况？",
+        "context": "开局借出的水减轻了他人的困难，也压缩了本楼余量。此刻你需要面对真实缺口，而不是把互助写成没有成本的善举。",
+        "stateBefore": {
+          "order": 3,
+          "power": 2,
+          "trust": 7,
+          "water": 4
+        },
+        "stateAfter": {
+          "order": 3,
+          "power": 2,
+          "trust": 7,
+          "water": 4
+        }
+      }
+    },
+    {
+      "questionId": "question.gate7.afterlight.q09",
+      "response": {
+        "type": "single-choice",
+        "optionId": "question.gate7.afterlight.q09.o2"
+      },
+      "presentation": {
+        "schemaVersion": 1,
+        "testVersion": "test.gate7.afterlight.main:test:v1",
+        "questionId": "question.gate7.afterlight.q09",
+        "variantId": "base",
+        "prompt": "暴雨将至，地下库房里有电缆，也有人不愿离开的旧物。",
+        "context": "搬运人手有限。带走电缆能修复公共设施，带走旧物能保护住户重建生活的依托。",
+        "stateBefore": {
+          "order": 3,
+          "power": 2,
+          "trust": 7,
+          "water": 4
+        },
+        "stateAfter": {
+          "order": 3,
+          "power": 2,
+          "trust": 7,
+          "water": 4
+        }
+      }
+    },
+    {
+      "questionId": "question.gate7.afterlight.q10",
+      "response": {
+        "type": "single-choice",
+        "optionId": "question.gate7.afterlight.q10.o2"
+      },
+      "presentation": {
+        "schemaVersion": 1,
+        "testVersion": "test.gate7.afterlight.main:test:v1",
+        "questionId": "question.gate7.afterlight.q10",
+        "variantId": "base",
+        "prompt": "你找到了能修复水泵的零件，却要用备用电池交换。",
+        "context": "水与电暂时不能兼得。交换会立即改变第二夜的储备，不交换则需要等待一条尚未确认的修理路线。",
+        "stateBefore": {
+          "order": 3,
+          "power": 2,
+          "trust": 7,
+          "water": 4
+        },
+        "stateAfter": {
+          "order": 2,
+          "power": 2,
+          "trust": 8,
+          "water": 4
+        }
+      }
+    },
+    {
+      "questionId": "question.gate7.afterlight.q11",
+      "response": {
+        "type": "single-choice",
+        "optionId": "question.gate7.afterlight.q11.o1"
+      },
+      "presentation": {
+        "schemaVersion": 1,
+        "testVersion": "test.gate7.afterlight.main:test:v1",
+        "questionId": "question.gate7.afterlight.q11",
+        "variantId": "base",
+        "prompt": "第二夜，值守的人说自己撑不住了。",
+        "context": "最可靠的人也会疲惫。明天仍有工作，临时换岗会让另一项安排延后。",
+        "stateBefore": {
+          "order": 2,
+          "power": 2,
+          "trust": 8,
+          "water": 4
+        },
+        "stateAfter": {
+          "order": 2,
+          "power": 2,
+          "trust": 8,
+          "water": 4
+        }
+      }
+    },
+    {
+      "questionId": "question.gate7.afterlight.q12",
+      "response": {
+        "type": "slider",
+        "value": 35
+      },
+      "presentation": {
+        "schemaVersion": 1,
+        "testVersion": "test.gate7.afterlight.main:test:v1",
+        "questionId": "question.gate7.afterlight.q12",
+        "variantId": "base",
+        "prompt": "一项规则要多稳定，才能让你在混乱里安心？",
+        "context": "你可以既看重秩序，也保留例外。拖动表示你目前愿意让配给规则保持多大的弹性。",
+        "stateBefore": {
+          "order": 2,
+          "power": 2,
+          "trust": 8,
+          "water": 4
+        },
+        "stateAfter": {
+          "order": 2,
+          "power": 2,
+          "trust": 8,
+          "water": 4
+        }
+      }
+    },
+    {
+      "questionId": "question.gate7.afterlight.q13",
+      "response": {
+        "type": "single-choice",
+        "optionId": "question.gate7.afterlight.q13.o3"
+      },
+      "presentation": {
+        "schemaVersion": 1,
+        "testVersion": "test.gate7.afterlight.main:test:v1",
+        "questionId": "question.gate7.afterlight.q13",
+        "variantId": "base",
+        "prompt": "凌晨，楼道里响起一声求助。",
+        "context": "你不清楚是医疗急事还是误报。此前的供电选择决定了大家怎样看见彼此。",
+        "stateBefore": {
+          "order": 2,
+          "power": 2,
+          "trust": 8,
+          "water": 4
+        },
+        "stateAfter": {
+          "order": 2,
+          "power": 2,
+          "trust": 8,
+          "water": 4
+        }
+      }
+    },
+    {
+      "questionId": "question.gate7.afterlight.q14",
+      "response": {
+        "type": "binary",
+        "optionId": "question.gate7.afterlight.q14.o1"
+      },
+      "presentation": {
+        "schemaVersion": 1,
+        "testVersion": "test.gate7.afterlight.main:test:v1",
+        "questionId": "question.gate7.afterlight.q14",
+        "variantId": "base",
+        "prompt": "邻楼提出合并储备，你愿先合并账目还是先合并仓库？",
+        "context": "共同仓库能提高调度速度，分开保管则便于各楼核实自己的底数。",
+        "stateBefore": {
+          "order": 2,
+          "power": 2,
+          "trust": 8,
+          "water": 4
+        },
+        "stateAfter": {
+          "order": 4,
+          "power": 2,
+          "trust": 9,
+          "water": 4
+        }
+      }
+    },
+    {
+      "questionId": "question.gate7.afterlight.q15",
+      "response": {
+        "type": "ranking",
+        "optionIds": [
+          "question.gate7.afterlight.q15.o3",
+          "question.gate7.afterlight.q15.o1",
+          "question.gate7.afterlight.q15.o2"
+        ]
+      },
+      "presentation": {
+        "schemaVersion": 1,
+        "testVersion": "test.gate7.afterlight.main:test:v1",
+        "questionId": "question.gate7.afterlight.q15",
+        "variantId": "base",
+        "prompt": "第三日的重建会，你希望先讨论哪一件？",
+        "context": "临时安置正逐渐变成生活。安全、秩序与希望需要同时存在，但会议总得有一个起点。",
+        "stateBefore": {
+          "order": 4,
+          "power": 2,
+          "trust": 9,
+          "water": 4
+        },
+        "stateAfter": {
+          "order": 4,
+          "power": 2,
+          "trust": 9,
+          "water": 4
+        }
+      }
+    },
+    {
+      "questionId": "question.gate7.afterlight.q16",
+      "response": {
+        "type": "single-choice",
+        "optionId": "question.gate7.afterlight.q16.o2"
+      },
+      "presentation": {
+        "schemaVersion": 1,
+        "testVersion": "test.gate7.afterlight.main:test:v1",
+        "questionId": "question.gate7.afterlight.q16",
+        "variantId": "trust-restored",
+        "prompt": "愿意轮值的人已经排出名单，水泵钥匙还需要由你独自保管吗？",
+        "context": "从借水、解释违规到跨楼合作，几次选择积累出可见的互信。现在你有条件把责任分出去，而不是永远亲自顶住。",
+        "stateBefore": {
+          "order": 4,
+          "power": 2,
+          "trust": 9,
+          "water": 4
+        },
+        "stateAfter": {
+          "order": 4,
+          "power": 2,
+          "trust": 9,
+          "water": 4
+        }
+      }
+    },
+    {
+      "questionId": "question.gate7.afterlight.q17",
+      "response": {
+        "type": "allocation",
+        "allocations": {
+          "question.gate7.afterlight.q17.o1": 4,
+          "question.gate7.afterlight.q17.o2": 4,
+          "question.gate7.afterlight.q17.o3": 4
+        }
+      },
+      "presentation": {
+        "schemaVersion": 1,
+        "testVersion": "test.gate7.afterlight.main:test:v1",
+        "questionId": "question.gate7.afterlight.q17",
+        "variantId": "base",
+        "prompt": "十二份重建工时，要怎样分到下一周？",
+        "context": "这些工时不会抹去之前的水电成本。它们代表楼里刚协调出来的新一轮劳动。",
+        "stateBefore": {
+          "order": 4,
+          "power": 2,
+          "trust": 9,
+          "water": 4
+        },
+        "stateAfter": {
+          "order": 4,
+          "power": 2,
+          "trust": 9,
+          "water": 4
+        }
+      }
+    },
+    {
+      "questionId": "question.gate7.afterlight.q18",
+      "response": {
+        "type": "single-choice",
+        "optionId": "question.gate7.afterlight.q18.o4"
+      },
+      "presentation": {
+        "schemaVersion": 1,
+        "testVersion": "test.gate7.afterlight.main:test:v1",
+        "questionId": "question.gate7.afterlight.q18",
+        "variantId": "base",
+        "prompt": "外部车队邀请你离开，名额只够一部分人。",
+        "context": "留在这里并不必然危险，离开也不保证安全。你已经有责任，也仍然拥有为自己作选择的权利。",
+        "stateBefore": {
+          "order": 4,
+          "power": 2,
+          "trust": 9,
+          "water": 4
+        },
+        "stateAfter": {
+          "order": 4,
+          "power": 2,
+          "trust": 9,
+          "water": 4
+        }
+      }
+    },
+    {
+      "questionId": "question.gate7.afterlight.q19",
+      "response": {
+        "type": "single-choice",
+        "optionId": "question.gate7.afterlight.q19.o3"
+      },
+      "presentation": {
+        "schemaVersion": 1,
+        "testVersion": "test.gate7.afterlight.main:test:v1",
+        "questionId": "question.gate7.afterlight.q19",
+        "variantId": "base",
+        "prompt": "有人说你这几天变得太严厉了。",
+        "context": "对方并非否认你的付出，而是担心所有决定都越来越依赖你。你可以解释，也可以改变。",
+        "stateBefore": {
+          "order": 4,
+          "power": 2,
+          "trust": 9,
+          "water": 4
+        },
+        "stateAfter": {
+          "order": 4,
+          "power": 2,
+          "trust": 9,
+          "water": 4
+        }
+      }
+    },
+    {
+      "questionId": "question.gate7.afterlight.q20",
+      "response": {
+        "type": "single-choice",
+        "optionId": "question.gate7.afterlight.q20.o3"
+      },
+      "presentation": {
+        "schemaVersion": 1,
+        "testVersion": "test.gate7.afterlight.main:test:v1",
+        "questionId": "question.gate7.afterlight.q20",
+        "variantId": "base",
+        "prompt": "回灯城的第一份记录，最后一行你写什么？",
+        "context": "三日没有治好世界，却留下了实际作出的决定。水、电、互信和秩序都保存在本次路径里。",
+        "stateBefore": {
+          "order": 4,
+          "power": 2,
+          "trust": 9,
+          "water": 4
+        },
+        "stateAfter": {
+          "order": 4,
+          "power": 2,
+          "trust": 9,
+          "water": 4
+        }
+      }
+    }
+  ],
+  "pastDecisionLocked": true,
+  "chronologicalRequired": true,
+  "casConflict": true
+}

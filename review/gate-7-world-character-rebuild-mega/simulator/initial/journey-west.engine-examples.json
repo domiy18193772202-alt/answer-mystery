@@ -1,0 +1,2711 @@
+{
+  "testId": "test.gate7.journey-west.main",
+  "examples": {
+    "character.gate7.journey-west.tieshan": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 65
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 8,
+            "question.gate7.journey-west.q09.o2": 0,
+            "question.gate7.journey-west.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 73
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.journey-west.zhenyuanzi": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 84
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1",
+            "question.gate7.journey-west.q05.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 2,
+            "question.gate7.journey-west.q09.o2": 0,
+            "question.gate7.journey-west.q09.o3": 6
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 97
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.journey-west.zhu-bajie": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 10
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 1,
+            "question.gate7.journey-west.q09.o2": 2,
+            "question.gate7.journey-west.q09.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 78
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o2"
+        }
+      }
+    ],
+    "character.gate7.journey-west.niu-mowang": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 95
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o1",
+            "question.gate7.journey-west.q05.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 5,
+            "question.gate7.journey-west.q09.o2": 3,
+            "question.gate7.journey-west.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 23
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.journey-west.hong-haier": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 21
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 0,
+            "question.gate7.journey-west.q09.o2": 3,
+            "question.gate7.journey-west.q09.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 37
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o4"
+        }
+      }
+    ],
+    "character.gate7.journey-west.six-eared-macaque": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 33
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o1",
+            "question.gate7.journey-west.q05.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 7,
+            "question.gate7.journey-west.q09.o2": 0,
+            "question.gate7.journey-west.q09.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 44
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o4"
+        }
+      }
+    ],
+    "character.gate7.journey-west.white-bone-spirit": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 5
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 0,
+            "question.gate7.journey-west.q09.o2": 3,
+            "question.gate7.journey-west.q09.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 42
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o4"
+        }
+      }
+    ],
+    "character.gate7.journey-west.tang-sanzang": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 64
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o1",
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 0,
+            "question.gate7.journey-west.q09.o2": 8,
+            "question.gate7.journey-west.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 61
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.journey-west.erlang-shen": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 87
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 4,
+            "question.gate7.journey-west.q09.o2": 3,
+            "question.gate7.journey-west.q09.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 23
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.journey-west.jade-rabbit": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 92
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o1",
+            "question.gate7.journey-west.q05.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 0,
+            "question.gate7.journey-west.q09.o2": 7,
+            "question.gate7.journey-west.q09.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 75
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o4"
+        }
+      }
+    ],
+    "character.gate7.journey-west.taishang-laojun": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 86
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 2,
+            "question.gate7.journey-west.q09.o2": 0,
+            "question.gate7.journey-west.q09.o3": 6
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 7
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.journey-west.nezha": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 92
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 6,
+            "question.gate7.journey-west.q09.o2": 0,
+            "question.gate7.journey-west.q09.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 42
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.journey-west.sha-wujing": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 80
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1",
+            "question.gate7.journey-west.q05.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 2,
+            "question.gate7.journey-west.q09.o2": 3,
+            "question.gate7.journey-west.q09.o3": 3
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 13
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o1"
+        }
+      }
+    ],
+    "character.gate7.journey-west.huangmei": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 93
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 1,
+            "question.gate7.journey-west.q09.o2": 3,
+            "question.gate7.journey-west.q09.o3": 4
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 94
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.journey-west.bai-long-ma": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 70
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o1",
+            "question.gate7.journey-west.q05.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 3,
+            "question.gate7.journey-west.q09.o2": 5,
+            "question.gate7.journey-west.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 80
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o1"
+        }
+      }
+    ],
+    "character.gate7.journey-west.scorpion-spirit": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 22
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 3,
+            "question.gate7.journey-west.q09.o2": 1,
+            "question.gate7.journey-west.q09.o3": 4
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o3",
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 19
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o2"
+        }
+      }
+    ],
+    "character.gate7.journey-west.daughter-kingdom-queen": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 96
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1",
+            "question.gate7.journey-west.q05.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 2,
+            "question.gate7.journey-west.q09.o2": 6,
+            "question.gate7.journey-west.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 87
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o2"
+        }
+      }
+    ],
+    "character.gate7.journey-west.maori-xingguan": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 69
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 2,
+            "question.gate7.journey-west.q09.o2": 1,
+            "question.gate7.journey-west.q09.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 63
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.journey-west.sun-wukong": [
+      {
+        "questionId": "question.gate7.journey-west.q01",
+        "optionId": "question.gate7.journey-west.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q02",
+        "optionId": "question.gate7.journey-west.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q03",
+        "optionId": "question.gate7.journey-west.q03:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 100
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q04",
+        "optionId": "question.gate7.journey-west.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q05",
+        "optionId": "question.gate7.journey-west.q05:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q05.o2",
+            "question.gate7.journey-west.q05.o3",
+            "question.gate7.journey-west.q05.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q06",
+        "optionId": "question.gate7.journey-west.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q07",
+        "optionId": "question.gate7.journey-west.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q08",
+        "optionId": "question.gate7.journey-west.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q09",
+        "optionId": "question.gate7.journey-west.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.journey-west.q09.o1": 8,
+            "question.gate7.journey-west.q09.o3": 0,
+            "question.gate7.journey-west.q09.o2": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q10",
+        "optionId": "question.gate7.journey-west.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q11",
+        "optionId": "question.gate7.journey-west.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.journey-west.q11.o2",
+            "question.gate7.journey-west.q11.o1",
+            "question.gate7.journey-west.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q12",
+        "optionId": "question.gate7.journey-west.q12:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 75
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q13",
+        "optionId": "question.gate7.journey-west.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q14",
+        "optionId": "question.gate7.journey-west.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.journey-west.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q15",
+        "optionId": "question.gate7.journey-west.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q15.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.journey-west.q16",
+        "optionId": "question.gate7.journey-west.q16.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.journey-west.q16.o4"
+        }
+      }
+    ]
+  },
+  "unresolved": [
+    "character.gate7.journey-west.puti-zushi",
+    "character.gate7.journey-west.rulai",
+    "character.gate7.journey-west.wuchao",
+    "character.gate7.journey-west.guanyin",
+    "character.gate7.journey-west.pilanpo"
+  ],
+  "method": "actual full raw Engine top-1; seeded samples then bounded deterministic search; never forced selection"
+}

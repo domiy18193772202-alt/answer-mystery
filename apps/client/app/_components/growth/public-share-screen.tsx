@@ -68,10 +68,15 @@ export function PublicShareScreen({
           <section className="growth-public-share__layout">
             <div
               className="growth-public-share__art"
+              data-character-art={image?.startsWith('/assets/gate-7/') || undefined}
               style={image ? { backgroundImage: `url(${image})` } : undefined}
               role="img"
               aria-label={
-                snapshot.worldName ? `${snapshot.worldName}的世界意象` : '答案秘境的世界邀请'
+                snapshot.identityName
+                  ? `${snapshot.identityName}的公开人物画面`
+                  : snapshot.worldName
+                    ? `${snapshot.worldName}的世界意象`
+                    : '答案秘境的世界邀请'
               }
             />
             <div className="growth-public-share__copy">

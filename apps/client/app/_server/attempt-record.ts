@@ -77,7 +77,18 @@ export async function readOwnedAttempt(
 export function attemptRecordDto(record: RuntimeAttemptRecord) {
   const orderedAnswers = record.definition.questions.flatMap((question) => {
     const answer = record.answers.find((candidate) => candidate.questionId === question.id);
-    return answer ? [{ questionId: answer.questionId, optionId: answer.optionId }] : [];
+    return answer
+      ? [
+          {
+            questionId: answer.questionId,
+            optionId: answer.optionId,
+            ...(answer.response ? { response: answer.response } : {}),
+            ...(answer.presentationSnapshot
+              ? { presentationSnapshot: answer.presentationSnapshot }
+              : {}),
+          },
+        ]
+      : [];
   });
   const firstUnanswered = record.definition.questions.findIndex(
     (question) => !orderedAnswers.some((answer) => answer.questionId === question.id),
@@ -88,6 +99,9 @@ export function attemptRecordDto(record: RuntimeAttemptRecord) {
     : undefined;
   return attemptRecordDtoSchema.parse({
     attemptId: record.attempt.id,
+    ...(record.attempt.genderPreference
+      ? { genderPreference: record.attempt.genderPreference }
+      : {}),
     worldId: record.definition.world.id,
     worldSlug: record.definition.world.slug,
     worldName: record.definition.world.name,
@@ -108,6 +122,9 @@ export function attemptRecordDto(record: RuntimeAttemptRecord) {
     result: snapshot
       ? {
           characterId: snapshot.finalCharacterId,
+          ...(snapshot.resultContentSnapshot.experience
+            ? { experience: snapshot.resultContentSnapshot.experience }
+            : {}),
           displayName: snapshot.resultContentSnapshot.displayName,
           similarity: snapshot.matchScore,
           displaySimilarity: Math.round(snapshot.matchScore * 10) / 10,

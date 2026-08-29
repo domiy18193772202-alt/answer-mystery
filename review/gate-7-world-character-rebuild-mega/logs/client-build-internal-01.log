@@ -1,0 +1,57 @@
+$ next build "--webpack"
+▲ Next.js 16.3.1 (webpack)
+✓ Running next.config.ts took 218ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 20.1s
+  Running TypeScript ...
+  Finished TypeScript in 17.2s ...
+  Collecting page data using 19 workers ...
+  Generating static pages using 19 workers (0/25) ...
+  Generating static pages using 19 workers (6/25) 
+  Generating static pages using 19 workers (12/25) 
+  Generating static pages using 19 workers (18/25) 
+✓ Generating static pages using 19 workers (25/25) in 2.7s
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /[...slug]
+├ ƒ /api/access
+├ ƒ /api/analytics/events
+├ ƒ /api/attempt/answer
+├ ƒ /api/attempt/complete
+├ ƒ /api/attempt/current
+├ ƒ /api/attempt/start
+├ ƒ /api/claim
+├ ƒ /api/commerce/catalog
+├ ƒ /api/commerce/orders
+├ ƒ /api/commerce/orders/[id]
+├ ƒ /api/commerce/orders/[id]/cancel
+├ ƒ /api/commerce/orders/[id]/pay
+├ ƒ /api/commerce/redeem
+├ ƒ /api/guest/session
+├ ƒ /api/identity/status
+├ ƒ /api/me/attempts
+├ ƒ /api/me/collection
+├ ƒ /api/me/entitlements
+├ ƒ /api/me/identities
+├ ƒ /api/me/profile
+├ ƒ /api/me/rewards
+├ ƒ /api/mock-auth/logout
+├ ƒ /api/mock-auth/register
+├ ƒ /api/payments/mock/callback
+├ ƒ /api/public/catalog
+├ ƒ /api/public/tests/[slug]
+├ ƒ /api/share
+├ ƒ /api/share/[code]
+├ ƒ /api/share/[code]/open
+├ ƒ /api/worlds/access
+└ ○ /studio-preview
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

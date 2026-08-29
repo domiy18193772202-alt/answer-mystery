@@ -1,0 +1,720 @@
+- RootWebArea "答案秘境｜回响门庭"
+- none
+- none
+- none
+- complementary
+- none
+- banner
+- main
+- generic
+- generic
+- strong
+- none
+- StaticText "正式 Client 组件 / 合成回答 / 无用户记录"
+- button "查看示例回答"
+- button "答案秘境"
+- none
+- StaticText "RESULT / 01"
+- region "01 Identity / 身份"
+- none
+- region "刘备麾下将领；以勇烈与决断见长"
+- region "为什么你像张飞"
+- region "你和张飞哪里不同"
+- region "本次倾向与人物参照"
+- region "与你相近的另外几位"
+- generic
+- none
+- generic
+- paragraph
+- generic
+- alert
+- StaticText "DRAFT · 只读预览"
+- InlineTextBox "正式 Client 组件 / 合成回答 / 无用户记录"
+- StaticText "查看示例回答"
+- StaticText "答案秘境"
+- InlineTextBox "RESULT / 01"
+- none
+- StaticText "01 / IDENTITY"
+- generic
+- paragraph
+- heading "刘备麾下将领；以勇烈与决断见长"
+- paragraph
+- DescriptionList
+- heading "留下这些事迹的人"
+- list
+- none
+- generic
+- generic
+- generic
+- paragraph
+- heading "为什么你像张飞"
+- none
+- article
+- article
+- article
+- paragraph
+- heading "你和张飞哪里不同"
+- article
+- article
+- heading "本次倾向与人物参照"
+- paragraph
+- none
+- none
+- strong
+- none
+- meter "社交动能本次倾向": 44.16135787963867
+- none
+- StaticText "你 "
+- StaticText "44.2"
+- StaticText " · 人物 "
+- StaticText "78.0"
+- none
+- strong
+- none
+- meter "探索倾向本次倾向": 31.378849029541016
+- none
+- StaticText "你 "
+- StaticText "31.4"
+- StaticText " · 人物 "
+- StaticText "48.0"
+- none
+- strong
+- none
+- meter "决策温度本次倾向": 43.14063262939453
+- none
+- StaticText "你 "
+- StaticText "43.1"
+- StaticText " · 人物 "
+- StaticText "43.0"
+- none
+- strong
+- none
+- meter "行动秩序本次倾向": 33.628318786621094
+- none
+- StaticText "你 "
+- StaticText "33.6"
+- StaticText " · 人物 "
+- StaticText "38.0"
+- none
+- strong
+- none
+- meter "风险姿态本次倾向": 55.224647521972656
+- none
+- StaticText "你 "
+- StaticText "55.2"
+- StaticText " · 人物 "
+- StaticText "80.0"
+- none
+- strong
+- none
+- meter "主导倾向本次倾向": 70.77799224853516
+- none
+- StaticText "你 "
+- StaticText "70.8"
+- StaticText " · 人物 "
+- StaticText "78.0"
+- none
+- strong
+- none
+- meter "原则弹性本次倾向": 48.68199157714844
+- none
+- StaticText "你 "
+- StaticText "48.7"
+- StaticText " · 人物 "
+- StaticText "64.0"
+- none
+- strong
+- none
+- meter "压力节奏本次倾向": 12.121212005615234
+- none
+- StaticText "你 "
+- StaticText "12.1"
+- StaticText " · 人物 "
+- StaticText "43.0"
+- none
+- strong
+- none
+- meter "结盟与独断本次倾向": 75.41276550292969
+- none
+- StaticText "你 "
+- StaticText "75.4"
+- StaticText " · 人物 "
+- StaticText "62.0"
+- none
+- strong
+- none
+- meter "仁义与功利本次倾向": 52.68730545043945
+- none
+- StaticText "你 "
+- StaticText "52.7"
+- StaticText " · 人物 "
+- StaticText "47.0"
+- none
+- strong
+- none
+- meter "耐候与直进本次倾向": 63.5057487487793
+- none
+- StaticText "你 "
+- StaticText "63.5"
+- StaticText " · 人物 "
+- StaticText "84.0"
+- none
+- strong
+- none
+- meter "守成与拓展本次倾向": 51.68458938598633
+- none
+- StaticText "你 "
+- StaticText "51.7"
+- StaticText " · 人物 "
+- StaticText "67.0"
+- none
+- strong
+- none
+- meter "谋略与武勇本次倾向": 77.46268463134766
+- none
+- StaticText "你 "
+- StaticText "77.5"
+- StaticText " · 人物 "
+- StaticText "83.0"
+- group
+- heading "与你相近的另外几位"
+- paragraph
+- none
+- article
+- article
+- article
+- group
+- paragraph
+- link "查看阶段画像"
+- link "去另一个世界，看看不同的你"
+- group
+- none
+- none
+- StaticText "03"
+- none
+- paragraph
+- heading "勇烈、担当、直率、重气节"
+- list "身份关键词"
+- StaticText "本页为 Studio 合成回答的只读预览；没有创建用户测试、Guest Claim、阶段画像、分享或付费记录。"
+- generic
+- InlineTextBox "DRAFT · 只读预览"
+- InlineTextBox "查看示例回答"
+- InlineTextBox "答案秘境"
+- InlineTextBox "01 / IDENTITY"
+- image "张飞的独立人物画面"
+- generic
+- generic
+- StaticText "人物档案 · "
+- StaticText "历史资料"
+- StaticText "刘备麾下将领；以勇烈与决断见长"
+- StaticText "张飞的勇烈不是抽象的暴躁。他在撤退与对敌中能迅速承担压住局面的职责，也有善待士人而严苛对待部下的矛盾。档案保留这份不均衡，不把伤害下属包装成可效仿的优点。勇气与尊重需要一起被审视。"
+- none
+- term "所属"
+- definition
+- none
+- term "身份类型"
+- definition
+- none
+- term "人物称号"
+- definition
+- StaticText "留下这些事迹的人"
+- listitem
+- listitem
+- heading "优势"
+- list
+- heading "盲点"
+- list
+- heading "珍视之物"
+- list
+- StaticText "从你的实际回答出发"
+- StaticText "为什么你像"
+- StaticText "张飞"
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "43.1"
+- none
+- StaticText "人物 "
+- StaticText "43.0"
+- none
+- StaticText "差值 "
+- StaticText "0.1"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "33.6"
+- none
+- StaticText "人物 "
+- StaticText "38.0"
+- none
+- StaticText "差值 "
+- StaticText "4.4"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "77.5"
+- none
+- StaticText "人物 "
+- StaticText "83.0"
+- none
+- StaticText "差值 "
+- StaticText "5.5"
+- group
+- StaticText "相似，仍保留距离"
+- StaticText "你和"
+- StaticText "张飞"
+- StaticText "哪里不同"
+- heading "社交动能"
+- paragraph
+- StaticText "本次 "
+- StaticText "44.2"
+- StaticText " / 人物 "
+- StaticText "78.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "33.8"
+- heading "压力节奏"
+- paragraph
+- StaticText "本次 "
+- StaticText "12.1"
+- StaticText " / 人物 "
+- StaticText "43.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "30.9"
+- StaticText "本次倾向与人物参照"
+- StaticText "数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。"
+- StaticText "社交动能"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "44.2"
+- InlineTextBox " · 人物 "
+- InlineTextBox "78.0"
+- StaticText "探索倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "31.4"
+- InlineTextBox " · 人物 "
+- InlineTextBox "48.0"
+- StaticText "决策温度"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "43.1"
+- InlineTextBox " · 人物 "
+- InlineTextBox "43.0"
+- StaticText "行动秩序"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "33.6"
+- InlineTextBox " · 人物 "
+- InlineTextBox "38.0"
+- StaticText "风险姿态"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "55.2"
+- InlineTextBox " · 人物 "
+- InlineTextBox "80.0"
+- StaticText "主导倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "70.8"
+- InlineTextBox " · 人物 "
+- InlineTextBox "78.0"
+- StaticText "原则弹性"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "48.7"
+- InlineTextBox " · 人物 "
+- InlineTextBox "64.0"
+- StaticText "压力节奏"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "12.1"
+- InlineTextBox " · 人物 "
+- InlineTextBox "43.0"
+- StaticText "结盟与独断"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "75.4"
+- InlineTextBox " · 人物 "
+- InlineTextBox "62.0"
+- StaticText "仁义与功利"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "52.7"
+- InlineTextBox " · 人物 "
+- InlineTextBox "47.0"
+- StaticText "耐候与直进"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "63.5"
+- InlineTextBox " · 人物 "
+- InlineTextBox "84.0"
+- StaticText "守成与拓展"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "51.7"
+- InlineTextBox " · 人物 "
+- InlineTextBox "67.0"
+- StaticText "谋略与武勇"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "77.5"
+- InlineTextBox " · 人物 "
+- InlineTextBox "83.0"
+- none
+- DisclosureTriangle "人物偏好与原始排序"
+- none
+- StaticText "与你相近的另外几位"
+- StaticText "取自本次原始排名，不是预先固定的推荐名单。"
+- image "孙夫人"
+- heading "孙夫人"
+- paragraph
+- StaticText "相似度 "
+- StaticText "81.9"
+- StaticText "%"
+- image "关羽"
+- heading "关羽"
+- paragraph
+- StaticText "相似度 "
+- StaticText "79.1"
+- StaticText "%"
+- image "吕布"
+- heading "吕布"
+- paragraph
+- StaticText "相似度 "
+- StaticText "79.0"
+- StaticText "%"
+- none
+- DisclosureTriangle "人物来源与解读边界"
+- none
+- StaticText "保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。"
+- StaticText "查看阶段画像"
+- StaticText "去另一个世界，看看不同的你"
+- none
+- DisclosureTriangle "深入解读与报告预留"
+- none
+- InlineTextBox "03"
+- StaticText "TRAITS / 身份关键词"
+- StaticText "勇烈、担当、直率、重气节"
+- listitem
+- listitem
+- listitem
+- listitem
+- InlineTextBox "本页为 Studio 合成回答的只读预览；没有创建用户测试、Guest Claim、阶段画像、分"
+- InlineTextBox "享或付费记录。"
+- none
+- paragraph
+- heading "张飞"
+- paragraph
+- none
+- strong
+- none
+- StaticText "%"
+- LineBreak "
+"
+- StaticText "契合度"
+- InlineTextBox "人物档案 · "
+- InlineTextBox "历史资料"
+- InlineTextBox "刘备麾下将领；以勇烈与决"
+- InlineTextBox "断见长"
+- InlineTextBox "张飞的勇烈不是抽象的暴躁。他在撤退与对敌中能迅速承担压住局面的职责，也有"
+- InlineTextBox "善待士人而严苛对待部下的矛盾。档案保留这份不均衡，不把伤害下属包装成可效"
+- InlineTextBox "仿的优点。勇气与尊重需要一起被审视。"
+- StaticText "所属"
+- StaticText "刘备麾下将领"
+- StaticText "身份类型"
+- StaticText "人类／文学人物"
+- StaticText "人物称号"
+- StaticText "站到危险最响的地方"
+- InlineTextBox "留下这些事迹的人"
+- none
+- StaticText "01"
+- none
+- heading "据水断桥"
+- paragraph
+- StaticText "《三国志》卷36及裴松之注"
+- none
+- StaticText "02"
+- none
+- heading "义释严颜"
+- paragraph
+- StaticText "《三国志》卷36及裴松之注"
+- StaticText "优势"
+- listitem
+- listitem
+- StaticText "盲点"
+- listitem
+- listitem
+- StaticText "珍视之物"
+- listitem
+- listitem
+- InlineTextBox "从你的实际回答出发"
+- InlineTextBox "为什么你像"
+- InlineTextBox "张飞"
+- heading "更重视理性"
+- none
+- StaticText "决策温度"
+- StaticText "在「粮册少了三百石，第一封军令写给谁？」中，你选择「以军法封存账册，另派人接管粮道。」。这题的信号位于先做理性权衡（0.0）。综合本次回答，你的决策温度为 43.1，接近张飞在「更重视理性」上的参照值 43.0，差值 0.1。"
+- InlineTextBox "本次 "
+- InlineTextBox "43.1"
+- InlineTextBox "人物 "
+- InlineTextBox "43.0"
+- InlineTextBox "差值 "
+- InlineTextBox "0.1"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "更重视灵活"
+- none
+- StaticText "行动秩序"
+- StaticText "在「新任县令上任七日，你把哪三件事排在最前？」中，你选择「重开粥棚和登记失散家属。 → 与邻县互通道路和警报。 → 核实税籍、军粮与仓门钥匙。」。这题的信号位于临场应变（0.0）。综合本次回答，你的行动秩序为 33.6，接近张飞在「更重视灵活」上的参照值 38.0，差值 4.4。"
+- InlineTextBox "本次 "
+- InlineTextBox "33.6"
+- InlineTextBox "人物 "
+- InlineTextBox "38.0"
+- InlineTextBox "差值 "
+- InlineTextBox "4.4"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "更重视武勇"
+- none
+- StaticText "谋略与武勇"
+- StaticText "在「对岸愿意结盟，却要你先交出渡口的钥匙。」中，你选择「交出钥匙，自己率一队随盟军行动。」。这题的信号位于武勇（100.0）。综合本次回答，你的谋略与武勇为 77.5，接近张飞在「更重视武勇」上的参照值 83.0，差值 5.5。"
+- InlineTextBox "本次 "
+- InlineTextBox "77.5"
+- InlineTextBox "人物 "
+- InlineTextBox "83.0"
+- InlineTextBox "差值 "
+- InlineTextBox "5.5"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- InlineTextBox "相似，仍保留距离"
+- InlineTextBox "你和"
+- InlineTextBox "张飞"
+- InlineTextBox "哪里不同"
+- StaticText "社交动能"
+- StaticText "在「盟友越过约定的边线，却替你挡住了一次突袭。」中，你选择「记功也记违约，在续约中明确紧急通行的条件。」。这题的信号位于独立蓄能（0.0）。综合本次回答，你在社交动能上比张飞更倾向于独立蓄能：你的 44.2 与人物的 78.0 相差 33.8。差异对应人物档案中的「更重视外放」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "44.2"
+- InlineTextBox " / 人物 "
+- InlineTextBox "78.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "33.8"
+- StaticText "压力节奏"
+- StaticText "在「一个无名书吏指出主将算错了路程。」中，你选择「按原令启程，但拆出轻骑验证前方路况。」。这题的信号位于敏锐感受压力（0.0）。综合本次回答，你在压力节奏上比张飞更倾向于敏锐感受压力：你的 12.1 与人物的 43.0 相差 30.9。差异对应人物档案中的「更重视易受扰动」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "12.1"
+- InlineTextBox " / 人物 "
+- InlineTextBox "43.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "30.9"
+- InlineTextBox "本次倾向与人物参照"
+- InlineTextBox "数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。"
+- InlineTextBox "社交动能"
+- generic
+- InlineTextBox "探索倾向"
+- generic
+- InlineTextBox "决策温度"
+- generic
+- InlineTextBox "行动秩序"
+- generic
+- InlineTextBox "风险姿态"
+- generic
+- InlineTextBox "主导倾向"
+- generic
+- InlineTextBox "原则弹性"
+- generic
+- InlineTextBox "压力节奏"
+- generic
+- InlineTextBox "结盟与独断"
+- generic
+- InlineTextBox "仁义与功利"
+- generic
+- InlineTextBox "耐候与直进"
+- generic
+- InlineTextBox "守成与拓展"
+- generic
+- InlineTextBox "谋略与武勇"
+- generic
+- none
+- none
+- StaticText "人物偏好与原始排序"
+- InlineTextBox "与你相近的另外几位"
+- InlineTextBox "取自本次原始排名，不是预先固定的推荐名单。"
+- StaticText "孙夫人"
+- StaticText "孙权之妹、刘备之妻；本档案采用正史与明确标注的文学称名"
+- InlineTextBox "相似度 "
+- InlineTextBox "81.9"
+- InlineTextBox "%"
+- StaticText "关羽"
+- StaticText "刘备麾下将领；后世忠义叙事的重要人物"
+- InlineTextBox "相似度 "
+- InlineTextBox "79.1"
+- InlineTextBox "%"
+- StaticText "吕布"
+- StaticText "东汉末年将领；以武勇闻名而政治归属多变"
+- InlineTextBox "相似度 "
+- InlineTextBox "79.0"
+- InlineTextBox "%"
+- none
+- none
+- StaticText "人物来源与解读边界"
+- InlineTextBox "保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。"
+- InlineTextBox "查看阶段画像"
+- InlineTextBox "去另一个世界，看看不同的你"
+- none
+- none
+- StaticText "深入解读与报告预留"
+- InlineTextBox "TRAITS / 身份关键词"
+- InlineTextBox "勇烈、担当、直率、重"
+- InlineTextBox "气节"
+- StaticText "勇烈"
+- generic
+- StaticText "担当"
+- generic
+- StaticText "直率"
+- generic
+- StaticText "重气节"
+- StaticText "你在三国秘境最接近"
+- StaticText "张飞"
+- StaticText "站到危险最响的地方"
+- StaticText "82.3"
+- InlineTextBox "%"
+- InlineTextBox "
+"
+- InlineTextBox "契合度"
+- InlineTextBox "所属"
+- InlineTextBox "刘备麾下将领"
+- InlineTextBox "身份类型"
+- InlineTextBox "人类／文学人物"
+- InlineTextBox "人物称号"
+- InlineTextBox "站到危险最响的地方"
+- InlineTextBox "01"
+- StaticText "据水断桥"
+- StaticText "长坂撤退时率少量骑兵据水示威，为后方争取时间。"
+- InlineTextBox "《三国志》卷36及裴松之注"
+- InlineTextBox "02"
+- StaticText "义释严颜"
+- StaticText "攻取江州后敬重严颜的气节，转而以礼相待。"
+- InlineTextBox "《三国志》卷36及裴松之注"
+- InlineTextBox "优势"
+- ListMarker "• "
+- StaticText "紧迫时敢于承受第一线压力"
+- ListMarker "• "
+- StaticText "能认可对手展现的坚守"
+- InlineTextBox "盲点"
+- ListMarker "• "
+- StaticText "情绪与权威结合时可能伤害弱势者"
+- ListMarker "• "
+- StaticText "对不同对象的尊重不够一致"
+- InlineTextBox "珍视之物"
+- ListMarker "• "
+- StaticText "危险面前不能只让别人承担"
+- ListMarker "• "
+- StaticText "勇气也应包括尊重"
+- StaticText "更重视理性"
+- InlineTextBox "决策温度"
+- InlineTextBox "在「粮册少了三百石，第一封军令写给谁？」中，你选择「以军法封存账册，另派人接管粮道。」。这题的信号位于先做理性权衡（0.0）。综合本次回答，你的决策温"
+- InlineTextBox "度为 43.1，接近张飞在「更重视理性」上的参照值 43.0，差值 0.1。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "更重视灵活"
+- InlineTextBox "行动秩序"
+- InlineTextBox "在「新任县令上任七日，你把哪三件事排在最前？」中，你选择「重开粥棚和登记失散家属。 → 与邻县互通道路和警报。 → 核实税籍、军粮与仓门钥匙。」。这题的"
+- InlineTextBox "信号位于临场应变（0.0）。综合本次回答，你的行动秩序为 33.6，接近张飞在「更重视灵活」上的参照值 38.0，差值 4.4。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "更重视武勇"
+- InlineTextBox "谋略与武勇"
+- InlineTextBox "在「对岸愿意结盟，却要你先交出渡口的钥匙。」中，你选择「交出钥匙，自己率一队随盟军行动。」。这题的信号位于武勇（100.0）。综合本次回答，你的谋略与武"
+- InlineTextBox "勇为 77.5，接近张飞在「更重视武勇」上的参照值 83.0，差值 5.5。"
+- none
+- none
+- StaticText "查看回答依据"
+- InlineTextBox "社交动能"
+- InlineTextBox "在「盟友越过约定的边线，却替你挡住了一次突袭。」中，你选择「记功也记违"
+- InlineTextBox "约，在续约中明确紧急通行的条件。」。这题的信号位于独立蓄能（0.0）。综合本次"
+- InlineTextBox "回答，你在社交动能上比张飞更倾向于独立蓄能：你的 44.2 与人物的 78.0 相差 "
+- InlineTextBox "33.8。差异对应人物档案中的「更重视外放」，不表示能力高低。"
+- InlineTextBox "压力节奏"
+- InlineTextBox "在「一个无名书吏指出主将算错了路程。」中，你选择「按原令启程，但拆出轻骑"
+- InlineTextBox "验证前方路况。」。这题的信号位于敏锐感受压力（0.0）。综合本次回答，你在压力"
+- InlineTextBox "节奏上比张飞更倾向于敏锐感受压力：你的 12.1 与人物的 43.0 相差 30.9。差异对"
+- InlineTextBox "应人物档案中的「更重视易受扰动」，不表示能力高低。"
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- InlineTextBox "人物偏好与原始排序"
+- InlineTextBox "孙夫人"
+- InlineTextBox "孙权之妹、刘备之妻；本档案采用正史与明确标注的文"
+- InlineTextBox "学称名"
+- InlineTextBox "关羽"
+- InlineTextBox "刘备麾下将领；后世忠义叙事的重要人物"
+- InlineTextBox "吕布"
+- InlineTextBox "东汉末年将领；以武勇闻名而政治归属多变"
+- InlineTextBox "人物来源与解读边界"
+- InlineTextBox "深入解读与报告预留"
+- InlineTextBox "勇烈"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "担当"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "直率"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "重气节"
+- InlineTextBox "你在三国秘境最接近"
+- InlineTextBox "张飞"
+- InlineTextBox "站到危险最响的地方"
+- InlineTextBox "82.3"
+- InlineTextBox "据水断桥"
+- InlineTextBox "长坂撤退时率少量骑兵据水示威，为后方争取时间。"
+- InlineTextBox "义释严颜"
+- InlineTextBox "攻取江州后敬重严颜的气节，转而以礼相待。"
+- none
+- InlineTextBox "紧迫时敢于承受第一线压力"
+- none
+- InlineTextBox "能认可对手展现的坚守"
+- none
+- InlineTextBox "情绪与权威结合时可能伤害弱势者"
+- none
+- InlineTextBox "对不同对象的尊重不够一致"
+- none
+- InlineTextBox "危险面前不能只让别人承担"
+- none
+- InlineTextBox "勇气也应包括尊重"
+- InlineTextBox "更重视理性"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "更重视灵活"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "更重视武勇"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "·"
+- InlineTextBox "·"
+- InlineTextBox "·"

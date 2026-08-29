@@ -1,0 +1,78 @@
+{
+  "key": "09-afterlight-han-du-mobile-reveal",
+  "file": "screenshots/formal-matrix/09-afterlight-han-du-mobile-reveal.jpg",
+  "world": "末日秘境",
+  "name": "韩渡",
+  "characterId": "character.gate7.afterlight.han-du",
+  "viewport": "375x812",
+  "screen": "reveal",
+  "capture": "local Edge/Chrome CDP · Studio read-only Engine preview · formal Client components",
+  "outerViewport": {
+    "width": 375,
+    "height": 812
+  },
+  "frameMetrics": {
+    "clientWidth": 375,
+    "clientHeight": 812,
+    "scrollWidth": 375,
+    "scrollHeight": 812,
+    "overflowX": false,
+    "reduced": "false",
+    "roleImages": [
+      {
+        "label": "韩渡的独立人物画面",
+        "background": "url(\"http://localhost:3100/assets/gate-7/han-du.webp\")"
+      }
+    ],
+    "images": []
+  },
+  "assertions": {
+    "exactScreenshotViewport": true,
+    "name": true,
+    "profile": false,
+    "deeds": false,
+    "why": false,
+    "difference": false,
+    "topMatches": true,
+    "revealOpening": true,
+    "honorNameNotGeneric": true,
+    "noHorizontalOverflow": true,
+    "revealFitsViewport": true,
+    "allImagesLoaded": true,
+    "backgroundPresent": true,
+    "referencedAssetsPresent": true
+  },
+  "capturedAt": "2026-08-29T04:54:30.216Z",
+  "sha256": "56d036386c441d7536106d1690009b3c0c7150d465d2af0c44aa34bd76fe5308",
+  "bytes": 46636,
+  "acceptance": {
+    "version": "CHATGPT_F3_SCREEN_AWARE_ASSET_SOURCE_V1",
+    "requiredAssertions": [
+      "exactScreenshotViewport",
+      "name",
+      "honorNameNotGeneric",
+      "noHorizontalOverflow",
+      "backgroundPresent",
+      "referencedAssetsPresent",
+      "revealOpening",
+      "revealFitsViewport"
+    ],
+    "failedAssertions": [],
+    "pass": true,
+    "evaluatedAt": "2026-08-29T05:41:51.606Z",
+    "assetAudit": {
+      "checked": [
+        {
+          "kind": "background",
+          "raw": "url(\"http://localhost:3100/assets/gate-7/han-du.webp\")",
+          "resolved": "assets/gate-7/han-du.webp",
+          "exists": true,
+          "bytes": 217938
+        }
+      ],
+      "missing": [],
+      "pass": true
+    },
+    "lazyImageNote": "Offscreen Next/Image thumbnails may remain unloaded at top-of-page capture; acceptance verifies their source files exist and are non-empty instead of requiring every lazy image to be fetched."
+  }
+}

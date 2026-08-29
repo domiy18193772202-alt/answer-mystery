@@ -1,0 +1,18 @@
+{
+  "capturedAt": "2026-08-29T05:42:22.864Z",
+  "issues": [
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "timestamp": 1787982115820.957,
+          "url": "http://localhost:3101/api/studio/state",
+          "networkRequestId": "19312.34"
+        }
+      }
+    }
+  ]
+}

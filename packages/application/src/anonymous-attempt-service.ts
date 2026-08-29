@@ -1,4 +1,9 @@
 import { createHash } from 'node:crypto';
+import type {
+  GenderPreference,
+  TypedResponse,
+  ResultExperienceSnapshot,
+} from '@answer-mystery/domain';
 import {
   RESULT_SNAPSHOT_SCHEMA_VERSION,
   CloudIdentityContractError,
@@ -16,15 +21,27 @@ import { StudioRepositoryError } from '@answer-mystery/domain/studio-authoring';
 import {
   GLOBAL_DIMENSION_IDS,
   scoreAttempt,
+  scoreTypedAttempt,
   type ScoreResult,
 } from '@answer-mystery/personality-engine';
-import { resultSnapshotV1Schema } from '@answer-mystery/schemas';
+import {
+  resultSnapshotV1Schema,
+  genderPreferenceSchema,
+  typedResponseSchema,
+} from '@answer-mystery/schemas';
+import {
+  presentationForAnswer,
+  buildResultExperience,
+  verifyPresentationReplay,
+} from './runtime-experience';
 import {
   orderedCompleteRuntimeAnswers,
   publicationBindingForAttempt,
   resolveCurrentAttemptRuntime,
   resolvePinnedAttemptRuntime,
   runtimeQuestion,
+  runtimeQuestionConfigs,
+  validRuntimeAnswer,
   type AttemptRuntimeDefinition,
   type PublishedAttemptResolver,
 } from './attempt-runtime-definition';
@@ -69,6 +86,7 @@ export interface AnonymousAttemptServiceDependencies {
 }
 
 export interface StartAnonymousAttemptCommand {
+  readonly genderPreference?: GenderPreference;
   readonly anonymousIdentityId: string;
   readonly testSlug?: string;
 }
@@ -78,11 +96,13 @@ export type AttemptPrincipal =
   | { readonly kind: 'user'; readonly userId: string };
 
 export interface StartAttemptCommand {
+  readonly genderPreference?: GenderPreference;
   readonly principal: AttemptPrincipal;
   readonly testSlug?: string;
 }
 
 export interface SaveAnonymousAnswerCommand {
+  readonly response?: TypedResponse;
   readonly anonymousIdentityId: string;
   readonly attemptId: string;
   readonly questionId: string;
@@ -105,6 +125,7 @@ export interface CompleteAnonymousAttemptCommand {
 }
 
 export interface SaveAttemptAnswerCommand {
+  readonly response?: TypedResponse;
   readonly principal: AttemptPrincipal;
   readonly attemptId: string;
   readonly questionId: string;
@@ -242,9 +263,20 @@ async function resolveCurrentPublishedVersion(
 function answerSetDigest(attempt: TestAttempt, answers: readonly Answer[]): string {
   const canonicalAnswerSet = {
     testVersion: attempt.testVersion,
-    answers: answers.map(({ questionId, optionId }) => ({ questionId, optionId })),
+    answers: answers.map(({ questionId, optionId, response, presentationSnapshot }) => ({
+      questionId,
+      optionId,
+      ...(response ? { response, presentationSnapshot } : {}),
+    })),
   };
-  return `sha256:${createHash('sha256').update(JSON.stringify(canonicalAnswerSet)).digest('hex')}`;
+  const serialized = answers.some((answer) => answer.response)
+    ? JSON.stringify(canonicalAnswerSet, (_key, value: unknown) =>
+        value && typeof value === 'object' && !Array.isArray(value)
+          ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)))
+          : value,
+      )
+    : JSON.stringify(canonicalAnswerSet);
+  return `sha256:${createHash('sha256').update(serialized).digest('hex')}`;
 }
 
 function mapResultSnapshot(
@@ -254,11 +286,12 @@ function mapResultSnapshot(
   definition: AttemptRuntimeDefinition,
   snapshotId: string,
   createdAt: Instant,
+  experience?: ResultExperienceSnapshot,
 ): ResultSnapshot {
-  const character = definition.identities.find(
-    (candidate) => candidate.id === score.finalCharacterId,
-  );
-  if (!character || score.topMatches[0]?.characterId !== score.finalCharacterId) {
+  const selectedId = experience?.selectedPrimaryCharacterId ?? score.finalCharacterId;
+  const selectedMatch = score.topMatches.find((match) => match.characterId === selectedId);
+  const character = definition.identities.find((candidate) => candidate.id === selectedId);
+  if (!character || !selectedMatch || score.topMatches[0]?.characterId !== score.finalCharacterId) {
     return applicationFailure(
       'INVALID_ENGINE_RESULT',
       'Engine result did not resolve to the pinned published result content',
@@ -333,8 +366,8 @@ function mapResultSnapshot(
         dimensionContributions: match.dimensionContributions,
       })),
     },
-    finalCharacterId: score.finalCharacterId,
-    matchScore: score.matchScore,
+    finalCharacterId: selectedId,
+    matchScore: selectedMatch.similarity,
     resultContentSnapshot: {
       schemaVersion: RESULT_SNAPSHOT_SCHEMA_VERSION,
       locale: attempt.locale,
@@ -342,7 +375,10 @@ function mapResultSnapshot(
       displayName: character.displayName,
       fourKeywords: character.fourKeywords,
       oneLineResult: character.oneLineResult,
-      threeReasons: character.threeReasons,
+      threeReasons: experience
+        ? experience.matchEvidence.map((entry) => entry.explanation)
+        : character.threeReasons,
+      ...(experience ? { experience } : {}),
       ...(definition.publicationId
         ? {
             worldId: definition.world.id,
@@ -405,7 +441,9 @@ export function createAnonymousAttemptService(
     repositories: CloudIdentityRepositories,
     principal: AttemptPrincipal,
     definition: AttemptRuntimeDefinition,
+    preference?: GenderPreference,
   ): Promise<TestAttempt> {
+    const genderPreference = genderPreferenceSchema.parse(preference ?? 'unrestricted');
     const ownership =
       principal.kind === 'anonymous'
         ? {
@@ -423,6 +461,7 @@ export function createAnonymousAttemptService(
     const attempt = await repositoryOperation(() =>
       repositories.testAttempts.create({
         id: attemptId,
+        ...(definition.experience ? { genderPreference } : {}),
         worldId: definition.world.id,
         testId: definition.test.id,
         testVersion: definition.testVersionId,
@@ -575,6 +614,7 @@ export function createAnonymousAttemptService(
     repositories: CloudIdentityRepositories,
     principal: AttemptPrincipal,
     testSlug: string,
+    preference?: GenderPreference,
   ): Promise<TestAttempt> {
     await requireActivePrincipal(repositories, principal, true);
     const attempts = await attemptsForSlug(
@@ -590,7 +630,7 @@ export function createAnonymousAttemptService(
       testSlug,
       dependencies.publishedContent,
     );
-    return createAttempt(repositories, principal, definition);
+    return createAttempt(repositories, principal, definition, preference);
   }
 
   async function findCurrentWithin(
@@ -626,11 +666,35 @@ export function createAnonymousAttemptService(
     if (!question) {
       applicationFailure('INVALID_QUESTION', 'Question is not part of the pinned published test');
     }
-    if (!question.options.some((option) => option.id === command.optionId)) {
+    if (
+      (command.response && !typedResponseSchema.safeParse(command.response).success) ||
+      !validRuntimeAnswer(definition, command)
+    ) {
       applicationFailure('INVALID_OPTION', 'Option is not valid for the supplied question');
     }
 
     const currentAnswers = await readAnswers(repositories, attempt.id);
+    let extension: Pick<Answer, 'response' | 'presentationSnapshot'> = {};
+    if (definition.experience) {
+      const response = command.response ?? {
+        type: question.type as 'single-choice' | 'binary' | 'image-choice',
+        optionId: command.optionId,
+      };
+      try {
+        extension = {
+          response,
+          presentationSnapshot: presentationForAnswer(definition, currentAnswers, {
+            ...command,
+            response,
+          }),
+        };
+      } catch {
+        applicationFailure(
+          'INVALID_QUESTION',
+          '连续事件必须按顺序回答，进入下一事件后不能改写过去的决策。',
+        );
+      }
+    }
     const existing = currentAnswers.find((answer) => answer.questionId === command.questionId);
     const answeredAt = dependencies.now();
     if (existing) {
@@ -640,6 +704,7 @@ export function createAnonymousAttemptService(
           command.questionId,
           command.optionId,
           answeredAt,
+          extension,
         ),
       );
     }
@@ -649,6 +714,7 @@ export function createAnonymousAttemptService(
         attemptId: attempt.id,
         questionId: command.questionId,
         optionId: command.optionId,
+        ...extension,
         answeredAt,
       }),
     );
@@ -687,7 +753,7 @@ export function createAnonymousAttemptService(
       if (!question) {
         applicationFailure('INVALID_QUESTION', 'Stored answer has an invalid question');
       }
-      if (!question.options.some((option) => option.id === answer.optionId)) {
+      if (!validRuntimeAnswer(publication, answer)) {
         applicationFailure('INVALID_OPTION', 'Stored answer has an invalid option');
       }
     }
@@ -699,13 +765,32 @@ export function createAnonymousAttemptService(
     const completedAt = dependencies.now();
     let snapshot: ResultSnapshot;
     try {
-      const score = scoreAttempt({
-        model: publication.engineModel,
-        answers: orderedAnswers,
-        testVersion: attempt.testVersion,
-        modelVersion: attempt.modelVersion,
-        topN: 5,
-      });
+      verifyPresentationReplay(publication, orderedAnswers);
+      const typed = publication.experience
+        ? scoreTypedAttempt(
+            publication.engineModel,
+            runtimeQuestionConfigs(publication),
+            orderedAnswers,
+          )
+        : undefined;
+      const score =
+        typed?.score ??
+        scoreAttempt({
+          model: publication.engineModel,
+          answers: orderedAnswers,
+          testVersion: attempt.testVersion,
+          modelVersion: attempt.modelVersion,
+          topN: 5,
+        });
+      const experience = typed
+        ? buildResultExperience(
+            publication,
+            orderedAnswers,
+            score,
+            typed.contributions,
+            attempt.genderPreference ?? 'unrestricted',
+          )
+        : undefined;
       snapshot = mapResultSnapshot(
         attempt,
         orderedAnswers,
@@ -713,6 +798,7 @@ export function createAnonymousAttemptService(
         publication,
         dependencies.nextId('resultSnapshot'),
         completedAt,
+        experience,
       );
     } catch (error) {
       if (error instanceof AnonymousAttemptApplicationError) throw error;
@@ -763,7 +849,7 @@ export function createAnonymousAttemptService(
           command.testSlug ?? 'three-kingdoms',
           dependencies.publishedContent,
         );
-        return createAttempt(repositories, principal, definition);
+        return createAttempt(repositories, principal, definition, command.genderPreference);
       });
     },
 
@@ -776,6 +862,7 @@ export function createAnonymousAttemptService(
             anonymousIdentityId: command.anonymousIdentityId,
           },
           command.testSlug ?? 'three-kingdoms',
+          command.genderPreference,
         ),
       );
     },
@@ -836,6 +923,7 @@ export function createAnonymousAttemptService(
             repositories,
             command.principal,
             command.testSlug ?? 'three-kingdoms',
+            command.genderPreference,
           ),
         ),
       );
@@ -862,7 +950,12 @@ export function createAnonymousAttemptService(
               'Finish the active attempt before starting a retake',
             );
           }
-          return createAttempt(repositories, command.principal, definition);
+          return createAttempt(
+            repositories,
+            command.principal,
+            definition,
+            command.genderPreference,
+          );
         }),
       );
     },

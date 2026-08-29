@@ -1,0 +1,47 @@
+{
+  "status": "CHECK",
+  "capturedAt": "2026-08-29T04:55:28.453Z",
+  "baselineHead": "d3a8b660c7e989b79c301930af4303af4d1448a6",
+  "formalMatrix": "48/48",
+  "allMatrixAssertionsPass": false,
+  "a11y": {
+    "at": "2026-08-29T04:55:03.643Z",
+    "target": "李白",
+    "viewport": "375x812",
+    "motionReducedClass": true,
+    "noHorizontalOverflow": true,
+    "escapeClosedDialog": true
+  },
+  "studio": [
+    {
+      "route": "/experience-preview",
+      "bodyHasContent": false,
+      "noHorizontalOverflow": true,
+      "screenshot": "screenshots/studio-final-experience-preview-1440.jpg"
+    },
+    {
+      "route": "/assets",
+      "bodyHasContent": false,
+      "noHorizontalOverflow": true,
+      "screenshot": "screenshots/studio-final-assets-1440.jpg"
+    },
+    {
+      "route": "/simulator",
+      "bodyHasContent": false,
+      "noHorizontalOverflow": true,
+      "screenshot": "screenshots/studio-final-simulator-1440.jpg"
+    },
+    {
+      "route": "/commerce",
+      "bodyHasContent": false,
+      "noHorizontalOverflow": true,
+      "screenshot": "screenshots/studio-final-commerce-1440.jpg"
+    }
+  ],
+  "consoleIssuesCount": 0,
+  "sourceManifest": {
+    "status": "FINAL_BROWSER_REFRESHED_PENDING_PACKAGE",
+    "fileCount": 516,
+    "missingPaths": []
+  }
+}

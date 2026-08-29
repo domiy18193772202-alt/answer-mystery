@@ -1,0 +1,44 @@
+{
+  "measurement": "Exact public route JSON envelopes from PublishedContentService in isolated PostgreSQL; not a browser network measurement",
+  "catalogBytes": 18130,
+  "catalogContainsProfiles": false,
+  "catalogContainsVectors": false,
+  "payloads": [
+    {
+      "slug": "afterlight-rebuild",
+      "bytes": 154890,
+      "questions": 20,
+      "characters": 16
+    },
+    {
+      "slug": "three-kingdoms-rebuild",
+      "bytes": 200275,
+      "questions": 18,
+      "characters": 24
+    },
+    {
+      "slug": "shanhai-rebuild",
+      "bytes": 188472,
+      "questions": 15,
+      "characters": 24
+    },
+    {
+      "slug": "honor-of-kings-rebuild",
+      "bytes": 199818,
+      "questions": 16,
+      "characters": 24
+    },
+    {
+      "slug": "journey-west-rebuild",
+      "bytes": 187681,
+      "questions": 16,
+      "characters": 24
+    },
+    {
+      "slug": "greek-myth-rebuild",
+      "bytes": 188897,
+      "questions": 15,
+      "characters": 24
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "key": "07-honor-of-kings-li-bai-desktop-reveal",
+  "file": "screenshots/formal-matrix/07-honor-of-kings-li-bai-desktop-reveal.jpg",
+  "world": "王者荣耀秘境",
+  "name": "李白",
+  "characterId": "character.gate7.honor-of-kings.hok-131",
+  "viewport": "1440x900",
+  "screen": "reveal",
+  "capture": "local Edge/Chrome CDP · Studio read-only Engine preview · formal Client components",
+  "outerViewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "frameMetrics": {
+    "clientWidth": 1440,
+    "clientHeight": 900,
+    "scrollWidth": 1440,
+    "scrollHeight": 900,
+    "overflowX": false,
+    "reduced": "false",
+    "roleImages": [
+      {
+        "label": "李白的独立人物画面",
+        "background": "url(\"http://localhost:3100/assets/gate-7/hok-131.webp\")"
+      }
+    ],
+    "images": []
+  },
+  "assertions": {
+    "exactScreenshotViewport": true,
+    "name": true,
+    "profile": false,
+    "deeds": false,
+    "why": false,
+    "difference": false,
+    "topMatches": true,
+    "revealOpening": true,
+    "honorNameNotGeneric": true,
+    "noHorizontalOverflow": true,
+    "revealFitsViewport": true,
+    "allImagesLoaded": true,
+    "backgroundPresent": true,
+    "referencedAssetsPresent": true
+  },
+  "capturedAt": "2026-08-29T04:54:06.929Z",
+  "sha256": "f801ee30f7ffb852f96fb51f0baf699ef552a4a55ddd2ca83d84972bfb906e45",
+  "bytes": 114084,
+  "acceptance": {
+    "version": "CHATGPT_F3_SCREEN_AWARE_ASSET_SOURCE_V1",
+    "requiredAssertions": [
+      "exactScreenshotViewport",
+      "name",
+      "honorNameNotGeneric",
+      "noHorizontalOverflow",
+      "backgroundPresent",
+      "referencedAssetsPresent",
+      "revealOpening",
+      "revealFitsViewport"
+    ],
+    "failedAssertions": [],
+    "pass": true,
+    "evaluatedAt": "2026-08-29T05:41:51.582Z",
+    "assetAudit": {
+      "checked": [
+        {
+          "kind": "background",
+          "raw": "url(\"http://localhost:3100/assets/gate-7/hok-131.webp\")",
+          "resolved": "assets/gate-7/hok-131.webp",
+          "exists": true,
+          "bytes": 89470
+        }
+      ],
+      "missing": [],
+      "pass": true
+    },
+    "lazyImageNote": "Offscreen Next/Image thumbnails may remain unloaded at top-of-page capture; acceptance verifies their source files exist and are non-empty instead of requiring every lazy image to be fetched."
+  }
+}

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState, type CSSProperties } from 'react';
 import type { CharacterDraft, ResultTemplateDraft } from '@answer-mystery/domain/studio-authoring';
 import { useStudioLive } from './studio-live-context';
+import { CharacterProfileEditor } from './world-experience-fields';
 import {
   DimensionSlider,
   EmptyState,
@@ -379,6 +380,7 @@ function CharacterIdentityFields({ character }: { readonly character: CharacterD
       <button className="studio-button studio-button--primary" onClick={save} type="button">
         保存角色身份
       </button>
+      <CharacterProfileEditor key={`${character.id}-${character.revision}`} character={character} />
     </div>
   );
 }

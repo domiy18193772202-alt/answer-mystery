@@ -1,0 +1,5694 @@
+{
+  "testVersion": "draft-1",
+  "modelVersion": "draft-1-answer-mystery-weighted-rms-v1",
+  "sampleCount": 10000,
+  "seed": 20260828,
+  "strategy": "structured_profiles",
+  "characterHitCounts": {
+    "character.gate7.honor-of-kings.hok-131": 744,
+    "character.gate7.honor-of-kings.hok-150": 2417,
+    "character.gate7.honor-of-kings.hok-107": 139,
+    "character.gate7.honor-of-kings.hok-190": 103,
+    "character.gate7.honor-of-kings.hok-194": 169,
+    "character.gate7.honor-of-kings.hok-171": 132,
+    "character.gate7.honor-of-kings.hok-196": 142,
+    "character.gate7.honor-of-kings.hok-169": 1331,
+    "character.gate7.honor-of-kings.hok-113": 485,
+    "character.gate7.honor-of-kings.hok-118": 7,
+    "character.gate7.honor-of-kings.hok-133": 106,
+    "character.gate7.honor-of-kings.hok-197": 398,
+    "character.gate7.honor-of-kings.hok-154": 56,
+    "character.gate7.honor-of-kings.hok-146": 155,
+    "character.gate7.honor-of-kings.hok-141": 1346,
+    "character.gate7.honor-of-kings.hok-152": 558,
+    "character.gate7.honor-of-kings.hok-191": 0,
+    "character.gate7.honor-of-kings.hok-106": 235,
+    "character.gate7.honor-of-kings.hok-111": 307,
+    "character.gate7.honor-of-kings.hok-508": 340,
+    "character.gate7.honor-of-kings.hok-513": 24,
+    "character.gate7.honor-of-kings.hok-505": 654,
+    "character.gate7.honor-of-kings.hok-184": 73,
+    "character.gate7.honor-of-kings.hok-136": 79
+  },
+  "characterHitRates": {
+    "character.gate7.honor-of-kings.hok-131": 0.0744,
+    "character.gate7.honor-of-kings.hok-150": 0.2417,
+    "character.gate7.honor-of-kings.hok-107": 0.0139,
+    "character.gate7.honor-of-kings.hok-190": 0.0103,
+    "character.gate7.honor-of-kings.hok-194": 0.0169,
+    "character.gate7.honor-of-kings.hok-171": 0.0132,
+    "character.gate7.honor-of-kings.hok-196": 0.0142,
+    "character.gate7.honor-of-kings.hok-169": 0.1331,
+    "character.gate7.honor-of-kings.hok-113": 0.0485,
+    "character.gate7.honor-of-kings.hok-118": 0.0007,
+    "character.gate7.honor-of-kings.hok-133": 0.0106,
+    "character.gate7.honor-of-kings.hok-197": 0.0398,
+    "character.gate7.honor-of-kings.hok-154": 0.0056,
+    "character.gate7.honor-of-kings.hok-146": 0.0155,
+    "character.gate7.honor-of-kings.hok-141": 0.1346,
+    "character.gate7.honor-of-kings.hok-152": 0.0558,
+    "character.gate7.honor-of-kings.hok-191": 0,
+    "character.gate7.honor-of-kings.hok-106": 0.0235,
+    "character.gate7.honor-of-kings.hok-111": 0.0307,
+    "character.gate7.honor-of-kings.hok-508": 0.034,
+    "character.gate7.honor-of-kings.hok-513": 0.0024,
+    "character.gate7.honor-of-kings.hok-505": 0.0654,
+    "character.gate7.honor-of-kings.hok-184": 0.0073,
+    "character.gate7.honor-of-kings.hok-136": 0.0079
+  },
+  "distribution": [
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-131",
+      "count": 744,
+      "rate": 0.0744
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-150",
+      "count": 2417,
+      "rate": 0.2417
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-107",
+      "count": 139,
+      "rate": 0.0139
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-190",
+      "count": 103,
+      "rate": 0.0103
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-194",
+      "count": 169,
+      "rate": 0.0169
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-171",
+      "count": 132,
+      "rate": 0.0132
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-196",
+      "count": 142,
+      "rate": 0.0142
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-169",
+      "count": 1331,
+      "rate": 0.1331
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-113",
+      "count": 485,
+      "rate": 0.0485
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-118",
+      "count": 7,
+      "rate": 0.0007
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-133",
+      "count": 106,
+      "rate": 0.0106
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-197",
+      "count": 398,
+      "rate": 0.0398
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-154",
+      "count": 56,
+      "rate": 0.0056
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-146",
+      "count": 155,
+      "rate": 0.0155
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-141",
+      "count": 1346,
+      "rate": 0.1346
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-152",
+      "count": 558,
+      "rate": 0.0558
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-191",
+      "count": 0,
+      "rate": 0
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-106",
+      "count": 235,
+      "rate": 0.0235
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-111",
+      "count": 307,
+      "rate": 0.0307
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-508",
+      "count": 340,
+      "rate": 0.034
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-513",
+      "count": 24,
+      "rate": 0.0024
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-505",
+      "count": 654,
+      "rate": 0.0654
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-184",
+      "count": 73,
+      "rate": 0.0073
+    },
+    {
+      "characterId": "character.gate7.honor-of-kings.hok-136",
+      "count": 79,
+      "rate": 0.0079
+    }
+  ],
+  "optionSelectionCounts": {
+    "question.gate7.honor-of-kings.q01": {
+      "question.gate7.honor-of-kings.q01.o3": 2111,
+      "question.gate7.honor-of-kings.q01.o1": 2952,
+      "question.gate7.honor-of-kings.q01.o2": 3014,
+      "question.gate7.honor-of-kings.q01.o4": 1923
+    },
+    "question.gate7.honor-of-kings.q02": {
+      "question.gate7.honor-of-kings.q02.o2": 5083,
+      "question.gate7.honor-of-kings.q02.o1": 4917
+    },
+    "question.gate7.honor-of-kings.q03": {
+      "question.gate7.honor-of-kings.q03:typed-v1": 10000
+    },
+    "question.gate7.honor-of-kings.q04": {
+      "question.gate7.honor-of-kings.q04.o1": 2169,
+      "question.gate7.honor-of-kings.q04.o4": 2826,
+      "question.gate7.honor-of-kings.q04.o3": 2691,
+      "question.gate7.honor-of-kings.q04.o2": 2314
+    },
+    "question.gate7.honor-of-kings.q05": {
+      "question.gate7.honor-of-kings.q05:typed-v1": 10000
+    },
+    "question.gate7.honor-of-kings.q06": {
+      "question.gate7.honor-of-kings.q06.o3": 2050,
+      "question.gate7.honor-of-kings.q06.o1": 2115,
+      "question.gate7.honor-of-kings.q06.o2": 3441,
+      "question.gate7.honor-of-kings.q06.o4": 2394
+    },
+    "question.gate7.honor-of-kings.q07": {
+      "question.gate7.honor-of-kings.q07:typed-v1": 10000
+    },
+    "question.gate7.honor-of-kings.q08": {
+      "question.gate7.honor-of-kings.q08.o1": 3115,
+      "question.gate7.honor-of-kings.q08.o3": 2148,
+      "question.gate7.honor-of-kings.q08.o4": 2266,
+      "question.gate7.honor-of-kings.q08.o2": 2471
+    },
+    "question.gate7.honor-of-kings.q09": {
+      "question.gate7.honor-of-kings.q09.o1": 5026,
+      "question.gate7.honor-of-kings.q09.o2": 4974
+    },
+    "question.gate7.honor-of-kings.q10": {
+      "question.gate7.honor-of-kings.q10:typed-v1": 10000
+    },
+    "question.gate7.honor-of-kings.q11": {
+      "question.gate7.honor-of-kings.q11.o1": 2143,
+      "question.gate7.honor-of-kings.q11.o2": 2616,
+      "question.gate7.honor-of-kings.q11.o4": 2628,
+      "question.gate7.honor-of-kings.q11.o3": 2613
+    },
+    "question.gate7.honor-of-kings.q12": {
+      "question.gate7.honor-of-kings.q12:typed-v1": 10000
+    },
+    "question.gate7.honor-of-kings.q13": {
+      "question.gate7.honor-of-kings.q13.o1": 1769,
+      "question.gate7.honor-of-kings.q13.o4": 2397,
+      "question.gate7.honor-of-kings.q13.o2": 2972,
+      "question.gate7.honor-of-kings.q13.o3": 2862
+    },
+    "question.gate7.honor-of-kings.q14": {
+      "question.gate7.honor-of-kings.q14.o1": 5027,
+      "question.gate7.honor-of-kings.q14.o2": 4973
+    },
+    "question.gate7.honor-of-kings.q15": {
+      "question.gate7.honor-of-kings.q15:typed-v1": 10000
+    },
+    "question.gate7.honor-of-kings.q16": {
+      "question.gate7.honor-of-kings.q16.o2": 2538,
+      "question.gate7.honor-of-kings.q16.o4": 2216,
+      "question.gate7.honor-of-kings.q16.o3": 2389,
+      "question.gate7.honor-of-kings.q16.o1": 2857
+    }
+  },
+  "unreachableCharacters": ["character.gate7.honor-of-kings.hok-191"],
+  "characterPairDistances": [
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-107",
+      "distance": 20.759165518395342,
+      "similarity": 79.24083448160465
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-111",
+      "distance": 22.76167743668167,
+      "similarity": 77.23832256331833
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-113",
+      "distance": 25.91027367433996,
+      "similarity": 74.08972632566004
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-118",
+      "distance": 24.041002447022002,
+      "similarity": 75.95899755297799
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-131",
+      "distance": 27.163499492848604,
+      "similarity": 72.8365005071514
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-133",
+      "distance": 32.74848221289533,
+      "similarity": 67.25151778710466
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-136",
+      "distance": 24.361442194004276,
+      "similarity": 75.63855780599573
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-141",
+      "distance": 18.315926249098517,
+      "similarity": 81.68407375090149
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-146",
+      "distance": 24.626607534488343,
+      "similarity": 75.37339246551166
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-150",
+      "distance": 30.84759027060875,
+      "similarity": 69.15240972939125
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-152",
+      "distance": 25.284355987806386,
+      "similarity": 74.71564401219362
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-154",
+      "distance": 20.89049428993609,
+      "similarity": 79.10950571006391
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-169",
+      "distance": 32.599512081003034,
+      "similarity": 67.40048791899696
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-171",
+      "distance": 24.856635914646386,
+      "similarity": 75.14336408535361
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-184",
+      "distance": 25.877097230443475,
+      "similarity": 74.12290276955653
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-190",
+      "distance": 26.479002698225198,
+      "similarity": 73.5209973017748
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-191",
+      "distance": 26.305382611975364,
+      "similarity": 73.69461738802464
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-194",
+      "distance": 22.30666376494135,
+      "similarity": 77.69333623505865
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-196",
+      "distance": 30.923482096401155,
+      "similarity": 69.07651790359884
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-197",
+      "distance": 25.579983785565588,
+      "similarity": 74.42001621443441
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 23.90999622465648,
+      "similarity": 76.09000377534352
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 34.14585768897065,
+      "similarity": 65.85414231102935
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-106",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 26.210300756988882,
+      "similarity": 73.78969924301111
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-111",
+      "distance": 19.535289011901604,
+      "similarity": 80.4647109880984
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-113",
+      "distance": 28.9612678168109,
+      "similarity": 71.0387321831891
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-118",
+      "distance": 26.512501799676546,
+      "similarity": 73.48749820032346
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-131",
+      "distance": 19.244453572096834,
+      "similarity": 80.75554642790317
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-133",
+      "distance": 23.355366714363875,
+      "similarity": 76.64463328563613
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-136",
+      "distance": 24.930776645766045,
+      "similarity": 75.06922335423396
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-141",
+      "distance": 21.60334923076922,
+      "similarity": 78.39665076923077
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-146",
+      "distance": 13.804847898595467,
+      "similarity": 86.19515210140453
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-150",
+      "distance": 21.31420423129662,
+      "similarity": 78.68579576870337
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-152",
+      "distance": 27.25741078960032,
+      "similarity": 72.74258921039967
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-154",
+      "distance": 11.133720471775108,
+      "similarity": 88.8662795282249
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-169",
+      "distance": 26.005162110162644,
+      "similarity": 73.99483788983736
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-171",
+      "distance": 20.99400681498534,
+      "similarity": 79.00599318501466
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-184",
+      "distance": 32.42208005615594,
+      "similarity": 67.57791994384405
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-190",
+      "distance": 16.04084551487903,
+      "similarity": 83.95915448512096
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-191",
+      "distance": 26.160898636126095,
+      "similarity": 73.83910136387391
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-194",
+      "distance": 18.959688780613412,
+      "similarity": 81.04031121938658
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-196",
+      "distance": 23.834792120684448,
+      "similarity": 76.16520787931555
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-197",
+      "distance": 24.602408896080334,
+      "similarity": 75.39759110391967
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 28.556784358290518,
+      "similarity": 71.44321564170949
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 26.423436312811038,
+      "similarity": 73.57656368718897
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-107",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 13.84538301646015,
+      "similarity": 86.15461698353985
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-113",
+      "distance": 37.11310483286962,
+      "similarity": 62.88689516713038
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-118",
+      "distance": 37.44055691377229,
+      "similarity": 62.55944308622771
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-131",
+      "distance": 12.145786686262355,
+      "similarity": 87.85421331373765
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-133",
+      "distance": 29.511572067682877,
+      "similarity": 70.48842793231712
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-136",
+      "distance": 26.407302732083274,
+      "similarity": 73.59269726791672
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-141",
+      "distance": 22.479595520495927,
+      "similarity": 77.52040447950407
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-146",
+      "distance": 19.070867483603916,
+      "similarity": 80.92913251639608
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-150",
+      "distance": 15.499837626341542,
+      "similarity": 84.50016237365845
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-152",
+      "distance": 38.43485729170276,
+      "similarity": 61.56514270829724
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-154",
+      "distance": 18.23807875787698,
+      "similarity": 81.76192124212302
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-169",
+      "distance": 21.04907975160106,
+      "similarity": 78.95092024839894
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-171",
+      "distance": 30.692674508038163,
+      "similarity": 69.30732549196183
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-184",
+      "distance": 40.782036445527034,
+      "similarity": 59.217963554472966
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-190",
+      "distance": 18.967563269324792,
+      "similarity": 81.03243673067522
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-191",
+      "distance": 39.30204837806052,
+      "similarity": 60.69795162193948
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-194",
+      "distance": 33.2739795954858,
+      "similarity": 66.7260204045142
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-196",
+      "distance": 33.01718080315034,
+      "similarity": 66.98281919684966
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-197",
+      "distance": 35.50129972098478,
+      "similarity": 64.49870027901522
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 35.813414681386355,
+      "similarity": 64.18658531861365
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 34.30684671524948,
+      "similarity": 65.69315328475052
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-111",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 16.350399703670814,
+      "similarity": 83.64960029632918
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-113",
+      "characterB": "character.gate7.honor-of-kings.hok-118",
+      "distance": 15.21490350250714,
+      "similarity": 84.78509649749286
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-113",
+      "characterB": "character.gate7.honor-of-kings.hok-131",
+      "distance": 39.13978562526813,
+      "similarity": 60.86021437473187
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-113",
+      "characterB": "character.gate7.honor-of-kings.hok-133",
+      "distance": 30.5993814913146,
+      "similarity": 69.4006185086854
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-113",
+      "characterB": "character.gate7.honor-of-kings.hok-136",
+      "distance": 31.471783463324982,
+      "similarity": 68.52821653667502
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-113",
+      "characterB": "character.gate7.honor-of-kings.hok-141",
+      "distance": 24.912800946636075,
+      "similarity": 75.08719905336392
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-113",
+      "characterB": "character.gate7.honor-of-kings.hok-146",
+      "distance": 30.565915130832167,
+      "similarity": 69.43408486916783
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-113",
+      "characterB": "character.gate7.honor-of-kings.hok-150",
+      "distance": 40.24776453836375,
+      "similarity": 59.75223546163625
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-113",
+      "characterB": "character.gate7.honor-of-kings.hok-152",
+      "distance": 19.779404243170852,
+      "similarity": 80.22059575682914
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-113",
+      "characterB": "character.gate7.honor-of-kings.hok-154",
+      "distance": 35.26015489883635,
+      "similarity": 64.73984510116365
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-113",
+      "characterB": "character.gate7.honor-of-kings.hok-169",
+      "distance": 36.27065484223525,
+      "similarity": 63.72934515776475
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-113",
+      "characterB": "character.gate7.honor-of-kings.hok-171",
+      "distance": 25.843748351565807,
+      "similarity": 74.15625164843419
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-113",
+      "characterB": "character.gate7.honor-of-kings.hok-184",
+      "distance": 19.342202702100074,
+      "similarity": 80.65779729789992
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-113",
+      "characterB": "character.gate7.honor-of-kings.hok-190",
+      "distance": 34.796484046716884,
+      "similarity": 65.20351595328312
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-113",
+      "characterB": "character.gate7.honor-of-kings.hok-191",
+      "distance": 17.067571983818283,
+      "similarity": 82.93242801618172
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-113",
+      "characterB": "character.gate7.honor-of-kings.hok-194",
+      "distance": 21.796573217523104,
+      "similarity": 78.2034267824769
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-113",
+      "characterB": "character.gate7.honor-of-kings.hok-196",
+      "distance": 30.882978957052455,
+      "similarity": 69.11702104294754
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-113",
+      "characterB": "character.gate7.honor-of-kings.hok-197",
+      "distance": 20.402164643675704,
+      "similarity": 79.5978353563243
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-113",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 15.424311847636973,
+      "similarity": 84.57568815236303
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-113",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 27.21847970743209,
+      "similarity": 72.7815202925679
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-113",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 37.60345907264633,
+      "similarity": 62.39654092735367
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-118",
+      "characterB": "character.gate7.honor-of-kings.hok-131",
+      "distance": 39.48289919520931,
+      "similarity": 60.51710080479069
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-118",
+      "characterB": "character.gate7.honor-of-kings.hok-133",
+      "distance": 28.360869630081805,
+      "similarity": 71.63913036991819
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-118",
+      "characterB": "character.gate7.honor-of-kings.hok-136",
+      "distance": 29.892985866702,
+      "similarity": 70.10701413329801
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-118",
+      "characterB": "character.gate7.honor-of-kings.hok-141",
+      "distance": 24.38615516555222,
+      "similarity": 75.61384483444778
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-118",
+      "characterB": "character.gate7.honor-of-kings.hok-146",
+      "distance": 29.090751315160922,
+      "similarity": 70.90924868483907
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-118",
+      "characterB": "character.gate7.honor-of-kings.hok-150",
+      "distance": 41.70711236080136,
+      "similarity": 58.29288763919864
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-118",
+      "characterB": "character.gate7.honor-of-kings.hok-152",
+      "distance": 17.149950593780947,
+      "similarity": 82.85004940621906
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-118",
+      "characterB": "character.gate7.honor-of-kings.hok-154",
+      "distance": 32.484999119366385,
+      "similarity": 67.51500088063361
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-118",
+      "characterB": "character.gate7.honor-of-kings.hok-169",
+      "distance": 36.99102013286196,
+      "similarity": 63.00897986713804
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-118",
+      "characterB": "character.gate7.honor-of-kings.hok-171",
+      "distance": 20.799538585486154,
+      "similarity": 79.20046141451385
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-118",
+      "characterB": "character.gate7.honor-of-kings.hok-184",
+      "distance": 12.437629632389092,
+      "similarity": 87.56237036761091
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-118",
+      "characterB": "character.gate7.honor-of-kings.hok-190",
+      "distance": 34.24418825918058,
+      "similarity": 65.75581174081941
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-118",
+      "characterB": "character.gate7.honor-of-kings.hok-191",
+      "distance": 7.607176054014953,
+      "similarity": 92.39282394598504
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-118",
+      "characterB": "character.gate7.honor-of-kings.hok-194",
+      "distance": 16.28150018647384,
+      "similarity": 83.71849981352617
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-118",
+      "characterB": "character.gate7.honor-of-kings.hok-196",
+      "distance": 29.151939394657752,
+      "similarity": 70.84806060534225
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-118",
+      "characterB": "character.gate7.honor-of-kings.hok-197",
+      "distance": 15.472100892906187,
+      "similarity": 84.52789910709382
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-118",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 12.450169131758653,
+      "similarity": 87.54983086824134
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-118",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 25.945024480659356,
+      "similarity": 74.05497551934064
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-118",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 35.947902273322555,
+      "similarity": 64.05209772667745
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-131",
+      "characterB": "character.gate7.honor-of-kings.hok-133",
+      "distance": 33.89952584253935,
+      "similarity": 66.10047415746065
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-131",
+      "characterB": "character.gate7.honor-of-kings.hok-136",
+      "distance": 31.350797170430557,
+      "similarity": 68.64920282956945
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-131",
+      "characterB": "character.gate7.honor-of-kings.hok-141",
+      "distance": 24.55469172899632,
+      "similarity": 75.44530827100368
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-131",
+      "characterB": "character.gate7.honor-of-kings.hok-146",
+      "distance": 17.973787774975698,
+      "similarity": 82.0262122250243
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-131",
+      "characterB": "character.gate7.honor-of-kings.hok-150",
+      "distance": 10.178276643727148,
+      "similarity": 89.82172335627286
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-131",
+      "characterB": "character.gate7.honor-of-kings.hok-152",
+      "distance": 42.4885298378896,
+      "similarity": 57.5114701621104
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-131",
+      "characterB": "character.gate7.honor-of-kings.hok-154",
+      "distance": 17.79374748793602,
+      "similarity": 82.20625251206398
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-131",
+      "characterB": "character.gate7.honor-of-kings.hok-169",
+      "distance": 27.168625806027055,
+      "similarity": 72.83137419397295
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-131",
+      "characterB": "character.gate7.honor-of-kings.hok-171",
+      "distance": 32.36717825495326,
+      "similarity": 67.63282174504674
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-131",
+      "characterB": "character.gate7.honor-of-kings.hok-184",
+      "distance": 43.44814853061353,
+      "similarity": 56.55185146938647
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-131",
+      "characterB": "character.gate7.honor-of-kings.hok-190",
+      "distance": 18.49342346374505,
+      "similarity": 81.50657653625495
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-131",
+      "characterB": "character.gate7.honor-of-kings.hok-191",
+      "distance": 40.93360969526831,
+      "similarity": 59.06639030473169
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-131",
+      "characterB": "character.gate7.honor-of-kings.hok-194",
+      "distance": 35.46365944089241,
+      "similarity": 64.5363405591076
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-131",
+      "characterB": "character.gate7.honor-of-kings.hok-196",
+      "distance": 37.33563531573462,
+      "similarity": 62.66436468426538
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-131",
+      "characterB": "character.gate7.honor-of-kings.hok-197",
+      "distance": 38.6549440303123,
+      "similarity": 61.3450559696877
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-131",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 37.25641244747508,
+      "similarity": 62.74358755252492
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-131",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 39.088910870221675,
+      "similarity": 60.911089129778325
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-131",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 11.582357562750744,
+      "similarity": 88.41764243724926
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-133",
+      "characterB": "character.gate7.honor-of-kings.hok-136",
+      "distance": 25.556687878166322,
+      "similarity": 74.44331212183369
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-133",
+      "characterB": "character.gate7.honor-of-kings.hok-141",
+      "distance": 30.805680204889264,
+      "similarity": 69.19431979511074
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-133",
+      "characterB": "character.gate7.honor-of-kings.hok-146",
+      "distance": 26.181221817152192,
+      "similarity": 73.81877818284781
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-133",
+      "characterB": "character.gate7.honor-of-kings.hok-150",
+      "distance": 32.96271027170514,
+      "similarity": 67.03728972829487
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-133",
+      "characterB": "character.gate7.honor-of-kings.hok-152",
+      "distance": 26.457069188916485,
+      "similarity": 73.54293081108352
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-133",
+      "characterB": "character.gate7.honor-of-kings.hok-154",
+      "distance": 29.14652868230088,
+      "similarity": 70.85347131769912
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-133",
+      "characterB": "character.gate7.honor-of-kings.hok-169",
+      "distance": 20.172993442459898,
+      "similarity": 79.8270065575401
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-133",
+      "characterB": "character.gate7.honor-of-kings.hok-171",
+      "distance": 26.502247593681155,
+      "similarity": 73.49775240631885
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-133",
+      "characterB": "character.gate7.honor-of-kings.hok-184",
+      "distance": 34.134947354177704,
+      "similarity": 65.86505264582229
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-133",
+      "characterB": "character.gate7.honor-of-kings.hok-190",
+      "distance": 25.35843716735063,
+      "similarity": 74.64156283264937
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-133",
+      "characterB": "character.gate7.honor-of-kings.hok-191",
+      "distance": 27.439255669165888,
+      "similarity": 72.56074433083411
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-133",
+      "characterB": "character.gate7.honor-of-kings.hok-194",
+      "distance": 25.558263481988856,
+      "similarity": 74.44173651801114
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-133",
+      "characterB": "character.gate7.honor-of-kings.hok-196",
+      "distance": 20.437825177512824,
+      "similarity": 79.56217482248718
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-133",
+      "characterB": "character.gate7.honor-of-kings.hok-197",
+      "distance": 22.47713230174319,
+      "similarity": 77.52286769825682
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-133",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 33.337455002448344,
+      "similarity": 66.66254499755166
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-133",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 12.30103395010398,
+      "similarity": 87.69896604989601
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-133",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 29.674407657081506,
+      "similarity": 70.3255923429185
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-136",
+      "characterB": "character.gate7.honor-of-kings.hok-141",
+      "distance": 23.40108412563472,
+      "similarity": 76.59891587436528
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-136",
+      "characterB": "character.gate7.honor-of-kings.hok-146",
+      "distance": 27.431244127133862,
+      "similarity": 72.56875587286613
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-136",
+      "characterB": "character.gate7.honor-of-kings.hok-150",
+      "distance": 28.784550293003882,
+      "similarity": 71.21544970699611
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-136",
+      "characterB": "character.gate7.honor-of-kings.hok-152",
+      "distance": 27.990530517618243,
+      "similarity": 72.00946948238176
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-136",
+      "characterB": "character.gate7.honor-of-kings.hok-154",
+      "distance": 22.837182679824537,
+      "similarity": 77.16281732017546
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-136",
+      "characterB": "character.gate7.honor-of-kings.hok-169",
+      "distance": 23.66913999112479,
+      "similarity": 76.3308600088752
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-136",
+      "characterB": "character.gate7.honor-of-kings.hok-171",
+      "distance": 22.70359046790239,
+      "similarity": 77.29640953209761
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-136",
+      "characterB": "character.gate7.honor-of-kings.hok-184",
+      "distance": 35.61666716392441,
+      "similarity": 64.3833328360756
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-136",
+      "characterB": "character.gate7.honor-of-kings.hok-190",
+      "distance": 21.216050654377863,
+      "similarity": 78.78394934562213
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-136",
+      "characterB": "character.gate7.honor-of-kings.hok-191",
+      "distance": 28.535213145546063,
+      "similarity": 71.46478685445393
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-136",
+      "characterB": "character.gate7.honor-of-kings.hok-194",
+      "distance": 25.141879284566844,
+      "similarity": 74.85812071543316
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-136",
+      "characterB": "character.gate7.honor-of-kings.hok-196",
+      "distance": 35.70700117464229,
+      "similarity": 64.2929988253577
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-136",
+      "characterB": "character.gate7.honor-of-kings.hok-197",
+      "distance": 22.56229259139828,
+      "similarity": 77.43770740860172
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-136",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 33.50878879002487,
+      "similarity": 66.49121120997512
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-136",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 32.254493469798724,
+      "similarity": 67.74550653020128
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-136",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 28.56964879403954,
+      "similarity": 71.43035120596046
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-141",
+      "characterB": "character.gate7.honor-of-kings.hok-146",
+      "distance": 16.0729252525636,
+      "similarity": 83.9270747474364
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-141",
+      "characterB": "character.gate7.honor-of-kings.hok-150",
+      "distance": 26.73684836331097,
+      "similarity": 73.26315163668903
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-141",
+      "characterB": "character.gate7.honor-of-kings.hok-152",
+      "distance": 29.86715553690662,
+      "similarity": 70.13284446309338
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-141",
+      "characterB": "character.gate7.honor-of-kings.hok-154",
+      "distance": 22.560135893731314,
+      "similarity": 77.43986410626869
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-141",
+      "characterB": "character.gate7.honor-of-kings.hok-169",
+      "distance": 25.690203914745556,
+      "similarity": 74.30979608525445
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-141",
+      "characterB": "character.gate7.honor-of-kings.hok-171",
+      "distance": 20.262290163862616,
+      "similarity": 79.73770983613738
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-141",
+      "characterB": "character.gate7.honor-of-kings.hok-184",
+      "distance": 26.647021566945558,
+      "similarity": 73.35297843305445
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-141",
+      "characterB": "character.gate7.honor-of-kings.hok-190",
+      "distance": 27.02782558225315,
+      "similarity": 72.97217441774686
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-141",
+      "characterB": "character.gate7.honor-of-kings.hok-191",
+      "distance": 27.50100669298338,
+      "similarity": 72.49899330701662
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-141",
+      "characterB": "character.gate7.honor-of-kings.hok-194",
+      "distance": 22.407303459411345,
+      "similarity": 77.59269654058866
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-141",
+      "characterB": "character.gate7.honor-of-kings.hok-196",
+      "distance": 36.61540549363187,
+      "similarity": 63.38459450636813
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-141",
+      "characterB": "character.gate7.honor-of-kings.hok-197",
+      "distance": 26.261015585794002,
+      "similarity": 73.738984414206
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-141",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 21.77816775130605,
+      "similarity": 78.22183224869394
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-141",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 32.66594187206702,
+      "similarity": 67.33405812793298
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-141",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 25.12178391049564,
+      "similarity": 74.87821608950436
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-146",
+      "characterB": "character.gate7.honor-of-kings.hok-150",
+      "distance": 20.33387427307005,
+      "similarity": 79.66612572692995
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-146",
+      "characterB": "character.gate7.honor-of-kings.hok-152",
+      "distance": 31.6264374159367,
+      "similarity": 68.37356258406331
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-146",
+      "characterB": "character.gate7.honor-of-kings.hok-154",
+      "distance": 17.567415688134993,
+      "similarity": 82.43258431186501
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-146",
+      "characterB": "character.gate7.honor-of-kings.hok-169",
+      "distance": 22.766468336940463,
+      "similarity": 77.23353166305954
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-146",
+      "characterB": "character.gate7.honor-of-kings.hok-171",
+      "distance": 20.679724531806734,
+      "similarity": 79.32027546819327
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-146",
+      "characterB": "character.gate7.honor-of-kings.hok-184",
+      "distance": 34.13278453138231,
+      "similarity": 65.86721546861769
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-146",
+      "characterB": "character.gate7.honor-of-kings.hok-190",
+      "distance": 20.79727976533431,
+      "similarity": 79.20272023466569
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-146",
+      "characterB": "character.gate7.honor-of-kings.hok-191",
+      "distance": 30.904811640751596,
+      "similarity": 69.0951883592484
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-146",
+      "characterB": "character.gate7.honor-of-kings.hok-194",
+      "distance": 23.685934432335273,
+      "similarity": 76.31406556766473
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-146",
+      "characterB": "character.gate7.honor-of-kings.hok-196",
+      "distance": 30.683051745703686,
+      "similarity": 69.3169482542963
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-146",
+      "characterB": "character.gate7.honor-of-kings.hok-197",
+      "distance": 27.324178638250654,
+      "similarity": 72.67582136174934
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-146",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 29.236538231898027,
+      "similarity": 70.76346176810198
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-146",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 28.425813016298825,
+      "similarity": 71.57418698370117
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-146",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 14.954741565871787,
+      "similarity": 85.04525843412821
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-150",
+      "characterB": "character.gate7.honor-of-kings.hok-152",
+      "distance": 43.056463630942616,
+      "similarity": 56.943536369057384
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-150",
+      "characterB": "character.gate7.honor-of-kings.hok-154",
+      "distance": 20.284387489863384,
+      "similarity": 79.71561251013662
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-150",
+      "characterB": "character.gate7.honor-of-kings.hok-169",
+      "distance": 23.861175677195508,
+      "similarity": 76.1388243228045
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-150",
+      "characterB": "character.gate7.honor-of-kings.hok-171",
+      "distance": 32.83684499554951,
+      "similarity": 67.16315500445049
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-150",
+      "characterB": "character.gate7.honor-of-kings.hok-184",
+      "distance": 46.58192609721258,
+      "similarity": 53.41807390278742
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-150",
+      "characterB": "character.gate7.honor-of-kings.hok-190",
+      "distance": 15.12631379839506,
+      "similarity": 84.87368620160494
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-150",
+      "characterB": "character.gate7.honor-of-kings.hok-191",
+      "distance": 42.1993113592465,
+      "similarity": 57.8006886407535
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-150",
+      "characterB": "character.gate7.honor-of-kings.hok-194",
+      "distance": 36.87717687807249,
+      "similarity": 63.12282312192751
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-150",
+      "characterB": "character.gate7.honor-of-kings.hok-196",
+      "distance": 38.402102501166084,
+      "similarity": 61.597897498833916
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-150",
+      "characterB": "character.gate7.honor-of-kings.hok-197",
+      "distance": 38.24133011362262,
+      "similarity": 61.75866988637738
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-150",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 40.37317535927294,
+      "similarity": 59.62682464072706
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-150",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 39.10307322411462,
+      "similarity": 60.89692677588538
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-150",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 13.468207655425587,
+      "similarity": 86.53179234457441
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-152",
+      "characterB": "character.gate7.honor-of-kings.hok-154",
+      "distance": 33.06643708876066,
+      "similarity": 66.93356291123933
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-152",
+      "characterB": "character.gate7.honor-of-kings.hok-169",
+      "distance": 35.784684212118925,
+      "similarity": 64.21531578788108
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-152",
+      "characterB": "character.gate7.honor-of-kings.hok-171",
+      "distance": 22.214406716629007,
+      "similarity": 77.78559328337099
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-152",
+      "characterB": "character.gate7.honor-of-kings.hok-184",
+      "distance": 22.687030265812208,
+      "similarity": 77.31296973418779
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-152",
+      "characterB": "character.gate7.honor-of-kings.hok-190",
+      "distance": 33.769948119195476,
+      "similarity": 66.23005188080452
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-152",
+      "characterB": "character.gate7.honor-of-kings.hok-191",
+      "distance": 15.611151581202302,
+      "similarity": 84.38884841879769
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-152",
+      "characterB": "character.gate7.honor-of-kings.hok-194",
+      "distance": 16.505846025579366,
+      "similarity": 83.49415397442064
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-152",
+      "characterB": "character.gate7.honor-of-kings.hok-196",
+      "distance": 23.102412785466093,
+      "similarity": 76.8975872145339
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-152",
+      "characterB": "character.gate7.honor-of-kings.hok-197",
+      "distance": 11.722318528254226,
+      "similarity": 88.27768147174578
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-152",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 25.334672636209305,
+      "similarity": 74.6653273637907
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-152",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 22.761898577351527,
+      "similarity": 77.23810142264847
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-152",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 37.265463436010975,
+      "similarity": 62.734536563989025
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-154",
+      "characterB": "character.gate7.honor-of-kings.hok-169",
+      "distance": 28.389193520155377,
+      "similarity": 71.61080647984463
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-154",
+      "characterB": "character.gate7.honor-of-kings.hok-171",
+      "distance": 23.8083088536292,
+      "similarity": 76.1916911463708
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-154",
+      "characterB": "character.gate7.honor-of-kings.hok-184",
+      "distance": 37.60341445299203,
+      "similarity": 62.39658554700797
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-154",
+      "characterB": "character.gate7.honor-of-kings.hok-190",
+      "distance": 16.655007107322604,
+      "similarity": 83.3449928926774
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-154",
+      "characterB": "character.gate7.honor-of-kings.hok-191",
+      "distance": 31.889016854916584,
+      "similarity": 68.11098314508342
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-154",
+      "characterB": "character.gate7.honor-of-kings.hok-194",
+      "distance": 23.435474744712703,
+      "similarity": 76.5645252552873
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-154",
+      "characterB": "character.gate7.honor-of-kings.hok-196",
+      "distance": 32.50694298579734,
+      "similarity": 67.49305701420266
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-154",
+      "characterB": "character.gate7.honor-of-kings.hok-197",
+      "distance": 29.68644867442599,
+      "similarity": 70.31355132557401
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-154",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 34.02466535249088,
+      "similarity": 65.97533464750913
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-154",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 34.75576336736573,
+      "similarity": 65.24423663263427
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-154",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 14.138457240956752,
+      "similarity": 85.86154275904325
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-169",
+      "characterB": "character.gate7.honor-of-kings.hok-171",
+      "distance": 28.36453736385932,
+      "similarity": 71.63546263614069
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-169",
+      "characterB": "character.gate7.honor-of-kings.hok-184",
+      "distance": 40.23809173961456,
+      "similarity": 59.76190826038544
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-169",
+      "characterB": "character.gate7.honor-of-kings.hok-190",
+      "distance": 24.486539241527076,
+      "similarity": 75.51346075847292
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-169",
+      "characterB": "character.gate7.honor-of-kings.hok-191",
+      "distance": 37.679993089100094,
+      "similarity": 62.320006910899906
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-169",
+      "characterB": "character.gate7.honor-of-kings.hok-194",
+      "distance": 32.47973038536558,
+      "similarity": 67.52026961463443
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-169",
+      "characterB": "character.gate7.honor-of-kings.hok-196",
+      "distance": 31.853007612464655,
+      "similarity": 68.14699238753535
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-169",
+      "characterB": "character.gate7.honor-of-kings.hok-197",
+      "distance": 31.65941869248879,
+      "similarity": 68.34058130751121
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-169",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 37.098273264326345,
+      "similarity": 62.901726735673655
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-169",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 25.711290706587597,
+      "similarity": 74.28870929341241
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-169",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 27.34879112207569,
+      "similarity": 72.65120887792432
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-171",
+      "characterB": "character.gate7.honor-of-kings.hok-184",
+      "distance": 25.35426840148413,
+      "similarity": 74.64573159851587
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-171",
+      "characterB": "character.gate7.honor-of-kings.hok-190",
+      "distance": 28.31041973853111,
+      "similarity": 71.68958026146889
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-171",
+      "characterB": "character.gate7.honor-of-kings.hok-191",
+      "distance": 20.87209369713574,
+      "similarity": 79.12790630286426
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-171",
+      "characterB": "character.gate7.honor-of-kings.hok-194",
+      "distance": 15.46212085090702,
+      "similarity": 84.53787914909299
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-171",
+      "characterB": "character.gate7.honor-of-kings.hok-196",
+      "distance": 31.539577778450884,
+      "similarity": 68.46042222154912
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-171",
+      "characterB": "character.gate7.honor-of-kings.hok-197",
+      "distance": 17.96659839029416,
+      "similarity": 82.03340160970583
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-171",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 23.04365568034061,
+      "similarity": 76.9563443196594
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-171",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 28.27228585825714,
+      "similarity": 71.72771414174287
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-171",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 28.826721384365097,
+      "similarity": 71.1732786156349
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-184",
+      "characterB": "character.gate7.honor-of-kings.hok-190",
+      "distance": 41.88843443717269,
+      "similarity": 58.11156556282731
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-184",
+      "characterB": "character.gate7.honor-of-kings.hok-191",
+      "distance": 16.438006378246577,
+      "similarity": 83.56199362175343
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-184",
+      "characterB": "character.gate7.honor-of-kings.hok-194",
+      "distance": 21.1887490722865,
+      "similarity": 78.8112509277135
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-184",
+      "characterB": "character.gate7.honor-of-kings.hok-196",
+      "distance": 33.760109099985925,
+      "similarity": 66.23989090001407
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-184",
+      "characterB": "character.gate7.honor-of-kings.hok-197",
+      "distance": 24.77062560004187,
+      "similarity": 75.22937439995813
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-184",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 10.673463298852266,
+      "similarity": 89.32653670114773
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-184",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 31.148809321507795,
+      "similarity": 68.8511906784922
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-184",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 42.24798950778207,
+      "similarity": 57.75201049221793
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-190",
+      "characterB": "character.gate7.honor-of-kings.hok-191",
+      "distance": 33.478481519211925,
+      "similarity": 66.52151848078807
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-190",
+      "characterB": "character.gate7.honor-of-kings.hok-194",
+      "distance": 29.952871258767416,
+      "similarity": 70.04712874123258
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-190",
+      "characterB": "character.gate7.honor-of-kings.hok-196",
+      "distance": 30.34914281818611,
+      "similarity": 69.65085718181389
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-190",
+      "characterB": "character.gate7.honor-of-kings.hok-197",
+      "distance": 28.040299378960714,
+      "similarity": 71.95970062103929
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-190",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 37.070493340527136,
+      "similarity": 62.929506659472864
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-190",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 31.93791166219673,
+      "similarity": 68.06208833780327
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-190",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 12.411701558226001,
+      "similarity": 87.588298441774
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-191",
+      "characterB": "character.gate7.honor-of-kings.hok-194",
+      "distance": 14.081379012700738,
+      "similarity": 85.91862098729926
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-191",
+      "characterB": "character.gate7.honor-of-kings.hok-196",
+      "distance": 28.853134244041804,
+      "similarity": 71.1468657559582
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-191",
+      "characterB": "character.gate7.honor-of-kings.hok-197",
+      "distance": 13.956548101136214,
+      "similarity": 86.0434518988638
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-191",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 17.35447643546164,
+      "similarity": 82.64552356453837
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-191",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 26.069730963000392,
+      "similarity": 73.9302690369996
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-191",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 36.59794251010778,
+      "similarity": 63.40205748989222
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-194",
+      "characterB": "character.gate7.honor-of-kings.hok-196",
+      "distance": 27.075522019297235,
+      "similarity": 72.92447798070276
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-194",
+      "characterB": "character.gate7.honor-of-kings.hok-197",
+      "distance": 16.367322986516957,
+      "similarity": 83.63267701348305
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-194",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 21.804500489824072,
+      "similarity": 78.19549951017592
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-194",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 25.116440242793136,
+      "similarity": 74.88355975720687
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-194",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 30.993775084034716,
+      "similarity": 69.00622491596528
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-196",
+      "characterB": "character.gate7.honor-of-kings.hok-197",
+      "distance": 25.69216316938197,
+      "similarity": 74.30783683061803
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-196",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 33.95699016709304,
+      "similarity": 66.04300983290696
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-196",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 15.852296427124454,
+      "similarity": 84.14770357287554
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-196",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 32.222485791819764,
+      "similarity": 67.77751420818024
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-197",
+      "characterB": "character.gate7.honor-of-kings.hok-505",
+      "distance": 24.768119257295737,
+      "similarity": 75.23188074270426
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-197",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 22.184552337518717,
+      "similarity": 77.81544766248129
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-197",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 32.49305553065333,
+      "similarity": 67.50694446934668
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-505",
+      "characterB": "character.gate7.honor-of-kings.hok-508",
+      "distance": 31.131944792723456,
+      "similarity": 68.86805520727654
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-505",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 37.101393812346075,
+      "similarity": 62.898606187653925
+    },
+    {
+      "characterA": "character.gate7.honor-of-kings.hok-508",
+      "characterB": "character.gate7.honor-of-kings.hok-513",
+      "distance": 34.77366897080714,
+      "similarity": 65.22633102919286
+    }
+  ],
+  "dimensionCoverage": [
+    {
+      "dimensionId": "burstVsSustain",
+      "questionCount": 10,
+      "optionCount": 16,
+      "absoluteSignal": 460
+    },
+    {
+      "dimensionId": "controlVsSingleTarget",
+      "questionCount": 11,
+      "optionCount": 13,
+      "absoluteSignal": 355
+    },
+    {
+      "dimensionId": "decisionWarmth",
+      "questionCount": 11,
+      "optionCount": 14,
+      "absoluteSignal": 370
+    },
+    {
+      "dimensionId": "dominance",
+      "questionCount": 12,
+      "optionCount": 19,
+      "absoluteSignal": 475
+    },
+    {
+      "dimensionId": "engageVsCounterEngage",
+      "questionCount": 14,
+      "optionCount": 24,
+      "absoluteSignal": 655
+    },
+    {
+      "dimensionId": "exploration",
+      "questionCount": 8,
+      "optionCount": 8,
+      "absoluteSignal": 215
+    },
+    {
+      "dimensionId": "principle",
+      "questionCount": 5,
+      "optionCount": 5,
+      "absoluteSignal": 100
+    },
+    {
+      "dimensionId": "protectVsExecute",
+      "questionCount": 14,
+      "optionCount": 17,
+      "absoluteSignal": 545
+    },
+    {
+      "dimensionId": "risk",
+      "questionCount": 15,
+      "optionCount": 27,
+      "absoluteSignal": 685
+    },
+    {
+      "dimensionId": "riskDiveVsStableMacro",
+      "questionCount": 15,
+      "optionCount": 23,
+      "absoluteSignal": 705
+    },
+    {
+      "dimensionId": "roamVsFarm",
+      "questionCount": 11,
+      "optionCount": 16,
+      "absoluteSignal": 450
+    },
+    {
+      "dimensionId": "socialEnergy",
+      "questionCount": 12,
+      "optionCount": 14,
+      "absoluteSignal": 330
+    },
+    {
+      "dimensionId": "stress",
+      "questionCount": 10,
+      "optionCount": 11,
+      "absoluteSignal": 295
+    },
+    {
+      "dimensionId": "structure",
+      "questionCount": 14,
+      "optionCount": 17,
+      "absoluteSignal": 430
+    }
+  ],
+  "questionContribution": [],
+  "diagnostics": [
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.honor-of-kings.hok-118"],
+      "value": 0.0007,
+      "threshold": 0.01
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.honor-of-kings.hok-154"],
+      "value": 0.0056,
+      "threshold": 0.01
+    },
+    {
+      "code": "UNREACHABLE_CHARACTER",
+      "characterIds": ["character.gate7.honor-of-kings.hok-191"],
+      "value": 0,
+      "threshold": 0
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.honor-of-kings.hok-513"],
+      "value": 0.0024,
+      "threshold": 0.01
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.honor-of-kings.hok-184"],
+      "value": 0.0073,
+      "threshold": 0.01
+    },
+    {
+      "code": "LOW_HIT_RATE",
+      "characterIds": ["character.gate7.honor-of-kings.hok-136"],
+      "value": 0.0079,
+      "threshold": 0.01
+    },
+    {
+      "code": "CHARACTER_OVERLAP",
+      "characterIds": [
+        "character.gate7.honor-of-kings.hok-118",
+        "character.gate7.honor-of-kings.hok-191"
+      ],
+      "value": 7.607176054014953,
+      "threshold": 8
+    }
+  ],
+  "deferredDiagnostics": [],
+  "preferenceDistributions": {
+    "unrestricted": {
+      "character.gate7.honor-of-kings.hok-131": 744,
+      "character.gate7.honor-of-kings.hok-150": 2417,
+      "character.gate7.honor-of-kings.hok-107": 139,
+      "character.gate7.honor-of-kings.hok-190": 103,
+      "character.gate7.honor-of-kings.hok-194": 169,
+      "character.gate7.honor-of-kings.hok-171": 132,
+      "character.gate7.honor-of-kings.hok-196": 142,
+      "character.gate7.honor-of-kings.hok-169": 1331,
+      "character.gate7.honor-of-kings.hok-113": 485,
+      "character.gate7.honor-of-kings.hok-118": 7,
+      "character.gate7.honor-of-kings.hok-133": 106,
+      "character.gate7.honor-of-kings.hok-197": 398,
+      "character.gate7.honor-of-kings.hok-154": 56,
+      "character.gate7.honor-of-kings.hok-146": 155,
+      "character.gate7.honor-of-kings.hok-141": 1346,
+      "character.gate7.honor-of-kings.hok-152": 558,
+      "character.gate7.honor-of-kings.hok-191": 0,
+      "character.gate7.honor-of-kings.hok-106": 235,
+      "character.gate7.honor-of-kings.hok-111": 307,
+      "character.gate7.honor-of-kings.hok-508": 340,
+      "character.gate7.honor-of-kings.hok-513": 24,
+      "character.gate7.honor-of-kings.hok-505": 654,
+      "character.gate7.honor-of-kings.hok-184": 73,
+      "character.gate7.honor-of-kings.hok-136": 79
+    },
+    "preferMale": {
+      "character.gate7.honor-of-kings.hok-131": 1141,
+      "character.gate7.honor-of-kings.hok-150": 2850,
+      "character.gate7.honor-of-kings.hok-107": 471,
+      "character.gate7.honor-of-kings.hok-190": 164,
+      "character.gate7.honor-of-kings.hok-194": 312,
+      "character.gate7.honor-of-kings.hok-171": 957,
+      "character.gate7.honor-of-kings.hok-196": 355,
+      "character.gate7.honor-of-kings.hok-169": 1556,
+      "character.gate7.honor-of-kings.hok-113": 1328,
+      "character.gate7.honor-of-kings.hok-118": 50,
+      "character.gate7.honor-of-kings.hok-133": 216,
+      "character.gate7.honor-of-kings.hok-197": 600,
+      "character.gate7.honor-of-kings.hok-154": 0,
+      "character.gate7.honor-of-kings.hok-146": 0,
+      "character.gate7.honor-of-kings.hok-141": 0,
+      "character.gate7.honor-of-kings.hok-152": 0,
+      "character.gate7.honor-of-kings.hok-191": 0,
+      "character.gate7.honor-of-kings.hok-106": 0,
+      "character.gate7.honor-of-kings.hok-111": 0,
+      "character.gate7.honor-of-kings.hok-508": 0,
+      "character.gate7.honor-of-kings.hok-513": 0,
+      "character.gate7.honor-of-kings.hok-505": 0,
+      "character.gate7.honor-of-kings.hok-184": 0,
+      "character.gate7.honor-of-kings.hok-136": 0
+    },
+    "preferFemale": {
+      "character.gate7.honor-of-kings.hok-131": 0,
+      "character.gate7.honor-of-kings.hok-150": 0,
+      "character.gate7.honor-of-kings.hok-107": 0,
+      "character.gate7.honor-of-kings.hok-190": 0,
+      "character.gate7.honor-of-kings.hok-194": 0,
+      "character.gate7.honor-of-kings.hok-171": 0,
+      "character.gate7.honor-of-kings.hok-196": 0,
+      "character.gate7.honor-of-kings.hok-169": 0,
+      "character.gate7.honor-of-kings.hok-113": 0,
+      "character.gate7.honor-of-kings.hok-118": 0,
+      "character.gate7.honor-of-kings.hok-133": 0,
+      "character.gate7.honor-of-kings.hok-197": 0,
+      "character.gate7.honor-of-kings.hok-154": 166,
+      "character.gate7.honor-of-kings.hok-146": 466,
+      "character.gate7.honor-of-kings.hok-141": 1839,
+      "character.gate7.honor-of-kings.hok-152": 1272,
+      "character.gate7.honor-of-kings.hok-191": 8,
+      "character.gate7.honor-of-kings.hok-106": 289,
+      "character.gate7.honor-of-kings.hok-111": 3291,
+      "character.gate7.honor-of-kings.hok-508": 894,
+      "character.gate7.honor-of-kings.hok-513": 412,
+      "character.gate7.honor-of-kings.hok-505": 825,
+      "character.gate7.honor-of-kings.hok-184": 99,
+      "character.gate7.honor-of-kings.hok-136": 439
+    }
+  },
+  "branchVariantVisits": {
+    "question.gate7.honor-of-kings.q01:base": 10000,
+    "question.gate7.honor-of-kings.q02:base": 10000,
+    "question.gate7.honor-of-kings.q03:base": 10000,
+    "question.gate7.honor-of-kings.q04:base": 10000,
+    "question.gate7.honor-of-kings.q05:base": 10000,
+    "question.gate7.honor-of-kings.q06:base": 10000,
+    "question.gate7.honor-of-kings.q07:base": 10000,
+    "question.gate7.honor-of-kings.q08:base": 10000,
+    "question.gate7.honor-of-kings.q09:base": 10000,
+    "question.gate7.honor-of-kings.q10:base": 10000,
+    "question.gate7.honor-of-kings.q11:base": 10000,
+    "question.gate7.honor-of-kings.q12:base": 10000,
+    "question.gate7.honor-of-kings.q13:base": 10000,
+    "question.gate7.honor-of-kings.q14:base": 10000,
+    "question.gate7.honor-of-kings.q15:base": 10000,
+    "question.gate7.honor-of-kings.q16:base": 10000
+  },
+  "unvisitedBranchVariants": [],
+  "goldenAnswers": {
+    "character.gate7.honor-of-kings.hok-150": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o1",
+            "question.gate7.honor-of-kings.q03.o2",
+            "question.gate7.honor-of-kings.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 0,
+            "question.gate7.honor-of-kings.q05.o2": 6,
+            "question.gate7.honor-of-kings.q05.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 0,
+            "question.gate7.honor-of-kings.q07.o2": 3,
+            "question.gate7.honor-of-kings.q07.o3": 7
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o3",
+            "question.gate7.honor-of-kings.q10.o1",
+            "question.gate7.honor-of-kings.q10.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 3,
+            "question.gate7.honor-of-kings.q12.o2": 6,
+            "question.gate7.honor-of-kings.q12.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o2",
+            "question.gate7.honor-of-kings.q15.o1",
+            "question.gate7.honor-of-kings.q15.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o2"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-169": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o1",
+            "question.gate7.honor-of-kings.q03.o3",
+            "question.gate7.honor-of-kings.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 3,
+            "question.gate7.honor-of-kings.q05.o2": 0,
+            "question.gate7.honor-of-kings.q05.o3": 3
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 5,
+            "question.gate7.honor-of-kings.q07.o2": 5,
+            "question.gate7.honor-of-kings.q07.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o3",
+            "question.gate7.honor-of-kings.q10.o1",
+            "question.gate7.honor-of-kings.q10.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 9,
+            "question.gate7.honor-of-kings.q12.o2": 0,
+            "question.gate7.honor-of-kings.q12.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o2",
+            "question.gate7.honor-of-kings.q15.o3",
+            "question.gate7.honor-of-kings.q15.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o4"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-113": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o2",
+            "question.gate7.honor-of-kings.q03.o1",
+            "question.gate7.honor-of-kings.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 0,
+            "question.gate7.honor-of-kings.q05.o2": 3,
+            "question.gate7.honor-of-kings.q05.o3": 3
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 5,
+            "question.gate7.honor-of-kings.q07.o2": 4,
+            "question.gate7.honor-of-kings.q07.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o1",
+            "question.gate7.honor-of-kings.q10.o2",
+            "question.gate7.honor-of-kings.q10.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 3,
+            "question.gate7.honor-of-kings.q12.o2": 5,
+            "question.gate7.honor-of-kings.q12.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o1",
+            "question.gate7.honor-of-kings.q15.o3",
+            "question.gate7.honor-of-kings.q15.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-141": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o1",
+            "question.gate7.honor-of-kings.q03.o2",
+            "question.gate7.honor-of-kings.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 2,
+            "question.gate7.honor-of-kings.q05.o2": 4,
+            "question.gate7.honor-of-kings.q05.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 3,
+            "question.gate7.honor-of-kings.q07.o2": 3,
+            "question.gate7.honor-of-kings.q07.o3": 4
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o2",
+            "question.gate7.honor-of-kings.q10.o3",
+            "question.gate7.honor-of-kings.q10.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 3,
+            "question.gate7.honor-of-kings.q12.o2": 5,
+            "question.gate7.honor-of-kings.q12.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o1",
+            "question.gate7.honor-of-kings.q15.o2",
+            "question.gate7.honor-of-kings.q15.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o4"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-106": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o2",
+            "question.gate7.honor-of-kings.q03.o3",
+            "question.gate7.honor-of-kings.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 4,
+            "question.gate7.honor-of-kings.q05.o2": 0,
+            "question.gate7.honor-of-kings.q05.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 1,
+            "question.gate7.honor-of-kings.q07.o2": 8,
+            "question.gate7.honor-of-kings.q07.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o2",
+            "question.gate7.honor-of-kings.q10.o1",
+            "question.gate7.honor-of-kings.q10.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 4,
+            "question.gate7.honor-of-kings.q12.o2": 0,
+            "question.gate7.honor-of-kings.q12.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o3",
+            "question.gate7.honor-of-kings.q15.o1",
+            "question.gate7.honor-of-kings.q15.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o2"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-197": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o1",
+            "question.gate7.honor-of-kings.q03.o3",
+            "question.gate7.honor-of-kings.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 3,
+            "question.gate7.honor-of-kings.q05.o2": 0,
+            "question.gate7.honor-of-kings.q05.o3": 3
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 8,
+            "question.gate7.honor-of-kings.q07.o2": 1,
+            "question.gate7.honor-of-kings.q07.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o1",
+            "question.gate7.honor-of-kings.q10.o3",
+            "question.gate7.honor-of-kings.q10.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 0,
+            "question.gate7.honor-of-kings.q12.o2": 1,
+            "question.gate7.honor-of-kings.q12.o3": 8
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o1",
+            "question.gate7.honor-of-kings.q15.o3",
+            "question.gate7.honor-of-kings.q15.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-505": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o2",
+            "question.gate7.honor-of-kings.q03.o1",
+            "question.gate7.honor-of-kings.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 1,
+            "question.gate7.honor-of-kings.q05.o2": 3,
+            "question.gate7.honor-of-kings.q05.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 1,
+            "question.gate7.honor-of-kings.q07.o2": 1,
+            "question.gate7.honor-of-kings.q07.o3": 8
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o2",
+            "question.gate7.honor-of-kings.q10.o3",
+            "question.gate7.honor-of-kings.q10.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 6,
+            "question.gate7.honor-of-kings.q12.o2": 3,
+            "question.gate7.honor-of-kings.q12.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o1",
+            "question.gate7.honor-of-kings.q15.o2",
+            "question.gate7.honor-of-kings.q15.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o2"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-152": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o3",
+            "question.gate7.honor-of-kings.q03.o2",
+            "question.gate7.honor-of-kings.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 3,
+            "question.gate7.honor-of-kings.q05.o2": 1,
+            "question.gate7.honor-of-kings.q05.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 7,
+            "question.gate7.honor-of-kings.q07.o2": 0,
+            "question.gate7.honor-of-kings.q07.o3": 3
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o1",
+            "question.gate7.honor-of-kings.q10.o2",
+            "question.gate7.honor-of-kings.q10.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 0,
+            "question.gate7.honor-of-kings.q12.o2": 5,
+            "question.gate7.honor-of-kings.q12.o3": 4
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o3",
+            "question.gate7.honor-of-kings.q15.o1",
+            "question.gate7.honor-of-kings.q15.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-111": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o3",
+            "question.gate7.honor-of-kings.q03.o2",
+            "question.gate7.honor-of-kings.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 2,
+            "question.gate7.honor-of-kings.q05.o2": 3,
+            "question.gate7.honor-of-kings.q05.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 4,
+            "question.gate7.honor-of-kings.q07.o2": 3,
+            "question.gate7.honor-of-kings.q07.o3": 3
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o1",
+            "question.gate7.honor-of-kings.q10.o2",
+            "question.gate7.honor-of-kings.q10.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 1,
+            "question.gate7.honor-of-kings.q12.o2": 3,
+            "question.gate7.honor-of-kings.q12.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o3",
+            "question.gate7.honor-of-kings.q15.o1",
+            "question.gate7.honor-of-kings.q15.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o1"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-131": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o2",
+            "question.gate7.honor-of-kings.q03.o1",
+            "question.gate7.honor-of-kings.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 3,
+            "question.gate7.honor-of-kings.q05.o2": 1,
+            "question.gate7.honor-of-kings.q05.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 1,
+            "question.gate7.honor-of-kings.q07.o2": 2,
+            "question.gate7.honor-of-kings.q07.o3": 7
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o2",
+            "question.gate7.honor-of-kings.q10.o3",
+            "question.gate7.honor-of-kings.q10.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 1,
+            "question.gate7.honor-of-kings.q12.o2": 8,
+            "question.gate7.honor-of-kings.q12.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o1",
+            "question.gate7.honor-of-kings.q15.o2",
+            "question.gate7.honor-of-kings.q15.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o1"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-196": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o3",
+            "question.gate7.honor-of-kings.q03.o1",
+            "question.gate7.honor-of-kings.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 4,
+            "question.gate7.honor-of-kings.q05.o2": 0,
+            "question.gate7.honor-of-kings.q05.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 3,
+            "question.gate7.honor-of-kings.q07.o2": 1,
+            "question.gate7.honor-of-kings.q07.o3": 6
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o3",
+            "question.gate7.honor-of-kings.q10.o2",
+            "question.gate7.honor-of-kings.q10.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 9,
+            "question.gate7.honor-of-kings.q12.o2": 0,
+            "question.gate7.honor-of-kings.q12.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o3",
+            "question.gate7.honor-of-kings.q15.o2",
+            "question.gate7.honor-of-kings.q15.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o2"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-107": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o3",
+            "question.gate7.honor-of-kings.q03.o2",
+            "question.gate7.honor-of-kings.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 0,
+            "question.gate7.honor-of-kings.q05.o2": 4,
+            "question.gate7.honor-of-kings.q05.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 1,
+            "question.gate7.honor-of-kings.q07.o2": 6,
+            "question.gate7.honor-of-kings.q07.o3": 3
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o1",
+            "question.gate7.honor-of-kings.q10.o2",
+            "question.gate7.honor-of-kings.q10.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 3,
+            "question.gate7.honor-of-kings.q12.o2": 2,
+            "question.gate7.honor-of-kings.q12.o3": 4
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o3",
+            "question.gate7.honor-of-kings.q15.o1",
+            "question.gate7.honor-of-kings.q15.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o1"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-184": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o2",
+            "question.gate7.honor-of-kings.q03.o3",
+            "question.gate7.honor-of-kings.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 1,
+            "question.gate7.honor-of-kings.q05.o2": 5,
+            "question.gate7.honor-of-kings.q05.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 7,
+            "question.gate7.honor-of-kings.q07.o2": 1,
+            "question.gate7.honor-of-kings.q07.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o2",
+            "question.gate7.honor-of-kings.q10.o1",
+            "question.gate7.honor-of-kings.q10.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 3,
+            "question.gate7.honor-of-kings.q12.o2": 6,
+            "question.gate7.honor-of-kings.q12.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o1",
+            "question.gate7.honor-of-kings.q15.o3",
+            "question.gate7.honor-of-kings.q15.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o2"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-171": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o1",
+            "question.gate7.honor-of-kings.q03.o2",
+            "question.gate7.honor-of-kings.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 0,
+            "question.gate7.honor-of-kings.q05.o2": 6,
+            "question.gate7.honor-of-kings.q05.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 2,
+            "question.gate7.honor-of-kings.q07.o2": 4,
+            "question.gate7.honor-of-kings.q07.o3": 4
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o2",
+            "question.gate7.honor-of-kings.q10.o3",
+            "question.gate7.honor-of-kings.q10.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 0,
+            "question.gate7.honor-of-kings.q12.o2": 8,
+            "question.gate7.honor-of-kings.q12.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o2",
+            "question.gate7.honor-of-kings.q15.o1",
+            "question.gate7.honor-of-kings.q15.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-133": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o3",
+            "question.gate7.honor-of-kings.q03.o1",
+            "question.gate7.honor-of-kings.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 0,
+            "question.gate7.honor-of-kings.q05.o2": 4,
+            "question.gate7.honor-of-kings.q05.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 0,
+            "question.gate7.honor-of-kings.q07.o2": 0,
+            "question.gate7.honor-of-kings.q07.o3": 10
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o1",
+            "question.gate7.honor-of-kings.q10.o2",
+            "question.gate7.honor-of-kings.q10.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 2,
+            "question.gate7.honor-of-kings.q12.o2": 6,
+            "question.gate7.honor-of-kings.q12.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o3",
+            "question.gate7.honor-of-kings.q15.o2",
+            "question.gate7.honor-of-kings.q15.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o4"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-146": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o2",
+            "question.gate7.honor-of-kings.q03.o3",
+            "question.gate7.honor-of-kings.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 4,
+            "question.gate7.honor-of-kings.q05.o2": 2,
+            "question.gate7.honor-of-kings.q05.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 3,
+            "question.gate7.honor-of-kings.q07.o2": 1,
+            "question.gate7.honor-of-kings.q07.o3": 6
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o2",
+            "question.gate7.honor-of-kings.q10.o1",
+            "question.gate7.honor-of-kings.q10.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 2,
+            "question.gate7.honor-of-kings.q12.o2": 6,
+            "question.gate7.honor-of-kings.q12.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o1",
+            "question.gate7.honor-of-kings.q15.o3",
+            "question.gate7.honor-of-kings.q15.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o1"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-194": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o3",
+            "question.gate7.honor-of-kings.q03.o2",
+            "question.gate7.honor-of-kings.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 1,
+            "question.gate7.honor-of-kings.q05.o2": 5,
+            "question.gate7.honor-of-kings.q05.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 10,
+            "question.gate7.honor-of-kings.q07.o2": 0,
+            "question.gate7.honor-of-kings.q07.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o1",
+            "question.gate7.honor-of-kings.q10.o2",
+            "question.gate7.honor-of-kings.q10.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 2,
+            "question.gate7.honor-of-kings.q12.o2": 3,
+            "question.gate7.honor-of-kings.q12.o3": 4
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o1",
+            "question.gate7.honor-of-kings.q15.o3",
+            "question.gate7.honor-of-kings.q15.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o2"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-190": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o1",
+            "question.gate7.honor-of-kings.q03.o3",
+            "question.gate7.honor-of-kings.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 0,
+            "question.gate7.honor-of-kings.q05.o2": 6,
+            "question.gate7.honor-of-kings.q05.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 6,
+            "question.gate7.honor-of-kings.q07.o2": 3,
+            "question.gate7.honor-of-kings.q07.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o1",
+            "question.gate7.honor-of-kings.q10.o3",
+            "question.gate7.honor-of-kings.q10.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 0,
+            "question.gate7.honor-of-kings.q12.o2": 9,
+            "question.gate7.honor-of-kings.q12.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o3",
+            "question.gate7.honor-of-kings.q15.o2",
+            "question.gate7.honor-of-kings.q15.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o4"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-508": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o1",
+            "question.gate7.honor-of-kings.q03.o3",
+            "question.gate7.honor-of-kings.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 1,
+            "question.gate7.honor-of-kings.q05.o2": 3,
+            "question.gate7.honor-of-kings.q05.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 7,
+            "question.gate7.honor-of-kings.q07.o2": 0,
+            "question.gate7.honor-of-kings.q07.o3": 3
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o1",
+            "question.gate7.honor-of-kings.q10.o3",
+            "question.gate7.honor-of-kings.q10.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 3,
+            "question.gate7.honor-of-kings.q12.o2": 5,
+            "question.gate7.honor-of-kings.q12.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o3",
+            "question.gate7.honor-of-kings.q15.o2",
+            "question.gate7.honor-of-kings.q15.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o3"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-136": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o1",
+            "question.gate7.honor-of-kings.q03.o2",
+            "question.gate7.honor-of-kings.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 3,
+            "question.gate7.honor-of-kings.q05.o2": 3,
+            "question.gate7.honor-of-kings.q05.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 2,
+            "question.gate7.honor-of-kings.q07.o2": 8,
+            "question.gate7.honor-of-kings.q07.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o3",
+            "question.gate7.honor-of-kings.q10.o1",
+            "question.gate7.honor-of-kings.q10.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 0,
+            "question.gate7.honor-of-kings.q12.o2": 6,
+            "question.gate7.honor-of-kings.q12.o3": 3
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o2",
+            "question.gate7.honor-of-kings.q15.o1",
+            "question.gate7.honor-of-kings.q15.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o2"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-154": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o3",
+            "question.gate7.honor-of-kings.q03.o2",
+            "question.gate7.honor-of-kings.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 4,
+            "question.gate7.honor-of-kings.q05.o2": 0,
+            "question.gate7.honor-of-kings.q05.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 1,
+            "question.gate7.honor-of-kings.q07.o2": 0,
+            "question.gate7.honor-of-kings.q07.o3": 9
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o1",
+            "question.gate7.honor-of-kings.q10.o2",
+            "question.gate7.honor-of-kings.q10.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 3,
+            "question.gate7.honor-of-kings.q12.o2": 0,
+            "question.gate7.honor-of-kings.q12.o3": 6
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o1",
+            "question.gate7.honor-of-kings.q15.o3",
+            "question.gate7.honor-of-kings.q15.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o1"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-513": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o1",
+            "question.gate7.honor-of-kings.q03.o2",
+            "question.gate7.honor-of-kings.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 1,
+            "question.gate7.honor-of-kings.q05.o2": 5,
+            "question.gate7.honor-of-kings.q05.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 0,
+            "question.gate7.honor-of-kings.q07.o2": 8,
+            "question.gate7.honor-of-kings.q07.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o3",
+            "question.gate7.honor-of-kings.q10.o2",
+            "question.gate7.honor-of-kings.q10.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 0,
+            "question.gate7.honor-of-kings.q12.o2": 4,
+            "question.gate7.honor-of-kings.q12.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o2",
+            "question.gate7.honor-of-kings.q15.o1",
+            "question.gate7.honor-of-kings.q15.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o4"
+        }
+      }
+    ],
+    "character.gate7.honor-of-kings.hok-118": [
+      {
+        "questionId": "question.gate7.honor-of-kings.q01",
+        "optionId": "question.gate7.honor-of-kings.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q02",
+        "optionId": "question.gate7.honor-of-kings.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q03",
+        "optionId": "question.gate7.honor-of-kings.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q03.o1",
+            "question.gate7.honor-of-kings.q03.o2",
+            "question.gate7.honor-of-kings.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q04",
+        "optionId": "question.gate7.honor-of-kings.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q05",
+        "optionId": "question.gate7.honor-of-kings.q05:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q05.o1": 0,
+            "question.gate7.honor-of-kings.q05.o2": 5,
+            "question.gate7.honor-of-kings.q05.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q06",
+        "optionId": "question.gate7.honor-of-kings.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q07",
+        "optionId": "question.gate7.honor-of-kings.q07:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q07.o1": 8,
+            "question.gate7.honor-of-kings.q07.o2": 1,
+            "question.gate7.honor-of-kings.q07.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q08",
+        "optionId": "question.gate7.honor-of-kings.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q09",
+        "optionId": "question.gate7.honor-of-kings.q09.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q09.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q10",
+        "optionId": "question.gate7.honor-of-kings.q10:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q10.o3",
+            "question.gate7.honor-of-kings.q10.o1",
+            "question.gate7.honor-of-kings.q10.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q11",
+        "optionId": "question.gate7.honor-of-kings.q11.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q11.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q12",
+        "optionId": "question.gate7.honor-of-kings.q12:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.honor-of-kings.q12.o1": 3,
+            "question.gate7.honor-of-kings.q12.o2": 1,
+            "question.gate7.honor-of-kings.q12.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q13",
+        "optionId": "question.gate7.honor-of-kings.q13.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q14",
+        "optionId": "question.gate7.honor-of-kings.q14.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.honor-of-kings.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q15",
+        "optionId": "question.gate7.honor-of-kings.q15:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.honor-of-kings.q15.o2",
+            "question.gate7.honor-of-kings.q15.o1",
+            "question.gate7.honor-of-kings.q15.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.honor-of-kings.q16",
+        "optionId": "question.gate7.honor-of-kings.q16.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.honor-of-kings.q16.o3"
+        }
+      }
+    ]
+  },
+  "samplingPolicy": "seeded typed responses; structured_profiles uses independent latent dimension preferences; zero hits means unobserved, not a mathematical impossibility",
+  "rawRankingPreserved": true
+}

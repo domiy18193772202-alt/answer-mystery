@@ -1,0 +1,713 @@
+- RootWebArea "答案秘境｜回响门庭"
+- none
+- none
+- none
+- complementary
+- none
+- banner
+- main
+- generic
+- generic
+- strong
+- none
+- StaticText "正式 Client 组件 / 合成回答 / 无用户记录"
+- button "查看示例回答"
+- button "答案秘境"
+- none
+- StaticText "RESULT / 01"
+- region "01 Identity / 身份"
+- none
+- region "27岁，原快递骑手，跨楼联络员"
+- region "为什么你像韩渡"
+- region "你和韩渡哪里不同"
+- region "本次倾向与人物参照"
+- region "与你相近的另外几位"
+- generic
+- none
+- generic
+- paragraph
+- generic
+- alert
+- StaticText "DRAFT · 只读预览"
+- InlineTextBox "正式 Client 组件 / 合成回答 / 无用户记录"
+- StaticText "查看示例回答"
+- StaticText "答案秘境"
+- InlineTextBox "RESULT / 01"
+- none
+- StaticText "01 / IDENTITY"
+- generic
+- paragraph
+- heading "27岁，原快递骑手，跨楼联络员"
+- paragraph
+- DescriptionList
+- heading "留下这些事迹的人"
+- list
+- none
+- generic
+- generic
+- generic
+- paragraph
+- heading "为什么你像韩渡"
+- none
+- article
+- article
+- article
+- paragraph
+- heading "你和韩渡哪里不同"
+- article
+- article
+- heading "本次倾向与人物参照"
+- paragraph
+- none
+- none
+- strong
+- none
+- meter "社交动能本次倾向": 48.97297286987305
+- none
+- StaticText "你 "
+- StaticText "49.0"
+- StaticText " · 人物 "
+- StaticText "73.0"
+- none
+- strong
+- none
+- meter "探索倾向本次倾向": 37.822113037109375
+- none
+- StaticText "你 "
+- StaticText "37.8"
+- StaticText " · 人物 "
+- StaticText "82.0"
+- none
+- strong
+- none
+- meter "决策温度本次倾向": 25.111661911010742
+- none
+- StaticText "你 "
+- StaticText "25.1"
+- StaticText " · 人物 "
+- StaticText "49.0"
+- none
+- strong
+- none
+- meter "行动秩序本次倾向": 49.73684310913086
+- none
+- StaticText "你 "
+- StaticText "49.7"
+- StaticText " · 人物 "
+- StaticText "38.0"
+- none
+- strong
+- none
+- meter "风险姿态本次倾向": 39.8184814453125
+- none
+- StaticText "你 "
+- StaticText "39.8"
+- StaticText " · 人物 "
+- StaticText "78.0"
+- none
+- strong
+- none
+- meter "主导倾向本次倾向": 48.23284912109375
+- none
+- StaticText "你 "
+- StaticText "48.2"
+- StaticText " · 人物 "
+- StaticText "55.0"
+- none
+- strong
+- none
+- meter "原则弹性本次倾向": 27.98259925842285
+- none
+- StaticText "你 "
+- StaticText "28.0"
+- StaticText " · 人物 "
+- StaticText "50.0"
+- none
+- strong
+- none
+- meter "压力节奏本次倾向": 21.95945930480957
+- none
+- StaticText "你 "
+- StaticText "22.0"
+- StaticText " · 人物 "
+- StaticText "59.0"
+- none
+- strong
+- none
+- meter "控制与互信本次倾向": 36.32802963256836
+- none
+- StaticText "你 "
+- StaticText "36.3"
+- StaticText " · 人物 "
+- StaticText "66.0"
+- none
+- strong
+- none
+- meter "探索与重建本次倾向": 61.45293045043945
+- none
+- StaticText "你 "
+- StaticText "61.5"
+- StaticText " · 人物 "
+- StaticText "48.0"
+- none
+- strong
+- none
+- meter "弹性与秩序本次倾向": 53.684783935546875
+- none
+- StaticText "你 "
+- StaticText "53.7"
+- StaticText " · 人物 "
+- StaticText "38.0"
+- group
+- heading "与你相近的另外几位"
+- paragraph
+- none
+- article
+- article
+- article
+- group
+- paragraph
+- link "查看阶段画像"
+- link "去另一个世界，看看不同的你"
+- group
+- none
+- none
+- StaticText "03"
+- none
+- paragraph
+- heading "机动、熟路、直率、求变"
+- list "身份关键词"
+- StaticText "本页为 Studio 合成回答的只读预览；没有创建用户测试、Guest Claim、阶段画像、分享或付费记录。"
+- generic
+- InlineTextBox "DRAFT · 只读预览"
+- InlineTextBox "查看示例回答"
+- InlineTextBox "答案秘境"
+- InlineTextBox "01 / IDENTITY"
+- image "韩渡的独立人物画面"
+- generic
+- StaticText "人物档案 · "
+- StaticText "答案秘境原创履历"
+- StaticText "27岁，原快递骑手，跨楼联络员"
+- StaticText "韩渡认识回灯城多数后巷，比起会议更相信亲自走一遍。他最初急于证明路线可用，曾带人走进刚封闭的地下通道。此后他开始在每条消息后写上核实时间和可撤回的条件。速度仍是他的长处，但不再以别人承担风险换取自己先到。"
+- none
+- term "所属"
+- definition
+- none
+- term "身份类型"
+- definition
+- none
+- term "人物称号"
+- definition
+- StaticText "留下这些事迹的人"
+- listitem
+- listitem
+- heading "优势"
+- list
+- heading "盲点"
+- list
+- heading "珍视之物"
+- list
+- StaticText "从你的实际回答出发"
+- StaticText "为什么你像"
+- StaticText "韩渡"
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "48.2"
+- none
+- StaticText "人物 "
+- StaticText "55.0"
+- none
+- StaticText "差值 "
+- StaticText "6.8"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "49.7"
+- none
+- StaticText "人物 "
+- StaticText "38.0"
+- none
+- StaticText "差值 "
+- StaticText "11.7"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "61.5"
+- none
+- StaticText "人物 "
+- StaticText "48.0"
+- none
+- StaticText "差值 "
+- StaticText "13.5"
+- group
+- StaticText "相似，仍保留距离"
+- StaticText "你和"
+- StaticText "韩渡"
+- StaticText "哪里不同"
+- heading "探索倾向"
+- paragraph
+- StaticText "本次 "
+- StaticText "37.8"
+- StaticText " / 人物 "
+- StaticText "82.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "44.2"
+- heading "风险姿态"
+- paragraph
+- StaticText "本次 "
+- StaticText "39.8"
+- StaticText " / 人物 "
+- StaticText "78.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "38.2"
+- StaticText "本次倾向与人物参照"
+- StaticText "数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。"
+- StaticText "社交动能"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "49.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "73.0"
+- StaticText "探索倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "37.8"
+- InlineTextBox " · 人物 "
+- InlineTextBox "82.0"
+- StaticText "决策温度"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "25.1"
+- InlineTextBox " · 人物 "
+- InlineTextBox "49.0"
+- StaticText "行动秩序"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "49.7"
+- InlineTextBox " · 人物 "
+- InlineTextBox "38.0"
+- StaticText "风险姿态"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "39.8"
+- InlineTextBox " · 人物 "
+- InlineTextBox "78.0"
+- StaticText "主导倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "48.2"
+- InlineTextBox " · 人物 "
+- InlineTextBox "55.0"
+- StaticText "原则弹性"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "28.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "50.0"
+- StaticText "压力节奏"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "22.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "59.0"
+- StaticText "控制与互信"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "36.3"
+- InlineTextBox " · 人物 "
+- InlineTextBox "66.0"
+- StaticText "探索与重建"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "61.5"
+- InlineTextBox " · 人物 "
+- InlineTextBox "48.0"
+- StaticText "弹性与秩序"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "53.7"
+- InlineTextBox " · 人物 "
+- InlineTextBox "38.0"
+- none
+- DisclosureTriangle "人物偏好与原始排序"
+- none
+- StaticText "与你相近的另外几位"
+- StaticText "取自本次原始排名，不是预先固定的推荐名单。"
+- image "罗晴"
+- heading "罗晴"
+- paragraph
+- generic
+- image "何砚"
+- heading "何砚"
+- paragraph
+- generic
+- image "宋遥"
+- heading "宋遥"
+- paragraph
+- generic
+- none
+- DisclosureTriangle "人物来源与解读边界"
+- none
+- StaticText "保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。"
+- StaticText "查看阶段画像"
+- StaticText "去另一个世界，看看不同的你"
+- none
+- DisclosureTriangle "深入解读与报告预留"
+- none
+- InlineTextBox "03"
+- StaticText "TRAITS / 身份关键词"
+- StaticText "机动、熟路、直率、求变"
+- listitem
+- listitem
+- listitem
+- listitem
+- InlineTextBox "本页为 Studio 合成回答的只读预览；没有创建用户"
+- InlineTextBox "测试、Guest Claim、阶段画像、分享或付费记录。"
+- none
+- paragraph
+- heading "韩渡"
+- paragraph
+- none
+- strong
+- none
+- StaticText "%"
+- LineBreak "
+"
+- StaticText "契合度"
+- InlineTextBox "人物档案 · "
+- InlineTextBox "答案秘境原创履历"
+- InlineTextBox "27岁，原快递骑手，跨楼联"
+- InlineTextBox "络员"
+- InlineTextBox "韩渡认识回灯城多数后巷，比起会议更相信亲"
+- InlineTextBox "自走一遍。他最初急于证明路线可用，曾带人"
+- InlineTextBox "走进刚封闭的地下通道。此后他开始在每条消"
+- InlineTextBox "息后写上核实时间和可撤回的条件。速度仍是"
+- InlineTextBox "他的长处，但不再以别人承担风险换取自己先"
+- InlineTextBox "到。"
+- StaticText "所属"
+- StaticText "跨楼联络网"
+- StaticText "身份类型"
+- StaticText "人类／文学人物"
+- StaticText "人物称号"
+- StaticText "把断开的地方重新走通"
+- InlineTextBox "留下这些事迹的人"
+- none
+- StaticText "01"
+- none
+- heading "找到旧步道"
+- paragraph
+- StaticText "答案秘境原创设定《回灯城·人物档案》v1"
+- none
+- StaticText "02"
+- none
+- heading "给消息加时间"
+- paragraph
+- StaticText "答案秘境原创设定《回灯城·人物档案》v1"
+- StaticText "优势"
+- listitem
+- listitem
+- StaticText "盲点"
+- listitem
+- listitem
+- StaticText "珍视之物"
+- listitem
+- listitem
+- InlineTextBox "从你的实际回答出发"
+- InlineTextBox "为什么你像"
+- InlineTextBox "韩渡"
+- heading "兼顾协同与主导"
+- none
+- StaticText "主导倾向"
+- StaticText "在「天亮后，你准备怎样组织第一次取水？」中，你选择「请自愿者两两结伴，统一约定返程时间。」。这题的信号位于配合与支持（0.0）。综合本次回答，你的主导倾向为 48.2，接近韩渡在「兼顾协同与主导」上的参照值 55.0，差值 6.8。"
+- InlineTextBox "本次 "
+- InlineTextBox "48.2"
+- InlineTextBox "人物 "
+- InlineTextBox "55.0"
+- InlineTextBox "差值 "
+- InlineTextBox "6.8"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "更重视灵活"
+- none
+- StaticText "行动秩序"
+- StaticText "在「取水前的三项准备，哪一项先完成？」中，你选择「建立一旦失联就能执行的求援约定。 → 清点容器并教会轮换搬运。 → 核实路线与回程时间。」。这题的信号位于临场应变（0.0）。综合本次回答，你的行动秩序为 49.7，接近韩渡在「更重视灵活」上的参照值 38.0，差值 11.7。"
+- InlineTextBox "本次 "
+- InlineTextBox "49.7"
+- InlineTextBox "人物 "
+- InlineTextBox "38.0"
+- InlineTextBox "差值 "
+- InlineTextBox "11.7"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "兼顾向外探索与原地重建"
+- none
+- StaticText "探索与重建"
+- StaticText "在「备用电池只能同时照亮楼道或维持广播，你先接哪条线？」中，你选择「先保楼道照明，减少眼前的跌落与误会。」。这题的信号位于原地重建（100.0）。综合本次回答，你的探索与重建为 61.5，接近韩渡在「兼顾向外探索与原地重建」上的参照值 48.0，差值 13.5。"
+- InlineTextBox "本次 "
+- InlineTextBox "61.5"
+- InlineTextBox "人物 "
+- InlineTextBox "48.0"
+- InlineTextBox "差值 "
+- InlineTextBox "13.5"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- InlineTextBox "相似，仍保留距离"
+- InlineTextBox "你和"
+- InlineTextBox "韩渡"
+- InlineTextBox "哪里不同"
+- StaticText "探索倾向"
+- StaticText "在「走到水站，过滤泵比约定时间晚了一个钟头。」中，你选择「加入维修需要的搬运工作，让等待变成可做的事。」。这题的信号位于信任已验证的办法（0.0）。综合本次回答，你在探索倾向上比韩渡更倾向于信任已验证的办法：你的 37.8 与人物的 82.0 相差 44.2。差异对应人物档案中的「更重视探索」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "37.8"
+- InlineTextBox " / 人物 "
+- InlineTextBox "82.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "44.2"
+- StaticText "风险姿态"
+- StaticText "在「下午的取水队回来得比约定晚，楼里出现了议论。」中，你选择「按楼层组织临时配给，留下下一次复查时间。」。这题的信号位于保留安全余量（0.0）。综合本次回答，你在风险姿态上比韩渡更倾向于保留安全余量：你的 39.8 与人物的 78.0 相差 38.2。差异对应人物档案中的「更重视冒险」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "39.8"
+- InlineTextBox " / 人物 "
+- InlineTextBox "78.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "38.2"
+- InlineTextBox "本次倾向与人物参照"
+- InlineTextBox "数值来自本次 Engine；人物向量是内容作者的解释"
+- InlineTextBox "性设定，并非真实人物的心理测量。"
+- InlineTextBox "社交动能"
+- generic
+- InlineTextBox "探索倾向"
+- generic
+- InlineTextBox "决策温度"
+- generic
+- InlineTextBox "行动秩序"
+- generic
+- InlineTextBox "风险姿态"
+- generic
+- InlineTextBox "主导倾向"
+- generic
+- InlineTextBox "原则弹性"
+- generic
+- InlineTextBox "压力节奏"
+- generic
+- InlineTextBox "控制与互信"
+- generic
+- InlineTextBox "探索与重建"
+- generic
+- InlineTextBox "弹性与秩序"
+- generic
+- none
+- none
+- StaticText "人物偏好与原始排序"
+- InlineTextBox "与你相近的另外几位"
+- InlineTextBox "取自本次原始排名，不是预先固定的推荐名单。"
+- StaticText "罗晴"
+- StaticText "19岁，休学学生，纸质地图记录员"
+- StaticText "相似度 "
+- StaticText "73.2"
+- StaticText "%"
+- StaticText "何砚"
+- StaticText "45岁，原社区治安工作人员，夜间轮值协调人"
+- StaticText "相似度 "
+- StaticText "71.4"
+- StaticText "%"
+- StaticText "宋遥"
+- StaticText "22岁，园艺专业学生，屋顶种植试验发起者"
+- StaticText "相似度 "
+- StaticText "71.3"
+- StaticText "%"
+- none
+- none
+- StaticText "人物来源与解读边界"
+- InlineTextBox "保存后，本次全局八维可加入阶段画像；世界独有的"
+- InlineTextBox "局部维度不会混入跨世界平均。"
+- InlineTextBox "查看阶段画像"
+- InlineTextBox "去另一个世界，看看不同的你"
+- none
+- none
+- StaticText "深入解读与报告预留"
+- InlineTextBox "TRAITS / 身份关键词"
+- InlineTextBox "机动、熟路、直率、求"
+- InlineTextBox "变"
+- StaticText "机动"
+- generic
+- StaticText "熟路"
+- generic
+- StaticText "直率"
+- generic
+- StaticText "求变"
+- StaticText "你在末日秘境最接近"
+- StaticText "韩渡"
+- StaticText "把断开的地方重新走通"
+- StaticText "73.4"
+- InlineTextBox "%"
+- InlineTextBox "
+"
+- InlineTextBox "契合度"
+- InlineTextBox "所属"
+- InlineTextBox "跨楼联络网"
+- InlineTextBox "身份类型"
+- InlineTextBox "人类／文学人物"
+- InlineTextBox "人物称号"
+- InlineTextBox "把断开的地方重新走通"
+- InlineTextBox "01"
+- StaticText "找到旧步道"
+- StaticText "沿送件经验找到绕开主路积水的步行路线，连接两处安置点。"
+- InlineTextBox "答案秘境原创设定《回灯城·人物档案》v1"
+- InlineTextBox "02"
+- StaticText "给消息加时间"
+- StaticText "在一次路线失效后，建立带时间标记的路况传递办法。"
+- InlineTextBox "答案秘境原创设定《回灯城·人物档案》v1"
+- InlineTextBox "优势"
+- ListMarker "• "
+- StaticText "能迅速把信息带到真正需要的人面前"
+- ListMarker "• "
+- StaticText "对现场变化反应敏捷"
+- InlineTextBox "盲点"
+- ListMarker "• "
+- StaticText "容易高估自己熟悉路况的程度"
+- ListMarker "• "
+- StaticText "行动过快时忘记确认同行者体力"
+- InlineTextBox "珍视之物"
+- ListMarker "• "
+- StaticText "消息要能帮助实际行动"
+- ListMarker "• "
+- StaticText "快也需要说清楚已知与未知"
+- StaticText "兼顾协同与主导"
+- InlineTextBox "主导倾向"
+- InlineTextBox "在「天亮后，你准备怎样组织第一次取水？」"
+- InlineTextBox "中，你选择「请自愿者两两结伴，统一约定返"
+- InlineTextBox "程时间。」。这题的信号位于配合与支持"
+- InlineTextBox "（0.0）。综合本次回答，你的主导倾向为 "
+- InlineTextBox "48.2，接近韩渡在「兼顾协同与主导」上的参"
+- InlineTextBox "照值 55.0，差值 6.8。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "更重视灵活"
+- InlineTextBox "行动秩序"
+- InlineTextBox "在「取水前的三项准备，哪一项先完成？」"
+- InlineTextBox "中，你选择「建立一旦失联就能执行的求援约"
+- InlineTextBox "定。 → 清点容器并教会轮换搬运。 → 核实路"
+- InlineTextBox "线与回程时间。」。这题的信号位于临场应变"
+- InlineTextBox "（0.0）。综合本次回答，你的行动秩序为 "
+- InlineTextBox "49.7，接近韩渡在「更重视灵活」上的参照值 "
+- InlineTextBox "38.0，差值 11.7。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "兼顾向外探索与原地重建"
+- InlineTextBox "探索与重建"
+- InlineTextBox "在「备用电池只能同时照亮楼道或维持广播，"
+- InlineTextBox "你先接哪条线？」中，你选择「先保楼道照"
+- InlineTextBox "明，减少眼前的跌落与误会。」。这题的信号位"
+- InlineTextBox "于原地重建（100.0）。综合本次回答，你的探"
+- InlineTextBox "索与重建为 61.5，接近韩渡在「兼顾向外探索"
+- InlineTextBox "与原地重建」上的参照值 48.0，差值 13.5。"
+- none
+- none
+- StaticText "查看回答依据"
+- InlineTextBox "探索倾向"
+- InlineTextBox "在「走到水站，过滤泵比约定时间晚了一个钟头。」"
+- InlineTextBox "中，你选择「加入维修需要的搬运工作，让等待变"
+- InlineTextBox "成可做的事。」。这题的信号位于信任已验证的办法"
+- InlineTextBox "（0.0）。综合本次回答，你在探索倾向上比韩渡更"
+- InlineTextBox "倾向于信任已验证的办法：你的 37.8 与人物的 82.0 "
+- InlineTextBox "相差 44.2。差异对应人物档案中的「更重视探索」，"
+- InlineTextBox "不表示能力高低。"
+- InlineTextBox "风险姿态"
+- InlineTextBox "在「下午的取水队回来得比约定晚，楼里出现了议"
+- InlineTextBox "论。」中，你选择「按楼层组织临时配给，留下下一"
+- InlineTextBox "次复查时间。」。这题的信号位于保留安全余量"
+- InlineTextBox "（0.0）。综合本次回答，你在风险姿态上比韩渡更"
+- InlineTextBox "倾向于保留安全余量：你的 39.8 与人物的 78.0 相差 "
+- InlineTextBox "38.2。差异对应人物档案中的「更重视冒险」，不表"
+- InlineTextBox "示能力高低。"
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- InlineTextBox "人物偏好与原始排序"
+- InlineTextBox "罗晴"
+- InlineTextBox "19岁，休学学生，纸质地图记录员"
+- InlineTextBox "相似度 "
+- InlineTextBox "73.2"
+- InlineTextBox "%"
+- InlineTextBox "何砚"
+- InlineTextBox "45岁，原社区治安工作人员，夜间轮值"
+- InlineTextBox "协调人"
+- InlineTextBox "相似度 "
+- InlineTextBox "71.4"
+- InlineTextBox "%"
+- InlineTextBox "宋遥"
+- InlineTextBox "22岁，园艺专业学生，屋顶种植试验发"
+- InlineTextBox "起者"
+- InlineTextBox "相似度 "
+- InlineTextBox "71.3"
+- InlineTextBox "%"
+- InlineTextBox "人物来源与解读边界"
+- InlineTextBox "深入解读与报告预留"
+- InlineTextBox "机动"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "熟路"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "直率"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "求变"
+- InlineTextBox "你在末日秘境最接近"
+- InlineTextBox "韩渡"
+- InlineTextBox "把断开的地方重新走通"
+- InlineTextBox "73.4"
+- InlineTextBox "找到旧步道"
+- InlineTextBox "沿送件经验找到绕开主路积水的步行路线，"
+- InlineTextBox "连接两处安置点。"
+- InlineTextBox "给消息加时间"
+- InlineTextBox "在一次路线失效后，建立带时间标记的路况"
+- InlineTextBox "传递办法。"
+- none
+- InlineTextBox "能迅速把信息带到真正需要的人面前"
+- none
+- InlineTextBox "对现场变化反应敏捷"
+- none
+- InlineTextBox "容易高估自己熟悉路况的程度"
+- none
+- InlineTextBox "行动过快时忘记确认同行者体力"
+- none
+- InlineTextBox "消息要能帮助实际行动"
+- none
+- InlineTextBox "快也需要说清楚已知与未知"
+- InlineTextBox "兼顾协同与主导"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "更重视灵活"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "兼顾向外探索与原地重建"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "·"
+- InlineTextBox "·"
+- InlineTextBox "·"

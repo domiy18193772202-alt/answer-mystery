@@ -1,4 +1,6 @@
 import type { AnswerMysteryGlobalDimensionId } from '../three-kingdoms/contracts';
+import type { WorldExperienceSpec, QuestionPresentationConfig } from '../world-experience';
+import type { CharacterProfile, AssetSourceMetadata } from '../character-profile';
 
 export const STUDIO_ROLES = ['owner', 'admin', 'editor', 'analyst', 'finance', 'support'] as const;
 
@@ -17,9 +19,17 @@ export const QUESTION_TYPES = [
   'slider',
   'image-choice',
   'ranking',
+  'allocation',
   'multi-select',
 ] as const;
-export const SUPPORTED_QUESTION_TYPES = ['single-choice'] as const;
+export const SUPPORTED_QUESTION_TYPES = [
+  'single-choice',
+  'binary',
+  'image-choice',
+  'slider',
+  'ranking',
+  'allocation',
+] as const;
 
 export type StudioRole = (typeof STUDIO_ROLES)[number];
 export type StudioPermission = (typeof STUDIO_PERMISSIONS)[number];
@@ -55,6 +65,7 @@ export interface StudioAdminSession {
 }
 
 export interface AssetMetadata {
+  readonly sourceMetadata?: AssetSourceMetadata | null;
   readonly id: string;
   readonly stableKey: string;
   readonly kind: 'image' | 'video' | 'audio' | 'document';
@@ -85,6 +96,7 @@ export interface WorldDraft {
 }
 
 export interface TestDraft {
+  readonly experience?: WorldExperienceSpec | null;
   readonly id: string;
   readonly worldId: string;
   readonly slug: string;
@@ -104,6 +116,7 @@ export interface TestDraft {
 }
 
 export interface QuestionDraft {
+  readonly presentation?: QuestionPresentationConfig | null;
   readonly id: string;
   readonly testId: string;
   readonly stableKey: string;
@@ -172,6 +185,7 @@ export interface TestDimensionWeightDraft {
 }
 
 export interface CharacterDraft {
+  readonly profile?: CharacterProfile | null;
   readonly id: string;
   readonly worldId: string;
   readonly stableKey: string;
@@ -286,6 +300,7 @@ export interface PublishedTestSnapshot {
     | 'coverAsset'
     | 'heroAsset'
     | 'locale'
+    | 'experience'
   >;
   readonly questions: readonly (Pick<
     QuestionDraft,
@@ -298,6 +313,7 @@ export interface PublishedTestSnapshot {
     | 'helperText'
     | 'required'
     | 'questionWeight'
+    | 'presentation'
   > & {
     readonly options: readonly Pick<
       OptionDraft,
@@ -327,6 +343,7 @@ export interface PublishedModelSnapshot {
     | 'freeExplanation'
     | 'portraitAsset'
     | 'shareAsset'
+    | 'profile'
   > & {
     readonly sortOrder: number;
     readonly globalVector: Readonly<Record<AnswerMysteryGlobalDimensionId, number>>;
@@ -476,6 +493,7 @@ export interface StudioAuthoringSnapshot {
 }
 
 export interface TestAuthoringGraph {
+  readonly assets?: readonly AssetMetadata[];
   readonly world: WorldDraft;
   readonly test: TestDraft;
   readonly questions: readonly (QuestionDraft & { readonly options: readonly OptionDraft[] })[];

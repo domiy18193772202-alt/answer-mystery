@@ -1,0 +1,1 @@
+Read-only git show export from d3a8b660c7e989b79c301930af4303af4d1448a6. Test-only pre-migration database adapter. No checkout, reset, stash or temporary commit.

@@ -1,0 +1,121 @@
+{
+  "key": "11-greek-myth-athena-mobile-result",
+  "file": "screenshots/formal-matrix/11-greek-myth-athena-mobile-result.jpg",
+  "world": "希腊神话秘境",
+  "name": "雅典娜",
+  "characterId": "character.gate7.greek-myth.athena",
+  "viewport": "375x812",
+  "screen": "result",
+  "capture": "local Edge/Chrome CDP · Studio read-only Engine preview · formal Client components",
+  "outerViewport": {
+    "width": 375,
+    "height": 812
+  },
+  "frameMetrics": {
+    "clientWidth": 375,
+    "clientHeight": 812,
+    "scrollWidth": 375,
+    "scrollHeight": 6502,
+    "overflowX": false,
+    "reduced": "false",
+    "roleImages": [
+      {
+        "label": "雅典娜的独立人物画面",
+        "background": "url(\"http://localhost:3100/assets/gate-7/athena.webp\")"
+      }
+    ],
+    "images": [
+      {
+        "src": "http://localhost:3100/assets/gate-7/hera.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/persephone.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/artemis.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      }
+    ]
+  },
+  "assertions": {
+    "exactScreenshotViewport": true,
+    "name": true,
+    "profile": true,
+    "deeds": true,
+    "why": true,
+    "difference": true,
+    "topMatches": true,
+    "revealOpening": true,
+    "honorNameNotGeneric": true,
+    "noHorizontalOverflow": true,
+    "revealFitsViewport": true,
+    "allImagesLoaded": false,
+    "backgroundPresent": true,
+    "referencedAssetsPresent": true
+  },
+  "capturedAt": "2026-08-29T04:54:50.951Z",
+  "sha256": "b65c7d2049ae9c29dc3db9a94fcb47ef98fd3c089e5c5ff206a8af75c34d2d0d",
+  "bytes": 75301,
+  "acceptance": {
+    "version": "CHATGPT_F3_SCREEN_AWARE_ASSET_SOURCE_V1",
+    "requiredAssertions": [
+      "exactScreenshotViewport",
+      "name",
+      "honorNameNotGeneric",
+      "noHorizontalOverflow",
+      "backgroundPresent",
+      "referencedAssetsPresent",
+      "profile",
+      "deeds",
+      "why",
+      "difference",
+      "topMatches"
+    ],
+    "failedAssertions": [],
+    "pass": true,
+    "evaluatedAt": "2026-08-29T05:41:51.629Z",
+    "assetAudit": {
+      "checked": [
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/hera.webp",
+          "resolved": "assets/gate-7/hera.webp",
+          "exists": true,
+          "bytes": 164006
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/persephone.webp",
+          "resolved": "assets/gate-7/persephone.webp",
+          "exists": true,
+          "bytes": 205946
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/artemis.webp",
+          "resolved": "assets/gate-7/artemis.webp",
+          "exists": true,
+          "bytes": 177964
+        },
+        {
+          "kind": "background",
+          "raw": "url(\"http://localhost:3100/assets/gate-7/athena.webp\")",
+          "resolved": "assets/gate-7/athena.webp",
+          "exists": true,
+          "bytes": 266618
+        }
+      ],
+      "missing": [],
+      "pass": true
+    },
+    "lazyImageNote": "Offscreen Next/Image thumbnails may remain unloaded at top-of-page capture; acceptance verifies their source files exist and are non-empty instead of requiring every lazy image to be fetched."
+  }
+}

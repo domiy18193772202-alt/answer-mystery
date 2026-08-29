@@ -1,0 +1,224 @@
+- alert
+- link "跳到主要内容":
+  - /url: "#studio-main"
+- complementary:
+  - link "答案秘境 Studio 总览":
+    - /url: /
+    - generic: 答案秘境
+    - strong: STUDIO
+  - navigation "Studio 主导航":
+    - generic: 工作台
+    - link "总览":
+      - /url: /
+      - generic: 总览
+    - generic: 内容
+    - link "内容组合":
+      - /url: /portfolio
+      - generic: 内容组合
+    - link "Content Pack":
+      - /url: /content-packs
+      - generic: Content Pack
+    - link "世界":
+      - /url: /worlds
+      - generic: 世界
+    - link "测试":
+      - /url: /tests
+      - generic: 测试
+    - link "题库":
+      - /url: /questions
+      - generic: 题库
+    - link "角色":
+      - /url: /characters
+      - generic: 角色
+    - link "素材":
+      - /url: /assets
+      - generic: 素材
+    - link "世界人物预览":
+      - /url: /experience-preview
+      - generic: 世界人物预览
+    - generic: 人格引擎
+    - link "维度":
+      - /url: /dimensions
+      - generic: 维度
+    - link "角色模型":
+      - /url: /matrix
+      - generic: 角色模型
+    - link "模型模拟器":
+      - /url: /simulator
+      - generic: 模型模拟器
+    - link "发布验证":
+      - /url: /validation
+      - generic: 发布验证
+    - generic: 商业
+    - link "商品与权益":
+      - /url: /commerce
+      - generic: 商品与权益
+    - link "增长与奖励":
+      - /url: /growth
+      - generic: 增长与奖励
+    - link "内容展示配置":
+      - /url: /commercial
+      - generic: 内容展示配置
+    - generic: 数据
+    - link "转化与回访":
+      - /url: /analytics
+      - generic: 转化与回访
+    - link "画像聚合":
+      - /url: /profiles
+      - generic: 画像聚合
+    - link "内容统计":
+      - /url: /data
+      - generic: 内容统计
+    - generic: 系统
+    - link "发布记录":
+      - /url: /publications
+      - generic: 发布记录
+    - link "审计日志":
+      - /url: /audit
+      - generic: 审计日志
+  - generic: LOCAL POSTGRESQL
+  - strong: Gate 7 World / Character
+  - button "收窄导航"
+- banner:
+  - generic: 当前工作空间
+  - strong: 国内版 V1 · Relational Authoring
+  - generic: 已保存，数据库修订号已更新。
+  - strong: Studio 开发管理员 / owner
+- main:
+  - paragraph: CONTENT / TEST / R3
+  - heading "回灯城三日：你怎样重建生活？" [level=1]
+  - generic: 20 道题 · 16 个角色 · Draft 与 Published 分层保存
+  - generic: published
+  - link "发布验证":
+    - /url: /validation
+  - generic: SAVED
+  - strong: 已保存，数据库修订号已更新。
+  - generic: Draft R3
+  - complementary:
+    - text: STRUCTURE TREE
+    - heading "测试结构" [level=2]
+    - generic: 20 Q
+    - button "00 Cover / Intro" [active]:
+      - generic: "00"
+      - strong: Cover / Intro
+    - button "01 停水第二天，门外的人借走了你最后两桶清水。 3":
+      - generic: "01"
+      - strong: 停水第二天，门外的人借走了你最后两桶清水。
+      - generic: "3"
+    - button "02 备用电池只能同时照亮楼道或维持广播，你先接哪条线？ 2":
+      - generic: "02"
+      - strong: 备用电池只能同时照亮楼道或维持广播，你先接哪条线？
+      - generic: "2"
+    - button "03 天亮后，你准备怎样组织第一次取水？ 3":
+      - generic: "03"
+      - strong: 天亮后，你准备怎样组织第一次取水？
+      - generic: "3"
+    - button "04 取水前的三项准备，哪一项先完成？ 3":
+      - generic: "04"
+      - strong: 取水前的三项准备，哪一项先完成？
+      - generic: "3"
+    - button "05 走到水站，过滤泵比约定时间晚了一个钟头。 4":
+      - generic: "05"
+      - strong: 走到水站，过滤泵比约定时间晚了一个钟头。
+      - generic: "4"
+    - button "06 带回十份备用电量，你为明天怎样预留？ 3":
+      - generic: "06"
+      - strong: 带回十份备用电量，你为明天怎样预留？
+      - generic: "3"
+    - button "07 有人把公共储水藏进自己房间，你先敲门还是先公开账目？ 2":
+      - generic: "07"
+      - strong: 有人把公共储水藏进自己房间，你先敲门还是先公开账目？
+      - generic: "2"
+    - button "08 下午的取水队回来得比约定晚，楼里出现了议论。 4":
+      - generic: "08"
+      - strong: 下午的取水队回来得比约定晚，楼里出现了议论。
+      - generic: "4"
+    - button "09 暴雨将至，地下库房里有电缆，也有人不愿离开的旧物。 4":
+      - generic: "09"
+      - strong: 暴雨将至，地下库房里有电缆，也有人不愿离开的旧物。
+      - generic: "4"
+    - button "10 你找到了能修复水泵的零件，却要用备用电池交换。 3":
+      - generic: "10"
+      - strong: 你找到了能修复水泵的零件，却要用备用电池交换。
+      - generic: "3"
+    - button "11 第二夜，值守的人说自己撑不住了。 4":
+      - generic: "11"
+      - strong: 第二夜，值守的人说自己撑不住了。
+      - generic: "4"
+    - button "12 一项规则要多稳定，才能让你在混乱里安心？ 2":
+      - generic: "12"
+      - strong: 一项规则要多稳定，才能让你在混乱里安心？
+      - generic: "2"
+    - button "13 凌晨，楼道里响起一声求助。 4":
+      - generic: "13"
+      - strong: 凌晨，楼道里响起一声求助。
+      - generic: "4"
+    - button "14 邻楼提出合并储备，你愿先合并账目还是先合并仓库？ 2":
+      - generic: "14"
+      - strong: 邻楼提出合并储备，你愿先合并账目还是先合并仓库？
+      - generic: "2"
+    - button "15 第三日的重建会，你希望先讨论哪一件？ 3":
+      - generic: "15"
+      - strong: 第三日的重建会，你希望先讨论哪一件？
+      - generic: "3"
+    - button "16 修好的水泵第一次稳定运转，谁来保管钥匙？ 4":
+      - generic: "16"
+      - strong: 修好的水泵第一次稳定运转，谁来保管钥匙？
+      - generic: "4"
+    - button "17 十二份重建工时，要怎样分到下一周？ 3":
+      - generic: "17"
+      - strong: 十二份重建工时，要怎样分到下一周？
+      - generic: "3"
+    - button "18 外部车队邀请你离开，名额只够一部分人。 4":
+      - generic: "18"
+      - strong: 外部车队邀请你离开，名额只够一部分人。
+      - generic: "4"
+    - button "19 有人说你这几天变得太严厉了。 4":
+      - generic: "19"
+      - strong: 有人说你这几天变得太严厉了。
+      - generic: "4"
+    - button "20 回灯城的第一份记录，最后一行你写什么？ 4":
+      - generic: "20"
+      - strong: 回灯城的第一份记录，最后一行你写什么？
+      - generic: "4"
+    - button "添加题目"
+    - button "R Result":
+      - generic: R
+      - strong: Result
+    - button "¥ Paywall":
+      - generic: ¥
+      - strong: Paywall
+    - button "S Share":
+      - generic: S
+      - strong: Share
+  - text: DRAFT PREVIEW / AUTHORIZED
+  - heading "Preview Canvas" [level=2]
+  - button "375 × 812"
+  - button "1440 × 900"
+  - generic: 答案秘境 · 末日秘境
+  - generic: 20 次选择 · 约 10 分钟
+  - heading "回灯城三日：你怎样重建生活？" [level=2]
+  - paragraph: 当旧系统停摆，生存并不只有逃离或对抗。你需要分配真实有限的资源、解释公共决定并学会交接；前面的选择会改变后续叙事与资源状态。所有事件为原创虚构，不是现实应急、医疗或危险行动指南。
+  - button "进入秘境"
+  - complementary:
+    - text: PROPERTY INSPECTOR
+    - heading "测试信息" [level=2]
+    - generic: TEST METADATA
+    - generic: R3
+    - generic: 测试名称
+    - textbox "测试名称": 回灯城三日：你怎样重建生活？
+    - generic: 副标题
+    - textbox "副标题": 二十个连续事件，水、电、互信与秩序会记住你的决定。
+    - generic: 介绍
+    - textbox "介绍": 当旧系统停摆，生存并不只有逃离或对抗。你需要分配真实有限的资源、解释公共决定并学会交接；前面的选择会改变后续叙事与资源状态。所有事件为原创虚构，不是现实应急、医疗或危险行动指南。
+    - term: Slug
+    - definition: afterlight-rebuild
+    - term: 算法
+    - definition: answer-mystery-weighted-rms-v1
+    - button "保存测试信息"
+    - heading "World Experience Editor" [level=3]
+    - paragraph: 世界命题、三幕、实际题量与题型、局部维度、显式性别偏好和六阶段 Reveal 均进入不可变发布快照。
+    - generic: 版本化世界规格
+    - textbox "版本化世界规格": "{ \"acts\": [ { \"id\": \"day-one\", \"title\": \"第一日·储水\", \"endQuestion\": 6, \"introduction\": \"停水与断电之间，先建立能兑现的小约定。\", \"startQuestion\": 1 }, { \"id\": \"day-two\", \"title\": \"第二日·互信\", \"endQuestion\": 14, \"introduction\": \"短缺、疲惫与违规让合作面对真实成本。\", \"startQuestion\": 7 }, { \"id\": \"day-three\", \"title\": \"第三日·重建\", \"endQuestion\": 20, \"introduction\": \"把个人承担逐渐变成能够交接的共同生活。\", \"startQuestion\": 15 } ], \"reveal\": { \"id\": \"reveal.gate7.afterlight.v1\", \"motif\": \"signal\", \"accent\": \"#E8B76B\", \"phases\": [ \"微光接通\", \"资源点亮\", \"路径重放\", \"互信可见\", \"同行者回应\", \"打开你的重建档案\" ], \"opening\": \"电台接通信号，三日记录正在归档。\", \"version\": 1, \"secondary\": \"#7AB7A8\", \"background\": \"#161D1C\", \"durationMs\": 4200 }, \"thesis\": \"当旧系统停摆，生存并不只有逃离或对抗。你需要分配真实有限的资源、解释公共决定并学会交接；前面的选择会改变后续叙事与资源状态。所有事件为原创虚构，不是现实应急、医疗或危险行动指南。\", \"worldId\": \"world.afterlight\", \"questionCount\": 20, \"schemaVersion\": 1, \"contentVersion\": \"gate7.afterlight.v1\", \"localDimensions\": [ \"controlVsTrust\", \"flexibilityVsOrder\", \"escapeVsRebuild\" ], \"questionTypeMix\": { \"binary\": 3, \"slider\": 1, \"ranking\": 2, \"allocation\": 2, \"single-choice\": 12 }, \"scenarioGrammar\": [ \"前序选择改变后续事件文本\", \"水电资源不能凭空恢复\", \"信任与规则相互影响\", \"责任移交与可持续轮值\" ], \"predecessorTestId\": \"test.afterlight.main\", \"shareCardLanguage\": \"回灯城三日记录：我付出了什么，又把什么留给后来者。\", \"initialBranchState\": { \"order\": 2, \"power\": 3, \"trust\": 2, \"water\": 6 }, \"genderPreferenceMode\": \"enabled\", \"minPreferredGenderCandidates\": 6 }"
+    - generic: 数组顺序有含义；三幕须连续覆盖题序，题型数量须等于实际题量。
+    - button "验证并保存世界规格"

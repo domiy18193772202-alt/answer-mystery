@@ -1,0 +1,121 @@
+{
+  "key": "08-honor-of-kings-da-qiao-desktop-result",
+  "file": "screenshots/formal-matrix/08-honor-of-kings-da-qiao-desktop-result.jpg",
+  "world": "王者荣耀秘境",
+  "name": "大乔",
+  "characterId": "character.gate7.honor-of-kings.hok-191",
+  "viewport": "1440x900",
+  "screen": "result",
+  "capture": "local Edge/Chrome CDP · Studio read-only Engine preview · formal Client components",
+  "outerViewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "frameMetrics": {
+    "clientWidth": 1440,
+    "clientHeight": 900,
+    "scrollWidth": 1440,
+    "scrollHeight": 5935,
+    "overflowX": false,
+    "reduced": "false",
+    "roleImages": [
+      {
+        "label": "大乔的独立人物画面",
+        "background": "url(\"http://localhost:3100/assets/gate-7/hok-191.webp\")"
+      }
+    ],
+    "images": [
+      {
+        "src": "http://localhost:3100/assets/gate-7/hok-118.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/hok-194.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/hok-197.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      }
+    ]
+  },
+  "assertions": {
+    "exactScreenshotViewport": true,
+    "name": true,
+    "profile": true,
+    "deeds": true,
+    "why": true,
+    "difference": true,
+    "topMatches": true,
+    "revealOpening": true,
+    "honorNameNotGeneric": true,
+    "noHorizontalOverflow": true,
+    "revealFitsViewport": true,
+    "allImagesLoaded": false,
+    "backgroundPresent": true,
+    "referencedAssetsPresent": true
+  },
+  "capturedAt": "2026-08-29T04:54:18.684Z",
+  "sha256": "2ab23fb65a5d96d56c2aee6f133fcdf3e608ff5ce1d678927655daa97ca15cc7",
+  "bytes": 130635,
+  "acceptance": {
+    "version": "CHATGPT_F3_SCREEN_AWARE_ASSET_SOURCE_V1",
+    "requiredAssertions": [
+      "exactScreenshotViewport",
+      "name",
+      "honorNameNotGeneric",
+      "noHorizontalOverflow",
+      "backgroundPresent",
+      "referencedAssetsPresent",
+      "profile",
+      "deeds",
+      "why",
+      "difference",
+      "topMatches"
+    ],
+    "failedAssertions": [],
+    "pass": true,
+    "evaluatedAt": "2026-08-29T05:41:51.595Z",
+    "assetAudit": {
+      "checked": [
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/hok-118.webp",
+          "resolved": "assets/gate-7/hok-118.webp",
+          "exists": true,
+          "bytes": 131166
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/hok-194.webp",
+          "resolved": "assets/gate-7/hok-194.webp",
+          "exists": true,
+          "bytes": 81154
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/hok-197.webp",
+          "resolved": "assets/gate-7/hok-197.webp",
+          "exists": true,
+          "bytes": 135538
+        },
+        {
+          "kind": "background",
+          "raw": "url(\"http://localhost:3100/assets/gate-7/hok-191.webp\")",
+          "resolved": "assets/gate-7/hok-191.webp",
+          "exists": true,
+          "bytes": 131484
+        }
+      ],
+      "missing": [],
+      "pass": true
+    },
+    "lazyImageNote": "Offscreen Next/Image thumbnails may remain unloaded at top-of-page capture; acceptance verifies their source files exist and are non-empty instead of requiring every lazy image to be fetched."
+  }
+}

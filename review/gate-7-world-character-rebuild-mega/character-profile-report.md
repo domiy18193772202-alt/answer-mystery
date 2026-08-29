@@ -1,0 +1,152 @@
+# 完整人物档案与真实解释
+
+> 内部检查点，非最终验收。浏览器 URL policy 阻塞剩余实测；没有生成最终 Review ZIP，也未标记 READY。
+
+所有 136 人均具备姓名、身份、来源视角、简介、代表事迹或原创履历、traits、strengths、blindSpots、values、全局/局部向量、traitDimensions、独立 visualDirection、素材引用及 vectorVersion。人物简介不是一张姓名表。下面逐人列出身份与事迹数，完整正文在 content packs 与 Studio 中。
+
+人格向量是编辑解释，不是人物或用户的临床测量。正史/小说/神话/游戏原作/原创履历均标记来源视角；具体史实、翻译名称和语气仍需人工编辑总审。
+
+| 世界         | 人物       | 身份                                                   | 来源视角           | 代表事迹数 | 视觉状态             |
+| ------------ | ---------- | ------------------------------------------------------ | ------------------ | ---------: | -------------------- |
+| 三国秘境     | 诸葛亮     | 蜀汉丞相；承担战略、治理与军需的组织者                 | historical         |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 曹操       | 东汉末年的政治与军事组织者                             | historical         |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 刘备       | 蜀汉建立者；以关系与承诺聚拢力量                       | historical         |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 关羽       | 刘备麾下将领；后世忠义叙事的重要人物                   | historical         |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 张飞       | 刘备麾下将领；以勇烈与决断见长                         | historical         |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 赵云       | 蜀汉将领；勇于行动也重视克制                           | historical         |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 孙权       | 东吴君主；经营江东的长期统合者                         | historical         |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 周瑜       | 东吴将领；赤壁战役的重要统帅                           | historical         |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 陆逊       | 东吴将领与丞相；擅长审势与组织                         | historical         |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 司马懿     | 曹魏重臣与将领；司马氏权力兴起的关键人物               | historical         |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 荀彧       | 曹操重要谋臣；重视政治秩序与人才                       | historical         |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 郭嘉       | 曹操谋士；长于分析对手与局势                           | historical         |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 庞统       | 刘备谋士；提出多种进取方案                             | historical         |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 鲁肃       | 东吴战略家；孙刘联盟的重要推动者                       | historical         |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 姜维       | 蜀汉将领；后期北伐的主要组织者                         | historical         |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 邓艾       | 曹魏将领；重视地形与屯田的实践者                       | historical         |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 黄忠       | 蜀汉将领；以战场功绩获得重要任用                       | historical         |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 吕布       | 东汉末年将领；以武勇闻名而政治归属多变                 | historical         |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 蔡文姬     | 蔡琰，字文姬；汉末文士与音乐家                         | historical         |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 甄氏       | 魏文帝甄夫人；史传中的家庭与宫廷人物                   | historical         |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 貂蝉       | 《三国演义》中的文学人物；连环计的重要执行者           | romance-literature |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 孙夫人     | 孙权之妹、刘备之妻；本档案采用正史与明确标注的文学称名 | mixed-with-notes   |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 黄月英     | 诸葛亮之妻的后世通称；以才学见长的文化形象             | mixed-with-notes   |          2 | ART_READY_FOR_REVIEW |
+| 三国秘境     | 辛宪英     | 曹魏至西晋时期的女性；以识见与劝诫见于史传             | historical         |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 精卫       | 《山海经》中的衔木石填海之鸟                           | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 刑天       | 《山海经》中的无首神话存在                             | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 夸父       | 逐日神话中的巨人                                       | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 应龙       | 《山海经》中有翼的龙形神祇                             | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 西王母     | 从《山海经》到后世仙境叙事不断变化的神祇               | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 共工       | 古代神话中的水与抗争相关存在                           | mixed-with-notes   |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 祝融       | 古籍中的南方与火相关神祇                               | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 烛龙       | 《山海经》中的人面蛇身神祇                             | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 九尾狐     | 《山海经》与后世文化中的狐形异兽                       | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 白泽       | 后世神怪知识传统中的瑞兽                               | mixed-with-notes   |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 毕方       | 《山海经》中的独足鸟                                   | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 饕餮       | 古代器物与寓言中的贪食意象                             | mixed-with-notes   |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 穷奇       | 古籍中有不同外形记述的异兽                             | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 凤凰       | 《山海经》与礼制传统中的五彩神鸟                       | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 鲲鹏       | 《庄子·逍遥游》中的鱼鸟变化意象                        | mixed-with-notes   |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 女娲       | 古代神话中的创造与修补者                               | mixed-with-notes   |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 伏羲       | 《易传》等传统中的文化始祖                             | mixed-with-notes   |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 陆吾       | 昆仑帝都的守护神                                       | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 英招       | 槐江之山的神话守护者                                   | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 相柳       | 共工之臣；九首蛇身的神话存在                           | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 麒麟       | 礼制与祥瑞传统中的仁兽                                 | mixed-with-notes   |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 玄武       | 中国星象与四象传统中的龟蛇形象                         | mixed-with-notes   |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 朱雀       | 南方星象与四象传统中的赤鸟                             | mixed-with-notes   |          2 | ART_READY_FOR_REVIEW |
+| 山海经秘境   | 青龙       | 东方星象与四象传统中的龙形意象                         | mixed-with-notes   |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 孙悟空     | 取经队伍的行者；由反叛走向承担的石猴                   | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 唐三藏     | 从东土前往西天求经的僧人                               | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 猪八戒     | 取经队伍中的悟能；贪恋生活也能出力的同伴               | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 沙悟净     | 取经队伍中的沙僧；沉稳承担的旅伴                       | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 白龙马     | 西海龙王之子；化马随行的取经成员                       | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 牛魔王     | 火焰山情节中的大力牛魔王                               | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 红孩儿     | 火云洞的圣婴大王；后来成为善财童子                     | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 二郎神     | 灌江口二郎真君；擅长变化与追踪                         | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 哪吒       | 天庭少年神将；足踏风火轮的战斗形象                     | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 太上老君   | 《西游记》中掌炉炼丹的道家神祇形象                     | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 镇元子     | 五庄观主人；人参果树的守护者                           | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 菩提祖师   | 悟空早期求学时的师父                                   | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 如来       | 《西游记》中的佛祖文学形象                             | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 黄眉       | 小雷音寺中的黄眉大王                                   | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 乌巢禅师   | 浮屠山树巢中的隐修者                                   | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 昴日星官   | 《西游记》中以雄鸡本相解围的星官                       | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 六耳猕猴   | 真假美猴王情节中的模仿者                               | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 观音       | 《西游记》中引导与救援取经人的菩萨形象                 | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 铁扇公主   | 翠云山芭蕉洞主人；火焰山借扇故事的关键人物             | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 女儿国王   | 西梁女国的国王；取经旅途中安稳生活的邀请者             | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 白骨精     | 白虎岭中的白骨夫人；以变化制造误判的妖怪               | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 蝎子精     | 毒敌山琵琶洞中的妖怪                                   | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 玉兔       | 月宫玉兔；天竺国故事中的变化者                         | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 西游秘境     | 毗蓝婆     | 紫云山千花洞中的菩萨文学形象                           | religious-literary |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 李白       | 王者荣耀英雄；刺客；长安／云中漠地                     | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 韩信       | 王者荣耀英雄；刺客；楚汉之地                           | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 赵云       | 王者荣耀英雄；战士；蜀地／影之龙枪                     | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 诸葛亮     | 王者荣耀英雄；法师；稷下／蜀地                         | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 苏烈       | 王者荣耀英雄；坦克；长城守卫军                         | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 张飞       | 王者荣耀英雄；坦克／辅助；蜀地／机关师                 | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 百里守约   | 王者荣耀英雄；射手；长城守卫军                         | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 后羿       | 王者荣耀英雄；射手；日之塔遗迹                         | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 庄周       | 王者荣耀英雄；辅助／坦克；稷下学院                     | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 孙膑       | 王者荣耀英雄；辅助；稷下／星之队                       | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 狄仁杰     | 王者荣耀英雄；射手；长安大理寺                         | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 弈星       | 王者荣耀英雄；法师；尧天／长安                         | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 花木兰     | 王者荣耀英雄；战士；长城守卫军                         | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 露娜       | 王者荣耀英雄；战士／法师；古老魔道家族                 | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 貂蝉       | 王者荣耀英雄；法师；乱世／佣兵与舞姬背景               | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 王昭君     | 王者荣耀英雄；法师；北地／凛冬之海                     | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 大乔       | 王者荣耀英雄；辅助；江东乔氏                           | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 小乔       | 王者荣耀英雄；法师；江东／稷下成长                     | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 孙尚香     | 王者荣耀英雄；射手；江东                               | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 伽罗       | 王者荣耀英雄；射手；千窟城／长城友方                   | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 上官婉儿   | 王者荣耀英雄；法师／刺客；长安                         | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 瑶         | 王者荣耀英雄；辅助；云梦泽                             | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 蔡文姬     | 王者荣耀英雄；辅助；魏地／蔡邕遗孤                     | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 王者荣耀秘境 | 武则天     | 王者荣耀英雄；法师；长安女帝                           | official-game-lore |          2 | ART_READY_FOR_REVIEW |
+| 末日秘境     | 林策       | 39岁，回灯城原市政供水工程师                           | original-fiction   |          2 | ART_READY_FOR_REVIEW |
+| 末日秘境     | 许芷       | 34岁，原社区护士，临时诊室协调者                       | original-fiction   |          2 | ART_READY_FOR_REVIEW |
+| 末日秘境     | 乔岚       | 47岁，原粮油店经营者，安置楼物资登记员                 | original-fiction   |          2 | ART_READY_FOR_REVIEW |
+| 末日秘境     | 韩渡       | 27岁，原快递骑手，跨楼联络员                           | original-fiction   |          2 | ART_READY_FOR_REVIEW |
+| 末日秘境     | 唐砺       | 59岁，退休广播维修工，屋顶联络站维护者                 | original-fiction   |          2 | ART_READY_FOR_REVIEW |
+| 末日秘境     | 宋遥       | 22岁，园艺专业学生，屋顶种植试验发起者                 | original-fiction   |          2 | ART_READY_FOR_REVIEW |
+| 末日秘境     | 何砚       | 45岁，原社区治安工作人员，夜间轮值协调人               | original-fiction   |          2 | ART_READY_FOR_REVIEW |
+| 末日秘境     | 杜雪       | 37岁，原档案馆编目员，回灯城记录志愿者                 | original-fiction   |          2 | ART_READY_FOR_REVIEW |
+| 末日秘境     | 徐惟       | 50岁，原长途客车司机，临时运输队领路人                 | original-fiction   |          2 | ART_READY_FOR_REVIEW |
+| 末日秘境     | 孟芸       | 31岁，手语翻译与社区活动组织者                         | original-fiction   |          2 | ART_READY_FOR_REVIEW |
+| 末日秘境     | 罗晴       | 19岁，休学学生，纸质地图记录员                         | original-fiction   |          2 | ART_READY_FOR_REVIEW |
+| 末日秘境     | 顾舟       | 42岁，原小饭馆厨师，公共厨房轮值负责人                 | original-fiction   |          2 | ART_READY_FOR_REVIEW |
+| 末日秘境     | 岑安       | 66岁，退休小学教师，安置楼学习角发起人                 | original-fiction   |          2 | ART_READY_FOR_REVIEW |
+| 末日秘境     | 阮夏       | 29岁，原旅行摄影师，外部路线记录者                     | original-fiction   |          2 | ART_READY_FOR_REVIEW |
+| 末日秘境     | 沈珂       | 36岁，原楼宇电工，公共供电轮值维护者                   | original-fiction   |          2 | ART_READY_FOR_REVIEW |
+| 末日秘境     | 俞眠       | 25岁，工业设计助理，日常辅助器具改造者                 | original-fiction   |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 雅典娜     | 奥林匹斯神祇；与智慧、技艺及城邦保护相连               | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 普罗米修斯 | 提坦神裔；与人类用火及受罚叙事相连                     | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 宙斯       | 奥林匹斯众神之王；雷霆与统治秩序的象征                 | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 赫拉       | 奥林匹斯王后；婚姻与权位相关神祇                       | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 波塞冬     | 海洋、地震与马相关的奥林匹斯神祇                       | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 阿波罗     | 与音乐、预言、弓术和秩序相连的神祇                     | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 阿耳忒弥斯 | 狩猎与荒野相关的女神                                   | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 赫尔墨斯   | 神使；与旅途、交换及机智相连的神祇                     | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 赫淮斯托斯 | 火与锻造技艺相关的神祇                                 | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 阿佛洛狄忒 | 与爱欲、美与关系吸引相连的女神                         | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 得墨忒耳   | 谷物与土地丰产相关的女神                               | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 赫斯提亚   | 炉火与家庭、公共祭火相关的女神                         | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 哈迪斯     | 冥界统治者；并非单纯的死亡本身                         | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 珀耳塞福涅 | 得墨忒耳之女；地上与冥界之间的神祇                     | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 狄俄尼索斯 | 酒、戏剧与狂喜相关的神祇                               | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 赫卡忒     | 与道路、夜间及多领域权能相连的女神                     | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 赫拉克勒斯 | 半神英雄；十二劳作的承担者                             | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 奥德修斯   | 伊塔刻的王；《奥德赛》的归航者                         | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 阿喀琉斯   | 《伊利亚特》的战士；荣誉与悲伤交织的英雄               | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 佩涅洛佩   | 伊塔刻的王后；在长期不确定中维护家园的人               | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 安提戈涅   | 索福克勒斯悲剧中的人类人物                             | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 阿里阿德涅 | 克里特公主；迷宫线团故事中的帮助者                     | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 阿塔兰忒   | 古希腊狩猎与竞跑传统中的女英雄                         | mythological       |          2 | ART_READY_FOR_REVIEW |
+| 希腊神话秘境 | 伊卡洛斯   | 代达罗斯之子；飞行神话中的青年                         | mythological       |          2 | ART_READY_FOR_REVIEW |
+
+## 动态解释
+
+“为什么你像他”取 Engine 中接近的维度，“你和他哪里不同”取差距较大的维度；每条显示实际呈现的问题、完整回答、题目单项信号、用户汇总分、人物分与差值。选择证据时优先未重复的问题，避免把同一题机械引用五次；各世界测试验证至少三个不同问题被引用。匹配/差异解释不改变原始 ranking。
+
+已有 ResultSnapshot 的旧解释保持冻结；后续增强不会偷偷改写完成历史。新 preview 与新 attempt 使用最新代码。预览必须真实找到原始 top-1 可达答案，找不到时返回诊断，不强制人物 ID。

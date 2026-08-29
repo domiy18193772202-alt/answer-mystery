@@ -1,0 +1,121 @@
+{
+  "key": "03-shanhai-kunpeng-mobile-result",
+  "file": "screenshots/formal-matrix/03-shanhai-kunpeng-mobile-result.jpg",
+  "world": "山海经秘境",
+  "name": "鲲鹏",
+  "characterId": "character.gate7.shanhai.kunpeng",
+  "viewport": "375x812",
+  "screen": "result",
+  "capture": "local Edge/Chrome CDP · Studio read-only Engine preview · formal Client components",
+  "outerViewport": {
+    "width": 375,
+    "height": 812
+  },
+  "frameMetrics": {
+    "clientWidth": 375,
+    "clientHeight": 812,
+    "scrollWidth": 375,
+    "scrollHeight": 6578,
+    "overflowX": false,
+    "reduced": "false",
+    "roleImages": [
+      {
+        "label": "鲲鹏的独立人物画面",
+        "background": "url(\"http://localhost:3100/assets/gate-7/kunpeng.webp\")"
+      }
+    ],
+    "images": [
+      {
+        "src": "http://localhost:3100/assets/gate-7/xiangliu.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/qiongqi.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/nine-tailed-fox.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      }
+    ]
+  },
+  "assertions": {
+    "exactScreenshotViewport": true,
+    "name": true,
+    "profile": true,
+    "deeds": true,
+    "why": true,
+    "difference": true,
+    "topMatches": true,
+    "revealOpening": true,
+    "honorNameNotGeneric": true,
+    "noHorizontalOverflow": true,
+    "revealFitsViewport": true,
+    "allImagesLoaded": false,
+    "backgroundPresent": true,
+    "referencedAssetsPresent": true
+  },
+  "capturedAt": "2026-08-29T04:53:35.931Z",
+  "sha256": "9202aa83ebc1dc942fe7bd63647cc53a693639c15fe81680c085fef755f49041",
+  "bytes": 79114,
+  "acceptance": {
+    "version": "CHATGPT_F3_SCREEN_AWARE_ASSET_SOURCE_V1",
+    "requiredAssertions": [
+      "exactScreenshotViewport",
+      "name",
+      "honorNameNotGeneric",
+      "noHorizontalOverflow",
+      "backgroundPresent",
+      "referencedAssetsPresent",
+      "profile",
+      "deeds",
+      "why",
+      "difference",
+      "topMatches"
+    ],
+    "failedAssertions": [],
+    "pass": true,
+    "evaluatedAt": "2026-08-29T05:41:51.549Z",
+    "assetAudit": {
+      "checked": [
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/xiangliu.webp",
+          "resolved": "assets/gate-7/xiangliu.webp",
+          "exists": true,
+          "bytes": 178740
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/qiongqi.webp",
+          "resolved": "assets/gate-7/qiongqi.webp",
+          "exists": true,
+          "bytes": 202814
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/nine-tailed-fox.webp",
+          "resolved": "assets/gate-7/nine-tailed-fox.webp",
+          "exists": true,
+          "bytes": 172374
+        },
+        {
+          "kind": "background",
+          "raw": "url(\"http://localhost:3100/assets/gate-7/kunpeng.webp\")",
+          "resolved": "assets/gate-7/kunpeng.webp",
+          "exists": true,
+          "bytes": 368548
+        }
+      ],
+      "missing": [],
+      "pass": true
+    },
+    "lazyImageNote": "Offscreen Next/Image thumbnails may remain unloaded at top-of-page capture; acceptance verifies their source files exist and are non-empty instead of requiring every lazy image to be fetched."
+  }
+}

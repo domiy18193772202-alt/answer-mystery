@@ -1,0 +1,38 @@
+{
+  "kind": "read-only git archive, no worktree checkout or commit",
+  "baseline": "d3a8b660c7e989b79c301930af4303af4d1448a6",
+  "root": "D:\\Projects2\\answer-mystery\\node_modules\\.gate7-baseline-build",
+  "exportPaths": [
+    "apps/client",
+    "packages",
+    "package.json",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "tsconfig.base.json",
+    "tsconfig.json"
+  ],
+  "archiveSha256": "0f518b845b977113338e364be448577b88f2a5f8dda307f7a57ed374f7fcb7e4",
+  "archiveFiles": 319,
+  "baselineWorkspaceCopies": [
+    "@answer-mystery/analytics",
+    "@answer-mystery/application",
+    "@answer-mystery/auth",
+    "@answer-mystery/config",
+    "@answer-mystery/database",
+    "@answer-mystery/domain",
+    "@answer-mystery/payments",
+    "@answer-mystery/personality-engine",
+    "@answer-mystery/referrals",
+    "@answer-mystery/schemas",
+    "@answer-mystery/ui"
+  ],
+  "thirdPartyDependencySource": "unchanged parent node_modules",
+  "exportedAt": "2026-08-28T17:46:22.207589+00:00",
+  "firstAttemptStatus": "failed: source nested under node_modules was excluded by SWC; not a Gate 7 product build failure",
+  "measurementRoot": "D:\\Projects2\\answer-mystery\\apps\\client\\.next\\gate7-baseline-build",
+  "dependencyInstallationUsedForRetry": false,
+  "retryExportedAt": "2026-08-28T17:49:11.851658+00:00",
+  "secondAttemptStatus": "compile/typecheck passed, Next prerender workStore invariant; not a Gate 7 product build failure",
+  "finalMeasurementRoot": "D:\\Projects2\\answer-mystery\\coverage\\gate7-baseline-build",
+  "dependencyIsolation": "baseline workspace copies; third-party resolution only through repository root, not apps/client/node_modules"
+}

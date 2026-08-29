@@ -1,0 +1,67 @@
+{
+  "synthetic": true,
+  "database": "127.0.0.1:55435/answer_mystery_gate7_test",
+  "applicationServicesOnly": true,
+  "worlds": 7,
+  "tests": 12,
+  "questions": 172,
+  "characters": 208,
+  "currentCatalog": [
+    {
+      "worldId": "world.afterlight",
+      "testId": "test.gate7.afterlight.main",
+      "questionCount": 20
+    },
+    {
+      "worldId": "three-kingdoms",
+      "testId": "test.gate7.three-kingdoms.main",
+      "questionCount": 18
+    },
+    {
+      "worldId": "world.shanhai",
+      "testId": "test.gate7.shanhai.main",
+      "questionCount": 15
+    },
+    {
+      "worldId": "world.honor-of-kings",
+      "testId": "test.gate7.honor-of-kings.main",
+      "questionCount": 16
+    },
+    {
+      "worldId": "world.journey-west",
+      "testId": "test.gate7.journey-west.main",
+      "questionCount": 16
+    },
+    {
+      "worldId": "world.greek-myth",
+      "testId": "test.gate7.greek-myth.main",
+      "questionCount": 15
+    }
+  ],
+  "packs": [
+    {
+      "key": "three-kingdoms",
+      "contentHash": "sha256:01dc1a2b9ddd7b42cb115272c0d39931ee7161f1419558fcaaf473a190e206c5"
+    },
+    {
+      "key": "shanhai",
+      "contentHash": "sha256:c988eb5c575fb0bc41c131082c2142f86bdd8ce900ef6a2abd0f940788cc5620"
+    },
+    {
+      "key": "journey-west",
+      "contentHash": "sha256:d6a5e6e7d7aa094da771007e91f8d3340fed34cfa9ac8a35d5ba3087621a7a18"
+    },
+    {
+      "key": "honor-of-kings",
+      "contentHash": "sha256:bd0350608ecfebb68262024d53f8d2d908072a94d2e0210a707d32decaa0a07c"
+    },
+    {
+      "key": "afterlight",
+      "contentHash": "sha256:4dcb389928ed9c06d55c2d307b99eb3d246fea62b9dea19fc06dd9ded7609c02"
+    },
+    {
+      "key": "greek-myth",
+      "contentHash": "sha256:6ef52d15caf46f11fee2b6a5763f5fc4307e3ad4b5d7e24dd8c5b66d07bde005"
+    }
+  ]
+}

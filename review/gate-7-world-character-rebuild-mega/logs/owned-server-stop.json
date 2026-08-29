@@ -1,0 +1,14 @@
+[
+  {
+    "Port": 3100,
+    "ProcessId": 15748,
+    "CommandLine": "\"C:\\Program Files\\nodejs\\node.exe\" D:\\Projects2\\answer-mystery\\node_modules\\.pnpm\\next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359\\node_modules\\next\\dist\\server\\lib\\start-server.js",
+    "Reason": "Stop task-owned loopback dev server while browser acceptance is blocked"
+  },
+  {
+    "Port": 3101,
+    "ProcessId": 18776,
+    "CommandLine": "\"C:\\Program Files\\nodejs\\node.exe\" D:\\Projects2\\answer-mystery\\node_modules\\.pnpm\\next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359\\node_modules\\next\\dist\\server\\lib\\start-server.js",
+    "Reason": "Stop task-owned loopback dev server while browser acceptance is blocked"
+  }
+]

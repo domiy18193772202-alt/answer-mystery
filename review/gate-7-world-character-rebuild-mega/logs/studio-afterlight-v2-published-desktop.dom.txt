@@ -1,0 +1,139 @@
+- alert
+- link "跳到主要内容":
+  - /url: "#studio-main"
+- complementary:
+  - link "答案秘境 Studio 总览":
+    - /url: /
+    - generic: 答案秘境
+    - strong: STUDIO
+  - navigation "Studio 主导航":
+    - generic: 工作台
+    - link "总览":
+      - /url: /
+      - generic: 总览
+    - generic: 内容
+    - link "内容组合":
+      - /url: /portfolio
+      - generic: 内容组合
+    - link "Content Pack":
+      - /url: /content-packs
+      - generic: Content Pack
+    - link "世界":
+      - /url: /worlds
+      - generic: 世界
+    - link "测试":
+      - /url: /tests
+      - generic: 测试
+    - link "题库":
+      - /url: /questions
+      - generic: 题库
+    - link "角色":
+      - /url: /characters
+      - generic: 角色
+    - link "素材":
+      - /url: /assets
+      - generic: 素材
+    - link "世界人物预览":
+      - /url: /experience-preview
+      - generic: 世界人物预览
+    - generic: 人格引擎
+    - link "维度":
+      - /url: /dimensions
+      - generic: 维度
+    - link "角色模型":
+      - /url: /matrix
+      - generic: 角色模型
+    - link "模型模拟器":
+      - /url: /simulator
+      - generic: 模型模拟器
+    - link "发布验证":
+      - /url: /validation
+      - generic: 发布验证
+    - generic: 商业
+    - link "商品与权益":
+      - /url: /commerce
+      - generic: 商品与权益
+    - link "增长与奖励":
+      - /url: /growth
+      - generic: 增长与奖励
+    - link "内容展示配置":
+      - /url: /commercial
+      - generic: 内容展示配置
+    - generic: 数据
+    - link "转化与回访":
+      - /url: /analytics
+      - generic: 转化与回访
+    - link "画像聚合":
+      - /url: /profiles
+      - generic: 画像聚合
+    - link "内容统计":
+      - /url: /data
+      - generic: 内容统计
+    - generic: 系统
+    - link "发布记录":
+      - /url: /publications
+      - generic: 发布记录
+    - link "审计日志":
+      - /url: /audit
+      - generic: 审计日志
+  - generic: LOCAL POSTGRESQL
+  - strong: Gate 7 World / Character
+  - button "收窄导航"
+- banner:
+  - generic: 当前工作空间
+  - strong: 国内版 V1 · Relational Authoring
+  - generic: 已保存，数据库修订号已更新。
+  - strong: Studio 开发管理员 / owner
+- main:
+  - paragraph: ENGINE / PUBLICATION VALIDATION
+  - heading "发布验证" [level=1]
+  - generic: 锁定 Draft、验证 authoring graph 与模型、原子生成三类不可变版本，再切换 current pointer。
+  - generic: VALIDATION REPORT
+  - heading "回灯城三日：你怎样重建生活？" [level=2]
+  - generic: READY
+  - generic: 测试
+  - combobox "测试":
+    - option "你在三国会是谁？"
+    - option "山海之间，你是哪种神话气质？"
+    - option "取经路上，你是哪类同行者？"
+    - option "若入江湖，你会成为什么人？"
+    - option "余光之后，你会守住什么？"
+    - option "群星之下，你是哪种神话原型？"
+    - option "乱世之中，你怎样成事？"
+    - option "山海之间，你愿成为什么？"
+    - option "这一路，你怎样与自己同行？"
+    - option "团战之外，谁与你的节奏相近？"
+    - option "回灯城三日：你怎样重建生活？" [selected]
+    - option "神谕面前，你选择怎样生活？"
+  - generic: Draft Revision
+  - strong: R5
+  - generic: Blocking errors
+  - strong: "0"
+  - generic: Warnings
+  - strong: "0"
+  - generic: Last published
+  - strong: V2
+  - generic: 必须修正
+  - strong: "0"
+  - paragraph: 没有发布阻断项。
+  - generic: 质量提示
+  - strong: "0"
+  - paragraph: 没有质量提示。
+  - complementary:
+    - text: PUBLISH PANEL
+    - heading "创建不可变版本" [level=2]
+    - generic: 发布状态
+    - combobox "发布状态":
+      - option "published · 切换 current" [selected]
+      - option "internal · 不公开"
+    - generic: 发布说明
+    - textbox "发布说明": Gate 7 Afterlight Q8 threshold copy correction; preserve published v1 history.
+    - generic: TestVersion
+    - strong: V3
+    - generic: ModelVersion
+    - strong: V3
+    - generic: ResultTemplateVersion
+    - strong: V3
+    - button "发布新版本" [active]
+    - button "下线当前版本"
+    - paragraph: 发布失败会回滚全部版本与指针；Draft 内容保留。

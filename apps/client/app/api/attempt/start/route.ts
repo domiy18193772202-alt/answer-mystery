@@ -1,4 +1,5 @@
 import { type NextRequest } from 'next/server';
+import { genderPreferenceSchema } from '@answer-mystery/schemas';
 import { GrowthApplicationError } from '@answer-mystery/domain/growth';
 import { attemptRecordDto, readOwnedAttempt } from '../../../_server/attempt-record';
 import {
@@ -17,7 +18,9 @@ export async function POST(request: NextRequest) {
   const runtime = getServerRuntime();
   try {
     requireSameOriginJsonMutation(request, runtime.config.applicationOrigin);
-    const body = await parseExactJsonObject(request, ['retake', 'testSlug']);
+    const body = await parseExactJsonObject(request, ['retake', 'testSlug', 'genderPreference']);
+    const preference = genderPreferenceSchema.safeParse(body.genderPreference ?? 'unrestricted');
+    if (!preference.success) throw new HttpBoundaryError(400, 'invalid_body');
     if (body.retake !== undefined && typeof body.retake !== 'boolean') {
       throw new HttpBoundaryError(400, 'invalid_body');
     }
@@ -56,10 +59,12 @@ export async function POST(request: NextRequest) {
     }
     const attempt = body.retake
       ? await runtime.attempts.startAttempt({
+          genderPreference: preference.data,
           principal: authority.principal,
           testSlug: body.testSlug,
         })
       : await runtime.attempts.startOrResumeAttempt({
+          genderPreference: preference.data,
           principal: authority.principal,
           testSlug: body.testSlug,
         });

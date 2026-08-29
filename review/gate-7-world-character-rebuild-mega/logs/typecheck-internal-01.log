@@ -1,0 +1,382 @@
+apps/studio/app/_server/runtime.ts(47,44): error TS2322: Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioPersistence' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioPersistence'.
+  The types of 'unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<...>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'repositories' and 'repositories' are incompatible.
+          Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories'.
+            The types returned by 'readSnapshot()' are incompatible between these types.
+              Type 'Promise<import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>' is not assignable to type 'Promise<import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>'.
+                Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+                  Types of property 'questions' are incompatible.
+                    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+                      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+                        Types of property 'type' are incompatible.
+                          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+                            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+apps/studio/app/_server/runtime.ts(48,52): error TS2322: Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioPersistence' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioPersistence'.
+  The types of 'unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<...>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'repositories' and 'repositories' are incompatible.
+          Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories'.
+            The types returned by 'readSnapshot()' are incompatible between these types.
+              Type 'Promise<import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>' is not assignable to type 'Promise<import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>'.
+                Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+                  Types of property 'questions' are incompatible.
+                    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+                      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+                        Types of property 'type' are incompatible.
+                          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+                            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+apps/studio/app/_server/runtime.ts(49,49): error TS2322: Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioPersistence' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioPersistence'.
+  The types of 'unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<...>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'repositories' and 'repositories' are incompatible.
+          Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories'.
+            The types returned by 'readSnapshot()' are incompatible between these types.
+              Type 'Promise<import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>' is not assignable to type 'Promise<import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>'.
+                Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+                  Types of property 'questions' are incompatible.
+                    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+                      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+                        Types of property 'type' are incompatible.
+                          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+                            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+node_modules/@answer-mystery/application/src/studio-authoring-service.ts(320,63): error TS2345: Argument of type '{ createdAt: string; updatedAt: string; revision: number; stableKey: string; sortOrder: number; type: "binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"; ... 7 more ...; testId: string; }' is not assignable to parameter of type 'QuestionDraft'.
+  Types of property 'type' are incompatible.
+    Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+      Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+node_modules/@answer-mystery/application/src/studio-authoring-service.ts(343,15): error TS2345: Argument of type '{ updatedAt: string; revision: number; stableKey: string; sortOrder: number; type: "binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"; ... 8 more ...; createdAt: StudioInstant; }' is not assignable to parameter of type 'QuestionDraft'.
+  Types of property 'type' are incompatible.
+    Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+      Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+packages/application/src/anonymous-attempt-service.ts(2,15): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'GenderPreference'.
+packages/application/src/anonymous-attempt-service.ts(2,33): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'TypedResponse'.
+packages/application/src/anonymous-attempt-service.ts(2,48): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'ResultExperienceSnapshot'.
+packages/application/src/anonymous-attempt-service.ts(358,64): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+packages/application/src/attempt-runtime-definition.ts(8,15): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'WorldExperienceSpec'.
+packages/application/src/attempt-runtime-definition.ts(8,36): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'QuestionPresentationConfig'.
+packages/application/src/attempt-runtime-definition.ts(8,64): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'CharacterProfile'.
+packages/application/src/runtime-experience.ts(1,10): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'advanceBranchState'.
+packages/application/src/runtime-experience.ts(1,30): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'presentQuestion'.
+packages/application/src/runtime-experience.ts(1,52): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'GenderPreference'.
+packages/application/src/runtime-experience.ts(1,75): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'QuestionPresentationSnapshot'.
+packages/application/src/runtime-experience.ts(1,110): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'ResultEvidence'.
+packages/application/src/runtime-experience.ts(1,131): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'ResultExperienceSnapshot'.
+packages/application/src/studio-authoring-service.ts(202,49): error TS2345: Argument of type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to parameter of type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+  Types of property 'questions' are incompatible.
+    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+        Types of property 'type' are incompatible.
+          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+packages/application/src/studio-graph.ts(78,5): error TS2353: Object literal may only specify known properties, and 'assets' does not exist in type 'TestAuthoringGraph'.
+packages/application/src/studio-publication-service.ts(76,69): error TS2339: Property 'experience' does not exist on type 'TestDraft'.
+packages/application/src/studio-publication-service.ts(77,13): error TS2339: Property 'assets' does not exist on type 'TestAuthoringGraph'.
+packages/application/src/studio-publication-service.ts(77,27): error TS7006: Parameter 'asset' implicitly has an 'any' type.
+packages/application/src/studio-publication-service.ts(89,41): error TS2339: Property 'experience' does not exist on type 'TestDraft'.
+packages/application/src/studio-publication-service.ts(90,40): error TS2339: Property 'experience' does not exist on type 'TestDraft'.
+packages/application/src/studio-publication-service.ts(104,24): error TS2339: Property 'experience' does not exist on type 'TestDraft'.
+packages/application/src/studio-publication-service.ts(104,61): error TS2339: Property 'experience' does not exist on type 'TestDraft'.
+packages/application/src/studio-publication-service.ts(116,22): error TS2339: Property 'presentation' does not exist on type 'QuestionDraft & { readonly options: readonly OptionDraft[]; }'.
+packages/application/src/studio-publication-service.ts(116,61): error TS2339: Property 'presentation' does not exist on type 'QuestionDraft & { readonly options: readonly OptionDraft[]; }'.
+packages/application/src/studio-publication-service.ts(161,23): error TS2339: Property 'profile' does not exist on type 'CharacterDraft & { readonly sortOrder: number; readonly vectors: readonly CharacterVectorDraft[]; readonly localVectors: readonly LocalCharacterVectorDraft[]; readonly resultTemplate: ResultTemplateDraft | null; }'.
+packages/application/src/studio-publication-service.ts(161,53): error TS2339: Property 'profile' does not exist on type 'CharacterDraft & { readonly sortOrder: number; readonly vectors: readonly CharacterVectorDraft[]; readonly localVectors: readonly LocalCharacterVectorDraft[]; readonly resultTemplate: ResultTemplateDraft | null; }'.
+packages/application/src/studio-simulation-service.ts(22,41): error TS2345: Argument of type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to parameter of type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+  Types of property 'questions' are incompatible.
+    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+        Types of property 'type' are incompatible.
+          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+packages/database/src/postgres/schema.ts(2,15): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'GenderPreference'.
+packages/database/src/postgres/schema.ts(2,33): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'TypedResponse'.
+packages/database/src/postgres/schema.ts(2,48): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'QuestionPresentationSnapshot'.
+packages/database/src/postgres/schema.ts(2,78): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'WorldExperienceSpec'.
+packages/database/src/postgres/schema.ts(2,99): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'QuestionPresentationConfig'.
+packages/database/src/postgres/schema.ts(2,127): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'CharacterProfile'.
+packages/database/src/postgres/schema.ts(2,145): error TS2724: '"@answer-mystery/domain"' has no exported member named 'AssetSourceMetadata'. Did you mean 'AssetMetadata'?
+packages/personality-engine/src/gender-preference.ts(1,15): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'CharacterProfile'.
+packages/personality-engine/src/gender-preference.ts(1,33): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'GenderPreference'.
+packages/personality-engine/src/typed-responses.ts(1,15): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'PlayableQuestionType'.
+packages/personality-engine/src/typed-responses.ts(1,37): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'QuestionPresentationConfig'.
+packages/personality-engine/src/typed-responses.ts(1,65): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'TypedResponse'.
+packages/personality-engine/src/typed-responses.ts(41,47): error TS7006: Parameter 'v' implicitly has an 'any' type.
+packages/personality-engine/src/typed-responses.ts(49,41): error TS7006: Parameter 'condition' implicitly has an 'any' type.
+packages/personality-engine/src/typed-responses.ts(70,141): error TS7006: Parameter 'id' implicitly has an 'any' type.
+packages/personality-engine/src/typed-responses.ts(72,39): error TS7006: Parameter 'sum' implicitly has an 'any' type.
+packages/personality-engine/src/typed-responses.ts(72,43): error TS7006: Parameter 'n' implicitly has an 'any' type.
+packages/personality-engine/src/typed-responses.ts(73,57): error TS7006: Parameter 'id' implicitly has an 'any' type.
+packages/personality-engine/src/typed-responses.ts(73,60): error TS7006: Parameter 'index' implicitly has an 'any' type.
+packages/personality-engine/src/typed-responses.ts(77,123): error TS18046: 'n' is of type 'unknown'.
+packages/personality-engine/src/typed-responses.ts(77,154): error TS18046: 'n' is of type 'unknown'.
+packages/personality-engine/src/typed-responses.ts(77,202): error TS18046: 'n' is of type 'unknown'.
+packages/personality-engine/src/typed-responses.ts(78,59): error TS18046: 'n' is of type 'unknown'.
+packages/schemas/src/content-pack.ts(3,10): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'PLAYABLE_QUESTION_TYPES'.
+packages/schemas/src/world-experience.ts(2,10): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'GENDER_PREFERENCES'.
+packages/schemas/src/world-experience.ts(2,30): error TS2305: Module '"@answer-mystery/domain"' has no exported member 'PLAYABLE_QUESTION_TYPES'.
+packages/schemas/src/world-experience.ts(36,63): error TS18048: 'sum' is possibly 'undefined'.
+packages/schemas/src/world-experience.ts(36,69): error TS18048: 'n' is possibly 'undefined'.
+tests/fixtures/gate-6-harness.ts(25,46): error TS2322: Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioPersistence' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioPersistence'.
+  The types of 'unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<...>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'repositories' and 'repositories' are incompatible.
+          Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories'.
+            The types returned by 'readSnapshot()' are incompatible between these types.
+              Type 'Promise<import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>' is not assignable to type 'Promise<import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>'.
+                Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+                  Types of property 'questions' are incompatible.
+                    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+                      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+                        Types of property 'type' are incompatible.
+                          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+                            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+tests/fixtures/gate-6-harness.ts(26,42): error TS2322: Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioPersistence' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioPersistence'.
+  The types of 'unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<...>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'repositories' and 'repositories' are incompatible.
+          Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories'.
+            The types returned by 'readSnapshot()' are incompatible between these types.
+              Type 'Promise<import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>' is not assignable to type 'Promise<import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>'.
+                Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+                  Types of property 'questions' are incompatible.
+                    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+                      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+                        Types of property 'type' are incompatible.
+                          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+                            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+tests/fixtures/gate-6-harness.ts(36,54): error TS2322: Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioPersistence' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioPersistence'.
+  The types of 'unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<...>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'repositories' and 'repositories' are incompatible.
+          Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories'.
+            The types returned by 'readSnapshot()' are incompatible between these types.
+              Type 'Promise<import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>' is not assignable to type 'Promise<import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>'.
+                Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+                  Types of property 'questions' are incompatible.
+                    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+                      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+                        Types of property 'type' are incompatible.
+                          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+                            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+tests/gate-5-content-pack-and-model.test.ts(66,3): error TS2322: Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioPersistence' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioPersistence'.
+  The types of 'unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<...>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'repositories' and 'repositories' are incompatible.
+          Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories'.
+            The types returned by 'readSnapshot()' are incompatible between these types.
+              Type 'Promise<import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>' is not assignable to type 'Promise<import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>'.
+                Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+                  Types of property 'questions' are incompatible.
+                    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+                      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+                        Types of property 'type' are incompatible.
+                          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+                            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+tests/integration/gate-4-studio-postgres.integration.test.ts(135,7): error TS2322: Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioPersistence' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioPersistence'.
+  The types of 'unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<...>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'repositories' and 'repositories' are incompatible.
+          Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories'.
+            The types returned by 'readSnapshot()' are incompatible between these types.
+              Type 'Promise<import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>' is not assignable to type 'Promise<import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>'.
+                Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+                  Types of property 'questions' are incompatible.
+                    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+                      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+                        Types of property 'type' are incompatible.
+                          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+                            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+tests/integration/gate-4-studio-postgres.integration.test.ts(140,50): error TS2322: Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioPersistence' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioPersistence'.
+  The types of 'unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<...>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'repositories' and 'repositories' are incompatible.
+          Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories'.
+            The types returned by 'readSnapshot()' are incompatible between these types.
+              Type 'Promise<import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>' is not assignable to type 'Promise<import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>'.
+                Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+                  Types of property 'questions' are incompatible.
+                    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+                      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+                        Types of property 'type' are incompatible.
+                          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+                            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+tests/integration/gate-4-studio-postgres.integration.test.ts(237,65): error TS2322: Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioPersistence' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioPersistence'.
+  The types of 'unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<...>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'repositories' and 'repositories' are incompatible.
+          Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories'.
+            The types returned by 'readSnapshot()' are incompatible between these types.
+              Type 'Promise<import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>' is not assignable to type 'Promise<import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>'.
+                Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+                  Types of property 'questions' are incompatible.
+                    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+                      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+                        Types of property 'type' are incompatible.
+                          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+                            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+tests/integration/gate-4-studio-postgres.integration.test.ts(923,41): error TS2345: Argument of type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to parameter of type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+  Types of property 'questions' are incompatible.
+    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+        Types of property 'type' are incompatible.
+          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+tests/integration/gate-5-multi-world-postgres.integration.test.ts(242,48): error TS2322: Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioPersistence' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioPersistence'.
+  The types of 'unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<...>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'repositories' and 'repositories' are incompatible.
+          Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories'.
+            The types returned by 'readSnapshot()' are incompatible between these types.
+              Type 'Promise<import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>' is not assignable to type 'Promise<import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>'.
+                Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+                  Types of property 'questions' are incompatible.
+                    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+                      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+                        Types of property 'type' are incompatible.
+                          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+                            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+tests/integration/gate-5-multi-world-postgres.integration.test.ts(245,45): error TS2322: Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioPersistence' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioPersistence'.
+  The types of 'unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<...>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'repositories' and 'repositories' are incompatible.
+          Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories'.
+            The types returned by 'readSnapshot()' are incompatible between these types.
+              Type 'Promise<import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>' is not assignable to type 'Promise<import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>'.
+                Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+                  Types of property 'questions' are incompatible.
+                    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+                      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+                        Types of property 'type' are incompatible.
+                          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+                            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+tests/integration/gate-5-multi-world-postgres.integration.test.ts(247,50): error TS2322: Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioPersistence' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioPersistence'.
+  The types of 'unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<...>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'repositories' and 'repositories' are incompatible.
+          Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories'.
+            The types returned by 'readSnapshot()' are incompatible between these types.
+              Type 'Promise<import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>' is not assignable to type 'Promise<import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>'.
+                Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+                  Types of property 'questions' are incompatible.
+                    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+                      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+                        Types of property 'type' are incompatible.
+                          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+                            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+tests/integration/gate-5-multi-world-postgres.integration.test.ts(411,38): error TS2322: Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioPersistence' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioPersistence'.
+  The types of 'unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<...>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'repositories' and 'repositories' are incompatible.
+          Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories'.
+            The types returned by 'readSnapshot()' are incompatible between these types.
+              Type 'Promise<import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>' is not assignable to type 'Promise<import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>'.
+                Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+                  Types of property 'questions' are incompatible.
+                    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+                      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+                        Types of property 'type' are incompatible.
+                          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+                            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+tests/integration/gate-5-review-database-bootstrap.integration.test.ts(65,7): error TS2322: Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioPersistence' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioPersistence'.
+  The types of 'unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<...>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'repositories' and 'repositories' are incompatible.
+          Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories'.
+            The types returned by 'readSnapshot()' are incompatible between these types.
+              Type 'Promise<import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>' is not assignable to type 'Promise<import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>'.
+                Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+                  Types of property 'questions' are incompatible.
+                    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+                      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+                        Types of property 'type' are incompatible.
+                          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+                            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+tests/integration/gate-5-review-database-bootstrap.integration.test.ts(69,51): error TS2322: Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioPersistence' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioPersistence'.
+  The types of 'unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<...>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'repositories' and 'repositories' are incompatible.
+          Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories'.
+            The types returned by 'readSnapshot()' are incompatible between these types.
+              Type 'Promise<import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>' is not assignable to type 'Promise<import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>'.
+                Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+                  Types of property 'questions' are incompatible.
+                    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+                      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+                        Types of property 'type' are incompatible.
+                          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+                            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+tests/integration/gate-5-review-database-bootstrap.integration.test.ts(82,56): error TS2322: Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioPersistence' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioPersistence'.
+  The types of 'unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<...>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'repositories' and 'repositories' are incompatible.
+          Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories'.
+            The types returned by 'readSnapshot()' are incompatible between these types.
+              Type 'Promise<import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>' is not assignable to type 'Promise<import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>'.
+                Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+                  Types of property 'questions' are incompatible.
+                    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+                      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+                        Types of property 'type' are incompatible.
+                          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+                            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+tests/integration/gate-5-route-version-pin-regression.integration.test.ts(303,9): error TS2322: Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioPersistence' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioPersistence'.
+  The types of 'unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<...>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'repositories' and 'repositories' are incompatible.
+          Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories'.
+            The types returned by 'readSnapshot()' are incompatible between these types.
+              Type 'Promise<import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>' is not assignable to type 'Promise<import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>'.
+                Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+                  Types of property 'questions' are incompatible.
+                    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+                      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+                        Types of property 'type' are incompatible.
+                          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+                            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+tests/integration/gate-5-route-version-pin-regression.integration.test.ts(306,53): error TS2322: Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioPersistence' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioPersistence'.
+  The types of 'unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<...>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'repositories' and 'repositories' are incompatible.
+          Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories'.
+            The types returned by 'readSnapshot()' are incompatible between these types.
+              Type 'Promise<import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>' is not assignable to type 'Promise<import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>'.
+                Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+                  Types of property 'questions' are incompatible.
+                    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+                      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+                        Types of property 'type' are incompatible.
+                          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+                            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+tests/integration/gate-5-route-version-pin-regression.integration.test.ts(308,52): error TS2322: Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioPersistence' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioPersistence'.
+  The types of 'unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (repositories: import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories) => Promise<T>) => Promise<...>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'repositories' and 'repositories' are incompatible.
+          Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/repositories").StudioRepositories' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/repositories").StudioRepositories'.
+            The types returned by 'readSnapshot()' are incompatible between these types.
+              Type 'Promise<import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>' is not assignable to type 'Promise<import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot>'.
+                Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").StudioAuthoringSnapshot'.
+                  Types of property 'questions' are incompatible.
+                    Type 'readonly import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft[]' is not assignable to type 'readonly import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft[]'.
+                      Type 'import("D:/Projects2/answer-mystery/packages/domain/src/studio-authoring/contracts").QuestionDraft' is not assignable to type 'import("D:/Projects2/answer-mystery/node_modules/@answer-mystery/domain/src/studio-authoring/contracts").QuestionDraft'.
+                        Types of property 'type' are incompatible.
+                          Type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select" | "allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.
+                            Type '"allocation"' is not assignable to type '"binary" | "single-choice" | "slider" | "image-choice" | "ranking" | "multi-select"'.

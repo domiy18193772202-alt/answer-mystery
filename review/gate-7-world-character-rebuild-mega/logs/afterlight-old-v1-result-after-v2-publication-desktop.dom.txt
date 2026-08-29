@@ -1,0 +1,174 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - button "答案秘境"
+  - generic: RESULT / 01
+- main:
+  - region "01 Identity / 身份":
+    - generic: 01 / IDENTITY
+    - img "徐惟的独立人物画面"
+    - paragraph: 你在末日秘境最接近
+    - heading "徐惟" [level=1]
+    - paragraph: 留一条还能回来的路
+    - strong: "78.2"
+    - text: "%"
+    - text: 契合度
+  - region "50岁，原长途客车司机，临时运输队领路人":
+    - paragraph: 人物档案 · 答案秘境原创履历
+    - heading "50岁，原长途客车司机，临时运输队领路人" [level=2]
+    - paragraph: 徐惟认识道路，也知道满车的人会把沉默误当成确定。第一次带队时，他没有说明返程燃料的余量，引起了抵达后的争执。后来每次出发前都把能做到和做不到的事讲清楚。他并不热衷冒险，擅长的是让一趟有限的路有起点、有回程、有交代。
+    - term: 所属
+    - definition: 短途运输队
+    - term: 身份类型
+    - definition: 人类／文学人物
+    - term: 人物称号
+    - definition: 留一条还能回来的路
+    - heading "留下这些事迹的人" [level=3]
+    - list:
+      - generic: "01"
+      - heading "恢复短途运输" [level=4]
+      - paragraph: 把一辆仍可运行的旧车用于固定短途往返，优先维持可持续路线。
+      - text: 答案秘境原创设定《回灯城·人物档案》v1
+      - generic: "02"
+      - heading "出发前说明" [level=4]
+      - paragraph: 把人数、停靠点与返程条件公开，让乘车者参与判断。
+      - text: 答案秘境原创设定《回灯城·人物档案》v1
+    - heading "优势" [level=3]
+    - list:
+      - listitem: 能把运输任务安排在真实限制之内
+      - listitem: 对一整车人的安全有持续意识
+    - heading "盲点" [level=3]
+    - list:
+      - listitem: 过于稳妥时不愿试验新路线
+      - listitem: 沉默习惯可能让别人不知道风险存在
+    - heading "珍视之物" [level=3]
+    - list:
+      - listitem: 承诺必须包括回程
+      - listitem: 稳定比一次冒进更可持续
+  - region "为什么你像徐惟":
+    - paragraph: 从你的实际回答出发
+    - heading "为什么你像徐惟" [level=2]
+    - article:
+      - heading "更重视守成" [level=3]
+      - generic: 探索倾向
+      - paragraph: 在「走到水站，过滤泵比约定时间晚了一个钟头。」中，你选择「与队伍商定最晚等待时间，到点就返程。」。这题的信号位于信任已验证的办法（0.0）。综合本次回答，你的探索倾向为 34.9，接近徐惟在「更重视守成」上的参照值 36.0，差值 1.1。
+      - generic: 本次 34.9
+      - generic: 人物 36.0
+      - generic: 差值 1.1
+      - generic "查看回答依据"
+    - article:
+      - heading "更重视控制" [level=3]
+      - generic: 控制与互信
+      - paragraph: 在「储水已经不足四格，延迟的取水队该先向谁说明情况？」中，你选择「按楼层组织临时配给，留下下一次复查时间。」。这题的信号位于控制（0.0）。综合本次回答，你的控制与互信为 46.6，接近徐惟在「更重视控制」上的参照值 43.0，差值 3.6。
+      - generic: 本次 46.6
+      - generic: 人物 43.0
+      - generic: 差值 3.6
+      - generic "查看回答依据"
+    - article:
+      - heading "更重视原地重建" [level=3]
+      - generic: 探索与重建
+      - paragraph: 在「你找到了能修复水泵的零件，却要用备用电池交换。」中，你选择「交换并立刻修泵，把黑暗时间安排进今晚的计划。」。这题的信号位于原地重建（100.0）。综合本次回答，你的探索与重建为 55.2，接近徐惟在「更重视原地重建」上的参照值 66.0，差值 10.8。
+      - generic: 本次 55.2
+      - generic: 人物 66.0
+      - generic: 差值 10.8
+      - generic "查看回答依据"
+  - region "你和徐惟哪里不同":
+    - paragraph: 相似，仍保留距离
+    - heading "你和徐惟哪里不同" [level=2]
+    - article:
+      - heading "压力节奏" [level=3]
+      - paragraph: 在「取水前的三项准备，哪一项先完成？」中，你选择「清点容器并教会轮换搬运。 → 核实路线与回程时间。 → 建立一旦失联就能执行的求援约定。」。这题的信号位于敏锐感受压力（0.0）。综合本次回答，你在压力节奏上比徐惟更倾向于敏锐感受压力：你的 33.9 与人物的 82.0 相差 48.1。差异对应人物档案中的「更重视稳定」，不表示能力高低。
+      - generic: 本次 33.9 / 人物 82.0 · 差值 48.1
+    - article:
+      - heading "行动秩序" [level=3]
+      - paragraph: 在「停水第二天，门外的人借走了你最后两桶清水。」中，你选择「借出两桶，登记对方所在楼层，约好一起找水。」。这题的信号位于临场应变（0.0）。综合本次回答，你在行动秩序上比徐惟更倾向于临场应变：你的 53.2 与人物的 81.0 相差 27.8。差异对应人物档案中的「更重视秩序」，不表示能力高低。
+      - generic: 本次 53.2 / 人物 81.0 · 差值 27.8
+  - region "本次倾向与人物参照":
+    - heading "本次倾向与人物参照" [level=2]
+    - paragraph: 数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。
+    - strong: 社交动能
+    - meter "社交动能本次倾向"
+    - generic: 你 45.9 · 人物 35.0
+    - strong: 探索倾向
+    - meter "探索倾向本次倾向"
+    - generic: 你 34.9 · 人物 36.0
+    - strong: 决策温度
+    - meter "决策温度本次倾向"
+    - generic: 你 38.7 · 人物 60.0
+    - strong: 行动秩序
+    - meter "行动秩序本次倾向"
+    - generic: 你 53.2 · 人物 81.0
+    - strong: 风险姿态
+    - meter "风险姿态本次倾向"
+    - generic: 你 38.5 · 人物 22.0
+    - strong: 主导倾向
+    - meter "主导倾向本次倾向"
+    - generic: 你 59.9 · 人物 49.0
+    - strong: 原则弹性
+    - meter "原则弹性本次倾向"
+    - generic: 你 57.2 · 人物 77.0
+    - strong: 压力节奏
+    - meter "压力节奏本次倾向"
+    - generic: 你 33.9 · 人物 82.0
+    - strong: 控制与互信
+    - meter "控制与互信本次倾向"
+    - generic: 你 46.6 · 人物 43.0
+    - strong: 探索与重建
+    - meter "探索与重建本次倾向"
+    - generic: 你 55.2 · 人物 66.0
+    - strong: 弹性与秩序
+    - meter "弹性与秩序本次倾向"
+    - generic: 你 50.8 · 人物 78.0
+    - generic "人物偏好与原始排序"
+  - region "与你相近的另外几位":
+    - heading "与你相近的另外几位" [level=2]
+    - paragraph: 取自本次原始排名，不是预先固定的推荐名单。
+    - article:
+      - img "罗晴"
+      - heading "罗晴" [level=3]
+      - paragraph: 19岁，休学学生，纸质地图记录员
+      - generic: 相似度 77.9%
+    - article:
+      - img "乔岚"
+      - heading "乔岚" [level=3]
+      - paragraph: 47岁，原粮油店经营者，安置楼物资登记员
+      - generic: 相似度 77.2%
+    - article:
+      - img "何砚"
+      - heading "何砚" [level=3]
+      - paragraph: 45岁，原社区治安工作人员，夜间轮值协调人
+      - generic: 相似度 76.9%
+  - generic "人物来源与解读边界"
+  - paragraph: 保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。
+  - link "查看阶段画像":
+    - /url: /my-mystery
+  - link "去另一个世界，看看不同的你":
+    - /url: /worlds
+  - generic "深入解读与报告预留"
+  - generic: "03"
+  - paragraph: TRAITS / 身份关键词
+  - heading "稳妥、守时、担责、实路" [level=2]
+  - list "身份关键词":
+    - listitem: 稳妥 ·
+    - listitem: 守时 ·
+    - listitem: 担责 ·
+    - listitem: 实路
+  - generic: "04"
+  - paragraph: SAVED / 已收入秘境
+  - heading "这次探索已收入你的秘境。" [level=2]
+  - paragraph: 这次探索已经保留；你可以在“我的秘境”重新查看它。
+  - generic: "05"
+  - paragraph: WHAT NEXT / 接下来
+  - heading "已保存到我的秘境；现在可以查看档案、身份图鉴，或新增一次测试。" [level=2]
+  - button "已保存到我的秘境" [disabled]:
+    - generic: 已保存到我的秘境
+    - generic: 已保存
+  - paragraph: 保存结果，累积阶段画像，收藏不同世界的身份。当前为本地账号演练，未接入真实登录。
+  - button "查看我的秘境"
+  - button "查看身份图鉴"
+  - button "再测一次"
+  - button "返回首页"
+  - button "分享我的身份"
+  - button "查看本次记录"
+- paragraph
+- alert

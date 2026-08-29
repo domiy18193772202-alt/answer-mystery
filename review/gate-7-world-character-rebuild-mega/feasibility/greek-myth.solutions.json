@@ -1,0 +1,51 @@
+{
+  "testId": "test.gate7.greek-myth.main",
+  "results": [
+    {
+      "characterId": "character.gate7.greek-myth.prometheus",
+      "relaxedStatus": 0,
+      "relaxedBestMargin": -47.23381193577669,
+      "relaxedDiagnosticVector": {
+        "socialEnergy": 29.770159163385134,
+        "exploration": 41.896593359021054,
+        "decisionWarmth": 61.44941970708485,
+        "structure": 25.258176334201142,
+        "risk": 70.66666666666669,
+        "dominance": 48.499542133043164,
+        "principle": 54.345499178672206,
+        "stress": 66.37812539588263,
+        "desireVsResponsibility": 68.70422068344392,
+        "fateVsRebellion": 72.99382716049382,
+        "homeVsGlory": 40.3239592415782
+      },
+      "limitingComparators": [
+        "character.gate7.greek-myth.ariadne",
+        "character.gate7.greek-myth.artemis",
+        "character.gate7.greek-myth.heracles"
+      ]
+    },
+    {
+      "characterId": "character.gate7.greek-myth.antigone",
+      "relaxedStatus": 0,
+      "relaxedBestMargin": -13.537852043676278,
+      "relaxedDiagnosticVector": {
+        "socialEnergy": 44.28155965596632,
+        "exploration": 29.724989220191418,
+        "decisionWarmth": 68.81272895996442,
+        "structure": 27.969348659003852,
+        "risk": 62.39949405033321,
+        "dominance": 48.64681867440524,
+        "principle": 78.65541813800466,
+        "stress": 46.13119624777849,
+        "desireVsResponsibility": 74.60729609616997,
+        "fateVsRebellion": 59.65847547712981,
+        "homeVsGlory": 40.606918681135774
+      },
+      "limitingComparators": [
+        "character.gate7.greek-myth.persephone",
+        "character.gate7.greek-myth.ariadne",
+        "character.gate7.greek-myth.heracles"
+      ]
+    }
+  ]
+}

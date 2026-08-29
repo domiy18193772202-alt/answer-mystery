@@ -1,0 +1,29 @@
+- alert: 答案秘境｜回响门庭
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - button "退出":
+    - generic: ‹
+    - text: 退出
+  - generic: 山海经秘境
+  - generic: 01 / 15
+  - progressbar "探索进度：1/15"
+- main:
+  - region "当前旅程":
+    - text: 入山
+    - paragraph: 用意象找到观察的位置，辨认无言的边界。
+  - paragraph: 意象亲近 / 01
+  - heading "雾散后，哪幅山海意象让你愿意停留？" [level=1]
+  - paragraph: 你还没有目的地。选择吸引你的观察位置；这不是辨认异兽的知识题。
+  - group "答案选项":
+    - button "贴近浪面，看小鸟一次次衔石。":
+      - strong: 贴近浪面，看小鸟一次次衔石。
+    - button "仰望山脊，等巨大的眼睛缓缓睁开。":
+      - strong: 仰望山脊，等巨大的眼睛缓缓睁开。
+    - button "越过云层，看羽翼怎样改变天地的尺度。":
+      - strong: 越过云层，看羽翼怎样改变天地的尺度。
+  - button "上一题" [disabled]
+  - button "确认这一选择" [disabled]:
+    - generic: 确认这一选择
+    - generic: 继续
+- paragraph

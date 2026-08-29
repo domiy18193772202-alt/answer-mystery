@@ -4,6 +4,7 @@ import { resolve, sep } from 'node:path';
 import { drizzle } from 'drizzle-orm/postgres-js';
 import { migrate } from 'drizzle-orm/postgres-js/migrator';
 import postgres from 'postgres';
+import { loadGate6BaselineAdapter } from './gate-7-baseline-adapter';
 import {
   createPostgresCloudIdentityPersistence,
   createPostgresGrowthPersistence,
@@ -14,7 +15,7 @@ export const GATE6_MIGRATIONS = resolve('packages/database/drizzle');
 export const GATE6_ROOT_DATABASE_URL = process.env.TEST_DATABASE_URL;
 
 /** Every database created here is a uniquely named, loopback-only, disposable test database. */
-export async function openGate6Database(baselineOnly = false) {
+export async function openGate6Database(baselineOnly: boolean | 'gate6' = false) {
   if (!GATE6_ROOT_DATABASE_URL)
     throw new Error('TEST_DATABASE_URL is required for real PostgreSQL verification');
   const root = new URL(GATE6_ROOT_DATABASE_URL);
@@ -39,7 +40,9 @@ export async function openGate6Database(baselineOnly = false) {
     const journal = JSON.parse(
       readFileSync(resolve(GATE6_MIGRATIONS, 'meta/_journal.json'), 'utf8'),
     ) as { entries: { idx: number; tag: string }[] };
-    const entries = journal.entries.filter((entry) => entry.idx <= 6);
+    const entries = journal.entries.filter(
+      (entry) => entry.idx <= (baselineOnly === 'gate6' ? 8 : 6),
+    );
     for (const entry of entries)
       copyFileSync(
         resolve(GATE6_MIGRATIONS, entry.tag + '.sql'),
@@ -54,9 +57,16 @@ export async function openGate6Database(baselineOnly = false) {
       rmSync(folder, { recursive: true, force: true });
   }
   const options = { databaseUrl: url.toString(), maximumConnections: 8 };
-  const cloud = createPostgresCloudIdentityPersistence(options);
-  const studio = createPostgresStudioPersistence(options);
-  const growth = createPostgresGrowthPersistence(options);
+  const legacy = baselineOnly ? await loadGate6BaselineAdapter() : undefined;
+  const cloud = (
+    legacy?.createPostgresCloudIdentityPersistence ?? createPostgresCloudIdentityPersistence
+  )(options);
+  const studio = (legacy?.createPostgresStudioPersistence ?? createPostgresStudioPersistence)(
+    options,
+  );
+  const growth = (legacy?.createPostgresGrowthPersistence ?? createPostgresGrowthPersistence)(
+    options,
+  );
   return {
     name,
     url: url.toString(),

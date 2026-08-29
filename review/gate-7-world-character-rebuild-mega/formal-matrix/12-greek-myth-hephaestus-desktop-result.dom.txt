@@ -1,0 +1,682 @@
+- RootWebArea "答案秘境｜回响门庭"
+- none
+- none
+- none
+- complementary
+- none
+- banner
+- main
+- generic
+- generic
+- strong
+- none
+- StaticText "正式 Client 组件 / 合成回答 / 无用户记录"
+- button "查看示例回答"
+- button "答案秘境"
+- none
+- StaticText "RESULT / 01"
+- region "01 Identity / 身份"
+- none
+- region "火与锻造技艺相关的神祇"
+- region "为什么你像赫淮斯托斯"
+- region "你和赫淮斯托斯哪里不同"
+- region "本次倾向与人物参照"
+- region "与你相近的另外几位"
+- generic
+- none
+- generic
+- paragraph
+- generic
+- alert
+- StaticText "DRAFT · 只读预览"
+- InlineTextBox "正式 Client 组件 / 合成回答 / 无用户记录"
+- StaticText "查看示例回答"
+- StaticText "答案秘境"
+- InlineTextBox "RESULT / 01"
+- none
+- StaticText "01 / IDENTITY"
+- generic
+- paragraph
+- heading "火与锻造技艺相关的神祇"
+- paragraph
+- DescriptionList
+- heading "留下这些事迹的人"
+- list
+- none
+- generic
+- generic
+- generic
+- paragraph
+- heading "为什么你像赫淮斯托斯"
+- none
+- article
+- article
+- article
+- paragraph
+- heading "你和赫淮斯托斯哪里不同"
+- article
+- article
+- heading "本次倾向与人物参照"
+- paragraph
+- none
+- none
+- strong
+- none
+- meter "社交动能本次倾向": 35.925926208496094
+- none
+- StaticText "你 "
+- StaticText "35.9"
+- StaticText " · 人物 "
+- StaticText "22.0"
+- none
+- strong
+- none
+- meter "探索倾向本次倾向": 58.426231384277344
+- none
+- StaticText "你 "
+- StaticText "58.4"
+- StaticText " · 人物 "
+- StaticText "77.0"
+- none
+- strong
+- none
+- meter "决策温度本次倾向": 27.877696990966797
+- none
+- StaticText "你 "
+- StaticText "27.9"
+- StaticText " · 人物 "
+- StaticText "47.0"
+- none
+- strong
+- none
+- meter "行动秩序本次倾向": 73.00574493408203
+- none
+- StaticText "你 "
+- StaticText "73.0"
+- StaticText " · 人物 "
+- StaticText "85.0"
+- none
+- strong
+- none
+- meter "风险姿态本次倾向": 20.14666748046875
+- none
+- StaticText "你 "
+- StaticText "20.1"
+- StaticText " · 人物 "
+- StaticText "39.0"
+- none
+- strong
+- none
+- meter "主导倾向本次倾向": 39.054725646972656
+- none
+- StaticText "你 "
+- StaticText "39.1"
+- StaticText " · 人物 "
+- StaticText "35.0"
+- none
+- strong
+- none
+- meter "原则弹性本次倾向": 36.12980651855469
+- none
+- StaticText "你 "
+- StaticText "36.1"
+- StaticText " · 人物 "
+- StaticText "64.0"
+- none
+- strong
+- none
+- meter "压力节奏本次倾向": 37.931034088134766
+- none
+- StaticText "你 "
+- StaticText "37.9"
+- StaticText " · 人物 "
+- StaticText "79.0"
+- none
+- strong
+- none
+- meter "欲望与责任本次倾向": 52.75188064575195
+- none
+- StaticText "你 "
+- StaticText "52.8"
+- StaticText " · 人物 "
+- StaticText "73.0"
+- none
+- strong
+- none
+- meter "命运与反抗本次倾向": 36.810184478759766
+- none
+- StaticText "你 "
+- StaticText "36.8"
+- StaticText " · 人物 "
+- StaticText "55.0"
+- none
+- strong
+- none
+- meter "家园与荣耀本次倾向": 51.563507080078125
+- none
+- StaticText "你 "
+- StaticText "51.6"
+- StaticText " · 人物 "
+- StaticText "31.0"
+- group
+- heading "与你相近的另外几位"
+- paragraph
+- none
+- article
+- article
+- article
+- group
+- paragraph
+- link "查看阶段画像"
+- link "去另一个世界，看看不同的你"
+- group
+- none
+- none
+- StaticText "03"
+- none
+- paragraph
+- heading "制器、耐心、独创、实作"
+- list "身份关键词"
+- StaticText "本页为 Studio 合成回答的只读预览；没有创建用户测试、Guest Claim、阶段画像、分享或付费记录。"
+- generic
+- InlineTextBox "DRAFT · 只读预览"
+- InlineTextBox "查看示例回答"
+- InlineTextBox "答案秘境"
+- InlineTextBox "01 / IDENTITY"
+- image "赫淮斯托斯的独立人物画面"
+- generic
+- generic
+- StaticText "人物档案 · "
+- StaticText "神话叙事"
+- StaticText "火与锻造技艺相关的神祇"
+- StaticText "赫淮斯托斯的形象把身体差异、受排斥经验与卓越技艺并置。他制作阿喀琉斯的盾，也在史诗中以独特办法改变冲突。档案不把身体状况当作人格原因，关注的是技艺、耐心与作品如何进入共同生活。"
+- none
+- term "所属"
+- definition
+- none
+- term "身份类型"
+- definition
+- none
+- term "人物称号"
+- definition
+- StaticText "留下这些事迹的人"
+- listitem
+- listitem
+- heading "优势"
+- list
+- heading "盲点"
+- list
+- heading "珍视之物"
+- list
+- StaticText "从你的实际回答出发"
+- StaticText "为什么你像"
+- StaticText "赫淮斯托斯"
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "39.1"
+- none
+- StaticText "人物 "
+- StaticText "35.0"
+- none
+- StaticText "差值 "
+- StaticText "4.1"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "73.0"
+- none
+- StaticText "人物 "
+- StaticText "85.0"
+- none
+- StaticText "差值 "
+- StaticText "12.0"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "35.9"
+- none
+- StaticText "人物 "
+- StaticText "22.0"
+- none
+- StaticText "差值 "
+- StaticText "13.9"
+- group
+- StaticText "相似，仍保留距离"
+- StaticText "你和"
+- StaticText "赫淮斯托斯"
+- StaticText "哪里不同"
+- heading "压力节奏"
+- paragraph
+- StaticText "本次 "
+- StaticText "37.9"
+- StaticText " / 人物 "
+- StaticText "79.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "41.1"
+- heading "原则弹性"
+- paragraph
+- StaticText "本次 "
+- StaticText "36.1"
+- StaticText " / 人物 "
+- StaticText "64.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "27.9"
+- StaticText "本次倾向与人物参照"
+- StaticText "数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。"
+- StaticText "社交动能"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "35.9"
+- InlineTextBox " · 人物 "
+- InlineTextBox "22.0"
+- StaticText "探索倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "58.4"
+- InlineTextBox " · 人物 "
+- InlineTextBox "77.0"
+- StaticText "决策温度"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "27.9"
+- InlineTextBox " · 人物 "
+- InlineTextBox "47.0"
+- StaticText "行动秩序"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "73.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "85.0"
+- StaticText "风险姿态"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "20.1"
+- InlineTextBox " · 人物 "
+- InlineTextBox "39.0"
+- StaticText "主导倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "39.1"
+- InlineTextBox " · 人物 "
+- InlineTextBox "35.0"
+- StaticText "原则弹性"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "36.1"
+- InlineTextBox " · 人物 "
+- InlineTextBox "64.0"
+- StaticText "压力节奏"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "37.9"
+- InlineTextBox " · 人物 "
+- InlineTextBox "79.0"
+- StaticText "欲望与责任"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "52.8"
+- InlineTextBox " · 人物 "
+- InlineTextBox "73.0"
+- StaticText "命运与反抗"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "36.8"
+- InlineTextBox " · 人物 "
+- InlineTextBox "55.0"
+- StaticText "家园与荣耀"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "51.6"
+- InlineTextBox " · 人物 "
+- InlineTextBox "31.0"
+- none
+- DisclosureTriangle "人物偏好与原始排序"
+- none
+- StaticText "与你相近的另外几位"
+- StaticText "取自本次原始排名，不是预先固定的推荐名单。"
+- image "珀耳塞福涅"
+- heading "珀耳塞福涅"
+- paragraph
+- StaticText "相似度 "
+- StaticText "78.3"
+- StaticText "%"
+- image "阿波罗"
+- heading "阿波罗"
+- paragraph
+- StaticText "相似度 "
+- StaticText "78.0"
+- StaticText "%"
+- image "赫拉"
+- heading "赫拉"
+- paragraph
+- StaticText "相似度 "
+- StaticText "77.5"
+- StaticText "%"
+- none
+- DisclosureTriangle "人物来源与解读边界"
+- none
+- StaticText "保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。"
+- StaticText "查看阶段画像"
+- StaticText "去另一个世界，看看不同的你"
+- none
+- DisclosureTriangle "深入解读与报告预留"
+- none
+- InlineTextBox "03"
+- StaticText "TRAITS / 身份关键词"
+- StaticText "制器、耐心、独创、实作"
+- listitem
+- listitem
+- listitem
+- listitem
+- InlineTextBox "本页为 Studio 合成回答的只读预览；没有创建用户测试、Guest Claim、阶段画像、分"
+- InlineTextBox "享或付费记录。"
+- none
+- paragraph
+- heading "赫淮斯托斯"
+- paragraph
+- none
+- strong
+- none
+- StaticText "%"
+- LineBreak "
+"
+- StaticText "契合度"
+- InlineTextBox "人物档案 · "
+- InlineTextBox "神话叙事"
+- InlineTextBox "火与锻造技艺相关的神祇"
+- InlineTextBox "赫淮斯托斯的形象把身体差异、受排斥经验与卓越技艺并置。他制作阿喀琉斯的"
+- InlineTextBox "盾，也在史诗中以独特办法改变冲突。档案不把身体状况当作人格原因，关注的是"
+- InlineTextBox "技艺、耐心与作品如何进入共同生活。"
+- StaticText "所属"
+- StaticText "锻造工坊"
+- StaticText "身份类型"
+- StaticText "奥林匹斯神祇"
+- StaticText "人物称号"
+- StaticText "让不被看好的手做出真正的作品"
+- InlineTextBox "留下这些事迹的人"
+- none
+- StaticText "01"
+- none
+- heading "锻造英雄之盾"
+- paragraph
+- StaticText "荷马《伊利亚特》第十八卷、第二十一卷"
+- none
+- StaticText "02"
+- none
+- heading "以火助战"
+- paragraph
+- StaticText "荷马《伊利亚特》第十八卷、第二十一卷"
+- StaticText "优势"
+- listitem
+- listitem
+- StaticText "盲点"
+- listitem
+- listitem
+- StaticText "珍视之物"
+- listitem
+- listitem
+- InlineTextBox "从你的实际回答出发"
+- InlineTextBox "为什么你像"
+- InlineTextBox "赫淮斯托斯"
+- heading "更重视协同"
+- none
+- StaticText "主导倾向"
+- StaticText "在「你发现赛场的规则只允许一种人获胜。」中，你选择「先帮助被排除者展示能力，再争取裁判修改。」。这题的信号位于配合与支持（0.0）。综合本次回答，你的主导倾向为 39.1，接近赫淮斯托斯在「更重视协同」上的参照值 35.0，差值 4.1。"
+- InlineTextBox "本次 "
+- InlineTextBox "39.1"
+- InlineTextBox "人物 "
+- InlineTextBox "35.0"
+- InlineTextBox "差值 "
+- InlineTextBox "4.1"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "更重视秩序"
+- none
+- StaticText "行动秩序"
+- StaticText "在「神谕告诉你结果，却拒绝说明代价。」中，你选择「追问受影响的人和可能的损失，再决定是否行动。」。这题的信号位于事先建立秩序（100.0）。综合本次回答，你的行动秩序为 73.0，接近赫淮斯托斯在「更重视秩序」上的参照值 85.0，差值 12.0。"
+- InlineTextBox "本次 "
+- InlineTextBox "73.0"
+- InlineTextBox "人物 "
+- InlineTextBox "85.0"
+- InlineTextBox "差值 "
+- InlineTextBox "12.0"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "更重视内敛"
+- none
+- StaticText "社交动能"
+- StaticText "在「迷宫出口就在眼前，线团却仍系着身后的伙伴。」中，你选择「先固定线团再探明出口，让归路不只靠自己。」。这题的信号位于独立蓄能（0.0）。综合本次回答，你的社交动能为 35.9，接近赫淮斯托斯在「更重视内敛」上的参照值 22.0，差值 13.9。"
+- InlineTextBox "本次 "
+- InlineTextBox "35.9"
+- InlineTextBox "人物 "
+- InlineTextBox "22.0"
+- InlineTextBox "差值 "
+- InlineTextBox "13.9"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- InlineTextBox "相似，仍保留距离"
+- InlineTextBox "你和"
+- InlineTextBox "赫淮斯托斯"
+- InlineTextBox "哪里不同"
+- StaticText "压力节奏"
+- StaticText "在「如果无人歌唱你的名字，你还愿意完成那项劳作吗？」中，你选择「希望它也被看见，让荣誉带来继续行动的力量。」。这题的信号位于敏锐感受压力（0.0）。综合本次回答，你在压力节奏上比赫淮斯托斯更倾向于敏锐感受压力：你的 37.9 与人物的 79.0 相差 41.1。差异对应人物档案中的「更重视稳定」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "37.9"
+- InlineTextBox " / 人物 "
+- InlineTextBox "79.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "41.1"
+- StaticText "原则弹性"
+- StaticText "在「王的命令与亲人的葬礼冲突，你让哪一个先落地？」中，你选择「先遵守公共命令，再寻找能被共同接受的悼念方式。」。这题的信号位于灵活权衡（0.0）。综合本次回答，你在原则弹性上比赫淮斯托斯更倾向于灵活权衡：你的 36.1 与人物的 64.0 相差 27.9。差异对应人物档案中的「更重视守则」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "36.1"
+- InlineTextBox " / 人物 "
+- InlineTextBox "64.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "27.9"
+- InlineTextBox "本次倾向与人物参照"
+- InlineTextBox "数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。"
+- InlineTextBox "社交动能"
+- generic
+- InlineTextBox "探索倾向"
+- generic
+- InlineTextBox "决策温度"
+- generic
+- InlineTextBox "行动秩序"
+- generic
+- InlineTextBox "风险姿态"
+- generic
+- InlineTextBox "主导倾向"
+- generic
+- InlineTextBox "原则弹性"
+- generic
+- InlineTextBox "压力节奏"
+- generic
+- InlineTextBox "欲望与责任"
+- generic
+- InlineTextBox "命运与反抗"
+- generic
+- InlineTextBox "家园与荣耀"
+- generic
+- none
+- none
+- StaticText "人物偏好与原始排序"
+- InlineTextBox "与你相近的另外几位"
+- InlineTextBox "取自本次原始排名，不是预先固定的推荐名单。"
+- StaticText "珀耳塞福涅"
+- StaticText "得墨忒耳之女；地上与冥界之间的神祇"
+- InlineTextBox "相似度 "
+- InlineTextBox "78.3"
+- InlineTextBox "%"
+- StaticText "阿波罗"
+- StaticText "与音乐、预言、弓术和秩序相连的神祇"
+- InlineTextBox "相似度 "
+- InlineTextBox "78.0"
+- InlineTextBox "%"
+- StaticText "赫拉"
+- StaticText "奥林匹斯王后；婚姻与权位相关神祇"
+- InlineTextBox "相似度 "
+- InlineTextBox "77.5"
+- InlineTextBox "%"
+- none
+- none
+- StaticText "人物来源与解读边界"
+- InlineTextBox "保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。"
+- InlineTextBox "查看阶段画像"
+- InlineTextBox "去另一个世界，看看不同的你"
+- none
+- none
+- StaticText "深入解读与报告预留"
+- InlineTextBox "TRAITS / 身份关键词"
+- InlineTextBox "制器、耐心、独创、实"
+- InlineTextBox "作"
+- StaticText "制器"
+- generic
+- StaticText "耐心"
+- generic
+- StaticText "独创"
+- generic
+- StaticText "实作"
+- StaticText "你在希腊神话秘境最接近"
+- StaticText "赫淮斯托斯"
+- StaticText "让不被看好的手做出真正的作品"
+- StaticText "78.6"
+- InlineTextBox "%"
+- InlineTextBox "
+"
+- InlineTextBox "契合度"
+- InlineTextBox "所属"
+- InlineTextBox "锻造工坊"
+- InlineTextBox "身份类型"
+- InlineTextBox "奥林匹斯神祇"
+- InlineTextBox "人物称号"
+- InlineTextBox "让不被看好的手做出真正的作品"
+- InlineTextBox "01"
+- StaticText "锻造英雄之盾"
+- StaticText "在《伊利亚特》中为阿喀琉斯制作描绘生活与城邦的盾。"
+- InlineTextBox "荷马《伊利亚特》第十八卷、第二十一卷"
+- InlineTextBox "02"
+- StaticText "以火助战"
+- StaticText "在河神与阿喀琉斯的冲突中运用火的力量，结束难以处理的局面。"
+- InlineTextBox "荷马《伊利亚特》第十八卷、第二十一卷"
+- InlineTextBox "优势"
+- ListMarker "• "
+- StaticText "能让复杂想象变成可使用的作品"
+- ListMarker "• "
+- StaticText "愿意长期打磨别人看不到的细节"
+- InlineTextBox "盲点"
+- ListMarker "• "
+- StaticText "专注作品时可能回避直接关系沟通"
+- ListMarker "• "
+- StaticText "受排斥后的防备会使善意也难进入"
+- InlineTextBox "珍视之物"
+- ListMarker "• "
+- StaticText "价值不由外形与出身决定"
+- ListMarker "• "
+- StaticText "技艺应当连接人的生活"
+- StaticText "更重视协同"
+- InlineTextBox "主导倾向"
+- InlineTextBox "在「你发现赛场的规则只允许一种人获胜。」中，你选择「先帮助被排除者展示能力，再争取裁判修改。」。这题的信号位于配合与支持（0.0）。综合本次回答，你的"
+- InlineTextBox "主导倾向为 39.1，接近赫淮斯托斯在「更重视协同」上的参照值 35.0，差值 4.1。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "更重视秩序"
+- InlineTextBox "行动秩序"
+- InlineTextBox "在「神谕告诉你结果，却拒绝说明代价。」中，你选择「追问受影响的人和可能的损失，再决定是否行动。」。这题的信号位于事先建立秩序（100.0）。综合本次回"
+- InlineTextBox "答，你的行动秩序为 73.0，接近赫淮斯托斯在「更重视秩序」上的参照值 85.0，差值 12.0。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "更重视内敛"
+- InlineTextBox "社交动能"
+- InlineTextBox "在「迷宫出口就在眼前，线团却仍系着身后的伙伴。」中，你选择「先固定线团再探明出口，让归路不只靠自己。」。这题的信号位于独立蓄能（0.0）。综合本次回"
+- InlineTextBox "答，你的社交动能为 35.9，接近赫淮斯托斯在「更重视内敛」上的参照值 22.0，差值 13.9。"
+- none
+- none
+- StaticText "查看回答依据"
+- InlineTextBox "压力节奏"
+- InlineTextBox "在「如果无人歌唱你的名字，你还愿意完成那项劳作吗？」中，你选择「希望它也"
+- InlineTextBox "被看见，让荣誉带来继续行动的力量。」。这题的信号位于敏锐感受压力（0.0）。综"
+- InlineTextBox "合本次回答，你在压力节奏上比赫淮斯托斯更倾向于敏锐感受压力：你的 37.9 与"
+- InlineTextBox "人物的 79.0 相差 41.1。差异对应人物档案中的「更重视稳定」，不表示能力高低。"
+- InlineTextBox "原则弹性"
+- InlineTextBox "在「王的命令与亲人的葬礼冲突，你让哪一个先落地？」中，你选择「先遵守公共"
+- InlineTextBox "命令，再寻找能被共同接受的悼念方式。」。这题的信号位于灵活权衡（0.0）。综合"
+- InlineTextBox "本次回答，你在原则弹性上比赫淮斯托斯更倾向于灵活权衡：你的 36.1 与人物的 "
+- InlineTextBox "64.0 相差 27.9。差异对应人物档案中的「更重视守则」，不表示能力高低。"
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- InlineTextBox "人物偏好与原始排序"
+- InlineTextBox "珀耳塞福涅"
+- InlineTextBox "得墨忒耳之女；地上与冥界之间的神祇"
+- InlineTextBox "阿波罗"
+- InlineTextBox "与音乐、预言、弓术和秩序相连的神祇"
+- InlineTextBox "赫拉"
+- InlineTextBox "奥林匹斯王后；婚姻与权位相关神祇"
+- InlineTextBox "人物来源与解读边界"
+- InlineTextBox "深入解读与报告预留"
+- InlineTextBox "制器"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "耐心"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "独创"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "实作"
+- InlineTextBox "你在希腊神话秘境最接近"
+- InlineTextBox "赫淮斯托斯"
+- InlineTextBox "让不被看好的手做出真正的作品"
+- InlineTextBox "78.6"
+- InlineTextBox "锻造英雄之盾"
+- InlineTextBox "在《伊利亚特》中为阿喀琉斯制作描绘生活与城邦的盾。"
+- InlineTextBox "以火助战"
+- InlineTextBox "在河神与阿喀琉斯的冲突中运用火的力量，结束难以处理的局面。"
+- none
+- InlineTextBox "能让复杂想象变成可使用的作品"
+- none
+- InlineTextBox "愿意长期打磨别人看不到的细节"
+- none
+- InlineTextBox "专注作品时可能回避直接关系沟通"
+- none
+- InlineTextBox "受排斥后的防备会使善意也难进入"
+- none
+- InlineTextBox "价值不由外形与出身决定"
+- none
+- InlineTextBox "技艺应当连接人的生活"
+- InlineTextBox "更重视协同"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "更重视秩序"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "更重视内敛"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "·"
+- InlineTextBox "·"
+- InlineTextBox "·"

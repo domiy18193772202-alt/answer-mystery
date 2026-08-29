@@ -1,0 +1,40 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - button "退出":
+    - generic: ‹
+    - text: 退出
+  - generic: 王者荣耀秘境
+  - generic: 探索进度
+  - generic: 04 / 16
+  - progressbar "探索进度：4/16"
+- main:
+  - region "当前旅程":
+    - text: 开局
+    - paragraph: 先决定信息、资源与队友之间的节奏。
+  - paragraph: 资源协商 / 04
+  - heading "队友让出一片野区资源，你怎样回应？" [level=1]
+  - paragraph: 你和队友都处在装备成长的节点。拿资源能加快自己的强势期，也会延后对方的节奏。
+  - radiogroup "答案选项":
+    - radio "A 说明自己的成长节点，拿关键部分并约定下一轮归还。 选择":
+      - generic: A
+      - strong: 说明自己的成长节点，拿关键部分并约定下一轮归还。
+      - generic: 选择
+    - radio "B 让队友先拿，自己去边线寻找较安全的收益。 选择":
+      - generic: B
+      - strong: 让队友先拿，自己去边线寻找较安全的收益。
+      - generic: 选择
+    - radio "C 集中到当前能带队推进的人，不默认必须是自己。 选择":
+      - generic: C
+      - strong: 集中到当前能带队推进的人，不默认必须是自己。
+      - generic: 选择
+    - radio "D 把资源拆开，保持两个人都能持续参战。 选择":
+      - generic: D
+      - strong: 把资源拆开，保持两个人都能持续参战。
+      - generic: 选择
+  - button "上一题"
+  - button "确认这一选择" [disabled]:
+    - generic: 确认这一选择
+    - generic: 继续
+- paragraph
+- alert

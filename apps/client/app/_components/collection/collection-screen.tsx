@@ -97,6 +97,7 @@ export function CollectionScreen({
                         entry.displayName,
                         entry.worldSlug ?? entry.worldId,
                         entry.worldName,
+                        entry.portraitAsset,
                       );
                       return (
                         <article

@@ -1,0 +1,76 @@
+- RootWebArea "答案秘境｜回响门庭"
+- none
+- none
+- none
+- complementary
+- main
+- generic
+- generic
+- strong
+- none
+- StaticText "正式 Client 组件 / 合成回答 / 无用户记录"
+- generic
+- image "蔡文姬的独立人物画面"
+- generic
+- button "立即查看完整结果"
+- generic
+- alert
+- StaticText "DRAFT · 只读预览"
+- InlineTextBox "正式 Client 组件 / 合成回答 / 无用户记录"
+- StaticText "军议散去，卷中留下你的成事方式。"
+- status
+- paragraph
+- heading "蔡文姬"
+- paragraph
+- none
+- strong "契合度 82.1%"
+- none
+- StaticText "%"
+- LineBreak "
+"
+- StaticText "契合度"
+- list "身份关键词"
+- StaticText "立即查看完整结果"
+- generic
+- InlineTextBox "DRAFT · 只读预览"
+- InlineTextBox "军议散去，卷中留下你的成事方式。"
+- StaticText "帐外风起"
+- StaticText "你在"
+- StaticText "三国秘境"
+- StaticText "最接近"
+- StaticText "把失散的记忆重新写回"
+- InlineTextBox "%"
+- InlineTextBox "
+"
+- InlineTextBox "契合度"
+- listitem
+- listitem
+- listitem
+- listitem
+- InlineTextBox "立即查看完整结果"
+- none
+- InlineTextBox "帐外风起"
+- InlineTextBox "你在"
+- InlineTextBox "三国秘境"
+- InlineTextBox "最接近"
+- InlineTextBox "把失散的记忆重新写回"
+- StaticText "记忆"
+- generic
+- StaticText "表达"
+- generic
+- StaticText "韧性"
+- generic
+- StaticText "珍惜"
+- InlineTextBox "记忆"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "表达"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "韧性"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "珍惜"
+- InlineTextBox "·"
+- InlineTextBox "·"
+- InlineTextBox "·"

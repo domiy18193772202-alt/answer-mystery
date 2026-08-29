@@ -1,0 +1,78 @@
+{
+  "key": "05-journey-west-sun-wukong-desktop-reveal",
+  "file": "screenshots/formal-matrix/05-journey-west-sun-wukong-desktop-reveal.jpg",
+  "world": "西游秘境",
+  "name": "孙悟空",
+  "characterId": "character.gate7.journey-west.sun-wukong",
+  "viewport": "1440x900",
+  "screen": "reveal",
+  "capture": "local Edge/Chrome CDP · Studio read-only Engine preview · formal Client components",
+  "outerViewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "frameMetrics": {
+    "clientWidth": 1440,
+    "clientHeight": 900,
+    "scrollWidth": 1440,
+    "scrollHeight": 900,
+    "overflowX": false,
+    "reduced": "false",
+    "roleImages": [
+      {
+        "label": "孙悟空的独立人物画面",
+        "background": "url(\"http://localhost:3100/assets/gate-7/sun-wukong.webp\")"
+      }
+    ],
+    "images": []
+  },
+  "assertions": {
+    "exactScreenshotViewport": true,
+    "name": true,
+    "profile": false,
+    "deeds": false,
+    "why": false,
+    "difference": false,
+    "topMatches": true,
+    "revealOpening": true,
+    "honorNameNotGeneric": true,
+    "noHorizontalOverflow": true,
+    "revealFitsViewport": true,
+    "allImagesLoaded": true,
+    "backgroundPresent": true,
+    "referencedAssetsPresent": true
+  },
+  "capturedAt": "2026-08-29T04:53:47.670Z",
+  "sha256": "4b958ac91707b0096100b79faabd9ac8bbe87ff181c055602f3429b4b2819cdf",
+  "bytes": 183752,
+  "acceptance": {
+    "version": "CHATGPT_F3_SCREEN_AWARE_ASSET_SOURCE_V1",
+    "requiredAssertions": [
+      "exactScreenshotViewport",
+      "name",
+      "honorNameNotGeneric",
+      "noHorizontalOverflow",
+      "backgroundPresent",
+      "referencedAssetsPresent",
+      "revealOpening",
+      "revealFitsViewport"
+    ],
+    "failedAssertions": [],
+    "pass": true,
+    "evaluatedAt": "2026-08-29T05:41:51.561Z",
+    "assetAudit": {
+      "checked": [
+        {
+          "kind": "background",
+          "raw": "url(\"http://localhost:3100/assets/gate-7/sun-wukong.webp\")",
+          "resolved": "assets/gate-7/sun-wukong.webp",
+          "exists": true,
+          "bytes": 191122
+        }
+      ],
+      "missing": [],
+      "pass": true
+    },
+    "lazyImageNote": "Offscreen Next/Image thumbnails may remain unloaded at top-of-page capture; acceptance verifies their source files exist and are non-empty instead of requiring every lazy image to be fetched."
+  }
+}

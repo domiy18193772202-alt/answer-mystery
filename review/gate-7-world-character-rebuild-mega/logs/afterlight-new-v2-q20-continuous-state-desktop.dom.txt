@@ -1,0 +1,48 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - button "退出":
+    - generic: ‹
+    - text: 退出
+  - generic: 末日秘境
+  - generic: 探索进度
+  - generic: 20 / 20
+  - progressbar "探索进度：20/20"
+- main:
+  - region "当前旅程":
+    - text: 第三日·重建
+    - paragraph: 把个人承担逐渐变成能够交接的共同生活。
+    - term: 秩序
+    - definition: "0"
+    - term: 电力
+    - definition: "0"
+    - term: 信任
+    - definition: "11"
+    - term: 净水
+    - definition: "7"
+  - paragraph: 代价与记忆 / 20
+  - heading "回灯城的第一份记录，最后一行你写什么？" [level=1]
+  - paragraph: 三日没有治好世界，却留下了实际作出的决定。水、电、互信和秩序都保存在本次路径里。
+  - radiogroup "答案选项":
+    - radio "A 写下尚未解决的问题，让后来者知道从哪里继续。 选择":
+      - generic: A
+      - strong: 写下尚未解决的问题，让后来者知道从哪里继续。
+      - generic: 选择
+    - radio "B 记住每个帮过忙的人，不让公共劳动只剩一个名字。 选择":
+      - generic: B
+      - strong: 记住每个帮过忙的人，不让公共劳动只剩一个名字。
+      - generic: 选择
+    - radio "C 保留曾经犯错的决定，包括自己付出的代价。 选择":
+      - generic: C
+      - strong: 保留曾经犯错的决定，包括自己付出的代价。
+      - generic: 选择
+    - radio "D 留出一页空白，让新来的人也能写下自己的安排。 选择":
+      - generic: D
+      - strong: 留出一页空白，让新来的人也能写下自己的安排。
+      - generic: 选择
+  - button "连续事件已记录" [disabled]
+  - button "完成这次探索" [disabled]:
+    - generic: 完成这次探索
+    - generic: 揭晓
+- paragraph
+- alert

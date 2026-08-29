@@ -1,0 +1,18 @@
+▲ Next.js 16.3.1 (webpack)
+✓ Running next.config.ts took 300ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 17.5s
+  Running TypeScript ...
+  Finished TypeScript in 14.5s ...
+  Collecting page data using 19 workers ...
+  Generating static pages using 19 workers (0/24) ...
+Error occurred prerendering page "/_global-error". Read more: https://nextjs.org/docs/messages/prerender-error
+  Generating static pages using 19 workers (6/24) 
+Error [InvariantError]: Invariant: Expected workStore to be initialized. This is a bug in Next.js.
+    at s (D:\Projects2\answer-mystery\apps\client\.next\gate7-baseline-build\apps\client\.next\server\chunks\381.js:170:2642)
+    at r (D:\Projects2\answer-mystery\apps\client\.next\gate7-baseline-build\apps\client\.next\server\chunks\381.js:170:2510)
+    at o (D:\Projects2\answer-mystery\apps\client\.next\gate7-baseline-build\apps\client\.next\server\chunks\381.js:168:41918)
+Export encountered an error on /_global-error/page: /_global-error, exiting the build.
+⨯ Next.js build worker exited with code: 1 and signal: null
+EXIT_CODE=1

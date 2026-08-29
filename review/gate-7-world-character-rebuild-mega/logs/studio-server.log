@@ -1,0 +1,29 @@
+▲ Next.js 16.3.1 (webpack)
+- Local:         http://localhost:3101
+- Network:       http://192.168.31.177:3101
+✓ Ready in 2.2s
+✓ Running next.config.ts took 208ms
+
+○ Compiling /[...studioPath] ...
+ GET /experience-preview 200 in 12.8s (next.js: 12.3s, application-code: 438ms)
+ GET /favicon.ico 200 in 128ms (next.js: 33ms, application-code: 95ms)
+○ Compiling /api/studio/state ...
+ GET /api/studio/state 401 in 3.7s (next.js: 3.4s, application-code: 298ms)
+ GET /experience-preview 200 in 670ms (next.js: 174ms, application-code: 495ms)
+ GET /api/studio/state 401 in 41ms (next.js: 7ms, application-code: 34ms)
+ GET /favicon.ico 200 in 143ms (next.js: 7ms, application-code: 136ms)
+ POST /api/studio/session 200 in 1476ms (next.js: 1096ms, application-code: 380ms)
+ GET /api/studio/state 200 in 4.7s (next.js: 674ms, application-code: 4.0s)
+ GET /api/studio/preview?testId=test.gate7.three-kingdoms.main&characterId=character.gate7.three-kingdoms.cai-wenji&preference=unrestricted 200 in 2.1s (next.js: 1060ms, application-code: 1058ms)
+ GET /api/studio/preview?testId=test.gate7.three-kingdoms.main&characterId=character.gate7.three-kingdoms.cai-wenji&preference=unrestricted 200 in 2.2s (next.js: 1199ms, application-code: 1040ms)
+ GET /experience-preview 200 in 2.3s (next.js: 1870ms, application-code: 458ms)
+ GET /experience-preview 200 in 69ms (next.js: 7ms, application-code: 62ms)
+ GET /favicon.ico 200 in 97ms (next.js: 5ms, application-code: 92ms)
+ GET /api/studio/state 200 in 5.2s (next.js: 1334ms, application-code: 3.9s)
+ GET /api/studio/preview?testId=test.gate7.three-kingdoms.main&characterId=character.gate7.three-kingdoms.cai-wenji&preference=unrestricted 200 in 1910ms (next.js: 946ms, application-code: 964ms)
+ GET /experience-preview 200 in 394ms (next.js: 317ms, application-code: 76ms)
+ GET /experience-preview 200 in 343ms (next.js: 27ms, application-code: 316ms)
+ GET /favicon.ico 200 in 51ms (next.js: 5ms, application-code: 47ms)
+ GET /api/studio/state 200 in 4.5s (next.js: 842ms, application-code: 3.7s)
+ GET /api/studio/preview?testId=test.gate7.three-kingdoms.main&characterId=character.gate7.three-kingdoms.cai-wenji&preference=unrestricted 200 in 1428ms (next.js: 632ms, application-code: 796ms)
+[?25h

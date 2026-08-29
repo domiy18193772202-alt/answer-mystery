@@ -1,0 +1,11 @@
+▲ Next.js 16.3.1 (webpack)
+- Local:         http://127.0.0.1:3101
+- Network:       http://127.0.0.1:3101
+✓ Ready in 2.4s
+✓ Running next.config.ts took 220ms
+
+○ Compiling / ...
+ GET / 200 in 6.4s (next.js: 5.7s, application-code: 654ms)
+○ Compiling /api/studio/state ...
+ GET /api/studio/state 200 in 7.6s (next.js: 3.3s, application-code: 4.3s)
+ GET /favicon.ico 200 in 7.9s (next.js: 7.4s, application-code: 572ms)

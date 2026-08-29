@@ -6,7 +6,8 @@ import type {
 } from '@answer-mystery/domain/studio-authoring';
 import {
   scoreAttempt,
-  type AnswerInput,
+  scoreTypedAttempt,
+  type TypedAnswerInput,
   type EngineModel,
   type GlobalDimensionId,
   type ScoreResult,
@@ -111,11 +112,21 @@ export class PublishedContentService {
 
   async score(
     testSlug: string,
-    answers: readonly AnswerInput[],
+    answers: readonly TypedAnswerInput[],
     versionNumber?: number,
   ): Promise<ScoreResult> {
     const definition = await this.find(testSlug, versionNumber);
     if (!definition) throw new StudioApplicationError('NOT_FOUND', '找不到已发布测试。');
+    if (definition.testVersion.snapshot.test.experience)
+      return scoreTypedAttempt(
+        definition.engineModel,
+        definition.testVersion.snapshot.questions.map((q) => ({
+          questionId: q.id,
+          type: q.type,
+          presentation: q.presentation,
+        })),
+        answers,
+      ).score;
     return scoreAttempt({
       model: definition.engineModel,
       answers,

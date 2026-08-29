@@ -1,0 +1,13 @@
+{
+  "database": "answer_mystery_gate7_test",
+  "scope": "local synthetic review only",
+  "tables": 48,
+  "triggers": 38,
+  "worlds": 7,
+  "tests": 12,
+  "questions": 172,
+  "characters": 208,
+  "completeProfiles": 136,
+  "jianghuWorldRows": 1,
+  "honorOfKingsWorldRows": 1
+}

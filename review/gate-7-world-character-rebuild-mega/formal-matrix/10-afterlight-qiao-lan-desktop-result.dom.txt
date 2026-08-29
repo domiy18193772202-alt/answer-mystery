@@ -1,0 +1,683 @@
+- RootWebArea "答案秘境｜回响门庭"
+- none
+- none
+- none
+- complementary
+- none
+- banner
+- main
+- generic
+- generic
+- strong
+- none
+- StaticText "正式 Client 组件 / 合成回答 / 无用户记录"
+- button "查看示例回答"
+- button "答案秘境"
+- none
+- StaticText "RESULT / 01"
+- region "01 Identity / 身份"
+- none
+- region "47岁，原粮油店经营者，安置楼物资登记员"
+- region "为什么你像乔岚"
+- region "你和乔岚哪里不同"
+- region "本次倾向与人物参照"
+- region "与你相近的另外几位"
+- generic
+- none
+- generic
+- paragraph
+- generic
+- alert
+- StaticText "DRAFT · 只读预览"
+- InlineTextBox "正式 Client 组件 / 合成回答 / 无用户记录"
+- StaticText "查看示例回答"
+- StaticText "答案秘境"
+- InlineTextBox "RESULT / 01"
+- none
+- StaticText "01 / IDENTITY"
+- generic
+- paragraph
+- heading "47岁，原粮油店经营者，安置楼物资登记员"
+- paragraph
+- DescriptionList
+- heading "留下这些事迹的人"
+- list
+- none
+- generic
+- generic
+- generic
+- paragraph
+- heading "为什么你像乔岚"
+- none
+- article
+- article
+- article
+- paragraph
+- heading "你和乔岚哪里不同"
+- article
+- article
+- heading "本次倾向与人物参照"
+- paragraph
+- none
+- none
+- strong
+- none
+- meter "社交动能本次倾向": 67.60360717773438
+- none
+- StaticText "你 "
+- StaticText "67.6"
+- StaticText " · 人物 "
+- StaticText "46.0"
+- none
+- strong
+- none
+- meter "探索倾向本次倾向": 21.25353240966797
+- none
+- StaticText "你 "
+- StaticText "21.3"
+- StaticText " · 人物 "
+- StaticText "35.0"
+- none
+- strong
+- none
+- meter "决策温度本次倾向": 35.86848449707031
+- none
+- StaticText "你 "
+- StaticText "35.9"
+- StaticText " · 人物 "
+- StaticText "46.0"
+- none
+- strong
+- none
+- meter "行动秩序本次倾向": 63.157894134521484
+- none
+- StaticText "你 "
+- StaticText "63.2"
+- StaticText " · 人物 "
+- StaticText "88.0"
+- none
+- strong
+- none
+- meter "风险姿态本次倾向": 40.79207992553711
+- none
+- StaticText "你 "
+- StaticText "40.8"
+- StaticText " · 人物 "
+- StaticText "24.0"
+- none
+- strong
+- none
+- meter "主导倾向本次倾向": 54.88565444946289
+- none
+- StaticText "你 "
+- StaticText "54.9"
+- StaticText " · 人物 "
+- StaticText "64.0"
+- none
+- strong
+- none
+- meter "原则弹性本次倾向": 45.37031173706055
+- none
+- StaticText "你 "
+- StaticText "45.4"
+- StaticText " · 人物 "
+- StaticText "83.0"
+- none
+- strong
+- none
+- meter "压力节奏本次倾向": 28.864864349365234
+- none
+- StaticText "你 "
+- StaticText "28.9"
+- StaticText " · 人物 "
+- StaticText "75.0"
+- none
+- strong
+- none
+- meter "控制与互信本次倾向": 46.8523063659668
+- none
+- StaticText "你 "
+- StaticText "46.9"
+- StaticText " · 人物 "
+- StaticText "48.0"
+- none
+- strong
+- none
+- meter "探索与重建本次倾向": 45.2353515625
+- none
+- StaticText "你 "
+- StaticText "45.2"
+- StaticText " · 人物 "
+- StaticText "72.0"
+- none
+- strong
+- none
+- meter "弹性与秩序本次倾向": 63.13695526123047
+- none
+- StaticText "你 "
+- StaticText "63.1"
+- StaticText " · 人物 "
+- StaticText "90.0"
+- group
+- heading "与你相近的另外几位"
+- paragraph
+- none
+- article
+- article
+- article
+- group
+- paragraph
+- link "查看阶段画像"
+- link "去另一个世界，看看不同的你"
+- group
+- none
+- none
+- StaticText "03"
+- none
+- paragraph
+- heading "清楚、节制、可信、较真"
+- list "身份关键词"
+- StaticText "本页为 Studio 合成回答的只读预览；没有创建用户测试、Guest Claim、阶段画像、分享或付费记录。"
+- generic
+- InlineTextBox "DRAFT · 只读预览"
+- InlineTextBox "查看示例回答"
+- InlineTextBox "答案秘境"
+- InlineTextBox "01 / IDENTITY"
+- image "乔岚的独立人物画面"
+- generic
+- generic
+- StaticText "人物档案 · "
+- StaticText "答案秘境原创履历"
+- StaticText "47岁，原粮油店经营者，安置楼物资登记员"
+- StaticText "乔岚熟悉每一种货物怎样到货、损耗与分装。停水初期她坚持锁住仓库，被误解为想控制资源；后来她把自己的库存也写到公共账板上，允许两人交叉复核。她仍不喜欢空泛承诺，但开始相信透明能比一把锁省下更多争吵。"
+- none
+- term "所属"
+- definition
+- none
+- term "身份类型"
+- definition
+- none
+- term "人物称号"
+- definition
+- StaticText "留下这些事迹的人"
+- listitem
+- listitem
+- heading "优势"
+- list
+- heading "盲点"
+- list
+- heading "珍视之物"
+- list
+- StaticText "从你的实际回答出发"
+- StaticText "为什么你像"
+- StaticText "乔岚"
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "46.9"
+- none
+- StaticText "人物 "
+- StaticText "48.0"
+- none
+- StaticText "差值 "
+- StaticText "1.1"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "54.9"
+- none
+- StaticText "人物 "
+- StaticText "64.0"
+- none
+- StaticText "差值 "
+- StaticText "9.1"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "35.9"
+- none
+- StaticText "人物 "
+- StaticText "46.0"
+- none
+- StaticText "差值 "
+- StaticText "10.1"
+- group
+- StaticText "相似，仍保留距离"
+- StaticText "你和"
+- StaticText "乔岚"
+- StaticText "哪里不同"
+- heading "压力节奏"
+- paragraph
+- StaticText "本次 "
+- StaticText "28.9"
+- StaticText " / 人物 "
+- StaticText "75.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "46.1"
+- heading "原则弹性"
+- paragraph
+- StaticText "本次 "
+- StaticText "45.4"
+- StaticText " / 人物 "
+- StaticText "83.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "37.6"
+- StaticText "本次倾向与人物参照"
+- StaticText "数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。"
+- StaticText "社交动能"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "67.6"
+- InlineTextBox " · 人物 "
+- InlineTextBox "46.0"
+- StaticText "探索倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "21.3"
+- InlineTextBox " · 人物 "
+- InlineTextBox "35.0"
+- StaticText "决策温度"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "35.9"
+- InlineTextBox " · 人物 "
+- InlineTextBox "46.0"
+- StaticText "行动秩序"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "63.2"
+- InlineTextBox " · 人物 "
+- InlineTextBox "88.0"
+- StaticText "风险姿态"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "40.8"
+- InlineTextBox " · 人物 "
+- InlineTextBox "24.0"
+- StaticText "主导倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "54.9"
+- InlineTextBox " · 人物 "
+- InlineTextBox "64.0"
+- StaticText "原则弹性"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "45.4"
+- InlineTextBox " · 人物 "
+- InlineTextBox "83.0"
+- StaticText "压力节奏"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "28.9"
+- InlineTextBox " · 人物 "
+- InlineTextBox "75.0"
+- StaticText "控制与互信"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "46.9"
+- InlineTextBox " · 人物 "
+- InlineTextBox "48.0"
+- StaticText "探索与重建"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "45.2"
+- InlineTextBox " · 人物 "
+- InlineTextBox "72.0"
+- StaticText "弹性与秩序"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "63.1"
+- InlineTextBox " · 人物 "
+- InlineTextBox "90.0"
+- none
+- DisclosureTriangle "人物偏好与原始排序"
+- none
+- StaticText "与你相近的另外几位"
+- StaticText "取自本次原始排名，不是预先固定的推荐名单。"
+- image "徐惟"
+- heading "徐惟"
+- paragraph
+- StaticText "相似度 "
+- StaticText "75.0"
+- StaticText "%"
+- image "何砚"
+- heading "何砚"
+- paragraph
+- StaticText "相似度 "
+- StaticText "74.9"
+- StaticText "%"
+- image "韩渡"
+- heading "韩渡"
+- paragraph
+- StaticText "相似度 "
+- StaticText "73.6"
+- StaticText "%"
+- none
+- DisclosureTriangle "人物来源与解读边界"
+- none
+- StaticText "保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。"
+- StaticText "查看阶段画像"
+- StaticText "去另一个世界，看看不同的你"
+- none
+- DisclosureTriangle "深入解读与报告预留"
+- none
+- InlineTextBox "03"
+- StaticText "TRAITS / 身份关键词"
+- StaticText "清楚、节制、可信、较真"
+- listitem
+- listitem
+- listitem
+- listitem
+- InlineTextBox "本页为 Studio 合成回答的只读预览；没有创建用户测试、Guest Claim、阶段画像、分"
+- InlineTextBox "享或付费记录。"
+- none
+- paragraph
+- heading "乔岚"
+- paragraph
+- none
+- strong
+- none
+- StaticText "%"
+- LineBreak "
+"
+- StaticText "契合度"
+- InlineTextBox "人物档案 · "
+- InlineTextBox "答案秘境原创履历"
+- InlineTextBox "47岁，原粮油店经营者，安"
+- InlineTextBox "置楼物资登记员"
+- InlineTextBox "乔岚熟悉每一种货物怎样到货、损耗与分装。停水初期她坚持锁住仓库，被误解为"
+- InlineTextBox "想控制资源；后来她把自己的库存也写到公共账板上，允许两人交叉复核。她仍不"
+- InlineTextBox "喜欢空泛承诺，但开始相信透明能比一把锁省下更多争吵。"
+- StaticText "所属"
+- StaticText "公共仓库"
+- StaticText "身份类型"
+- StaticText "人类／文学人物"
+- StaticText "人物称号"
+- StaticText "把账目变成可以信任的公共物"
+- InlineTextBox "留下这些事迹的人"
+- none
+- StaticText "01"
+- none
+- heading "公开第一本账"
+- paragraph
+- StaticText "答案秘境原创设定《回灯城·人物档案》v1"
+- none
+- StaticText "02"
+- none
+- heading "改为双人复核"
+- paragraph
+- StaticText "答案秘境原创设定《回灯城·人物档案》v1"
+- StaticText "优势"
+- listitem
+- listitem
+- StaticText "盲点"
+- listitem
+- listitem
+- StaticText "珍视之物"
+- listitem
+- listitem
+- InlineTextBox "从你的实际回答出发"
+- InlineTextBox "为什么你像"
+- InlineTextBox "乔岚"
+- heading "兼顾控制与互信"
+- none
+- StaticText "控制与互信"
+- StaticText "在「停水第二天，门外的人借走了你最后两桶清水。」中，你选择「暂不外借，请对方加入今天的水管排查。」。这题的信号位于控制（0.0）。综合本次回答，你的控制与互信为 46.9，接近乔岚在「兼顾控制与互信」上的参照值 48.0，差值 1.1。"
+- InlineTextBox "本次 "
+- InlineTextBox "46.9"
+- InlineTextBox "人物 "
+- InlineTextBox "48.0"
+- InlineTextBox "差值 "
+- InlineTextBox "1.1"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "更重视主导"
+- none
+- StaticText "主导倾向"
+- StaticText "在「走到水站，过滤泵比约定时间晚了一个钟头。」中，你选择「先把现有水带回，再由轻装者回来接应。」。这题的信号位于主动组织局面（100.0）。综合本次回答，你的主导倾向为 54.9，接近乔岚在「更重视主导」上的参照值 64.0，差值 9.1。"
+- InlineTextBox "本次 "
+- InlineTextBox "54.9"
+- InlineTextBox "人物 "
+- InlineTextBox "64.0"
+- InlineTextBox "差值 "
+- InlineTextBox "9.1"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "兼顾理性与温情"
+- none
+- StaticText "决策温度"
+- StaticText "在「备用电池只能同时照亮楼道或维持广播，你先接哪条线？」中，你选择「先开广播，让大家有机会接上外部信息。」。这题的信号位于先做理性权衡（0.0）。综合本次回答，你的决策温度为 35.9，接近乔岚在「兼顾理性与温情」上的参照值 46.0，差值 10.1。"
+- InlineTextBox "本次 "
+- InlineTextBox "35.9"
+- InlineTextBox "人物 "
+- InlineTextBox "46.0"
+- InlineTextBox "差值 "
+- InlineTextBox "10.1"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- InlineTextBox "相似，仍保留距离"
+- InlineTextBox "你和"
+- InlineTextBox "乔岚"
+- InlineTextBox "哪里不同"
+- StaticText "压力节奏"
+- StaticText "在「下午的取水队回来得比约定晚，楼里出现了议论。」中，你选择「先安抚最焦急的住户，再请队员讲出沿途变化。」。这题的信号位于敏锐感受压力（0.0）。综合本次回答，你在压力节奏上比乔岚更倾向于敏锐感受压力：你的 28.9 与人物的 75.0 相差 46.1。差异对应人物档案中的「更重视稳定」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "28.9"
+- InlineTextBox " / 人物 "
+- InlineTextBox "75.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "46.1"
+- StaticText "原则弹性"
+- StaticText "在「你找到了能修复水泵的零件，却要用备用电池交换。」中，你选择「请零件持有人参与按次供水，用服务换取借用。」。这题的信号位于灵活权衡（0.0）。综合本次回答，你在原则弹性上比乔岚更倾向于灵活权衡：你的 45.4 与人物的 83.0 相差 37.6。差异对应人物档案中的「更重视守则」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "45.4"
+- InlineTextBox " / 人物 "
+- InlineTextBox "83.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "37.6"
+- InlineTextBox "本次倾向与人物参照"
+- InlineTextBox "数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。"
+- InlineTextBox "社交动能"
+- generic
+- InlineTextBox "探索倾向"
+- generic
+- InlineTextBox "决策温度"
+- generic
+- InlineTextBox "行动秩序"
+- generic
+- InlineTextBox "风险姿态"
+- generic
+- InlineTextBox "主导倾向"
+- generic
+- InlineTextBox "原则弹性"
+- generic
+- InlineTextBox "压力节奏"
+- generic
+- InlineTextBox "控制与互信"
+- generic
+- InlineTextBox "探索与重建"
+- generic
+- InlineTextBox "弹性与秩序"
+- generic
+- none
+- none
+- StaticText "人物偏好与原始排序"
+- InlineTextBox "与你相近的另外几位"
+- InlineTextBox "取自本次原始排名，不是预先固定的推荐名单。"
+- StaticText "徐惟"
+- StaticText "50岁，原长途客车司机，临时运输队领路人"
+- InlineTextBox "相似度 "
+- InlineTextBox "75.0"
+- InlineTextBox "%"
+- StaticText "何砚"
+- StaticText "45岁，原社区治安工作人员，夜间轮值协调人"
+- InlineTextBox "相似度 "
+- InlineTextBox "74.9"
+- InlineTextBox "%"
+- StaticText "韩渡"
+- StaticText "27岁，原快递骑手，跨楼联络员"
+- InlineTextBox "相似度 "
+- InlineTextBox "73.6"
+- InlineTextBox "%"
+- none
+- none
+- StaticText "人物来源与解读边界"
+- InlineTextBox "保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。"
+- InlineTextBox "查看阶段画像"
+- InlineTextBox "去另一个世界，看看不同的你"
+- none
+- none
+- StaticText "深入解读与报告预留"
+- InlineTextBox "TRAITS / 身份关键词"
+- InlineTextBox "清楚、节制、可信、较"
+- InlineTextBox "真"
+- StaticText "清楚"
+- generic
+- StaticText "节制"
+- generic
+- StaticText "可信"
+- generic
+- StaticText "较真"
+- StaticText "你在末日秘境最接近"
+- StaticText "乔岚"
+- StaticText "把账目变成可以信任的公共物"
+- StaticText "75.4"
+- InlineTextBox "%"
+- InlineTextBox "
+"
+- InlineTextBox "契合度"
+- InlineTextBox "所属"
+- InlineTextBox "公共仓库"
+- InlineTextBox "身份类型"
+- InlineTextBox "人类／文学人物"
+- InlineTextBox "人物称号"
+- InlineTextBox "把账目变成可以信任的公共物"
+- InlineTextBox "01"
+- StaticText "公开第一本账"
+- StaticText "把店内余粮与公共物资分栏登记，向住户解释可用量与损耗。"
+- InlineTextBox "答案秘境原创设定《回灯城·人物档案》v1"
+- InlineTextBox "02"
+- StaticText "改为双人复核"
+- StaticText "发现一次分配误差后不掩盖失误，建立轮值核对与申诉时段。"
+- InlineTextBox "答案秘境原创设定《回灯城·人物档案》v1"
+- InlineTextBox "优势"
+- ListMarker "• "
+- StaticText "能让稀缺资源的去向变得可核实"
+- ListMarker "• "
+- StaticText "面对争议时愿意拿出具体记录"
+- InlineTextBox "盲点"
+- ListMarker "• "
+- StaticText "有时先看到数字而非情绪"
+- ListMarker "• "
+- StaticText "对模糊请求容易表现得过于生硬"
+- InlineTextBox "珍视之物"
+- ListMarker "• "
+- StaticText "公平需要可检查的过程"
+- ListMarker "• "
+- StaticText "承诺必须知道从哪里支出"
+- StaticText "兼顾控制与互信"
+- InlineTextBox "控制与互信"
+- InlineTextBox "在「停水第二天，门外的人借走了你最后两桶清水。」中，你选择「暂不外借，请对方加入今天的水管排查。」。这题的信号位于控制（0.0）。综合本次回答，你的控"
+- InlineTextBox "制与互信为 46.9，接近乔岚在「兼顾控制与互信」上的参照值 48.0，差值 1.1。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "更重视主导"
+- InlineTextBox "主导倾向"
+- InlineTextBox "在「走到水站，过滤泵比约定时间晚了一个钟头。」中，你选择「先把现有水带回，再由轻装者回来接应。」。这题的信号位于主动组织局面（100.0）。综合本次回"
+- InlineTextBox "答，你的主导倾向为 54.9，接近乔岚在「更重视主导」上的参照值 64.0，差值 9.1。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "兼顾理性与温情"
+- InlineTextBox "决策温度"
+- InlineTextBox "在「备用电池只能同时照亮楼道或维持广播，你先接哪条线？」中，你选择「先开广播，让大家有机会接上外部信息。」。这题的信号位于先做理性权衡（0.0）。综合"
+- InlineTextBox "本次回答，你的决策温度为 35.9，接近乔岚在「兼顾理性与温情」上的参照值 46.0，差值 10.1。"
+- none
+- none
+- StaticText "查看回答依据"
+- InlineTextBox "压力节奏"
+- InlineTextBox "在「下午的取水队回来得比约定晚，楼里出现了议论。」中，你选择「先安抚最焦"
+- InlineTextBox "急的住户，再请队员讲出沿途变化。」。这题的信号位于敏锐感受压力（0.0）。综合"
+- InlineTextBox "本次回答，你在压力节奏上比乔岚更倾向于敏锐感受压力：你的 28.9 与人物的 "
+- InlineTextBox "75.0 相差 46.1。差异对应人物档案中的「更重视稳定」，不表示能力高低。"
+- InlineTextBox "原则弹性"
+- InlineTextBox "在「你找到了能修复水泵的零件，却要用备用电池交换。」中，你选择「请零件持"
+- InlineTextBox "有人参与按次供水，用服务换取借用。」。这题的信号位于灵活权衡（0.0）。综合本"
+- InlineTextBox "次回答，你在原则弹性上比乔岚更倾向于灵活权衡：你的 45.4 与人物的 83.0 相差 "
+- InlineTextBox "37.6。差异对应人物档案中的「更重视守则」，不表示能力高低。"
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- InlineTextBox "人物偏好与原始排序"
+- InlineTextBox "徐惟"
+- InlineTextBox "50岁，原长途客车司机，临时运输队领路人"
+- InlineTextBox "何砚"
+- InlineTextBox "45岁，原社区治安工作人员，夜间轮值协调人"
+- InlineTextBox "韩渡"
+- InlineTextBox "27岁，原快递骑手，跨楼联络员"
+- InlineTextBox "人物来源与解读边界"
+- InlineTextBox "深入解读与报告预留"
+- InlineTextBox "清楚"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "节制"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "可信"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "较真"
+- InlineTextBox "你在末日秘境最接近"
+- InlineTextBox "乔岚"
+- InlineTextBox "把账目变成可以信任的公共物"
+- InlineTextBox "75.4"
+- InlineTextBox "公开第一本账"
+- InlineTextBox "把店内余粮与公共物资分栏登记，向住户解释可用量与损耗。"
+- InlineTextBox "改为双人复核"
+- InlineTextBox "发现一次分配误差后不掩盖失误，建立轮值核对与申诉时段。"
+- none
+- InlineTextBox "能让稀缺资源的去向变得可核实"
+- none
+- InlineTextBox "面对争议时愿意拿出具体记录"
+- none
+- InlineTextBox "有时先看到数字而非情绪"
+- none
+- InlineTextBox "对模糊请求容易表现得过于生硬"
+- none
+- InlineTextBox "公平需要可检查的过程"
+- none
+- InlineTextBox "承诺必须知道从哪里支出"
+- InlineTextBox "兼顾控制与互信"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "更重视主导"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "兼顾理性与温情"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "·"
+- InlineTextBox "·"
+- InlineTextBox "·"

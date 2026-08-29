@@ -1,0 +1,5 @@
+- alert: 正在打开秘境目录
+- link "跳到主要内容":
+  - /url: "#main-content"
+- main: 正在读取秘境…
+- paragraph

@@ -1,4 +1,24 @@
 import { defineRuntimeSchema, SchemaValidationError } from './runtime-schema';
+import type {
+  GenderPreference,
+  TypedResponse,
+  QuestionPresentationSnapshot,
+  ResultExperienceSnapshot,
+} from '@answer-mystery/domain';
+import {
+  genderPreferenceSchema,
+  typedResponseSchema,
+  questionPresentationSnapshotSchema,
+  resultExperienceSnapshotSchema,
+} from './world-experience';
+
+function extension<T>(schema: { parse(input: unknown): T }, input: unknown, path: string): T {
+  try {
+    return schema.parse(input);
+  } catch {
+    return fail(path, 'invalid versioned experience');
+  }
+}
 
 function fail(path: string, message: string): never {
   throw new SchemaValidationError(path, message);
@@ -35,6 +55,8 @@ function stringTuple(input: unknown, length: number, path: string): readonly str
 export interface AttemptAnswerDto {
   readonly questionId: string;
   readonly optionId: string;
+  readonly response?: TypedResponse;
+  readonly presentationSnapshot?: QuestionPresentationSnapshot;
 }
 
 export interface AttemptResultDto {
@@ -48,6 +70,7 @@ export interface AttemptResultDto {
   readonly characterTitle?: string;
   readonly shareLine?: string;
   readonly portraitAsset?: string | null;
+  readonly experience?: ResultExperienceSnapshot;
 }
 
 export interface AttemptRecordDto {
@@ -61,6 +84,7 @@ export interface AttemptRecordDto {
   readonly testName?: string;
   readonly publicationVersion?: number;
   readonly questionCount?: number;
+  readonly genderPreference?: GenderPreference;
   readonly status: 'in_progress' | 'completed';
   readonly currentQuestionIndex: number;
   readonly answers: readonly AttemptAnswerDto[];
@@ -74,6 +98,18 @@ function parseAnswer(input: unknown, path: string): AttemptAnswerDto {
   return {
     questionId: text(value.questionId, `${path}.questionId`),
     optionId: text(value.optionId, `${path}.optionId`),
+    ...(value.response === undefined
+      ? {}
+      : { response: extension(typedResponseSchema, value.response, `${path}.response`) }),
+    ...(value.presentationSnapshot === undefined
+      ? {}
+      : {
+          presentationSnapshot: extension(
+            questionPresentationSnapshotSchema,
+            value.presentationSnapshot,
+            `${path}.presentationSnapshot`,
+          ),
+        }),
   };
 }
 
@@ -82,6 +118,15 @@ function parseResult(input: unknown, path: string): AttemptResultDto {
   return {
     characterId: text(value.characterId, `${path}.characterId`),
     displayName: text(value.displayName, `${path}.displayName`),
+    ...(value.experience === undefined
+      ? {}
+      : {
+          experience: extension(
+            resultExperienceSnapshotSchema,
+            value.experience,
+            `${path}.experience`,
+          ),
+        }),
     similarity: score(value.similarity, `${path}.similarity`),
     displaySimilarity: score(value.displaySimilarity, `${path}.displaySimilarity`),
     fourKeywords: stringTuple(
@@ -157,6 +202,15 @@ function parseAttemptRecord(input: unknown): AttemptRecordDto {
   };
   return {
     attemptId: text(value.attemptId, 'AttemptRecordDto.attemptId'),
+    ...(value.genderPreference === undefined
+      ? {}
+      : {
+          genderPreference: extension(
+            genderPreferenceSchema,
+            value.genderPreference,
+            'AttemptRecordDto.genderPreference',
+          ),
+        }),
     testId: text(value.testId, 'AttemptRecordDto.testId'),
     testVersion: text(value.testVersion, 'AttemptRecordDto.testVersion'),
     ...(value.worldId === undefined

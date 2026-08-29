@@ -1,0 +1,585 @@
+{
+  "evaluatedAt": "2026-08-29T05:16:59.783Z",
+  "expected": 48,
+  "found": 48,
+  "missing": [],
+  "pass": false,
+  "failures": [
+    {
+      "key": "01-three-kingdoms-cai-wenji-desktop-result",
+      "screen": "result",
+      "world": "三国秘境",
+      "name": "蔡文姬",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "01-three-kingdoms-cai-wenji-mobile-result",
+      "screen": "result",
+      "world": "三国秘境",
+      "name": "蔡文姬",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "02-three-kingdoms-zhang-fei-desktop-result",
+      "screen": "result",
+      "world": "三国秘境",
+      "name": "张飞",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "02-three-kingdoms-zhang-fei-mobile-result",
+      "screen": "result",
+      "world": "三国秘境",
+      "name": "张飞",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "03-shanhai-kunpeng-desktop-result",
+      "screen": "result",
+      "world": "山海经秘境",
+      "name": "鲲鹏",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "03-shanhai-kunpeng-mobile-result",
+      "screen": "result",
+      "world": "山海经秘境",
+      "name": "鲲鹏",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "04-shanhai-taotie-desktop-result",
+      "screen": "result",
+      "world": "山海经秘境",
+      "name": "饕餮",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "04-shanhai-taotie-mobile-result",
+      "screen": "result",
+      "world": "山海经秘境",
+      "name": "饕餮",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "05-journey-west-sun-wukong-desktop-result",
+      "screen": "result",
+      "world": "西游秘境",
+      "name": "孙悟空",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "05-journey-west-sun-wukong-mobile-result",
+      "screen": "result",
+      "world": "西游秘境",
+      "name": "孙悟空",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "06-journey-west-tieshan-desktop-result",
+      "screen": "result",
+      "world": "西游秘境",
+      "name": "铁扇公主",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "06-journey-west-tieshan-mobile-result",
+      "screen": "result",
+      "world": "西游秘境",
+      "name": "铁扇公主",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "07-honor-of-kings-li-bai-desktop-result",
+      "screen": "result",
+      "world": "王者荣耀秘境",
+      "name": "李白",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "07-honor-of-kings-li-bai-mobile-result",
+      "screen": "result",
+      "world": "王者荣耀秘境",
+      "name": "李白",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "08-honor-of-kings-da-qiao-desktop-result",
+      "screen": "result",
+      "world": "王者荣耀秘境",
+      "name": "大乔",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "08-honor-of-kings-da-qiao-mobile-result",
+      "screen": "result",
+      "world": "王者荣耀秘境",
+      "name": "大乔",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "09-afterlight-han-du-desktop-result",
+      "screen": "result",
+      "world": "末日秘境",
+      "name": "韩渡",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "09-afterlight-han-du-mobile-result",
+      "screen": "result",
+      "world": "末日秘境",
+      "name": "韩渡",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "10-afterlight-qiao-lan-desktop-result",
+      "screen": "result",
+      "world": "末日秘境",
+      "name": "乔岚",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "10-afterlight-qiao-lan-mobile-result",
+      "screen": "result",
+      "world": "末日秘境",
+      "name": "乔岚",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "11-greek-myth-athena-desktop-result",
+      "screen": "result",
+      "world": "希腊神话秘境",
+      "name": "雅典娜",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "11-greek-myth-athena-mobile-result",
+      "screen": "result",
+      "world": "希腊神话秘境",
+      "name": "雅典娜",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "12-greek-myth-hephaestus-desktop-result",
+      "screen": "result",
+      "world": "希腊神话秘境",
+      "name": "赫淮斯托斯",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    },
+    {
+      "key": "12-greek-myth-hephaestus-mobile-result",
+      "screen": "result",
+      "world": "希腊神话秘境",
+      "name": "赫淮斯托斯",
+      "failedAssertions": [
+        "allImagesLoaded"
+      ],
+      "allRecordedAssertions": {
+        "exactScreenshotViewport": true,
+        "name": true,
+        "profile": true,
+        "deeds": true,
+        "why": true,
+        "difference": true,
+        "topMatches": true,
+        "revealOpening": true,
+        "honorNameNotGeneric": true,
+        "noHorizontalOverflow": true,
+        "revealFitsViewport": true,
+        "allImagesLoaded": false,
+        "backgroundPresent": true
+      }
+    }
+  ]
+}

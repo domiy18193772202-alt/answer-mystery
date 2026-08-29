@@ -17,6 +17,13 @@ export interface StudioDashboardData {
 }
 
 export interface StudioLiveState {
+  readonly clientOrigin: string;
+  readonly templateFindings: readonly {
+    code: string;
+    path: string;
+    message: string;
+    severity: string;
+  }[];
   readonly ok: true;
   readonly actor: StudioActor;
   readonly snapshot: StudioAuthoringSnapshot;

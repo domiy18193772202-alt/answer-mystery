@@ -1,0 +1,132 @@
+Scope: all 13 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+../..                                    | Progress: resolved 1, reused 0, downloaded 0, added 0
+
+   ╭──────────────────────────────────────────╮
+   │                                          │
+   │   Update available! 11.19.0 → 11.24.0.   │
+   │   Changelog: https://pnpm.io/v/11.24.0   │
+   │     To update, run: pnpm add -g pnpm     │
+   │                                          │
+   ╰──────────────────────────────────────────╯
+
+../..                                    | Progress: resolved 19, reused 17, downloaded 0, added 0
+../..                                    | Progress: resolved 101, reused 91, downloaded 0, added 0
+../..                                    | Progress: resolved 318, reused 203, downloaded 0, added 0
+../..                                    | Progress: resolved 382, reused 258, downloaded 0, added 0
+[WARN] 3 deprecated subdependencies found: @esbuild-kit/core-utils@3.3.2, @esbuild-kit/esm-loader@2.6.5, glob@10.5.0
+../..                                    | +259 ++++++++++++++++++++++++++
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: D:\.pnpm-store\v11
+  Virtual store is at:             ../../node_modules/.pnpm
+../..                                    | Progress: resolved 386, reused 261, downloaded 0, added 26
+../..                                    | Progress: resolved 386, reused 261, downloaded 0, added 87
+../..                                    | Progress: resolved 386, reused 261, downloaded 0, added 148
+../..                                    | Progress: resolved 386, reused 261, downloaded 0, added 168
+../..                                    | Progress: resolved 386, reused 261, downloaded 0, added 190
+../..                                    | Progress: resolved 386, reused 261, downloaded 0, added 197
+../..                                    | Progress: resolved 386, reused 261, downloaded 0, added 244
+../..                                    | Progress: resolved 386, reused 261, downloaded 0, added 256
+../..                                    | Progress: resolved 386, reused 261, downloaded 0, added 257
+../..                                    | Progress: resolved 386, reused 261, downloaded 0, added 258
+../..                                    | Progress: resolved 386, reused 261, downloaded 0, added 259
+../..                                    | Progress: resolved 386, reused 261, downloaded 0, added 259, done
+.../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.25.4/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.18.20/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.25.4/node_modules/esbuild postinstall: Done
+.../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+.../esbuild@0.18.20/node_modules/esbuild postinstall: Done
+
+dependencies:
++ @answer-mystery/application 0.0.0 <- ..\..\packages\application
++ @answer-mystery/auth 0.0.0 <- ..\..\packages\auth
++ @answer-mystery/database 0.0.0 <- ..\..\packages\database
++ @answer-mystery/domain 0.0.0 <- ..\..\packages\domain
++ @answer-mystery/schemas 0.0.0 <- ..\..\packages\schemas
++ next 16.3.1
++ react 19.2.8
++ react-dom 19.2.8
+
+Done in 47.5s using pnpm v11.19.0
+▲ Next.js 16.3.1 (webpack)
+✓ Running next.config.ts took 185ms
+
+  Creating an optimized production build ...
+Failed to compile.
+
+./app/[...slug]/page.tsx
+Module parse failed: Unexpected token (6:1)
+File was processed with these loaders:
+ * ../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/build/webpack/loaders/next-flight-loader/index.js
+ * ../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+You may need an additional loader to handle the result of these loaders.
+|   params,
+|   searchParams,
+> }: {
+|   params: Promise<{ slug: string[] }>;
+|   searchParams: Promise<{ motion?: string }>;
+
+Import trace for requested module:
+./app/[...slug]/page.tsx
+
+./app/_server/growth-http.ts
+Module parse failed: Unexpected token (2:12)
+File was processed with these loaders:
+ * ../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/build/webpack/loaders/next-flight-loader/index.js
+ * ../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+You may need an additional loader to handle the result of these loaders.
+| import { GrowthApplicationError } from '@answer-mystery/domain/growth';
+> import type { NextRequest } from 'next/server';
+| import { HttpBoundaryError, parseExactJsonObject, requireSameOriginJsonMutation } from './http';
+| import { jsonNoStore, resolveAttemptAuthority } from './route-support';
+
+Import trace for requested module:
+./app/_server/growth-http.ts
+./app/api/commerce/catalog/route.ts
+
+./app/_server/route-support.ts
+Module parse failed: Unexpected token (7:7)
+File was processed with these loaders:
+ * ../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/build/webpack/loaders/next-flight-loader/index.js
+ * ../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+You may need an additional loader to handle the result of these loaders.
+|   IdentityClaimApplicationError,
+|   UserArchiveApplicationError,
+>   type AttemptPrincipal,
+| } from '@answer-mystery/application';
+| import type { AuthPrincipal } from '@answer-mystery/auth';
+
+Import trace for requested module:
+./app/_server/route-support.ts
+./app/api/commerce/catalog/route.ts
+
+./app/api/access/route.ts
+Module parse failed: Unexpected token (1:38)
+File was processed with these loaders:
+ * ../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/build/webpack/loaders/next-flight-loader/index.js
+ * ../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+You may need an additional loader to handle the result of these loaders.
+> import { GrowthApplicationError, type EntitlementType } from '@answer-mystery/domain/growth';
+| import type { NextRequest } from 'next/server';
+| import { growthAuthority, growthJson } from '../../_server/growth-http';
+
+Import trace for requested module:
+./app/api/access/route.ts
+
+./app/api/analytics/events/route.ts
+Module parse failed: Unexpected token (1:12)
+File was processed with these loaders:
+ * ../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/build/webpack/loaders/next-flight-loader/index.js
+ * ../../node_modules/.pnpm/next@16.3.1_@babel+core@7.2_724452a039f7e02c2a99dd60b0c20359/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+You may need an additional loader to handle the result of these loaders.
+> import type { NextRequest } from 'next/server';
+| import { growthAuthority, growthJson } from '../../../_server/growth-http';
+| import { parseExactJsonObject } from '../../../_server/http';
+
+Import trace for requested module:
+./app/api/analytics/events/route.ts
+
+
+> Build failed because of webpack errors
+EXIT_CODE=1

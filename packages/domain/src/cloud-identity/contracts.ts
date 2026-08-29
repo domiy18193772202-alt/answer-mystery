@@ -1,3 +1,10 @@
+import type {
+  GenderPreference,
+  TypedResponse,
+  QuestionPresentationSnapshot,
+} from '../world-experience';
+import type { ResultExperienceSnapshot } from '../character-profile';
+
 export const ANONYMOUS_IDENTITY_STATUSES = ['active', 'claimed', 'expired', 'revoked'] as const;
 export const USER_STATUSES = ['active', 'disabled', 'deletion_pending'] as const;
 export const AUTH_PROVIDERS = ['mock', 'wechat', 'phone'] as const;
@@ -77,6 +84,7 @@ export type AttemptOwnership =
     };
 
 export type TestAttempt = AttemptOwnership & {
+  readonly genderPreference?: GenderPreference;
   readonly id: TestAttemptId;
   readonly worldId: string;
   readonly testId: string;
@@ -92,6 +100,8 @@ export type TestAttempt = AttemptOwnership & {
 };
 
 export interface Answer {
+  readonly response?: TypedResponse;
+  readonly presentationSnapshot?: QuestionPresentationSnapshot;
   readonly id: AnswerId;
   readonly attemptId: TestAttemptId;
   readonly questionId: string;
@@ -175,6 +185,7 @@ export interface TopMatchesV1 {
 }
 
 export interface ResultContentSnapshotV1 {
+  readonly experience?: ResultExperienceSnapshot;
   readonly schemaVersion: typeof RESULT_SNAPSHOT_SCHEMA_VERSION;
   readonly locale: string;
   readonly characterId: string;

@@ -1,0 +1,6 @@
+$ tsc --noEmit -p tsconfig.json && pnpm --filter "./apps/*" typecheck
+tests/gate-7-world-experience.test.ts(41,130): error TS2352: Conversion of type '{ o0: number; o1: number; o2: number; foreign?: undefined; } | { o0: number; o1: number; foreign: number; o2?: undefined; }' to type 'Record<string, number>' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type '{ o0: number; o1: number; foreign: number; o2?: undefined; }' is not comparable to type 'Record<string, number>'.
+    Property 'o2' is incompatible with index signature.
+      Type 'undefined' is not comparable to type 'number'.
+[ELIFECYCLE] Command failed with exit code 2.

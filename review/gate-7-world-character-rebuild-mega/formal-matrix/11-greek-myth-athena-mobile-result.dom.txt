@@ -1,0 +1,709 @@
+- RootWebArea "答案秘境｜回响门庭"
+- none
+- none
+- none
+- complementary
+- none
+- banner
+- main
+- generic
+- generic
+- strong
+- none
+- StaticText "正式 Client 组件 / 合成回答 / 无用户记录"
+- button "查看示例回答"
+- button "答案秘境"
+- none
+- StaticText "RESULT / 01"
+- region "01 Identity / 身份"
+- none
+- region "奥林匹斯神祇；与智慧、技艺及城邦保护相连"
+- region "为什么你像雅典娜"
+- region "你和雅典娜哪里不同"
+- region "本次倾向与人物参照"
+- region "与你相近的另外几位"
+- generic
+- none
+- generic
+- paragraph
+- generic
+- alert
+- StaticText "DRAFT · 只读预览"
+- InlineTextBox "正式 Client 组件 / 合成回答 / 无用户记录"
+- StaticText "查看示例回答"
+- StaticText "答案秘境"
+- InlineTextBox "RESULT / 01"
+- none
+- StaticText "01 / IDENTITY"
+- generic
+- paragraph
+- heading "奥林匹斯神祇；与智慧、技艺及城邦保护相连"
+- paragraph
+- DescriptionList
+- heading "留下这些事迹的人"
+- list
+- none
+- generic
+- generic
+- generic
+- paragraph
+- heading "为什么你像雅典娜"
+- none
+- article
+- article
+- article
+- paragraph
+- heading "你和雅典娜哪里不同"
+- article
+- article
+- heading "本次倾向与人物参照"
+- paragraph
+- none
+- none
+- strong
+- none
+- meter "社交动能本次倾向": 38.425926208496094
+- none
+- StaticText "你 "
+- StaticText "38.4"
+- StaticText " · 人物 "
+- StaticText "39.0"
+- none
+- strong
+- none
+- meter "探索倾向本次倾向": 39.86885070800781
+- none
+- StaticText "你 "
+- StaticText "39.9"
+- StaticText " · 人物 "
+- StaticText "73.0"
+- none
+- strong
+- none
+- meter "决策温度本次倾向": 35.80635452270508
+- none
+- StaticText "你 "
+- StaticText "35.8"
+- StaticText " · 人物 "
+- StaticText "47.0"
+- none
+- strong
+- none
+- meter "行动秩序本次倾向": 58.1104736328125
+- none
+- StaticText "你 "
+- StaticText "58.1"
+- StaticText " · 人物 "
+- StaticText "81.0"
+- none
+- strong
+- none
+- meter "风险姿态本次倾向": 38.12888717651367
+- none
+- StaticText "你 "
+- StaticText "38.1"
+- StaticText " · 人物 "
+- StaticText "41.0"
+- none
+- strong
+- none
+- meter "主导倾向本次倾向": 46.51741409301758
+- none
+- StaticText "你 "
+- StaticText "46.5"
+- StaticText " · 人物 "
+- StaticText "63.0"
+- none
+- strong
+- none
+- meter "原则弹性本次倾向": 54.59668731689453
+- none
+- StaticText "你 "
+- StaticText "54.6"
+- StaticText " · 人物 "
+- StaticText "75.0"
+- none
+- strong
+- none
+- meter "压力节奏本次倾向": 55.17241287231445
+- none
+- StaticText "你 "
+- StaticText "55.2"
+- StaticText " · 人物 "
+- StaticText "81.0"
+- none
+- strong
+- none
+- meter "欲望与责任本次倾向": 72.8358383178711
+- none
+- StaticText "你 "
+- StaticText "72.8"
+- StaticText " · 人物 "
+- StaticText "82.0"
+- none
+- strong
+- none
+- meter "命运与反抗本次倾向": 33.39352035522461
+- none
+- StaticText "你 "
+- StaticText "33.4"
+- StaticText " · 人物 "
+- StaticText "43.0"
+- none
+- strong
+- none
+- meter "家园与荣耀本次倾向": 47.1144905090332
+- none
+- StaticText "你 "
+- StaticText "47.1"
+- StaticText " · 人物 "
+- StaticText "44.0"
+- group
+- heading "与你相近的另外几位"
+- paragraph
+- none
+- article
+- article
+- article
+- group
+- paragraph
+- link "查看阶段画像"
+- link "去另一个世界，看看不同的你"
+- group
+- none
+- none
+- StaticText "03"
+- none
+- paragraph
+- heading "审势、技艺、自持、护城"
+- list "身份关键词"
+- StaticText "本页为 Studio 合成回答的只读预览；没有创建用户测试、Guest Claim、阶段画像、分享或付费记录。"
+- generic
+- InlineTextBox "DRAFT · 只读预览"
+- InlineTextBox "查看示例回答"
+- InlineTextBox "答案秘境"
+- InlineTextBox "01 / IDENTITY"
+- image "雅典娜的独立人物画面"
+- generic
+- StaticText "人物档案 · "
+- StaticText "神话叙事"
+- StaticText "奥林匹斯神祇；与智慧、技艺及城邦保护相连"
+- StaticText "雅典娜在古典叙事中既能介入战事，也能帮助英雄运用判断与技艺。她的智慧并非没有立场的计算，而与她所保护的城邦和人紧密相连。本档案采用荷马史诗中的引导者视角，保留专业自信可能带来的距离。"
+- none
+- term "所属"
+- definition
+- none
+- term "身份类型"
+- definition
+- none
+- term "人物称号"
+- definition
+- StaticText "留下这些事迹的人"
+- listitem
+- listitem
+- heading "优势"
+- list
+- heading "盲点"
+- list
+- heading "珍视之物"
+- list
+- StaticText "从你的实际回答出发"
+- StaticText "为什么你像"
+- StaticText "雅典娜"
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "38.4"
+- none
+- StaticText "人物 "
+- StaticText "39.0"
+- none
+- StaticText "差值 "
+- StaticText "0.6"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "38.1"
+- none
+- StaticText "人物 "
+- StaticText "41.0"
+- none
+- StaticText "差值 "
+- StaticText "2.9"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "47.1"
+- none
+- StaticText "人物 "
+- StaticText "44.0"
+- none
+- StaticText "差值 "
+- StaticText "3.1"
+- group
+- StaticText "相似，仍保留距离"
+- StaticText "你和"
+- StaticText "雅典娜"
+- StaticText "哪里不同"
+- heading "探索倾向"
+- paragraph
+- StaticText "本次 "
+- StaticText "39.9"
+- StaticText " / 人物 "
+- StaticText "73.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "33.1"
+- heading "压力节奏"
+- paragraph
+- StaticText "本次 "
+- StaticText "55.2"
+- StaticText " / 人物 "
+- StaticText "81.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "25.8"
+- StaticText "本次倾向与人物参照"
+- StaticText "数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。"
+- StaticText "社交动能"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "38.4"
+- InlineTextBox " · 人物 "
+- InlineTextBox "39.0"
+- StaticText "探索倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "39.9"
+- InlineTextBox " · 人物 "
+- InlineTextBox "73.0"
+- StaticText "决策温度"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "35.8"
+- InlineTextBox " · 人物 "
+- InlineTextBox "47.0"
+- StaticText "行动秩序"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "58.1"
+- InlineTextBox " · 人物 "
+- InlineTextBox "81.0"
+- StaticText "风险姿态"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "38.1"
+- InlineTextBox " · 人物 "
+- InlineTextBox "41.0"
+- StaticText "主导倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "46.5"
+- InlineTextBox " · 人物 "
+- InlineTextBox "63.0"
+- StaticText "原则弹性"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "54.6"
+- InlineTextBox " · 人物 "
+- InlineTextBox "75.0"
+- StaticText "压力节奏"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "55.2"
+- InlineTextBox " · 人物 "
+- InlineTextBox "81.0"
+- StaticText "欲望与责任"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "72.8"
+- InlineTextBox " · 人物 "
+- InlineTextBox "82.0"
+- StaticText "命运与反抗"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "33.4"
+- InlineTextBox " · 人物 "
+- InlineTextBox "43.0"
+- StaticText "家园与荣耀"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "47.1"
+- InlineTextBox " · 人物 "
+- InlineTextBox "44.0"
+- none
+- DisclosureTriangle "人物偏好与原始排序"
+- none
+- StaticText "与你相近的另外几位"
+- StaticText "取自本次原始排名，不是预先固定的推荐名单。"
+- image "赫拉"
+- heading "赫拉"
+- paragraph
+- generic
+- image "珀耳塞福涅"
+- heading "珀耳塞福涅"
+- paragraph
+- generic
+- image "阿耳忒弥斯"
+- heading "阿耳忒弥斯"
+- paragraph
+- generic
+- none
+- DisclosureTriangle "人物来源与解读边界"
+- none
+- StaticText "保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。"
+- StaticText "查看阶段画像"
+- StaticText "去另一个世界，看看不同的你"
+- none
+- DisclosureTriangle "深入解读与报告预留"
+- none
+- InlineTextBox "03"
+- StaticText "TRAITS / 身份关键词"
+- StaticText "审势、技艺、自持、护城"
+- listitem
+- listitem
+- listitem
+- listitem
+- InlineTextBox "本页为 Studio 合成回答的只读预览；没有创建用户"
+- InlineTextBox "测试、Guest Claim、阶段画像、分享或付费记录。"
+- none
+- paragraph
+- heading "雅典娜"
+- paragraph
+- none
+- strong
+- none
+- StaticText "%"
+- LineBreak "
+"
+- StaticText "契合度"
+- InlineTextBox "人物档案 · "
+- InlineTextBox "神话叙事"
+- InlineTextBox "奥林匹斯神祇；与智慧、技"
+- InlineTextBox "艺及城邦保护相连"
+- InlineTextBox "雅典娜在古典叙事中既能介入战事，也能帮助"
+- InlineTextBox "英雄运用判断与技艺。她的智慧并非没有立场"
+- InlineTextBox "的计算，而与她所保护的城邦和人紧密相连。"
+- InlineTextBox "本档案采用荷马史诗中的引导者视角，保留专"
+- InlineTextBox "业自信可能带来的距离。"
+- StaticText "所属"
+- StaticText "奥林匹斯"
+- StaticText "身份类型"
+- StaticText "奥林匹斯神祇"
+- StaticText "人物称号"
+- StaticText "让智慧成为可共同使用的秩序"
+- InlineTextBox "留下这些事迹的人"
+- none
+- StaticText "01"
+- none
+- heading "引导归航"
+- paragraph
+- StaticText "荷马《奥德赛》及《伊利亚特》第一卷"
+- none
+- StaticText "02"
+- none
+- heading "约束急怒"
+- paragraph
+- StaticText "荷马《奥德赛》及《伊利亚特》第一卷"
+- StaticText "优势"
+- listitem
+- listitem
+- StaticText "盲点"
+- listitem
+- listitem
+- StaticText "珍视之物"
+- listitem
+- listitem
+- InlineTextBox "从你的实际回答出发"
+- InlineTextBox "为什么你像"
+- InlineTextBox "雅典娜"
+- heading "更重视内敛"
+- none
+- StaticText "社交动能"
+- StaticText "在「神谕告诉你结果，却拒绝说明代价。」中，你选择「追问受影响的人和可能的损失，再决定是否行动。」。这题的信号位于独立蓄能（0.0）。综合本次回答，你的社交动能为 38.4，接近雅典娜在「更重视内敛」上的参照值 39.0，差值 0.6。"
+- InlineTextBox "本次 "
+- InlineTextBox "38.4"
+- InlineTextBox "人物 "
+- InlineTextBox "39.0"
+- InlineTextBox "差值 "
+- InlineTextBox "0.6"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "更重视审慎"
+- none
+- StaticText "风险姿态"
+- StaticText "在「如果无人歌唱你的名字，你还愿意完成那项劳作吗？」中，你选择「愿意，把工作留下比把名字留下更重要。」。这题的信号位于保留安全余量（0.0）。综合本次回答，你的风险姿态为 38.1，接近雅典娜在「更重视审慎」上的参照值 41.0，差值 2.9。"
+- InlineTextBox "本次 "
+- InlineTextBox "38.1"
+- InlineTextBox "人物 "
+- InlineTextBox "41.0"
+- InlineTextBox "差值 "
+- InlineTextBox "2.9"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "更重视家园"
+- none
+- StaticText "家园与荣耀"
+- StaticText "在「归航很慢，胜利的消息却已经先到家乡。」中，你选择「把别人的贡献一并讲出，接受传奇变得没那么整齐。」。这题的信号位于家园（0.0）。综合本次回答，你的家园与荣耀为 47.1，接近雅典娜在「更重视家园」上的参照值 44.0，差值 3.1。"
+- InlineTextBox "本次 "
+- InlineTextBox "47.1"
+- InlineTextBox "人物 "
+- InlineTextBox "44.0"
+- InlineTextBox "差值 "
+- InlineTextBox "3.1"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- InlineTextBox "相似，仍保留距离"
+- InlineTextBox "你和"
+- InlineTextBox "雅典娜"
+- InlineTextBox "哪里不同"
+- StaticText "探索倾向"
+- StaticText "在「你发现赛场的规则只允许一种人获胜。」中，你选择「依规则赢下比赛，再用获得的地位推动变化。」。这题的信号位于信任已验证的办法（0.0）。综合本次回答，你在探索倾向上比雅典娜更倾向于信任已验证的办法：你的 39.9 与人物的 73.0 相差 33.1。差异对应人物档案中的「更重视探索」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "39.9"
+- InlineTextBox " / 人物 "
+- InlineTextBox "73.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "33.1"
+- StaticText "压力节奏"
+- StaticText "在「一位神明愿意给你力量，但要你把一项弱点藏起来。」中，你选择「提出只在紧急时借用力量，不永久改变自己。」。这题的信号位于敏锐感受压力（0.0）。综合本次回答，你在压力节奏上比雅典娜更倾向于敏锐感受压力：你的 55.2 与人物的 81.0 相差 25.8。差异对应人物档案中的「更重视稳定」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "55.2"
+- InlineTextBox " / 人物 "
+- InlineTextBox "81.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "25.8"
+- InlineTextBox "本次倾向与人物参照"
+- InlineTextBox "数值来自本次 Engine；人物向量是内容作者的解释"
+- InlineTextBox "性设定，并非真实人物的心理测量。"
+- InlineTextBox "社交动能"
+- generic
+- InlineTextBox "探索倾向"
+- generic
+- InlineTextBox "决策温度"
+- generic
+- InlineTextBox "行动秩序"
+- generic
+- InlineTextBox "风险姿态"
+- generic
+- InlineTextBox "主导倾向"
+- generic
+- InlineTextBox "原则弹性"
+- generic
+- InlineTextBox "压力节奏"
+- generic
+- InlineTextBox "欲望与责任"
+- generic
+- InlineTextBox "命运与反抗"
+- generic
+- InlineTextBox "家园与荣耀"
+- generic
+- none
+- none
+- StaticText "人物偏好与原始排序"
+- InlineTextBox "与你相近的另外几位"
+- InlineTextBox "取自本次原始排名，不是预先固定的推荐名单。"
+- StaticText "赫拉"
+- StaticText "奥林匹斯王后；婚姻与权位相关神祇"
+- StaticText "相似度 "
+- StaticText "82.7"
+- StaticText "%"
+- StaticText "珀耳塞福涅"
+- StaticText "得墨忒耳之女；地上与冥界之间的神祇"
+- StaticText "相似度 "
+- StaticText "82.7"
+- StaticText "%"
+- StaticText "阿耳忒弥斯"
+- StaticText "狩猎与荒野相关的女神"
+- StaticText "相似度 "
+- StaticText "82.0"
+- StaticText "%"
+- none
+- none
+- StaticText "人物来源与解读边界"
+- InlineTextBox "保存后，本次全局八维可加入阶段画像；世界独有的"
+- InlineTextBox "局部维度不会混入跨世界平均。"
+- InlineTextBox "查看阶段画像"
+- InlineTextBox "去另一个世界，看看不同的你"
+- none
+- none
+- StaticText "深入解读与报告预留"
+- InlineTextBox "TRAITS / 身份关键词"
+- InlineTextBox "审势、技艺、自持、护"
+- InlineTextBox "城"
+- StaticText "审势"
+- generic
+- StaticText "技艺"
+- generic
+- StaticText "自持"
+- generic
+- StaticText "护城"
+- StaticText "你在希腊神话秘境最接近"
+- StaticText "雅典娜"
+- StaticText "让智慧成为可共同使用的秩序"
+- StaticText "83"
+- InlineTextBox "%"
+- InlineTextBox "
+"
+- InlineTextBox "契合度"
+- InlineTextBox "所属"
+- InlineTextBox "奥林匹斯"
+- InlineTextBox "身份类型"
+- InlineTextBox "奥林匹斯神祇"
+- InlineTextBox "人物称号"
+- InlineTextBox "让智慧成为可共同使用的秩序"
+- InlineTextBox "01"
+- StaticText "引导归航"
+- StaticText "在《奥德赛》中多次帮助奥德修斯与忒勒马科斯判断处境并行动。"
+- InlineTextBox "荷马《奥德赛》及《伊利亚特》第一卷"
+- InlineTextBox "02"
+- StaticText "约束急怒"
+- StaticText "《伊利亚特》中阻止阿喀琉斯在争执时立即以武力伤害阿伽门农。"
+- InlineTextBox "荷马《奥德赛》及《伊利亚特》第一卷"
+- InlineTextBox "优势"
+- ListMarker "• "
+- StaticText "能把复杂局势转成可行动的方案"
+- ListMarker "• "
+- StaticText "重视力量之外的判断与方法"
+- InlineTextBox "盲点"
+- ListMarker "• "
+- StaticText "高标准可能让别人难以靠近"
+- ListMarker "• "
+- StaticText "对自己保护的一方可能存在偏袒"
+- InlineTextBox "珍视之物"
+- ListMarker "• "
+- StaticText "智慧要能帮助实际生活"
+- ListMarker "• "
+- StaticText "行动需要先看清后果"
+- StaticText "更重视内敛"
+- InlineTextBox "社交动能"
+- InlineTextBox "在「神谕告诉你结果，却拒绝说明代价。」中，"
+- InlineTextBox "你选择「追问受影响的人和可能的损失，再决"
+- InlineTextBox "定是否行动。」。这题的信号位于独立蓄能"
+- InlineTextBox "（0.0）。综合本次回答，你的社交动能为 "
+- InlineTextBox "38.4，接近雅典娜在「更重视内敛」上的参照"
+- InlineTextBox "值 39.0，差值 0.6。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "更重视审慎"
+- InlineTextBox "风险姿态"
+- InlineTextBox "在「如果无人歌唱你的名字，你还愿意完成那"
+- InlineTextBox "项劳作吗？」中，你选择「愿意，把工作留下"
+- InlineTextBox "比把名字留下更重要。」。这题的信号位于保留"
+- InlineTextBox "安全余量（0.0）。综合本次回答，你的风险姿"
+- InlineTextBox "态为 38.1，接近雅典娜在「更重视审慎」上的"
+- InlineTextBox "参照值 41.0，差值 2.9。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "更重视家园"
+- InlineTextBox "家园与荣耀"
+- InlineTextBox "在「归航很慢，胜利的消息却已经先到家乡。」"
+- InlineTextBox "中，你选择「把别人的贡献一并讲出，接受传"
+- InlineTextBox "奇变得没那么整齐。」。这题的信号位于家园"
+- InlineTextBox "（0.0）。综合本次回答，你的家园与荣耀为 "
+- InlineTextBox "47.1，接近雅典娜在「更重视家园」上的参照"
+- InlineTextBox "值 44.0，差值 3.1。"
+- none
+- none
+- StaticText "查看回答依据"
+- InlineTextBox "探索倾向"
+- InlineTextBox "在「你发现赛场的规则只允许一种人获胜。」中，你"
+- InlineTextBox "选择「依规则赢下比赛，再用获得的地位推动变"
+- InlineTextBox "化。」。这题的信号位于信任已验证的办法（0.0）。"
+- InlineTextBox "综合本次回答，你在探索倾向上比雅典娜更倾向于"
+- InlineTextBox "信任已验证的办法：你的 39.9 与人物的 73.0 相差 "
+- InlineTextBox "33.1。差异对应人物档案中的「更重视探索」，不表"
+- InlineTextBox "示能力高低。"
+- InlineTextBox "压力节奏"
+- InlineTextBox "在「一位神明愿意给你力量，但要你把一项弱点藏"
+- InlineTextBox "起来。」中，你选择「提出只在紧急时借用力量，不"
+- InlineTextBox "永久改变自己。」。这题的信号位于敏锐感受压力"
+- InlineTextBox "（0.0）。综合本次回答，你在压力节奏上比雅典娜"
+- InlineTextBox "更倾向于敏锐感受压力：你的 55.2 与人物的 81.0 相"
+- InlineTextBox "差 25.8。差异对应人物档案中的「更重视稳定」，不"
+- InlineTextBox "表示能力高低。"
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- InlineTextBox "人物偏好与原始排序"
+- InlineTextBox "赫拉"
+- InlineTextBox "奥林匹斯王后；婚姻与权位相关神祇"
+- InlineTextBox "相似度 "
+- InlineTextBox "82.7"
+- InlineTextBox "%"
+- InlineTextBox "珀耳塞福涅"
+- InlineTextBox "得墨忒耳之女；地上与冥界之间的神祇"
+- InlineTextBox "相似度 "
+- InlineTextBox "82.7"
+- InlineTextBox "%"
+- InlineTextBox "阿耳忒弥斯"
+- InlineTextBox "狩猎与荒野相关的女神"
+- InlineTextBox "相似度 "
+- InlineTextBox "82.0"
+- InlineTextBox "%"
+- InlineTextBox "人物来源与解读边界"
+- InlineTextBox "深入解读与报告预留"
+- InlineTextBox "审势"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "技艺"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "自持"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "护城"
+- InlineTextBox "你在希腊神话秘境最接近"
+- InlineTextBox "雅典娜"
+- InlineTextBox "让智慧成为可共同使用的秩序"
+- InlineTextBox "83"
+- InlineTextBox "引导归航"
+- InlineTextBox "在《奥德赛》中多次帮助奥德修斯与忒勒马"
+- InlineTextBox "科斯判断处境并行动。"
+- InlineTextBox "约束急怒"
+- InlineTextBox "《伊利亚特》中阻止阿喀琉斯在争执时立即"
+- InlineTextBox "以武力伤害阿伽门农。"
+- none
+- InlineTextBox "能把复杂局势转成可行动的方案"
+- none
+- InlineTextBox "重视力量之外的判断与方法"
+- none
+- InlineTextBox "高标准可能让别人难以靠近"
+- none
+- InlineTextBox "对自己保护的一方可能存在偏袒"
+- none
+- InlineTextBox "智慧要能帮助实际生活"
+- none
+- InlineTextBox "行动需要先看清后果"
+- InlineTextBox "更重视内敛"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "更重视审慎"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "更重视家园"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "·"
+- InlineTextBox "·"
+- InlineTextBox "·"

@@ -1,4 +1,13 @@
 import { sql } from 'drizzle-orm';
+import type {
+  GenderPreference,
+  TypedResponse,
+  QuestionPresentationSnapshot,
+  WorldExperienceSpec,
+  QuestionPresentationConfig,
+  CharacterProfile,
+  AssetSourceMetadata,
+} from '@answer-mystery/domain';
 import {
   boolean,
   check,
@@ -176,6 +185,7 @@ export const identityClaimRequests = pgTable(
 export const testAttempts = pgTable(
   'test_attempts',
   {
+    genderPreference: text('gender_preference').$type<GenderPreference>(),
     id: text('id').primaryKey(),
     worldId: text('world_id').notNull(),
     testId: text('test_id').notNull(),
@@ -254,6 +264,8 @@ export const testAttempts = pgTable(
 export const answers = pgTable(
   'answers',
   {
+    response: jsonb('response').$type<TypedResponse>(),
+    presentationSnapshot: jsonb('presentation_snapshot').$type<QuestionPresentationSnapshot>(),
     id: text('id').primaryKey(),
     attemptId: text('attempt_id')
       .notNull()
@@ -350,6 +362,7 @@ export const studioAdminSessions = pgTable(
 export const studioAssets = pgTable(
   'studio_assets',
   {
+    sourceMetadata: jsonb('source_metadata').$type<AssetSourceMetadata>(),
     id: text('id').primaryKey(),
     stableKey: text('stable_key').notNull(),
     kind: text('kind').notNull(),
@@ -405,6 +418,7 @@ export const studioWorlds = pgTable(
 export const studioTests = pgTable(
   'studio_tests',
   {
+    experience: jsonb('experience').$type<WorldExperienceSpec>(),
     id: text('id').primaryKey(),
     worldId: text('world_id')
       .notNull()
@@ -510,6 +524,7 @@ export const studioTestDimensionWeights = pgTable(
 export const studioQuestions = pgTable(
   'studio_questions',
   {
+    presentation: jsonb('presentation').$type<QuestionPresentationConfig>(),
     id: text('id').primaryKey(),
     testId: text('test_id')
       .notNull()
@@ -531,7 +546,7 @@ export const studioQuestions = pgTable(
     uniqueIndex('studio_questions_test_order_uidx').on(table.testId, table.sortOrder),
     check(
       'studio_questions_type_check',
-      sql`${table.type} in ('single-choice', 'binary', 'slider', 'image-choice', 'ranking', 'multi-select')`,
+      sql`${table.type} in ('single-choice', 'binary', 'slider', 'image-choice', 'ranking', 'allocation', 'multi-select')`,
     ),
     check(
       'studio_questions_weight_check',
@@ -590,6 +605,7 @@ export const studioOptionWeights = pgTable(
 export const studioCharacters = pgTable(
   'studio_characters',
   {
+    profile: jsonb('profile').$type<CharacterProfile>(),
     id: text('id').primaryKey(),
     worldId: text('world_id')
       .notNull()

@@ -1,0 +1,45 @@
+- alert: 身份图鉴
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - button "答案秘境"
+- main:
+  - paragraph: 身份图鉴 / IDENTITY ARCHIVE
+  - heading "身份图鉴" [level=1]
+  - paragraph: 你在探索中真正获得过的身份，都会收藏在这里。
+  - status: 已获得身份 2 个
+  - heading "山海经秘境" [level=2]
+  - article "九尾狐":
+    - img "九尾狐的历史人物画面"
+    - paragraph: 已获得身份 / 山海经秘境
+    - heading "九尾狐" [level=3]
+    - strong: 87.2%
+    - term: 首次获得
+    - definition: 2026年8月29日
+    - term: 获得次数
+    - definition: ×1
+    - term: 最近解锁
+    - definition: 2026年8月29日
+    - button "分享我的身份"
+  - heading "三国秘境" [level=2]
+  - article "辛宪英":
+    - img "辛宪英的历史人物画面"
+    - paragraph: 已获得身份 / 三国秘境
+    - heading "辛宪英" [level=3]
+    - strong: 75.2%
+    - term: 首次获得
+    - definition: 2026年8月29日
+    - term: 获得次数
+    - definition: ×1
+    - term: 最近解锁
+    - definition: 2026年8月29日
+    - button "分享我的身份"
+  - paragraph: 新的身份仍在门后
+  - heading "继续完成真实开放的世界，图鉴才会增加。" [level=2]
+  - button "继续探索"
+- navigation "主导航":
+  - button "首页"
+  - button "秘境"
+  - button "图鉴"
+  - button "我的"
+- paragraph

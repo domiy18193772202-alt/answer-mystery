@@ -1,0 +1,76 @@
+- RootWebArea "答案秘境｜回响门庭"
+- none
+- none
+- none
+- complementary
+- main
+- generic
+- generic
+- strong
+- none
+- StaticText "正式 Client 组件 / 合成回答 / 无用户记录"
+- generic
+- image "李白的独立人物画面"
+- generic
+- button "立即查看完整结果"
+- generic
+- alert
+- StaticText "DRAFT · 只读预览"
+- InlineTextBox "正式 Client 组件 / 合成回答 / 无用户记录"
+- StaticText "地图渐静，你的协作节奏浮现。"
+- status
+- paragraph
+- heading "李白"
+- paragraph
+- none
+- strong "契合度 84%"
+- none
+- StaticText "%"
+- LineBreak "
+"
+- StaticText "契合度"
+- list "身份关键词"
+- StaticText "立即查看完整结果"
+- generic
+- InlineTextBox "DRAFT · 只读预览"
+- InlineTextBox "地图渐静，你的协作节奏浮现。"
+- StaticText "视野展开"
+- StaticText "你在"
+- StaticText "王者荣耀秘境"
+- StaticText "最接近"
+- StaticText "把自由放进清醒的判断"
+- InlineTextBox "%"
+- InlineTextBox "
+"
+- InlineTextBox "契合度"
+- listitem
+- listitem
+- listitem
+- listitem
+- InlineTextBox "立即查看完整结果"
+- none
+- InlineTextBox "视野展开"
+- InlineTextBox "你在"
+- InlineTextBox "王者荣耀秘境"
+- InlineTextBox "最接近"
+- InlineTextBox "把自由放进清醒的判断"
+- StaticText "灵动"
+- generic
+- StaticText "独行"
+- generic
+- StaticText "锋芒"
+- generic
+- StaticText "求义"
+- InlineTextBox "灵动"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "独行"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "锋芒"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "求义"
+- InlineTextBox "·"
+- InlineTextBox "·"
+- InlineTextBox "·"

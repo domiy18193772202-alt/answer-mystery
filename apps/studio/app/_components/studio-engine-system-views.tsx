@@ -24,10 +24,11 @@ export function SimulatorView() {
   const [strategy, setStrategy] = useState<'random_uniform' | 'structured_profiles'>(
     'structured_profiles',
   );
-  const result = isSimulation(lastResult) ? lastResult : null;
   if (!data) return null;
   const selectedTest =
     data.snapshot.tests.find((test) => test.id === testId) ?? data.snapshot.tests[0];
+  const result =
+    isSimulation(lastResult) && lastResult.testId === selectedTest?.id ? lastResult : null;
   const run = () =>
     selectedTest &&
     swallow(command({ action: 'simulate', testId: selectedTest.id, sampleCount, seed, strategy }));
@@ -211,6 +212,70 @@ export function SimulatorView() {
                 </>
               ) : null}
             </aside>
+          </section>
+          {result?.worldExperience ? (
+            <section className="studio-panel">
+              <h2>真实题型与分支诊断</h2>
+              <p>{result.worldExperience.samplingPolicy}</p>
+              <p>
+                原始排名保持：{result.worldExperience.rawRankingPreserved ? '是' : '否'}
+                。零命中只表示本次样本未观测，不证明数学上不可达。
+              </p>
+              <div className="preference-distribution-table">
+                <table>
+                  <caption>同一批回答在三种显式偏好下的展示分布</caption>
+                  <thead>
+                    <tr>
+                      <th>人物</th>
+                      <th>不限</th>
+                      <th>优先男性</th>
+                      <th>优先女性</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {Object.keys(result.worldExperience.preferenceDistributions.unrestricted).map(
+                      (id) => (
+                        <tr key={id}>
+                          <th>{data.snapshot.characters.find((c) => c.id === id)?.name ?? id}</th>
+                          {(['unrestricted', 'preferMale', 'preferFemale'] as const).map((pref) => (
+                            <td key={pref}>
+                              {result.worldExperience!.preferenceDistributions[pref][id]}
+                            </td>
+                          ))}
+                        </tr>
+                      ),
+                    )}
+                  </tbody>
+                </table>
+              </div>
+              <details>
+                <summary>分支路径覆盖</summary>
+                {Object.entries(result.worldExperience.branchVariantVisits).map(([id, count]) => (
+                  <p key={id}>
+                    {id}：{count}
+                  </p>
+                ))}
+                <p>
+                  未访问变体：{result.worldExperience.unvisitedBranchVariants.join('；') || '无'}
+                </p>
+              </details>
+            </section>
+          ) : null}
+          <section className="studio-panel">
+            <h2>跨世界模板化检查</h2>
+            <p>机械检查用于发现疑似模板、低贡献和向量重叠，不能代替内容与视觉总审。</p>
+            {data.templateFindings.length ? (
+              <ol>
+                {data.templateFindings.map((finding, index) => (
+                  <li key={`${finding.code}-${index}`}>
+                    <strong>{finding.code}</strong> · {finding.path}
+                    <p>{finding.message}</p>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p>未命中当前规则；仍需人工比较题目与人物画面。</p>
+            )}
           </section>
         </>
       )}

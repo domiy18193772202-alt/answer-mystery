@@ -1,0 +1,466 @@
+[
+  {
+    "key": "afterlight-old-v1-q3-branch-state-desktop",
+    "url": "http://localhost:3100/test/afterlight-rebuild/question/3",
+    "at": "2026-08-29T03:17:27.585Z",
+    "geometry": {
+      "height": 720,
+      "images": [],
+      "scrollHeight": 984,
+      "scrollWidth": 1265,
+      "width": 1265
+    }
+  },
+  {
+    "key": "afterlight-old-v1-q8-before-publication-desktop",
+    "url": "http://localhost:3100/test/afterlight-rebuild/question/8",
+    "at": "2026-08-29T03:18:57.775Z",
+    "geometry": {
+      "height": 720,
+      "images": [],
+      "scrollHeight": 1106,
+      "scrollWidth": 1265,
+      "width": 1265
+    }
+  },
+  {
+    "key": "afterlight-old-v1-q8-refresh-recovery-desktop",
+    "url": "http://localhost:3100/test/afterlight-rebuild/question/8",
+    "at": "2026-08-29T03:19:00.678Z",
+    "geometry": {
+      "height": 720,
+      "images": [],
+      "scrollHeight": 1106,
+      "scrollWidth": 1265,
+      "width": 1265
+    }
+  },
+  {
+    "key": "studio-afterlight-q8-v1-before-edit-desktop",
+    "url": "http://localhost:3101/tests/afterlight-rebuild",
+    "at": "2026-08-29T03:20:13.857Z",
+    "geometry": {
+      "height": 900,
+      "images": [],
+      "scrollHeight": 968,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  {
+    "key": "studio-afterlight-q8-v2-after-save-desktop",
+    "url": "http://localhost:3101/tests/afterlight-rebuild",
+    "at": "2026-08-29T03:20:41.081Z",
+    "geometry": {
+      "height": 900,
+      "images": [],
+      "scrollHeight": 968,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  {
+    "key": "studio-afterlight-experience-v1-before-edit-desktop",
+    "url": "http://localhost:3101/tests/afterlight-rebuild",
+    "at": "2026-08-29T03:21:09.359Z",
+    "geometry": {
+      "height": 900,
+      "images": [],
+      "scrollHeight": 968,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  {
+    "key": "studio-afterlight-experience-v2-after-save-desktop",
+    "url": "http://localhost:3101/tests/afterlight-rebuild",
+    "at": "2026-08-29T03:21:23.945Z",
+    "geometry": {
+      "height": 900,
+      "images": [],
+      "scrollHeight": 968,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  {
+    "key": "studio-afterlight-v2-ready-to-publish-desktop",
+    "url": "http://localhost:3101/validation",
+    "at": "2026-08-29T03:21:55.449Z",
+    "geometry": {
+      "height": 900,
+      "images": [],
+      "scrollHeight": 900,
+      "scrollWidth": 1440,
+      "width": 1440
+    }
+  },
+  {
+    "key": "studio-afterlight-v2-published-desktop",
+    "url": "http://localhost:3101/validation",
+    "at": "2026-08-29T03:22:16.993Z",
+    "geometry": {
+      "height": 900,
+      "images": [],
+      "scrollHeight": 900,
+      "scrollWidth": 1440,
+      "width": 1440
+    }
+  },
+  {
+    "key": "afterlight-old-v1-q8-after-v2-publication-desktop",
+    "url": "http://localhost:3100/test/afterlight-rebuild/question/8",
+    "at": "2026-08-29T03:22:29.342Z",
+    "geometry": {
+      "height": 720,
+      "images": [],
+      "scrollHeight": 1106,
+      "scrollWidth": 1265,
+      "width": 1265
+    }
+  },
+  {
+    "key": "afterlight-old-v1-result-after-v2-publication-desktop",
+    "url": "http://localhost:3100/result/afterlight-rebuild",
+    "at": "2026-08-29T03:25:11.909Z",
+    "geometry": {
+      "height": 900,
+      "images": [
+        {
+          "alt": "罗晴",
+          "loaded": true,
+          "src": "/assets/gate-7/luo-qing.webp"
+        },
+        {
+          "alt": "乔岚",
+          "loaded": true,
+          "src": "/assets/gate-7/qiao-lan.webp"
+        },
+        {
+          "alt": "何砚",
+          "loaded": true,
+          "src": "/assets/gate-7/he-yan.webp"
+        }
+      ],
+      "scrollHeight": 6363,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  {
+    "key": "afterlight-new-v2-q8-corrected-desktop",
+    "url": "http://localhost:3100/test/afterlight-rebuild/question/8",
+    "at": "2026-08-29T03:26:32.377Z",
+    "geometry": {
+      "height": 900,
+      "images": [],
+      "scrollHeight": 1117,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  {
+    "key": "afterlight-new-v2-q20-continuous-state-desktop",
+    "url": "http://localhost:3100/test/afterlight-rebuild/question/20",
+    "at": "2026-08-29T03:27:50.612Z",
+    "geometry": {
+      "height": 900,
+      "images": [],
+      "scrollHeight": 1091,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  {
+    "key": "afterlight-new-v2-result-record-open-desktop",
+    "url": "http://localhost:3100/result/afterlight-rebuild",
+    "at": "2026-08-29T03:28:06.975Z",
+    "geometry": {
+      "height": 900,
+      "images": [
+        {
+          "alt": "阮夏",
+          "loaded": true,
+          "src": "/assets/gate-7/ruan-xia.webp"
+        },
+        {
+          "alt": "罗晴",
+          "loaded": true,
+          "src": "/assets/gate-7/luo-qing.webp"
+        },
+        {
+          "alt": "宋遥",
+          "loaded": true,
+          "src": "/assets/gate-7/song-yao.webp"
+        }
+      ],
+      "scrollHeight": 8331,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  {
+    "key": "hok-guest-home-desktop",
+    "url": "http://127.0.0.1:3100/",
+    "at": "2026-08-29T03:35:11.991Z",
+    "geometry": {
+      "height": 900,
+      "images": [],
+      "scrollHeight": 3016,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  {
+    "key": "hok-guest-world-detail-desktop",
+    "url": "http://127.0.0.1:3100/world/honor-of-kings",
+    "at": "2026-08-29T03:35:29.415Z",
+    "geometry": {
+      "height": 900,
+      "images": [],
+      "scrollHeight": 900,
+      "scrollWidth": 1440,
+      "width": 1440
+    }
+  },
+  {
+    "key": "hok-guest-intro-gender-preference-desktop",
+    "url": "http://127.0.0.1:3100/test/honor-of-kings-rebuild/intro",
+    "at": "2026-08-29T03:35:43.307Z",
+    "geometry": {
+      "height": 900,
+      "images": [],
+      "scrollHeight": 1518,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  {
+    "key": "hok-guest-q4-before-refresh-desktop",
+    "url": "http://127.0.0.1:3100/test/honor-of-kings-rebuild/question/4",
+    "at": "2026-08-29T03:36:17.048Z",
+    "geometry": {
+      "height": 900,
+      "images": [],
+      "scrollHeight": 1056,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  {
+    "key": "hok-guest-q4-after-refresh-desktop",
+    "url": "http://127.0.0.1:3100/test/honor-of-kings-rebuild/question/4",
+    "at": "2026-08-29T03:36:36.477Z",
+    "geometry": {
+      "height": 900,
+      "images": [],
+      "scrollHeight": 1056,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  {
+    "key": "hok-guest-q16-final-choice-desktop",
+    "url": "http://127.0.0.1:3100/test/honor-of-kings-rebuild/question/16",
+    "at": "2026-08-29T03:37:55.859Z",
+    "geometry": {
+      "height": 900,
+      "images": [],
+      "scrollHeight": 1056,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  {
+    "key": "hok-guest-reveal-business-flow-desktop",
+    "url": "http://127.0.0.1:3100/result/honor-of-kings-rebuild",
+    "at": "2026-08-29T03:37:59.481Z",
+    "geometry": {
+      "height": 900,
+      "images": [
+        {
+          "alt": "赵云",
+          "loaded": false,
+          "src": "/assets/gate-7/hok-107.webp"
+        },
+        {
+          "alt": "张飞",
+          "loaded": false,
+          "src": "/assets/gate-7/hok-171.webp"
+        },
+        {
+          "alt": "露娜",
+          "loaded": false,
+          "src": "/assets/gate-7/hok-146.webp"
+        }
+      ],
+      "scrollHeight": 6251,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  {
+    "key": "hok-guest-result-unsaved-desktop",
+    "url": "http://127.0.0.1:3100/result/honor-of-kings-rebuild",
+    "at": "2026-08-29T03:38:20.069Z",
+    "geometry": {
+      "height": 900,
+      "images": [
+        {
+          "alt": "赵云",
+          "loaded": false,
+          "src": "/assets/gate-7/hok-107.webp"
+        },
+        {
+          "alt": "张飞",
+          "loaded": false,
+          "src": "/assets/gate-7/hok-171.webp"
+        },
+        {
+          "alt": "露娜",
+          "loaded": false,
+          "src": "/assets/gate-7/hok-146.webp"
+        }
+      ],
+      "scrollHeight": 6251,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  {
+    "key": "hok-guest-result-raw-ranking-open-desktop",
+    "url": "http://127.0.0.1:3100/result/honor-of-kings-rebuild",
+    "at": "2026-08-29T03:38:22.394Z",
+    "geometry": {
+      "height": 900,
+      "images": [
+        {
+          "alt": "赵云",
+          "loaded": true,
+          "src": "/assets/gate-7/hok-107.webp"
+        },
+        {
+          "alt": "张飞",
+          "loaded": true,
+          "src": "/assets/gate-7/hok-171.webp"
+        },
+        {
+          "alt": "露娜",
+          "loaded": true,
+          "src": "/assets/gate-7/hok-146.webp"
+        }
+      ],
+      "scrollHeight": 6832,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  {
+    "key": "hok-guest-result-after-refresh-desktop",
+    "url": "http://127.0.0.1:3100/result/honor-of-kings-rebuild",
+    "at": "2026-08-29T03:41:25.119Z",
+    "geometry": {
+      "height": 900,
+      "images": [
+        {
+          "alt": "赵云",
+          "loaded": true,
+          "src": "/assets/gate-7/hok-107.webp"
+        },
+        {
+          "alt": "张飞",
+          "loaded": true,
+          "src": "/assets/gate-7/hok-171.webp"
+        },
+        {
+          "alt": "露娜",
+          "loaded": true,
+          "src": "/assets/gate-7/hok-146.webp"
+        }
+      ],
+      "scrollHeight": 6251,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  {
+    "key": "hok-guest-result-saved-desktop",
+    "url": "http://127.0.0.1:3100/result/honor-of-kings-rebuild",
+    "at": "2026-08-29T03:41:57.991Z",
+    "geometry": {
+      "height": 900,
+      "images": [
+        {
+          "alt": "赵云",
+          "loaded": true,
+          "src": "/assets/gate-7/hok-107.webp"
+        },
+        {
+          "alt": "张飞",
+          "loaded": true,
+          "src": "/assets/gate-7/hok-171.webp"
+        },
+        {
+          "alt": "露娜",
+          "loaded": true,
+          "src": "/assets/gate-7/hok-146.webp"
+        }
+      ],
+      "scrollHeight": 6455,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  {
+    "key": "hok-guest-result-saved-after-refresh-desktop",
+    "url": "http://127.0.0.1:3100/result/honor-of-kings-rebuild",
+    "at": "2026-08-29T03:42:21.684Z",
+    "geometry": {
+      "height": 900,
+      "images": [
+        {
+          "alt": "赵云",
+          "loaded": true,
+          "src": "/assets/gate-7/hok-107.webp"
+        },
+        {
+          "alt": "张飞",
+          "loaded": true,
+          "src": "/assets/gate-7/hok-171.webp"
+        },
+        {
+          "alt": "露娜",
+          "loaded": true,
+          "src": "/assets/gate-7/hok-146.webp"
+        }
+      ],
+      "scrollHeight": 6455,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  {
+    "key": "hok-guest-my-mystery-desktop",
+    "url": "http://127.0.0.1:3100/my-mystery",
+    "at": "2026-08-29T03:43:03.057Z",
+    "geometry": {
+      "height": 900,
+      "images": [],
+      "scrollHeight": 2602,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  },
+  {
+    "key": "hok-guest-identity-collection-desktop",
+    "url": "http://127.0.0.1:3100/collection",
+    "at": "2026-08-29T03:43:24.163Z",
+    "geometry": {
+      "height": 900,
+      "images": [],
+      "scrollHeight": 1338,
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  }
+]

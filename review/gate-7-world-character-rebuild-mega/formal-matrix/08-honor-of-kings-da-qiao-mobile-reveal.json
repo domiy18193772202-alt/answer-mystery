@@ -1,0 +1,78 @@
+{
+  "key": "08-honor-of-kings-da-qiao-mobile-reveal",
+  "file": "screenshots/formal-matrix/08-honor-of-kings-da-qiao-mobile-reveal.jpg",
+  "world": "王者荣耀秘境",
+  "name": "大乔",
+  "characterId": "character.gate7.honor-of-kings.hok-191",
+  "viewport": "375x812",
+  "screen": "reveal",
+  "capture": "local Edge/Chrome CDP · Studio read-only Engine preview · formal Client components",
+  "outerViewport": {
+    "width": 375,
+    "height": 812
+  },
+  "frameMetrics": {
+    "clientWidth": 375,
+    "clientHeight": 812,
+    "scrollWidth": 375,
+    "scrollHeight": 812,
+    "overflowX": false,
+    "reduced": "false",
+    "roleImages": [
+      {
+        "label": "大乔的独立人物画面",
+        "background": "url(\"http://localhost:3100/assets/gate-7/hok-191.webp\")"
+      }
+    ],
+    "images": []
+  },
+  "assertions": {
+    "exactScreenshotViewport": true,
+    "name": true,
+    "profile": false,
+    "deeds": false,
+    "why": false,
+    "difference": false,
+    "topMatches": true,
+    "revealOpening": true,
+    "honorNameNotGeneric": true,
+    "noHorizontalOverflow": true,
+    "revealFitsViewport": true,
+    "allImagesLoaded": true,
+    "backgroundPresent": true,
+    "referencedAssetsPresent": true
+  },
+  "capturedAt": "2026-08-29T04:54:20.947Z",
+  "sha256": "6f63723bdcc8d72c27a28da80a4666e8e1cfa7e9f2c31ea5b227e9c6d539f736",
+  "bytes": 60169,
+  "acceptance": {
+    "version": "CHATGPT_F3_SCREEN_AWARE_ASSET_SOURCE_V1",
+    "requiredAssertions": [
+      "exactScreenshotViewport",
+      "name",
+      "honorNameNotGeneric",
+      "noHorizontalOverflow",
+      "backgroundPresent",
+      "referencedAssetsPresent",
+      "revealOpening",
+      "revealFitsViewport"
+    ],
+    "failedAssertions": [],
+    "pass": true,
+    "evaluatedAt": "2026-08-29T05:41:51.597Z",
+    "assetAudit": {
+      "checked": [
+        {
+          "kind": "background",
+          "raw": "url(\"http://localhost:3100/assets/gate-7/hok-191.webp\")",
+          "resolved": "assets/gate-7/hok-191.webp",
+          "exists": true,
+          "bytes": 131484
+        }
+      ],
+      "missing": [],
+      "pass": true
+    },
+    "lazyImageNote": "Offscreen Next/Image thumbnails may remain unloaded at top-of-page capture; acceptance verifies their source files exist and are non-empty instead of requiring every lazy image to be fetched."
+  }
+}

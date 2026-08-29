@@ -1,0 +1,19 @@
+$ eslint . --max-warnings=0
+
+D:\Projects2\answer-mystery\apps\client\app\_lib\use-published-guest-attempt.ts
+  597:9  warning  The 'currentQuestion' conditional could make the dependencies of useMemo Hook (at line 603) change on every render. To fix this, wrap the initialization of 'currentQuestion' in its own useMemo() Hook  react-hooks/exhaustive-deps
+
+D:\Projects2\answer-mystery\apps\client\app\studio-preview\preview-frame.tsx
+  34:437  warning  Do not use `window.location.href` to navigate to internal Next.js pages. Use `redirect()` in the render phase, or `useRouter().push()` in Client Components' event handlers instead. See: https://nextjs.org/docs/messages/no-location-assign-relative-destination  @next/next/no-location-assign-relative-destination
+
+D:\Projects2\answer-mystery\tests\integration\gate-6-growth-commerce-postgres.integration.test.ts
+  995:94  error  '_added' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\Projects2\answer-mystery\tests\integration\gate-7-world-rebuild-postgres.integration.test.ts
+  173:94   error  '_new' is defined but never used           @typescript-eslint/no-unused-vars
+  174:79   error  '_response' is defined but never used      @typescript-eslint/no-unused-vars
+  174:111  error  '_presentation' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 6 problems (4 errors, 2 warnings)
+
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,638 @@
+[
+  {
+    "characterId": "character.gate7.journey-west.nezha",
+    "preference": "unrestricted",
+    "selectedRawRank": 1,
+    "rawRanking": [
+      {
+        "characterId": "character.gate7.journey-west.nezha",
+        "distance": 19.116873505679933,
+        "similarity": 80.88312649432007
+      },
+      {
+        "characterId": "character.gate7.journey-west.erlang-shen",
+        "distance": 20.621394159635393,
+        "similarity": 79.3786058403646
+      },
+      {
+        "characterId": "character.gate7.journey-west.six-eared-macaque",
+        "distance": 22.516385544412337,
+        "similarity": 77.48361445558766
+      },
+      {
+        "characterId": "character.gate7.journey-west.niu-mowang",
+        "distance": 23.342453976909944,
+        "similarity": 76.65754602309005
+      },
+      {
+        "characterId": "character.gate7.journey-west.tieshan",
+        "distance": 24.08224845390211,
+        "similarity": 75.91775154609789
+      },
+      {
+        "characterId": "character.gate7.journey-west.scorpion-spirit",
+        "distance": 24.320862498505978,
+        "similarity": 75.67913750149403
+      },
+      {
+        "characterId": "character.gate7.journey-west.huangmei",
+        "distance": 24.431975035490954,
+        "similarity": 75.56802496450905
+      },
+      {
+        "characterId": "character.gate7.journey-west.white-bone-spirit",
+        "distance": 25.46358945334244,
+        "similarity": 74.53641054665756
+      },
+      {
+        "characterId": "character.gate7.journey-west.hong-haier",
+        "distance": 25.7460070009855,
+        "similarity": 74.2539929990145
+      },
+      {
+        "characterId": "character.gate7.journey-west.taishang-laojun",
+        "distance": 26.961191349575017,
+        "similarity": 73.03880865042498
+      },
+      {
+        "characterId": "character.gate7.journey-west.puti-zushi",
+        "distance": 27.150339356309257,
+        "similarity": 72.84966064369074
+      },
+      {
+        "characterId": "character.gate7.journey-west.zhenyuanzi",
+        "distance": 27.573198803551566,
+        "similarity": 72.42680119644844
+      },
+      {
+        "characterId": "character.gate7.journey-west.sun-wukong",
+        "distance": 27.590740459824264,
+        "similarity": 72.40925954017574
+      },
+      {
+        "characterId": "character.gate7.journey-west.jade-rabbit",
+        "distance": 28.40220114712155,
+        "similarity": 71.59779885287846
+      },
+      {
+        "characterId": "character.gate7.journey-west.rulai",
+        "distance": 31.29797696146671,
+        "similarity": 68.7020230385333
+      },
+      {
+        "characterId": "character.gate7.journey-west.maori-xingguan",
+        "distance": 32.01971404374809,
+        "similarity": 67.98028595625192
+      },
+      {
+        "characterId": "character.gate7.journey-west.wuchao",
+        "distance": 32.88777603443048,
+        "similarity": 67.11222396556951
+      },
+      {
+        "characterId": "character.gate7.journey-west.daughter-kingdom-queen",
+        "distance": 33.16572317082272,
+        "similarity": 66.83427682917727
+      },
+      {
+        "characterId": "character.gate7.journey-west.pilanpo",
+        "distance": 33.31213710602706,
+        "similarity": 66.68786289397295
+      },
+      {
+        "characterId": "character.gate7.journey-west.bai-long-ma",
+        "distance": 33.54115196711894,
+        "similarity": 66.45884803288106
+      },
+      {
+        "characterId": "character.gate7.journey-west.tang-sanzang",
+        "distance": 36.971678250327464,
+        "similarity": 63.028321749672536
+      },
+      {
+        "characterId": "character.gate7.journey-west.guanyin",
+        "distance": 37.86690591352259,
+        "similarity": 62.13309408647741
+      },
+      {
+        "characterId": "character.gate7.journey-west.zhu-bajie",
+        "distance": 38.45798887469851,
+        "similarity": 61.54201112530149
+      },
+      {
+        "characterId": "character.gate7.journey-west.sha-wujing",
+        "distance": 38.699994087368815,
+        "similarity": 61.300005912631185
+      }
+    ],
+    "normalized": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "socialEnergy",
+          "normalized": 24.84375,
+          "coverage": 0.6875,
+          "measured": true
+        },
+        {
+          "dimensionId": "exploration",
+          "normalized": 55.04444444444445,
+          "coverage": 0.625,
+          "measured": true
+        },
+        {
+          "dimensionId": "decisionWarmth",
+          "normalized": 12.103746397694525,
+          "coverage": 0.9375,
+          "measured": true
+        },
+        {
+          "dimensionId": "structure",
+          "normalized": 62.52718286655684,
+          "coverage": 0.8125,
+          "measured": true
+        },
+        {
+          "dimensionId": "risk",
+          "normalized": 95.50147492625369,
+          "coverage": 0.5,
+          "measured": true
+        },
+        {
+          "dimensionId": "dominance",
+          "normalized": 84.7887323943662,
+          "coverage": 0.625,
+          "measured": true
+        },
+        {
+          "dimensionId": "principle",
+          "normalized": 57.711218836565095,
+          "coverage": 0.9375,
+          "measured": true
+        },
+        {
+          "dimensionId": "stress",
+          "normalized": 52.000000000000014,
+          "coverage": 0.5625,
+          "measured": true
+        }
+      ]
+    },
+    "local": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "certaintyVsReflection",
+          "raw": 144.28571428571428,
+          "possibleMin": -16.428571428571427,
+          "possibleMax": 294.2857142857143,
+          "coverage": 0.6875,
+          "measured": true,
+          "normalized": 51.72413793103448
+        },
+        {
+          "dimensionId": "desireVsDiscipline",
+          "raw": 215.3857142857143,
+          "possibleMin": -148.57142857142858,
+          "possibleMax": 358.57142857142856,
+          "coverage": 0.875,
+          "measured": true,
+          "normalized": 71.76619718309861
+        },
+        {
+          "dimensionId": "soloVsTeam",
+          "raw": 49.10714285714285,
+          "possibleMin": -52.142857142857146,
+          "possibleMax": 444.28571428571433,
+          "coverage": 0.8125,
+          "measured": true,
+          "normalized": 20.395683453237407
+        }
+      ]
+    }
+  },
+  {
+    "characterId": "character.gate7.journey-west.nezha",
+    "preference": "preferMale",
+    "selectedRawRank": 1,
+    "rawRanking": [
+      {
+        "characterId": "character.gate7.journey-west.nezha",
+        "distance": 19.116873505679933,
+        "similarity": 80.88312649432007
+      },
+      {
+        "characterId": "character.gate7.journey-west.erlang-shen",
+        "distance": 20.621394159635393,
+        "similarity": 79.3786058403646
+      },
+      {
+        "characterId": "character.gate7.journey-west.six-eared-macaque",
+        "distance": 22.516385544412337,
+        "similarity": 77.48361445558766
+      },
+      {
+        "characterId": "character.gate7.journey-west.niu-mowang",
+        "distance": 23.342453976909944,
+        "similarity": 76.65754602309005
+      },
+      {
+        "characterId": "character.gate7.journey-west.tieshan",
+        "distance": 24.08224845390211,
+        "similarity": 75.91775154609789
+      },
+      {
+        "characterId": "character.gate7.journey-west.scorpion-spirit",
+        "distance": 24.320862498505978,
+        "similarity": 75.67913750149403
+      },
+      {
+        "characterId": "character.gate7.journey-west.huangmei",
+        "distance": 24.431975035490954,
+        "similarity": 75.56802496450905
+      },
+      {
+        "characterId": "character.gate7.journey-west.white-bone-spirit",
+        "distance": 25.46358945334244,
+        "similarity": 74.53641054665756
+      },
+      {
+        "characterId": "character.gate7.journey-west.hong-haier",
+        "distance": 25.7460070009855,
+        "similarity": 74.2539929990145
+      },
+      {
+        "characterId": "character.gate7.journey-west.taishang-laojun",
+        "distance": 26.961191349575017,
+        "similarity": 73.03880865042498
+      },
+      {
+        "characterId": "character.gate7.journey-west.puti-zushi",
+        "distance": 27.150339356309257,
+        "similarity": 72.84966064369074
+      },
+      {
+        "characterId": "character.gate7.journey-west.zhenyuanzi",
+        "distance": 27.573198803551566,
+        "similarity": 72.42680119644844
+      },
+      {
+        "characterId": "character.gate7.journey-west.sun-wukong",
+        "distance": 27.590740459824264,
+        "similarity": 72.40925954017574
+      },
+      {
+        "characterId": "character.gate7.journey-west.jade-rabbit",
+        "distance": 28.40220114712155,
+        "similarity": 71.59779885287846
+      },
+      {
+        "characterId": "character.gate7.journey-west.rulai",
+        "distance": 31.29797696146671,
+        "similarity": 68.7020230385333
+      },
+      {
+        "characterId": "character.gate7.journey-west.maori-xingguan",
+        "distance": 32.01971404374809,
+        "similarity": 67.98028595625192
+      },
+      {
+        "characterId": "character.gate7.journey-west.wuchao",
+        "distance": 32.88777603443048,
+        "similarity": 67.11222396556951
+      },
+      {
+        "characterId": "character.gate7.journey-west.daughter-kingdom-queen",
+        "distance": 33.16572317082272,
+        "similarity": 66.83427682917727
+      },
+      {
+        "characterId": "character.gate7.journey-west.pilanpo",
+        "distance": 33.31213710602706,
+        "similarity": 66.68786289397295
+      },
+      {
+        "characterId": "character.gate7.journey-west.bai-long-ma",
+        "distance": 33.54115196711894,
+        "similarity": 66.45884803288106
+      },
+      {
+        "characterId": "character.gate7.journey-west.tang-sanzang",
+        "distance": 36.971678250327464,
+        "similarity": 63.028321749672536
+      },
+      {
+        "characterId": "character.gate7.journey-west.guanyin",
+        "distance": 37.86690591352259,
+        "similarity": 62.13309408647741
+      },
+      {
+        "characterId": "character.gate7.journey-west.zhu-bajie",
+        "distance": 38.45798887469851,
+        "similarity": 61.54201112530149
+      },
+      {
+        "characterId": "character.gate7.journey-west.sha-wujing",
+        "distance": 38.699994087368815,
+        "similarity": 61.300005912631185
+      }
+    ],
+    "normalized": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "socialEnergy",
+          "normalized": 24.84375,
+          "coverage": 0.6875,
+          "measured": true
+        },
+        {
+          "dimensionId": "exploration",
+          "normalized": 55.04444444444445,
+          "coverage": 0.625,
+          "measured": true
+        },
+        {
+          "dimensionId": "decisionWarmth",
+          "normalized": 12.103746397694525,
+          "coverage": 0.9375,
+          "measured": true
+        },
+        {
+          "dimensionId": "structure",
+          "normalized": 62.52718286655684,
+          "coverage": 0.8125,
+          "measured": true
+        },
+        {
+          "dimensionId": "risk",
+          "normalized": 95.50147492625369,
+          "coverage": 0.5,
+          "measured": true
+        },
+        {
+          "dimensionId": "dominance",
+          "normalized": 84.7887323943662,
+          "coverage": 0.625,
+          "measured": true
+        },
+        {
+          "dimensionId": "principle",
+          "normalized": 57.711218836565095,
+          "coverage": 0.9375,
+          "measured": true
+        },
+        {
+          "dimensionId": "stress",
+          "normalized": 52.000000000000014,
+          "coverage": 0.5625,
+          "measured": true
+        }
+      ]
+    },
+    "local": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "certaintyVsReflection",
+          "raw": 144.28571428571428,
+          "possibleMin": -16.428571428571427,
+          "possibleMax": 294.2857142857143,
+          "coverage": 0.6875,
+          "measured": true,
+          "normalized": 51.72413793103448
+        },
+        {
+          "dimensionId": "desireVsDiscipline",
+          "raw": 215.3857142857143,
+          "possibleMin": -148.57142857142858,
+          "possibleMax": 358.57142857142856,
+          "coverage": 0.875,
+          "measured": true,
+          "normalized": 71.76619718309861
+        },
+        {
+          "dimensionId": "soloVsTeam",
+          "raw": 49.10714285714285,
+          "possibleMin": -52.142857142857146,
+          "possibleMax": 444.28571428571433,
+          "coverage": 0.8125,
+          "measured": true,
+          "normalized": 20.395683453237407
+        }
+      ]
+    }
+  },
+  {
+    "characterId": "character.gate7.journey-west.tieshan",
+    "preference": "preferFemale",
+    "selectedRawRank": 5,
+    "rawRanking": [
+      {
+        "characterId": "character.gate7.journey-west.nezha",
+        "distance": 19.116873505679933,
+        "similarity": 80.88312649432007
+      },
+      {
+        "characterId": "character.gate7.journey-west.erlang-shen",
+        "distance": 20.621394159635393,
+        "similarity": 79.3786058403646
+      },
+      {
+        "characterId": "character.gate7.journey-west.six-eared-macaque",
+        "distance": 22.516385544412337,
+        "similarity": 77.48361445558766
+      },
+      {
+        "characterId": "character.gate7.journey-west.niu-mowang",
+        "distance": 23.342453976909944,
+        "similarity": 76.65754602309005
+      },
+      {
+        "characterId": "character.gate7.journey-west.tieshan",
+        "distance": 24.08224845390211,
+        "similarity": 75.91775154609789
+      },
+      {
+        "characterId": "character.gate7.journey-west.scorpion-spirit",
+        "distance": 24.320862498505978,
+        "similarity": 75.67913750149403
+      },
+      {
+        "characterId": "character.gate7.journey-west.huangmei",
+        "distance": 24.431975035490954,
+        "similarity": 75.56802496450905
+      },
+      {
+        "characterId": "character.gate7.journey-west.white-bone-spirit",
+        "distance": 25.46358945334244,
+        "similarity": 74.53641054665756
+      },
+      {
+        "characterId": "character.gate7.journey-west.hong-haier",
+        "distance": 25.7460070009855,
+        "similarity": 74.2539929990145
+      },
+      {
+        "characterId": "character.gate7.journey-west.taishang-laojun",
+        "distance": 26.961191349575017,
+        "similarity": 73.03880865042498
+      },
+      {
+        "characterId": "character.gate7.journey-west.puti-zushi",
+        "distance": 27.150339356309257,
+        "similarity": 72.84966064369074
+      },
+      {
+        "characterId": "character.gate7.journey-west.zhenyuanzi",
+        "distance": 27.573198803551566,
+        "similarity": 72.42680119644844
+      },
+      {
+        "characterId": "character.gate7.journey-west.sun-wukong",
+        "distance": 27.590740459824264,
+        "similarity": 72.40925954017574
+      },
+      {
+        "characterId": "character.gate7.journey-west.jade-rabbit",
+        "distance": 28.40220114712155,
+        "similarity": 71.59779885287846
+      },
+      {
+        "characterId": "character.gate7.journey-west.rulai",
+        "distance": 31.29797696146671,
+        "similarity": 68.7020230385333
+      },
+      {
+        "characterId": "character.gate7.journey-west.maori-xingguan",
+        "distance": 32.01971404374809,
+        "similarity": 67.98028595625192
+      },
+      {
+        "characterId": "character.gate7.journey-west.wuchao",
+        "distance": 32.88777603443048,
+        "similarity": 67.11222396556951
+      },
+      {
+        "characterId": "character.gate7.journey-west.daughter-kingdom-queen",
+        "distance": 33.16572317082272,
+        "similarity": 66.83427682917727
+      },
+      {
+        "characterId": "character.gate7.journey-west.pilanpo",
+        "distance": 33.31213710602706,
+        "similarity": 66.68786289397295
+      },
+      {
+        "characterId": "character.gate7.journey-west.bai-long-ma",
+        "distance": 33.54115196711894,
+        "similarity": 66.45884803288106
+      },
+      {
+        "characterId": "character.gate7.journey-west.tang-sanzang",
+        "distance": 36.971678250327464,
+        "similarity": 63.028321749672536
+      },
+      {
+        "characterId": "character.gate7.journey-west.guanyin",
+        "distance": 37.86690591352259,
+        "similarity": 62.13309408647741
+      },
+      {
+        "characterId": "character.gate7.journey-west.zhu-bajie",
+        "distance": 38.45798887469851,
+        "similarity": 61.54201112530149
+      },
+      {
+        "characterId": "character.gate7.journey-west.sha-wujing",
+        "distance": 38.699994087368815,
+        "similarity": 61.300005912631185
+      }
+    ],
+    "normalized": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "socialEnergy",
+          "normalized": 24.84375,
+          "coverage": 0.6875,
+          "measured": true
+        },
+        {
+          "dimensionId": "exploration",
+          "normalized": 55.04444444444445,
+          "coverage": 0.625,
+          "measured": true
+        },
+        {
+          "dimensionId": "decisionWarmth",
+          "normalized": 12.103746397694525,
+          "coverage": 0.9375,
+          "measured": true
+        },
+        {
+          "dimensionId": "structure",
+          "normalized": 62.52718286655684,
+          "coverage": 0.8125,
+          "measured": true
+        },
+        {
+          "dimensionId": "risk",
+          "normalized": 95.50147492625369,
+          "coverage": 0.5,
+          "measured": true
+        },
+        {
+          "dimensionId": "dominance",
+          "normalized": 84.7887323943662,
+          "coverage": 0.625,
+          "measured": true
+        },
+        {
+          "dimensionId": "principle",
+          "normalized": 57.711218836565095,
+          "coverage": 0.9375,
+          "measured": true
+        },
+        {
+          "dimensionId": "stress",
+          "normalized": 52.000000000000014,
+          "coverage": 0.5625,
+          "measured": true
+        }
+      ]
+    },
+    "local": {
+      "schemaVersion": 1,
+      "entries": [
+        {
+          "dimensionId": "certaintyVsReflection",
+          "raw": 144.28571428571428,
+          "possibleMin": -16.428571428571427,
+          "possibleMax": 294.2857142857143,
+          "coverage": 0.6875,
+          "measured": true,
+          "normalized": 51.72413793103448
+        },
+        {
+          "dimensionId": "desireVsDiscipline",
+          "raw": 215.3857142857143,
+          "possibleMin": -148.57142857142858,
+          "possibleMax": 358.57142857142856,
+          "coverage": 0.875,
+          "measured": true,
+          "normalized": 71.76619718309861
+        },
+        {
+          "dimensionId": "soloVsTeam",
+          "raw": 49.10714285714285,
+          "possibleMin": -52.142857142857146,
+          "possibleMax": 444.28571428571433,
+          "coverage": 0.8125,
+          "measured": true,
+          "normalized": 20.395683453237407
+        }
+      ]
+    }
+  }
+]

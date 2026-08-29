@@ -1,0 +1,181 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - button "答案秘境"
+  - generic: RESULT / 01
+- main:
+  - region "01 Identity / 身份":
+    - generic: 01 / IDENTITY
+    - img "小乔的独立人物画面"
+    - paragraph: 你在王者荣耀秘境最接近
+    - heading "小乔" [level=1]
+    - paragraph: 用轻快的方式认真帮助别人
+    - strong: "79.3"
+    - text: "%"
+    - text: 契合度
+  - region "王者荣耀英雄；法师；江东／稷下成长":
+    - paragraph: 人物档案 · 官方游戏设定
+    - heading "王者荣耀英雄；法师；江东／稷下成长" [level=2]
+    - paragraph: 官方背景中的小乔因双生预言被送离家族，在稷下长大，后来用自己的风之力量帮助沿海的人。她的轻快不等于没有判断，情感也不只剩对周瑜的向往。档案关注表达、范围作用与成长中的乐观。
+    - term: 所属
+    - definition: 江东／稷下成长
+    - term: 身份类型
+    - definition: 游戏英雄／法师
+    - term: 人物称号
+    - definition: 用轻快的方式认真帮助别人
+    - heading "留下这些事迹的人" [level=3]
+    - list:
+      - generic: "01"
+      - heading "离家在稷下成长" [level=4]
+      - paragraph: 因家族对双生的恐惧被送往稷下，形成不同于姐姐的生活。
+      - text: 王者荣耀官网英雄资料：小乔（106），2026-08-28采集版本
+      - generic: "02"
+      - heading "风力助人" [level=4]
+      - paragraph: 在沿海危机中运用力量帮助人们，逐渐获得信任与关系。
+      - text: 王者荣耀官网英雄资料：小乔（106），2026-08-28采集版本
+    - heading "优势" [level=3]
+    - list:
+      - listitem: 能够用积极表达带动团队行动
+      - listitem: 善于把自己的能力用于可感的帮助
+    - heading "盲点" [level=3]
+    - list:
+      - listitem: 容易因期待回应而忽略自身节奏
+      - listitem: 乐观有时会低估局面复杂性
+    - heading "珍视之物" [level=3]
+    - list:
+      - listitem: 轻松也可以认真
+      - listitem: 能力应当在帮助中成长
+    - paragraph: 王者荣耀官方公开设定的二创人格解读。角色与相关素材权益归其权利人；答案秘境并非官方产品，也不代表官方合作。当前素材用途为本地人工审阅，外部商业发布须另行确认。
+  - region "为什么你像小乔":
+    - paragraph: 从你的实际回答出发
+    - heading "为什么你像小乔" [level=2]
+    - article:
+      - heading "兼顾主动开团与等待反手" [level=3]
+      - generic: 先手与反手
+      - paragraph: 在「队友让出一片野区资源，你怎样回应？」中，你选择「让队友先拿，自己去边线寻找较安全的收益。」。这题的信号位于等待反手（100.0）。综合本次回答，你的先手与反手为 52.6，接近小乔在「兼顾主动开团与等待反手」上的参照值 51.0，差值 1.6。
+      - generic: 本次 52.6
+      - generic: 人物 51.0
+      - generic: 差值 1.6
+      - generic "查看回答依据"
+    - article:
+      - heading "兼顾审慎与冒险" [level=3]
+      - generic: 风险姿态
+      - paragraph: 在「塔下兵线与一次远处支援，你保哪一个窗口？」中，你选择「放掉部分兵线，赶去创造人数上的短暂优势。」。这题的信号位于承担不确定性（100.0）。综合本次回答，你的风险姿态为 51.1，接近小乔在「兼顾审慎与冒险」上的参照值 48.0，差值 3.1。
+      - generic: 本次 51.1
+      - generic: 人物 48.0
+      - generic: 差值 3.1
+      - generic "查看回答依据"
+    - article:
+      - heading "兼顾冒险切入与稳健运营" [level=3]
+      - generic: 切入与运营
+      - paragraph: 在「准备进入河道前，你先确认哪三条信息？」中，你选择「队友关键技能是否能跟上这次行动。 → 最近出现的敌方位置与可能的包夹路线。 → 各路兵线与撤退后可获得的资源。」。这题的信号位于冒险切入（0.0）。综合本次回答，你的切入与运营为 49.6，接近小乔在「兼顾冒险切入与稳健运营」上的参照值 53.0，差值 3.4。
+      - generic: 本次 49.6
+      - generic: 人物 53.0
+      - generic: 差值 3.4
+      - generic "查看回答依据"
+  - region "你和小乔哪里不同":
+    - paragraph: 相似，仍保留距离
+    - heading "你和小乔哪里不同" [level=2]
+    - article:
+      - heading "社交动能" [level=3]
+      - paragraph: 在「第一波兵线将到，队友发来“河道有人”的信号。」中，你选择「先处理兵线，再带着等级与经济去确认。」。这题的信号位于独立蓄能（0.0）。综合本次回答，你在社交动能上比小乔更倾向于独立蓄能：你的 34.7 与人物的 80.0 相差 45.3。差异对应人物档案中的「更重视外放」，不表示能力高低。
+      - generic: 本次 34.7 / 人物 80.0 · 差值 45.3
+    - article:
+      - heading "探索倾向" [level=3]
+      - paragraph: 在「对方关键控制刚落空，你更自然地盯住谁？」中，你选择「自己队伍里正被压退的伙伴。」。这题的信号位于信任已验证的办法（0.0）。综合本次回答，你在探索倾向上比小乔更倾向于信任已验证的办法：你的 18.7 与人物的 62.0 相差 43.3。差异对应人物档案中的「更重视探索」，不表示能力高低。
+      - generic: 本次 18.7 / 人物 62.0 · 差值 43.3
+  - region "本次倾向与人物参照":
+    - heading "本次倾向与人物参照" [level=2]
+    - paragraph: 数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。
+    - strong: 社交动能
+    - meter "社交动能本次倾向"
+    - generic: 你 34.7 · 人物 80.0
+    - strong: 探索倾向
+    - meter "探索倾向本次倾向"
+    - generic: 你 18.7 · 人物 62.0
+    - strong: 决策温度
+    - meter "决策温度本次倾向"
+    - generic: 你 64.2 · 人物 79.0
+    - strong: 行动秩序
+    - meter "行动秩序本次倾向"
+    - generic: 你 30.3 · 人物 39.0
+    - strong: 风险姿态
+    - meter "风险姿态本次倾向"
+    - generic: 你 51.1 · 人物 48.0
+    - strong: 主导倾向
+    - meter "主导倾向本次倾向"
+    - generic: 你 33.3 · 人物 38.0
+    - strong: 原则弹性
+    - meter "原则弹性本次倾向"
+    - generic: 你 55.0 · 人物 50.0
+    - strong: 压力节奏
+    - meter "压力节奏本次倾向"
+    - generic: 你 39.3 · 人物 57.0
+    - strong: 爆发与持续
+    - meter "爆发与持续本次倾向"
+    - generic: 你 39.3 · 人物 29.0
+    - strong: 控场与单点
+    - meter "控场与单点本次倾向"
+    - generic: 你 53.8 · 人物 18.0
+    - strong: 先手与反手
+    - meter "先手与反手本次倾向"
+    - generic: 你 52.6 · 人物 51.0
+    - strong: 保护与收割
+    - meter "保护与收割本次倾向"
+    - generic: 你 35.7 · 人物 47.0
+    - strong: 切入与运营
+    - meter "切入与运营本次倾向"
+    - generic: 你 49.6 · 人物 53.0
+    - strong: 游走与发育
+    - meter "游走与发育本次倾向"
+    - generic: 你 39.8 · 人物 45.0
+    - generic "人物偏好与原始排序"
+  - region "与你相近的另外几位":
+    - heading "与你相近的另外几位" [level=2]
+    - paragraph: 取自本次原始排名，不是预先固定的推荐名单。
+    - article:
+      - img "赵云"
+      - heading "赵云" [level=3]
+      - paragraph: 王者荣耀英雄；战士；蜀地／影之龙枪
+      - generic: 相似度 79.9%
+    - article:
+      - img "张飞"
+      - heading "张飞" [level=3]
+      - paragraph: 王者荣耀英雄；坦克／辅助；蜀地／机关师
+      - generic: 相似度 78.5%
+    - article:
+      - img "露娜"
+      - heading "露娜" [level=3]
+      - paragraph: 王者荣耀英雄；战士／法师；古老魔道家族
+      - generic: 相似度 78.2%
+  - generic "人物来源与解读边界"
+  - paragraph: 保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。
+  - link "查看阶段画像":
+    - /url: /my-mystery
+  - link "去另一个世界，看看不同的你":
+    - /url: /worlds
+  - generic "深入解读与报告预留"
+  - generic: "03"
+  - paragraph: TRAITS / 身份关键词
+  - heading "轻快、热心、表达、乐观" [level=2]
+  - list "身份关键词":
+    - listitem: 轻快 ·
+    - listitem: 热心 ·
+    - listitem: 表达 ·
+    - listitem: 乐观
+  - generic: "04"
+  - paragraph: THIS JOURNEY / 本次探索
+  - heading "这次探索暂留在当前会话中。" [level=2]
+  - paragraph: 刷新页面后仍会显示同一份结果；若会话失效，这次未保存的探索将无法找回。
+  - generic: "05"
+  - paragraph: WHAT NEXT / 接下来
+  - heading "先看完整结果，再决定是否保存。" [level=2]
+  - button "保存到我的秘境":
+    - generic: 保存到我的秘境
+    - generic: 保存
+  - paragraph: 保存结果，累积阶段画像，收藏不同世界的身份。当前为本地账号演练，未接入真实登录。
+  - button "返回首页"
+  - button "分享我的身份"
+  - button "查看本次记录"
+- paragraph
+- alert

@@ -1,0 +1,483 @@
+{
+  "measuredAt": "2026-08-28T18:05:53.249281+00:00",
+  "kind": "successful optimized product builds after dev servers stopped",
+  "apps": {
+    "client": {
+      "files": [
+        {
+          "path": "apps/client/.next/static/chunks/1726.935a97b463e89f4f.js",
+          "bytes": 754,
+          "gzipBytes": 418
+        },
+        {
+          "path": "apps/client/.next/static/chunks/2096-3b19b29f69fa95aa.js",
+          "bytes": 240960,
+          "gzipBytes": 65610
+        },
+        {
+          "path": "apps/client/.next/static/chunks/4235.18de59cb7f6b2cf2.js",
+          "bytes": 4754,
+          "gzipBytes": 2006
+        },
+        {
+          "path": "apps/client/.next/static/chunks/5510-a5e894b80235f6a8.js",
+          "bytes": 123679,
+          "gzipBytes": 39752
+        },
+        {
+          "path": "apps/client/.next/static/chunks/728-1fbfd88b55ec0709.js",
+          "bytes": 55398,
+          "gzipBytes": 16391
+        },
+        {
+          "path": "apps/client/.next/static/chunks/7469-101e24f23e08b673.js",
+          "bytes": 90170,
+          "gzipBytes": 26182
+        },
+        {
+          "path": "apps/client/.next/static/chunks/ed259e8d-3254957d717fe931.js",
+          "bytes": 201054,
+          "gzipBytes": 63200
+        },
+        {
+          "path": "apps/client/.next/static/chunks/framework-4f575a4143d305b1.js",
+          "bytes": 189658,
+          "gzipBytes": 59388
+        },
+        {
+          "path": "apps/client/.next/static/chunks/main-2a69b5abfa077dcf.js",
+          "bytes": 133503,
+          "gzipBytes": 38202
+        },
+        {
+          "path": "apps/client/.next/static/chunks/main-app-37ebeb21ef54ea68.js",
+          "bytes": 515,
+          "gzipBytes": 224
+        },
+        {
+          "path": "apps/client/.next/static/chunks/polyfills-42372ed130431b0a.js",
+          "bytes": 112594,
+          "gzipBytes": 39373
+        },
+        {
+          "path": "apps/client/.next/static/chunks/webpack-83e2b190d31d578e.js",
+          "bytes": 3425,
+          "gzipBytes": 1752
+        },
+        {
+          "path": "apps/client/.next/static/ZixQUDU9td5Xb4QNS9U9c/_buildManifest.js",
+          "bytes": 1552,
+          "gzipBytes": 382
+        },
+        {
+          "path": "apps/client/.next/static/ZixQUDU9td5Xb4QNS9U9c/_ssgManifest.js",
+          "bytes": 80,
+          "gzipBytes": 64
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/layout-3dba90f0d1a3aa06.js",
+          "bytes": 261,
+          "gzipBytes": 189
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/page-30f982c3d5907f6e.js",
+          "bytes": 137,
+          "gzipBytes": 132
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/studio-preview/page-d2ead87955643a84.js",
+          "bytes": 2606,
+          "gzipBytes": 1415
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/[...slug]/page-c3e031955e7530dd.js",
+          "bytes": 137,
+          "gzipBytes": 131
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/_global-error/page-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/_not-found/page-552d9781b8b0cca8.js",
+          "bytes": 2671,
+          "gzipBytes": 995
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/access/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/claim/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/share/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/analytics/events/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/attempt/answer/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/attempt/complete/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/attempt/current/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/attempt/start/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/commerce/catalog/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/commerce/orders/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/commerce/redeem/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/commerce/orders/[id]/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/commerce/orders/[id]/cancel/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/commerce/orders/[id]/pay/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/guest/session/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/identity/status/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/me/attempts/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/me/collection/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/me/entitlements/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/me/identities/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/me/profile/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/me/rewards/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/mock-auth/logout/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/mock-auth/register/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/payments/mock/callback/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/public/catalog/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/public/tests/[slug]/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/share/[code]/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/share/[code]/open/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/app/api/worlds/access/route-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/next/dist/client/components/builtin/app-error-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/next/dist/client/components/builtin/forbidden-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/next/dist/client/components/builtin/global-error-be16803df689579c.js",
+          "bytes": 183,
+          "gzipBytes": 163
+        },
+        {
+          "path": "apps/client/.next/static/chunks/next/dist/client/components/builtin/not-found-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        },
+        {
+          "path": "apps/client/.next/static/chunks/next/dist/client/components/builtin/unauthorized-ad012d1893a3fc13.js",
+          "bytes": 300,
+          "gzipBytes": 222
+        }
+      ],
+      "count": 55,
+      "bytes": 1174591,
+      "gzipBytes": 363739
+    },
+    "studio": {
+      "files": [
+        {
+          "path": "apps/studio/.next/static/-U4kM-cSBDb8o3J1UJIfb/_buildManifest.js",
+          "bytes": 747,
+          "gzipBytes": 280
+        },
+        {
+          "path": "apps/studio/.next/static/-U4kM-cSBDb8o3J1UJIfb/_ssgManifest.js",
+          "bytes": 80,
+          "gzipBytes": 64
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/235.306d4ef61dac6420.js",
+          "bytes": 4753,
+          "gzipBytes": 2006
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/314-94f0bc5ada765e45.js",
+          "bytes": 176109,
+          "gzipBytes": 47972
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/726.45c3360194306c12.js",
+          "bytes": 753,
+          "gzipBytes": 418
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/96-f7aa84d5e5b90aed.js",
+          "bytes": 240958,
+          "gzipBytes": 65608
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/986-91be586a95fdbd2b.js",
+          "bytes": 98173,
+          "gzipBytes": 29173
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/ed259e8d-5eeb66aa0ed14501.js",
+          "bytes": 201052,
+          "gzipBytes": 63198
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/framework-3a2cf71a6c16f4c8.js",
+          "bytes": 189657,
+          "gzipBytes": 59387
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/main-42d6d7c018794752.js",
+          "bytes": 133499,
+          "gzipBytes": 38200
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/main-app-0ed169905380fb15.js",
+          "bytes": 510,
+          "gzipBytes": 220
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/polyfills-42372ed130431b0a.js",
+          "bytes": 112594,
+          "gzipBytes": 39373
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/webpack-b6fb4ade0dcecf48.js",
+          "bytes": 3405,
+          "gzipBytes": 1733
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/app/layout-f7e2d01c4fa07392.js",
+          "bytes": 193,
+          "gzipBytes": 168
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/app/page-1f96a275fddeca12.js",
+          "bytes": 126,
+          "gzipBytes": 120
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/app/[...studioPath]/page-2ba1c4d684a97df3.js",
+          "bytes": 126,
+          "gzipBytes": 120
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/app/_global-error/page-26d22ccc4ad23d9e.js",
+          "bytes": 172,
+          "gzipBytes": 150
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/app/_not-found/page-bb072177c494ab08.js",
+          "bytes": 2665,
+          "gzipBytes": 989
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/app/api/published/tests/[slug]/route-26d22ccc4ad23d9e.js",
+          "bytes": 172,
+          "gzipBytes": 150
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/app/api/studio/audit/route-26d22ccc4ad23d9e.js",
+          "bytes": 172,
+          "gzipBytes": 150
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/app/api/studio/commands/route-26d22ccc4ad23d9e.js",
+          "bytes": 172,
+          "gzipBytes": 150
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/app/api/studio/operations/route-26d22ccc4ad23d9e.js",
+          "bytes": 172,
+          "gzipBytes": 150
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/app/api/studio/preview/route-26d22ccc4ad23d9e.js",
+          "bytes": 172,
+          "gzipBytes": 150
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/app/api/studio/session/route-26d22ccc4ad23d9e.js",
+          "bytes": 172,
+          "gzipBytes": 150
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/app/api/studio/state/route-26d22ccc4ad23d9e.js",
+          "bytes": 172,
+          "gzipBytes": 150
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/next/dist/client/components/builtin/app-error-26d22ccc4ad23d9e.js",
+          "bytes": 172,
+          "gzipBytes": 150
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/next/dist/client/components/builtin/forbidden-26d22ccc4ad23d9e.js",
+          "bytes": 172,
+          "gzipBytes": 150
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/next/dist/client/components/builtin/global-error-8e08dd8c1b4e3586.js",
+          "bytes": 177,
+          "gzipBytes": 158
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/next/dist/client/components/builtin/not-found-26d22ccc4ad23d9e.js",
+          "bytes": 172,
+          "gzipBytes": 150
+        },
+        {
+          "path": "apps/studio/.next/static/chunks/next/dist/client/components/builtin/unauthorized-26d22ccc4ad23d9e.js",
+          "bytes": 172,
+          "gzipBytes": 150
+        }
+      ],
+      "count": 30,
+      "bytes": 1167641,
+      "gzipBytes": 350987
+    }
+  },
+  "art": {
+    "count": 136,
+    "totalBytes": 23426290,
+    "largest": [
+      {
+        "path": "apps/client/public/assets/gate-7/kunpeng.webp",
+        "bytes": 368548
+      },
+      {
+        "path": "apps/client/public/assets/gate-7/luwu.webp",
+        "bytes": 336796
+      },
+      {
+        "path": "apps/client/public/assets/gate-7/zhulong.webp",
+        "bytes": 326614
+      },
+      {
+        "path": "apps/client/public/assets/gate-7/qinglong.webp",
+        "bytes": 317806
+      },
+      {
+        "path": "apps/client/public/assets/gate-7/fenghuang.webp",
+        "bytes": 301676
+      },
+      {
+        "path": "apps/client/public/assets/gate-7/baize.webp",
+        "bytes": 300528
+      },
+      {
+        "path": "apps/client/public/assets/gate-7/ariadne.webp",
+        "bytes": 285858
+      },
+      {
+        "path": "apps/client/public/assets/gate-7/wuchao.webp",
+        "bytes": 285246
+      }
+    ]
+  }
+}

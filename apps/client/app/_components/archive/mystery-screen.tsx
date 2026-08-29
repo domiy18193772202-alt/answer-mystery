@@ -221,6 +221,7 @@ export function MysteryScreen({
                         identity.displayName,
                         identity.worldSlug ?? identity.worldId,
                         identity.worldName,
+                        identity.portraitAsset,
                       );
                       return (
                         <article key={identity.attemptId}>

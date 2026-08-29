@@ -1,0 +1,122 @@
+{
+  "testId": "test.gate7.journey-west.main",
+  "results": [
+    {
+      "characterId": "character.gate7.journey-west.puti-zushi",
+      "relaxedStatus": 0,
+      "relaxedBestMargin": -38.45242550439104,
+      "relaxedDiagnosticVector": {
+        "socialEnergy": 16.87941181565737,
+        "exploration": 55.02164672165891,
+        "decisionWarmth": 46.81756542534002,
+        "structure": 51.894563426688634,
+        "risk": 38.243110709680735,
+        "dominance": 54.917001738943426,
+        "principle": 51.52972906187687,
+        "stress": 55.94766574678937,
+        "certaintyVsReflection": 60.40632920593641,
+        "desireVsDiscipline": 52.55438622912262,
+        "soloVsTeam": 29.661358443851498
+      },
+      "limitingComparators": [
+        "character.gate7.journey-west.tieshan",
+        "character.gate7.journey-west.six-eared-macaque",
+        "character.gate7.journey-west.erlang-shen",
+        "character.gate7.journey-west.taishang-laojun"
+      ]
+    },
+    {
+      "characterId": "character.gate7.journey-west.rulai",
+      "relaxedStatus": 0,
+      "relaxedBestMargin": -187.5597038929906,
+      "relaxedDiagnosticVector": {
+        "socialEnergy": 32.5,
+        "exploration": 39.078645084466984,
+        "decisionWarmth": 49.03701407722181,
+        "structure": 68.86326194398681,
+        "risk": 30.189251077298085,
+        "dominance": 66.47887323943664,
+        "principle": 37.760907949007986,
+        "stress": 81.4946619217082,
+        "certaintyVsReflection": 42.68577524231749,
+        "desireVsDiscipline": 57.02390009087868,
+        "soloVsTeam": 56.83453237410073
+      },
+      "limitingComparators": [
+        "character.gate7.journey-west.maori-xingguan",
+        "character.gate7.journey-west.zhenyuanzi"
+      ]
+    },
+    {
+      "characterId": "character.gate7.journey-west.wuchao",
+      "relaxedStatus": 0,
+      "relaxedBestMargin": -30.168808202336734,
+      "relaxedDiagnosticVector": {
+        "socialEnergy": 6.25,
+        "exploration": 51.627946848827754,
+        "decisionWarmth": 45.80003744496544,
+        "structure": 50.6917898360912,
+        "risk": 35.04853734994987,
+        "dominance": 38.408333000714606,
+        "principle": 53.749770830053095,
+        "stress": 50.627112674164636,
+        "certaintyVsReflection": 48.33853827234324,
+        "desireVsDiscipline": 49.36460962830097,
+        "soloVsTeam": 37.38607148388094
+      },
+      "limitingComparators": [
+        "character.gate7.journey-west.tieshan",
+        "character.gate7.journey-west.white-bone-spirit",
+        "character.gate7.journey-west.maori-xingguan",
+        "character.gate7.journey-west.taishang-laojun"
+      ]
+    },
+    {
+      "characterId": "character.gate7.journey-west.guanyin",
+      "relaxedStatus": 0,
+      "relaxedBestMargin": -283.3689118379181,
+      "relaxedDiagnosticVector": {
+        "socialEnergy": 35.88617330396592,
+        "exploration": 39.367755169304154,
+        "decisionWarmth": 69.28272261607921,
+        "structure": 36.10838633351084,
+        "risk": 36.42515789118128,
+        "dominance": 42.0275656098101,
+        "principle": 52.554936355836865,
+        "stress": 59.78647686832742,
+        "certaintyVsReflection": 42.56963334354269,
+        "desireVsDiscipline": 47.02492972968394,
+        "soloVsTeam": 73.69748912547288
+      },
+      "limitingComparators": [
+        "character.gate7.journey-west.zhu-bajie",
+        "character.gate7.journey-west.daughter-kingdom-queen",
+        "character.gate7.journey-west.maori-xingguan"
+      ]
+    },
+    {
+      "characterId": "character.gate7.journey-west.pilanpo",
+      "relaxedStatus": 0,
+      "relaxedBestMargin": -83.07264669478464,
+      "relaxedDiagnosticVector": {
+        "socialEnergy": 3.75,
+        "exploration": 30.826699063765428,
+        "decisionWarmth": 56.04656926172848,
+        "structure": 56.0417731051423,
+        "risk": 25.569145467907028,
+        "dominance": 42.52786023112033,
+        "principle": 58.641460182994244,
+        "stress": 61.26184575584779,
+        "certaintyVsReflection": 32.170978185838436,
+        "desireVsDiscipline": 51.44495938404313,
+        "soloVsTeam": 45.728039743920604
+      },
+      "limitingComparators": [
+        "character.gate7.journey-west.maori-xingguan",
+        "character.gate7.journey-west.zhenyuanzi",
+        "character.gate7.journey-west.sha-wujing",
+        "character.gate7.journey-west.bai-long-ma"
+      ]
+    }
+  ]
+}

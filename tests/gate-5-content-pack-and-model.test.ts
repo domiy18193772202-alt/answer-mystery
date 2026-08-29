@@ -229,7 +229,8 @@ describe('Gate 5 Content Pack transport', () => {
         world: { ...original.world, longDescription: 'x'.repeat(4097) },
       }),
     ).toThrow();
-    expect(() => contentPackSchema.parse({ ...original, packSchemaVersion: 2 })).toThrow();
+    // Gate 7 adds schema v2; a future unknown version must still fail closed.
+    expect(() => contentPackSchema.parse({ ...original, packSchemaVersion: 3 })).toThrow();
   });
 });
 

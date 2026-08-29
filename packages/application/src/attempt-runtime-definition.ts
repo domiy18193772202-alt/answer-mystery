@@ -4,7 +4,12 @@ import type {
   TestAttempt,
 } from '@answer-mystery/domain/cloud-identity';
 import type { PublishedVersionBinding } from '@answer-mystery/domain/studio-authoring';
-import type { EngineModel } from '@answer-mystery/personality-engine';
+import { adaptTypedAnswers, type EngineModel } from '@answer-mystery/personality-engine';
+import type {
+  WorldExperienceSpec,
+  QuestionPresentationConfig,
+  CharacterProfile,
+} from '@answer-mystery/domain';
 import type { PublishedRuntimeDefinition } from './published-content-service';
 import {
   FORMAL_THREE_KINGDOMS_CONTENT,
@@ -18,12 +23,15 @@ export interface PublishedAttemptResolver {
 }
 
 export interface AttemptRuntimeOption {
+  readonly asset?: string | null;
   readonly id: string;
   readonly label: string;
   readonly description: string;
 }
 
 export interface AttemptRuntimeQuestion {
+  readonly type?: string;
+  readonly presentation?: QuestionPresentationConfig | null;
   readonly id: string;
   readonly prompt: string;
   readonly context: string;
@@ -33,6 +41,7 @@ export interface AttemptRuntimeQuestion {
 }
 
 export interface AttemptRuntimeIdentity {
+  readonly profile?: CharacterProfile | null;
   readonly id: string;
   readonly displayName: string;
   readonly shortTitle: string;
@@ -44,6 +53,8 @@ export interface AttemptRuntimeIdentity {
 }
 
 export interface AttemptRuntimeDefinition {
+  readonly dimensionEndpoints?: Readonly<Record<string, readonly [string, string]>>;
+  readonly experience?: WorldExperienceSpec | null;
   readonly publicationId: string | null;
   readonly publicationVersion: number;
   readonly world: {
@@ -107,11 +118,23 @@ export function attemptRuntimeFromPublished(
       threeReasons,
       shareLine: template.shareLine,
       portraitAsset: character.portraitAsset,
+      ...(character.profile ? { profile: character.profile } : {}),
     });
   }
 
   return {
     publicationId: definition.publication.id,
+    ...(testSnapshot.test.experience ? { experience: testSnapshot.test.experience } : {}),
+    ...(testSnapshot.test.experience
+      ? {
+          dimensionEndpoints: Object.fromEntries(
+            definition.modelVersion.snapshot.localDimensions.map((d) => [
+              d.stableKey,
+              [d.lowLabel, d.highLabel] as const,
+            ]),
+          ),
+        }
+      : {}),
     publicationVersion: definition.publication.versionNumber,
     world: {
       id: testSnapshot.world.id,
@@ -138,6 +161,8 @@ export function attemptRuntimeFromPublished(
     resultTemplateVersionId: definition.resultTemplateVersion.id,
     questions: testSnapshot.questions.map((question) => ({
       id: question.id,
+      type: question.type,
+      ...(question.presentation ? { presentation: question.presentation } : {}),
       prompt: question.prompt,
       context: question.context,
       helperText: question.helperText,
@@ -146,6 +171,7 @@ export function attemptRuntimeFromPublished(
         id: option.id,
         label: option.label,
         description: option.description,
+        asset: option.asset,
       })),
     })),
     identities,
@@ -258,18 +284,13 @@ export function runtimeQuestion(
   return definition.questions.find((question) => question.id === questionId);
 }
 
-export function orderedCompleteRuntimeAnswers<T extends Pick<Answer, 'questionId' | 'optionId'>>(
-  definition: AttemptRuntimeDefinition,
-  answers: readonly T[],
-): readonly T[] | null {
+export function orderedCompleteRuntimeAnswers<
+  T extends Pick<Answer, 'questionId' | 'optionId' | 'response'>,
+>(definition: AttemptRuntimeDefinition, answers: readonly T[]): readonly T[] | null {
   const byQuestion = new Map<string, T>();
   for (const answer of answers) {
     const question = runtimeQuestion(definition, answer.questionId);
-    if (
-      !question ||
-      byQuestion.has(answer.questionId) ||
-      !question.options.some((option) => option.id === answer.optionId)
-    ) {
+    if (!question || byQuestion.has(answer.questionId) || !validRuntimeAnswer(definition, answer)) {
       return null;
     }
     byQuestion.set(answer.questionId, answer);
@@ -281,4 +302,24 @@ export function orderedCompleteRuntimeAnswers<T extends Pick<Answer, 'questionId
     const answer = byQuestion.get(question.id);
     return answer ? [answer] : [];
   });
+}
+
+export function runtimeQuestionConfigs(definition: AttemptRuntimeDefinition) {
+  return definition.questions.map((q) => ({
+    questionId: q.id,
+    type: q.type ?? 'single-choice',
+    presentation: q.presentation,
+  }));
+}
+
+export function validRuntimeAnswer(
+  definition: AttemptRuntimeDefinition,
+  answer: Pick<Answer, 'questionId' | 'optionId' | 'response'>,
+): boolean {
+  try {
+    adaptTypedAnswers(definition.engineModel, runtimeQuestionConfigs(definition), [answer]);
+    return true;
+  } catch {
+    return false;
+  }
 }

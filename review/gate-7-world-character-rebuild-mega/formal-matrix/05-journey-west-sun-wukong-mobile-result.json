@@ -1,0 +1,121 @@
+{
+  "key": "05-journey-west-sun-wukong-mobile-result",
+  "file": "screenshots/formal-matrix/05-journey-west-sun-wukong-mobile-result.jpg",
+  "world": "西游秘境",
+  "name": "孙悟空",
+  "characterId": "character.gate7.journey-west.sun-wukong",
+  "viewport": "375x812",
+  "screen": "result",
+  "capture": "local Edge/Chrome CDP · Studio read-only Engine preview · formal Client components",
+  "outerViewport": {
+    "width": 375,
+    "height": 812
+  },
+  "frameMetrics": {
+    "clientWidth": 375,
+    "clientHeight": 812,
+    "scrollWidth": 375,
+    "scrollHeight": 6531,
+    "overflowX": false,
+    "reduced": "false",
+    "roleImages": [
+      {
+        "label": "孙悟空的独立人物画面",
+        "background": "url(\"http://localhost:3100/assets/gate-7/sun-wukong.webp\")"
+      }
+    ],
+    "images": [
+      {
+        "src": "http://localhost:3100/assets/gate-7/hong-haier.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/six-eared-macaque.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      },
+      {
+        "src": "http://localhost:3100/assets/gate-7/nezha.webp",
+        "complete": false,
+        "naturalWidth": 0,
+        "naturalHeight": 0
+      }
+    ]
+  },
+  "assertions": {
+    "exactScreenshotViewport": true,
+    "name": true,
+    "profile": true,
+    "deeds": true,
+    "why": true,
+    "difference": true,
+    "topMatches": true,
+    "revealOpening": true,
+    "honorNameNotGeneric": true,
+    "noHorizontalOverflow": true,
+    "revealFitsViewport": true,
+    "allImagesLoaded": false,
+    "backgroundPresent": true,
+    "referencedAssetsPresent": true
+  },
+  "capturedAt": "2026-08-29T04:53:54.562Z",
+  "sha256": "717dff459f671846474617e56641a0aea90e67f66f3f390c6375cab44d08aeb8",
+  "bytes": 66841,
+  "acceptance": {
+    "version": "CHATGPT_F3_SCREEN_AWARE_ASSET_SOURCE_V1",
+    "requiredAssertions": [
+      "exactScreenshotViewport",
+      "name",
+      "honorNameNotGeneric",
+      "noHorizontalOverflow",
+      "backgroundPresent",
+      "referencedAssetsPresent",
+      "profile",
+      "deeds",
+      "why",
+      "difference",
+      "topMatches"
+    ],
+    "failedAssertions": [],
+    "pass": true,
+    "evaluatedAt": "2026-08-29T05:41:51.569Z",
+    "assetAudit": {
+      "checked": [
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/hong-haier.webp",
+          "resolved": "assets/gate-7/hong-haier.webp",
+          "exists": true,
+          "bytes": 128376
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/six-eared-macaque.webp",
+          "resolved": "assets/gate-7/six-eared-macaque.webp",
+          "exists": true,
+          "bytes": 114670
+        },
+        {
+          "kind": "img",
+          "raw": "http://localhost:3100/assets/gate-7/nezha.webp",
+          "resolved": "assets/gate-7/nezha.webp",
+          "exists": true,
+          "bytes": 178784
+        },
+        {
+          "kind": "background",
+          "raw": "url(\"http://localhost:3100/assets/gate-7/sun-wukong.webp\")",
+          "resolved": "assets/gate-7/sun-wukong.webp",
+          "exists": true,
+          "bytes": 191122
+        }
+      ],
+      "missing": [],
+      "pass": true
+    },
+    "lazyImageNote": "Offscreen Next/Image thumbnails may remain unloaded at top-of-page capture; acceptance verifies their source files exist and are non-empty instead of requiring every lazy image to be fetched."
+  }
+}

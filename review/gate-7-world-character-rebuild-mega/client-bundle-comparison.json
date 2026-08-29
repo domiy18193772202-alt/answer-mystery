@@ -1,0 +1,290 @@
+{
+  "baseline": "d3a8b660c7e989b79c301930af4303af4d1448a6",
+  "method": "All optimized static JavaScript chunks from successful Next 16.3.1 webpack builds; gzip per file; all routes, not initial-page transfer",
+  "currentFullBuild": "PASS",
+  "baselineFullBuild": "PASS",
+  "comparisonStatus": "VERIFIED_OPTIMIZED_BUILD_CHUNKS",
+  "baselineOptimized": {
+    "fileCount": 53,
+    "bytes": 1120828,
+    "gzipBytes": 343718,
+    "files": [
+      {
+        "path": "chunks/2334.8ed96b24364f30ee.js",
+        "bytes": 753,
+        "gzipBytes": 417
+      },
+      {
+        "path": "chunks/3019-34b704bf43421218.js",
+        "bytes": 130270,
+        "gzipBytes": 36964
+      },
+      {
+        "path": "chunks/3404-ffd38a64446669a7.js",
+        "bytes": 240965,
+        "gzipBytes": 65793
+      },
+      {
+        "path": "chunks/5527-d1800c000408769f.js",
+        "bytes": 87922,
+        "gzipBytes": 26247
+      },
+      {
+        "path": "chunks/6875.8682e67c16da2dd2.js",
+        "bytes": 4752,
+        "gzipBytes": 2007
+      },
+      {
+        "path": "chunks/e898b764-ffc0ecf60f496d47.js",
+        "bytes": 201055,
+        "gzipBytes": 63203
+      },
+      {
+        "path": "chunks/framework-8e617becea082827.js",
+        "bytes": 189661,
+        "gzipBytes": 59733
+      },
+      {
+        "path": "chunks/main-2f9bb4435cca7d83.js",
+        "bytes": 133513,
+        "gzipBytes": 38238
+      },
+      {
+        "path": "chunks/main-app-afec8c2cc30f9dbb.js",
+        "bytes": 516,
+        "gzipBytes": 224
+      },
+      {
+        "path": "chunks/polyfills-42372ed130431b0a.js",
+        "bytes": 112594,
+        "gzipBytes": 39373
+      },
+      {
+        "path": "chunks/webpack-a05ea9c32ae08d77.js",
+        "bytes": 3352,
+        "gzipBytes": 1717
+      },
+      {
+        "path": "Jdj5RIl0IqoYRhCJi5U87/_buildManifest.js",
+        "bytes": 1514,
+        "gzipBytes": 371
+      },
+      {
+        "path": "Jdj5RIl0IqoYRhCJi5U87/_ssgManifest.js",
+        "bytes": 80,
+        "gzipBytes": 64
+      },
+      {
+        "path": "chunks/app/layout-b1d350c614d866fa.js",
+        "bytes": 261,
+        "gzipBytes": 189
+      },
+      {
+        "path": "chunks/app/page-368f6b9a5f0754cb.js",
+        "bytes": 134,
+        "gzipBytes": 126
+      },
+      {
+        "path": "chunks/app/[...slug]/page-83957846d54d1da9.js",
+        "bytes": 134,
+        "gzipBytes": 124
+      },
+      {
+        "path": "chunks/app/_global-error/page-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/_not-found/page-8c4c71e98317d52d.js",
+        "bytes": 2669,
+        "gzipBytes": 994
+      },
+      {
+        "path": "chunks/app/api/access/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/claim/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/share/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/analytics/events/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/attempt/answer/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/attempt/complete/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/attempt/current/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/attempt/start/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/commerce/catalog/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/commerce/orders/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/commerce/redeem/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/commerce/orders/[id]/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/commerce/orders/[id]/cancel/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/commerce/orders/[id]/pay/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/guest/session/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/identity/status/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/me/attempts/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/me/collection/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/me/entitlements/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/me/identities/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/me/profile/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/me/rewards/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/mock-auth/logout/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/mock-auth/register/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/payments/mock/callback/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/public/catalog/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/public/tests/[slug]/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/share/[code]/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/share/[code]/open/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/app/api/worlds/access/route-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/next/dist/client/components/builtin/app-error-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/next/dist/client/components/builtin/forbidden-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/next/dist/client/components/builtin/global-error-fe3cc986d4d9e736.js",
+        "bytes": 183,
+        "gzipBytes": 164
+      },
+      {
+        "path": "chunks/next/dist/client/components/builtin/not-found-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      },
+      {
+        "path": "chunks/next/dist/client/components/builtin/unauthorized-398466c181ddf48c.js",
+        "bytes": 300,
+        "gzipBytes": 222
+      }
+    ]
+  },
+  "currentOptimized": {
+    "count": 55,
+    "bytes": 1174591,
+    "gzipBytes": 363739
+  },
+  "deltaBytes": 53763,
+  "deltaGzipBytes": 20021,
+  "deltaPercent": 4.8,
+  "noSourceWorktreeReplaced": true,
+  "baselineLog": "logs/baseline-client-build-isolated-root.log",
+  "diagnosticAttempts": ["logs/baseline-client-build.log", "logs/baseline-client-build-retry.log"]
+}

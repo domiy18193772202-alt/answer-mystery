@@ -1,0 +1,2955 @@
+{
+  "testId": "test.gate7.greek-myth.main",
+  "examples": {
+    "character.gate7.greek-myth.icarus": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 91
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 0,
+            "question.gate7.greek-myth.q09.o2": 12,
+            "question.gate7.greek-myth.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o3"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.hestia": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 21
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 3,
+            "question.gate7.greek-myth.q09.o2": 8,
+            "question.gate7.greek-myth.q09.o3": 1
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.hera": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 41
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 3,
+            "question.gate7.greek-myth.q09.o2": 0,
+            "question.gate7.greek-myth.q09.o3": 9
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o2"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.ariadne": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 88
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 2,
+            "question.gate7.greek-myth.q09.o2": 3,
+            "question.gate7.greek-myth.q09.o3": 7
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o1"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.hephaestus": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 28
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 1,
+            "question.gate7.greek-myth.q09.o2": 4,
+            "question.gate7.greek-myth.q09.o3": 7
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o3"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.persephone": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 14
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 3,
+            "question.gate7.greek-myth.q09.o2": 9,
+            "question.gate7.greek-myth.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o2"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.poseidon": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 69
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 1,
+            "question.gate7.greek-myth.q09.o2": 6,
+            "question.gate7.greek-myth.q09.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o1"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.hades": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 30
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 12,
+            "question.gate7.greek-myth.q09.o2": 0,
+            "question.gate7.greek-myth.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o2"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.aphrodite": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 84
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 5,
+            "question.gate7.greek-myth.q09.o2": 2,
+            "question.gate7.greek-myth.q09.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.dionysus": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 71
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 0,
+            "question.gate7.greek-myth.q09.o2": 12,
+            "question.gate7.greek-myth.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o1"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.demeter": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 3
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 3,
+            "question.gate7.greek-myth.q09.o2": 1,
+            "question.gate7.greek-myth.q09.o3": 8
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.heracles": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 95
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 3,
+            "question.gate7.greek-myth.q09.o2": 1,
+            "question.gate7.greek-myth.q09.o3": 8
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.achilles": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 57
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 5,
+            "question.gate7.greek-myth.q09.o2": 4,
+            "question.gate7.greek-myth.q09.o3": 3
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.artemis": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 57
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 7,
+            "question.gate7.greek-myth.q09.o2": 1,
+            "question.gate7.greek-myth.q09.o3": 4
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.atalanta": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 73
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 4,
+            "question.gate7.greek-myth.q09.o2": 6,
+            "question.gate7.greek-myth.q09.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o3"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.hermes": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 76
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 12,
+            "question.gate7.greek-myth.q09.o2": 0,
+            "question.gate7.greek-myth.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o1"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.zeus": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 74
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 4,
+            "question.gate7.greek-myth.q09.o2": 2,
+            "question.gate7.greek-myth.q09.o3": 6
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.apollo": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o3",
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 36
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 10,
+            "question.gate7.greek-myth.q09.o2": 2,
+            "question.gate7.greek-myth.q09.o3": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o1"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o3"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.odysseus": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 12
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 1,
+            "question.gate7.greek-myth.q09.o2": 9,
+            "question.gate7.greek-myth.q09.o3": 2
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o1"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.hecate": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 88
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 0,
+            "question.gate7.greek-myth.q09.o2": 6,
+            "question.gate7.greek-myth.q09.o3": 6
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o4"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.penelope": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 43
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 5,
+            "question.gate7.greek-myth.q09.o2": 2,
+            "question.gate7.greek-myth.q09.o3": 5
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o3",
+            "question.gate7.greek-myth.q11.o2"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o2"
+        }
+      }
+    ],
+    "character.gate7.greek-myth.athena": [
+      {
+        "questionId": "question.gate7.greek-myth.q01",
+        "optionId": "question.gate7.greek-myth.q01.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q01.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q02",
+        "optionId": "question.gate7.greek-myth.q02.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q02.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q03",
+        "optionId": "question.gate7.greek-myth.q03:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q03.o2",
+            "question.gate7.greek-myth.q03.o1",
+            "question.gate7.greek-myth.q03.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q04",
+        "optionId": "question.gate7.greek-myth.q04.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q04.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q05",
+        "optionId": "question.gate7.greek-myth.q05:typed-v1",
+        "response": {
+          "type": "slider",
+          "value": 50
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q06",
+        "optionId": "question.gate7.greek-myth.q06.o3",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q06.o3"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q07",
+        "optionId": "question.gate7.greek-myth.q07.o2",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q07.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q08",
+        "optionId": "question.gate7.greek-myth.q08.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q08.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q09",
+        "optionId": "question.gate7.greek-myth.q09:typed-v1",
+        "response": {
+          "type": "allocation",
+          "allocations": {
+            "question.gate7.greek-myth.q09.o1": 12,
+            "question.gate7.greek-myth.q09.o3": 0,
+            "question.gate7.greek-myth.q09.o2": 0
+          }
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q10",
+        "optionId": "question.gate7.greek-myth.q10.o2",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q10.o2"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q11",
+        "optionId": "question.gate7.greek-myth.q11:typed-v1",
+        "response": {
+          "type": "ranking",
+          "optionIds": [
+            "question.gate7.greek-myth.q11.o2",
+            "question.gate7.greek-myth.q11.o1",
+            "question.gate7.greek-myth.q11.o3"
+          ]
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q12",
+        "optionId": "question.gate7.greek-myth.q12.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q12.o4"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q13",
+        "optionId": "question.gate7.greek-myth.q13.o1",
+        "response": {
+          "type": "binary",
+          "optionId": "question.gate7.greek-myth.q13.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q14",
+        "optionId": "question.gate7.greek-myth.q14.o1",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q14.o1"
+        }
+      },
+      {
+        "questionId": "question.gate7.greek-myth.q15",
+        "optionId": "question.gate7.greek-myth.q15.o4",
+        "response": {
+          "type": "single-choice",
+          "optionId": "question.gate7.greek-myth.q15.o4"
+        }
+      }
+    ]
+  },
+  "unresolved": ["character.gate7.greek-myth.prometheus", "character.gate7.greek-myth.antigone"],
+  "method": "actual full raw Engine top-1; seeded samples then bounded deterministic search; never forced selection"
+}

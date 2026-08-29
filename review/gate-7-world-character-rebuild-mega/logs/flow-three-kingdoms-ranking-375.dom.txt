@@ -1,0 +1,42 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - button "退出":
+    - generic: ‹
+    - text: 退出
+  - generic: 三国秘境
+  - generic: 03 / 18
+  - progressbar "探索进度：3/18"
+- main:
+  - region "当前旅程":
+    - text: 入局
+    - paragraph: 情报并不完整，先决定如何判断与聚人。
+  - paragraph: 施政优先序 / 03
+  - heading "新任县令上任七日，你把哪三件事排在最前？" [level=1]
+  - paragraph: 流民、旧吏、驻军各拿一份急报。所有事情最终都要做，排序决定第一周人力先落在哪里。
+  - radiogroup "答案选项":
+    - group "从最优先到最后，排出你的次序":
+      - generic: 从最优先到最后，排出你的次序
+      - list:
+        - generic: "1"
+        - strong: 重开粥棚和登记失散家属。
+        - paragraph
+        - button "上移 重开粥棚和登记失散家属。" [disabled]: 上移
+        - button "下移 重开粥棚和登记失散家属。": 下移
+        - generic: "2"
+        - strong: 核实税籍、军粮与仓门钥匙。
+        - paragraph
+        - button "上移 核实税籍、军粮与仓门钥匙。": 上移
+        - button "下移 核实税籍、军粮与仓门钥匙。": 下移
+        - generic: "3"
+        - strong: 与邻县互通道路和警报。
+        - paragraph
+        - button "上移 与邻县互通道路和警报。" [active]: 上移
+        - button "下移 与邻县互通道路和警报。" [disabled]: 下移
+      - button "保存这个次序"
+  - button "上一题"
+  - button "确认这一选择" [disabled]:
+    - generic: 确认这一选择
+    - generic: 继续
+- paragraph
+- alert

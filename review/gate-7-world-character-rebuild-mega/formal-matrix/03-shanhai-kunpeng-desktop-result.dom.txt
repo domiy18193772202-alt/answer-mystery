@@ -1,0 +1,701 @@
+- RootWebArea "答案秘境｜回响门庭"
+- none
+- none
+- none
+- complementary
+- none
+- banner
+- main
+- generic
+- generic
+- strong
+- none
+- StaticText "正式 Client 组件 / 合成回答 / 无用户记录"
+- button "查看示例回答"
+- button "答案秘境"
+- none
+- StaticText "RESULT / 01"
+- region "01 Identity / 身份"
+- none
+- region "《庄子·逍遥游》中的鱼鸟变化意象"
+- region "为什么你像鲲鹏"
+- region "你和鲲鹏哪里不同"
+- region "本次倾向与人物参照"
+- region "与你相近的另外几位"
+- generic
+- none
+- generic
+- paragraph
+- generic
+- alert
+- StaticText "DRAFT · 只读预览"
+- InlineTextBox "正式 Client 组件 / 合成回答 / 无用户记录"
+- StaticText "查看示例回答"
+- StaticText "答案秘境"
+- InlineTextBox "RESULT / 01"
+- none
+- StaticText "01 / IDENTITY"
+- generic
+- paragraph
+- heading "《庄子·逍遥游》中的鱼鸟变化意象"
+- paragraph
+- DescriptionList
+- heading "留下这些事迹的人"
+- list
+- none
+- generic
+- generic
+- generic
+- paragraph
+- heading "为什么你像鲲鹏"
+- none
+- article
+- article
+- article
+- paragraph
+- heading "你和鲲鹏哪里不同"
+- article
+- article
+- heading "本次倾向与人物参照"
+- paragraph
+- none
+- none
+- strong
+- none
+- meter "社交动能本次倾向": 27.941177368164062
+- none
+- StaticText "你 "
+- StaticText "27.9"
+- StaticText " · 人物 "
+- StaticText "39.0"
+- none
+- strong
+- none
+- meter "探索倾向本次倾向": 71.24561309814453
+- none
+- StaticText "你 "
+- StaticText "71.2"
+- StaticText " · 人物 "
+- StaticText "87.0"
+- none
+- strong
+- none
+- meter "决策温度本次倾向": 18.507692337036133
+- none
+- StaticText "你 "
+- StaticText "18.5"
+- StaticText " · 人物 "
+- StaticText "44.0"
+- none
+- strong
+- none
+- meter "行动秩序本次倾向": 19.25
+- none
+- StaticText "你 "
+- StaticText "19.2"
+- StaticText " · 人物 "
+- StaticText "28.0"
+- none
+- strong
+- none
+- meter "风险姿态本次倾向": 76.03738403320312
+- none
+- StaticText "你 "
+- StaticText "76.0"
+- StaticText " · 人物 "
+- StaticText "78.0"
+- none
+- strong
+- none
+- meter "主导倾向本次倾向": 63.80555725097656
+- none
+- StaticText "你 "
+- StaticText "63.8"
+- StaticText " · 人物 "
+- StaticText "53.0"
+- none
+- strong
+- none
+- meter "原则弹性本次倾向": 46.987953186035156
+- none
+- StaticText "你 "
+- StaticText "47.0"
+- StaticText " · 人物 "
+- StaticText "42.0"
+- none
+- strong
+- none
+- meter "压力节奏本次倾向": 50
+- none
+- StaticText "你 "
+- StaticText "50.0"
+- StaticText " · 人物 "
+- StaticText "65.0"
+- none
+- strong
+- none
+- meter "守护与游历本次倾向": 85.56910705566406
+- none
+- StaticText "你 "
+- StaticText "85.6"
+- StaticText " · 人物 "
+- StaticText "91.0"
+- none
+- strong
+- none
+- meter "定形与变化本次倾向": 65.53225708007812
+- none
+- StaticText "你 "
+- StaticText "65.5"
+- StaticText " · 人物 "
+- StaticText "90.0"
+- none
+- strong
+- none
+- meter "敬畏与越界本次倾向": 56.9892463684082
+- none
+- StaticText "你 "
+- StaticText "57.0"
+- StaticText " · 人物 "
+- StaticText "69.0"
+- none
+- strong
+- none
+- meter "自我与奉献本次倾向": 30.158729553222656
+- none
+- StaticText "你 "
+- StaticText "30.2"
+- StaticText " · 人物 "
+- StaticText "36.0"
+- group
+- heading "与你相近的另外几位"
+- paragraph
+- none
+- article
+- article
+- article
+- group
+- paragraph
+- link "查看阶段画像"
+- link "去另一个世界，看看不同的你"
+- group
+- none
+- none
+- StaticText "03"
+- none
+- paragraph
+- heading "辽阔、转化、远游、超越"
+- list "身份关键词"
+- StaticText "本页为 Studio 合成回答的只读预览；没有创建用户测试、Guest Claim、阶段画像、分享或付费记录。"
+- generic
+- InlineTextBox "DRAFT · 只读预览"
+- InlineTextBox "查看示例回答"
+- InlineTextBox "答案秘境"
+- InlineTextBox "01 / IDENTITY"
+- image "鲲鹏的独立人物画面"
+- generic
+- generic
+- StaticText "人物档案 · "
+- StaticText "多来源，详见说明"
+- StaticText "《庄子·逍遥游》中的鱼鸟变化意象"
+- StaticText "鲲鹏来自《庄子》，不是《山海经》原文中的一个同名角色。北冥之鱼化为大鹏，借风与海运飞向南冥，既展示尺度的转换，也提示巨大行动仍依赖条件。本档案强调视野和变化，不把自由理解为不需要任何支撑。"
+- none
+- term "所属"
+- definition
+- none
+- term "身份类型"
+- definition
+- none
+- term "人物称号"
+- definition
+- StaticText "留下这些事迹的人"
+- listitem
+- listitem
+- heading "优势"
+- list
+- heading "盲点"
+- list
+- heading "珍视之物"
+- list
+- StaticText "从你的实际回答出发"
+- StaticText "为什么你像"
+- StaticText "鲲鹏"
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "76.0"
+- none
+- StaticText "人物 "
+- StaticText "78.0"
+- none
+- StaticText "差值 "
+- StaticText "2.0"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "47.0"
+- none
+- StaticText "人物 "
+- StaticText "42.0"
+- none
+- StaticText "差值 "
+- StaticText "5.0"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "85.6"
+- none
+- StaticText "人物 "
+- StaticText "91.0"
+- none
+- StaticText "差值 "
+- StaticText "5.4"
+- group
+- StaticText "相似，仍保留距离"
+- StaticText "你和"
+- StaticText "鲲鹏"
+- StaticText "哪里不同"
+- heading "决策温度"
+- paragraph
+- StaticText "本次 "
+- StaticText "18.5"
+- StaticText " / 人物 "
+- StaticText "44.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "25.5"
+- heading "定形与变化"
+- paragraph
+- StaticText "本次 "
+- StaticText "65.5"
+- StaticText " / 人物 "
+- StaticText "90.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "24.5"
+- StaticText "本次倾向与人物参照"
+- StaticText "数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。"
+- StaticText "社交动能"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "27.9"
+- InlineTextBox " · 人物 "
+- InlineTextBox "39.0"
+- StaticText "探索倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "71.2"
+- InlineTextBox " · 人物 "
+- InlineTextBox "87.0"
+- StaticText "决策温度"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "18.5"
+- InlineTextBox " · 人物 "
+- InlineTextBox "44.0"
+- StaticText "行动秩序"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "19.2"
+- InlineTextBox " · 人物 "
+- InlineTextBox "28.0"
+- StaticText "风险姿态"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "76.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "78.0"
+- StaticText "主导倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "63.8"
+- InlineTextBox " · 人物 "
+- InlineTextBox "53.0"
+- StaticText "原则弹性"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "47.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "42.0"
+- StaticText "压力节奏"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "50.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "65.0"
+- StaticText "守护与游历"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "85.6"
+- InlineTextBox " · 人物 "
+- InlineTextBox "91.0"
+- StaticText "定形与变化"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "65.5"
+- InlineTextBox " · 人物 "
+- InlineTextBox "90.0"
+- StaticText "敬畏与越界"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "57.0"
+- InlineTextBox " · 人物 "
+- InlineTextBox "69.0"
+- StaticText "自我与奉献"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "30.2"
+- InlineTextBox " · 人物 "
+- InlineTextBox "36.0"
+- none
+- DisclosureTriangle "人物偏好与原始排序"
+- none
+- StaticText "与你相近的另外几位"
+- StaticText "取自本次原始排名，不是预先固定的推荐名单。"
+- image "相柳"
+- heading "相柳"
+- paragraph
+- StaticText "相似度 "
+- StaticText "85.3"
+- StaticText "%"
+- image "穷奇"
+- heading "穷奇"
+- paragraph
+- StaticText "相似度 "
+- StaticText "84.6"
+- StaticText "%"
+- image "九尾狐"
+- heading "九尾狐"
+- paragraph
+- StaticText "相似度 "
+- StaticText "84.4"
+- StaticText "%"
+- none
+- DisclosureTriangle "人物来源与解读边界"
+- none
+- StaticText "保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。"
+- StaticText "查看阶段画像"
+- StaticText "去另一个世界，看看不同的你"
+- none
+- DisclosureTriangle "深入解读与报告预留"
+- none
+- InlineTextBox "03"
+- StaticText "TRAITS / 身份关键词"
+- StaticText "辽阔、转化、远游、超越"
+- listitem
+- listitem
+- listitem
+- listitem
+- InlineTextBox "本页为 Studio 合成回答的只读预览；没有创建用户测试、Guest Claim、阶段画像、分"
+- InlineTextBox "享或付费记录。"
+- none
+- paragraph
+- heading "鲲鹏"
+- paragraph
+- none
+- strong
+- none
+- StaticText "%"
+- LineBreak "
+"
+- StaticText "契合度"
+- InlineTextBox "人物档案 · "
+- InlineTextBox "多来源，详见说明"
+- InlineTextBox "《庄子·逍遥游》中的鱼鸟"
+- InlineTextBox "变化意象"
+- InlineTextBox "鲲鹏来自《庄子》，不是《山海经》原文中的一个同名角色。北冥之鱼化为大鹏，"
+- InlineTextBox "借风与海运飞向南冥，既展示尺度的转换，也提示巨大行动仍依赖条件。本档案强"
+- InlineTextBox "调视野和变化，不把自由理解为不需要任何支撑。"
+- StaticText "所属"
+- StaticText "《庄子·逍遥游》中的鱼鸟变化意象"
+- StaticText "身份类型"
+- StaticText "哲学寓言中的鱼鸟存在"
+- StaticText "人物称号"
+- StaticText "换一种尺度看见自由"
+- InlineTextBox "留下这些事迹的人"
+- none
+- StaticText "01"
+- none
+- heading "鲲化为鹏"
+- paragraph
+- StaticText "《庄子·逍遥游》"
+- none
+- StaticText "02"
+- none
+- heading "徙于南冥"
+- paragraph
+- StaticText "《庄子·逍遥游》"
+- StaticText "优势"
+- listitem
+- listitem
+- StaticText "盲点"
+- listitem
+- listitem
+- StaticText "珍视之物"
+- listitem
+- listitem
+- InlineTextBox "从你的实际回答出发"
+- InlineTextBox "为什么你像"
+- InlineTextBox "鲲鹏"
+- heading "更重视冒险"
+- none
+- StaticText "风险姿态"
+- StaticText "在「雾散后，哪幅山海意象让你愿意停留？」中，你选择「越过云层，看羽翼怎样改变天地的尺度。」。这题的信号位于承担不确定性（100.0）。综合本次回答，你的风险姿态为 76.0，接近鲲鹏在「更重视冒险」上的参照值 78.0，差值 2.0。"
+- InlineTextBox "本次 "
+- InlineTextBox "76.0"
+- InlineTextBox "人物 "
+- InlineTextBox "78.0"
+- InlineTextBox "差值 "
+- InlineTextBox "2.0"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "更重视变通"
+- none
+- StaticText "原则弹性"
+- StaticText "在「泉眼旁的石刻只刻了“不可取尽”。」中，你选择「沿岩缝找第二处水源，承担绕路的风险。」。这题的信号位于灵活权衡（0.0）。综合本次回答，你的原则弹性为 47.0，接近鲲鹏在「更重视变通」上的参照值 42.0，差值 5.0。"
+- InlineTextBox "本次 "
+- InlineTextBox "47.0"
+- InlineTextBox "人物 "
+- InlineTextBox "42.0"
+- InlineTextBox "差值 "
+- InlineTextBox "5.0"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "更重视游历"
+- none
+- StaticText "守护与游历"
+- StaticText "在「山神没有开口，却把一块裂石推到你面前。」中，你选择「轻敲空处听回声，先弄清石中究竟有什么。」。这题的信号位于游历（100.0）。综合本次回答，你的守护与游历为 85.6，接近鲲鹏在「更重视游历」上的参照值 91.0，差值 5.4。"
+- InlineTextBox "本次 "
+- InlineTextBox "85.6"
+- InlineTextBox "人物 "
+- InlineTextBox "91.0"
+- InlineTextBox "差值 "
+- InlineTextBox "5.4"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- InlineTextBox "相似，仍保留距离"
+- InlineTextBox "你和"
+- InlineTextBox "鲲鹏"
+- InlineTextBox "哪里不同"
+- StaticText "决策温度"
+- StaticText "在「一条河开始倒流，沿岸的人却说生活更好了。」中，你选择「保留古图警示，等一个完整水期再下结论。」。这题的信号位于先做理性权衡（0.0）。综合本次回答，你在决策温度上比鲲鹏更倾向于先做理性权衡：你的 18.5 与人物的 44.0 相差 25.5。差异对应人物档案中的「更重视理性」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "18.5"
+- InlineTextBox " / 人物 "
+- InlineTextBox "44.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "25.5"
+- StaticText "定形与变化"
+- StaticText "在「没有路标的边界，是否仍然算边界？」中，你选择「先尊重异兽停下的位置，在边缘观察一夜。」。这题的信号位于定形（0.0）。综合本次回答，你在定形与变化上比鲲鹏更倾向于定形：你的 65.5 与人物的 90.0 相差 24.5。差异对应人物档案中的「更重视变化」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "65.5"
+- InlineTextBox " / 人物 "
+- InlineTextBox "90.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "24.5"
+- InlineTextBox "本次倾向与人物参照"
+- InlineTextBox "数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。"
+- InlineTextBox "社交动能"
+- generic
+- InlineTextBox "探索倾向"
+- generic
+- InlineTextBox "决策温度"
+- generic
+- InlineTextBox "行动秩序"
+- generic
+- InlineTextBox "风险姿态"
+- generic
+- InlineTextBox "主导倾向"
+- generic
+- InlineTextBox "原则弹性"
+- generic
+- InlineTextBox "压力节奏"
+- generic
+- InlineTextBox "守护与游历"
+- generic
+- InlineTextBox "定形与变化"
+- generic
+- InlineTextBox "敬畏与越界"
+- generic
+- InlineTextBox "自我与奉献"
+- generic
+- none
+- none
+- StaticText "人物偏好与原始排序"
+- InlineTextBox "与你相近的另外几位"
+- InlineTextBox "取自本次原始排名，不是预先固定的推荐名单。"
+- StaticText "相柳"
+- StaticText "共工之臣；九首蛇身的神话存在"
+- InlineTextBox "相似度 "
+- InlineTextBox "85.3"
+- InlineTextBox "%"
+- StaticText "穷奇"
+- StaticText "古籍中有不同外形记述的异兽"
+- InlineTextBox "相似度 "
+- InlineTextBox "84.6"
+- InlineTextBox "%"
+- StaticText "九尾狐"
+- StaticText "《山海经》与后世文化中的狐形异兽"
+- InlineTextBox "相似度 "
+- InlineTextBox "84.4"
+- InlineTextBox "%"
+- none
+- none
+- StaticText "人物来源与解读边界"
+- InlineTextBox "保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。"
+- InlineTextBox "查看阶段画像"
+- InlineTextBox "去另一个世界，看看不同的你"
+- none
+- none
+- StaticText "深入解读与报告预留"
+- InlineTextBox "TRAITS / 身份关键词"
+- InlineTextBox "辽阔、转化、远游、超"
+- InlineTextBox "越"
+- StaticText "辽阔"
+- generic
+- StaticText "转化"
+- generic
+- StaticText "远游"
+- generic
+- StaticText "超越"
+- StaticText "你在山海经秘境最接近"
+- StaticText "鲲鹏"
+- StaticText "换一种尺度看见自由"
+- StaticText "86.2"
+- InlineTextBox "%"
+- InlineTextBox "
+"
+- InlineTextBox "契合度"
+- InlineTextBox "所属"
+- InlineTextBox "《庄子·逍遥游》中的鱼鸟变化意象"
+- InlineTextBox "身份类型"
+- InlineTextBox "哲学寓言中的鱼鸟存在"
+- InlineTextBox "人物称号"
+- InlineTextBox "换一种尺度看见自由"
+- InlineTextBox "01"
+- StaticText "鲲化为鹏"
+- StaticText "《逍遥游》以巨鱼变化为大鸟，打开不同尺度的想象。"
+- InlineTextBox "《庄子·逍遥游》"
+- InlineTextBox "02"
+- StaticText "徙于南冥"
+- StaticText "鹏借大风与海运远行，说明远游与环境条件相连。"
+- InlineTextBox "《庄子·逍遥游》"
+- InlineTextBox "优势"
+- ListMarker "• "
+- StaticText "能跳出局部争执重新理解处境"
+- ListMarker "• "
+- StaticText "愿意为新的尺度改变旧身份"
+- InlineTextBox "盲点"
+- ListMarker "• "
+- StaticText "大视野可能忽略近处的具体责任"
+- ListMarker "• "
+- StaticText "容易把远方理想与当下条件分开"
+- InlineTextBox "珍视之物"
+- ListMarker "• "
+- StaticText "自由需要适合的条件"
+- ListMarker "• "
+- StaticText "改变尺度可以改变问题"
+- StaticText "更重视冒险"
+- InlineTextBox "风险姿态"
+- InlineTextBox "在「雾散后，哪幅山海意象让你愿意停留？」中，你选择「越过云层，看羽翼怎样改变天地的尺度。」。这题的信号位于承担不确定性（100.0）。综合本次回答，你的"
+- InlineTextBox "风险姿态为 76.0，接近鲲鹏在「更重视冒险」上的参照值 78.0，差值 2.0。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "更重视变通"
+- InlineTextBox "原则弹性"
+- InlineTextBox "在「泉眼旁的石刻只刻了“不可取尽”。」中，你选择「沿岩缝找第二处水源，承担绕路的风险。」。这题的信号位于灵活权衡（0.0）。综合本次回答，你的原则弹性为 "
+- InlineTextBox "47.0，接近鲲鹏在「更重视变通」上的参照值 42.0，差值 5.0。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "更重视游历"
+- InlineTextBox "守护与游历"
+- InlineTextBox "在「山神没有开口，却把一块裂石推到你面前。」中，你选择「轻敲空处听回声，先弄清石中究竟有什么。」。这题的信号位于游历（100.0）。综合本次回答，你的守"
+- InlineTextBox "护与游历为 85.6，接近鲲鹏在「更重视游历」上的参照值 91.0，差值 5.4。"
+- none
+- none
+- StaticText "查看回答依据"
+- InlineTextBox "决策温度"
+- InlineTextBox "在「一条河开始倒流，沿岸的人却说生活更好了。」中，你选择「保留古图警示，"
+- InlineTextBox "等一个完整水期再下结论。」。这题的信号位于先做理性权衡（0.0）。综合本次回"
+- InlineTextBox "答，你在决策温度上比鲲鹏更倾向于先做理性权衡：你的 18.5 与人物的 44.0 相差 "
+- InlineTextBox "25.5。差异对应人物档案中的「更重视理性」，不表示能力高低。"
+- InlineTextBox "定形与变化"
+- InlineTextBox "在「没有路标的边界，是否仍然算边界？」中，你选择「先尊重异兽停下的位置，"
+- InlineTextBox "在边缘观察一夜。」。这题的信号位于定形（0.0）。综合本次回答，你在定形与变化"
+- InlineTextBox "上比鲲鹏更倾向于定形：你的 65.5 与人物的 90.0 相差 24.5。差异对应人物档案中"
+- InlineTextBox "的「更重视变化」，不表示能力高低。"
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- InlineTextBox "人物偏好与原始排序"
+- InlineTextBox "相柳"
+- InlineTextBox "共工之臣；九首蛇身的神话存在"
+- InlineTextBox "穷奇"
+- InlineTextBox "古籍中有不同外形记述的异兽"
+- InlineTextBox "九尾狐"
+- InlineTextBox "《山海经》与后世文化中的狐形异兽"
+- InlineTextBox "人物来源与解读边界"
+- InlineTextBox "深入解读与报告预留"
+- InlineTextBox "辽阔"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "转化"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "远游"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "超越"
+- InlineTextBox "你在山海经秘境最接近"
+- InlineTextBox "鲲鹏"
+- InlineTextBox "换一种尺度看见自由"
+- InlineTextBox "86.2"
+- InlineTextBox "鲲化为鹏"
+- InlineTextBox "《逍遥游》以巨鱼变化为大鸟，打开不同尺度的想象。"
+- InlineTextBox "徙于南冥"
+- InlineTextBox "鹏借大风与海运远行，说明远游与环境条件相连。"
+- none
+- InlineTextBox "能跳出局部争执重新理解处境"
+- none
+- InlineTextBox "愿意为新的尺度改变旧身份"
+- none
+- InlineTextBox "大视野可能忽略近处的具体责任"
+- none
+- InlineTextBox "容易把远方理想与当下条件分开"
+- none
+- InlineTextBox "自由需要适合的条件"
+- none
+- InlineTextBox "改变尺度可以改变问题"
+- InlineTextBox "更重视冒险"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "更重视变通"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "更重视游历"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "·"
+- InlineTextBox "·"
+- InlineTextBox "·"

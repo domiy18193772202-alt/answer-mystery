@@ -1,0 +1,181 @@
+apps/client/app/_components/archive/mystery-screen.tsx 197ms (unchanged)
+apps/client/app/_components/collection/collection-screen.tsx 57ms (unchanged)
+apps/client/app/_components/growth/public-share-screen.tsx 31ms
+apps/client/app/_components/home/home-screen.tsx 32ms (unchanged)
+apps/client/app/_components/result/character-result-details.tsx 50ms
+apps/client/app/_components/result/result-screens.tsx 79ms
+apps/client/app/_components/shared/client-ui.tsx 64ms (unchanged)
+apps/client/app/_components/test/test-screens.tsx 38ms
+apps/client/app/_components/test/typed-question-input.tsx 41ms
+apps/client/app/_lib/published-client.ts 112ms
+apps/client/app/_lib/use-published-guest-attempt.ts 96ms
+apps/client/app/_server/attempt-record.ts 22ms
+apps/client/app/api/attempt/answer/route.ts 7ms
+apps/client/app/api/attempt/start/route.ts 11ms
+apps/client/app/globals.css 33ms (unchanged)
+apps/client/app/prototype.tsx 51ms (unchanged)
+apps/client/app/studio-preview/page.tsx 3ms
+apps/client/app/studio-preview/preview-frame.tsx 15ms
+apps/client/app/styles/gate-7.css 154ms
+apps/studio/app/_components/character-live-views.tsx 97ms
+apps/studio/app/_components/studio-application.tsx 148ms (unchanged)
+apps/studio/app/_components/studio-content-views.tsx 169ms
+apps/studio/app/_components/studio-engine-system-views.tsx 175ms
+apps/studio/app/_components/studio-live-types.ts 9ms
+apps/studio/app/_components/studio-shell.tsx 22ms (unchanged)
+apps/studio/app/_components/test-editor-live.tsx 153ms
+apps/studio/app/_components/world-experience-fields.tsx 25ms
+apps/studio/app/_components/world-experience-preview.tsx 36ms
+apps/studio/app/_server/config.ts 6ms
+apps/studio/app/api/studio/preview/route.ts 12ms
+apps/studio/app/api/studio/state/route.ts 11ms
+apps/studio/app/globals.css 527ms
+content-packs/gate-7/afterlight.content-pack.json 182ms
+content-packs/gate-7/greek-myth.content-pack.json 187ms
+content-packs/gate-7/honor-of-kings.content-pack.json 166ms
+content-packs/gate-7/journey-west.content-pack.json 146ms
+content-packs/gate-7/manifest.json 3ms (unchanged)
+content-packs/gate-7/shanhai.content-pack.json 134ms
+content-packs/gate-7/source-assets.json 45ms (unchanged)
+content-packs/gate-7/three-kingdoms.content-pack.json 147ms
+package.json 32ms (unchanged)
+packages/application/src/anonymous-attempt-service.ts 297ms
+packages/application/src/attempt-runtime-definition.ts 61ms
+packages/application/src/content-pack-service.ts 169ms
+packages/application/src/index.ts 5ms (unchanged)
+packages/application/src/published-content-service.ts 26ms
+packages/application/src/runtime-experience.ts 57ms
+packages/application/src/stage-profile-service.ts 39ms
+packages/application/src/studio-experience-preview.ts 21ms
+packages/application/src/studio-graph.ts 37ms (unchanged)
+packages/application/src/studio-publication-service.ts 52ms
+packages/application/src/studio-simulation-service.ts 7ms
+packages/application/src/studio-validation.ts 34ms
+packages/application/src/world-experience-example.ts 34ms
+packages/application/src/world-experience-quality.ts 55ms
+packages/application/src/world-experience-simulator.ts 42ms
+packages/database/drizzle/meta/_journal.json 7ms
+packages/database/drizzle/meta/0009_snapshot.json 146ms
+packages/database/src/in-memory-cloud-identity-repositories.ts 88ms (unchanged)
+packages/database/src/postgres/repositories.ts 93ms (unchanged)
+packages/database/src/postgres/schema.ts 347ms
+packages/database/src/postgres/studio-repositories.ts 228ms
+packages/domain/src/character-profile.ts 18ms
+packages/domain/src/cloud-identity/contracts.ts 44ms
+packages/domain/src/cloud-identity/repositories.ts 33ms (unchanged)
+packages/domain/src/index.ts 3ms (unchanged)
+packages/domain/src/studio-authoring/contracts.ts 42ms
+packages/domain/src/world-experience.ts 27ms
+packages/personality-engine/src/gender-preference.ts 9ms
+packages/personality-engine/src/index.ts 3ms (unchanged)
+packages/personality-engine/src/typed-responses.ts 54ms
+packages/schemas/src/attempt-api.ts 35ms
+packages/schemas/src/cloud-identity.ts 101ms
+packages/schemas/src/content-pack.ts 38ms
+packages/schemas/src/index.ts 2ms (unchanged)
+packages/schemas/src/studio-authoring.ts 46ms
+packages/schemas/src/world-experience.ts 58ms
+review/gate-7-world-character-rebuild-mega/art-generation-batch-10.json 27ms (unchanged)
+review/gate-7-world-character-rebuild-mega/art-generation-batch-2.json 5ms (unchanged)
+review/gate-7-world-character-rebuild-mega/art-generation-batch-3.json 5ms (unchanged)
+review/gate-7-world-character-rebuild-mega/art-generation-batch-4.json 51ms (unchanged)
+review/gate-7-world-character-rebuild-mega/art-generation-batch-5.json 10ms (unchanged)
+review/gate-7-world-character-rebuild-mega/art-generation-batch-6.json 10ms (unchanged)
+review/gate-7-world-character-rebuild-mega/art-generation-batch-7.json 7ms (unchanged)
+review/gate-7-world-character-rebuild-mega/art-generation-batch-8.json 8ms (unchanged)
+review/gate-7-world-character-rebuild-mega/art-generation-batch-9.json 6ms (unchanged)
+review/gate-7-world-character-rebuild-mega/art-generation-initial.json 3ms (unchanged)
+review/gate-7-world-character-rebuild-mega/art-generation-next.json 4ms (unchanged)
+review/gate-7-world-character-rebuild-mega/art-generation.json 65ms
+review/gate-7-world-character-rebuild-mega/browser-actions.json 8ms
+review/gate-7-world-character-rebuild-mega/content-calibration.json 10ms
+review/gate-7-world-character-rebuild-mega/database/afterlight-preferences.json 21ms (unchanged)
+review/gate-7-world-character-rebuild-mega/database/branch-refresh-version-replay.json 20ms (unchanged)
+review/gate-7-world-character-rebuild-mega/database/claim-stage-preview.json 1ms (unchanged)
+review/gate-7-world-character-rebuild-mega/database/current-catalog.json 2ms (unchanged)
+review/gate-7-world-character-rebuild-mega/database/gate6-to-gate7-upgrade.json 1ms (unchanged)
+review/gate-7-world-character-rebuild-mega/database/greek-myth-preferences.json 19ms (unchanged)
+review/gate-7-world-character-rebuild-mega/database/honor-of-kings-preferences.json 20ms (unchanged)
+review/gate-7-world-character-rebuild-mega/database/journey-west-preferences.json 17ms (unchanged)
+review/gate-7-world-character-rebuild-mega/database/normalized-import.json 2ms (unchanged)
+review/gate-7-world-character-rebuild-mega/database/review-bootstrap.json 48ms (unchanged)
+review/gate-7-world-character-rebuild-mega/database/review-legacy-history.json 2ms (unchanged)
+review/gate-7-world-character-rebuild-mega/database/shanhai-preferences.json 42ms (unchanged)
+review/gate-7-world-character-rebuild-mega/database/three-kingdoms-preferences.json 28ms (unchanged)
+review/gate-7-world-character-rebuild-mega/feasibility/greek-myth.problem.json 300ms
+review/gate-7-world-character-rebuild-mega/feasibility/greek-myth.solutions.json 3ms
+review/gate-7-world-character-rebuild-mega/feasibility/honor-of-kings.problem.json 172ms
+review/gate-7-world-character-rebuild-mega/feasibility/honor-of-kings.solutions.json 7ms
+review/gate-7-world-character-rebuild-mega/feasibility/journey-west.problem.json 569ms
+review/gate-7-world-character-rebuild-mega/feasibility/journey-west.solutions.json 5ms
+review/gate-7-world-character-rebuild-mega/feasibility/shanhai.problem.json 148ms
+review/gate-7-world-character-rebuild-mega/feasibility/shanhai.solutions.json 3ms
+review/gate-7-world-character-rebuild-mega/honor-of-kings-source-registry.json 15ms
+review/gate-7-world-character-rebuild-mega/question-browser-actions.json 6ms
+review/gate-7-world-character-rebuild-mega/simulator/afterlight.engine-examples.json 43ms (unchanged)
+review/gate-7-world-character-rebuild-mega/simulator/afterlight.simulation.json 71ms
+review/gate-7-world-character-rebuild-mega/simulator/greek-myth.engine-examples.json 45ms (unchanged)
+review/gate-7-world-character-rebuild-mega/simulator/greek-myth.simulation.json 70ms
+review/gate-7-world-character-rebuild-mega/simulator/honor-of-kings.engine-examples.json 46ms (unchanged)
+review/gate-7-world-character-rebuild-mega/simulator/honor-of-kings.simulation.json 77ms
+review/gate-7-world-character-rebuild-mega/simulator/initial/afterlight.engine-examples.json 140ms (unchanged)
+review/gate-7-world-character-rebuild-mega/simulator/initial/afterlight.simulation.json 113ms
+review/gate-7-world-character-rebuild-mega/simulator/initial/greek-myth.engine-examples.json 71ms
+review/gate-7-world-character-rebuild-mega/simulator/initial/greek-myth.simulation.json 130ms
+review/gate-7-world-character-rebuild-mega/simulator/initial/honor-of-kings.engine-examples.json 65ms
+review/gate-7-world-character-rebuild-mega/simulator/initial/honor-of-kings.simulation.json 120ms
+review/gate-7-world-character-rebuild-mega/simulator/initial/journey-west.engine-examples.json 43ms (unchanged)
+review/gate-7-world-character-rebuild-mega/simulator/initial/journey-west.simulation.json 78ms
+review/gate-7-world-character-rebuild-mega/simulator/initial/shanhai.engine-examples.json 42ms
+review/gate-7-world-character-rebuild-mega/simulator/initial/shanhai.simulation.json 74ms
+review/gate-7-world-character-rebuild-mega/simulator/initial/summary.json 3ms
+review/gate-7-world-character-rebuild-mega/simulator/initial/three-kingdoms.engine-examples.json 74ms (unchanged)
+review/gate-7-world-character-rebuild-mega/simulator/initial/three-kingdoms.simulation.json 86ms
+review/gate-7-world-character-rebuild-mega/simulator/journey-west.engine-examples.json 60ms (unchanged)
+review/gate-7-world-character-rebuild-mega/simulator/journey-west.simulation.json 78ms
+review/gate-7-world-character-rebuild-mega/simulator/search-expanded/afterlight.engine-examples.json 43ms (unchanged)
+review/gate-7-world-character-rebuild-mega/simulator/search-expanded/afterlight.simulation.json 54ms
+review/gate-7-world-character-rebuild-mega/simulator/search-expanded/greek-myth.engine-examples.json 37ms
+review/gate-7-world-character-rebuild-mega/simulator/search-expanded/greek-myth.simulation.json 76ms
+review/gate-7-world-character-rebuild-mega/simulator/search-expanded/honor-of-kings.engine-examples.json 45ms
+review/gate-7-world-character-rebuild-mega/simulator/search-expanded/honor-of-kings.simulation.json 202ms
+review/gate-7-world-character-rebuild-mega/simulator/search-expanded/journey-west.engine-examples.json 75ms (unchanged)
+review/gate-7-world-character-rebuild-mega/simulator/search-expanded/journey-west.simulation.json 105ms
+review/gate-7-world-character-rebuild-mega/simulator/search-expanded/shanhai.engine-examples.json 59ms
+review/gate-7-world-character-rebuild-mega/simulator/search-expanded/shanhai.simulation.json 96ms
+review/gate-7-world-character-rebuild-mega/simulator/search-expanded/summary.json 3ms
+review/gate-7-world-character-rebuild-mega/simulator/search-expanded/three-kingdoms.engine-examples.json 62ms (unchanged)
+review/gate-7-world-character-rebuild-mega/simulator/search-expanded/three-kingdoms.simulation.json 98ms
+review/gate-7-world-character-rebuild-mega/simulator/shanhai.engine-examples.json 48ms (unchanged)
+review/gate-7-world-character-rebuild-mega/simulator/shanhai.simulation.json 81ms
+review/gate-7-world-character-rebuild-mega/simulator/summary.json 2ms (unchanged)
+review/gate-7-world-character-rebuild-mega/simulator/three-kingdoms.engine-examples.json 61ms (unchanged)
+review/gate-7-world-character-rebuild-mega/simulator/three-kingdoms.simulation.json 103ms
+scripts/gate-7/authoring.mjs 59ms
+scripts/gate-7/character-feasibility.ts 150ms
+scripts/gate-7/characters-afterlight.mjs 54ms
+scripts/gate-7/characters-greek-myth.mjs 65ms
+scripts/gate-7/characters-honor-of-kings.mjs 19ms
+scripts/gate-7/characters-journey-west.mjs 23ms
+scripts/gate-7/characters-shanhai.mjs 24ms
+scripts/gate-7/characters-three-kingdoms.mjs 122ms
+scripts/gate-7/content-fixtures.ts 102ms
+scripts/gate-7/export-asset-ledger.mjs 17ms
+scripts/gate-7/generate-content-packs.mjs 99ms
+scripts/gate-7/questions-afterlight.mjs 20ms
+scripts/gate-7/questions-greek-myth.mjs 10ms
+scripts/gate-7/questions-honor-of-kings.mjs 10ms
+scripts/gate-7/questions-journey-west.mjs 10ms
+scripts/gate-7/questions-shanhai.mjs 11ms
+scripts/gate-7/questions-three-kingdoms.mjs 11ms
+scripts/gate-7/world-specs.mjs 22ms
+tests/fixtures/gate-6-postgres.ts 46ms
+tests/fixtures/gate-7-baseline-adapter.ts 13ms
+tests/gate-3c-mega-f1-motion-contract.test.ts 21ms (unchanged)
+tests/gate-5-content-pack-and-model.test.ts 49ms (unchanged)
+tests/gate-7-world-experience.test.ts 95ms
+tests/integration/gate-4-studio-postgres.integration.test.ts 277ms (unchanged)
+tests/integration/gate-5-multi-world-postgres.integration.test.ts 123ms (unchanged)
+tests/integration/gate-6-growth-commerce-postgres.integration.test.ts 172ms
+tests/integration/gate-7-review-bootstrap.integration.test.ts 19ms
+tests/integration/gate-7-world-rebuild-postgres.integration.test.ts 288ms

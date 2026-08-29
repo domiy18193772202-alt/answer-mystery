@@ -1,0 +1,194 @@
+
+ RUN  v4.1.11 D:/Projects2/answer-mystery
+
+ ❯ tests/integration/gate-7-world-rebuild-postgres.integration.test.ts (12 tests | 12 failed) 30617ms
+     × dry-runs without writes, rolls back a failed import, imports normalized content idempotently and never auto-publishes 1225ms
+     × publishes six new snapshots atomically, retires current legacy entries without renaming Jianghu and round-trips full profiles 110ms
+     × persists and replays actual typed answers with unchanged full raw ranking across three explicit preferences: three-kingdoms 61ms
+     × persists and replays actual typed answers with unchanged full raw ranking across three explicit preferences: shanhai 65ms
+     × persists and replays actual typed answers with unchanged full raw ranking across three explicit preferences: journey-west 58ms
+     × persists and replays actual typed answers with unchanged full raw ranking across three explicit preferences: honor-of-kings 62ms
+     × persists and replays actual typed answers with unchanged full raw ranking across three explicit preferences: afterlight 65ms
+     × persists and replays actual typed answers with unchanged full raw ranking across three explicit preferences: greek-myth 55ms
+     × keeps a Jianghu completed snapshot and unfinished version replay usable after current retirement 323ms
+     × restores chronological branch state and pins old rules across draft edits and a new publication 74ms
+     × claims new results, keeps two-world Stage Profile and collection portraits, and leaves preview read-only 64ms
+     × preserves historical rows byte-for-byte and reads them with the new adapter after two migration runs 16024ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/gate-7-world-rebuild-postgres.integration.test.ts > Gate 7 real PostgreSQL typed experience, historical identity and publication > dry-runs without writes, rolls back a failed import, imports normalized content idempotently and never auto-publishes
+AssertionError: expected [Function] to throw error including 'GATE7_IMPORT_ROLLBACK_PROBE' but got 'Studio persistence rejected a conflic…'
+
+Expected: "GATE7_IMPORT_ROLLBACK_PROBE"
+Received: "Studio persistence rejected a conflicting change"
+
+ ❯ tests/integration/gate-7-world-rebuild-postgres.integration.test.ts:55:83
+     53|     expect(await db.studio.readSnapshot()).toEqual(before);
+     54|     const failing:StudioPersistence={...db.studio,unitOfWork:{run:work…
+     55|     await expect(new ContentPackService({persistence:failing}).import(…
+       |                                                                                   ^
+     56|     expect(await db.studio.readSnapshot()).toEqual(before);
+     57|     for(const key of GATE7_KEYS){const p=readGate7Pack(key);await pack…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  tests/integration/gate-7-world-rebuild-postgres.integration.test.ts > Gate 7 real PostgreSQL typed experience, historical identity and publication > publishes six new snapshots atomically, retires current legacy entries without renaming Jianghu and round-trips full profiles
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ tests/integration/gate-7-world-rebuild-postgres.integration.test.ts:69:47
+     67|     for(const key of GATE7_KEYS) {
+     68|       const p=readGate7Pack(key),test=(await db.studio.readSnapshot())…
+     69|       expect((await publication.validate(test.id)).blockers).toEqual([…
+       |                                               ^
+     70|       if(key==='three-kingdoms'){
+     71|         const state=await db.studio.readSnapshot();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  tests/integration/gate-7-world-rebuild-postgres.integration.test.ts > Gate 7 real PostgreSQL typed experience, historical identity and publication > persists and replays actual typed answers with unchanged full raw ranking across three explicit preferences: three-kingdoms
+ FAIL  tests/integration/gate-7-world-rebuild-postgres.integration.test.ts > Gate 7 real PostgreSQL typed experience, historical identity and publication > persists and replays actual typed answers with unchanged full raw ranking across three explicit preferences: shanhai
+ FAIL  tests/integration/gate-7-world-rebuild-postgres.integration.test.ts > Gate 7 real PostgreSQL typed experience, historical identity and publication > persists and replays actual typed answers with unchanged full raw ranking across three explicit preferences: journey-west
+ FAIL  tests/integration/gate-7-world-rebuild-postgres.integration.test.ts > Gate 7 real PostgreSQL typed experience, historical identity and publication > persists and replays actual typed answers with unchanged full raw ranking across three explicit preferences: honor-of-kings
+ FAIL  tests/integration/gate-7-world-rebuild-postgres.integration.test.ts > Gate 7 real PostgreSQL typed experience, historical identity and publication > persists and replays actual typed answers with unchanged full raw ranking across three explicit preferences: afterlight
+ FAIL  tests/integration/gate-7-world-rebuild-postgres.integration.test.ts > Gate 7 real PostgreSQL typed experience, historical identity and publication > persists and replays actual typed answers with unchanged full raw ranking across three explicit preferences: greek-myth
+TypeError: Cannot read properties of undefined (reading 'test')
+ ❯ simulateWorldExperience packages/application/src/world-experience-simulator.ts:21:14
+     19| /** Synthetic samples only. Reuses the Engine, with real typed respons…
+     20| export function simulateWorldExperience(graph: TestAuthoringGraph, inp…
+     21|   if (!graph.test.experience) throw new Error('WORLD_EXPERIENCE_REQUIR…
+       |              ^
+     22|   if (!Number.isInteger(input.sampleCount)||input.sampleCount<1||input…
+     23|   const model=engineModelFromGraph(graph);
+ ❯ tests/integration/gate-7-world-rebuild-postgres.integration.test.ts:87:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  tests/integration/gate-7-world-rebuild-postgres.integration.test.ts > Gate 7 real PostgreSQL typed experience, historical identity and publication > keeps a Jianghu completed snapshot and unfinished version replay usable after current retirement
+AssertionError: expected { schemaVersion: 1, entries: [ …(8) ] } to deeply equal { schemaVersion: 1, entries: [ …(8) ] }
+
+- Expected
++ Received
+
+@@ -2,52 +2,52 @@
+    "entries": [
+      {
+        "coverage": 1,
+        "dimensionId": "socialEnergy",
+        "measured": true,
+-       "normalized": 32.558139534883715,
++       "normalized": 48.837209302325576,
+      },
+      {
+        "coverage": 1,
+        "dimensionId": "exploration",
+        "measured": true,
+-       "normalized": 50.3875968992248,
++       "normalized": 34.10852713178295,
+      },
+      {
+        "coverage": 1,
+        "dimensionId": "decisionWarmth",
+        "measured": true,
+-       "normalized": 66.66666666666667,
++       "normalized": 50.3875968992248,
+      },
+      {
+        "coverage": 1,
+        "dimensionId": "structure",
+        "measured": true,
+-       "normalized": 34.10852713178295,
++       "normalized": 51.93798449612403,
+      },
+      {
+        "coverage": 1,
+        "dimensionId": "risk",
+        "measured": true,
+-       "normalized": 50.3875968992248,
++       "normalized": 32.558139534883715,
+      },
+      {
+        "coverage": 1,
+        "dimensionId": "dominance",
+        "measured": true,
+-       "normalized": 0,
++       "normalized": 50.3875968992248,
+      },
+      {
+        "coverage": 1,
+        "dimensionId": "principle",
+        "measured": true,
+-       "normalized": 32.558139534883715,
++       "normalized": 48.837209302325576,
+      },
+      {
+        "coverage": 1,
+        "dimensionId": "stress",
+        "measured": true,
+-       "normalized": 50.3875968992248,
++       "normalized": 34.10852713178295,
+      },
+    ],
+    "schemaVersion": 1,
+  }
+
+ ❯ tests/integration/gate-7-world-rebuild-postgres.integration.test.ts:113:59
+    111|     expect(done.attempt.worldId).toBe('world.jianghu');expect(done.att…
+    112|     expect((await h.attempts.completeAttempt({principal:legacyPrincipa…
+    113|     expect(done.resultSnapshot.normalizedDimensionScores).toEqual(lega…
+       |                                                           ^
+    114|     await expect(h.attempts.startAttempt({principal:legacyPrincipal,te…
+    115|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  tests/integration/gate-7-world-rebuild-postgres.integration.test.ts > Gate 7 real PostgreSQL typed experience, historical identity and publication > restores chronological branch state and pins old rules across draft edits and a new publication
+TypeError: Cannot read properties of undefined (reading 'test')
+ ❯ tests/integration/gate-7-world-rebuild-postgres.integration.test.ts:118:71
+    116|   it('restores chronological branch state and pins old rules across dr…
+    117|     const g=await graph('afterlight'),guest=await h.guestSessions.issu…
+    118|     const attempt=await h.attempts.startAttempt({principal,testSlug:g.…
+       |                                                                       ^
+    119|     const sample=Object.values(simulateWorldExperience(g,{sampleCount:…
+    120|     await expect(h.attempts.saveAnswer({principal,attemptId:attempt.id…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  tests/integration/gate-7-world-rebuild-postgres.integration.test.ts > Gate 7 real PostgreSQL typed experience, historical identity and publication > claims new results, keeps two-world Stage Profile and collection portraits, and leaves preview read-only
+TypeError: Cannot read properties of undefined (reading 'test')
+ ❯ simulateWorldExperience packages/application/src/world-experience-simulator.ts:21:14
+     19| /** Synthetic samples only. Reuses the Engine, with real typed respons…
+     20| export function simulateWorldExperience(graph: TestAuthoringGraph, inp…
+     21|   if (!graph.test.experience) throw new Error('WORLD_EXPERIENCE_REQUIR…
+       |              ^
+     22|   if (!Number.isInteger(input.sampleCount)||input.sampleCount<1||input…
+     23|   const model=engineModelFromGraph(graph);
+ ❯ tests/integration/gate-7-world-rebuild-postgres.integration.test.ts:141:142
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  tests/integration/gate-7-world-rebuild-postgres.integration.test.ts > Gate 6 formal database to Gate 7 additive migration > preserves historical rows byte-for-byte and reads them with the new adapter after two migration runs
+CloudIdentityRepositoryError: The PostgreSQL persistence operation is unavailable
+ ❯ throwPostgresPersistenceError packages/database/src/postgres/repositories.ts:147:9
+    145|   }
+    146|
+    147|   throw new CloudIdentityRepositoryError(
+       |         ^
+    148|     'PERSISTENCE_UNAVAILABLE',
+    149|     'The PostgreSQL persistence operation is unavailable',
+ ❯ databaseOperation packages/database/src/postgres/repositories.ts:163:12
+ ❯ packages/application/src/growth-lifecycle-service.ts:55:23
+ ❯ scope node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/src/index.js:260:18
+ ❯ sql.begin node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/src/index.js:243:14
+ ❯ Object.run packages/database/src/postgres/growth-connection.ts:26:20
+ ❯ GrowthLifecycleService.recordAttempt packages/application/src/growth-lifecycle-service.ts:53:5
+ ❯ Object.complete tests/fixtures/gate-6-harness.ts:125:7
+ ❯ tests/integration/gate-7-world-rebuild-postgres.integration.test.ts:160:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  12 failed (12)
+   Start at  20:08:57
+   Duration  34.07s (transform 1.82s, setup 0ms, import 2.67s, tests 30.62s, environment 0ms)
+

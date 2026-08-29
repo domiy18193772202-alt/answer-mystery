@@ -1,0 +1,710 @@
+- RootWebArea "答案秘境｜回响门庭"
+- none
+- none
+- none
+- complementary
+- none
+- banner
+- main
+- generic
+- generic
+- strong
+- none
+- StaticText "正式 Client 组件 / 合成回答 / 无用户记录"
+- button "查看示例回答"
+- button "答案秘境"
+- none
+- StaticText "RESULT / 01"
+- region "01 Identity / 身份"
+- none
+- region "翠云山芭蕉洞主人；火焰山借扇故事的关键人物"
+- region "为什么你像铁扇公主"
+- region "你和铁扇公主哪里不同"
+- region "本次倾向与人物参照"
+- region "与你相近的另外几位"
+- generic
+- none
+- generic
+- paragraph
+- generic
+- alert
+- StaticText "DRAFT · 只读预览"
+- InlineTextBox "正式 Client 组件 / 合成回答 / 无用户记录"
+- StaticText "查看示例回答"
+- StaticText "答案秘境"
+- InlineTextBox "RESULT / 01"
+- none
+- StaticText "01 / IDENTITY"
+- generic
+- paragraph
+- heading "翠云山芭蕉洞主人；火焰山借扇故事的关键人物"
+- paragraph
+- DescriptionList
+- heading "留下这些事迹的人"
+- list
+- none
+- generic
+- generic
+- generic
+- paragraph
+- heading "为什么你像铁扇公主"
+- none
+- article
+- article
+- article
+- paragraph
+- heading "你和铁扇公主哪里不同"
+- article
+- article
+- heading "本次倾向与人物参照"
+- paragraph
+- none
+- none
+- strong
+- none
+- meter "社交动能本次倾向": 42.5
+- none
+- StaticText "你 "
+- StaticText "42.5"
+- StaticText " · 人物 "
+- StaticText "50.0"
+- none
+- strong
+- none
+- meter "探索倾向本次倾向": 19.72222137451172
+- none
+- StaticText "你 "
+- StaticText "19.7"
+- StaticText " · 人物 "
+- StaticText "44.0"
+- none
+- strong
+- none
+- meter "决策温度本次倾向": 52.88184356689453
+- none
+- StaticText "你 "
+- StaticText "52.9"
+- StaticText " · 人物 "
+- StaticText "62.0"
+- none
+- strong
+- none
+- meter "行动秩序本次倾向": 39.53871536254883
+- none
+- StaticText "你 "
+- StaticText "39.5"
+- StaticText " · 人物 "
+- StaticText "62.0"
+- none
+- strong
+- none
+- meter "风险姿态本次倾向": 43.362831115722656
+- none
+- StaticText "你 "
+- StaticText "43.4"
+- StaticText " · 人物 "
+- StaticText "57.0"
+- none
+- strong
+- none
+- meter "主导倾向本次倾向": 63.09859085083008
+- none
+- StaticText "你 "
+- StaticText "63.1"
+- StaticText " · 人物 "
+- StaticText "73.0"
+- none
+- strong
+- none
+- meter "原则弹性本次倾向": 59.27977752685547
+- none
+- StaticText "你 "
+- StaticText "59.3"
+- StaticText " · 人物 "
+- StaticText "73.0"
+- none
+- strong
+- none
+- meter "压力节奏本次倾向": 39.85765075683594
+- none
+- StaticText "你 "
+- StaticText "39.9"
+- StaticText " · 人物 "
+- StaticText "48.0"
+- none
+- strong
+- none
+- meter "确信与反省本次倾向": 22.068965911865234
+- none
+- StaticText "你 "
+- StaticText "22.1"
+- StaticText " · 人物 "
+- StaticText "40.0"
+- none
+- strong
+- none
+- meter "欲望与自律本次倾向": 29.859155654907227
+- none
+- StaticText "你 "
+- StaticText "29.9"
+- StaticText " · 人物 "
+- StaticText "58.0"
+- none
+- strong
+- none
+- meter "独行与同行本次倾向": 54.38848876953125
+- none
+- StaticText "你 "
+- StaticText "54.4"
+- StaticText " · 人物 "
+- StaticText "52.0"
+- group
+- heading "与你相近的另外几位"
+- paragraph
+- none
+- article
+- article
+- article
+- group
+- paragraph
+- link "查看阶段画像"
+- link "去另一个世界，看看不同的你"
+- group
+- none
+- none
+- StaticText "03"
+- none
+- paragraph
+- heading "刚烈、护亲、自持、设界"
+- list "身份关键词"
+- StaticText "本页为 Studio 合成回答的只读预览；没有创建用户测试、Guest Claim、阶段画像、分享或付费记录。"
+- generic
+- InlineTextBox "DRAFT · 只读预览"
+- InlineTextBox "查看示例回答"
+- InlineTextBox "答案秘境"
+- InlineTextBox "01 / IDENTITY"
+- image "铁扇公主的独立人物画面"
+- generic
+- StaticText "人物档案 · "
+- StaticText "古典小说中的宗教形象"
+- StaticText "翠云山芭蕉洞主人；火焰山借扇故事的关键人物"
+- StaticText "铁扇公主拒绝借扇并非毫无缘由：她对红孩儿被收摄有怨，也处在婚姻关系的失衡中。芭蕉扇使她掌握关键通行条件。档案同时呈现她的边界与把个人冲突扩大到公共困境的风险，不把她仅写作“拦路的妻子”。"
+- none
+- term "所属"
+- definition
+- none
+- term "身份类型"
+- definition
+- none
+- term "人物称号"
+- definition
+- StaticText "留下这些事迹的人"
+- listitem
+- listitem
+- heading "优势"
+- list
+- heading "盲点"
+- list
+- heading "珍视之物"
+- list
+- StaticText "从你的实际回答出发"
+- StaticText "为什么你像"
+- StaticText "铁扇公主"
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "54.4"
+- none
+- StaticText "人物 "
+- StaticText "52.0"
+- none
+- StaticText "差值 "
+- StaticText "2.4"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "42.5"
+- none
+- StaticText "人物 "
+- StaticText "50.0"
+- none
+- StaticText "差值 "
+- StaticText "7.5"
+- group
+- sectionheader
+- paragraph
+- none
+- none
+- StaticText "本次 "
+- StaticText "39.9"
+- none
+- StaticText "人物 "
+- StaticText "48.0"
+- none
+- StaticText "差值 "
+- StaticText "8.1"
+- group
+- StaticText "相似，仍保留距离"
+- StaticText "你和"
+- StaticText "铁扇公主"
+- StaticText "哪里不同"
+- heading "欲望与自律"
+- paragraph
+- StaticText "本次 "
+- StaticText "29.9"
+- StaticText " / 人物 "
+- StaticText "58.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "28.1"
+- heading "探索倾向"
+- paragraph
+- StaticText "本次 "
+- StaticText "19.7"
+- StaticText " / 人物 "
+- StaticText "44.0"
+- StaticText " · 差值"
+- StaticText " "
+- StaticText "24.3"
+- StaticText "本次倾向与人物参照"
+- StaticText "数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。"
+- StaticText "社交动能"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "42.5"
+- InlineTextBox " · 人物 "
+- InlineTextBox "50.0"
+- StaticText "探索倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "19.7"
+- InlineTextBox " · 人物 "
+- InlineTextBox "44.0"
+- StaticText "决策温度"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "52.9"
+- InlineTextBox " · 人物 "
+- InlineTextBox "62.0"
+- StaticText "行动秩序"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "39.5"
+- InlineTextBox " · 人物 "
+- InlineTextBox "62.0"
+- StaticText "风险姿态"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "43.4"
+- InlineTextBox " · 人物 "
+- InlineTextBox "57.0"
+- StaticText "主导倾向"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "63.1"
+- InlineTextBox " · 人物 "
+- InlineTextBox "73.0"
+- StaticText "原则弹性"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "59.3"
+- InlineTextBox " · 人物 "
+- InlineTextBox "73.0"
+- StaticText "压力节奏"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "39.9"
+- InlineTextBox " · 人物 "
+- InlineTextBox "48.0"
+- StaticText "确信与反省"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "22.1"
+- InlineTextBox " · 人物 "
+- InlineTextBox "40.0"
+- StaticText "欲望与自律"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "29.9"
+- InlineTextBox " · 人物 "
+- InlineTextBox "58.0"
+- StaticText "独行与同行"
+- generic
+- InlineTextBox "你 "
+- InlineTextBox "54.4"
+- InlineTextBox " · 人物 "
+- InlineTextBox "52.0"
+- none
+- DisclosureTriangle "人物偏好与原始排序"
+- none
+- StaticText "与你相近的另外几位"
+- StaticText "取自本次原始排名，不是预先固定的推荐名单。"
+- image "牛魔王"
+- heading "牛魔王"
+- paragraph
+- generic
+- image "猪八戒"
+- heading "猪八戒"
+- paragraph
+- generic
+- image "女儿国王"
+- heading "女儿国王"
+- paragraph
+- generic
+- none
+- DisclosureTriangle "人物来源与解读边界"
+- none
+- StaticText "保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。"
+- StaticText "查看阶段画像"
+- StaticText "去另一个世界，看看不同的你"
+- none
+- DisclosureTriangle "深入解读与报告预留"
+- none
+- InlineTextBox "03"
+- StaticText "TRAITS / 身份关键词"
+- StaticText "刚烈、护亲、自持、设界"
+- listitem
+- listitem
+- listitem
+- listitem
+- InlineTextBox "本页为 Studio 合成回答的只读预览；没有创建用户"
+- InlineTextBox "测试、Guest Claim、阶段画像、分享或付费记录。"
+- none
+- paragraph
+- heading "铁扇公主"
+- paragraph
+- none
+- strong
+- none
+- StaticText "%"
+- LineBreak "
+"
+- StaticText "契合度"
+- InlineTextBox "人物档案 · "
+- InlineTextBox "古典小说中的宗教形象"
+- InlineTextBox "翠云山芭蕉洞主人；火焰山"
+- InlineTextBox "借扇故事的关键人物"
+- InlineTextBox "铁扇公主拒绝借扇并非毫无缘由：她对红孩儿"
+- InlineTextBox "被收摄有怨，也处在婚姻关系的失衡中。芭蕉"
+- InlineTextBox "扇使她掌握关键通行条件。档案同时呈现她的"
+- InlineTextBox "边界与把个人冲突扩大到公共困境的风险，不"
+- InlineTextBox "把她仅写作“拦路的妻子”。"
+- StaticText "所属"
+- StaticText "翠云山芭蕉洞主人"
+- StaticText "身份类型"
+- StaticText "小说中的罗刹女"
+- StaticText "人物称号"
+- StaticText "守住被忽略的委屈与边界"
+- InlineTextBox "留下这些事迹的人"
+- none
+- StaticText "01"
+- none
+- heading "拒借芭蕉扇"
+- paragraph
+- StaticText "《西游记》第059、061回"
+- none
+- StaticText "02"
+- none
+- heading "借扇风波结束"
+- paragraph
+- StaticText "《西游记》第059、061回"
+- StaticText "优势"
+- listitem
+- listitem
+- StaticText "盲点"
+- listitem
+- listitem
+- StaticText "珍视之物"
+- listitem
+- listitem
+- InlineTextBox "从你的实际回答出发"
+- InlineTextBox "为什么你像"
+- InlineTextBox "铁扇公主"
+- heading "兼顾独行与同行"
+- none
+- StaticText "独行与同行"
+- StaticText "在「山洞里的庆功宴只允许你一个人入席。」中，你选择「把宴席搬到门外，明确功劳是一起完成的。」。这题的信号位于同行（100.0）。综合本次回答，你的独行与同行为 54.4，接近铁扇公主在「兼顾独行与同行」上的参照值 52.0，差值 2.4。"
+- InlineTextBox "本次 "
+- InlineTextBox "54.4"
+- InlineTextBox "人物 "
+- InlineTextBox "52.0"
+- InlineTextBox "差值 "
+- InlineTextBox "2.4"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "兼顾内敛与外放"
+- none
+- StaticText "社交动能"
+- StaticText "在「路边的旧友邀请你多住一晚，取经队伍已约好晨起。」中，你选择「如约出发，把未尽的话写成信。」。这题的信号位于独立蓄能（0.0）。综合本次回答，你的社交动能为 42.5，接近铁扇公主在「兼顾内敛与外放」上的参照值 50.0，差值 7.5。"
+- InlineTextBox "本次 "
+- InlineTextBox "42.5"
+- InlineTextBox "人物 "
+- InlineTextBox "50.0"
+- InlineTextBox "差值 "
+- InlineTextBox "7.5"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- heading "兼顾易受扰动与稳定"
+- none
+- StaticText "压力节奏"
+- StaticText "在「行囊还空着，你先接下队伍里的哪一件事？」中，你选择「问路与交涉，先让陌生村镇愿意开门。」。这题的信号位于敏锐感受压力（0.0）。综合本次回答，你的压力节奏为 39.9，接近铁扇公主在「兼顾易受扰动与稳定」上的参照值 48.0，差值 8.1。"
+- InlineTextBox "本次 "
+- InlineTextBox "39.9"
+- InlineTextBox "人物 "
+- InlineTextBox "48.0"
+- InlineTextBox "差值 "
+- InlineTextBox "8.1"
+- none
+- DisclosureTriangle "查看回答依据"
+- none
+- InlineTextBox "相似，仍保留距离"
+- InlineTextBox "你和"
+- InlineTextBox "铁扇公主"
+- InlineTextBox "哪里不同"
+- StaticText "欲望与自律"
+- StaticText "在「漫长的修行，你需要多严格的每日规矩？」中，你选择「0（随路调整—每日定课）」。这题的信号位于顺从欲望（0.0）。综合本次回答，你在欲望与自律上比铁扇公主更倾向于顺从欲望：你的 29.9 与人物的 58.0 相差 28.1。差异对应人物档案中的「更重视自律」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "29.9"
+- InlineTextBox " / 人物 "
+- InlineTextBox "58.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "28.1"
+- StaticText "探索倾向"
+- StaticText "在「一座小庙许诺免去三年苦行，代价是替它保守一个谎言。」中，你选择「放弃捷径，不把未知代价交给路人。」。这题的信号位于信任已验证的办法（0.0）。综合本次回答，你在探索倾向上比铁扇公主更倾向于信任已验证的办法：你的 19.7 与人物的 44.0 相差 24.3。差异对应人物档案中的「更重视守成」，不表示能力高低。"
+- InlineTextBox "本次 "
+- InlineTextBox "19.7"
+- InlineTextBox " / 人物 "
+- InlineTextBox "44.0"
+- InlineTextBox " · 差值"
+- InlineTextBox " "
+- InlineTextBox "24.3"
+- InlineTextBox "本次倾向与人物参照"
+- InlineTextBox "数值来自本次 Engine；人物向量是内容作者的解释"
+- InlineTextBox "性设定，并非真实人物的心理测量。"
+- InlineTextBox "社交动能"
+- generic
+- InlineTextBox "探索倾向"
+- generic
+- InlineTextBox "决策温度"
+- generic
+- InlineTextBox "行动秩序"
+- generic
+- InlineTextBox "风险姿态"
+- generic
+- InlineTextBox "主导倾向"
+- generic
+- InlineTextBox "原则弹性"
+- generic
+- InlineTextBox "压力节奏"
+- generic
+- InlineTextBox "确信与反省"
+- generic
+- InlineTextBox "欲望与自律"
+- generic
+- InlineTextBox "独行与同行"
+- generic
+- none
+- none
+- StaticText "人物偏好与原始排序"
+- InlineTextBox "与你相近的另外几位"
+- InlineTextBox "取自本次原始排名，不是预先固定的推荐名单。"
+- StaticText "牛魔王"
+- StaticText "火焰山情节中的大力牛魔王"
+- StaticText "相似度 "
+- StaticText "82.8"
+- StaticText "%"
+- StaticText "猪八戒"
+- StaticText "取经队伍中的悟能；贪恋生活也能出力的同伴"
+- StaticText "相似度 "
+- StaticText "80.4"
+- StaticText "%"
+- StaticText "女儿国王"
+- StaticText "西梁女国的国王；取经旅途中安稳生活的邀请者"
+- StaticText "相似度 "
+- StaticText "80.2"
+- StaticText "%"
+- none
+- none
+- StaticText "人物来源与解读边界"
+- InlineTextBox "保存后，本次全局八维可加入阶段画像；世界独有的"
+- InlineTextBox "局部维度不会混入跨世界平均。"
+- InlineTextBox "查看阶段画像"
+- InlineTextBox "去另一个世界，看看不同的你"
+- none
+- none
+- StaticText "深入解读与报告预留"
+- InlineTextBox "TRAITS / 身份关键词"
+- InlineTextBox "刚烈、护亲、自持、设"
+- InlineTextBox "界"
+- StaticText "刚烈"
+- generic
+- StaticText "护亲"
+- generic
+- StaticText "自持"
+- generic
+- StaticText "设界"
+- StaticText "你在西游秘境最接近"
+- StaticText "铁扇公主"
+- StaticText "守住被忽略的委屈与边界"
+- StaticText "83.7"
+- InlineTextBox "%"
+- InlineTextBox "
+"
+- InlineTextBox "契合度"
+- InlineTextBox "所属"
+- InlineTextBox "翠云山芭蕉洞主人"
+- InlineTextBox "身份类型"
+- InlineTextBox "小说中的罗刹女"
+- InlineTextBox "人物称号"
+- InlineTextBox "守住被忽略的委屈与边界"
+- InlineTextBox "01"
+- StaticText "拒借芭蕉扇"
+- StaticText "因红孩儿之事拒绝悟空借扇，并以扇法阻挡来访。"
+- InlineTextBox "《西游记》第059、061回"
+- InlineTextBox "02"
+- StaticText "借扇风波结束"
+- StaticText "经历变化与争斗后交出真扇，使取经人得以熄火通行。"
+- InlineTextBox "《西游记》第059、061回"
+- InlineTextBox "优势"
+- ListMarker "• "
+- StaticText "能清楚表达不被轻视的立场"
+- ListMarker "• "
+- StaticText "在失衡关系中仍保有关键自主"
+- InlineTextBox "盲点"
+- ListMarker "• "
+- StaticText "私人怨愤可能牵连无关的人"
+- ListMarker "• "
+- StaticText "守界过强会阻断解决问题的入口"
+- InlineTextBox "珍视之物"
+- ListMarker "• "
+- StaticText "委屈需要被正视"
+- ListMarker "• "
+- StaticText "边界也应允许公平的协商"
+- StaticText "兼顾独行与同行"
+- InlineTextBox "独行与同行"
+- InlineTextBox "在「山洞里的庆功宴只允许你一个人入席。」"
+- InlineTextBox "中，你选择「把宴席搬到门外，明确功劳是一"
+- InlineTextBox "起完成的。」。这题的信号位于同行（100.0）。"
+- InlineTextBox "综合本次回答，你的独行与同行为 54.4，接近"
+- InlineTextBox "铁扇公主在「兼顾独行与同行」上的参照值 "
+- InlineTextBox "52.0，差值 2.4。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "兼顾内敛与外放"
+- InlineTextBox "社交动能"
+- InlineTextBox "在「路边的旧友邀请你多住一晚，取经队伍已"
+- InlineTextBox "约好晨起。」中，你选择「如约出发，把未尽的"
+- InlineTextBox "话写成信。」。这题的信号位于独立蓄能"
+- InlineTextBox "（0.0）。综合本次回答，你的社交动能为 "
+- InlineTextBox "42.5，接近铁扇公主在「兼顾内敛与外放」上"
+- InlineTextBox "的参照值 50.0，差值 7.5。"
+- none
+- none
+- StaticText "查看回答依据"
+- StaticText "兼顾易受扰动与稳定"
+- InlineTextBox "压力节奏"
+- InlineTextBox "在「行囊还空着，你先接下队伍里的哪一件"
+- InlineTextBox "事？」中，你选择「问路与交涉，先让陌生村"
+- InlineTextBox "镇愿意开门。」。这题的信号位于敏锐感受压力"
+- InlineTextBox "（0.0）。综合本次回答，你的压力节奏为 "
+- InlineTextBox "39.9，接近铁扇公主在「兼顾易受扰动与稳定」"
+- InlineTextBox "上的参照值 48.0，差值 8.1。"
+- none
+- none
+- StaticText "查看回答依据"
+- InlineTextBox "欲望与自律"
+- InlineTextBox "在「漫长的修行，你需要多严格的每日规矩？」"
+- InlineTextBox "中，你选择「0（随路调整—每日定课）」。这题的信"
+- InlineTextBox "号位于顺从欲望（0.0）。综合本次回答，你在欲望"
+- InlineTextBox "与自律上比铁扇公主更倾向于顺从欲望：你的 29.9 "
+- InlineTextBox "与人物的 58.0 相差 28.1。差异对应人物档案中的"
+- InlineTextBox "「更重视自律」，不表示能力高低。"
+- InlineTextBox "探索倾向"
+- InlineTextBox "在「一座小庙许诺免去三年苦行，代价是替它保守"
+- InlineTextBox "一个谎言。」中，你选择「放弃捷径，不把未知代价"
+- InlineTextBox "交给路人。」。这题的信号位于信任已验证的办法"
+- InlineTextBox "（0.0）。综合本次回答，你在探索倾向上比铁扇公"
+- InlineTextBox "主更倾向于信任已验证的办法：你的 19.7 与人物的 "
+- InlineTextBox "44.0 相差 24.3。差异对应人物档案中的「更重视守"
+- InlineTextBox "成」，不表示能力高低。"
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- none
+- InlineTextBox "人物偏好与原始排序"
+- InlineTextBox "牛魔王"
+- InlineTextBox "火焰山情节中的大力牛魔王"
+- InlineTextBox "相似度 "
+- InlineTextBox "82.8"
+- InlineTextBox "%"
+- InlineTextBox "猪八戒"
+- InlineTextBox "取经队伍中的悟能；贪恋生活也能出力"
+- InlineTextBox "的同伴"
+- InlineTextBox "相似度 "
+- InlineTextBox "80.4"
+- InlineTextBox "%"
+- InlineTextBox "女儿国王"
+- InlineTextBox "西梁女国的国王；取经旅途中安稳生活"
+- InlineTextBox "的邀请者"
+- InlineTextBox "相似度 "
+- InlineTextBox "80.2"
+- InlineTextBox "%"
+- InlineTextBox "人物来源与解读边界"
+- InlineTextBox "深入解读与报告预留"
+- InlineTextBox "刚烈"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "护亲"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "自持"
+- StaticText "·"
+- InlineTextBox "·"
+- InlineTextBox "设界"
+- InlineTextBox "你在西游秘境最接近"
+- InlineTextBox "铁扇公主"
+- InlineTextBox "守住被忽略的委屈与边界"
+- InlineTextBox "83.7"
+- InlineTextBox "拒借芭蕉扇"
+- InlineTextBox "因红孩儿之事拒绝悟空借扇，并以扇法阻挡"
+- InlineTextBox "来访。"
+- InlineTextBox "借扇风波结束"
+- InlineTextBox "经历变化与争斗后交出真扇，使取经人得以"
+- InlineTextBox "熄火通行。"
+- none
+- InlineTextBox "能清楚表达不被轻视的立场"
+- none
+- InlineTextBox "在失衡关系中仍保有关键自主"
+- none
+- InlineTextBox "私人怨愤可能牵连无关的人"
+- none
+- InlineTextBox "守界过强会阻断解决问题的入口"
+- none
+- InlineTextBox "委屈需要被正视"
+- none
+- InlineTextBox "边界也应允许公平的协商"
+- InlineTextBox "兼顾独行与同行"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "兼顾内敛与外放"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "兼顾易受扰动与稳定"
+- InlineTextBox "查看回答依据"
+- InlineTextBox "·"
+- InlineTextBox "·"
+- InlineTextBox "·"

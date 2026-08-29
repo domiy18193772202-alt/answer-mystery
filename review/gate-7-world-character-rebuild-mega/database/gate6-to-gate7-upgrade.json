@@ -1,0 +1,8 @@
+{
+  "baseline": "d3a8b660c7e989b79c301930af4303af4d1448a6",
+  "migrationRuns": 2,
+  "preexistingColumnsUnchanged": true,
+  "newNullableColumns": true,
+  "newAdapterHistoricalRead": true,
+  "resultSnapshotId": "resultSnapshot-0e7c6f20-6d69-429e-bf59-c569e9133c89"
+}

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
+import { assetSourceMetadataSchema } from '@answer-mystery/schemas';
 import { useStudioLive } from './studio-live-context';
 import { EmptyState, FormField, PageHeader, StatusChip, StudioDialog } from './studio-ui';
 
@@ -418,8 +419,37 @@ export function AssetsView() {
   const [open, setOpen] = useState(false);
   const [stableKey, setStableKey] = useState('shanhai-cover');
   const [url, setUrl] = useState('/assets/gate-1b/world-three-kingdoms-threshold.png');
+  const [alt, setAlt] = useState('');
+  const [source, setSource] = useState(
+    JSON.stringify(
+      {
+        sourceUrl: null,
+        sourceReference: '',
+        sourceOwner: '',
+        assetName: '',
+        usageScope: '',
+        retrievedAt: new Date().toISOString(),
+        versionOrDate: '',
+        notes: '',
+        assetMode: 'original-generated',
+        reviewStatus: 'pending-human-review',
+        commercialUseApproved: false,
+      },
+      null,
+      2,
+    ),
+  );
+  const [sourceError, setSourceError] = useState('');
   if (!data) return null;
-  const submit = () =>
+  const submit = () => {
+    let sourceMetadata;
+    try {
+      sourceMetadata = assetSourceMetadataSchema.parse(JSON.parse(source));
+      setSourceError('');
+    } catch (error) {
+      setSourceError(error instanceof Error ? error.message : '来源登记无效');
+      return;
+    }
     swallow(
       command({
         action: 'createAsset',
@@ -427,13 +457,15 @@ export function AssetsView() {
           stableKey,
           kind: 'image',
           url,
-          alt: 'Studio 素材',
+          alt,
+          sourceMetadata,
           width: null,
           height: null,
-          usage: 'authoring metadata',
+          usage: sourceMetadata.usageScope.slice(0, 512),
         },
       }).then(() => setOpen(false)),
     );
+  };
   return (
     <div className="studio-page">
       <PageHeader
@@ -457,8 +489,12 @@ export function AssetsView() {
               <Image
                 alt={asset.alt}
                 height={asset.height ?? 360}
-                loading="eager"
-                src={asset.url}
+                loading="lazy"
+                src={
+                  asset.url.startsWith('/assets/gate-7/')
+                    ? `${data.clientOrigin}${asset.url}`
+                    : asset.url
+                }
                 unoptimized
                 width={asset.width ?? 640}
               />
@@ -469,6 +505,50 @@ export function AssetsView() {
               <span>{asset.stableKey}</span>
               <strong>{asset.alt || '无替代文本'}</strong>
               <small>{asset.url}</small>
+              {asset.sourceMetadata ? (
+                <details>
+                  <summary>来源 / 用途 / 版本登记</summary>
+                  <dl>
+                    <dt>素材模式</dt>
+                    <dd>{asset.sourceMetadata.assetMode}</dd>
+                    <dt>权利人</dt>
+                    <dd>{asset.sourceMetadata.sourceOwner}</dd>
+                    <dt>来源页面</dt>
+                    <dd>{asset.sourceMetadata.sourceReference}</dd>
+                    <dt>源图 URL</dt>
+                    <dd>{asset.sourceMetadata.sourceUrl ?? '独立生成，无外部图片 URL'}</dd>
+                    <dt>版本 / 采集</dt>
+                    <dd>
+                      {asset.sourceMetadata.versionOrDate} / {asset.sourceMetadata.retrievedAt}
+                    </dd>
+                    <dt>允许用途</dt>
+                    <dd>{asset.sourceMetadata.usageScope}</dd>
+                    <dt>备注</dt>
+                    <dd>{asset.sourceMetadata.notes}</dd>
+                    <dt>商业使用确认</dt>
+                    <dd>
+                      {asset.sourceMetadata.commercialUseApproved
+                        ? '已在登记中确认'
+                        : '未确认；不得据此认定可商用'}
+                    </dd>
+                  </dl>
+                  <button
+                    type="button"
+                    className="studio-button"
+                    onClick={() => {
+                      setStableKey(`${asset.stableKey}-v2`);
+                      setUrl(asset.url);
+                      setAlt(asset.alt);
+                      setSource(JSON.stringify(asset.sourceMetadata, null, 2));
+                      setOpen(true);
+                    }}
+                  >
+                    以此为基础登记新版本
+                  </button>
+                </details>
+              ) : (
+                <small>历史素材：尚无 Gate 7 来源登记</small>
+              )}
             </div>
           </article>
         ))}
@@ -481,6 +561,21 @@ export function AssetsView() {
           <FormField label="安全 URL" hint="仅 /assets/、http、https；不会自动抓取">
             <input value={url} onChange={(event) => setUrl(event.target.value)} />
           </FormField>
+          <FormField label="可访问的替代文本">
+            <input value={alt} onChange={(event) => setAlt(event.target.value)} />
+          </FormField>
+          <FormField
+            label="素材来源、用途与版本"
+            hint="新版本追加登记，不覆盖已发布素材；商业确认不得自动勾选。"
+          >
+            <textarea
+              aria-label="素材来源、用途与版本"
+              rows={18}
+              value={source}
+              onChange={(event) => setSource(event.target.value)}
+            />
+          </FormField>
+          {sourceError ? <p role="alert">{sourceError}</p> : null}
           <div className="dialog-actions">
             <button className="studio-button" onClick={() => setOpen(false)} type="button">
               取消

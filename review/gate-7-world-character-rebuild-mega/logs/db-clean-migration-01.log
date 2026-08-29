@@ -1,0 +1,165 @@
+$ pnpm --dir packages/database db:migrate
+$ node scripts/migrate.mjs
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "guest_session_credentials_anonymous_identity_id_anonymous_identities_id_fk" will be truncated to "guest_session_credentials_anonymous_identity_id_anonymous_ident"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "identity_claim_requests_anonymous_identity_id_anonymous_identities_id_fk" will be truncated to "identity_claim_requests_anonymous_identity_id_anonymous_identit"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "identity_claims_anonymous_identity_id_anonymous_identities_id_fk" will be truncated to "identity_claims_anonymous_identity_id_anonymous_identities_id_f"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "result_snapshots_supersedes_result_snapshot_id_result_snapshots_id_fk" will be truncated to "result_snapshots_supersedes_result_snapshot_id_result_snapshots"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "test_attempts_origin_anonymous_identity_id_anonymous_identities_id_fk" will be truncated to "test_attempts_origin_anonymous_identity_id_anonymous_identities"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_character_vectors_dimension_id_studio_global_dimensions_id_fk" will be truncated to "studio_character_vectors_dimension_id_studio_global_dimensions_"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_current_publications_publication_id_studio_publications_id_fk" will be truncated to "studio_current_publications_publication_id_studio_publications_"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_local_character_vectors_character_id_studio_characters_id_fk" will be truncated to "studio_local_character_vectors_character_id_studio_characters_i"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_local_character_vectors_dimension_id_studio_local_dimensions_id_fk" will be truncated to "studio_local_character_vectors_dimension_id_studio_local_dimens"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_publications_test_version_id_published_test_versions_id_fk" will be truncated to "studio_publications_test_version_id_published_test_versions_id_"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_publications_model_version_id_published_model_versions_id_fk" will be truncated to "studio_publications_model_version_id_published_model_versions_i"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_publications_result_template_version_id_published_result_template_versions_id_fk" will be truncated to "studio_publications_result_template_version_id_published_result"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "attempt_publication_bindings_publication_id_studio_publications_id_fk" will be truncated to "attempt_publication_bindings_publication_id_studio_publications"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "attempt_publication_bindings_test_version_id_published_test_versions_id_fk" will be truncated to "attempt_publication_bindings_test_version_id_published_test_ver"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "attempt_publication_bindings_model_version_id_published_model_versions_id_fk" will be truncated to "attempt_publication_bindings_model_version_id_published_model_v"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "attempt_publication_bindings_result_template_version_id_published_result_template_versions_id_fk" will be truncated to "attempt_publication_bindings_result_template_version_id_publish"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "studio_content_pack_imports_imported_by_studio_admin_users_id_fk" will be truncated to "studio_content_pack_imports_imported_by_studio_admin_users_id_f"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "referral_attributions_invitee_anonymous_id_anonymous_identities_id_fk" will be truncated to "referral_attributions_invitee_anonymous_id_anonymous_identities"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+MIGRATIONS_APPLIED database=answer_mystery_gate7_test host=loopback

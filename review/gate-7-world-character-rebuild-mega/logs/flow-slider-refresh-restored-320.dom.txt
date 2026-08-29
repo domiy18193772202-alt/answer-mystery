@@ -1,0 +1,31 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - button "退出":
+    - generic: ‹
+    - text: 退出
+  - generic: 山海经秘境
+  - generic: 04 / 15
+  - progressbar "探索进度：4/15"
+- main:
+  - region "当前旅程":
+    - text: 入山
+    - paragraph: 用意象找到观察的位置，辨认无言的边界。
+  - paragraph: 记忆交换 / 04
+  - heading "若每深入一层山雾，就要忘记一段熟路，你愿走多深？" [level=1]
+  - paragraph: 古图给出的代价十分明确：新见闻与旧方向无法同时全部保留。拖动表示你此刻愿意交换的程度。
+  - group "答案选项":
+    - group "在两个倾向之间选择位置":
+      - generic: 在两个倾向之间选择位置
+      - generic: 保存熟路 — 交换未知
+      - status: "63"
+      - slider "保存熟路 — 交换未知": "63"
+      - generic: 保存熟路
+      - generic: 交换未知
+      - button "已保存这个位置"
+  - button "上一题"
+  - button "确认这一选择":
+    - generic: 确认这一选择
+    - generic: 继续
+- paragraph
+- alert

@@ -26,6 +26,20 @@ import {
   type User,
 } from '@answer-mystery/domain/cloud-identity';
 import { defineRuntimeSchema, SchemaValidationError } from './runtime-schema';
+import {
+  genderPreferenceSchema,
+  typedResponseSchema,
+  questionPresentationSnapshotSchema,
+  resultExperienceSnapshotSchema,
+} from './world-experience';
+
+function extension<T>(schema: { parse(input: unknown): T }, input: unknown, path: string): T {
+  try {
+    return schema.parse(input);
+  } catch {
+    throw new SchemaValidationError(path, 'invalid versioned experience data');
+  }
+}
 
 const MAX_ID_LENGTH = 256;
 const MAX_SHORT_TEXT_LENGTH = 512;
@@ -353,6 +367,15 @@ function tupleStrings<const N extends number>(
 function parseResultContentSnapshot(input: unknown, path: string): ResultContentSnapshotV1 {
   const value = record(input, path);
   return {
+    ...(value.experience == null
+      ? {}
+      : {
+          experience: extension(
+            resultExperienceSnapshotSchema,
+            value.experience,
+            `${path}.experience`,
+          ),
+        }),
     schemaVersion: literalOne(value.schemaVersion, `${path}.schemaVersion`),
     locale: nonEmptyString(value.locale, `${path}.locale`, 64),
     characterId: id(value.characterId, `${path}.characterId`),
@@ -509,6 +532,15 @@ function parseAuthSessionCredential(input: unknown): AuthSessionCredential {
 function parseTestAttempt(input: unknown): TestAttempt {
   const value = record(input, 'TestAttempt');
   const candidate = {
+    ...(value.genderPreference == null
+      ? {}
+      : {
+          genderPreference: extension(
+            genderPreferenceSchema,
+            value.genderPreference,
+            'TestAttempt.genderPreference',
+          ),
+        }),
     id: id(value.id, 'TestAttempt.id'),
     worldId: id(value.worldId, 'TestAttempt.worldId'),
     testId: id(value.testId, 'TestAttempt.testId'),
@@ -542,6 +574,18 @@ function parseTestAttempt(input: unknown): TestAttempt {
 function parseAnswer(input: unknown): Answer {
   const value = record(input, 'Answer');
   return {
+    ...(value.response == null
+      ? {}
+      : { response: extension(typedResponseSchema, value.response, 'Answer.response') }),
+    ...(value.presentationSnapshot == null
+      ? {}
+      : {
+          presentationSnapshot: extension(
+            questionPresentationSnapshotSchema,
+            value.presentationSnapshot,
+            'Answer.presentationSnapshot',
+          ),
+        }),
     id: id(value.id, 'Answer.id'),
     attemptId: id(value.attemptId, 'Answer.attemptId'),
     questionId: id(value.questionId, 'Answer.questionId'),
@@ -615,9 +659,26 @@ function parseResultSnapshot(input: unknown): ResultSnapshot {
   );
   const finalCharacterId = id(value.finalCharacterId, 'ResultSnapshot.finalCharacterId');
   const matchScore = boundedNumber(value.matchScore, 'ResultSnapshot.matchScore', 0, 100);
+  const experience = resultContentSnapshot.experience;
+  const selectedMatch = topMatches.entries[experience ? experience.selectedRawRank - 1 : 0];
   if (
-    topMatches.entries[0].characterId !== finalCharacterId ||
-    topMatches.entries[0].similarity !== matchScore ||
+    experience &&
+    (experience.rawTopMatches.length !== topMatches.entries.length ||
+      experience.rawTopMatches.some(
+        (entry, index) =>
+          entry.characterId !== topMatches.entries[index]?.characterId ||
+          entry.distance !== topMatches.entries[index]?.distance ||
+          entry.similarity !== topMatches.entries[index]?.similarity,
+      ) ||
+      ((experience.preference === 'unrestricted' ||
+        experience.worldExperience.genderPreferenceMode === 'notApplicable') &&
+        experience.selectedRawRank !== 1))
+  ) {
+    fail('ResultSnapshot', 'preference must preserve the complete raw ranking and distances');
+  }
+  if (
+    selectedMatch?.characterId !== finalCharacterId ||
+    selectedMatch?.similarity !== matchScore ||
     resultContentSnapshot.characterId !== finalCharacterId
   ) {
     fail('ResultSnapshot', 'final result must match TOP 1 and the versioned result content');

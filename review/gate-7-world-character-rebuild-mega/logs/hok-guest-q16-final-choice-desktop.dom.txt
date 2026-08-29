@@ -1,0 +1,40 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - button "退出":
+    - generic: ‹
+    - text: 退出
+  - generic: 王者荣耀秘境
+  - generic: 探索进度
+  - generic: 16 / 16
+  - progressbar "探索进度：16/16"
+- main:
+  - region "当前旅程":
+    - text: 运营
+    - paragraph: 一次团战之后，怎样让优势继续有用？
+  - paragraph: 战术自我定位 / 16
+  - heading "这一局结束，你希望队友记住你的哪一种作用？" [level=1]
+  - paragraph: 这里没有位置高低。你选择的是愿意长期承担的团队责任，不是游戏水平认证。
+  - radiogroup "答案选项":
+    - radio "A 机会出现时敢于发出第一声信号。 选择":
+      - generic: A
+      - strong: 机会出现时敢于发出第一声信号。
+      - generic: 选择
+    - radio "B 局面混乱时仍能给别人一条退路。 选择":
+      - generic: B
+      - strong: 局面混乱时仍能给别人一条退路。
+      - generic: 选择
+    - radio "C 不急于一击，持续把资源变成胜势。 选择":
+      - generic: C
+      - strong: 不急于一击，持续把资源变成胜势。
+      - generic: 选择
+    - radio "D 在没人注意的位置找到破局的细节。 选择":
+      - generic: D
+      - strong: 在没人注意的位置找到破局的细节。
+      - generic: 选择
+  - button "上一题"
+  - button "完成这次探索" [disabled]:
+    - generic: 完成这次探索
+    - generic: 揭晓
+- paragraph
+- alert

@@ -8,7 +8,13 @@ import {
   type StudioPersistence,
   type StudioRepositories,
 } from '@answer-mystery/domain';
-import { contentPackSchema, type ContentPack } from '@answer-mystery/schemas';
+import {
+  contentPackSchema,
+  worldExperienceSchema,
+  questionPresentationSchema,
+  characterProfileSchema,
+  type ContentPack,
+} from '@answer-mystery/schemas';
 import { isSafeAssetUrl } from './asset-url-security';
 import { StudioApplicationError } from './studio-errors';
 import { testGraphFromSnapshot } from './studio-graph';
@@ -89,6 +95,34 @@ function duplicateIssues(values: readonly string[], path: string): PackIssue[] {
 
 function semanticIssues(pack: ContentPack): readonly PackIssue[] {
   const issues: PackIssue[] = [];
+  if (
+    pack.packSchemaVersion === 1 &&
+    (pack.reuseWorldRevision ||
+      pack.test.experience ||
+      pack.questions.some((q) => q.type !== 'single-choice'))
+  ) {
+    issues.push({
+      path: 'packSchemaVersion',
+      code: 'V2_REQUIRED',
+      message: 'New experience and typed questions require a version 2 Content Pack',
+    });
+  }
+  if (
+    pack.packSchemaVersion === 2 &&
+    (!pack.test.experience ||
+      pack.test.experience.worldId !== pack.world.id ||
+      pack.test.experience.questionCount !== pack.questions.length ||
+      pack.characters.some(
+        (c) => !c.profile || c.profile.characterId !== c.id || c.profile.worldId !== c.worldId,
+      ))
+  ) {
+    issues.push({
+      path: 'test.experience',
+      code: 'INCOMPLETE_WORLD_EXPERIENCE',
+      message:
+        'A rebuilt pack requires complete world and character profiles with exact ownership and counts',
+    });
+  }
   if (pack.contentHash !== contentPackHash(pack)) {
     issues.push({
       path: 'contentHash',
@@ -139,6 +173,7 @@ function semanticIssues(pack: ContentPack): readonly PackIssue[] {
     pack.test.heroAsset,
     ...pack.questions.flatMap((question) => question.options.map((option) => option.asset)),
     ...pack.characters.flatMap((character) => [character.portraitAsset, character.shareAsset]),
+    ...pack.characters.flatMap((character) => character.profile?.assetRefs ?? []),
     ...pack.assetProvenance.references,
   ].filter((asset): asset is string => asset !== null);
   for (const reference of referencedAssets) {
@@ -151,6 +186,13 @@ function semanticIssues(pack: ContentPack): readonly PackIssue[] {
     }
   }
   for (const asset of pack.assets) {
+    if (asset.sourceMetadata?.sourceUrl && !isSafeAssetUrl(asset.sourceMetadata.sourceUrl)) {
+      issues.push({
+        path: `assets.${asset.id}.sourceMetadata.sourceUrl`,
+        code: 'UNSAFE_SOURCE_URL',
+        message: 'Source URL must be public and credential-free',
+      });
+    }
     if (!isSafeAssetUrl(asset.url)) {
       issues.push({
         path: `assets.${asset.id}.url`,
@@ -370,17 +412,19 @@ export class ContentPackService {
           width: asset.width,
           height: asset.height,
           usage: asset.usage,
+          ...(asset.sourceMetadata ? { sourceMetadata: asset.sourceMetadata } : {}),
           createdAt: now,
           updatedAt: now,
           revision: 1,
         });
       }
-      await repositories.createWorld({
-        ...pack.world,
-        createdAt: now,
-        updatedAt: now,
-        revision: 1,
-      });
+      if (!pack.reuseWorldRevision)
+        await repositories.createWorld({
+          ...pack.world,
+          createdAt: now,
+          updatedAt: now,
+          revision: 1,
+        });
       await repositories.createTest({
         ...pack.test,
         status: 'draft',
@@ -416,6 +460,7 @@ export class ContentPackService {
           helperText: question.helperText,
           required: question.required,
           questionWeight: question.questionWeight,
+          ...(question.presentation ? { presentation: question.presentation } : {}),
           createdAt: now,
           updatedAt: now,
           revision: 1,
@@ -457,6 +502,7 @@ export class ContentPackService {
           summary: character.summary,
           keywords: character.keywords,
           freeExplanation: character.freeExplanation,
+          ...(character.profile ? { profile: character.profile } : {}),
           portraitAsset: character.portraitAsset,
           shareAsset: character.shareAsset,
           status: character.status,
@@ -567,10 +613,11 @@ export class ContentPackService {
         graph.test.heroAsset,
         ...graph.questions.flatMap((question) => question.options.map((option) => option.asset)),
         ...graph.characters.flatMap((character) => [character.portraitAsset, character.shareAsset]),
+        ...graph.characters.flatMap((character) => character.profile?.assetRefs ?? []),
       ].filter((asset): asset is string => asset !== null),
     );
     const packWithoutHash: Omit<ContentPack, 'contentHash'> = {
-      packSchemaVersion: 1,
+      packSchemaVersion: graph.test.experience ? 2 : 1,
       packId: input.packId,
       packRevision: input.packRevision,
       provenance: {
@@ -609,6 +656,9 @@ export class ContentPackService {
         heroAsset: graph.test.heroAsset,
         locale: graph.test.locale,
         algorithmVersion: 'answer-mystery-weighted-rms-v1',
+        ...(graph.test.experience
+          ? { experience: worldExperienceSchema.parse(graph.test.experience) }
+          : {}),
       },
       globalDimensions: graph.globalDimensions.map((dimension) => ({ ...dimension })),
       localDimensions: graph.localDimensions.map((dimension) => ({
@@ -630,7 +680,10 @@ export class ContentPackService {
         testId: question.testId,
         stableKey: question.stableKey,
         sortOrder: question.sortOrder,
-        type: 'single-choice',
+        type: question.type as ContentPack['questions'][number]['type'],
+        ...(question.presentation
+          ? { presentation: questionPresentationSchema.parse(question.presentation) }
+          : {}),
         prompt: question.prompt,
         context: question.context,
         helperText: question.helperText,
@@ -659,6 +712,7 @@ export class ContentPackService {
         testId: graph.test.id,
         stableKey: character.stableKey,
         name: character.name,
+        ...(character.profile ? { profile: characterProfileSchema.parse(character.profile) } : {}),
         shortTitle: character.shortTitle,
         summary: character.summary,
         keywords: [...character.keywords] as [string, string, string, string],
@@ -708,6 +762,7 @@ export class ContentPackService {
           width: asset.width,
           height: asset.height,
           usage: asset.usage,
+          ...(asset.sourceMetadata ? { sourceMetadata: asset.sourceMetadata } : {}),
           provenance: {
             source: 'Studio asset metadata export',
             rights: 'Review provenance before external reuse',
@@ -738,10 +793,25 @@ export class ContentPackService {
     }
 
     const snapshot = await repositories.readSnapshot();
+    const reusableWorld = snapshot.worlds.find((world) => world.id === pack.world.id);
+    if (
+      pack.reuseWorldRevision &&
+      (!reusableWorld ||
+        reusableWorld.slug !== pack.world.slug ||
+        reusableWorld.name !== pack.world.name ||
+        reusableWorld.revision !== pack.reuseWorldRevision)
+    ) {
+      throw new StudioApplicationError(
+        'EDIT_CONFLICT',
+        '被复用的世界身份或草稿版本已改变，请重新 dry run。',
+      );
+    }
     const conflicts = [
-      snapshot.worlds.find(
-        (world) => world.id === pack.world.id || world.slug === pack.world.slug,
-      ) && 'World ID or slug already exists',
+      !pack.reuseWorldRevision &&
+        snapshot.worlds.find(
+          (world) => world.id === pack.world.id || world.slug === pack.world.slug,
+        ) &&
+        'World ID or slug already exists',
       snapshot.tests.find((test) => test.id === pack.test.id || test.slug === pack.test.slug) &&
         'Test ID or slug already exists',
       pack.assets.some((asset) =>
@@ -749,6 +819,27 @@ export class ContentPackService {
           (existing) => existing.id === asset.id || existing.stableKey === asset.stableKey,
         ),
       ) && 'Asset ID or stable key already exists',
+      pack.characters.some((character) =>
+        snapshot.characters.some(
+          (existing) =>
+            existing.id === character.id ||
+            (existing.worldId === character.worldId && existing.stableKey === character.stableKey),
+        ),
+      ) && 'Character ID or world stable key already exists',
+      pack.questions.some((question) =>
+        snapshot.questions.some((existing) => existing.id === question.id),
+      ) && 'Question ID already exists',
+      pack.questions.some((question) =>
+        question.options.some((option) =>
+          snapshot.options.some((existing) => existing.id === option.id),
+        ),
+      ) && 'Option ID already exists',
+      pack.localDimensions.some((dimension) =>
+        snapshot.localDimensions.some((existing) => existing.id === dimension.id),
+      ) && 'Local dimension ID already exists',
+      pack.characters.some((character) =>
+        snapshot.resultTemplates.some((existing) => existing.id === character.resultTemplate.id),
+      ) && 'Result template ID already exists',
     ].filter((value): value is string => Boolean(value));
     if (conflicts.length > 0) {
       throw new StudioApplicationError('EDIT_CONFLICT', 'Content Pack 与现有草稿冲突。', {
@@ -758,7 +849,7 @@ export class ContentPackService {
     return {
       outcome: 'ready',
       changes: [
-        `create World ${pack.world.slug}`,
+        `${pack.reuseWorldRevision ? 'reuse unchanged' : 'create'} World ${pack.world.slug}`,
         `create Test ${pack.test.slug}`,
         `create ${pack.questions.length} Questions`,
         `create ${counts(pack).options} Options`,

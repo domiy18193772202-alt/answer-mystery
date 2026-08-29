@@ -11,6 +11,9 @@ import type {
 } from '@answer-mystery/domain/studio-authoring';
 import { useStudioLive } from './studio-live-context';
 import { FormField, PageHeader, StatusChip, StudioDialog } from './studio-ui';
+import { WorldExperienceEditor } from './world-experience-fields';
+import { PLAYABLE_QUESTION_TYPES } from '@answer-mystery/domain';
+import { questionPresentationSchema } from '@answer-mystery/schemas';
 
 type Selection = {
   readonly kind: 'test' | 'question' | 'result' | 'commercial' | 'share';
@@ -83,6 +86,7 @@ function TestInspector({ test }: { readonly test: TestDraft }) {
       <button className="studio-button studio-button--primary" onClick={save} type="button">
         保存测试信息
       </button>
+      <WorldExperienceEditor key={`${test.id}-${test.revision}`} test={test} />
     </div>
   );
 }
@@ -104,6 +108,11 @@ function QuestionInspector({
   const [helperText, setHelperText] = useState(question.helperText);
   const [required, setRequired] = useState(question.required);
   const [stableKey, setStableKey] = useState(question.stableKey);
+  const [type, setType] = useState(question.type);
+  const [presentation, setPresentation] = useState(
+    JSON.stringify(question.presentation ?? null, null, 2),
+  );
+  const [configError, setConfigError] = useState('');
   const save = () =>
     swallow(
       command({
@@ -113,7 +122,10 @@ function QuestionInspector({
         value: {
           stableKey,
           sortOrder: question.sortOrder,
-          type: question.type,
+          type,
+          ...(presentation.trim() && presentation.trim() !== 'null'
+            ? { presentation: questionPresentationSchema.parse(JSON.parse(presentation)) }
+            : {}),
           prompt,
           context,
           helperText,
@@ -181,10 +193,29 @@ function QuestionInspector({
         <input value={helperText} onChange={(event) => setHelperText(event.target.value)} />
       </FormField>
       <FormField label="Question type">
-        <select value={question.type} disabled>
-          <option>single-choice</option>
+        <select
+          value={type}
+          onChange={(event) => setType(event.target.value as QuestionDraft['type'])}
+        >
+          {PLAYABLE_QUESTION_TYPES.map((kind) => (
+            <option key={kind} value={kind}>
+              {kind}
+            </option>
+          ))}
         </select>
       </FormField>
+      <FormField
+        label="题型配置与分支条件"
+        hint="slider 的两个锚点、ranking 的 multipliers、allocation 的 total/step/unit、branch 的 conditions/effects 都是发布内容。"
+      >
+        <textarea
+          rows={16}
+          aria-label="题型配置与分支条件"
+          value={presentation}
+          onChange={(event) => setPresentation(event.target.value)}
+        />
+      </FormField>
+      {configError ? <p role="alert">{configError}</p> : null}
       <FormField label="Stable key">
         <input value={stableKey} onChange={(event) => setStableKey(event.target.value)} />
       </FormField>
@@ -196,7 +227,18 @@ function QuestionInspector({
         />
         <span>Required question</span>
       </label>
-      <button className="studio-button studio-button--primary" onClick={save} type="button">
+      <button
+        className="studio-button studio-button--primary"
+        onClick={() => {
+          try {
+            save();
+            setConfigError('');
+          } catch (error) {
+            setConfigError(error instanceof Error ? error.message : '配置无效');
+          }
+        }}
+        type="button"
+      >
         保存题目
       </button>
       <div className="option-inspector-list">

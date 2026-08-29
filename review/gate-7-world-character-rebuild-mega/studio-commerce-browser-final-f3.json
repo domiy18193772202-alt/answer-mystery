@@ -1,0 +1,45 @@
+{
+  "at": "2026-08-29T05:42:22.861Z",
+  "checks": [
+    {
+      "route": "/experience-preview",
+      "expected": "世界与人物预览",
+      "expectedPresent": true,
+      "bodyLength": 1242,
+      "operationsLoaded": null,
+      "controlsPresent": true,
+      "noHorizontalOverflow": true,
+      "screenshot": "screenshots/studio-final-experience-preview-1440-f3.jpg"
+    },
+    {
+      "route": "/assets",
+      "expected": "素材",
+      "expectedPresent": true,
+      "bodyLength": 13893,
+      "operationsLoaded": null,
+      "controlsPresent": null,
+      "noHorizontalOverflow": true,
+      "screenshot": "screenshots/studio-final-assets-1440-f3.jpg"
+    },
+    {
+      "route": "/simulator",
+      "expected": "模型模拟器",
+      "expectedPresent": true,
+      "bodyLength": 889,
+      "operationsLoaded": null,
+      "controlsPresent": null,
+      "noHorizontalOverflow": true,
+      "screenshot": "screenshots/studio-final-simulator-1440-f3.jpg"
+    },
+    {
+      "route": "/commerce",
+      "expected": "商品与权益",
+      "expectedPresent": true,
+      "bodyLength": 820,
+      "operationsLoaded": true,
+      "controlsPresent": null,
+      "noHorizontalOverflow": true,
+      "screenshot": "screenshots/studio-final-commerce-1440-f3.jpg"
+    }
+  ]
+}
