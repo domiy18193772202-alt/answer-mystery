@@ -6,15 +6,12 @@ import type {
   RewardLedgerService,
   StageProfileService,
 } from '@answer-mystery/application';
-import type {
-  AccessDecision,
-  ClientAnalyticsEventName,
-  StageProfile,
-} from '@answer-mystery/domain/growth';
+import type { AccessDecision, ClientAnalyticsEventName } from '@answer-mystery/domain/growth';
+import type { StageProfileResponse } from '@answer-mystery/schemas';
 import { ClientApiError, clientApiRequest } from './use-published-guest-attempt';
 import { screenFromPath } from '../_components/client-contract';
 
-export type ProfileResponse = { profile: StageProfile | null; authenticated: boolean };
+export type ProfileResponse = StageProfileResponse;
 export type RewardResponse = Awaited<ReturnType<RewardLedgerService['summary']>>;
 export type CommerceCatalog = Awaited<ReturnType<CommerceService['catalog']>>;
 export type EntitlementResponse = Awaited<ReturnType<CommerceService['account']>>;
@@ -55,10 +52,6 @@ export async function ensureGrowthSession(): Promise<void> {
     '/api/identity/status',
   );
   if (identity.state === 'EMPTY') await growthRequest('/api/guest/session', {});
-}
-export async function saveGuestMystery(requestId: string): Promise<void> {
-  await growthRequest('/api/mock-auth/register', {});
-  await growthRequest('/api/claim', { idempotencyKey: requestId });
 }
 export function useGrowthQuery<T>(path: string) {
   const [data, setData] = useState<T | null>(null);
@@ -138,15 +131,17 @@ export function GrowthPageEvents({
           ? 'world_list_view'
           : path.startsWith('/world/')
             ? 'world_view'
-            : screen === 'result' && resultReady
-              ? 'result_viewed'
-              : screen === 'benefits'
-                ? 'offer_viewed'
-                : screen === 'mystery'
-                  ? 'profile_viewed'
-                  : screen === 'collection'
-                    ? 'collection_viewed'
-                    : null;
+            : path === '/my-mystery/timeline'
+              ? 'profile_timeline_viewed'
+              : screen === 'result' && resultReady
+                ? 'result_viewed'
+                : screen === 'benefits'
+                  ? 'offer_viewed'
+                  : screen === 'mystery'
+                    ? 'profile_viewed'
+                    : screen === 'collection'
+                      ? 'collection_viewed'
+                      : null;
     if (!name) return;
     if (eventRef.current?.path !== path) eventRef.current = { path, id: crypto.randomUUID() };
     const requestId = eventRef.current.id;
@@ -171,11 +166,14 @@ export function GrowthPageEvents({
   }, [path, worldSlug, resultReady, showSave]);
   return null;
 }
-export const profileConfidenceLabel: Record<StageProfile['profileConfidence'], string> = {
-  LOW_OBSERVATION: '初次形成',
-  GROWING: '正在丰富',
-  MULTI_WORLD: '已有多个世界观察',
-  ESTABLISHED: '画像逐渐稳定',
+export const profileConfidenceLabel: Record<
+  NonNullable<ProfileResponse['profile']>['profileConfidence'],
+  string
+> = {
+  LOW_OBSERVATION: '刚开始认识你',
+  GROWING: '画像正在丰富',
+  MULTI_WORLD: '已看到不同情境中的你',
+  ESTABLISHED: '一些倾向正在逐渐稳定',
 };
 export const dimensionLabel: Record<string, string> = {
   socialEnergy: '社交能量',
@@ -186,6 +184,40 @@ export const dimensionLabel: Record<string, string> = {
   dominance: '主导倾向',
   principle: '原则坚持',
   stress: '压力反应',
+  allianceVsAutocracy: '结盟与独断',
+  benevolenceVsUtility: '仁义与功利',
+  burstVsSustain: '爆发与持续',
+  certaintyVsReflection: '确信与反省',
+  controlVsSingleTarget: '控场与单点',
+  controlVsTrust: '控制与互信',
+  craftInfluence: '手艺与影响',
+  desireVsDiscipline: '欲望与自律',
+  desireVsResponsibility: '欲望与责任',
+  engageVsCounterEngage: '先手与反手',
+  escapeVsRebuild: '逃离与重建',
+  fateAgency: '命运与自主',
+  fateVsRebellion: '命运与反抗',
+  flexibilityVsOrder: '弹性与秩序',
+  gloryHome: '荣光与家园',
+  guardianVsWanderer: '守护与游历',
+  guardianWanderer: '守护与远游',
+  homeVsGlory: '家园与荣耀',
+  mobilityRooting: '迁徙与扎根',
+  mysticEarthly: '玄思与烟火',
+  orderVsMetamorphosis: '定形与变化',
+  patienceVsDirectness: '耐候与直进',
+  protectVsExecute: '保护与收割',
+  renownSeclusion: '名望与隐逸',
+  repairCommand: '修复与指挥',
+  reverenceVsTransgression: '敬畏与越界',
+  riskDiveVsStableMacro: '切入与运营',
+  roamVsFarm: '游走与发育',
+  selfVsSacrifice: '自我与奉献',
+  soloVsTeam: '独行与同行',
+  stabilityVsExpansion: '守成与拓展',
+  strategyVsForce: '谋略与武勇',
+  vowFreedom: '愿心与自由',
+  wonderPragmatism: '想象与实用',
 };
 export function displayDate(at: string) {
   return new Intl.DateTimeFormat('zh-CN', { month: 'short', day: 'numeric' }).format(new Date(at));

@@ -61,8 +61,10 @@ describe('Gate 3C MEGA F1 motion and consumer-copy contract', () => {
     const reveal = result.slice(0, result.indexOf('export function ResultScreen'));
 
     expect(reveal).toContain('const target = result.displaySimilarity;');
+    expect(reveal).toContain('const roundedTarget = roundResultSimilarity(target);');
     expect(reveal).not.toContain('result.similarity');
-    expect(reveal).toContain('setDisplayScore(target)');
+    expect(reveal).toContain('setDisplayScore(roundedTarget)');
+    expect(reveal).toContain('Math.round(roundedTarget * eased)');
     expect(reveal).toContain('RESULT_PARTICLES.map');
     expect(reveal).toContain('setParticlesVisible(false), 1700');
     expect(reveal).toContain('window.cancelAnimationFrame(animationFrame)');

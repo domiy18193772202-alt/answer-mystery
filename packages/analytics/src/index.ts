@@ -38,10 +38,15 @@ export function summarizeAnalytics(
   const aliasMap = new Map(aliases.map((entry) => [entry.anonymousId, entry.userId]));
   const subjects = new Map<string, AnalyticsEvent[]>();
   const counts: Record<string, number> = {};
+  const todayCounts: Record<string, number> = {};
   const worlds = new Map<string, number>();
   const shareSubjects = new Map<string, AnalyticsEvent[]>();
+  const today = now.slice(0, 10);
   for (const event of [...events].sort((a, b) => a.occurredAt.localeCompare(b.occurredAt))) {
     counts[event.name] = (counts[event.name] ?? 0) + 1;
+    if (event.occurredAt.slice(0, 10) === today) {
+      todayCounts[event.name] = (todayCounts[event.name] ?? 0) + 1;
+    }
     const user = event.userId ?? (event.anonymousId ? aliasMap.get(event.anonymousId) : null);
     const subject = user ? `user:${user}` : event.anonymousId ? `guest:${event.anonymousId}` : null;
     if (subject) {
@@ -54,7 +59,6 @@ export function summarizeAnalytics(
     if (event.name === 'test_completed' && event.worldId)
       worlds.set(event.worldId, (worlds.get(event.worldId) ?? 0) + 1);
   }
-  const today = now.slice(0, 10);
   let newUsers = 0,
     returningUsers = 0,
     tests = 0,
@@ -89,6 +93,7 @@ export function summarizeAnalytics(
   const claimed = funnel.find((entry) => entry.name === 'identity_claimed')!.count;
   return {
     eventCounts: counts,
+    todayEventCounts: todayCounts,
     funnel: [...funnel, { name: 'return', count: returnedAfterJourney }],
     shareFunnel: [{ name: 'share_created', count: counts.share_created ?? 0 }, ...shareFunnel],
     newUsers,

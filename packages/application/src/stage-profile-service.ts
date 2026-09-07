@@ -4,7 +4,10 @@ import {
   type GrowthOwner,
   type GrowthUnitOfWork,
   type ProfileObservation,
-  type StageProfile,
+  type ProfileTimelinePage,
+  type ResultProfileEvolution,
+  type StageProfileV1,
+  type StageProfileV2,
 } from '@answer-mystery/domain/growth';
 import {
   growthFingerprint,
@@ -12,6 +15,8 @@ import {
   ownedObservations,
   requireGrowthOwner,
 } from './growth-support';
+import { ProfileCheckpointService } from './profile-checkpoint-service';
+import { compareRetake } from './stage-profile-v2';
 
 function measurement(observation: ProfileObservation, dimensionId: string): number | null {
   const entries = observation.snapshot.normalizedDimensionScores.entries.filter(
@@ -34,7 +39,7 @@ export function aggregateStageProfile(
   input: readonly ProfileObservation[],
   generatedAt: string,
   profileId: string = growthId(),
-): StageProfile {
+): StageProfileV1 {
   const seen = new Set<string>();
   for (const { attempt, snapshot } of input) {
     const owned =
@@ -153,15 +158,97 @@ export function aggregateStageProfile(
 export class StageProfileService {
   constructor(
     private readonly unitOfWork: GrowthUnitOfWork,
+    private readonly checkpoints: ProfileCheckpointService,
     private readonly now: () => string = () => new Date().toISOString(),
   ) {}
-  async get(owner: GrowthOwner): Promise<StageProfile> {
+  async get(owner: GrowthOwner): Promise<StageProfileV2> {
+    return this.checkpoints.ensure(owner, 'RECONCILIATION');
+  }
+  async resultEvolution(owner: GrowthOwner, attemptId: string): Promise<ResultProfileEvolution> {
+    if (!/^[A-Za-z0-9._:-]{1,128}$/.test(attemptId)) throw new GrowthApplicationError('VALIDATION');
+    await this.checkpoints.ensure(owner, 'RECONCILIATION');
     return this.unitOfWork.run(async (tx) => {
       await requireGrowthOwner(tx, owner, this.now());
-      const profile = aggregateStageProfile(owner, await ownedObservations(tx, owner), this.now());
-      if (profile.completedTestCount === 0) return profile;
-      const existing = await tx.profiles.find(owner, profile.sourceFingerprint);
-      return existing ?? tx.profiles.append(profile);
+      const observations = await ownedObservations(tx, owner);
+      const current = observations.find((observation) => observation.attempt.id === attemptId);
+      if (!current) throw new GrowthApplicationError('NOT_FOUND');
+      const family = observations.filter(
+        (observation) => observation.attempt.testId === current.attempt.testId,
+      );
+      const index = family.findIndex((observation) => observation.attempt.id === attemptId);
+      const previous = index > 0 ? family[index - 1]! : null;
+      const triggered = await tx.profiles.findByTriggerResult(owner, current.snapshot.id);
+      return {
+        attemptId,
+        checkpointProfileId: triggered?.profileId ?? null,
+        checkpointReason: triggered?.checkpointReason ?? null,
+        firstObservationForTestFamily: index === 0,
+        retake: previous ? compareRetake(current, previous) : null,
+        longTermChange: triggered?.overallChange ?? null,
+        longTermDimensionChanges: triggered?.dimensionChanges ?? [],
+      };
+    });
+  }
+  async timeline(
+    owner: GrowthOwner,
+    input: { readonly cursor?: string; readonly limit?: number } = {},
+  ): Promise<ProfileTimelinePage> {
+    const limit = input.limit ?? 12;
+    if (!Number.isInteger(limit) || limit < 1 || limit > 50)
+      throw new GrowthApplicationError('VALIDATION');
+    const before = input.cursor ? decodeTimelineCursor(input.cursor) : undefined;
+    await this.checkpoints.ensure(owner, 'RECONCILIATION');
+    return this.unitOfWork.run(async (tx) => {
+      await requireGrowthOwner(tx, owner, this.now());
+      const facts = await tx.profiles.listTimelineFacts(owner, { before, limit: limit + 1 });
+      const visible = facts.slice(0, limit);
+      const triggerChanges = new Map(
+        facts.flatMap((fact) =>
+          fact.kind === 'PROFILE' && fact.profile.triggerResultId
+            ? [[fact.profile.triggerResultId, fact.profile.overallChange] as const]
+            : [],
+        ),
+      );
+      return {
+        events: visible.map((fact) => {
+          if (fact.kind === 'COMPLETION')
+            return {
+              type: fact.isRetake ? ('RETAKE' as const) : ('TEST_COMPLETED' as const),
+              id: fact.key,
+              occurredAt: fact.occurredAt,
+              attemptId: fact.attemptId,
+              testFamilyId: fact.testFamilyId,
+              testVersion: fact.testVersion,
+              worldId: fact.worldId,
+              worldName: fact.worldName,
+              worldSlug: fact.worldSlug,
+              testSlug: fact.testSlug,
+              identityName: fact.identityName,
+              resultPath: `/my-mystery/results/${encodeURIComponent(fact.attemptId)}`,
+              profileChange: triggerChanges.get(fact.resultId) ?? null,
+            };
+          if (fact.kind === 'PROFILE')
+            return {
+              type: 'PROFILE_CHECKPOINT' as const,
+              id: fact.key,
+              occurredAt: fact.occurredAt,
+              profileId: fact.profile.profileId,
+              reason: fact.profile.checkpointReason,
+              overallChange: fact.profile.overallChange,
+              legacyBaseline: fact.profile.legacyBaseline,
+            };
+          return {
+            type: 'CLAIM_CONTINUITY' as const,
+            id: fact.key,
+            occurredAt: fact.occurredAt,
+            claimedAttemptCount: fact.claimedAttemptCount,
+          };
+        }),
+        nextCursor:
+          facts.length > limit
+            ? encodeTimelineCursor(visible.at(-1)!.occurredAt, visible.at(-1)!.key)
+            : null,
+      };
     });
   }
   async collection(owner: GrowthOwner) {
@@ -212,5 +299,31 @@ export class StageProfileService {
         ),
       };
     });
+  }
+}
+
+function encodeTimelineCursor(occurredAt: string, key: string): string {
+  return Buffer.from(JSON.stringify({ occurredAt, key }), 'utf8').toString('base64url');
+}
+
+function decodeTimelineCursor(cursor: string): { occurredAt: string; key: string } {
+  if (!/^[A-Za-z0-9_-]{8,1024}$/.test(cursor)) throw new GrowthApplicationError('VALIDATION');
+  try {
+    const value: unknown = JSON.parse(Buffer.from(cursor, 'base64url').toString('utf8'));
+    if (
+      typeof value !== 'object' ||
+      value === null ||
+      Array.isArray(value) ||
+      !('occurredAt' in value) ||
+      !('key' in value) ||
+      typeof value.occurredAt !== 'string' ||
+      !Number.isFinite(Date.parse(value.occurredAt)) ||
+      typeof value.key !== 'string' ||
+      !/^(completion|profile|claim):[A-Za-z0-9._:-]{1,128}$/.test(value.key)
+    )
+      throw new Error('invalid cursor');
+    return { occurredAt: value.occurredAt, key: value.key };
+  } catch {
+    throw new GrowthApplicationError('VALIDATION');
   }
 }

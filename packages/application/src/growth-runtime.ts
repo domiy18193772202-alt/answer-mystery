@@ -8,6 +8,7 @@ import type { PublishedContentService } from './published-content-service';
 import { RewardLedgerService } from './reward-ledger-service';
 import { SharingService } from './sharing-service';
 import { StageProfileService } from './stage-profile-service';
+import { ProfileCheckpointService } from './profile-checkpoint-service';
 
 export function createGrowthServices(options: {
   unitOfWork: GrowthUnitOfWork;
@@ -22,11 +23,13 @@ export function createGrowthServices(options: {
     environment !== 'production' && paymentSecret
       ? new MockPaymentProvider(paymentSecret, environment)
       : null;
+  const checkpoints = new ProfileCheckpointService(unitOfWork, published, now);
   return {
-    profiles: new StageProfileService(unitOfWork, now),
-    sharing: new SharingService(unitOfWork, published, now),
+    profiles: new StageProfileService(unitOfWork, checkpoints, now),
+    checkpoints,
+    sharing: new SharingService(unitOfWork, published, checkpoints, now),
     rewards: new RewardLedgerService(unitOfWork, now),
-    lifecycle: new GrowthLifecycleService(unitOfWork, published, now),
+    lifecycle: new GrowthLifecycleService(unitOfWork, published, checkpoints, now),
     commerce: new CommerceService(unitOfWork, provider, environment, now),
     access: new AccessResolver(unitOfWork, environment, now),
     operations: new GrowthOperationsService(unitOfWork, now),

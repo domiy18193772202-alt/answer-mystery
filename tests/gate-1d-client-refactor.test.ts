@@ -80,12 +80,16 @@ describe('Gate 1D Client refactor contract', () => {
       result: 'explore',
       share: 'explore',
       mystery: 'mine',
+      'historical-result': 'mine',
       collection: 'collection',
       worlds: 'discover',
       'public-share': 'explore',
       energy: 'mine',
       benefits: 'mine',
       checkout: 'mine',
+      account: 'mine',
+      'account-register': 'mine',
+      'account-login': 'mine',
     };
 
     for (const [screen, active] of Object.entries(activeByScreen)) {
@@ -120,15 +124,15 @@ describe('Gate 1D Client refactor contract', () => {
       'utf8',
     );
 
-    // Gate 5 adds multi-world routing (world slugs, catalog-driven test selection) to the
-    // orchestration shell. The cap still keeps the file bounded while component boundaries
-    // below remain enforced.
-    expect(prototype.split('\n').length).toBeLessThan(400);
+    // Multi-world routing and the Gate 8 F1 account entry add orchestration, while the
+    // consumer screens themselves remain extracted behind the boundaries below.
+    expect(prototype.split('\n').length).toBeLessThan(450);
     expect(prototype).not.toContain('function HomeScreen');
     expect(prototype).not.toContain('function ResultScreen');
     expect(resultScreens).toContain('WHY / 为什么是这个身份');
-    expect(resultScreens).toContain('THIS JOURNEY / 本次探索');
+    expect(resultScreens).toContain('把这次探索留下来');
     expect(resultScreens).toContain('WHAT NEXT / 接下来');
+    expect(existsSync(join(clientRoot, '_components', 'account', 'account-screen.tsx'))).toBe(true);
     expect(existsSync(join(clientRoot, '_components', 'collection', 'collection-screen.tsx'))).toBe(
       true,
     );

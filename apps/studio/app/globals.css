@@ -355,6 +355,33 @@ button:disabled {
   letter-spacing: 0.04em;
 }
 
+.workspace-diagnostic {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 16px 28px 0;
+  padding: 14px 16px;
+  border: 1px solid rgb(162 67 55 / 28%);
+  border-radius: 12px;
+  background: rgb(162 67 55 / 8%);
+  color: var(--studio-danger);
+}
+
+.workspace-diagnostic div {
+  display: grid;
+  gap: 4px;
+}
+
+.workspace-diagnostic span {
+  color: var(--studio-text);
+  font:
+    11px/1.5 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+}
+
 .studio-workspace > main {
   min-width: 0;
 }
@@ -719,7 +746,7 @@ button:disabled {
 }
 
 .text-link::after {
-  content: ' / OPEN';
+  content: '';
   margin-left: 5px;
   color: var(--studio-subtle);
   font-size: 9px;

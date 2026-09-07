@@ -694,7 +694,7 @@ export function TestEditorView({ routeSlug }: { readonly routeSlug: string }) {
       <PageHeader
         eyebrow={`CONTENT / TEST / R${test.revision}`}
         title={test.name}
-        description={`${questions.length} 道题 · ${data.snapshot.testCharacters.filter((link) => link.testId === test.id).length} 个角色 · Draft 与 Published 分层保存`}
+        description={`${questions.length} 道题 · ${data.snapshot.testCharacters.filter((link) => link.testId === test.id).length} 个角色 · 草稿与已发布内容分别保存`}
         actions={
           <>
             <StatusChip
@@ -722,7 +722,7 @@ export function TestEditorView({ routeSlug }: { readonly routeSlug: string }) {
       <div className="editor-save-strip" aria-live="polite" data-state={status.state}>
         <span>{status.state.toUpperCase()}</span>
         <strong>{status.message || '选择内容开始编辑'}</strong>
-        <small>Draft R{test.revision}</small>
+        <small>草稿修订 R{test.revision}</small>
       </div>
       <section className="editor-workbench live-editor-workbench">
         <aside className="editor-tree-panel">
@@ -817,7 +817,7 @@ export function TestEditorView({ routeSlug }: { readonly routeSlug: string }) {
               type="button"
             >
               <span>R</span>
-              <strong>Result</strong>
+              <strong>结果</strong>
             </button>
             <button
               className={selection.kind === 'commercial' ? 'is-selected' : ''}
@@ -825,7 +825,7 @@ export function TestEditorView({ routeSlug }: { readonly routeSlug: string }) {
               type="button"
             >
               <span>¥</span>
-              <strong>Paywall</strong>
+              <strong>商业展示</strong>
             </button>
             <button
               className={selection.kind === 'share' ? 'is-selected' : ''}
@@ -833,15 +833,15 @@ export function TestEditorView({ routeSlug }: { readonly routeSlug: string }) {
               type="button"
             >
               <span>S</span>
-              <strong>Share</strong>
+              <strong>分享</strong>
             </button>
           </div>
         </aside>
         <div className="preview-panel">
           <div className="workbench-panel-heading">
             <div>
-              <span>DRAFT PREVIEW / AUTHORIZED</span>
-              <h2>Preview Canvas</h2>
+              <span>当前草稿预览</span>
+              <h2>页面预览</h2>
             </div>
             <div className="preview-size-control">
               <button
@@ -888,7 +888,7 @@ export function TestEditorView({ routeSlug }: { readonly routeSlug: string }) {
               <div className="draft-client-screen draft-client-question">
                 <header>
                   <span>
-                    QUESTION {selectedQuestion.sortOrder + 1} / {questions.length}
+                    第 {selectedQuestion.sortOrder + 1} 题 / 共 {questions.length} 题
                   </span>
                   <progress
                     max={Math.max(1, questions.length)}
@@ -917,7 +917,7 @@ export function TestEditorView({ routeSlug }: { readonly routeSlug: string }) {
               </div>
             ) : selection.kind === 'commercial' ? (
               <div className="draft-client-screen draft-client-paywall">
-                <span>DEEP REPORT</span>
+                <span>深度报告</span>
                 <h2>{commercial?.paywallTitle ?? '尚未配置'}</h2>
                 <p>{commercial?.paywallDescription ?? '请在右侧配置展示内容。'}</p>
                 <strong>
@@ -937,7 +937,7 @@ export function TestEditorView({ routeSlug }: { readonly routeSlug: string }) {
                     width={600}
                   />
                 ) : null}
-                <span>{selection.kind === 'share' ? 'SHARE PREVIEW' : 'RESULT PREVIEW'}</span>
+                <span>{selection.kind === 'share' ? '分享预览' : '结果预览'}</span>
                 <h2>{firstTemplate?.headline ?? '结果模板尚未配置'}</h2>
                 <p>
                   {selection.kind === 'share'
@@ -956,7 +956,7 @@ export function TestEditorView({ routeSlug }: { readonly routeSlug: string }) {
         <aside className={`property-panel ${inspectorOpen ? 'is-open' : ''}`}>
           <div className="workbench-panel-heading">
             <div>
-              <span>PROPERTY INSPECTOR</span>
+              <span>编辑内容</span>
               <h2>
                 {selection.kind === 'question'
                   ? '题目与权重'
@@ -1004,7 +1004,7 @@ export function TestEditorView({ routeSlug }: { readonly routeSlug: string }) {
         open={Boolean(deleteQuestion)}
         onClose={() => setDeleteQuestion(null)}
         title="删除草稿题目"
-        description="只删除当前 Draft 的题目、选项与权重；已发布历史不会被触碰。"
+        description="只删除当前草稿的题目、选项与权重；已发布历史不会受到影响。"
       >
         <div className="danger-dialog">
           <p>确认删除“{deleteQuestion?.prompt}”？该操作会写入审计日志。</p>

@@ -13,30 +13,30 @@ export function OverviewView() {
   const { data, command } = useStudioLive();
   if (!data) return null;
   const { dashboard, snapshot } = data;
-  const canonical = snapshot.tests.find((test) => test.id === 'three-kingdoms-who-are-you');
+  const nextDraft = snapshot.tests.find((test) => test.status !== 'published') ?? snapshot.tests[0];
   const cards = [
-    ['世界', dashboard.worldCount],
-    ['测试', dashboard.testCount],
-    ['草稿测试', dashboard.draftTests],
-    ['当前发布', dashboard.publishedTests],
-    ['角色', dashboard.characterCount],
-    ['题目', dashboard.questionCount],
-    ['验证警告', dashboard.validationWarnings],
-    [
-      '最后发布',
-      dashboard.latestPublication ? `V${dashboard.latestPublication.versionNumber}` : '—',
-    ],
+    ['在线秘境', dashboard.publishedTests, '当前已发布并可探索'],
+    ['草稿内容', dashboard.draftTests, '等待继续完善'],
+    ['今日开始', dashboard.todayStarted ?? '—', '本地测试开始次数'],
+    ['今日完成', dashboard.todayCompleted ?? '—', '本地测试完成次数'],
+    ['今日保存档案', dashboard.todaySaved ?? '—', '游客记录归档到账户'],
+    ['注册用户', dashboard.registeredUsers ?? '—', '当前本地测试账户'],
+    ['今日回访', dashboard.returningUsers ?? '—', '今天再次回来的用户'],
+    ['订单', dashboard.orderCount ?? '—', '当前本地演练订单'],
   ] as const;
   return (
     <div className="studio-page live-overview-page">
       <PageHeader
-        eyebrow="WORKSPACE / LIVE DATABASE"
-        title="Studio 总览"
-        description="这里的数字全部从当前 PostgreSQL authoring 与 publication 表计算；空库显示 0，不使用演示收入、用户或测试量。"
+        eyebrow="运营总览"
+        title="今天先处理什么"
+        description="内容、用户和转化数字来自当前本地复审数据。没有数据就显示 0，也不会拿虚构指标填充。"
         actions={
-          canonical ? (
-            <Link className="studio-button studio-button--primary" href="/tests/three-kingdoms">
-              继续编辑三国测试
+          nextDraft ? (
+            <Link
+              className="studio-button studio-button--primary"
+              href={`/content/${nextDraft.slug}/basics`}
+            >
+              继续编辑{nextDraft.name}
             </Link>
           ) : (
             <button
@@ -49,69 +49,99 @@ export function OverviewView() {
           )
         }
       />
-      <section className="metric-grid" aria-label="真实 Studio 统计">
-        {cards.map(([label, value]) => (
+      <section className="metric-grid overview-business-metrics" aria-label="当前本地运营统计">
+        {cards.map(([label, value, note]) => (
           <article className="metric-card" key={label}>
             <span>{label}</span>
             <strong>{value}</strong>
+            <small>{note}</small>
           </article>
         ))}
       </section>
       {snapshot.tests.length === 0 ? (
         <EmptyState
-          title="数据库里还没有测试"
-          description="可以从零创建世界和测试，或用受控 Canonical Importer 导入 Gate 3A 锁定的三国内容。"
+          title="当前还没有测试内容"
+          description="可以创建第一份秘境内容，或从系统设置导入经过检查的内容。导入后仍需人工确认，不会自动上线。"
           action={
             <div className="empty-actions">
-              <Link className="studio-button" href="/worlds">
-                从零创建世界
+              <Link className="studio-button" href="/system">
+                查看创建与导入工具
               </Link>
               <button
                 className="studio-button studio-button--primary"
                 onClick={() => swallow(command({ action: 'importThreeKingdoms' }))}
                 type="button"
               >
-                导入 12 / 48 / 12 正式内容
+                导入已有三国内容
               </button>
             </div>
           }
         />
       ) : (
-        <section className="studio-panel live-current-work">
-          <div className="panel-heading">
-            <div>
-              <div className="section-kicker">CURRENT AUTHORING</div>
-              <h2>正在编辑</h2>
-            </div>
-            <span>{snapshot.tests.length} 个测试</span>
-          </div>
-          <div className="live-table" role="table" aria-label="当前测试">
-            {snapshot.tests.map((test) => {
-              const questionCount = snapshot.questions.filter(
-                (question) => question.testId === test.id,
-              ).length;
-              const current = snapshot.currentPublications.some(
-                (pointer) => pointer.testId === test.id,
-              );
-              return (
-                <div className="live-table__row" key={test.id} role="row">
-                  <div role="cell">
-                    <strong>{test.name}</strong>
-                    <small>{test.slug}</small>
-                  </div>
-                  <span role="cell">{questionCount} 题</span>
-                  <StatusChip
-                    tone={current ? 'success' : test.status === 'offline' ? 'warning' : 'neutral'}
-                  >
-                    {current ? '已发布' : test.status}
-                  </StatusChip>
-                  <Link className="text-link" href={`/tests/${test.slug}`}>
-                    打开工作台
-                  </Link>
-                </div>
-              );
-            })}
-          </div>
+        <section className="overview-action-grid" aria-label="运营快捷行动">
+          <article className="studio-panel overview-action-card overview-action-card--attention">
+            <span className="section-kicker">发布准备</span>
+            <h2>
+              {dashboard.validationBlockers
+                ? `${dashboard.validationBlockers} 项内容必须处理`
+                : '没有阻止发布的问题'}
+            </h2>
+            <p>
+              {dashboard.validationWarnings
+                ? `另有 ${dashboard.validationWarnings} 项建议检查。`
+                : '当前发布检查没有额外警告。'}
+            </p>
+            <Link
+              className="text-link"
+              href={nextDraft ? `/content/${nextDraft.slug}/publish` : '/content'}
+            >
+              查看发布准备
+            </Link>
+          </article>
+          <article className="studio-panel overview-action-card">
+            <span className="section-kicker">最近发布</span>
+            <h2>
+              {dashboard.latestPublication
+                ? `版本 V${dashboard.latestPublication.versionNumber}`
+                : '还没有发布记录'}
+            </h2>
+            <p>
+              {dashboard.latestPublication
+                ? `发布于 ${new Date(dashboard.latestPublication.publishedAt).toLocaleString('zh-CN')}`
+                : '内容完成并通过检查后，发布记录会出现在这里。'}
+            </p>
+            <Link className="text-link" href="/system">
+              查看发布与高级工具
+            </Link>
+          </article>
+          <article className="studio-panel overview-action-card">
+            <span className="section-kicker">最近用户</span>
+            <h2>
+              {dashboard.registeredUsers === 0
+                ? '暂时还没有注册用户'
+                : `${dashboard.registeredUsers ?? '—'} 位注册用户`}
+            </h2>
+            <p>
+              {dashboard.guestUsers
+                ? `另有 ${dashboard.guestUsers} 位游客尚未注册。`
+                : '游客和注册用户会按真实身份状态区分。'}
+            </p>
+            <Link className="text-link" href="/users">
+              查看用户中心
+            </Link>
+          </article>
+          <article className="studio-panel overview-action-card">
+            <span className="section-kicker">今日数据</span>
+            <h2>
+              {dashboard.todayCompleted
+                ? `${dashboard.todayCompleted} 次探索完成`
+                : '今天还没有完成记录'}
+            </h2>
+            <p>查看开始、完成、保存、回访和热门秘境的真实趋势。</p>
+            <Link className="text-link" href="/data">
+              查看数据
+            </Link>
+          </article>
         </section>
       )}
     </div>
@@ -132,7 +162,7 @@ export function WorldsView() {
           slug,
           name,
           shortDescription: '一个可继续创作的新世界。',
-          longDescription: '从 Studio 的关系型内容工作台建立。',
+          longDescription: '从运营后台建立。',
           status: 'draft',
           themeKey: 'echo-threshold',
           coverAsset: null,
@@ -147,7 +177,7 @@ export function WorldsView() {
       <PageHeader
         eyebrow="CONTENT / WORLDS"
         title="世界"
-        description="世界是测试、角色与视觉主题的上层边界；被引用后不会 destructive cascade。"
+        description="每个世界集中管理自己的测试、人物和视觉主题。已经使用的世界会保留相关内容，不会被误删。"
         actions={
           <button
             className="studio-button studio-button--primary"
@@ -246,7 +276,7 @@ export function TestsView() {
           slug,
           name,
           subtitle: '新测试草稿',
-          description: '从 Studio 建立的关系型测试。',
+          description: '从运营后台建立的测试。',
           testType: 'mainline',
           estimatedMinutes: 4,
           coverAsset: null,
@@ -261,7 +291,7 @@ export function TestsView() {
       <PageHeader
         eyebrow="CONTENT / TESTS"
         title="测试"
-        description="搜索、创建、复制并打开关系型测试草稿；发布版本独立保留。"
+        description="搜索、创建和复制测试内容；已经发布的版本会单独保留。"
         actions={
           <button
             className="studio-button studio-button--primary"
@@ -469,9 +499,9 @@ export function AssetsView() {
   return (
     <div className="studio-page">
       <PageHeader
-        eyebrow="CONTENT / ASSETS"
+        eyebrow="内容 / 素材"
         title="素材"
-        description="本 Gate 仅管理安全的素材元数据；服务端不会抓取用户输入的远程 URL。"
+        description="这里管理素材信息；系统不会自动抓取用户输入的远程链接。"
         actions={
           <button
             className="studio-button studio-button--primary"
@@ -547,7 +577,7 @@ export function AssetsView() {
                   </button>
                 </details>
               ) : (
-                <small>历史素材：尚无 Gate 7 来源登记</small>
+                <small>历史素材：尚无来源登记</small>
               )}
             </div>
           </article>
@@ -555,7 +585,7 @@ export function AssetsView() {
       </div>
       <StudioDialog open={open} onClose={() => setOpen(false)} title="登记素材元数据">
         <div className="dialog-form">
-          <FormField label="Stable key">
+          <FormField label="素材标识">
             <input value={stableKey} onChange={(event) => setStableKey(event.target.value)} />
           </FormField>
           <FormField label="安全 URL" hint="仅 /assets/、http、https；不会自动抓取">
@@ -616,9 +646,9 @@ export function DimensionsView() {
   return (
     <div className="studio-page">
       <PageHeader
-        eyebrow="ENGINE / DIMENSIONS"
-        title="维度注册表"
-        description="正式八维沿用 Gate 2 registry 并保持只读；局部维度属于单个测试，可由 Studio 创作。"
+        eyebrow="内容 / 人物倾向"
+        title="人物倾向设置"
+        description="八项通用倾向保持只读；每个测试还可以补充自己的专属倾向。"
         actions={
           <button
             className="studio-button"

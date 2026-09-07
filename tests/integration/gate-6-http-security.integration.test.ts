@@ -2,6 +2,9 @@ import { randomUUID } from 'node:crypto';
 import { NextRequest } from 'next/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { GET as profileGET } from '../../apps/client/app/api/me/profile/route';
+import { GET as timelineGET } from '../../apps/client/app/api/me/timeline/route';
+import { GET as historicalResultGET } from '../../apps/client/app/api/me/results/[attemptId]/route';
+import { GET as resultEvolutionGET } from '../../apps/client/app/api/me/results/[attemptId]/evolution/route';
 import { GET as identitiesGET } from '../../apps/client/app/api/me/identities/route';
 import { GET as rewardsGET } from '../../apps/client/app/api/me/rewards/route';
 import { GET as entitlementsGET } from '../../apps/client/app/api/me/entitlements/route';
@@ -204,6 +207,135 @@ suite.sequential('Gate 6 actual Next HTTP boundary security', () => {
       (await (await profileGET(request('/api/me/profile', { cookie: stranger }))).json()).profile
         .completedTestCount,
     ).toBe(0);
+  });
+  it('serves strict owner-isolated V2 profile, timeline, evolution, historical result and PROFILE share contracts', async () => {
+    const cookie = await authenticated();
+    const started = await startPOST(
+      request('/api/attempt/start', {
+        cookie,
+        body: { testSlug: 'three-kingdoms' },
+      }),
+    );
+    const { attempt } = await started.json();
+    const definition = (await content.published.find('three-kingdoms'))!;
+    for (const question of definition.testVersion.snapshot.questions)
+      expect(
+        (
+          await answerPUT(
+            request('/api/attempt/answer', {
+              method: 'PUT',
+              cookie,
+              body: {
+                attemptId: attempt.attemptId,
+                questionId: question.id,
+                optionId: question.options[0]!.id,
+              },
+            }),
+          )
+        ).status,
+      ).toBe(200);
+    expect(
+      (
+        await completePOST(
+          request('/api/attempt/complete', {
+            cookie,
+            body: { attemptId: attempt.attemptId },
+          }),
+        )
+      ).status,
+    ).toBe(200);
+    const profileResponse = await profileGET(request('/api/me/profile', { cookie }));
+    expect(profileResponse.status).toBe(200);
+    const profile = (await profileResponse.json()).profile;
+    expect(profile).toMatchObject({
+      profileVersion: 'STAGE_PROFILE_V2',
+      checkpointReason: 'RESULT_COMPLETED',
+      completedTestFamilyCount: 1,
+      canonicalResultIds: expect.any(Array),
+    });
+    expect((await profileGET(request('/api/me/profile?profileId=forged', { cookie }))).status).toBe(
+      400,
+    );
+    const timelineResponse = await timelineGET(request('/api/me/timeline?limit=2', { cookie }));
+    expect(timelineResponse.status).toBe(200);
+    const timeline = await timelineResponse.json();
+    expect(timeline.events).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          type: 'TEST_COMPLETED',
+          attemptId: attempt.attemptId,
+          resultPath: `/my-mystery/results/${attempt.attemptId}`,
+        }),
+      ]),
+    );
+    const resultContext = { params: Promise.resolve({ attemptId: attempt.attemptId }) };
+    const historical = await historicalResultGET(
+      request(`/api/me/results/${attempt.attemptId}`, { cookie }),
+      resultContext,
+    );
+    expect(historical.status).toBe(200);
+    const historicalPayload = await historical.json();
+    expect(historicalPayload).toMatchObject({
+      attemptId: attempt.attemptId,
+      testVersion: expect.any(String),
+      result: { displayName: expect.any(String) },
+    });
+    expect(historicalPayload).not.toHaveProperty('answers');
+    const evolution = await resultEvolutionGET(
+      request(`/api/me/results/${attempt.attemptId}/evolution`, { cookie }),
+      resultContext,
+    );
+    expect(evolution.status).toBe(200);
+    expect(await evolution.json()).toMatchObject({
+      attemptId: attempt.attemptId,
+      checkpointProfileId: profile.profileId,
+      checkpointReason: 'RESULT_COMPLETED',
+      firstObservationForTestFamily: true,
+      retake: null,
+    });
+    const shareResponse = await sharePOST(
+      request('/api/share', {
+        cookie,
+        body: { kind: 'PROFILE', requestId: key() },
+      }),
+    );
+    expect(shareResponse.status).toBe(201);
+    const share = await shareResponse.json();
+    const publicProfile = await publicShareGET(request(`/api/share/${share.code}`), {
+      params: Promise.resolve({ code: share.code }),
+    });
+    expect(await publicProfile.json()).toMatchObject({
+      schemaVersion: 2,
+      kind: 'PROFILE',
+      profileSummary: {
+        completedTestFamilyCount: 1,
+        exploredWorldCount: 1,
+      },
+    });
+    const stranger = await authenticated();
+    expect(
+      (
+        await historicalResultGET(
+          request(`/api/me/results/${attempt.attemptId}`, { cookie: stranger }),
+          resultContext,
+        )
+      ).status,
+    ).toBe(404);
+    expect(
+      (
+        await resultEvolutionGET(
+          request(`/api/me/results/${attempt.attemptId}/evolution`, { cookie: stranger }),
+          resultContext,
+        )
+      ).status,
+    ).toBe(404);
+    if (timeline.nextCursor) {
+      const foreignCursor = await timelineGET(
+        request(`/api/me/timeline?cursor=${timeline.nextCursor}`, { cookie: stranger }),
+      );
+      expect(foreignCursor.status).toBe(200);
+      expect((await foreignCursor.json()).events).toEqual([]);
+    }
   });
   it.each(['https://attacker.invalid', 'http://localhost:3106.attacker.invalid', 'null', ''])(
     'rejects mutation Origin %s before any side effect',

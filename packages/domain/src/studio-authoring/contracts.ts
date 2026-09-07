@@ -8,6 +8,8 @@ export const STUDIO_PERMISSIONS = [
   'VIEW_CONTENT',
   'EDIT_CONTENT',
   'PUBLISH_CONTENT',
+  'VIEW_USERS',
+  'VIEW_USER_LIFECYCLE',
   'VIEW_AUDIT',
 ] as const;
 

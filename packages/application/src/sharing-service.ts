@@ -15,6 +15,7 @@ import {
 } from '@answer-mystery/schemas';
 import type { PublishedContentService } from './published-content-service';
 import { isSafeAssetUrl } from './asset-url-security';
+import { ProfileCheckpointService } from './profile-checkpoint-service';
 import {
   growthFingerprint,
   growthId,
@@ -26,6 +27,7 @@ export class SharingService {
   constructor(
     private readonly unitOfWork: GrowthUnitOfWork,
     private readonly published: PublishedContentService,
+    private readonly checkpoints: ProfileCheckpointService,
     private readonly now: () => string = () => new Date().toISOString(),
   ) {}
   async create(
@@ -35,6 +37,8 @@ export class SharingService {
     const parsed = shareCreateSchema.safeParse(input);
     if (!parsed.success) throw new GrowthApplicationError('VALIDATION');
     const command = parsed.data;
+    const ensuredProfile =
+      command.kind === 'PROFILE' ? await this.checkpoints.ensure(owner, 'RECONCILIATION') : null;
     const world =
       command.kind === 'WORLD'
         ? (await this.published.catalog()).find((entry) => entry.world.slug === command.worldSlug)
@@ -66,6 +70,7 @@ export class SharingService {
         cta: '在不同世界里，发现不同侧面的自己',
       };
       let sourceResultId: string | null = null;
+      let sourceProfileId: string | null = null;
       if (world)
         snapshot = {
           ...snapshot,
@@ -108,6 +113,47 @@ export class SharingService {
           cta: '看看你在这个世界是谁',
         };
       }
+      if (command.kind === 'PROFILE') {
+        const profile = ensuredProfile
+          ? await tx.profiles.findById(owner, ensuredProfile.profileId)
+          : undefined;
+        if (!profile || profile.profileVersion !== 'STAGE_PROFILE_V2')
+          throw new GrowthApplicationError('NOT_FOUND');
+        sourceProfileId = profile.profileId;
+        const identity = profile.recentIdentities[0];
+        snapshot = {
+          schemaVersion: 2,
+          kind: 'PROFILE',
+          brand: '答案秘境',
+          worldName: null,
+          worldSlug: null,
+          testSlug: null,
+          identityName: identity?.displayName ?? null,
+          description:
+            profile.exploredWorldCount > 1
+              ? `目前的记录来自 ${profile.exploredWorldCount} 个世界；不同情境正在拼出这个阶段的我。`
+              : '这是答案秘境根据当前真实探索形成的一份阶段观察，不是永久标签。',
+          image:
+            identity?.portraitAsset && isSafeAssetUrl(identity.portraitAsset)
+              ? identity.portraitAsset
+              : null,
+          cta: '看看不同世界如何拼出此刻的我',
+          profileSummary: {
+            dimensions: profile.globalDimensions.flatMap((dimension) =>
+              dimension.value === null
+                ? []
+                : [{ dimensionId: dimension.dimensionId, value: dimension.value }],
+            ),
+            exploredWorldCount: profile.exploredWorldCount,
+            completedTestFamilyCount: profile.completedTestFamilyCount,
+            maturity: profile.profileConfidence,
+            identities: profile.recentIdentities.slice(0, 3).map((entry) => ({
+              displayName: entry.displayName,
+              worldName: entry.worldName,
+            })),
+          },
+        };
+      }
       snapshot = publicShareSnapshotSchema.parse(snapshot);
       const share: ShareLink = {
         id: growthId(),
@@ -117,10 +163,15 @@ export class SharingService {
         fingerprint,
         snapshot,
         sourceResultId,
+        sourceProfileId,
         createdAt: now,
       };
       await tx.shares.create(share);
       await recordGrowthEvent(tx, 'share_created', owner, share.id, now, { shareId: share.id });
+      if (command.kind === 'PROFILE')
+        await recordGrowthEvent(tx, 'profile_share_created', owner, share.id, now, {
+          shareId: share.id,
+        });
       return { code: share.publicCode, snapshot };
     });
   }

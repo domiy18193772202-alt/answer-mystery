@@ -5,6 +5,7 @@ import type {
   AuthSessionCredential,
   GuestSessionCredential,
   IdentityClaim,
+  LocalMockCredential,
   ResultSnapshot,
   TestAttempt,
   User,
@@ -27,6 +28,7 @@ import {
   authSessionCredentials,
   guestSessionCredentials,
   identityClaims,
+  localMockCredentials,
   resultSnapshots,
   testAttempts,
   users,
@@ -62,6 +64,19 @@ export function authIdentityFromRow(row: typeof authIdentities.$inferSelect): Au
     createdAt: instant(row.createdAt),
     disabledAt: nullableInstant(row.disabledAt),
   });
+}
+
+export function localMockCredentialFromRow(
+  row: typeof localMockCredentials.$inferSelect,
+): LocalMockCredential {
+  if (row.passwordHashAlgorithm !== 'scrypt-v1') {
+    throw new Error('Unsupported local mock credential hash algorithm');
+  }
+  return {
+    ...row,
+    passwordHashAlgorithm: row.passwordHashAlgorithm,
+    createdAt: instant(row.createdAt),
+  };
 }
 
 export function guestSessionCredentialFromRow(

@@ -7,6 +7,7 @@ const expectedTables = [
   'anonymous_identities',
   'users',
   'auth_identities',
+  'local_mock_credentials',
   'guest_session_credentials',
   'auth_session_credentials',
   'identity_claims',

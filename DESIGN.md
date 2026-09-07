@@ -415,3 +415,39 @@ The Gate 4 Studio implementation preserves the approved Gate 1C information arch
 - The same locked Gate 1 visual language, tokens, and typography apply to every new world. No per-world re-theming that breaks the shared system.
 - No new horizontal overflow at 320 / 375 / 768 / 1440. The pre-existing `MOBILE_320_TOPBAR_POLISH_DEBT` stays recorded, not reworked.
 - Browser proof and `SELF_REVIEW` establish readiness only. Human visual acceptance remains a separate review gate.
+
+## 18. Gate 8 Stage Profile V2 truth contract
+
+Stage Profile V2 is an append-only interpretation of immutable completed results. It does not replace, mutate, or reinterpret stored `ResultSnapshot` records, and historical V1 profile rows retain their original semantics.
+
+### 18.1 Source selection and normalization
+
+- A logical test family is the published test identity (`TestAttempt.testId`), not a result character, route slug, publication version, or completion count.
+- The canonical observation for each family is its latest completed immutable result. Earlier completions remain visible as retake history but do not multiply that family's static profile weight.
+- Dimension values are first averaged within each explored world and then averaged equally across explored worlds. A world with more tests therefore cannot dominate merely through volume.
+- Coverage is evidence, not confidence theater. It reports measured dimensions, contributing test families, contributing worlds, and catalog totals separately.
+- Maturity grows from independent family/world coverage and longitudinal evidence. Repeating one family can add comparison history but cannot manufacture broad static maturity.
+
+### 18.2 Change, stability, and retakes
+
+- Profile change is deterministic and thresholded: less than `3` is `none`, `3` to less than `8` is `small`, and `8` or more is `notable`.
+- Cross-world consistency compares independent world aggregates; longitudinal stability compares immutable checkpoints across time. Missing evidence remains missing and is never filled with invented certainty.
+- A retake comparison names the previous and new immutable results and their dimension deltas. Its immediate comparison and its long-term profile impact are distinct fields and distinct UI statements.
+- Historical result pages remain pinned to their original result. They may link to a real checkpoint created by that completion; they must never display today's profile as if it were the historical impact.
+
+### 18.3 Checkpoint lifecycle and legacy truth
+
+- A newly completed result creates or reuses exactly one V2 checkpoint under an owner-scoped transaction lock.
+- Read reconciliation repairs a missing current checkpoint from real completed evidence. Existing users receive one truthful `LEGACY_BASELINE` at reconciliation time; checkpoints are never backdated into a fictional past timeline.
+- Guest-to-user claim creates a user-owned checkpoint from the claimed results exactly once. The guest's old profile snapshot stays immutable, and claim retries are idempotent.
+- Every stored V2 checkpoint records its engine version, source model, source fingerprint, canonical result ids, coverage, maturity, reason, and optional triggering result id.
+- Pre-Gate-8 repository adapters may compute a current V2 projection for migration compatibility, but cannot claim to persist checkpoint history they do not support.
+
+### 18.4 Recommendation, privacy, and isolation
+
+- Next Mystery selection is deterministic: prefer unexplored worlds, then weak coverage, then useful retake evidence, then a stable catalog fallback. The visible explanation must be derived from the same decision.
+- A `PROFILE` share pins an immutable V2 checkpoint and exposes only the public profile-summary allowlist. Owner ids, result ids, source fingerprints, raw answers, identity links, commerce state, rewards, referrals, and internal diagnostics are private.
+- Payment, energy, referral, reward, entitlement, and share activity never enter profile aggregation. Personality changes only when the immutable completed-result evidence changes.
+- Stage engine mathematics and thresholds are versioned in code. Studio reports versions, coverage, maturity, retakes, timeline health, and diagnostics, but cannot tune profile math or inspect raw answers.
+
+The visual expression remains the archive side of the locked product system: one current profile, evidence before certainty, changes before claims, and a chronological record that distinguishes what was known then from what is known now. Technical browser proof establishes `READY_FOR_HUMAN_REVIEW` only; it never establishes `PASS_LOCKED`.

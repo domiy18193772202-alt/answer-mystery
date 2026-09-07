@@ -84,7 +84,7 @@ export function CommerceScreen({
         <header className="growth-page-heading">
           <Eyebrow>我的权益 / 更多体验</Eyebrow>
           <h1>{productId ? '这一份体验' : '把发现，带向更深处。'}</h1>
-          <p>现有六个世界继续免费探索。这里呈现可选体验及你已经获得的权益。</p>
+          <p>当前开放的世界继续免费探索。这里呈现可选体验及你已经获得的权益。</p>
         </header>
         {catalog.data?.localPaymentOnly ? (
           <aside className="growth-local-notice">

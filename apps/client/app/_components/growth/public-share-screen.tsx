@@ -1,7 +1,13 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import type { PublicShareSnapshot } from '@answer-mystery/domain/growth';
-import { ensureGrowthSession, growthErrorMessage, growthRequest } from '../../_lib/growth-client';
+import {
+  dimensionLabel,
+  ensureGrowthSession,
+  growthErrorMessage,
+  growthRequest,
+  profileConfidenceLabel,
+} from '../../_lib/growth-client';
 import { type RuntimeWorld, testIntroPath } from '../../_lib/published-client';
 import { Topbar } from '../navigation/client-chrome';
 import { Eyebrow, PrimaryCTA, SecondaryCTA } from '../shared/client-ui';
@@ -83,6 +89,48 @@ export function PublicShareScreen({
               <Eyebrow>{snapshot.worldName ?? '答案秘境'} / 来自一位旅人的发现</Eyebrow>
               <h1>{snapshot.identityName ?? '你的另一面，藏在哪个世界？'}</h1>
               <p>{snapshot.description}</p>
+              {snapshot.kind === 'PROFILE' && snapshot.profileSummary ? (
+                <div className="gate8-public-profile" aria-label="公开阶段画像摘要">
+                  <dl>
+                    <div>
+                      <dt>世界覆盖</dt>
+                      <dd>{snapshot.profileSummary.exploredWorldCount} 个</dd>
+                    </div>
+                    <div>
+                      <dt>不同测试</dt>
+                      <dd>{snapshot.profileSummary.completedTestFamilyCount} 个</dd>
+                    </div>
+                    <div>
+                      <dt>当前证据</dt>
+                      <dd>{profileConfidenceLabel[snapshot.profileSummary.maturity]}</dd>
+                    </div>
+                  </dl>
+                  <ul>
+                    {snapshot.profileSummary.dimensions.map((dimension) => (
+                      <li key={dimension.dimensionId}>
+                        <span>
+                          {dimensionLabel[dimension.dimensionId] ?? dimension.dimensionId}
+                        </span>
+                        <meter min={0} max={100} value={dimension.value}>
+                          {dimension.value}
+                        </meter>
+                        <strong>{Math.round(dimension.value)}</strong>
+                      </li>
+                    ))}
+                  </ul>
+                  {snapshot.profileSummary.identities.length ? (
+                    <p>
+                      公开身份摘要：
+                      {snapshot.profileSummary.identities
+                        .map((identity) => `${identity.worldName}·${identity.displayName}`)
+                        .join('、')}
+                    </p>
+                  ) : null}
+                  <small>
+                    此页面固定为分享创建时的公开摘要；不含答案、账号标识、完整私人画像、订单、支付或邀请数据。
+                  </small>
+                </div>
+              ) : null}
               <div className="growth-share-brand">
                 答案秘境<span>在不同世界里，发现不同侧面的自己</span>
               </div>

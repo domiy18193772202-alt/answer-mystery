@@ -1,6 +1,7 @@
 import {
   GrowthApplicationError,
   type GrowthOwner,
+  type ProfileCheckpointReason,
   type GrowthRepositories,
   type GrowthUnitOfWork,
 } from '@answer-mystery/domain/growth';
@@ -10,6 +11,7 @@ import type { TestAttempt } from '@answer-mystery/domain/cloud-identity';
 import type { PublishedContentService } from './published-content-service';
 import { ownedObservations, recordGrowthEvent, requireGrowthOwner } from './growth-support';
 import { appendReward } from './reward-ledger-service';
+import { ProfileCheckpointService } from './profile-checkpoint-service';
 
 async function recordAttempt(tx: GrowthRepositories, owner: GrowthOwner, attempt: TestAttempt) {
   const context = {
@@ -39,7 +41,21 @@ async function recordAttempt(tx: GrowthRepositories, owner: GrowthOwner, attempt
         ...context,
         shareId: referral.sourceShareId,
       });
+    const sameFamily = (await ownedObservations(tx, owner)).filter(
+      (observation) => observation.attempt.testId === attempt.testId,
+    );
+    if (sameFamily.length > 1)
+      await recordGrowthEvent(
+        tx,
+        'retake_completed',
+        owner,
+        attempt.id,
+        attempt.completedAt,
+        context,
+      );
+    return canonical.id;
   }
+  return null;
 }
 
 /** Replays durable Attempt/Claim facts; failure never alters their existing transaction or ownership contract. */
@@ -47,10 +63,11 @@ export class GrowthLifecycleService {
   constructor(
     private readonly unitOfWork: GrowthUnitOfWork,
     private readonly published: PublishedContentService,
+    private readonly checkpoints: ProfileCheckpointService,
     private readonly now: () => string = () => new Date().toISOString(),
   ) {}
   async recordAttempt(owner: GrowthOwner, attemptId: string): Promise<void> {
-    await this.unitOfWork.run(async (tx) => {
+    const triggerResultId = await this.unitOfWork.run(async (tx) => {
       await requireGrowthOwner(tx, owner, this.now());
       const attempt = await tx.identity.testAttempts.findById(attemptId);
       if (
@@ -60,8 +77,10 @@ export class GrowthLifecycleService {
           : attempt.anonymousIdentityId !== owner.id)
       )
         throw new GrowthApplicationError('NOT_FOUND');
-      await recordAttempt(tx, owner, attempt);
+      return recordAttempt(tx, owner, attempt);
     });
+    if (triggerResultId)
+      await this.checkpoints.ensure(owner, 'RESULT_COMPLETED', { triggerResultId });
     if (owner.kind === 'user') await this.reconcileUser(owner.id);
   }
   async view(owner: GrowthOwner, input: unknown): Promise<void> {
@@ -90,7 +109,10 @@ export class GrowthLifecycleService {
       );
     });
   }
-  async reconcileUser(userId: string): Promise<void> {
+  async reconcileUser(
+    userId: string,
+    profileReason: ProfileCheckpointReason = 'RECONCILIATION',
+  ): Promise<void> {
     await this.unitOfWork.run(async (tx) => {
       // Referral qualification can lock two users; serialize only this small cross-owner operation.
       await tx.lock('gate6:referrals');
@@ -210,5 +232,6 @@ export class GrowthLifecycleService {
           });
       }
     });
+    await this.checkpoints.ensure({ kind: 'user', id: userId }, profileReason);
   }
 }

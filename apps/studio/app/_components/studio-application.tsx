@@ -24,6 +24,8 @@ import { TestEditorView } from './test-editor-live';
 import { ContentPackView, PortfolioView } from './studio-portfolio-views';
 import { OperationsView } from './studio-operations-view';
 import { WorldExperiencePreview } from './world-experience-preview';
+import { ContentCenterView, ContentWorkflowView, SystemHubView } from './studio-product-views';
+import { UserDetailView, UserDirectoryView } from './studio-user-views';
 
 export function StudioApplication() {
   return (
@@ -39,8 +41,8 @@ function StudioApplicationState() {
   if (loading)
     return (
       <div className="studio-boot">
-        <span>ANSWER MYSTERY / STUDIO</span>
-        <strong>正在连接本地 PostgreSQL…</strong>
+        <span>答案秘境 / 运营后台</span>
+        <strong>正在连接本地复审数据…</strong>
       </div>
     );
   if (!authenticated)
@@ -48,24 +50,24 @@ function StudioApplicationState() {
       <main className="studio-login">
         <div className="studio-login__visual" aria-hidden="true" />
         <section>
-          <span>ANSWER MYSTERY / STUDIO</span>
-          <h1>内容生产工作台</h1>
+          <span>答案秘境 / 运营后台</span>
+          <h1>内容与用户运营工作台</h1>
           <p>
-            Mock Studio Admin 仅在 development / test 由服务端开放。角色由服务端固定，session 使用
-            HttpOnly Cookie；生产环境没有正式 Provider 时会关闭入口。
+            在这里管理秘境内容、了解用户探索过程并检查运营数据。当前入口仅用于本地人工审阅，
+            不连接真实支付或短信，也不会直接发布到正式环境。
           </p>
           <dl>
             <div>
-              <dt>存储</dt>
-              <dd>PostgreSQL</dd>
+              <dt>内容</dt>
+              <dd>连续生产流程</dd>
             </div>
             <div>
-              <dt>边界</dt>
-              <dd>Local / Test only</dd>
+              <dt>用户</dt>
+              <dd>本地测试生命周期</dd>
             </div>
             <div>
-              <dt>权限</dt>
-              <dd>Server-controlled RBAC</dd>
+              <dt>安全</dt>
+              <dd>本地审阅专用</dd>
             </div>
           </dl>
           <button
@@ -74,12 +76,13 @@ function StudioApplicationState() {
             onClick={() => void login()}
             type="button"
           >
-            {status.state === 'saving' ? '正在登录…' : '使用开发管理员登录'}
+            {status.state === 'saving' ? '正在进入工作台…' : '进入本地审阅工作台'}
           </button>
           {status.state === 'error' ? (
-            <p className="login-error" role="alert">
-              {status.message}
-            </p>
+            <div className="login-error" role="alert">
+              <p>{status.message}</p>
+              <small>请确认本地数据服务已经启动，然后重新进入。</small>
+            </div>
           ) : null}
         </section>
       </main>
@@ -94,6 +97,26 @@ function StudioApplicationState() {
 function RouteView({ pathname }: { readonly pathname: string }) {
   const parts = pathname.split('/').filter(Boolean);
   if (pathname === '/') return <OverviewView />;
+  if (pathname === '/content') return <ContentCenterView />;
+  if (parts[0] === 'content' && parts[1])
+    return (
+      <ContentWorkflowView
+        routeSlug={decodeURIComponent(parts[1])}
+        routeStep={parts[2] ? decodeURIComponent(parts[2]) : undefined}
+      />
+    );
+  if (pathname === '/users') return <UserDirectoryView />;
+  if (parts[0] === 'users' && parts[1] && parts[2])
+    return (
+      <UserDetailView
+        key={`${parts[1]}:${parts[2]}`}
+        ownerKind={decodeURIComponent(parts[1])}
+        ownerId={decodeURIComponent(parts[2])}
+      />
+    );
+  if (pathname === '/system') return <SystemHubView />;
+  if (pathname === '/system/content-data') return <DataView />;
+  if (pathname === '/system/content-import') return <ContentPackView />;
   if (pathname === '/portfolio') return <PortfolioView />;
   if (pathname === '/content-packs') return <ContentPackView />;
   if (pathname === '/worlds') return <WorldsView />;
@@ -111,7 +134,7 @@ function RouteView({ pathname }: { readonly pathname: string }) {
   if (pathname === '/experience-preview') return <WorldExperiencePreview />;
   if (pathname === '/validation') return <ValidationView />;
   if (pathname === '/commercial') return <CommercialView />;
-  if (pathname === '/data') return <DataView />;
+  if (pathname === '/data') return <OperationsView section="analytics" />;
   if (pathname === '/publications') return <PublicationsView />;
   if (pathname === '/audit') return <AuditView />;
   if (
@@ -129,7 +152,7 @@ function RouteView({ pathname }: { readonly pathname: string }) {
   return (
     <div className="studio-page">
       <span className="section-kicker">NOT FOUND</span>
-      <h1>这个 Studio 页面不存在</h1>
+      <h1>这个运营后台页面不存在</h1>
     </div>
   );
 }

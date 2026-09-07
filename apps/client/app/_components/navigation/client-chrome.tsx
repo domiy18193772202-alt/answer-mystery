@@ -11,10 +11,14 @@ export function DesktopNavigation({
   active,
   onHome,
   onNavigate,
+  onAccount,
+  authenticated,
 }: {
   active: NavigationId;
   onHome: () => void;
   onNavigate: (id: NavigationId) => void;
+  onAccount: () => void;
+  authenticated: boolean;
 }) {
   return (
     <header className="desktop-navigation">
@@ -34,6 +38,9 @@ export function DesktopNavigation({
             </button>
           ))}
         </nav>
+        <button className="desktop-navigation__account" onClick={onAccount} type="button">
+          {authenticated ? '我的档案' : '登录'}
+        </button>
         <button
           className="desktop-navigation__cta"
           onClick={() => onNavigate('discover')}

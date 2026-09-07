@@ -150,12 +150,20 @@ export function StudioDialog({
   readonly onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
   const titleId = useId();
   const descriptionId = `${titleId}-description`;
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) {
+      openerRef.current =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      dialog.showModal();
+      dialog
+        .querySelector<HTMLElement>('button, input, select, textarea, a[href], [tabindex]')
+        ?.focus();
+    }
     if (!open && dialog.open) dialog.close();
   }, [open]);
   return (
@@ -163,8 +171,36 @@ export function StudioDialog({
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       className="studio-dialog"
-      onCancel={onClose}
-      onClose={onClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClose={() => {
+        openerRef.current?.focus();
+        onClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          onClose();
+          return;
+        }
+        if (event.key !== 'Tab') return;
+        const dialog = ref.current;
+        if (!dialog) return;
+        const focusable = Array.from(
+          dialog.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        ).filter((element) => element.getAttribute('aria-hidden') !== 'true');
+        if (focusable.length === 0) return;
+        event.preventDefault();
+        const currentIndex = focusable.indexOf(document.activeElement as HTMLElement);
+        const direction = event.shiftKey ? -1 : 1;
+        const nextIndex =
+          currentIndex < 0 ? 0 : (currentIndex + direction + focusable.length) % focusable.length;
+        focusable[nextIndex]?.focus();
+      }}
       ref={ref}
     >
       <header>

@@ -2,14 +2,119 @@ import type { CloudIdentityRepositories } from '../cloud-identity/repositories';
 import type { StudioRepositories } from '../studio-authoring/repositories';
 import type { AnalyticsEvent } from './analytics';
 import type { Entitlement, Offer, Order, OrderStatus, PaymentAttempt, Product } from './commerce';
-import type { GrowthOwner, StageProfile } from './profile';
+import type { GrowthOwner, StageProfile, StageProfileV2, StageProfileVersion } from './profile';
 import type { ReferralAttribution, RewardLedgerEntry, RewardRule, ShareLink } from './sharing';
+
+export type StudioUserLifecycleStatus = 'GUEST' | 'REGISTERED';
+
+export interface StudioUserDirectoryEntry {
+  readonly ownerKind: 'anonymous' | 'user';
+  readonly ownerId: string;
+  readonly lifecycleStatus: StudioUserLifecycleStatus;
+  readonly accountStatus: string;
+  readonly displayName: string | null;
+  readonly loginName: string | null;
+  readonly firstSeenAt: string;
+  readonly registeredAt: string | null;
+  readonly lastActiveAt: string;
+  readonly completedWorldCount: number;
+  readonly completedTestCount: number;
+  readonly recentWorldName: string | null;
+  readonly recentTestName: string | null;
+  readonly recentIdentityName: string | null;
+  readonly profileConfidence: string | null;
+  readonly energyBalance: number;
+  readonly orderCount: number;
+  readonly paidOrderCount: number;
+  readonly invitedCount: number;
+  readonly claimedGuestCount: number;
+}
+
+export interface StudioUserDirectoryPage {
+  readonly entries: readonly StudioUserDirectoryEntry[];
+  readonly total: number;
+}
+
+export interface StudioUserDirectoryRepository {
+  list(input: {
+    readonly query: string;
+    readonly status: 'ALL' | StudioUserLifecycleStatus;
+    readonly limit: number;
+    readonly offset: number;
+  }): Promise<StudioUserDirectoryPage>;
+  find(
+    ownerKind: 'anonymous' | 'user',
+    ownerId: string,
+  ): Promise<StudioUserDirectoryEntry | undefined>;
+}
 
 export interface ProfileRepository {
   find(owner: GrowthOwner, fingerprint: string): Promise<StageProfile | undefined>;
+  findById(owner: GrowthOwner, profileId: string): Promise<StageProfile | undefined>;
+  findByTriggerResult(owner: GrowthOwner, resultId: string): Promise<StageProfileV2 | undefined>;
+  latest(owner: GrowthOwner, version: StageProfileVersion): Promise<StageProfile | undefined>;
+  list(
+    owner: GrowthOwner,
+    input: {
+      version?: StageProfileVersion;
+      before?: { generatedAt: string; profileId: string };
+      limit: number;
+    },
+  ): Promise<readonly StageProfile[]>;
+  listSources(profileId: string): Promise<readonly string[]>;
+  listTimelineFacts(
+    owner: GrowthOwner,
+    input: {
+      before?: { occurredAt: string; key: string };
+      limit: number;
+    },
+  ): Promise<
+    readonly (
+      | {
+          kind: 'COMPLETION';
+          key: string;
+          occurredAt: string;
+          attemptId: string;
+          resultId: string;
+          testFamilyId: string;
+          testVersion: string;
+          worldId: string;
+          worldName: string;
+          worldSlug: string | null;
+          testSlug: string | null;
+          identityName: string;
+          isRetake: boolean;
+        }
+      | {
+          kind: 'PROFILE';
+          key: string;
+          occurredAt: string;
+          profile: StageProfileV2;
+        }
+      | {
+          kind: 'CLAIM';
+          key: string;
+          occurredAt: string;
+          claimId: string;
+          claimedAttemptCount: number;
+        }
+    )[]
+  >;
   append(profile: StageProfile): Promise<StageProfile>;
   count(): Promise<number>;
+  versionDistribution(): Promise<readonly { version: string; count: number }[]>;
   confidenceDistribution(): Promise<readonly { confidence: string; count: number }[]>;
+  coverageDistribution(): Promise<readonly { bucket: string; count: number }[]>;
+  diagnostics(): Promise<{
+    duplicateFingerprints: number;
+    missingSources: number;
+    orphanSources: number;
+    ownerInconsistencies: number;
+    usersWithRetakes: number;
+    retakeCount: number;
+    canonicalSelectionIssues: number;
+    checkpointLinkageIssues: number;
+  }>;
 }
 export interface ShareRepository {
   findByCode(code: string): Promise<ShareLink | undefined>;
@@ -68,6 +173,7 @@ export interface GrowthRepositories {
   readonly rewards: RewardRepository;
   readonly commerce: CommerceRepository;
   readonly analytics: AnalyticsRepository;
+  readonly userDirectory: StudioUserDirectoryRepository;
   /** A transaction-scoped PostgreSQL advisory lock for deterministic multi-owner mutations. */
   lock(key: string): Promise<void>;
 }

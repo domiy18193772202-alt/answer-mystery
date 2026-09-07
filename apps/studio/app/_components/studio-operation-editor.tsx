@@ -5,6 +5,13 @@ import { operationsCommandSchema, type OperationsCommand } from '@answer-mystery
 import type { EntitlementSpec } from '@answer-mystery/domain/growth';
 import type { OperationsSnapshot } from './studio-operations-view';
 import { StudioDialog } from './studio-ui';
+import {
+  AVAILABILITY_LABELS,
+  ENTITLEMENT_TYPE_LABELS,
+  PRODUCT_STATUS_LABELS,
+  PRODUCT_TYPE_LABELS,
+  REWARD_EVENT_LABELS,
+} from './product-language';
 
 type ProductValue = Extract<OperationsCommand, { action: 'saveProduct' }>['value'];
 type OfferValue = Extract<OperationsCommand, { action: 'saveOffer' }>['value'];
@@ -16,12 +23,14 @@ function Field({
   onChange,
   type = 'text',
   required = true,
+  step,
 }: {
   label: string;
   value: string | number;
   onChange: (value: string) => void;
   type?: string;
   required?: boolean;
+  step?: number | string;
 }) {
   return (
     <label className="operations-field">
@@ -31,7 +40,7 @@ function Field({
         value={value}
         required={required}
         min={type === 'number' ? 0 : undefined}
-        step={type === 'number' ? 1 : undefined}
+        step={step ?? (type === 'number' ? 1 : undefined)}
         onChange={(event) => onChange(event.target.value)}
       />
     </label>
@@ -77,13 +86,6 @@ function Check({
     </label>
   );
 }
-const options = (values: readonly string[]) =>
-  values.map((value) => (
-    <option key={value} value={value}>
-      {value}
-    </option>
-  ));
-
 export function OperationEditor({
   action,
   selectedId,
@@ -149,7 +151,11 @@ export function OperationEditor({
   const [confirmed, setConfirmed] = useState(false);
   const [validation, setValidation] = useState('');
   const title =
-    action === 'saveProduct' ? '产品配置' : action === 'saveOffer' ? 'Offer 配置' : '奖励规则配置';
+    action === 'saveProduct'
+      ? '商品配置'
+      : action === 'saveOffer'
+        ? '活动方案配置'
+        : '奖励规则配置';
   const changeGrant = (index: number, patch: Partial<EntitlementSpec>) =>
     setProduct((current) => ({
       ...current,
@@ -180,7 +186,7 @@ export function OperationEditor({
     <StudioDialog
       open
       title={title}
-      description={`修订 ${existing?.revision ?? 0}。价格使用整数分，所有修改均需服务端验证与审计。`}
+      description="所有修改都会经过服务端检查并写入变更历史。界面金额使用人民币元。"
       onClose={() => {
         if (!busy) onCancel();
       }}
@@ -189,12 +195,12 @@ export function OperationEditor({
         {action === 'saveProduct' ? (
           <>
             <Field
-              label="产品 ID"
+              label="商品内部标识"
               value={product.id}
               onChange={(id) => setProduct({ ...product, id })}
             />
             <Field
-              label="产品名称"
+              label="商品名称"
               value={product.title}
               onChange={(title) => setProduct({ ...product, title })}
             />
@@ -211,7 +217,11 @@ export function OperationEditor({
               value={product.type}
               onChange={(type) => setProduct({ ...product, type: type as ProductValue['type'] })}
             >
-              {options(['TEST_ACCESS', 'REPORT_ACCESS', 'MEMBERSHIP', 'BUNDLE'])}
+              {(['TEST_ACCESS', 'REPORT_ACCESS', 'MEMBERSHIP', 'BUNDLE'] as const).map((value) => (
+                <option key={value} value={value}>
+                  {PRODUCT_TYPE_LABELS[value]}
+                </option>
+              ))}
             </Select>
             <Select
               label="产品状态"
@@ -220,13 +230,20 @@ export function OperationEditor({
                 setProduct({ ...product, status: status as ProductValue['status'] })
               }
             >
-              {options(['DRAFT', 'ACTIVE', 'RETIRED'])}
+              {(['DRAFT', 'ACTIVE', 'RETIRED'] as const).map((value) => (
+                <option key={value} value={value}>
+                  {PRODUCT_STATUS_LABELS[value]}
+                </option>
+              ))}
             </Select>
             <Field
-              label="价格（CNY 分）"
+              label="售价（人民币元）"
               type="number"
-              value={product.priceCents}
-              onChange={(price) => setProduct({ ...product, priceCents: Number(price) })}
+              step="0.01"
+              value={(product.priceCents / 100).toFixed(2)}
+              onChange={(price) =>
+                setProduct({ ...product, priceCents: Math.round(Number(price) * 100) })
+              }
             />
             <Select
               label="开放方式"
@@ -238,7 +255,11 @@ export function OperationEditor({
                 })
               }
             >
-              {options(['FREE', 'PAID', 'MEMBERSHIP', 'ENERGY', 'CAMPAIGN'])}
+              {(['FREE', 'PAID', 'MEMBERSHIP', 'ENERGY', 'CAMPAIGN'] as const).map((value) => (
+                <option key={value} value={value}>
+                  {AVAILABILITY_LABELS[value]}
+                </option>
+              ))}
             </Select>
             <Field
               label="兑换所需能量（空白为不可兑换）"
@@ -272,10 +293,16 @@ export function OperationEditor({
                       changeGrant(index, { type: type as EntitlementSpec['type'] })
                     }
                   >
-                    {options(['TEST_ACCESS', 'REPORT_ACCESS', 'MEMBERSHIP', 'BUNDLE_ACCESS'])}
+                    {(['TEST_ACCESS', 'REPORT_ACCESS', 'MEMBERSHIP', 'BUNDLE_ACCESS'] as const).map(
+                      (value) => (
+                        <option key={value} value={value}>
+                          {ENTITLEMENT_TYPE_LABELS[value]}
+                        </option>
+                      ),
+                    )}
                   </Select>
                   <Field
-                    label={`权益 ${index + 1} 资源 ID`}
+                    label={`权益 ${index + 1} 关联内容标识（高级）`}
                     value={grant.resourceId}
                     onChange={(resourceId) => changeGrant(index, { resourceId })}
                   />
@@ -325,12 +352,12 @@ export function OperationEditor({
         {action === 'saveOffer' ? (
           <>
             <Field
-              label="Offer ID"
+              label="活动方案内部标识"
               value={offer.id}
               onChange={(id) => setOffer({ ...offer, id })}
             />
             <Field
-              label="Offer 名称"
+              label="活动方案名称"
               value={offer.title}
               onChange={(title) => setOffer({ ...offer, title })}
             />
@@ -346,10 +373,13 @@ export function OperationEditor({
               ))}
             </Select>
             <Field
-              label="Offer 价格（CNY 分）"
+              label="活动价（人民币元）"
               type="number"
-              value={offer.priceCents}
-              onChange={(price) => setOffer({ ...offer, priceCents: Number(price) })}
+              step="0.01"
+              value={(offer.priceCents / 100).toFixed(2)}
+              onChange={(price) =>
+                setOffer({ ...offer, priceCents: Math.round(Number(price) * 100) })
+              }
             />
             <Field
               label="生效时间（UTC ISO）"
@@ -363,7 +393,7 @@ export function OperationEditor({
               onChange={(expiresAt) => setOffer({ ...offer, expiresAt: expiresAt || null })}
             />
             <Check
-              label="启用 Offer"
+              label="启用活动方案"
               checked={offer.active}
               onChange={(active) => setOffer({ ...offer, active })}
             />
@@ -382,13 +412,19 @@ export function OperationEditor({
               value={rule.event}
               onChange={(event) => setRule({ ...rule, event: event as RuleValue['event'] })}
             >
-              {options([
-                'REFERRAL_QUALIFIED',
-                'IDENTITY_BOUND',
-                'PURCHASE',
-                'CAMPAIGN',
-                'OFFICIAL_GIFT',
-              ])}
+              {(
+                [
+                  'REFERRAL_QUALIFIED',
+                  'IDENTITY_BOUND',
+                  'PURCHASE',
+                  'CAMPAIGN',
+                  'OFFICIAL_GIFT',
+                ] as const
+              ).map((value) => (
+                <option key={value} value={value}>
+                  {REWARD_EVENT_LABELS[value]}
+                </option>
+              ))}
             </Select>
             <Field
               label="每次奖励能量"
@@ -426,7 +462,7 @@ export function OperationEditor({
         <div className="operations-wide operations-confirmation">
           <Field label="变更原因（5 至 300 字）" value={reason} onChange={setReason} />
           <Check
-            label="我已检查价格、有效期与权益，确认保存并记录审计"
+            label="我已检查价格、有效期与权益，确认保存并记录变更历史"
             checked={confirmed}
             onChange={setConfirmed}
           />

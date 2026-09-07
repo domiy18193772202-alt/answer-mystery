@@ -6,7 +6,7 @@ import type {
   PublishedClientDefinition,
   PublishedClientQuestion,
 } from '../../_lib/published-client';
-import type { GenderPreference, TypedResponse } from '@answer-mystery/domain';
+import type { TypedResponse } from '@answer-mystery/domain';
 import { TypedQuestionInput } from './typed-question-input';
 import {
   ChoiceButton,
@@ -27,9 +27,6 @@ export function TestIntroScreen({
   starting,
   error,
   definition,
-  genderPreference = 'unrestricted',
-  onGenderPreference,
-  preferenceLocked = false,
 }: {
   onBack: () => void;
   onStart: () => void;
@@ -38,13 +35,10 @@ export function TestIntroScreen({
   starting: boolean;
   error: string | null;
   definition: PublishedClientDefinition;
-  genderPreference?: GenderPreference;
-  onGenderPreference?: (value: GenderPreference) => void;
-  preferenceLocked?: boolean;
 }) {
   return (
     <div className="page-frame intro-page">
-      <Topbar meta="THRESHOLD / 02" onHome={onHome} />
+      <Topbar meta="秘境入口 / 02" onHome={onHome} />
       <main id="main-content">
         <BackButton label="返回世界" onClick={onBack} />
         <div className="intro-layout">
@@ -54,69 +48,48 @@ export function TestIntroScreen({
             <p>
               {definition.test.experience ? definition.test.subtitle : definition.test.description}
             </p>
-          </div>
-          <section className="intro-notes">
-            {definition.test.experience ? (
-              <div className="experience-intro">
-                <p>{definition.test.experience.thesis}</p>
-                <ol>
-                  {definition.test.experience.acts.map((act) => (
-                    <li key={act.id}>
-                      <strong>{act.title}</strong>
-                      <p>{act.introduction}</p>
-                    </li>
-                  ))}
-                </ol>
-                {definition.test.experience.genderPreferenceMode === 'enabled' ? (
-                  <fieldset className="gender-preference" disabled={preferenceLocked}>
-                    <legend>结果人物偏好（可不选）</legend>
-                    {(['unrestricted', 'preferMale', 'preferFemale'] as const).map(
-                      (value, index) => (
-                        <label key={value}>
-                          <input
-                            type="radio"
-                            name="gender-preference"
-                            value={value}
-                            checked={genderPreference === value}
-                            onChange={() => onGenderPreference?.(value)}
-                          />
-                          {['不限定', '更希望看到男性人物', '更希望看到女性人物'][index]}
-                        </label>
-                      ),
-                    )}
-                    <p>
-                      不推断你的性别，不改变人格分数。偏好只在原始排名产生后选择人物；开始后本次偏好固定。
-                    </p>
-                  </fieldset>
-                ) : (
-                  <p>此世界的神话生命不套用人类性别偏好。</p>
-                )}
-              </div>
-            ) : null}
-            <ol>
-              <li>
-                <span>01</span>
-                <strong>没有标准答案</strong>
-                <p>每个选择只代表此刻的你。</p>
-              </li>
-              <li>
-                <span>02</span>
-                <strong>按第一反应选择</strong>
-                <p>不用替更理想的自己作答。</p>
-              </li>
-              <li>
-                <span>03</span>
-                <strong>完成后留下探索记录</strong>
-                <p>刷新页面后，你仍可继续本次尚未完成的探索。</p>
-              </li>
-            </ol>
+            <section className="intro-summary" aria-labelledby="intro-summary-title">
+              <span>这个秘境测试什么</span>
+              <h2 id="intro-summary-title">看见你在真实情境里的行动节奏</h2>
+              <p>{definition.test.description}</p>
+            </section>
             <TestMeta
               items={[
-                { label: '正式题数', value: `${definition.questions.length} 道` },
+                { label: '题数', value: `${definition.questions.length} 道` },
                 { label: '预计时间', value: `约 ${definition.test.estimatedMinutes} 分钟` },
-                { label: '记录方式', value: '本次会话保留' },
+                { label: '方式', value: '情境选择' },
               ]}
             />
+          </div>
+          <section className="intro-notes">
+            <div className="intro-notes__heading">
+              <Eyebrow>HOW IT WORKS / 怎么玩</Eyebrow>
+              <h2>跟着第一反应，走完这段旅程</h2>
+              <p>没有标准答案，也不用替更理想的自己作答。</p>
+            </div>
+            <ol className="intro-steps">
+              {(
+                definition.test.experience?.acts ?? [
+                  { id: 'notice', title: '看见情境', introduction: '先读清楚此刻发生了什么。' },
+                  {
+                    id: 'choose',
+                    title: '作出选择',
+                    introduction: '按第一反应选出你更可能采取的做法。',
+                  },
+                  {
+                    id: 'result',
+                    title: '查看结果',
+                    introduction: '完成后阅读角色映射与回答依据。',
+                  },
+                ]
+              ).map((step, index) => (
+                <li key={step.id}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <strong>{step.title}</strong>
+                  <p>{step.introduction}</p>
+                </li>
+              ))}
+            </ol>
             {error ? (
               <p aria-live="polite" className="runtime-message runtime-message--error">
                 {error}

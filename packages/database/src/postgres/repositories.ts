@@ -15,6 +15,7 @@ import {
   authSessionCredentialFromRow,
   guestSessionCredentialFromRow,
   identityClaimFromRow,
+  localMockCredentialFromRow,
   resultSnapshotFromRow,
   testAttemptFromRow,
   toDate,
@@ -31,6 +32,7 @@ import {
   guestSessionCredentials,
   identityClaimRequests,
   identityClaims,
+  localMockCredentials,
   resultSnapshots,
   testAttempts,
   users,
@@ -88,6 +90,12 @@ export function throwPostgresPersistenceError(error: unknown): never {
     );
   }
   if (code === '23505') {
+    if (constraint.includes('local_mock_credentials')) {
+      throw new CloudIdentityContractError(
+        'DUPLICATE_LOCAL_LOGIN',
+        'The local mock login is unavailable',
+      );
+    }
     if (constraint.includes('auth_identities_provider_subject')) {
       throw new CloudIdentityContractError(
         'DUPLICATE_AUTH_SUBJECT',
@@ -320,6 +328,38 @@ export function createPostgresCloudIdentityRepositories(
               ),
             );
           return row ? authIdentityFromRow(row) : undefined;
+        });
+      },
+    },
+
+    localMockCredentials: {
+      async create(input) {
+        return databaseOperation(async () => {
+          const [row] = await database
+            .insert(localMockCredentials)
+            .values({ ...input, createdAt: toDate(input.createdAt) })
+            .returning();
+          return localMockCredentialFromRow(row);
+        });
+      },
+
+      async findByLoginName(loginNameNormalized) {
+        return databaseOperation(async () => {
+          const [row] = await database
+            .select()
+            .from(localMockCredentials)
+            .where(eq(localMockCredentials.loginNameNormalized, loginNameNormalized));
+          return row ? localMockCredentialFromRow(row) : undefined;
+        });
+      },
+
+      async findByAuthIdentityId(authIdentityId) {
+        return databaseOperation(async () => {
+          const [row] = await database
+            .select()
+            .from(localMockCredentials)
+            .where(eq(localMockCredentials.authIdentityId, authIdentityId));
+          return row ? localMockCredentialFromRow(row) : undefined;
         });
       },
     },

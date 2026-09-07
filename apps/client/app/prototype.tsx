@@ -36,6 +36,8 @@ import { usePublishedGuestAttempt } from './_lib/use-published-guest-attempt';
 import { GrowthPageEvents } from './_lib/growth-client';
 import { SessionRecovery } from './_components/growth/session-recovery';
 import { GrowthRoute, isGrowthScreen } from './_components/growth/growth-route';
+import { AccountScreen } from './_components/account/account-screen';
+import { beginAccountSaveJourney, useAccountIdentity } from './_lib/account-client';
 
 export default function Prototype({
   initialPath = '/',
@@ -55,6 +57,7 @@ export default function Prototype({
   const transitionTimer = useRef<number | null>(null);
   const catalog = usePublishedCatalog();
   const quiz = usePublishedGuestAttempt(selectedTestSlug);
+  const account = useAccountIdentity();
   const moveToQuestion = quiz.moveToQuestion;
   const screen = screenFromPath(path);
 
@@ -219,7 +222,23 @@ export default function Prototype({
 
   const readyDefinition = quiz.definition?.test.slug === selectedTestSlug ? quiz.definition : null;
   let content;
-  if (isGrowthScreen(screen)) {
+  if (screen === 'account' || screen === 'account-register' || screen === 'account-login') {
+    content = (
+      <AccountScreen
+        identity={account.identity}
+        identityLoading={account.loading}
+        mode={
+          screen === 'account-register'
+            ? 'register'
+            : screen === 'account-login'
+              ? 'login'
+              : 'overview'
+        }
+        onIdentityChange={account.refresh}
+        onNavigate={navigate}
+      />
+    );
+  } else if (isGrowthScreen(screen)) {
     content = (
       <GrowthRoute
         key={path}
@@ -256,9 +275,6 @@ export default function Prototype({
   } else if (screen === 'intro' && readyDefinition && world) {
     content = (
       <TestIntroScreen
-        genderPreference={quiz.genderPreference}
-        onGenderPreference={quiz.setGenderPreference}
-        preferenceLocked={quiz.serverStatus === 'in_progress'}
         definition={readyDefinition}
         error={
           quiz.runtimeError?.kind === 'session' || quiz.runtimeError?.kind === 'load'
@@ -317,16 +333,17 @@ export default function Prototype({
       <ResultScreen
         attemptId={quiz.attempt.serverAttemptId}
         answers={quiz.attempt.answers}
-        claimError={quiz.claimError}
         claimedFromGuest={quiz.claimedFromGuest}
-        claiming={quiz.claiming}
         definition={readyDefinition}
         mockAuthEnabled={process.env.NODE_ENV !== 'production'}
         onCollection={() => navigate('/collection')}
         onHome={() => navigate('/')}
         onMystery={() => navigate('/my-mystery')}
         onRetake={startRetake}
-        onSave={() => void quiz.saveToMystery()}
+        onSave={() => {
+          beginAccountSaveJourney();
+          navigate('/account/register');
+        }}
         onToggleRecord={() => setRecordOpen((current) => !current)}
         recordOpen={recordOpen}
         result={quiz.result}
@@ -374,6 +391,10 @@ export default function Prototype({
       {showPrimaryNavigation ? (
         <DesktopNavigation
           active={activeNavigation}
+          authenticated={account.identity?.state === 'AUTHENTICATED'}
+          onAccount={() =>
+            navigate(account.identity?.state === 'AUTHENTICATED' ? '/account' : '/account/login')
+          }
           onHome={() => navigate('/')}
           onNavigate={navigateBottom}
         />

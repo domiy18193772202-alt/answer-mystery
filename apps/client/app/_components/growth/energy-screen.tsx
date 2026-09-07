@@ -14,7 +14,7 @@ export function EnergyScreen({ onNavigate }: { onNavigate: (path: string) => voi
         <header className="growth-page-heading">
           <Eyebrow>秘境能量</Eyebrow>
           <h1>让发现，继续发生。</h1>
-          <p>产品内部的体验积分。不可提现，不产生现金收益。</p>
+          <p>当前本地演练中的体验积分，只用于兑换体验，不等同于正式分享收益。</p>
         </header>
         {state.loading ? (
           <p role="status">正在读取能量账本…</p>
@@ -50,9 +50,9 @@ export function EnergyScreen({ onNavigate }: { onNavigate: (path: string) => voi
               </h2>
               {data.referralReward ? (
                 <p>
-                  新朋友通过你的分享进入，完成测试并保存账号后，你可获得{' '}
+                  当前本地旧规则会在新朋友通过分享进入、完成测试并保存账号后发放{' '}
                   {data.referralReward.amount} 秘境能量。只计算直接邀请，同一朋友仅一次，最多{' '}
-                  {data.referralReward.perInviterLimit} 次有效邀请。
+                  {data.referralReward.perInviterLimit} 次有效邀请。正式分享收益与提现尚未开放。
                 </p>
               ) : (
                 <p>邀请奖励暂未开放。你仍然可以分享自己的发现。</p>

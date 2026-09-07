@@ -21,6 +21,7 @@ export async function POST(request: NextRequest) {
     const body = await parseExactJsonObject(request, ['retake', 'testSlug', 'genderPreference']);
     const preference = genderPreferenceSchema.safeParse(body.genderPreference ?? 'unrestricted');
     if (!preference.success) throw new HttpBoundaryError(400, 'invalid_body');
+    const resultPreference = 'unrestricted' as const;
     if (body.retake !== undefined && typeof body.retake !== 'boolean') {
       throw new HttpBoundaryError(400, 'invalid_body');
     }
@@ -59,12 +60,12 @@ export async function POST(request: NextRequest) {
     }
     const attempt = body.retake
       ? await runtime.attempts.startAttempt({
-          genderPreference: preference.data,
+          genderPreference: resultPreference,
           principal: authority.principal,
           testSlug: body.testSlug,
         })
       : await runtime.attempts.startOrResumeAttempt({
-          genderPreference: preference.data,
+          genderPreference: resultPreference,
           principal: authority.principal,
           testSlug: body.testSlug,
         });

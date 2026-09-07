@@ -74,9 +74,9 @@ export function CharactersView({ selectedId }: { readonly selectedId?: string })
   return (
     <div className="studio-page character-library-page">
       <PageHeader
-        eyebrow="CONTENT / CHARACTER LIBRARY"
+        eyebrow="内容 / 人物库"
         title="角色库"
-        description="角色身份、向量、结果模板与资产元数据均来自关系型 Draft；保存使用 optimistic revision。"
+        description="集中维护人物介绍、匹配倾向、结果文案和素材。保存前会检查是否有他人同时修改。"
         actions={
           <>
             <label className="header-select">
@@ -110,7 +110,7 @@ export function CharactersView({ selectedId }: { readonly selectedId?: string })
       {filtered.length === 0 ? (
         <EmptyState
           title="这个测试还没有角色"
-          description="新建至少两个角色，再配置完整八维向量与结果模板。"
+          description="新建至少两个人物，再补全人物倾向和结果文案。"
         />
       ) : (
         <section className="character-workbench live-character-workbench">
@@ -156,7 +156,7 @@ export function CharactersView({ selectedId }: { readonly selectedId?: string })
         open={createOpen}
         onClose={() => setCreateOpen(false)}
         title="新建角色"
-        description="角色会关联到所选测试；向量与结果模板需随后配置。"
+        description="人物会关联到所选测试；人物倾向和结果文案需随后补全。"
       >
         <div className="dialog-form">
           <FormField label="关联测试">
@@ -244,7 +244,7 @@ function CharacterEditor({
               role="tab"
               type="button"
             >
-              向量
+              匹配倾向
             </button>
             <button
               className={tab === 'result' ? 'is-selected' : ''}
@@ -282,14 +282,14 @@ function CharacterEditor({
       <aside className="model-inspection-panel">
         <div className="workbench-panel-heading">
           <div>
-            <span>INSPECTION</span>
-            <h2>模型摘要</h2>
+            <span>人物资料</span>
+            <h2>人物资料概览</h2>
           </div>
         </div>
         <dl className="model-prototype-summary">
           <div>
-            <dt>Revision</dt>
-            <dd>Draft</dd>
+            <dt>修订</dt>
+            <dd>草稿</dd>
             <strong>R{character.revision}</strong>
           </div>
           <div>
@@ -319,9 +319,7 @@ function CharacterEditor({
               ))}
           </ol>
         </div>
-        <p className="commercial-boundary">
-          向量只通过正式 Personality Engine 用于模拟与发布验证。
-        </p>
+        <p className="commercial-boundary">人物倾向仅用于本地结果模拟和发布检查。</p>
       </aside>
     </>
   );
@@ -490,7 +488,7 @@ function CharacterVectorFields({
         onClick={save}
         type="button"
       >
-        保存角色向量
+        保存人物倾向
       </button>
     </div>
   );
@@ -593,14 +591,14 @@ export function CharacterMatrixView() {
   return (
     <div className="studio-page matrix-page">
       <PageHeader
-        eyebrow="ENGINE / CHARACTER MATRIX"
-        title="角色 × 维度矩阵"
-        description="紧凑查看真实角色向量、极端值与近似角色；发布验证仍由正式引擎执行。"
+        eyebrow="内容 / 人物倾向"
+        title="人物倾向总览"
+        description="集中查看人物倾向设置、极端值和相近人物；最终结果仍由已确认的匹配规则计算。"
       />
       <div className="matrix-layout">
         <div className="matrix-scroll">
           <table className="character-matrix">
-            <caption>当前 Draft 全局八维矩阵</caption>
+            <caption>当前草稿的八项通用倾向</caption>
             <thead>
               <tr>
                 <th scope="col">角色</th>
@@ -638,8 +636,8 @@ export function CharacterMatrixView() {
         <aside className="studio-panel similarity-panel">
           <div className="panel-heading">
             <div>
-              <div className="section-kicker">TOP SIMILARITIES</div>
-              <h2>最近角色对</h2>
+              <div className="section-kicker">相近人物</div>
+              <h2>最相近的人物</h2>
             </div>
           </div>
           <ol>
@@ -649,7 +647,7 @@ export function CharacterMatrixView() {
                   <strong>
                     {pair.a} / {pair.b}
                   </strong>
-                  <small>RMS 距离</small>
+                  <small>倾向差异</small>
                 </div>
                 <output>{pair.distance.toFixed(2)}</output>
               </li>

@@ -34,7 +34,8 @@ export async function POST(request: NextRequest) {
     });
     // Core claim is already durable. If projection fails, retain the cookie and return an error;
     // retrying the same canonical claim safely reconciles analytics/referral/ledger effects.
-    if (principal) await runtime.growth?.lifecycle.reconcileUser(principal.userId);
+    if (principal)
+      await runtime.growth?.lifecycle.reconcileUser(principal.userId, 'CLAIM_RECONCILIATION');
     const response = jsonNoStore({
       saved: true,
       outcome: claim.outcome,

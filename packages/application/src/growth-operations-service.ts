@@ -67,7 +67,15 @@ export class GrowthOperationsService {
         },
         profiles: {
           snapshotCount: await tx.profiles.count(),
+          versionDistribution: await tx.profiles.versionDistribution(),
           confidenceDistribution: await tx.profiles.confidenceDistribution(),
+          coverageDistribution: await tx.profiles.coverageDistribution(),
+          diagnostics: await tx.profiles.diagnostics(),
+          enginePolicy: {
+            current: 'STAGE_PROFILE_V2',
+            sourceModel: 'CANONICAL_TEST_FAMILY_WORLD_NORMALIZED_V1',
+            mutableInStudio: false,
+          },
         },
       };
     });

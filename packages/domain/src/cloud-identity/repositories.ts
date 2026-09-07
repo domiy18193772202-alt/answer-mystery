@@ -7,6 +7,7 @@ import type {
   AuthIdentity,
   AuthSessionCredential,
   AuthProvider,
+  LocalMockCredential,
   GuestSessionCredential,
   IdentityClaim,
   IdentityClaimId,
@@ -39,6 +40,12 @@ export interface AuthIdentityRepository {
     provider: AuthProvider,
     providerSubject: string,
   ): Promise<AuthIdentity | undefined>;
+}
+
+export interface LocalMockCredentialRepository {
+  create(credential: LocalMockCredential): Promise<LocalMockCredential>;
+  findByLoginName(loginNameNormalized: string): Promise<LocalMockCredential | undefined>;
+  findByAuthIdentityId(authIdentityId: string): Promise<LocalMockCredential | undefined>;
 }
 
 export interface GuestSessionCredentialRepository {
@@ -132,6 +139,7 @@ export interface CloudIdentityRepositories {
   readonly anonymousIdentities: AnonymousIdentityRepository;
   readonly users: UserRepository;
   readonly authIdentities: AuthIdentityRepository;
+  readonly localMockCredentials: LocalMockCredentialRepository;
   readonly guestSessionCredentials: GuestSessionCredentialRepository;
   readonly authSessionCredentials: AuthSessionCredentialRepository;
   readonly testAttempts: TestAttemptRepository;

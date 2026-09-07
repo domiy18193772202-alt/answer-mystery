@@ -29,6 +29,17 @@ export async function GET(request: Request) {
     const latestPublication = [...snapshot.publications].sort((left, right) =>
       right.publishedAt.localeCompare(left.publishedAt),
     )[0];
+    const canViewOperations = ['owner', 'admin', 'finance', 'analyst'].includes(actor.role);
+    const canViewUsers = actor.permissions.includes('VIEW_USERS');
+    const [operations, registeredUsers, guestUsers] = await Promise.all([
+      canViewOperations ? runtimeState.growth.snapshot(actor) : Promise.resolve(null),
+      canViewUsers
+        ? runtimeState.users.list(actor, { status: 'REGISTERED', limit: 1, offset: 0 })
+        : Promise.resolve(null),
+      canViewUsers
+        ? runtimeState.users.list(actor, { status: 'GUEST', limit: 1, offset: 0 })
+        : Promise.resolve(null),
+    ]);
     const dashboard = {
       worldCount: snapshot.worlds.length,
       testCount: snapshot.tests.length,
@@ -38,6 +49,16 @@ export async function GET(request: Request) {
       questionCount: snapshot.questions.length,
       latestPublication: latestPublication ?? null,
       validationWarnings: validations.reduce((sum, [, report]) => sum + report.warnings.length, 0),
+      validationBlockers: validations.reduce((sum, [, report]) => sum + report.blockers.length, 0),
+      registeredUsers: registeredUsers?.total ?? null,
+      guestUsers: guestUsers?.total ?? null,
+      todayStarted: operations ? (operations.analytics.todayEventCounts.test_started ?? 0) : null,
+      todayCompleted: operations
+        ? (operations.analytics.todayEventCounts.test_completed ?? 0)
+        : null,
+      todaySaved: operations ? (operations.analytics.todayEventCounts.identity_claimed ?? 0) : null,
+      returningUsers: operations?.analytics.returningUsers ?? null,
+      orderCount: operations?.orders.length ?? null,
     };
     return privateJson({
       ok: true,

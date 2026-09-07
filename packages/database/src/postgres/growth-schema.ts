@@ -42,8 +42,20 @@ export const profileSnapshots = pgTable(
       'profile_owner_xor',
       sql`(${t.ownerId} is not null) <> (${t.anonymousOwnerId} is not null)`,
     ),
+    check(
+      'profile_version_check',
+      sql`${t.profileVersion} in ('STAGE_PROFILE_V1','STAGE_PROFILE_V2')`,
+    ),
+    check('profile_version_data_check', sql`${t.data}->>'profileVersion' = ${t.profileVersion}`),
     uniqueIndex('profile_user_source_unique').on(t.ownerId, t.sourceFingerprint),
     uniqueIndex('profile_guest_source_unique').on(t.anonymousOwnerId, t.sourceFingerprint),
+    index('profile_user_timeline_idx').on(t.ownerId, t.profileVersion, t.generatedAt, t.id),
+    index('profile_guest_timeline_idx').on(
+      t.anonymousOwnerId,
+      t.profileVersion,
+      t.generatedAt,
+      t.id,
+    ),
   ],
 );
 export const profileSources = pgTable(
@@ -72,6 +84,9 @@ export const shareLinks = pgTable(
     sourceResultId: text('source_result_id').references(() => resultSnapshots.id, {
       onDelete: 'restrict',
     }),
+    sourceProfileId: text('source_profile_id').references(() => profileSnapshots.id, {
+      onDelete: 'restrict',
+    }),
     createdAt: instant('created_at').notNull(),
   },
   (t) => [
@@ -80,9 +95,18 @@ export const shareLinks = pgTable(
       sql`(${t.ownerId} is not null) <> (${t.anonymousOwnerId} is not null)`,
     ),
     check('share_public_code_format', sql`${t.publicCode} ~ '^[A-Za-z0-9_-]{43}$'`),
+    check(
+      'share_profile_source_check',
+      sql`(
+        (${t.snapshot}->>'kind' = 'PROFILE' and ${t.snapshot}->>'schemaVersion' = '2' and ${t.sourceProfileId} is not null and ${t.sourceResultId} is null)
+        or
+        (${t.snapshot}->>'kind' <> 'PROFILE' and ${t.snapshot}->>'schemaVersion' = '1' and ${t.sourceProfileId} is null)
+      )`,
+    ),
     uniqueIndex('share_public_code_unique').on(t.publicCode),
     uniqueIndex('share_user_request_unique').on(t.ownerId, t.requestId),
     uniqueIndex('share_guest_request_unique').on(t.anonymousOwnerId, t.requestId),
+    index('share_source_profile_idx').on(t.sourceProfileId),
   ],
 );
 export const referralAttributions = pgTable(

@@ -32,14 +32,14 @@ export function StudioPreviewFrame({ studioOrigin }: { studioOrigin: string }) {
       try {
         const value = event.data.preview;
         if (value?.kind !== 'studio-experience-preview' || value.readOnly !== true)
-          throw new Error('不是受支持的只读预览。');
+          throw new Error('这份内容暂时无法预览。');
         const definition = parsePublishedDefinitionResponse({
           ok: true,
           definition: value.definition,
         });
         const record = attemptRecordDtoSchema.parse(value.record);
         if (!definition || !record.result?.experience || record.testId !== definition.test.id)
-          throw new Error('预览契约不完整。');
+          throw new Error('预览内容不完整，请返回上一步检查后重试。');
         setPreview({
           definition,
           record,
@@ -59,8 +59,8 @@ export function StudioPreviewFrame({ studioOrigin }: { studioOrigin: string }) {
   if (!preview)
     return (
       <main className="studio-preview-waiting">
-        <h1>Client 只读预览</h1>
-        <p>{error || '等待已登录 Studio 发送通过 Engine 计算的草稿示例。'}</p>
+        <h1>内容只读预览</h1>
+        <p>{error || '等待运营后台发送草稿预览。'}</p>
       </main>
     );
   const { definition, record } = preview;
@@ -76,8 +76,8 @@ export function StudioPreviewFrame({ studioOrigin }: { studioOrigin: string }) {
       }
     >
       <aside className="studio-preview-banner">
-        <strong>DRAFT · 只读预览</strong>
-        <span>正式 Client 组件 / 合成回答 / 无用户记录</span>
+        <strong>草稿 · 只读预览</strong>
+        <span>仅用于检查显示效果 · 不会保存为用户记录</span>
         {preview.screen === 'result' ? (
           <button type="button" onClick={() => setRecordOpen((value) => !value)}>
             {recordOpen ? '收起示例回答' : '查看示例回答'}
@@ -111,9 +111,7 @@ export function StudioPreviewFrame({ studioOrigin }: { studioOrigin: string }) {
           onCollection={() => undefined}
           onRetake={() => undefined}
           saved={false}
-          claiming={false}
           claimedFromGuest={false}
-          claimError={null}
           mockAuthEnabled={false}
         />
       )}

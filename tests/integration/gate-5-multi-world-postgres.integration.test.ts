@@ -286,7 +286,7 @@ describePostgres.sequential('Gate 5 multi-world real PostgreSQL matrix', () => {
         (select count(distinct trigger_name)::int from information_schema.triggers
           where trigger_schema = 'public') as triggers
     `;
-    expect(counts[0]).toEqual({ tables: 48, triggers: 38 });
+    expect(counts[0]).toEqual({ tables: 49, triggers: 38 });
 
     const root = assertSafeRootDatabaseUrl(ROOT_DATABASE_URL!);
     const upgradeDatabase = `answer_mystery_gate5_upgrade_${process.pid}_${Date.now()}`;

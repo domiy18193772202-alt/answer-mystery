@@ -51,6 +51,22 @@ export interface AuthIdentity {
   readonly disabledAt: Instant | null;
 }
 
+/**
+ * Development/test-only credential directory for the local mock provider.
+ * The human-facing login name never becomes the provider subject; it resolves
+ * to an existing server-generated mock AuthIdentity instead.
+ */
+export interface LocalMockCredential {
+  readonly id: string;
+  readonly authIdentityId: AuthIdentityId;
+  readonly loginNameNormalized: string;
+  readonly displayName: string;
+  readonly passwordHash: string;
+  readonly passwordSalt: string;
+  readonly passwordHashAlgorithm: 'scrypt-v1';
+  readonly createdAt: Instant;
+}
+
 export interface GuestSessionCredential {
   readonly id: GuestSessionId;
   readonly anonymousIdentityId: AnonymousIdentityId;
@@ -242,6 +258,7 @@ export type CloudIdentityContractErrorCode =
   | 'ATTEMPT_COMPLETION_INVALID'
   | 'DUPLICATE_ENTITY_ID'
   | 'DUPLICATE_AUTH_SUBJECT'
+  | 'DUPLICATE_LOCAL_LOGIN'
   | 'DUPLICATE_TOKEN_HASH'
   | 'DUPLICATE_AUTH_SESSION_TOKEN_HASH'
   | 'REFERENCE_NOT_FOUND'

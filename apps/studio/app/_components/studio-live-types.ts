@@ -14,6 +14,14 @@ export interface StudioDashboardData {
   readonly questionCount: number;
   readonly latestPublication: StudioAuthoringSnapshot['publications'][number] | null;
   readonly validationWarnings: number;
+  readonly validationBlockers: number;
+  readonly registeredUsers: number | null;
+  readonly guestUsers: number | null;
+  readonly todayStarted: number | null;
+  readonly todayCompleted: number | null;
+  readonly todaySaved: number | null;
+  readonly returningUsers: number | null;
+  readonly orderCount: number | null;
 }
 
 export interface StudioLiveState {
@@ -35,4 +43,9 @@ export interface StudioLiveState {
 export interface OperationStatus {
   readonly state: 'idle' | 'saving' | 'saved' | 'error' | 'conflict';
   readonly message: string;
+  readonly diagnostic?: {
+    readonly action: string;
+    readonly status: number;
+    readonly code: string;
+  };
 }

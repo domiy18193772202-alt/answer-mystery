@@ -60,24 +60,26 @@ describe('Gate 3C-R1 Client server-record contract', () => {
 
     expect(clientSources).not.toContain('@answer-mystery/database');
     expect(prototype).toContain("process.env.NODE_ENV !== 'production'");
-    expect(clientSources).toContain('保存到我的秘境');
-    expect(clientSources).toContain('本次会话保留');
+    expect(clientSources).toContain('保存到我的档案');
+    expect(clientSources).toContain('建立账号后，这次结果会自动保存，不需要重新测试。');
     expect(clientSources).not.toMatch(
       /当前开发账号|canonical ResultSnapshot|Mock Auth|开发服务器|本 Gate/,
     );
     expect(clientSources).not.toMatch(/跨设备同步已就绪|长期阶段画像|微信登录成功|手机号登录成功/);
   });
 
-  it('provides explicit answer, session, completion, and claim recovery messages', () => {
+  it('provides explicit answer, session, completion, and account-save recovery messages', () => {
     const hook = source('apps/client/app/_lib/use-three-kingdoms-guest-attempt.ts');
     const question = source('apps/client/app/_components/test/test-screens.tsx');
-    const result = source('apps/client/app/_components/result/result-screens.tsx');
+    const account = source('apps/client/app/_components/account/account-screen.tsx');
+    const accountClient = source('apps/client/app/_lib/account-client.ts');
 
     expect(hook).toContain('访客会话已失效');
     expect(hook).toContain('这个选择尚未保存');
     expect(hook).toContain('十二道选择尚未完整保存');
     expect(hook).toContain('保存未完成');
     expect(question).toContain('重试保存这一题');
-    expect(result).toContain('claimError');
+    expect(account).toContain('重试保存刚才的结果');
+    expect(accountClient).toContain('保存刚才记录时遇到短暂问题');
   });
 });

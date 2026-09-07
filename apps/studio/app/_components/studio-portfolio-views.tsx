@@ -61,9 +61,9 @@ export function PortfolioView() {
   return (
     <div className="studio-page portfolio-page">
       <PageHeader
-        eyebrow="CONTENT PORTFOLIO / PUBLISHED READINESS"
+        eyebrow="内容 / 整体检查"
         title="内容组合"
-        description="同一套 Draft Graph、Validation、Simulator 与不可变发布管线管理所有世界；这里不复制各世界业务代码，也不展示虚构运营数据。"
+        description="集中查看所有秘境的内容规模、检查结果和当前版本；没有真实数据时不会展示虚构运营指标。"
         actions={
           <button
             className="studio-button studio-button--primary"
@@ -91,19 +91,19 @@ export function PortfolioView() {
       {data.snapshot.tests.length === 0 ? (
         <EmptyState
           title="还没有可检查的内容组合"
-          description="先导入 Canonical 三国或经过验证的 Content Pack；导入只产生 Draft，不会自动发布。"
+          description="先导入经过检查的内容；导入后仍为草稿，不会自动发布。"
         />
       ) : (
         <div className="portfolio-table-wrap">
           <table className="portfolio-table">
-            <caption>Studio 内容组合、验证与发布状态</caption>
+            <caption>内容组合、检查与发布状态</caption>
             <thead>
               <tr>
                 <th>世界 / 测试</th>
                 <th>内容规模</th>
-                <th>Validation</th>
-                <th>Current</th>
-                <th>Draft revision</th>
+                <th>检查结果</th>
+                <th>当前状态</th>
+                <th>草稿修订</th>
                 <th>工作台</th>
               </tr>
             </thead>
@@ -206,10 +206,10 @@ export function ContentPackView() {
       setOutput(result);
       setLocalMessage(
         action === 'importContentPack'
-          ? '导入事务已完成；内容仍为 Draft，未自动发布。'
+          ? '导入已完成；内容仍为草稿，未自动发布。'
           : action === 'dryRunContentPack'
-            ? 'Dry Run 已完成；没有写入 Draft。'
-            : 'Schema、关系与 content hash 验证通过。',
+            ? '预检查已完成；没有写入草稿。'
+            : '格式、内容关系与文件一致性检查通过。',
       );
     } catch {
       // The shared Studio status exposes the safe server error.
@@ -232,7 +232,7 @@ export function ContentPackView() {
       });
       setPackText(JSON.stringify(result, null, 2));
       setOutput(result);
-      setLocalMessage('当前 Draft 已导出到编辑区；导出不含 session、管理员账号或用户数据。');
+      setLocalMessage('当前草稿已导出到编辑区；导出不含登录信息、管理员账号或用户数据。');
     } catch {
       // The shared Studio status exposes the safe server error.
     }
@@ -270,20 +270,20 @@ export function ContentPackView() {
   return (
     <div className="studio-page content-pack-page">
       <PageHeader
-        eyebrow="CONTENT PACK / CONTROLLED TRANSPORT"
-        title="Content Pack"
-        description="Content Pack 只负责传输：本地 Schema → Dry Run → 冲突检查 → Application Service → PostgreSQL Draft Graph → Audit。Import 永不自动发布。"
+        eyebrow="内容 / 内容包"
+        title="内容包管理"
+        description="在这里检查、预览和导入内容包。导入后内容仍为草稿，必须经过人工确认才可发布。"
       />
-      <section className="content-pack-boundary" aria-label="Content Pack 权威边界">
-        <strong>TRANSPORT ONLY</strong>
-        <span>Authoring Truth = PostgreSQL Draft Graph</span>
-        <span>Runtime Truth = Immutable Publication + Attempt Binding</span>
+      <section className="content-pack-boundary" aria-label="内容包使用说明">
+        <strong>仅用于内容传递</strong>
+        <span>导入前先检查格式与内容关系</span>
+        <span>导入后仍需人工确认，不会自动发布</span>
       </section>
       <div className="content-pack-layout">
         <section className="studio-panel content-pack-editor">
           <div className="panel-heading">
             <div>
-              <div className="section-kicker">VALIDATE / DRY RUN / IMPORT</div>
+              <div className="section-kicker">检查 / 预览 / 导入</div>
               <h2>受控导入</h2>
             </div>
             <input
@@ -302,11 +302,11 @@ export function ContentPackView() {
             </button>
           </div>
           <FormField
-            label="Content Pack JSON"
-            hint="单个请求最大 512 KiB；意外字段、错误关系、危险 URL 与错误 hash 会被拒绝。"
+            label="内容包文件"
+            hint="单个文件最大 512 KiB；不符合格式、内容关系错误或包含危险链接时会被拒绝。"
           >
             <textarea
-              aria-label="Content Pack JSON"
+              aria-label="内容包文件内容"
               onChange={(event) => setPackText(event.target.value)}
               placeholder="粘贴或选择一个 .content-pack.json 文件"
               spellCheck={false}
@@ -320,7 +320,7 @@ export function ContentPackView() {
               onClick={() => swallow(runPackCommand('validateContentPack'))}
               type="button"
             >
-              Validate
+              检查格式
             </button>
             <button
               className="studio-button"
@@ -328,7 +328,7 @@ export function ContentPackView() {
               onClick={() => swallow(runPackCommand('dryRunContentPack'))}
               type="button"
             >
-              Dry Run
+              预检查
             </button>
             <button
               className="studio-button studio-button--primary"
@@ -336,7 +336,7 @@ export function ContentPackView() {
               onClick={() => swallow(runPackCommand('importContentPack'))}
               type="button"
             >
-              Import as Draft
+              导入为草稿
             </button>
             <button className="studio-button" disabled={!packText} onClick={download} type="button">
               下载当前 JSON
@@ -351,9 +351,9 @@ export function ContentPackView() {
         </section>
 
         <aside className="studio-panel content-pack-side">
-          <div className="section-kicker">EXPORT / ROUND TRIP</div>
-          <h2>从 Draft 导出</h2>
-          <p>导出用于备份、审阅与迁移；不会导出凭证、session、管理员 ID 或真实用户数据。</p>
+          <div className="section-kicker">导出 / 备份</div>
+          <h2>从草稿导出</h2>
+          <p>导出用于备份、审阅与内容转移；不会导出登录信息、管理员账号或真实用户数据。</p>
           {selectedTest ? (
             <>
               <FormField label="测试">
@@ -374,16 +374,16 @@ export function ContentPackView() {
                 onClick={() => swallow(exportDraft())}
                 type="button"
               >
-                导出当前 Draft
+                导出当前草稿
               </button>
             </>
           ) : (
             <p>暂无可导出的测试。</p>
           )}
           <div className="content-pack-imports">
-            <strong>不可变导入记录</strong>
+            <strong>内容包导入记录</strong>
             {data.snapshot.contentPackImports.length === 0 ? (
-              <span>尚无 Content Pack 导入记录</span>
+              <span>尚无内容包导入记录</span>
             ) : (
               <ol>
                 {[...data.snapshot.contentPackImports].reverse().map((record) => (

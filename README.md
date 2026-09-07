@@ -2122,3 +2122,30 @@ ANSWER_MYSTERY_GATE_0=READY_FOR_REVIEW
 ```
 
 这是一款测试驱动的开放式人格养成产品，而不是测试题集合。
+
+---
+
+# 51. 当前 Stage Profile V2 架构真相
+
+Gate 8 在不改写 V1 与历史结果的前提下，将阶段画像升级为可长期积累的版本化检查点：
+
+```text
+immutable completed ResultSnapshot
+→ latest result per logical test family
+→ within-world aggregation
+→ equal-weight world normalization
+→ evidence / maturity / change / stability
+→ append-only STAGE_PROFILE_V2 checkpoint
+```
+
+关键边界：
+
+- 复测保留全部历史，但同一 test family 在当前静态画像中只有一个 canonical observation；
+- 新结果、Guest claim 与缺失检查点 reconciliation 都有明确原因和幂等约束；
+- legacy 用户只在实际 reconciliation 时间获得一个 baseline，不伪造过去的 V2 时间线；
+- 推荐由 catalog、探索缺口、coverage 与 retake evidence 确定性地产生；
+- PROFILE 分享绑定不可变检查点，只公开严格 allowlist；
+- 支付、能量、奖励、邀请、订单和分享行为不能改变人格；
+- Studio 只能查看版本、覆盖、成熟度、复测和诊断，不能动态调整算法或读取原始答案。
+
+完整产品、算法、迁移与隐私合同见根目录 `DESIGN.md` 的“Gate 8 Stage Profile V2 truth contract”。

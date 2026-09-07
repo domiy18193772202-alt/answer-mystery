@@ -19,7 +19,14 @@ import {
 } from '../shared/client-ui';
 import { Topbar, BackButton } from '../navigation/client-chrome';
 import { ShareAction } from '../growth/share-action';
-import { CharacterResultDetails } from './character-result-details';
+import { ResultEvolutionPanel } from '../growth/result-evolution-panel';
+import {
+  ResultAdvancedAnalysis,
+  ResultDifferences,
+  ResultRelatedCharacters,
+  ResultWhyMatch,
+} from './character-result-details';
+import { roundResultSimilarity } from './result-experience-projection';
 
 const RESULT_PARTICLES = [
   { x: 21, y: 34, size: 2, delay: 0 },
@@ -78,15 +85,15 @@ export function ResultRevealScreen({
 
   useEffect(() => {
     const target = result.displaySimilarity;
+    const roundedTarget = roundResultSimilarity(target);
     if (reducedMotion) {
       const reducedSync = window.setTimeout(() => {
-        setDisplayScore(target);
+        setDisplayScore(roundedTarget);
         setParticlesVisible(false);
       }, 0);
       return () => window.clearTimeout(reducedSync);
     }
 
-    const precision = String(target).split('.')[1]?.length ?? 0;
     let animationFrame: number | null = null;
     let startedAt: number | null = null;
     const particleStart = window.setTimeout(() => setParticlesVisible(true), 0);
@@ -97,11 +104,11 @@ export function ResultRevealScreen({
         startedAt ??= timestamp;
         const progress = Math.min((timestamp - startedAt) / 720, 1);
         const eased = 1 - (1 - progress) ** 3;
-        setDisplayScore(Number((target * eased).toFixed(precision)));
+        setDisplayScore(Math.round(roundedTarget * eased));
         if (progress < 1) {
           animationFrame = window.requestAnimationFrame(tick);
         } else {
-          setDisplayScore(target);
+          setDisplayScore(roundedTarget);
           animationFrame = null;
         }
       };
@@ -189,10 +196,10 @@ export function ResultRevealScreen({
         </h1>
         <p>{result.oneLineResult}</p>
         <div className="reveal-screen__score">
-          <strong aria-label={`契合度 ${result.displaySimilarity}%`}>
+          <strong aria-label={`契合度 ${roundResultSimilarity(result.displaySimilarity)}%`}>
             <span className="reveal-screen__score-animated">{displayScore}</span>
             <span aria-hidden="true" className="reveal-screen__score-reduced">
-              {result.displaySimilarity}
+              {roundResultSimilarity(result.displaySimilarity)}
             </span>
           </strong>
           <span>
@@ -209,6 +216,79 @@ export function ResultRevealScreen({
   );
 }
 
+function ResultActions({
+  attemptId,
+  mockAuthEnabled,
+  onCollection,
+  onHome,
+  onMystery,
+  onRetake,
+  onSave,
+  onToggleRecord,
+  recordOpen = false,
+  saved,
+  showBenefits = false,
+  showRecordToggle = false,
+}: {
+  attemptId?: string;
+  mockAuthEnabled: boolean;
+  onCollection: () => void;
+  onHome: () => void;
+  onMystery: () => void;
+  onRetake: () => void;
+  onSave: () => void;
+  onToggleRecord?: () => void;
+  recordOpen?: boolean;
+  saved: boolean;
+  showBenefits?: boolean;
+  showRecordToggle?: boolean;
+}) {
+  return (
+    <div className="result-actions">
+      {mockAuthEnabled ? (
+        <>
+          <PrimaryCTA
+            ariaLabel={saved ? '已保存到我的档案' : '保存到我的档案'}
+            disabled={saved}
+            onClick={onSave}
+            trail={saved ? '已保存' : '保存'}
+          >
+            {saved ? '已保存到我的档案' : '保存到我的档案'}
+          </PrimaryCTA>
+          {!saved && showBenefits ? (
+            <ul className="result-save-benefits">
+              <li>以后重新查看这次测试</li>
+              <li>继续探索不同秘境，形成长期档案</li>
+              <li>再次测试时，看见变化与稳定倾向</li>
+            </ul>
+          ) : null}
+        </>
+      ) : (
+        <p className="runtime-note">保存功能尚未开放；你仍可查看并重新完成本次测试。</p>
+      )}
+      {saved ? (
+        <>
+          <SecondaryCTA onClick={onMystery}>查看我的秘境</SecondaryCTA>
+          <SecondaryCTA onClick={onCollection}>查看身份图鉴</SecondaryCTA>
+        </>
+      ) : null}
+      <SecondaryCTA onClick={onRetake}>再测一次</SecondaryCTA>
+      <SecondaryCTA onClick={onHome}>返回首页</SecondaryCTA>
+      {attemptId ? <ShareAction target={{ kind: 'RESULT', attemptId }} /> : null}
+      {showRecordToggle && onToggleRecord ? (
+        <button
+          aria-expanded={recordOpen}
+          className="text-action"
+          onClick={onToggleRecord}
+          type="button"
+        >
+          {recordOpen ? '收起本次记录' : '查看本次记录'}
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
 export function ResultScreen({
   previewOnly = false,
   attemptId,
@@ -222,9 +302,7 @@ export function ResultScreen({
   onCollection,
   onRetake,
   saved,
-  claiming,
   claimedFromGuest,
-  claimError,
   mockAuthEnabled,
   definition,
   world,
@@ -241,9 +319,7 @@ export function ResultScreen({
   onCollection: () => void;
   onRetake: () => void;
   saved: boolean;
-  claiming: boolean;
   claimedFromGuest: boolean;
-  claimError: string | null;
   mockAuthEnabled: boolean;
   definition: PublishedClientDefinition;
   world: RuntimeWorld;
@@ -265,153 +341,170 @@ export function ResultScreen({
             image={visual.image}
             imageAlt={visual.imageAlt}
             name={result.displayName}
-            score={result.displaySimilarity}
+            score={roundResultSimilarity(result.displaySimilarity)}
             statement={result.oneLineResult}
           />
         </section>
-        {result.experience ? <CharacterResultDetails experience={result.experience} /> : null}
-        <div className="result-chapters">
-          {!result.experience ? (
-            <section className="result-chapter result-chapter--why">
-              <div className="result-chapter__heading">
-                <span>02</span>
+        {result.experience ? (
+          <div className="result-report character-result-details">
+            <ResultWhyMatch experience={result.experience} />
+            <ResultDifferences experience={result.experience} />
+            {!previewOnly ? (
+              attemptId ? (
+                <ResultEvolutionPanel attemptId={attemptId} />
+              ) : (
+                <section className="gate8-evolution">
+                  <span className="eyebrow">阶段记录 / EVOLUTION</span>
+                  <h2>这次为长期档案新增了什么</h2>
+                  <p>
+                    这是你的第一条阶段记录。以后再次测试时，我们会告诉你哪些倾向发生了变化，哪些一直比较稳定。
+                  </p>
+                </section>
+              )
+            ) : null}
+            <ResultRelatedCharacters experience={result.experience} />
+            {!previewOnly ? (
+              <section className="result-product-save" aria-labelledby="result-save-title">
                 <div>
-                  <Eyebrow>WHY / 为什么是这个身份</Eyebrow>
-                  <h2>你的 {definition.questions.length} 次取舍，汇成了这三条线索。</h2>
+                  <p className="profile-kicker">{saved ? '已收入档案' : '把这次探索留下来'}</p>
+                  <h2 id="result-save-title">
+                    {saved ? '这次结果已经保存在你的档案里。' : '保存这次值得回看的结果。'}
+                  </h2>
+                  <p className="discovery-note">
+                    {saved
+                      ? claimedFromGuest
+                        ? '保存前后的答案、人物结果与契合程度保持不变；以后可以随时重新查看。'
+                        : '这次探索已经保留；以后可以随时重新查看。'
+                      : '建立账号后，这次结果会自动保存，不需要重新测试。'}
+                  </p>
                 </div>
-              </div>
-              <div className="reason-list">
-                {result.threeReasons.map((reason, index) => (
-                  <article key={reason}>
-                    <span>{String(index + 1).padStart(2, '0')}</span>
-                    <h2>{reason}</h2>
-                  </article>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          <section className="result-chapter result-chapter--traits">
-            <div className="result-chapter__heading">
-              <span>03</span>
-              <div>
-                <Eyebrow>TRAITS / 身份关键词</Eyebrow>
-                <h2>{result.fourKeywords.join('、')}</h2>
-              </div>
-            </div>
-            <TraitRow traits={result.fourKeywords} />
-          </section>
-
-          {!previewOnly ? (
-            <>
-              <section className="result-chapter result-chapter--archive">
-                <div className="result-chapter__heading">
-                  <span>04</span>
-                  <div>
-                    <Eyebrow>{saved ? 'SAVED / 已收入秘境' : 'THIS JOURNEY / 本次探索'}</Eyebrow>
-                    <h2>{saved ? '这次探索已收入你的秘境。' : '这次探索暂留在当前会话中。'}</h2>
-                  </div>
-                </div>
-                <p className="discovery-note">
-                  {saved
-                    ? claimedFromGuest
-                      ? '保存前后的答案、身份与契合度保持不变；你可以在“我的秘境”重新查看这次探索。'
-                      : '这次探索已经保留；你可以在“我的秘境”重新查看它。'
-                    : '刷新页面后仍会显示同一份结果；若会话失效，这次未保存的探索将无法找回。'}
-                </p>
+                <ResultActions
+                  attemptId={attemptId}
+                  mockAuthEnabled={mockAuthEnabled}
+                  onCollection={onCollection}
+                  onHome={onHome}
+                  onMystery={onMystery}
+                  onRetake={onRetake}
+                  onSave={onSave}
+                  saved={saved}
+                  showBenefits
+                />
               </section>
-
-              <section className="result-chapter result-chapter--next">
-                <div className="result-chapter__heading">
-                  <span>05</span>
-                  <div>
-                    <Eyebrow>WHAT NEXT / 接下来</Eyebrow>
-                    <h2>
-                      {saved
-                        ? '已保存到我的秘境；现在可以查看档案、身份图鉴，或新增一次测试。'
-                        : '先看完整结果，再决定是否保存。'}
-                    </h2>
-                  </div>
-                </div>
-                <div className="result-actions">
-                  {mockAuthEnabled ? (
-                    <>
-                      <PrimaryCTA
-                        ariaLabel={saved ? '已保存到我的秘境' : '保存到我的秘境'}
-                        disabled={saved || claiming}
-                        onClick={onSave}
-                        trail={saved ? '已保存' : claiming ? '保存中' : '保存'}
-                      >
-                        {saved
-                          ? '已保存到我的秘境'
-                          : claiming
-                            ? '正在收入我的秘境'
-                            : '保存到我的秘境'}
-                      </PrimaryCTA>
-                      <p className="runtime-note">
-                        保存结果，累积阶段画像，收藏不同世界的身份。当前为本地账号演练，未接入真实登录。
-                      </p>
-                    </>
-                  ) : (
-                    <p className="runtime-note">保存功能尚未开放；你仍可查看并重新完成本次测试。</p>
-                  )}
-                  {claimError ? (
-                    <p aria-live="polite" className="runtime-message runtime-message--error">
-                      {claimError}
-                    </p>
-                  ) : null}
-                  {saved ? (
-                    <>
-                      <SecondaryCTA onClick={onMystery}>查看我的秘境</SecondaryCTA>
-                      <SecondaryCTA onClick={onCollection}>查看身份图鉴</SecondaryCTA>
-                      <SecondaryCTA onClick={onRetake}>再测一次</SecondaryCTA>
-                    </>
-                  ) : null}
-                  <SecondaryCTA onClick={onHome}>返回首页</SecondaryCTA>
-                  {attemptId ? <ShareAction target={{ kind: 'RESULT', attemptId }} /> : null}
+            ) : (
+              <section className="result-preview-note">
+                <p>这是只读结果预览，不会创建或保存真实用户记录。</p>
+              </section>
+            )}
+            <ResultAdvancedAnalysis experience={result.experience}>
+              {!previewOnly ? (
+                <section className="result-answer-record" aria-labelledby="answer-record-title">
+                  <h3 id="answer-record-title">完整答题记录</h3>
+                  <p>如需回看，可以展开本次问题与选择；这里不会展示内部计算数据。</p>
                   <button
+                    aria-controls="result-answer-record-list"
                     aria-expanded={recordOpen}
                     className="text-action"
                     onClick={onToggleRecord}
                     type="button"
                   >
-                    {recordOpen ? '收起本次记录' : '查看本次记录'}
+                    {recordOpen ? '收起完整答题记录' : '查看完整答题记录'}
                   </button>
+                  {recordOpen ? (
+                    <ol id="result-answer-record-list">
+                      {answerRecord.map((answer, index) => (
+                        <li key={answer.questionId}>
+                          <span>{String(index + 1).padStart(2, '0')}</span>
+                          <div>
+                            <strong>{answer.question}</strong>
+                            <p>{answer.option}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : null}
+                </section>
+              ) : null}
+            </ResultAdvancedAnalysis>
+          </div>
+        ) : (
+          <>
+            <div className="result-chapters">
+              <section className="result-chapter result-chapter--why">
+                <div className="result-chapter__heading">
+                  <span>02</span>
+                  <div>
+                    <Eyebrow>WHY / 为什么是这个身份</Eyebrow>
+                    <h2>你的 {definition.questions.length} 次取舍，汇成了这三条线索。</h2>
+                  </div>
+                </div>
+                <div className="reason-list">
+                  {result.threeReasons.map((reason, index) => (
+                    <article key={reason}>
+                      <span>{String(index + 1).padStart(2, '0')}</span>
+                      <h2>{reason}</h2>
+                    </article>
+                  ))}
                 </div>
               </section>
-            </>
-          ) : (
-            <p className="runtime-note">
-              本页为 Studio 合成回答的只读预览；没有创建用户测试、Guest
-              Claim、阶段画像、分享或付费记录。
-            </p>
-          )}
-        </div>
-        {recordOpen ? (
-          <section className="record-panel result-chapter">
-            <div className="result-chapter__heading">
-              <span>06</span>
-              <div>
-                <Eyebrow>本次记录 / ANSWER RECORD</Eyebrow>
-                <h2>{definition.questions.length} 次选择留下的线索</h2>
-              </div>
-            </div>
-            <ol>
-              {answerRecord.map((answer, index) => (
-                <li data-answer-code={answer.code} key={answer.questionId}>
-                  <span>{String(index + 1).padStart(2, '0')}</span>
+              <section className="result-chapter result-chapter--traits">
+                <div className="result-chapter__heading">
+                  <span>03</span>
                   <div>
-                    <strong>
-                      <span className="record-answer-code">{answer.code}</span>
-                      {answer.question}
-                    </strong>
-                    <p>{answer.option}</p>
+                    <Eyebrow>TRAITS / 身份关键词</Eyebrow>
+                    <h2>{result.fourKeywords.join('、')}</h2>
                   </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-        ) : null}
+                </div>
+                <TraitRow traits={result.fourKeywords} />
+              </section>
+              {!previewOnly ? (
+                <section className="result-chapter result-chapter--next">
+                  <div className="result-chapter__heading">
+                    <span>04</span>
+                    <div>
+                      <Eyebrow>WHAT NEXT / 接下来</Eyebrow>
+                      <h2>{saved ? '这次结果已经保存。' : '把这次结果留在档案里。'}</h2>
+                    </div>
+                  </div>
+                  <ResultActions
+                    attemptId={attemptId}
+                    mockAuthEnabled={mockAuthEnabled}
+                    onCollection={onCollection}
+                    onHome={onHome}
+                    onMystery={onMystery}
+                    onRetake={onRetake}
+                    onSave={onSave}
+                    onToggleRecord={onToggleRecord}
+                    recordOpen={recordOpen}
+                    saved={saved}
+                    showRecordToggle
+                  />
+                </section>
+              ) : null}
+            </div>
+            {recordOpen ? (
+              <section className="record-panel result-chapter">
+                <div className="result-chapter__heading">
+                  <span>05</span>
+                  <div>
+                    <Eyebrow>本次记录 / ANSWER RECORD</Eyebrow>
+                    <h2>{definition.questions.length} 次选择留下的线索</h2>
+                  </div>
+                </div>
+                <ol>
+                  {answerRecord.map((answer, index) => (
+                    <li data-answer-code={answer.code} key={answer.questionId}>
+                      <span>{String(index + 1).padStart(2, '0')}</span>
+                      <div>
+                        <strong>{answer.question}</strong>
+                        <p>{answer.option}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ) : null}
+          </>
+        )}
       </main>
     </div>
   );
@@ -478,7 +571,7 @@ export function ShareScreen({
             image={visual.image}
             imageAlt={visual.imageAlt}
             name={result.displayName}
-            score={result.displaySimilarity}
+            score={roundResultSimilarity(result.displaySimilarity)}
             statement={result.oneLineResult}
             traits={result.fourKeywords}
             worldName={world.title}

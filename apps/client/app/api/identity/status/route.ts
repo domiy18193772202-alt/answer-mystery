@@ -9,7 +9,11 @@ export async function GET(request: NextRequest) {
     const runtime = getServerRuntime();
     const principal = await resolveMockPrincipal(request, runtime);
     if (principal)
-      return growthJson({ state: 'AUTHENTICATED', localAuthAvailable: runtime.mockAuth !== null });
+      return growthJson({
+        state: 'AUTHENTICATED',
+        localAuthAvailable: runtime.mockAuth !== null,
+        account: await runtime.mockAuth?.account(principal),
+      });
     if (request.cookies.has(MOCK_AUTH_SESSION_COOKIE))
       throw new GrowthApplicationError('AUTH_REQUIRED');
     const guest = request.cookies.get(GUEST_SESSION_COOKIE)?.value;

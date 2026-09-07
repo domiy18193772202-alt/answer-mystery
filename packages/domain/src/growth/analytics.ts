@@ -8,6 +8,11 @@ export const ANALYTICS_EVENTS = [
   'save_archive_cta_viewed',
   'identity_claimed',
   'profile_viewed',
+  'profile_checkpoint_created',
+  'profile_timeline_viewed',
+  'retake_completed',
+  'profile_share_created',
+  'next_mystery_selected',
   'collection_viewed',
   'share_created',
   'share_opened',
@@ -32,6 +37,8 @@ export const CLIENT_ANALYTICS_EVENTS = [
   'result_viewed',
   'save_archive_cta_viewed',
   'profile_viewed',
+  'profile_timeline_viewed',
+  'next_mystery_selected',
   'collection_viewed',
   'offer_viewed',
 ] as const;
@@ -54,6 +61,7 @@ export interface FunnelStep {
 }
 export interface AnalyticsSummary {
   readonly eventCounts: Readonly<Record<string, number>>;
+  readonly todayEventCounts: Readonly<Record<string, number>>;
   readonly funnel: readonly FunnelStep[];
   readonly shareFunnel: readonly FunnelStep[];
   readonly newUsers: number;

@@ -35,9 +35,9 @@ export function SimulatorView() {
   return (
     <div className="studio-page simulator-page">
       <PageHeader
-        eyebrow="ENGINE / MODEL SIMULATOR"
-        title="模型模拟器"
-        description="调用正式 Personality Engine，以 seeded PRNG 运行可重复的 Draft 模拟；没有生产行为数据时不会生成伪指标。"
+        eyebrow="内容检查 / 结果模拟"
+        title="结果模拟"
+        description="使用当前草稿运行可重复的本地结果模拟；没有真实使用数据时不会生成虚构指标。"
         actions={
           <button
             className="studio-button studio-button--primary"
@@ -52,34 +52,34 @@ export function SimulatorView() {
       {!selectedTest ? (
         <EmptyState
           title="没有可模拟测试"
-          description="创建并补全测试、问题、选项、权重与角色模型后再运行。"
+          description="创建并补全测试、问题、选项、匹配设置和人物资料后再运行。"
         />
       ) : (
         <>
           <div className="simulation-run-strip">
             <div>
-              <span>RUN STATUS</span>
+              <span>运行状态</span>
               <strong>
-                {status.state === 'saving' ? '正式引擎计算中' : result ? '计算完成' : '等待运行'}
+                {status.state === 'saving' ? '正在计算' : result ? '计算完成' : '等待运行'}
               </strong>
             </div>
             <ol>
               <li className={result || status.state === 'saving' ? 'is-reached' : ''}>
-                读取 Draft
+                读取当前草稿
               </li>
-              <li className={result ? 'is-reached' : ''}>正式引擎</li>
-              <li className={result ? 'is-reached' : ''}>诊断输出</li>
+              <li className={result ? 'is-reached' : ''}>计算结果</li>
+              <li className={result ? 'is-reached' : ''}>检查结果</li>
             </ol>
             <div>
-              <span>DETERMINISM</span>
-              <strong>{result ? `${result.seed} / ${result.sampleCount}` : 'Seeded'}</strong>
+              <span>复现信息</span>
+              <strong>{result ? `${result.seed} / ${result.sampleCount}` : '待运行'}</strong>
             </div>
           </div>
           <section className="simulator-workbench live-simulator-workbench">
             <aside className="simulation-config-panel">
               <div className="workbench-panel-heading">
                 <div>
-                  <span>RUN CONFIG</span>
+                  <span>运行设置</span>
                   <h2>模拟参数</h2>
                 </div>
               </div>
@@ -92,7 +92,7 @@ export function SimulatorView() {
                   ))}
                 </select>
               </FormField>
-              <FormField label="Seed">
+              <FormField label="复现编号">
                 <input
                   min={0}
                   max={4294967295}
@@ -118,8 +118,8 @@ export function SimulatorView() {
                   value={strategy}
                   onChange={(event) => setStrategy(event.target.value as typeof strategy)}
                 >
-                  <option value="random_uniform">random_uniform</option>
-                  <option value="structured_profiles">structured_profiles</option>
+                  <option value="random_uniform">均匀随机</option>
+                  <option value="structured_profiles">典型组合</option>
                 </select>
               </FormField>
               <button
@@ -132,7 +132,7 @@ export function SimulatorView() {
               </button>
               <dl className="simulation-facts">
                 <div>
-                  <dt>算法</dt>
+                  <dt>匹配规则版本</dt>
                   <dd>{selectedTest.algorithmVersion}</dd>
                 </div>
                 <div>
@@ -144,8 +144,8 @@ export function SimulatorView() {
             <div className="distribution-panel">
               <div className="workbench-panel-heading">
                 <div>
-                  <span>CHARACTER DISTRIBUTION</span>
-                  <h2>角色命中分布</h2>
+                  <span>人物分布</span>
+                  <h2>人物结果分布</h2>
                 </div>
                 {result ? (
                   <StatusChip tone="success">{result.durationMs.toFixed(2)} ms</StatusChip>
@@ -167,8 +167,8 @@ export function SimulatorView() {
             <aside className="warning-panel">
               <div className="workbench-panel-heading">
                 <div>
-                  <span>WARNING LIST</span>
-                  <h2>模型提示</h2>
+                  <span>检查提示</span>
+                  <h2>需要留意</h2>
                 </div>
                 <small>{result?.diagnostics.length ?? 0}</small>
               </div>
@@ -186,7 +186,7 @@ export function SimulatorView() {
                       result.diagnostics.map((diagnostic, index) => (
                         <li key={`${diagnostic.code}-${index}`}>
                           <div className="diagnostic-card">
-                            <span>{diagnostic.code}</span>
+                            <span>检查项 {index + 1}</span>
                             <strong>
                               {diagnostic.characterIds
                                 .map(
@@ -198,7 +198,7 @@ export function SimulatorView() {
                                 .join(' / ')}
                             </strong>
                             <p>
-                              值 {diagnostic.value.toFixed(4)} · 阈值 {diagnostic.threshold}
+                              当前值 {diagnostic.value.toFixed(4)} · 参考线 {diagnostic.threshold}
                             </p>
                           </div>
                         </li>
@@ -206,8 +206,8 @@ export function SimulatorView() {
                     )}
                   </ol>
                   <div className="warning-panel__note">
-                    <strong>{result.realBehaviorDataStatus}</strong>
-                    <p>模拟分布用于模型质量观察，不代表真实用户选择率、完成率或心理测量结论。</p>
+                    <strong>暂无真实使用数据</strong>
+                    <p>模拟分布仅用于检查内容，不代表真实用户选择率、完成率或心理测量结论。</p>
                   </div>
                 </>
               ) : null}
@@ -263,7 +263,7 @@ export function SimulatorView() {
           ) : null}
           <section className="studio-panel">
             <h2>跨世界模板化检查</h2>
-            <p>机械检查用于发现疑似模板、低贡献和向量重叠，不能代替内容与视觉总审。</p>
+            <p>自动检查用于发现疑似模板、影响过低和人物倾向过度相似，不能代替内容与视觉总审。</p>
             {data.templateFindings.length ? (
               <ol>
                 {data.templateFindings.map((finding, index) => (
@@ -380,7 +380,7 @@ function Distribution({
 export function ValidationView() {
   const { data, command, status } = useStudioLive();
   const [testId, setTestId] = useState(data?.snapshot.tests[0]?.id ?? '');
-  const [notes, setNotes] = useState('Gate 4 Studio validated publication.');
+  const [notes, setNotes] = useState('本地发布检查已通过。');
   const [publishStatus, setPublishStatus] = useState<'internal' | 'published'>('published');
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [offlineOpen, setOfflineOpen] = useState(false);
@@ -414,15 +414,15 @@ export function ValidationView() {
         action: 'offlineTest',
         testId: test.id,
         expectedRevision: test.revision,
-        reason: 'Offline from Studio publication panel after confirmation.',
+        reason: '管理员在发布面板确认下线当前版本。',
       }).then(() => setOfflineOpen(false)),
     );
   return (
     <div className="studio-page validation-page">
       <PageHeader
-        eyebrow="ENGINE / PUBLICATION VALIDATION"
-        title="发布验证"
-        description="锁定 Draft、验证 authoring graph 与模型、原子生成三类不可变版本，再切换 current pointer。"
+        eyebrow="内容 / 发布检查"
+        title="发布检查"
+        description="检查当前草稿是否完整。检查通过后可生成新的内容版本，并将它设为当前版本。"
       />
       {!test || !report ? (
         <EmptyState
@@ -434,11 +434,11 @@ export function ValidationView() {
           <section className="studio-panel validation-report">
             <div className="panel-heading">
               <div>
-                <div className="section-kicker">VALIDATION REPORT</div>
+                <div className="section-kicker">检查结果</div>
                 <h2>{test.name}</h2>
               </div>
               <StatusChip tone={report.valid ? 'success' : 'warning'}>
-                {report.valid ? 'READY' : `${report.blockers.length} BLOCKERS`}
+                {report.valid ? '可以发布' : `${report.blockers.length} 项必须处理`}
               </StatusChip>
             </div>
             <label className="test-select">
@@ -453,19 +453,19 @@ export function ValidationView() {
             </label>
             <div className="validation-summary">
               <div>
-                <span>Draft Revision</span>
+                <span>草稿修订</span>
                 <strong>R{report.draftRevision}</strong>
               </div>
               <div>
-                <span>Blocking errors</span>
+                <span>必须处理</span>
                 <strong>{report.blockers.length}</strong>
               </div>
               <div>
-                <span>Warnings</span>
+                <span>质量提示</span>
                 <strong>{report.warnings.length}</strong>
               </div>
               <div>
-                <span>Last published</span>
+                <span>当前版本</span>
                 <strong>{publications[0] ? `V${publications[0].versionNumber}` : '—'}</strong>
               </div>
             </div>
@@ -485,8 +485,8 @@ export function ValidationView() {
           <aside className="studio-panel publish-panel">
             <div className="workbench-panel-heading">
               <div>
-                <span>PUBLISH PANEL</span>
-                <h2>创建不可变版本</h2>
+                <span>发布准备</span>
+                <h2>生成新的内容版本</h2>
               </div>
             </div>
             <FormField label="发布状态">
@@ -494,8 +494,8 @@ export function ValidationView() {
                 value={publishStatus}
                 onChange={(event) => setPublishStatus(event.target.value as typeof publishStatus)}
               >
-                <option value="published">published · 切换 current</option>
-                <option value="internal">internal · 不公开</option>
+                <option value="published">设为当前版本</option>
+                <option value="internal">仅保存，不公开</option>
               </select>
             </FormField>
             <FormField label="发布说明">
@@ -503,15 +503,15 @@ export function ValidationView() {
             </FormField>
             <div className="publish-tuple">
               <div>
-                <span>TestVersion</span>
+                <span>测试内容</span>
                 <strong>V{(publications[0]?.versionNumber ?? 0) + 1}</strong>
               </div>
               <div>
-                <span>ModelVersion</span>
+                <span>人物匹配</span>
                 <strong>V{(publications[0]?.versionNumber ?? 0) + 1}</strong>
               </div>
               <div>
-                <span>ResultTemplateVersion</span>
+                <span>结果文案</span>
                 <strong>V{(publications[0]?.versionNumber ?? 0) + 1}</strong>
               </div>
             </div>
@@ -532,18 +532,20 @@ export function ValidationView() {
                 下线当前版本
               </button>
             ) : null}
-            <p className="commercial-boundary">发布失败会回滚全部版本与指针；Draft 内容保留。</p>
+            <p className="commercial-boundary">
+              如果发布没有完成，不会留下不完整版本；当前草稿仍会保留。
+            </p>
           </aside>
         </div>
       )}
       <StudioDialog
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
-        title="确认原子发布"
-        description="将创建三类不可变快照，并在同一 PostgreSQL transaction 中写入发布记录与审计。"
+        title="确认生成新版本"
+        description="将生成新的内容版本，并记录本次发布和操作人员。"
       >
         <div className="danger-dialog">
-          <p>草稿修订：R{test?.revision}。发布后历史版本不可修改或删除；修正需创建下一版本。</p>
+          <p>草稿修订：R{test?.revision}。生成后会保留这次内容记录；如需修正，请再生成下一版本。</p>
           <div className="dialog-actions">
             <button className="studio-button" onClick={() => setConfirmOpen(false)} type="button">
               返回检查
@@ -562,7 +564,7 @@ export function ValidationView() {
         open={offlineOpen}
         onClose={() => setOfflineOpen(false)}
         title="下线当前发布"
-        description="下线只会阻止新测试读取 current pointer；历史版本与历史答题结果继续可读。"
+        description="下线只会阻止新用户进入；已有版本和历史结果仍可查看。"
       >
         <div className="dialog-actions">
           <button className="studio-button" onClick={() => setOfflineOpen(false)} type="button">
@@ -621,29 +623,29 @@ export function PublicationsView() {
   return (
     <div className="studio-page">
       <PageHeader
-        eyebrow="SYSTEM / PUBLICATION HISTORY"
+        eyebrow="系统 / 发布记录"
         title="发布记录"
-        description="版本三元组和发布记录为追加写；每个历史版本都可通过 version number 读取。"
+        description="查看每次发布生成的内容版本、发布时间和操作人员。已有记录会持续保留。"
       />
       {data.snapshot.publications.length === 0 ? (
         <EmptyState
           title="还没有发布记录"
-          description="完成发布验证后会在这里看到不可变版本历史。"
+          description="完成发布检查后，会在这里看到每次生成的内容版本。"
         />
       ) : (
         <div className="history-table-wrap">
           <table className="history-table">
-            <caption>Studio publication history</caption>
+            <caption>内容发布记录</caption>
             <thead>
               <tr>
-                <th>Version</th>
-                <th>Published At</th>
-                <th>Published By</th>
-                <th>TestVersion</th>
-                <th>ModelVersion</th>
-                <th>ResultTemplateVersion</th>
-                <th>Status</th>
-                <th>Notes</th>
+                <th>版本</th>
+                <th>发布时间</th>
+                <th>操作人员</th>
+                <th>测试内容记录</th>
+                <th>人物匹配记录</th>
+                <th>结果文案记录</th>
+                <th>状态</th>
+                <th>说明</th>
               </tr>
             </thead>
             <tbody>
@@ -714,9 +716,9 @@ export function AuditView() {
   return (
     <div className="studio-page">
       <PageHeader
-        eyebrow="SYSTEM / AUDIT LOG"
-        title="审计日志"
-        description="每次最多读取 50 条追加写记录；before / after 已移除 token、secret、credential 与数据库地址字段。"
+        eyebrow="系统 / 操作记录"
+        title="操作记录"
+        description="每次最多读取 50 条记录；登录信息和数据服务地址等敏感信息不会在这里显示。"
       />
       <div className="list-toolbar">
         <label>
@@ -728,7 +730,7 @@ export function AuditView() {
             ))}
           </select>
         </label>
-        <span>已载入 {allRows.length} 条 · Cursor boundary 50</span>
+        <span>已载入 {allRows.length} 条 · 每次最多 50 条</span>
       </div>
       <div className="audit-timeline">
         {rows.map((entry) => (
@@ -742,10 +744,10 @@ export function AuditView() {
             </h2>
             <p>{entry.reason}</p>
             <details>
-              <summary>查看 sanitized before / after</summary>
+              <summary>查看变更前后</summary>
               <pre>{JSON.stringify({ before: entry.before, after: entry.after }, null, 2)}</pre>
             </details>
-            <small>Actor · {entry.actorId}</small>
+            <small>操作人员 · {entry.actorId}</small>
           </article>
         ))}
       </div>
@@ -771,15 +773,12 @@ export function CommercialView() {
   return (
     <div className="studio-page">
       <PageHeader
-        eyebrow="COMMERCIAL / DISPLAY CONFIG"
+        eyebrow="商业 / 展示设置"
         title="商业展示配置"
-        description="只管理发布内容中的 free result、deep report 与整数分价格；不接订单或支付。"
+        description="只管理发布内容中的免费结果、深度报告和展示价格；不连接订单或支付。"
       />
       {data.snapshot.commercialConfigs.length === 0 ? (
-        <EmptyState
-          title="没有商业展示配置"
-          description="在测试三栏编辑器的 Paywall 节点创建配置。"
-        />
+        <EmptyState title="没有商业展示配置" description="在测试编辑器的商业展示区域创建配置。" />
       ) : (
         <div className="entity-card-grid">
           {data.snapshot.commercialConfigs.map((config) => {
@@ -787,7 +786,7 @@ export function CommercialView() {
             return (
               <article className="entity-card commercial-card" id="price" key={config.testId}>
                 <div>
-                  <span>DISPLAY ONLY · R{config.revision}</span>
+                  <span>仅展示 · R{config.revision}</span>
                   <StatusChip tone="accent">非支付</StatusChip>
                 </div>
                 <h2>{test?.name ?? config.testId}</h2>
@@ -795,11 +794,11 @@ export function CommercialView() {
                 <p>{config.paywallTitle}</p>
                 <dl>
                   <div>
-                    <dt>Free result</dt>
+                    <dt>免费结果</dt>
                     <dd>{config.freeResultEnabled ? '显示' : '隐藏'}</dd>
                   </div>
                   <div>
-                    <dt>Deep report</dt>
+                    <dt>深度报告</dt>
                     <dd>{config.deepReportEnabled ? '显示' : '隐藏'}</dd>
                   </div>
                 </dl>

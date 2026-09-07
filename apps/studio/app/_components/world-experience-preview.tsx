@@ -51,8 +51,8 @@ export function WorldExperiencePreview() {
   if (!selectedTest)
     return (
       <EmptyState
-        title="没有完整世界规格"
-        description="在测试编辑器保存 World Experience、完整人物档案和真实素材后，再打开 Client 预览。"
+        title="没有可预览的完整内容"
+        description="请先在测试编辑器保存世界体验说明、完整人物档案和真实素材，再打开用户端预览。"
       />
     );
   const ids = new Set(
@@ -92,9 +92,9 @@ export function WorldExperiencePreview() {
   return (
     <div className="studio-page">
       <PageHeader
-        eyebrow="WORLD EXPERIENCE / CLIENT PREVIEW"
+        eyebrow="内容预览"
         title="世界与人物预览"
-        description="在正式 Client 中复用 Reveal / Result 组件。示例必须真实命中所选人物；只读，不产生用户、发布、Claim、奖励或订单记录。"
+        description="这里展示用户实际看到的揭晓与结果页面。示例会真实匹配所选人物；只读，不会产生用户、发布、游客归档、奖励或订单记录。"
       />
       <section className="studio-panel experience-preview-controls">
         <FormField label="世界 / 测试">
@@ -157,8 +157,8 @@ export function WorldExperiencePreview() {
               setNonce((n) => n + 1);
             }}
           >
-            <option value="reveal">Reveal</option>
-            <option value="result">Result</option>
+            <option value="reveal">揭晓页</option>
+            <option value="result">结果页</option>
           </select>
         </FormField>
         <label>
@@ -167,7 +167,7 @@ export function WorldExperiencePreview() {
             checked={reducedMotion}
             onChange={(e) => setReducedMotion(e.target.checked)}
           />{' '}
-          Reduced Motion
+          减少动态效果
         </label>
         <button
           type="button"
@@ -175,7 +175,7 @@ export function WorldExperiencePreview() {
           disabled={busy || !selectedCharacter}
           onClick={() => void generate()}
         >
-          {busy ? '正在寻找真实 Engine 示例…' : '计算并打开 Client 预览'}
+          {busy ? '正在寻找可用于预览的真实示例…' : '生成示例并打开预览'}
         </button>
         <button
           type="button"
@@ -183,7 +183,7 @@ export function WorldExperiencePreview() {
           disabled={!preview}
           onClick={() => setNonce((n) => n + 1)}
         >
-          重播 Reveal
+          重新播放揭晓
         </button>
         <button
           type="button"
@@ -196,12 +196,11 @@ export function WorldExperiencePreview() {
         {error ? <p role="alert">{error}</p> : null}
         {preview ? (
           <p role="status">
-            当前已加载：{preview.record.result?.displayName} · Draft R{preview.draftRevision} ·
-            原始排名 {preview.record.result?.experience?.selectedRawRank}
-            。切换人物或偏好后需重新计算。
+            当前已加载：{preview.record.result?.displayName} · 草稿第 {preview.draftRevision}{' '}
+            次修改。切换人物或偏好后需重新生成预览。
           </p>
         ) : (
-          <p>连续事件会按合成回答重建完整路径；预览不是视觉人工验收。</p>
+          <p>生成示例后即可查看完整的揭晓与结果流程。预览内容仅供编辑时检查。</p>
         )}
       </section>
       {focused ? (
@@ -209,7 +208,7 @@ export function WorldExperiencePreview() {
           <dialog
             ref={previewDialog}
             className="studio-preview-dialog"
-            aria-label="Client 全窗口预览"
+            aria-label="用户端全窗口预览"
             onClose={() => setFocused(false)}
           >
             <button
@@ -221,7 +220,7 @@ export function WorldExperiencePreview() {
             </button>
             <iframe
               ref={frame}
-              title="正式 Client 世界人物只读预览"
+              title="用户实际看到的世界人物只读预览"
               src={`${data.clientOrigin}/studio-preview`}
             />
           </dialog>,
@@ -231,7 +230,7 @@ export function WorldExperiencePreview() {
         <div className="studio-preview-scroll">
           <iframe
             ref={frame}
-            title="正式 Client 世界人物只读预览"
+            title="用户实际看到的世界人物只读预览"
             src={`${data.clientOrigin}/studio-preview`}
             style={{ width, height }}
           />

@@ -186,13 +186,13 @@ export function safeRouteError(error: unknown): Response {
   }
   if (isStudioRepositoryError(error)) {
     return privateJson(
-      { ok: false, code: 'PERSISTENCE_UNAVAILABLE', message: 'Studio 数据服务暂时不可用。' },
+      { ok: false, code: 'PERSISTENCE_UNAVAILABLE', message: '后台数据暂时不可用。' },
       { status: 503 },
     );
   }
   console.error('Studio route failed', error);
   return privateJson(
-    { ok: false, code: 'INTERNAL_ERROR', message: 'Studio 暂时无法完成这项操作。' },
+    { ok: false, code: 'INTERNAL_ERROR', message: '后台暂时无法完成这项操作。' },
     { status: 500 },
   );
 }

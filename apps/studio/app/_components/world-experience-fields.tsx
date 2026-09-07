@@ -69,10 +69,8 @@ export function WorldExperienceEditor({ test }: { test: TestDraft }) {
   };
   return (
     <section className="versioned-content-editor">
-      <h3>World Experience Editor</h3>
-      <p>
-        世界命题、三幕、实际题量与题型、局部维度、显式性别偏好和六阶段 Reveal 均进入不可变发布快照。
-      </p>
+      <h3>世界体验设置</h3>
+      <p>世界命题、三幕内容、题量与题型、人物偏好和揭晓过程会一起进入发布内容。</p>
       <FormField
         label="版本化世界规格"
         hint="数组顺序有含义；三幕须连续覆盖题序，题型数量须等于实际题量。"

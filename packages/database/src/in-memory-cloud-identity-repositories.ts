@@ -11,6 +11,7 @@ import {
   type CloudIdentityUnitOfWork,
   type GuestSessionCredential,
   type IdentityClaim,
+  type LocalMockCredential,
   type ResultSnapshot,
   type TestAttempt,
   type TransferAttemptOwnershipInput,
@@ -38,6 +39,7 @@ export type InMemoryCloudIdentityMutation =
   | 'anonymousIdentities.setStatus'
   | 'users.create'
   | 'authIdentities.create'
+  | 'localMockCredentials.create'
   | 'authSessionCredentials.create'
   | 'authSessionCredentials.revoke'
   | 'guestSessionCredentials.deleteRevoked'
@@ -114,6 +116,9 @@ export function createInMemoryCloudIdentityRepositories(
   const users = new Map<string, User>();
   const authIdentities = new Map<string, AuthIdentity>();
   const authIdentityIdsBySubject = new Map<string, string>();
+  const localMockCredentials = new Map<string, LocalMockCredential>();
+  const localMockCredentialIdsByLogin = new Map<string, string>();
+  const localMockCredentialIdsByAuthIdentity = new Map<string, string>();
   const guestSessionCredentials = new Map<string, GuestSessionCredential>();
   const guestSessionIdsByTokenHash = new Map<string, string>();
   const authSessionCredentials = new Map<string, AuthSessionCredential>();
@@ -163,6 +168,9 @@ export function createInMemoryCloudIdentityRepositories(
       users: snapshotMap(users),
       authIdentities: snapshotMap(authIdentities),
       authIdentityIdsBySubject: snapshotStringMap(authIdentityIdsBySubject),
+      localMockCredentials: snapshotMap(localMockCredentials),
+      localMockCredentialIdsByLogin: snapshotStringMap(localMockCredentialIdsByLogin),
+      localMockCredentialIdsByAuthIdentity: snapshotStringMap(localMockCredentialIdsByAuthIdentity),
       guestSessionCredentials: snapshotMap(guestSessionCredentials),
       guestSessionIdsByTokenHash: snapshotStringMap(guestSessionIdsByTokenHash),
       authSessionCredentials: snapshotMap(authSessionCredentials),
@@ -183,6 +191,12 @@ export function createInMemoryCloudIdentityRepositories(
     replaceMap(users, snapshot.users);
     replaceMap(authIdentities, snapshot.authIdentities);
     replaceStringMap(authIdentityIdsBySubject, snapshot.authIdentityIdsBySubject);
+    replaceMap(localMockCredentials, snapshot.localMockCredentials);
+    replaceStringMap(localMockCredentialIdsByLogin, snapshot.localMockCredentialIdsByLogin);
+    replaceStringMap(
+      localMockCredentialIdsByAuthIdentity,
+      snapshot.localMockCredentialIdsByAuthIdentity,
+    );
     replaceMap(guestSessionCredentials, snapshot.guestSessionCredentials);
     replaceStringMap(guestSessionIdsByTokenHash, snapshot.guestSessionIdsByTokenHash);
     replaceMap(authSessionCredentials, snapshot.authSessionCredentials);
@@ -331,6 +345,52 @@ export function createInMemoryCloudIdentityRepositories(
         );
         if (!identityId) return undefined;
         return clone(authIdentities.get(identityId)!);
+      },
+    },
+
+    localMockCredentials: {
+      async create(input) {
+        const identity = authIdentities.get(input.authIdentityId);
+        if (!identity || identity.provider !== 'mock') {
+          missingReference('Mock AuthIdentity', input.authIdentityId);
+        }
+        if (
+          localMockCredentials.has(input.id) ||
+          localMockCredentialIdsByLogin.has(input.loginNameNormalized) ||
+          localMockCredentialIdsByAuthIdentity.has(input.authIdentityId)
+        ) {
+          throw new CloudIdentityContractError(
+            'DUPLICATE_LOCAL_LOGIN',
+            'The local mock login is unavailable',
+          );
+        }
+        if (
+          !/^[a-z0-9][a-z0-9._-]{2,31}$/.test(input.loginNameNormalized) ||
+          input.displayName.trim().length === 0 ||
+          input.displayName.length > 40 ||
+          input.passwordHashAlgorithm !== 'scrypt-v1'
+        ) {
+          throw new CloudIdentityContractError(
+            'IMMUTABLE_ATTEMPT_FIELD',
+            'The local mock credential is invalid',
+          );
+        }
+        const credential = clone(input);
+        beforeMutation('localMockCredentials.create');
+        localMockCredentials.set(credential.id, credential);
+        localMockCredentialIdsByLogin.set(credential.loginNameNormalized, credential.id);
+        localMockCredentialIdsByAuthIdentity.set(credential.authIdentityId, credential.id);
+        return clone(credential);
+      },
+
+      async findByLoginName(loginNameNormalized) {
+        const id = localMockCredentialIdsByLogin.get(loginNameNormalized);
+        return id ? clone(localMockCredentials.get(id)!) : undefined;
+      },
+
+      async findByAuthIdentityId(authIdentityId) {
+        const id = localMockCredentialIdsByAuthIdentity.get(authIdentityId);
+        return id ? clone(localMockCredentials.get(id)!) : undefined;
       },
     },
 
@@ -872,6 +932,9 @@ export function createInMemoryCloudIdentityRepositories(
       users.clear();
       authIdentities.clear();
       authIdentityIdsBySubject.clear();
+      localMockCredentials.clear();
+      localMockCredentialIdsByLogin.clear();
+      localMockCredentialIdsByAuthIdentity.clear();
       guestSessionCredentials.clear();
       guestSessionIdsByTokenHash.clear();
       authSessionCredentials.clear();

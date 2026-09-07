@@ -1,6 +1,11 @@
 import { NO_OP_SECURITY_EVENT_SINK, type SecurityEventSink } from './security-event';
 
-export type RateLimitedOperation = 'guest_session_issuance' | 'answer_mutation' | 'claim_attempt';
+export type RateLimitedOperation =
+  | 'guest_session_issuance'
+  | 'answer_mutation'
+  | 'claim_attempt'
+  | 'local_auth_register'
+  | 'local_auth_login';
 
 export interface ApplicationRateLimiter {
   consume(operation: RateLimitedOperation, subject: string): void;
@@ -19,7 +24,7 @@ export class ApplicationRateLimitError extends Error {
 export interface InMemoryRateLimiterOptions {
   readonly nowMs?: () => number;
   readonly windowMs?: number;
-  readonly limits?: Readonly<Record<RateLimitedOperation, number>>;
+  readonly limits?: Readonly<Partial<Record<RateLimitedOperation, number>>>;
   readonly securityEvents?: SecurityEventSink;
 }
 
@@ -33,10 +38,13 @@ export function createInMemoryApplicationRateLimiter(
 ): ApplicationRateLimiter {
   const nowMs = options.nowMs ?? Date.now;
   const windowMs = options.windowMs ?? 60_000;
-  const limits = options.limits ?? {
+  const limits: Readonly<Record<RateLimitedOperation, number>> = {
     guest_session_issuance: 20,
     answer_mutation: 120,
     claim_attempt: 20,
+    local_auth_register: 5,
+    local_auth_login: 10,
+    ...options.limits,
   };
   const buckets = new Map<string, Bucket>();
   const securityEvents = options.securityEvents ?? NO_OP_SECURITY_EVENT_SINK;

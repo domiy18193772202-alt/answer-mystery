@@ -1,9 +1,9 @@
-import type { GrowthOwner } from './profile';
+import type { GrowthOwner, ProfileConfidence } from './profile';
 
-export type ShareKind = 'WORLD' | 'RESULT' | 'IDENTITY' | 'PRODUCT';
+export type ShareKind = 'WORLD' | 'RESULT' | 'IDENTITY' | 'PRODUCT' | 'PROFILE';
 /** Deliberate allowlist. Never serialize a ResultSnapshot into a public response. */
 export interface PublicShareSnapshot {
-  readonly schemaVersion: 1;
+  readonly schemaVersion: 1 | 2;
   readonly kind: ShareKind;
   readonly brand: '答案秘境';
   readonly worldName: string | null;
@@ -12,7 +12,18 @@ export interface PublicShareSnapshot {
   readonly identityName: string | null;
   readonly description: string;
   readonly image: string | null;
-  readonly cta: '看看你在这个世界是谁' | '在不同世界里，发现不同侧面的自己';
+  readonly cta:
+    '看看你在这个世界是谁' | '在不同世界里，发现不同侧面的自己' | '看看不同世界如何拼出此刻的我';
+  readonly profileSummary?: {
+    readonly dimensions: readonly { readonly dimensionId: string; readonly value: number }[];
+    readonly exploredWorldCount: number;
+    readonly completedTestFamilyCount: number;
+    readonly maturity: ProfileConfidence;
+    readonly identities: readonly {
+      readonly displayName: string;
+      readonly worldName: string;
+    }[];
+  };
 }
 export interface ShareLink {
   readonly id: string;
@@ -22,6 +33,12 @@ export interface ShareLink {
   readonly fingerprint: string;
   readonly snapshot: PublicShareSnapshot;
   readonly sourceResultId: string | null;
+  /**
+   * Gate 8 profile shares always set this field. It remains optional at the
+   * domain boundary so pre-Gate-8 share producers and stored V1 links can be
+   * read during the additive migration.
+   */
+  readonly sourceProfileId?: string | null;
   readonly createdAt: string;
 }
 export interface ReferralAttribution {

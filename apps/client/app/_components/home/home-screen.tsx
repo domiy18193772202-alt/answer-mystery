@@ -1,6 +1,7 @@
 'use client';
 
 import type { RuntimeWorld } from '../../_lib/published-client';
+import { selectHeroWorlds } from '../../_lib/home-hero';
 import { Topbar } from '../navigation/client-chrome';
 import { HomeProgress } from '../growth/home-progress';
 import {
@@ -10,8 +11,6 @@ import {
   SecondaryCTA,
   WorldCard,
 } from '../shared/client-ui';
-
-const HERO_WORLD_SLUGS = ['three-kingdoms', 'shanhai', 'jianghu', 'afterlight'] as const;
 
 function worldType(world: RuntimeWorld): string {
   return world.slug === 'three-kingdoms' ? '推荐' : '可探索';
@@ -48,9 +47,7 @@ export function HomeScreen({
   const availableWorlds = worlds.filter((world) => world.available);
   const startWorld =
     availableWorlds.find((world) => world.slug === 'three-kingdoms') ?? availableWorlds[0];
-  const heroWorlds = HERO_WORLD_SLUGS.map((slug) =>
-    worlds.find((world) => world.slug === slug),
-  ).filter((world): world is RuntimeWorld => Boolean(world));
+  const heroWorlds = selectHeroWorlds(worlds);
 
   if (!startWorld) return null;
 
@@ -70,7 +67,7 @@ export function HomeScreen({
               <span>发现不同侧面的自己</span>
             </h1>
             <p className="platform-hero__lead">
-              进入三国、山海、西游、王者荣耀、末日与希腊神话做出选择。每一次探索都会留下一个身份，多个世界会逐渐拼出这个阶段的你。
+              从首发的三国、山海、西游、王者荣耀、末日与希腊神话开始做出选择。每一次探索都会留下一个身份，多个世界会逐渐拼出这个阶段的你；更多秘境也会持续开放。
             </p>
             <div className="platform-hero__actions">
               <PrimaryCTA onClick={() => onWorld(startWorld)} trail="进入">
@@ -96,9 +93,9 @@ export function HomeScreen({
         <section aria-labelledby="world-explorer-title" className="home-worlds" id="world-explorer">
           <div className="section-heading-row home-worlds__heading">
             <div>
-              <Eyebrow>六个世界 / 下一段旅程</Eyebrow>
+              <Eyebrow>当前开放</Eyebrow>
               <h2 id="world-explorer-title">选择一个世界，开启你的探索</h2>
-              <p>六个世界使用同一套清晰入口，却会把你放进完全不同的处境与选择。</p>
+              <p>当前开放的秘境使用同一套清晰入口，却会把你放进完全不同的处境与选择。</p>
             </div>
             <SecondaryCTA onClick={() => onNavigate('/worlds')}>进入秘境索引</SecondaryCTA>
           </div>

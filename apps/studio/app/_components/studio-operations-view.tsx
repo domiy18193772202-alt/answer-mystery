@@ -6,6 +6,16 @@ import type { OperationsCommand } from '@answer-mystery/schemas';
 import { useStudioLive } from './studio-live-context';
 import { PageHeader } from './studio-ui';
 import { OperationEditor } from './studio-operation-editor';
+import {
+  AVAILABILITY_LABELS,
+  ENTITLEMENT_TYPE_LABELS,
+  ORDER_STATUS_LABELS,
+  PRODUCT_STATUS_LABELS,
+  PRODUCT_TYPE_LABELS,
+  REWARD_EVENT_LABELS,
+  formatMoney,
+  formatStudioDate,
+} from './product-language';
 
 export type OperationsSnapshot = Awaited<ReturnType<GrowthOperationsService['snapshot']>> & {
   environment: string;
@@ -39,6 +49,12 @@ const CONFIDENCE_LABELS: Record<string, string> = {
   GROWING: '正在丰富',
   MULTI_WORLD: '已有多个世界观察',
   ESTABLISHED: '画像逐渐稳定',
+};
+const COVERAGE_LABELS: Record<string, string> = {
+  '1_WORLD': '1 个世界',
+  '2_3_WORLDS': '2–3 个世界',
+  '4_5_WORLDS': '4–5 个世界',
+  '6_WORLDS': '6 个及以上世界',
 };
 
 async function operationsRequest(
@@ -114,7 +130,7 @@ export function OperationsView({ section }: { section: Section }) {
       await operationsRequest(command);
       await refresh();
       setEditor(null);
-      setNotice('已保存到 PostgreSQL，并写入审计日志。');
+      setNotice('设置已保存，并记录到变更历史。');
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : '保存失败。');
     } finally {
@@ -124,9 +140,9 @@ export function OperationsView({ section }: { section: Section }) {
   return (
     <div className="studio-page operations-page">
       <PageHeader
-        eyebrow="OPERATIONS / FIRST PARTY"
+        eyebrow="当前运营数据"
         title={TITLES[section]}
-        description="使用真实数据库记录。统计不包含完整答题内容、用户画像向量或登录凭据。"
+        description="只展示完成日常运营所需的信息，不读取完整答题内容、个人倾向明细或登录信息。"
         actions={
           <button className="studio-button" onClick={() => void refresh()} type="button">
             刷新数据
@@ -148,11 +164,14 @@ export function OperationsView({ section }: { section: Section }) {
       ) : (
         <>
           <p className="operations-environment">
-            环境：{data.environment} ·{' '}
+            当前环境：{data.environment === 'production' ? '生产环境' : '本地人工审阅'} ·{' '}
             {data.environment === 'production'
-              ? '未配置正式支付 Provider 时不会开放支付。'
-              : '本地 / 测试数据，Mock Payment 不会扣款。'}{' '}
-            · {canWrite ? '当前角色可配置，提交需确认并填写原因。' : '当前角色仅可查看聚合数据。'}
+              ? '未配置正式支付服务时不会开放支付。'
+              : '本地支付演练不会发生真实扣款。'}{' '}
+            ·{' '}
+            {canWrite
+              ? '当前管理员可以调整设置，提交时需要确认并填写原因。'
+              : '当前角色仅可查看汇总信息。'}
           </p>
           {section === 'growth' ? (
             <>
@@ -166,9 +185,9 @@ export function OperationsView({ section }: { section: Section }) {
                   ['未使用能量', data.growth.outstanding],
                 ]}
               />
-              <Panel title="奖励规则">
+              <Panel title="本地测试能量">
                 <p>
-                  只有直接邀请生效。新用户完成测试并保存到账号后，才满足邀请资格。能量不可提现，不产生现金应付款。
+                  当前列表仅用于本地功能验证。直接邀请满足测试条件后会发放秘境能量；这些能量不可提现，也不代表正式分享收益。正式分享收益、提现和相关审核功能尚未开放。
                 </p>
                 {canWrite ? (
                   <button
@@ -184,26 +203,21 @@ export function OperationsView({ section }: { section: Section }) {
                     <thead>
                       <tr>
                         <th>规则</th>
-                        <th>事件</th>
+                        <th>生效条件</th>
                         <th>能量 / 邀请上限</th>
-                        <th>状态 / 修订</th>
+                        <th>状态</th>
                         <th>操作</th>
                       </tr>
                     </thead>
                     <tbody>
                       {data.rewardRules.map((rule) => (
                         <tr key={rule.id}>
-                          <td>
-                            {rule.title}
-                            <small>{rule.id}</small>
-                          </td>
-                          <td>{rule.event}</td>
+                          <td>{rule.title}</td>
+                          <td>{REWARD_EVENT_LABELS[rule.event]}</td>
                           <td>
                             {rule.amount} / {rule.perInviterLimit}
                           </td>
-                          <td>
-                            {rule.active ? '启用' : '停用'} / {rule.revision}
-                          </td>
+                          <td>{rule.active ? '启用' : '停用'}</td>
                           <td>
                             {canWrite ? (
                               <button
@@ -251,10 +265,10 @@ export function OperationsView({ section }: { section: Section }) {
                     <thead>
                       <tr>
                         <th>产品</th>
-                        <th>金额（CNY 分）</th>
+                        <th>售价</th>
                         <th>开放方式</th>
                         <th>权益</th>
-                        <th>状态 / 修订</th>
+                        <th>状态</th>
                         <th>操作</th>
                       </tr>
                     </thead>
@@ -264,11 +278,12 @@ export function OperationsView({ section }: { section: Section }) {
                           <td>
                             {product.title}
                             <small>
-                              {product.localTestOnly ? '仅本地演练' : '正式配置'} · {product.type}
+                              {product.localTestOnly ? '仅本地审阅' : '正式配置'} ·{' '}
+                              {PRODUCT_TYPE_LABELS[product.type]}
                             </small>
                           </td>
                           <td>
-                            {product.priceCents}
+                            {formatMoney(product.priceCents, product.currency)}
                             <small>
                               {product.energyCost === null
                                 ? '不可用能量兑换'
@@ -276,19 +291,18 @@ export function OperationsView({ section }: { section: Section }) {
                             </small>
                           </td>
                           <td>
-                            {product.availability}
+                            {AVAILABILITY_LABELS[product.availability]}
                             {product.membershipIncluded ? ' · 会员包含' : ''}
                           </td>
                           <td>
                             {product.entitlements.map((entry) => (
                               <small key={`${entry.type}:${entry.resourceId}`}>
-                                {entry.type} / {entry.resourceId} / {entry.durationDays ?? '无期限'}
+                                {ENTITLEMENT_TYPE_LABELS[entry.type]} ·{' '}
+                                {entry.durationDays ? `${entry.durationDays} 天` : '长期有效'}
                               </small>
                             ))}
                           </td>
-                          <td>
-                            {product.status} / {product.revision}
-                          </td>
+                          <td>{PRODUCT_STATUS_LABELS[product.status]}</td>
                           <td>
                             {canWrite ? (
                               <button
@@ -308,7 +322,7 @@ export function OperationsView({ section }: { section: Section }) {
                   </table>
                 </div>
               </Panel>
-              <Panel title="Offer">
+              <Panel title="活动方案">
                 {canWrite ? (
                   <button
                     className="studio-button"
@@ -316,7 +330,7 @@ export function OperationsView({ section }: { section: Section }) {
                     onClick={() => setEditor({ action: 'saveOffer', id: null })}
                     type="button"
                   >
-                    新增 Offer
+                    新增活动方案
                   </button>
                 ) : null}
                 <div className="operations-table-wrap">
@@ -325,8 +339,8 @@ export function OperationsView({ section }: { section: Section }) {
                       <tr>
                         <th>名称</th>
                         <th>产品</th>
-                        <th>金额（分）</th>
-                        <th>生效区间（UTC）</th>
+                        <th>活动价</th>
+                        <th>有效时间</th>
                         <th>状态</th>
                         <th>操作</th>
                       </tr>
@@ -339,10 +353,14 @@ export function OperationsView({ section }: { section: Section }) {
                             {data.products.find((p) => p.id === offer.productId)?.title ??
                               offer.productId}
                           </td>
-                          <td>{offer.priceCents}</td>
+                          <td>{formatMoney(offer.priceCents)}</td>
                           <td>
-                            {offer.startsAt}
-                            <small>{offer.expiresAt ?? '无到期日'}</small>
+                            {formatStudioDate(offer.startsAt)}
+                            <small>
+                              {offer.expiresAt
+                                ? `至 ${formatStudioDate(offer.expiresAt)}`
+                                : '长期有效'}
+                            </small>
                           </td>
                           <td>{offer.active ? '启用' : '停用'}</td>
                           <td>
@@ -372,7 +390,7 @@ export function OperationsView({ section }: { section: Section }) {
                       <tr>
                         <th>订单</th>
                         <th>商品</th>
-                        <th>金额（CNY 分）</th>
+                        <th>金额</th>
                         <th>状态</th>
                         <th>创建时间</th>
                       </tr>
@@ -382,9 +400,9 @@ export function OperationsView({ section }: { section: Section }) {
                         <tr key={order.id}>
                           <td>{order.id}</td>
                           <td>{order.title}</td>
-                          <td>{order.amountCents}</td>
-                          <td>{order.status}</td>
-                          <td>{order.createdAt}</td>
+                          <td>{formatMoney(order.amountCents, order.currency)}</td>
+                          <td>{ORDER_STATUS_LABELS[order.status]}</td>
+                          <td>{formatStudioDate(order.createdAt)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -400,16 +418,18 @@ export function OperationsView({ section }: { section: Section }) {
                 entries={[
                   ['今日首次访问账号', data.analytics.newUsers],
                   ['今日跨日回访账号', data.analytics.returningUsers],
+                  ['今日开始测试', data.analytics.todayEventCounts.test_started ?? 0],
+                  ['今日完成测试', data.analytics.todayEventCounts.test_completed ?? 0],
+                  ['今日保存档案', data.analytics.todayEventCounts.identity_claimed ?? 0],
                   ['人均完成测试', data.analytics.completedTestsPerUser],
-                  ['人均探索世界', data.analytics.exploredWorldsPerUser],
                   ['档案保存转化', percent(data.analytics.claimConversion)],
                   ['分享有效转化', percent(data.analytics.shareConversion)],
                 ]}
               />
               <p>
-                按 UTC 日期统计已保存账号，并合并绑定前的访客历史。首次访问指今天首次留下活动记录；
-                回访指今天及更早日期都曾活动。漏斗要求同一身份依次完成各步骤，分享漏斗还要求同一分享来源；
-                分母为空时显示“样本不足”。
+                数据按统一统计日汇总，并会把账号绑定前后的访客历史合并计算。首次访问表示今天第一次留下活动记录；
+                回访表示今天及更早日期都曾活动。每一步都只统计按顺序完成的同一位用户；分享数据还需来自同一个分享入口。
+                没有足够记录时显示“样本不足”。
               </p>
               <div className="operations-columns">
                 {(
@@ -422,13 +442,13 @@ export function OperationsView({ section }: { section: Section }) {
                     <ol className="operations-funnel">
                       {steps.map((step) => (
                         <li key={step.name}>
-                          <span>{EVENT_LABELS[step.name] ?? step.name}</span>
+                          <span>{EVENT_LABELS[step.name] ?? '其他业务事件'}</span>
                           <strong>{step.count}</strong>
                           <meter
                             min={0}
                             max={Math.max(1, steps[0]?.count ?? 1)}
                             value={step.count}
-                            aria-label={EVENT_LABELS[step.name] ?? step.name}
+                            aria-label={EVENT_LABELS[step.name] ?? '其他业务事件'}
                           />
                         </li>
                       ))}
@@ -450,7 +470,7 @@ export function OperationsView({ section }: { section: Section }) {
                         <tr key={row.worldId}>
                           <td>
                             {studio?.snapshot.worlds.find((world) => world.id === row.worldId)
-                              ?.name ?? row.worldId}
+                              ?.name ?? '未命名秘境'}
                           </td>
                           <td>{row.count}</td>
                         </tr>
@@ -464,17 +484,69 @@ export function OperationsView({ section }: { section: Section }) {
           ) : null}
           {section === 'profiles' ? (
             <>
-              <Stats entries={[['历史画像快照', data.profiles.snapshotCount]]} />
-              <Panel title="历史快照的丰富程度分布">
+              <Stats
+                entries={[
+                  ['历史阶段记录', data.profiles.snapshotCount],
+                  ['存在复测的用户', data.profiles.diagnostics.usersWithRetakes],
+                  ['复测增量次数', data.profiles.diagnostics.retakeCount],
+                ]}
+              />
+              <div className="operations-columns">
+                <Panel title="阶段档案版本">
+                  <p>
+                    阶段档案按已确认的规则生成；后台只用于查看记录和检查完整性，不会在这里调整计算规则。
+                  </p>
+                  <div className="operations-table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>记录版本</th>
+                          <th>历史记录数</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {data.profiles.versionDistribution.map((row) => (
+                          <tr key={row.version}>
+                            <td>{row.version}</td>
+                            <td>{row.count}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </Panel>
+                <Panel title="各阶段记录的秘境覆盖">
+                  <p>按每份阶段记录形成时实际覆盖的秘境数统计。</p>
+                  <div className="operations-table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>世界覆盖</th>
+                          <th>阶段记录数</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {data.profiles.coverageDistribution.map((row) => (
+                          <tr key={row.bucket}>
+                            <td>{COVERAGE_LABELS[row.bucket] ?? row.bucket}</td>
+                            <td>{row.count}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </Panel>
+              </div>
+              <Panel title="阶段画像丰富程度">
                 <p>
-                  这是不可变历史快照的数量分布，不是当前用户人数；不展示任何用户的原始答案、私有维度值或诊断性结论。
+                  这里统计历史阶段记录的丰富程度，不代表当前用户人数；不展示任何用户的原始答案、私人倾向值或诊断性结论。
                 </p>
                 <div className="operations-table-wrap">
                   <table>
                     <thead>
                       <tr>
                         <th>画像丰富程度</th>
-                        <th>历史快照数</th>
+                        <th>历史记录数</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -488,8 +560,37 @@ export function OperationsView({ section }: { section: Section }) {
                   </table>
                 </div>
                 {!data.profiles.snapshotCount ? (
-                  <p>暂无画像快照。不会用演示画像填充统计。</p>
+                  <p>暂无阶段记录。不会用演示数据填充统计。</p>
                 ) : null}
+              </Panel>
+              <div className="operations-columns">
+                <Panel title="画像与来源完整性">
+                  <Stats
+                    entries={[
+                      ['重复记录', data.profiles.diagnostics.duplicateFingerprints],
+                      ['来源数量异常', data.profiles.diagnostics.missingSources],
+                      ['无对应档案的来源', data.profiles.diagnostics.orphanSources],
+                      ['归属关系异常', data.profiles.diagnostics.ownerInconsistencies],
+                    ]}
+                  />
+                  <p>全部为 0 才表示画像来源关系通过当前诊断。</p>
+                </Panel>
+                <Panel title="复测与时间线检查">
+                  <Stats
+                    entries={[
+                      ['当前结果选择异常', data.profiles.diagnostics.canonicalSelectionIssues],
+                      ['阶段记录关联异常', data.profiles.diagnostics.checkpointLinkageIssues],
+                    ]}
+                  />
+                  <p>
+                    复测历史保留，但同一逻辑测试家族在当前静态画像中只选择最新有效结果。这里的诊断数字是内部产品完整性指标，不是心理概率。
+                  </p>
+                </Panel>
+              </div>
+              <Panel title="隐私边界">
+                <p>
+                  此页只展示阶段记录汇总与完整性检查；不读取原始答案、完整私人答题历史、联系方式、支付信息或医学化标签。
+                </p>
               </Panel>
             </>
           ) : null}

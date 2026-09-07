@@ -26,20 +26,54 @@ interface StudioLiveContextValue {
 
 const StudioLiveContext = createContext<StudioLiveContextValue | null>(null);
 
-async function responseJson(response: Response): Promise<Record<string, unknown>> {
-  const value = (await response.json()) as Record<string, unknown>;
-  if (!response.ok) {
-    const error = new Error(
-      typeof value.message === 'string' ? value.message : '请求失败',
-    ) as Error & {
-      code?: string;
-      details?: unknown;
-    };
-    error.code = typeof value.code === 'string' ? value.code : undefined;
-    error.details = value.details;
-    throw error;
+class StudioRequestError extends Error {
+  constructor(
+    message: string,
+    readonly action: string,
+    readonly status: number,
+    readonly code: string,
+  ) {
+    super(message);
+    this.name = 'StudioRequestError';
   }
-  return value;
+}
+
+function requestDiagnostic(error: unknown, action: string) {
+  return error instanceof StudioRequestError
+    ? { action: error.action, status: error.status, code: error.code }
+    : { action, status: 0, code: 'NETWORK_ERROR' };
+}
+
+async function responseJson(response: Response, action: string): Promise<Record<string, unknown>> {
+  let value: unknown;
+  try {
+    value = await response.json();
+  } catch {
+    throw new StudioRequestError(
+      '运营后台返回了无法读取的数据。',
+      action,
+      response.status,
+      'INVALID_RESPONSE',
+    );
+  }
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    throw new StudioRequestError(
+      '运营后台返回了无法读取的数据。',
+      action,
+      response.status,
+      'INVALID_RESPONSE',
+    );
+  }
+  const record = value as Record<string, unknown>;
+  if (!response.ok) {
+    throw new StudioRequestError(
+      typeof record.message === 'string' ? record.message : '请求失败',
+      action,
+      response.status,
+      typeof record.code === 'string' ? record.code : 'REQUEST_FAILED',
+    );
+  }
+  return record;
 }
 
 export function StudioLiveProvider({ children }: { readonly children: ReactNode }) {
@@ -50,26 +84,39 @@ export function StudioLiveProvider({ children }: { readonly children: ReactNode 
   const [status, setStatus] = useState<OperationStatus>({ state: 'idle', message: '' });
 
   const refresh = useCallback(async () => {
-    const response = await fetch('/api/studio/state', { cache: 'no-store' });
-    if (response.status === 401) {
-      setAuthenticated(false);
-      setData(null);
-      return;
+    const action = 'GET /api/studio/state';
+    try {
+      const response = await fetch('/api/studio/state', { cache: 'no-store' });
+      if (response.status === 401) {
+        setAuthenticated(false);
+        setData(null);
+        return;
+      }
+      const value = (await responseJson(response, action)) as unknown as StudioLiveState;
+      setAuthenticated(true);
+      setData(value);
+    } catch (error) {
+      setStatus({
+        state: 'error',
+        message: '这部分数据暂时没有加载成功。请重新加载。',
+        diagnostic: requestDiagnostic(error, action),
+      });
+      throw error;
     }
-    const value = (await responseJson(response)) as unknown as StudioLiveState;
-    setAuthenticated(true);
-    setData(value);
   }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      void refresh().finally(() => setLoading(false));
+      void refresh()
+        .catch(() => undefined)
+        .finally(() => setLoading(false));
     }, 0);
     return () => window.clearTimeout(timer);
   }, [refresh]);
 
   const login = useCallback(async () => {
-    setStatus({ state: 'saving', message: '正在建立安全的开发管理员会话…' });
+    const action = 'POST /api/studio/session';
+    setStatus({ state: 'saving', message: '正在进入本地审阅工作台…' });
     try {
       await responseJson(
         await fetch('/api/studio/session', {
@@ -77,34 +124,45 @@ export function StudioLiveProvider({ children }: { readonly children: ReactNode 
           headers: { 'content-type': 'application/json' },
           body: '{}',
         }),
+        action,
       );
       setAuthenticated(true);
       await refresh();
-      setStatus({ state: 'saved', message: '开发管理员会话已建立。' });
+      setStatus({ state: 'saved', message: '已进入本地审阅工作台。' });
     } catch (error) {
-      setStatus({ state: 'error', message: error instanceof Error ? error.message : '登录失败。' });
+      setStatus({
+        state: 'error',
+        message: '无法进入本地审阅工作台，请重试。',
+        diagnostic: requestDiagnostic(error, action),
+      });
     }
   }, [refresh]);
 
   const command = useCallback(
     async (value: StudioCommandInput) => {
-      setStatus({ state: 'saving', message: '正在保存到 PostgreSQL…' });
+      const action = `POST /api/studio/commands (${value.action})`;
+      setStatus({ state: 'saving', message: '正在保存本次修改…' });
       try {
         const response = await fetch('/api/studio/commands', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify(value),
         });
-        const payload = await responseJson(response);
+        const payload = await responseJson(response, action);
         setLastResult(payload.result);
         await refresh();
-        setStatus({ state: 'saved', message: '已保存，数据库修订号已更新。' });
+        setStatus({ state: 'saved', message: '已保存，本地数据已更新。' });
         return payload.result;
       } catch (error) {
-        const typed = error as Error & { code?: string };
+        const diagnostic = requestDiagnostic(error, action);
+        const conflict = diagnostic.code === 'EDIT_CONFLICT';
         setStatus({
-          state: typed.code === 'EDIT_CONFLICT' ? 'conflict' : 'error',
-          message: typed.message,
+          state: conflict ? 'conflict' : 'error',
+          message:
+            conflict && error instanceof Error
+              ? error.message
+              : '这项保存暂时没有完成。请重新加载后重试。',
+          diagnostic,
         });
         throw error;
       }

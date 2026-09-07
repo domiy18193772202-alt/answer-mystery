@@ -128,7 +128,7 @@ export function WorldsScreen({
             <span>开启你的探索</span>
           </h1>
           <p>
-            六个世界已经开放。每完成一次探索，你会获得一个独立身份；继续进入不同世界，它们才会逐渐拼出这个阶段的你。
+            首发秘境已经开放，更多秘境会持续加入。每完成一次探索，你会获得一个独立身份；继续进入不同世界，它们才会逐渐拼出这个阶段的你。
           </p>
         </header>
         <div className="world-card-grid world-card-grid--index">

@@ -7,6 +7,7 @@ import {
   StudioAuthoringService,
   StudioPublicationService,
   StudioSimulationService,
+  StudioUserDirectoryService,
   ThreeKingdomsCanonicalImporter,
 } from '@answer-mystery/application';
 import {
@@ -37,6 +38,7 @@ function createRuntime() {
   return {
     config,
     growth: new GrowthOperationsService(growthPersistence.unitOfWork),
+    users: new StudioUserDirectoryService(growthPersistence.unitOfWork),
     persistence,
     auth: new StudioAuthService({
       persistence,

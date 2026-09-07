@@ -7,7 +7,8 @@ type ShareTarget =
   | Omit<Extract<ShareCreateInput, { kind: 'PRODUCT' }>, 'requestId'>
   | Omit<Extract<ShareCreateInput, { kind: 'WORLD' }>, 'requestId'>
   | Omit<Extract<ShareCreateInput, { kind: 'RESULT' }>, 'requestId'>
-  | Omit<Extract<ShareCreateInput, { kind: 'IDENTITY' }>, 'requestId'>;
+  | Omit<Extract<ShareCreateInput, { kind: 'IDENTITY' }>, 'requestId'>
+  | Omit<Extract<ShareCreateInput, { kind: 'PROFILE' }>, 'requestId'>;
 export function ShareAction({
   target,
   label = '分享我的身份',
@@ -64,7 +65,11 @@ export function ShareAction({
               复制链接
             </button>
           </div>
-          <small>只展示这次身份的公开摘要，不包含答案、完整画像或账号信息。</small>
+          <small>
+            {target.kind === 'PROFILE'
+              ? '只展示创建链接时固定下来的公开阶段摘要，不包含答案、完整私人档案、账号或商业信息。之后的探索不会改写这条旧分享。'
+              : '只展示这次身份的公开摘要，不包含答案、完整画像或账号信息。'}
+          </small>
         </div>
       ) : null}
       {message ? <p role="status">{message}</p> : null}

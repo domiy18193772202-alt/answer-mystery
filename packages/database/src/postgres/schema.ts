@@ -79,6 +79,42 @@ export const authIdentities = pgTable(
   ],
 );
 
+export const localMockCredentials = pgTable(
+  'local_mock_credentials',
+  {
+    id: text('id').primaryKey(),
+    authIdentityId: text('auth_identity_id')
+      .notNull()
+      .references(() => authIdentities.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    loginNameNormalized: text('login_name_normalized').notNull(),
+    displayName: text('display_name').notNull(),
+    passwordHash: text('password_hash').notNull(),
+    passwordSalt: text('password_salt').notNull(),
+    passwordHashAlgorithm: text('password_hash_algorithm').notNull(),
+    createdAt: utcTimestamp('created_at').notNull(),
+  },
+  (table) => [
+    uniqueIndex('local_mock_credentials_auth_identity_unique').on(table.authIdentityId),
+    uniqueIndex('local_mock_credentials_login_name_unique').on(table.loginNameNormalized),
+    check(
+      'local_mock_credentials_login_name_check',
+      sql`${table.loginNameNormalized} ~ '^[a-z0-9][a-z0-9._-]{2,31}$'`,
+    ),
+    check(
+      'local_mock_credentials_display_name_check',
+      sql`char_length(${table.displayName}) between 1 and 40`,
+    ),
+    check(
+      'local_mock_credentials_hash_algorithm_check',
+      sql`${table.passwordHashAlgorithm} = 'scrypt-v1'`,
+    ),
+    check(
+      'local_mock_credentials_secret_material_check',
+      sql`char_length(${table.passwordHash}) >= 40 and char_length(${table.passwordSalt}) >= 20`,
+    ),
+  ],
+);
+
 export const guestSessionCredentials = pgTable(
   'guest_session_credentials',
   {
@@ -258,6 +294,12 @@ export const testAttempts = pgTable(
       table.status,
       table.startedAt,
     ),
+    index('test_attempts_guest_completed_timeline_idx')
+      .on(table.anonymousIdentityId, table.completedAt, table.id)
+      .where(sql`${table.status} = 'completed' and ${table.anonymousIdentityId} is not null`),
+    index('test_attempts_user_completed_timeline_idx')
+      .on(table.userId, table.completedAt, table.id)
+      .where(sql`${table.status} = 'completed' and ${table.userId} is not null`),
   ],
 );
 
@@ -1007,6 +1049,7 @@ export const gate3cSchema = {
   anonymousIdentities,
   users,
   authIdentities,
+  localMockCredentials,
   guestSessionCredentials,
   authSessionCredentials,
   identityClaims,

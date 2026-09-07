@@ -34,16 +34,16 @@ describe('Gate 3B-F1 truthfulness and readability', () => {
     expect(worldScreens).not.toMatch(/开发服务器|Mock Auth|跨设备同步/);
   });
 
-  it('labels the real result as this journey rather than a fabricated archive update', () => {
+  it('labels the real result as a saveable exploration rather than a fabricated archive update', () => {
     const resultScreens = read('apps/client/app/_components/result/result-screens.tsx');
     const realResultScreens = resultScreens.slice(
       0,
       resultScreens.indexOf('export function ShareScreen'),
     );
 
-    expect(realResultScreens).toContain('THIS JOURNEY / 本次探索');
+    expect(realResultScreens).toContain('把这次探索留下来');
     expect(realResultScreens).not.toContain('ARCHIVE UPDATE / 档案更新');
-    expect(realResultScreens).toContain('若会话失效，这次未保存的探索将无法找回');
+    expect(realResultScreens).toContain('建立账号后，这次结果会自动保存，不需要重新测试。');
     expect(realResultScreens).not.toMatch(/当前开发账号|ResultSnapshot|Mock Auth|生产云存储/);
   });
 

@@ -8,12 +8,26 @@ import {
 import { StudioApplicationError } from './studio-errors';
 
 const ROLE_PERMISSIONS: Readonly<Record<StudioRole, readonly StudioPermission[]>> = {
-  owner: ['VIEW_CONTENT', 'EDIT_CONTENT', 'PUBLISH_CONTENT', 'VIEW_AUDIT'],
-  admin: ['VIEW_CONTENT', 'EDIT_CONTENT', 'PUBLISH_CONTENT', 'VIEW_AUDIT'],
+  owner: [
+    'VIEW_CONTENT',
+    'EDIT_CONTENT',
+    'PUBLISH_CONTENT',
+    'VIEW_USERS',
+    'VIEW_USER_LIFECYCLE',
+    'VIEW_AUDIT',
+  ],
+  admin: [
+    'VIEW_CONTENT',
+    'EDIT_CONTENT',
+    'PUBLISH_CONTENT',
+    'VIEW_USERS',
+    'VIEW_USER_LIFECYCLE',
+    'VIEW_AUDIT',
+  ],
   editor: ['VIEW_CONTENT', 'EDIT_CONTENT'],
-  analyst: ['VIEW_CONTENT'],
-  finance: ['VIEW_CONTENT'],
-  support: ['VIEW_CONTENT'],
+  analyst: ['VIEW_CONTENT', 'VIEW_USERS'],
+  finance: ['VIEW_CONTENT', 'VIEW_USERS'],
+  support: ['VIEW_CONTENT', 'VIEW_USERS', 'VIEW_USER_LIFECYCLE'],
 };
 
 function tokenHash(token: string): string {

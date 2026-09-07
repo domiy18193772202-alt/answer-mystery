@@ -1,6 +1,20 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@answer-mystery/analytics": ["packages/analytics/src/index.ts"],
+      "@answer-mystery/application": ["packages/application/src/index.ts"],
+      "@answer-mystery/application/*": ["packages/application/src/*"],
+      "@answer-mystery/auth": ["packages/auth/src/index.ts"],
+      "@answer-mystery/database": ["packages/database/src/index.ts"],
+      "@answer-mystery/domain": ["packages/domain/src/index.ts"],
+      "@answer-mystery/domain/*": ["packages/domain/src/*"],
+      "@answer-mystery/payments": ["packages/payments/src/index.ts"],
+      "@answer-mystery/personality-engine": ["packages/personality-engine/src/index.ts"],
+      "@answer-mystery/referrals": ["packages/referrals/src/index.ts"],
+      "@answer-mystery/schemas": ["packages/schemas/src/index.ts"]
+    },
     "types": ["node", "vitest/globals"]
   },
   "include": ["tests/**/*.ts", "vitest.config.ts"]

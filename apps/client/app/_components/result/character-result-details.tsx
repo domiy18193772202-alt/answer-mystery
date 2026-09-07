@@ -1,218 +1,238 @@
 import Image from 'next/image';
+import type { ReactNode } from 'react';
 import type { ResultExperienceSnapshot } from '@answer-mystery/domain';
+import {
+  buildResultExperienceProjection,
+  productizeResultSourceNote,
+} from './result-experience-projection';
 
 const lensLabels: Readonly<Record<string, string>> = {
   historical: '历史资料',
   'romance-literature': '文学形象',
   mythological: '神话叙事',
   'religious-literary': '古典小说中的宗教形象',
-  'official-game-lore': '官方游戏设定',
+  'official-game-lore': '官方公开角色设定',
   'original-fiction': '答案秘境原创履历',
-  'mixed-with-notes': '多来源，详见说明',
+  'mixed-with-notes': '多种公开资料',
 };
 
-/** Also rendered by Studio's scored preview. Receives an Engine-backed immutable snapshot only. */
-export function CharacterResultDetails({ experience }: { experience: ResultExperienceSnapshot }) {
-  const profile = experience.characterProfile;
+interface ResultExperienceSectionProps {
+  readonly experience: ResultExperienceSnapshot;
+}
+
+export function ResultWhyMatch({ experience }: ResultExperienceSectionProps) {
+  const projection = buildResultExperienceProjection(experience);
+  const characterName = experience.characterProfile.displayName;
   return (
-    <div className="character-result-details" data-character-id={profile.characterId}>
-      <section className="profile-biography" aria-labelledby="character-biography-title">
-        <p className="profile-kicker">人物档案 · {lensLabels[profile.sourceLens]}</p>
-        <h2 id="character-biography-title">{profile.identityLine}</h2>
-        <p className="profile-lead">{profile.biographySummary}</p>
-        <dl className="profile-facts">
-          <div>
-            <dt>所属</dt>
-            <dd>{profile.faction}</dd>
-          </div>
-          <div>
-            <dt>身份类型</dt>
-            <dd>{profile.speciesOrType}</dd>
-          </div>
-          <div>
-            <dt>人物称号</dt>
-            <dd>{profile.resultTitle}</dd>
-          </div>
-        </dl>
-        <h3>留下这些事迹的人</h3>
-        <ol className="character-events">
-          {profile.representativeEvents.map((event, i) => (
-            <li key={event.title}>
-              <span>{String(i + 1).padStart(2, '0')}</span>
-              <div>
-                <h4>{event.title}</h4>
-                <p>{event.description}</p>
-                <small>{event.sourceReference}</small>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <div className="profile-three-columns">
-          {[
-            ['优势', profile.strengths],
-            ['盲点', profile.blindSpots],
-            ['珍视之物', profile.values],
-          ].map(([title, items]) => (
-            <section key={title as string}>
-              <h3>{title}</h3>
-              <ul>
-                {(items as readonly string[]).map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
-        {profile.visualDirection.status === 'DRAFT_ART_SLOT' ? (
-          <p role="note" className="art-slot-notice">
-            DRAFT_ART_SLOT · 该人物的独立画面尚未就绪，当前不能视为人物美术验收通过。
-          </p>
-        ) : null}
-        {profile.sourceLens === 'official-game-lore' ? (
-          <p className="fan-creation-notice">
-            王者荣耀官方公开设定的二创人格解读。角色与相关素材权益归其权利人；答案秘境并非官方产品，也不代表官方合作。当前素材用途为本地人工审阅，外部商业发布须另行确认。
-          </p>
-        ) : null}
-      </section>
-      <section className="profile-evidence" aria-labelledby="match-evidence-title">
-        <p className="profile-kicker">从你的实际回答出发</p>
-        <h2 id="match-evidence-title">为什么你像{profile.displayName}</h2>
-        <div className="evidence-list">
-          {experience.matchEvidence.map((item) => (
-            <article key={item.dimensionId}>
-              <header>
-                <h3>{item.trait}</h3>
-                <span>{item.label}</span>
-              </header>
-              <p>{item.explanation}</p>
-              <div className="evidence-values">
-                <span>本次 {item.userValue.toFixed(1)}</span>
-                <span>人物 {item.characterValue.toFixed(1)}</span>
-                <span>差值 {Math.abs(item.difference).toFixed(1)}</span>
-              </div>
-              <details>
-                <summary>查看回答依据</summary>
-                <p>{item.questionPrompt}</p>
-                <blockquote>{item.answerLabel}</blockquote>
-              </details>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className="profile-contrast" aria-labelledby="contrast-evidence-title">
-        <p className="profile-kicker">相似，仍保留距离</p>
-        <h2 id="contrast-evidence-title">你和{profile.displayName}哪里不同</h2>
-        {experience.contrastEvidence.map((item) => (
-          <article key={item.dimensionId}>
-            <h3>{item.label}</h3>
+    <section className="profile-evidence" aria-labelledby="match-evidence-title">
+      <p className="profile-kicker">从你的真实选择出发</p>
+      <h2 id="match-evidence-title">为什么你像{characterName}</h2>
+      <p className="result-section-intro">
+        这里挑出三条最能解释结果的线索。它们描述的是这次选择中呈现的倾向，不是对你的定论。
+      </p>
+      <div className="evidence-list">
+        {projection.why.map((item, index) => (
+          <article key={item.id}>
+            <span className="result-evidence-index">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
             <p>{item.explanation}</p>
-            <small>
-              本次 {item.userValue.toFixed(1)} / 人物 {item.characterValue.toFixed(1)} · 差值{' '}
-              {Math.abs(item.difference).toFixed(1)}
-            </small>
+            <details>
+              <summary>看看哪些选择形成了这个判断</summary>
+              <dl className="answer-evidence">
+                <div>
+                  <dt>问题</dt>
+                  <dd>{item.questionPrompt}</dd>
+                </div>
+                <div>
+                  <dt>你的选择</dt>
+                  <dd>{item.answerLabel}</dd>
+                </div>
+                <div>
+                  <dt>这体现了什么</dt>
+                  <dd>{item.answerTendency}</dd>
+                </div>
+              </dl>
+            </details>
           </article>
         ))}
-      </section>
-      <section className="profile-vector" aria-labelledby="vector-comparison-title">
-        <h2 id="vector-comparison-title">本次倾向与人物参照</h2>
-        <p>数值来自本次 Engine；人物向量是内容作者的解释性设定，并非真实人物的心理测量。</p>
-        <div className="vector-comparison">
-          {experience.vectorComparison.map((item) => (
-            <div key={item.dimensionId}>
-              <strong>{item.label}</strong>
-              <div>
-                <meter
-                  min={0}
-                  max={100}
-                  value={item.userValue}
-                  aria-label={`${item.label}本次倾向`}
-                />
-                <span>
-                  你 {item.userValue.toFixed(1)} · 人物 {item.characterValue.toFixed(1)}
-                </span>
+      </div>
+    </section>
+  );
+}
+
+export function ResultDifferences({ experience }: ResultExperienceSectionProps) {
+  const projection = buildResultExperienceProjection(experience);
+  const characterName = experience.characterProfile.displayName;
+  return (
+    <section className="profile-contrast" aria-labelledby="contrast-evidence-title">
+      <p className="profile-kicker">相似，也保留你自己的方式</p>
+      <h2 id="contrast-evidence-title">你和{characterName}哪里不太一样</h2>
+      <p className="result-section-intro">
+        相似不等于完全一样。下面只比较处理情境的方式，没有高下之分。
+      </p>
+      <div className="difference-list">
+        {projection.differences.map((item) => (
+          <article key={item.id}>
+            <h3>{item.title}</h3>
+            <p>{item.explanation}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function ResultRelatedCharacters({ experience }: ResultExperienceSectionProps) {
+  const projection = buildResultExperienceProjection(experience);
+  return (
+    <section className="profile-related" aria-labelledby="related-characters-title">
+      <p className="profile-kicker">同一份回答里的其他相近可能</p>
+      <h2 id="related-characters-title">与你相近的另外几位</h2>
+      <div className="related-character-grid">
+        {projection.relatedCharacters.map((character) => (
+          <article key={character.id}>
+            {character.portraitAsset?.startsWith('/assets/') ? (
+              <Image
+                src={character.portraitAsset}
+                alt={`${character.displayName}人物图`}
+                width={480}
+                height={600}
+                unoptimized
+              />
+            ) : (
+              <div
+                className="related-art-pending"
+                aria-label={`${character.displayName}人物图暂未展示`}
+              >
+                <span aria-hidden="true">◇</span>
               </div>
-            </div>
-          ))}
-        </div>
-        <details className="raw-ranking-note">
-          <summary>人物偏好与原始排序</summary>
-          <p>
-            {experience.preference === 'unrestricted'
-              ? '本次没有限定人物性别。'
-              : `本次明确偏好：${experience.preference === 'preferMale' ? '男性人物' : '女性人物'}。`}
-            主展示人物位于原始排名第 {experience.selectedRawRank} 位；分数与距离没有因偏好改变。
-          </p>
-          {experience.preferenceDiagnostics.length ? (
-            <p>{experience.preferenceDiagnostics.join('；')}</p>
-          ) : null}
-          <ol>
-            {experience.rawTopMatches.map((match) => (
-              <li key={match.characterId}>
-                {match.characterId} · 距离 {match.distance.toFixed(3)} · 相似度{' '}
-                {match.similarity.toFixed(3)}
-              </li>
-            ))}
-          </ol>
-        </details>
-      </section>
-      <section className="profile-related" aria-labelledby="related-characters-title">
-        <h2 id="related-characters-title">与你相近的另外几位</h2>
-        <p>取自本次原始排名，不是预先固定的推荐名单。</p>
-        <div className="related-character-grid">
-          {experience.relatedCharacters.map((character) => (
-            <article key={character.characterId}>
-              {character.portraitAsset?.startsWith('/assets/') ? (
-                <Image
-                  src={character.portraitAsset}
-                  alt={character.displayName}
-                  width={480}
-                  height={600}
-                  unoptimized
-                />
-              ) : (
-                <p className="related-art-pending">独立画面待制作</p>
-              )}
+            )}
+            <div className="related-character-copy">
+              <p>{character.similarity}% 相近</p>
               <h3>{character.displayName}</h3>
-              <p>{character.identityLine}</p>
-              <small>相似度 {character.similarity.toFixed(1)}%</small>
-            </article>
-          ))}
+              <span>{character.reason}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function ResultAdvancedAnalysis({
+  experience,
+  children,
+}: ResultExperienceSectionProps & { readonly children?: ReactNode }) {
+  const profile = experience.characterProfile;
+  const projection = buildResultExperienceProjection(experience);
+  return (
+    <section className="profile-advanced" aria-labelledby="advanced-analysis-title">
+      <details>
+        <summary>
+          <span id="advanced-analysis-title">查看更详细的分析依据</span>
+          <small>人物档案、更多倾向与来源说明</small>
+        </summary>
+        <div className="advanced-analysis-content">
+          <section className="profile-biography" aria-labelledby="character-biography-title">
+            <p className="profile-kicker">人物档案 · {lensLabels[profile.sourceLens]}</p>
+            <h2 id="character-biography-title">{profile.identityLine}</h2>
+            <p className="profile-lead">{profile.biographySummary}</p>
+            <ul className="profile-trait-list" aria-label="人物特点">
+              {profile.traits.slice(0, 4).map((trait) => (
+                <li key={trait}>{trait}</li>
+              ))}
+            </ul>
+            <h3>两个代表片段</h3>
+            <ol className="character-events">
+              {profile.representativeEvents.slice(0, 2).map((event, index) => (
+                <li key={event.title}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h4>{event.title}</h4>
+                    <p>{event.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="profile-three-columns">
+              {[
+                ['优势', profile.strengths.slice(0, 3)],
+                ['需要留意', profile.blindSpots.slice(0, 3)],
+                ['看重什么', profile.values.slice(0, 3)],
+              ].map(([title, items]) => (
+                <section key={title as string}>
+                  <h3>{title}</h3>
+                  <ul>
+                    {(items as readonly string[]).map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </section>
+
+          <section
+            className="qualitative-tendencies"
+            aria-labelledby="qualitative-tendencies-title"
+          >
+            <h3 id="qualitative-tendencies-title">这次回答还呈现了哪些倾向</h3>
+            <p>这里只用普通语言描述方向，不把内部计算数值当作对你的精确测量。</p>
+            <dl>
+              {projection.tendencies.map((item) => (
+                <div key={item.id}>
+                  <dt>{item.label}</dt>
+                  <dd>{item.tendency}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section className="profile-source-notes" aria-labelledby="profile-source-title">
+            <h3 id="profile-source-title">人物来源与说明</h3>
+            {profile.sourceLens === 'official-game-lore' ? (
+              <p className="fan-creation-notice">
+                这是基于官方公开角色设定的趣味映射，不代表官方合作或心理测量。
+              </p>
+            ) : null}
+            {profile.sourceNotes.map((source) => (
+              <p key={source.reference}>
+                {source.url ? (
+                  <a href={source.url} target="_blank" rel="noreferrer">
+                    {source.reference}
+                  </a>
+                ) : (
+                  <strong>{source.reference}</strong>
+                )}{' '}
+                · {productizeResultSourceNote(source.note)}
+              </p>
+            ))}
+            <p>人物特点与相似倾向来自趣味角色映射，不用于判断性别、道德、智力或临床状态。</p>
+            <a className="text-action" href="/my-mystery">
+              查看我的阶段记录
+            </a>
+            <a className="text-action" href="/worlds">
+              去另一个世界继续探索
+            </a>
+          </section>
+          {children}
         </div>
-      </section>
-      <section className="profile-source-notes">
-        <details>
-          <summary>人物来源与解读边界</summary>
-          {profile.sourceNotes.map((source) => (
-            <p key={source.reference}>
-              {source.url ? (
-                <a href={source.url} target="_blank" rel="noreferrer">
-                  {source.reference}
-                </a>
-              ) : (
-                <strong>{source.reference}</strong>
-              )}{' '}
-              · {source.note}
-            </p>
-          ))}
-          <p>
-            特点、优势、盲点和人格向量均为答案秘境的解释性标签。相似度不判断性别、道德、智力或临床状态。
-          </p>
-        </details>
-        <p>保存后，本次全局八维可加入阶段画像；世界独有的局部维度不会混入跨世界平均。</p>
-        <a className="text-action" href="/my-mystery">
-          查看阶段画像
-        </a>
-        <a className="text-action" href="/worlds">
-          去另一个世界，看看不同的你
-        </a>
-        <details>
-          <summary>深入解读与报告预留</summary>
-          <p>
-            人物身份、事迹、匹配原因与差异已完整免费呈现。{profile.premiumHooks.join('；')}
-            。深度报告仍遵守既有 Commerce 权益与真实交付状态。
-          </p>
-        </details>
-      </section>
+      </details>
+    </section>
+  );
+}
+
+/** Historical results reuse the same user-facing projection over their frozen result data. */
+export function CharacterResultDetails({ experience }: ResultExperienceSectionProps) {
+  return (
+    <div
+      className="character-result-details"
+      data-character-id={experience.characterProfile.characterId}
+    >
+      <ResultWhyMatch experience={experience} />
+      <ResultDifferences experience={experience} />
+      <ResultRelatedCharacters experience={experience} />
+      <ResultAdvancedAnalysis experience={experience} />
     </div>
   );
 }
