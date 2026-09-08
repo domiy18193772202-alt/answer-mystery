@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server';
 import { attemptRecordDto, readCurrentAttempt } from '../../../../_server/attempt-record';
 import { routeErrorResponse } from '../../../../_server/route-support';
-import { miniappJson, resolveMiniappAuthority } from '../../_server';
+import { miniappAttemptOwner, miniappJson, resolveMiniappAuthority } from '../../_server';
 
 export async function GET(request: NextRequest) {
   try {
@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
     const authority = await resolveMiniappAuthority(request);
     const record = await readCurrentAttempt(
       authority.runtime,
-      { kind: 'guest', id: authority.owner.id },
+      miniappAttemptOwner(authority),
       testSlug,
     );
     return miniappJson({ attempt: record ? attemptRecordDto(record) : null });

@@ -3,7 +3,12 @@ import { typedResponseSchema } from '@answer-mystery/schemas';
 import { attemptRecordDto, readOwnedAttempt } from '../../../../_server/attempt-record';
 import { HttpBoundaryError, parseExactJsonObject } from '../../../../_server/http';
 import { routeErrorResponse } from '../../../../_server/route-support';
-import { miniappJson, requireMiniappClient, resolveMiniappAuthority } from '../../_server';
+import {
+  miniappAttemptOwner,
+  miniappJson,
+  requireMiniappClient,
+  resolveMiniappAuthority,
+} from '../../_server';
 
 export async function PUT(request: NextRequest) {
   try {
@@ -35,7 +40,7 @@ export async function PUT(request: NextRequest) {
     });
     const record = await readOwnedAttempt(
       authority.runtime,
-      { kind: 'guest', id: authority.owner.id },
+      miniappAttemptOwner(authority),
       body.attemptId,
     );
     if (!record) throw new Error('Saved miniapp attempt was not readable');

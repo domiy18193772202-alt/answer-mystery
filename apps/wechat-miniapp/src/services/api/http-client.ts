@@ -15,6 +15,7 @@ import type {
   MiniappResultView,
   SaveAnswerInput,
   StartAttemptInput,
+  WeChatExchangeResult,
 } from '../../contracts';
 import { MiniappError } from '../../lib/errors';
 import {
@@ -26,6 +27,8 @@ import {
 } from './http-contract';
 
 const TOKEN_KEY = 'answer-mystery.miniapp.guest-session.v1';
+const AUTH_TOKEN_KEY = 'answer-mystery.miniapp.auth-session.v1';
+const CLAIM_IDEMPOTENCY_KEY = 'answer-mystery.miniapp.claim-idempotency.v1';
 const SUBJECT_KEY = 'answer-mystery.miniapp.client-subject.v1';
 
 interface RequestOptions {
@@ -55,6 +58,7 @@ export class HttpMiniappApiClient implements MiniappApiClient {
     environment: Exclude<MiniappEnvironment, 'LOCAL_REVIEW'>,
     baseUrl: string,
     private readonly storage: KeyValueStorage,
+    private readonly assetBaseUrl: string = baseUrl,
   ) {
     this.environment = environment;
     this.baseUrl = normalizeApiBaseUrl(baseUrl, environment);
@@ -63,7 +67,8 @@ export class HttpMiniappApiClient implements MiniappApiClient {
   }
 
   private async rawRequest(path: string, options: RequestOptions = {}): Promise<unknown> {
-    const token = options.protected ? this.storage.get<string>(TOKEN_KEY) : undefined;
+    const authToken = options.protected ? this.storage.get<string>(AUTH_TOKEN_KEY) : undefined;
+    const guestToken = options.protected ? this.storage.get<string>(TOKEN_KEY) : undefined;
     try {
       const response = await Taro.request({
         url: `${this.baseUrl}${path}`,
@@ -75,14 +80,19 @@ export class HttpMiniappApiClient implements MiniappApiClient {
           'Content-Type': 'application/json',
           'X-Answer-Mystery-Miniapp': 'wechat-miniapp-v1',
           'X-Answer-Mystery-Client-Subject': this.clientSubject,
-          ...(token ? { Authorization: `Guest ${token}` } : {}),
+          ...(authToken
+            ? { Authorization: `WeChat ${authToken}` }
+            : guestToken
+              ? { Authorization: `Guest ${guestToken}` }
+              : {}),
         },
       });
       if (response.statusCode < 200 || response.statusCode >= 300) {
         const body = response.data as { readonly error?: unknown; readonly retryable?: unknown };
         const errorCode = typeof body?.error === 'string' ? body.error : '';
         if (response.statusCode === 401 && options.protected) {
-          this.storage.set(TOKEN_KEY, '');
+          if (authToken) this.storage.set(AUTH_TOKEN_KEY, '');
+          else this.storage.set(TOKEN_KEY, '');
         }
         const message =
           response.statusCode === 401
@@ -106,7 +116,7 @@ export class HttpMiniappApiClient implements MiniappApiClient {
   }
 
   private async ensureGuestSession(): Promise<void> {
-    if (this.storage.get<string>(TOKEN_KEY)) return;
+    if (this.storage.get<string>(AUTH_TOKEN_KEY) || this.storage.get<string>(TOKEN_KEY)) return;
     const response = (await this.rawRequest(MINIAPP_API_PATHS.guestSession, {
       method: 'POST',
       data: {},
@@ -193,7 +203,7 @@ export class HttpMiniappApiClient implements MiniappApiClient {
         ...view.result,
         portraitAsset: resolveMiniappAssetUrl(
           view.result.portraitAsset,
-          this.baseUrl,
+          this.assetBaseUrl,
           this.environment,
         ),
       },
@@ -203,7 +213,7 @@ export class HttpMiniappApiClient implements MiniappApiClient {
           ...character,
           portraitAsset: resolveMiniappAssetUrl(
             character.portraitAsset,
-            this.baseUrl,
+            this.assetBaseUrl,
             this.environment,
           ),
         })),
@@ -265,13 +275,46 @@ export class HttpMiniappApiClient implements MiniappApiClient {
     return { saved: false, claimedAttemptCount: 0 };
   }
 
-  async exchangeWeChatCode(code: string) {
-    return (await this.protectedRequest(MINIAPP_API_PATHS.wechatExchange, {
+  async exchangeWeChatCode(code: string): Promise<WeChatExchangeResult> {
+    const existingSession = this.storage.get<string>(AUTH_TOKEN_KEY);
+    if (existingSession) {
+      return {
+        state: 'AUTHENTICATED' as const,
+        sessionToken: existingSession,
+        claimOutcome: 'already_claimed' as const,
+        claimedAttemptCount: 0,
+      };
+    }
+    const idempotencyKey =
+      this.storage.get<string>(CLAIM_IDEMPOTENCY_KEY) ?? localIdentifier('wechat-claim');
+    this.storage.set(CLAIM_IDEMPOTENCY_KEY, idempotencyKey);
+    const response = (await this.protectedRequest(MINIAPP_API_PATHS.wechatExchange, {
       method: 'POST',
-      data: { code },
-    })) as {
-      readonly state: 'AUTHENTICATED' | 'NOT_CONFIGURED';
-      readonly claimedAttemptCount: number;
+      data: { code, idempotencyKey },
+    })) as Record<string, unknown>;
+    if (response.state === 'NOT_CONFIGURED' && response.claimedAttemptCount === 0) {
+      return { state: 'NOT_CONFIGURED' as const, claimedAttemptCount: 0 as const };
+    }
+    const claimOutcome = response.claimOutcome;
+    if (
+      response.state !== 'AUTHENTICATED' ||
+      typeof response.sessionToken !== 'string' ||
+      !/^[A-Za-z0-9_-]{43,128}$/.test(response.sessionToken) ||
+      (claimOutcome !== 'claimed' && claimOutcome !== 'already_claimed') ||
+      typeof response.claimedAttemptCount !== 'number' ||
+      !Number.isSafeInteger(response.claimedAttemptCount) ||
+      response.claimedAttemptCount < 0
+    ) {
+      throw new MiniappError('identity', '微信身份返回的保存凭据无效，本次访客记录仍保留。');
+    }
+    this.storage.set(AUTH_TOKEN_KEY, response.sessionToken);
+    this.storage.set(TOKEN_KEY, '');
+    this.storage.set(CLAIM_IDEMPOTENCY_KEY, '');
+    return {
+      state: 'AUTHENTICATED' as const,
+      sessionToken: response.sessionToken,
+      claimOutcome,
+      claimedAttemptCount: response.claimedAttemptCount,
     };
   }
 

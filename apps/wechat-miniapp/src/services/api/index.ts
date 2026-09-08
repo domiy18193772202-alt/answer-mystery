@@ -11,6 +11,11 @@ export function getMiniappApi(): MiniappApiClient {
   singleton ??=
     miniappEnvironment === 'LOCAL_REVIEW'
       ? new LocalReviewApiClient(taroStorage)
-      : new HttpMiniappApiClient(miniappEnvironment, __ANSWER_MYSTERY_API_BASE_URL__, taroStorage);
+      : new HttpMiniappApiClient(
+          miniappEnvironment,
+          __ANSWER_MYSTERY_API_BASE_URL__,
+          taroStorage,
+          __ANSWER_MYSTERY_ASSET_BASE_URL__,
+        );
   return singleton;
 }

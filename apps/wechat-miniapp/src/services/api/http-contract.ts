@@ -1,6 +1,16 @@
 import type { MiniappDefinition, MiniappEnvironment, MiniappWorld } from '../../contracts';
 import { MiniappError } from '../../lib/errors';
 import { presentationForTheme } from '../../lib/world-presentation';
+import productionAssets from '../../../config/production-assets.json';
+
+interface ProductionAssetEntry {
+  readonly sourceReference: string;
+  readonly remoteUrl: string;
+  readonly reviewStatus: 'approved';
+  readonly commercialUseApproved: true;
+}
+
+const APPROVED_PRODUCTION_ASSETS = productionAssets as readonly ProductionAssetEntry[];
 
 export const MINIAPP_API_PATHS = {
   guestSession: '/api/miniapp/guest/session',
@@ -34,7 +44,10 @@ export function normalizeApiBaseUrl(
     throw new MiniappError('load', '开发服务地址格式不正确。', false);
   }
   const loopback = ['localhost', '127.0.0.1', '::1'].includes(url.hostname);
-  if (environment === 'PRODUCTION_FUTURE' && (url.protocol !== 'https:' || loopback)) {
+  if (
+    (environment === 'STAGING_FUTURE' || environment === 'PRODUCTION_FUTURE') &&
+    (url.protocol !== 'https:' || loopback)
+  ) {
     throw new MiniappError('load', '未来生产环境只接受正式 HTTPS 服务地址。', false);
   }
   if (
@@ -53,15 +66,36 @@ export function resolveMiniappAssetUrl(
   environment: Exclude<MiniappEnvironment, 'LOCAL_REVIEW'>,
 ): string | null {
   if (!input) return null;
+  const productionEntry =
+    environment === 'PRODUCTION_FUTURE'
+      ? APPROVED_PRODUCTION_ASSETS.find(
+          (entry) =>
+            entry.sourceReference === input &&
+            entry.reviewStatus === 'approved' &&
+            entry.commercialUseApproved === true,
+        )
+      : undefined;
+  if (environment === 'PRODUCTION_FUTURE' && !productionEntry) return null;
   let url: URL;
   try {
-    url = new URL(input, `${baseUrl}/`);
+    url = new URL(productionEntry?.remoteUrl ?? input, `${baseUrl}/`);
   } catch {
     return null;
   }
   if (url.username || url.password) return null;
   const loopback = ['localhost', '127.0.0.1', '::1'].includes(url.hostname);
   if (environment === 'PRODUCTION_FUTURE') {
+    let configuredOrigin: string;
+    try {
+      configuredOrigin = new URL(baseUrl).origin;
+    } catch {
+      return null;
+    }
+    return url.protocol === 'https:' && !loopback && url.origin === configuredOrigin
+      ? url.toString()
+      : null;
+  }
+  if (environment === 'STAGING_FUTURE') {
     return url.protocol === 'https:' && !loopback ? url.toString() : null;
   }
   if (url.protocol === 'https:' || (url.protocol === 'http:' && loopback)) {

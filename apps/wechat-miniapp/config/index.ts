@@ -5,11 +5,56 @@ import devConfig from './dev';
 import prodConfig from './prod';
 
 const requestedEnvironment = process.env.ANSWER_MYSTERY_MINIAPP_ENV ?? 'LOCAL_REVIEW';
-const miniappEnvironment = ['LOCAL_REVIEW', 'WECHAT_DEV', 'PRODUCTION_FUTURE'].includes(
-  requestedEnvironment,
-)
-  ? requestedEnvironment
-  : 'LOCAL_REVIEW';
+if (
+  !['LOCAL_REVIEW', 'WECHAT_DEV', 'STAGING_FUTURE', 'PRODUCTION_FUTURE'].includes(
+    requestedEnvironment,
+  )
+) {
+  throw new Error(
+    'ANSWER_MYSTERY_MINIAPP_ENV must be LOCAL_REVIEW, WECHAT_DEV, STAGING_FUTURE, or PRODUCTION_FUTURE',
+  );
+}
+const miniappEnvironment = requestedEnvironment as
+  'LOCAL_REVIEW' | 'WECHAT_DEV' | 'STAGING_FUTURE' | 'PRODUCTION_FUTURE';
+const apiBaseUrl = process.env.ANSWER_MYSTERY_API_BASE_URL ?? '';
+const assetBaseUrl = process.env.ANSWER_MYSTERY_ASSET_BASE_URL ?? apiBaseUrl;
+if (miniappEnvironment !== 'LOCAL_REVIEW' && !apiBaseUrl) {
+  throw new Error('ANSWER_MYSTERY_API_BASE_URL is required outside LOCAL_REVIEW');
+}
+if (
+  (miniappEnvironment === 'STAGING_FUTURE' || miniappEnvironment === 'PRODUCTION_FUTURE') &&
+  !assetBaseUrl
+) {
+  throw new Error('ANSWER_MYSTERY_ASSET_BASE_URL is required in future release environments');
+}
+
+function assertConfiguredOrigin(label: string, value: string): void {
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    throw new Error(`${label} must be a valid HTTP(S) origin`);
+  }
+  if (url.username || url.password || url.pathname !== '/' || url.search || url.hash) {
+    throw new Error(`${label} must be an origin without path or credentials`);
+  }
+  const hostname = url.hostname.replace(/^\[|\]$/g, '').toLowerCase();
+  const loopback = ['localhost', '127.0.0.1', '::1'].includes(hostname);
+  if (miniappEnvironment === 'STAGING_FUTURE' || miniappEnvironment === 'PRODUCTION_FUTURE') {
+    if (url.protocol !== 'https:' || loopback) {
+      throw new Error(`${label} must use non-loopback HTTPS in future release environments`);
+    }
+    return;
+  }
+  if (url.protocol !== 'https:' && !(url.protocol === 'http:' && loopback)) {
+    throw new Error(`${label} must use HTTPS or a loopback HTTP origin in WECHAT_DEV`);
+  }
+}
+
+if (miniappEnvironment !== 'LOCAL_REVIEW') {
+  assertConfiguredOrigin('ANSWER_MYSTERY_API_BASE_URL', apiBaseUrl);
+  assertConfiguredOrigin('ANSWER_MYSTERY_ASSET_BASE_URL', assetBaseUrl);
+}
 const explicitDebug =
   miniappEnvironment === 'LOCAL_REVIEW' &&
   process.env.ANSWER_MYSTERY_MINIAPP_EXPLICIT_DEBUG === 'YES';
@@ -28,9 +73,8 @@ export default defineConfig<'webpack5'>(async (merge) => {
     cache: { enable: false },
     defineConstants: {
       __ANSWER_MYSTERY_MINIAPP_ENV__: JSON.stringify(miniappEnvironment),
-      __ANSWER_MYSTERY_API_BASE_URL__: JSON.stringify(
-        process.env.ANSWER_MYSTERY_API_BASE_URL ?? '',
-      ),
+      __ANSWER_MYSTERY_API_BASE_URL__: JSON.stringify(apiBaseUrl),
+      __ANSWER_MYSTERY_ASSET_BASE_URL__: JSON.stringify(assetBaseUrl),
       __ANSWER_MYSTERY_EXPLICIT_DEBUG__: JSON.stringify(explicitDebug),
     },
     copy: {

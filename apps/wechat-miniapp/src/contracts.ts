@@ -13,7 +13,8 @@ import type {
 } from '@answer-mystery/schemas';
 import type { ResultExperienceProjection } from '@answer-mystery/presentation';
 
-export type MiniappEnvironment = 'LOCAL_REVIEW' | 'WECHAT_DEV' | 'PRODUCTION_FUTURE';
+export type MiniappEnvironment =
+  'LOCAL_REVIEW' | 'WECHAT_DEV' | 'STAGING_FUTURE' | 'PRODUCTION_FUTURE';
 
 export interface MiniappWorld {
   readonly id: string;
@@ -144,10 +145,17 @@ export interface MiniappShareReceipt {
   readonly path: string | null;
 }
 
-export interface WeChatExchangeResult {
-  readonly state: 'AUTHENTICATED' | 'NOT_CONFIGURED';
-  readonly claimedAttemptCount: number;
-}
+export type WeChatExchangeResult =
+  | {
+      readonly state: 'AUTHENTICATED';
+      readonly sessionToken: string;
+      readonly claimOutcome: 'claimed' | 'already_claimed';
+      readonly claimedAttemptCount: number;
+    }
+  | {
+      readonly state: 'NOT_CONFIGURED';
+      readonly claimedAttemptCount: 0;
+    };
 
 export interface MiniappApiClient {
   readonly environment: MiniappEnvironment;

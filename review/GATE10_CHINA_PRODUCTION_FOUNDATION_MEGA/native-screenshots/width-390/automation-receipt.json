@@ -1,0 +1,110 @@
+{
+  "evidenceClass": "WECHAT_DEVTOOLS_NATIVE_SIMULATOR",
+  "automation": "miniprogram-automator@0.12.1",
+  "launchMode": "CONNECT_EXISTING",
+  "cliPath": "D:\\Program Files (x86)\\Tencent\\微信web开发者工具\\cli.bat",
+  "projectPath": "D:\\Projects2\\answer-mystery-worktrees\\gate10-china-production-foundation\\apps\\wechat-miniapp",
+  "devtoolsProjectPath": "D:\\Projects2\\answer-mystery-worktrees\\gate10-china-production-foundation\\apps\\wechat-miniapp\\dist",
+  "wsEndpoint": "ws://127.0.0.1:9425",
+  "expectedWidth": 390,
+  "startedAt": "2026-09-08T13:25:00.208Z",
+  "systemInfo": {
+    "brand": "devtools",
+    "model": "iPhone 12/13 (Pro)",
+    "system": "iOS 10.0.1",
+    "platform": "devtools",
+    "benchmarkLevel": -1,
+    "pixelRatio": 3,
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "windowWidth": 390,
+    "windowHeight": 671,
+    "statusBarHeight": 47,
+    "safeArea": {
+      "top": 47,
+      "left": 0,
+      "right": 390,
+      "bottom": 810,
+      "width": 390,
+      "height": 763
+    },
+    "language": "zh_CN",
+    "version": "8.0.5",
+    "fontSizeSetting": 16,
+    "SDKVersion": "3.17.2",
+    "host": {
+      "env": "WeChat"
+    },
+    "enableDebug": false,
+    "mode": "default",
+    "deviceOrientation": "portrait",
+    "bluetoothEnabled": true,
+    "locationEnabled": true,
+    "wifiEnabled": true,
+    "albumAuthorized": true,
+    "cameraAuthorized": true,
+    "locationAuthorized": true,
+    "microphoneAuthorized": true,
+    "notificationAuthorized": true,
+    "notificationAlertAuthorized": true,
+    "notificationBadgeAuthorized": true,
+    "notificationSoundAuthorized": true,
+    "phoneCalendarAuthorized": true,
+    "bluetoothAuthorized": true,
+    "locationReducedAccuracy": true,
+    "devicePixelRatio": 3
+  },
+  "toolInfo": {
+    "version": "2.02.2607171"
+  },
+  "answeredQuestions": 18,
+  "vConsoleSelectors": {
+    "HOME": false,
+    "WORLD": false,
+    "RESULT": false,
+    "MINE": false
+  },
+  "consoleMessages": [],
+  "exceptions": [],
+  "screenshots": [
+    {
+      "name": "HOME",
+      "page": "pages/home/index",
+      "query": {},
+      "path": "D:\\Projects2\\answer-mystery-worktrees\\gate10-china-production-foundation\\review\\GATE10_CHINA_PRODUCTION_FOUNDATION_MEGA\\native-screenshots\\width-390\\HOME.png"
+    },
+    {
+      "name": "WORLD",
+      "page": "pages/world/index",
+      "query": {
+        "slug": "three-kingdoms"
+      },
+      "path": "D:\\Projects2\\answer-mystery-worktrees\\gate10-china-production-foundation\\review\\GATE10_CHINA_PRODUCTION_FOUNDATION_MEGA\\native-screenshots\\width-390\\WORLD.png"
+    },
+    {
+      "name": "QUESTION",
+      "page": "pages/test/index",
+      "query": {
+        "slug": "three-kingdoms-rebuild"
+      },
+      "path": "D:\\Projects2\\answer-mystery-worktrees\\gate10-china-production-foundation\\review\\GATE10_CHINA_PRODUCTION_FOUNDATION_MEGA\\native-screenshots\\width-390\\QUESTION.png"
+    },
+    {
+      "name": "RESULT",
+      "page": "pages/result/index",
+      "query": {
+        "attemptId": "local-review-1"
+      },
+      "path": "D:\\Projects2\\answer-mystery-worktrees\\gate10-china-production-foundation\\review\\GATE10_CHINA_PRODUCTION_FOUNDATION_MEGA\\native-screenshots\\width-390\\RESULT.png"
+    },
+    {
+      "name": "MINE",
+      "page": "pages/mine/index",
+      "query": {},
+      "path": "D:\\Projects2\\answer-mystery-worktrees\\gate10-china-production-foundation\\review\\GATE10_CHINA_PRODUCTION_FOUNDATION_MEGA\\native-screenshots\\width-390\\MINE.png"
+    }
+  ],
+  "portraitState": "ready",
+  "completedAt": "2026-09-08T13:25:46.464Z",
+  "result": "PASS"
+}

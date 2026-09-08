@@ -18,6 +18,13 @@ import {
   createPostgresGrowthPersistence,
 } from '@answer-mystery/database';
 import { loadServerRuntimeConfig, type ServerRuntimeConfig } from './config';
+import { createProductionLogger } from './production-logging';
+import {
+  createWeChatIdentityService,
+  DisabledWeChatIdentityProvider,
+  RealWeChatIdentityProvider,
+  type WeChatIdentityProvider,
+} from './wechat-identity';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -28,6 +35,7 @@ function afterDays(instant: string, days: number): string {
 interface ServerRuntimeOverrides {
   readonly published?: PublishedContentService | null;
   readonly growth?: ReturnType<typeof createGrowthServices> | null;
+  readonly wechatIdentityProvider?: WeChatIdentityProvider;
 }
 
 export function createServerRuntime(
@@ -40,12 +48,16 @@ export function createServerRuntime(
       ? createPostgresCloudIdentityPersistence({
           databaseUrl: config.databaseUrl!,
           maximumConnections: 10,
-          applicationName: 'answer-mystery-client-gate3c',
+          applicationName: 'answer-mystery-client-identity',
         })
       : createInMemoryCloudIdentityRepositories();
   const guestTokenCodec = createOpaqueTokenCodec({
     keys: config.guestTokenKeys,
     activeKeyVersion: config.guestTokenCurrentVersion,
+  });
+  const authTokenCodec = createOpaqueTokenCodec({
+    keys: config.authTokenKeys,
+    activeKeyVersion: config.authTokenCurrentVersion,
   });
   const guestSessions = createGuestSessionService({
     unitOfWork: repositories.unitOfWork,
@@ -71,7 +83,11 @@ export function createServerRuntime(
       : overrides.published;
   const growthPersistence =
     overrides.growth === undefined && config.persistenceProvider === 'postgres'
-      ? createPostgresGrowthPersistence({ databaseUrl: config.databaseUrl!, maximumConnections: 6 })
+      ? createPostgresGrowthPersistence({
+          databaseUrl: config.databaseUrl!,
+          maximumConnections: 6,
+          applicationName: 'answer-mystery-client-growth',
+        })
       : null;
   const growth =
     overrides.growth === undefined
@@ -114,6 +130,22 @@ export function createServerRuntime(
     now,
     nextId: (kind) => `${kind}-${randomUUID()}`,
   });
+  const wechatIdentityProvider =
+    overrides.wechatIdentityProvider ??
+    (config.wechatLoginEnabled
+      ? new RealWeChatIdentityProvider({
+          appId: config.wechatAppId!,
+          appSecret: config.wechatAppSecret!,
+        })
+      : new DisabledWeChatIdentityProvider());
+  const wechatIdentity = createWeChatIdentityService({
+    provider: wechatIdentityProvider,
+    unitOfWork: repositories.unitOfWork,
+    tokenCodec: authTokenCodec,
+    now,
+    sessionExpiresAt: (createdAt) => afterDays(createdAt, 30),
+    nextId: (kind) => `${kind}-${randomUUID()}`,
+  });
   const retention = createAnonymousRetentionService({
     unitOfWork: repositories.unitOfWork,
     policy: NON_PRODUCTION_ANONYMOUS_RETENTION_POLICY,
@@ -121,6 +153,7 @@ export function createServerRuntime(
   });
   const archive = createUserArchiveService(repositories.unitOfWork);
   const rateLimiter = createInMemoryApplicationRateLimiter();
+  const logger = createProductionLogger(config.logLevel);
   return {
     config,
     repositories,
@@ -128,11 +161,40 @@ export function createServerRuntime(
     attempts,
     mockAuth,
     claims,
+    wechatIdentity,
     retention,
     archive,
     rateLimiter,
+    logger,
     published,
     growth,
+    async readiness() {
+      if (config.persistenceProvider !== 'postgres') {
+        return {
+          ready: config.answerMysteryEnvironment !== 'PRODUCTION_FUTURE',
+          persistence: 'memory' as const,
+          publishedContent: published !== null,
+          wechatIdentity: config.wechatLoginEnabled ? 'configured' : 'disabled',
+        };
+      }
+      try {
+        if ('ping' in repositories) await repositories.ping();
+        await publishedPersistence?.ping();
+        return {
+          ready: published !== null,
+          persistence: 'postgres' as const,
+          publishedContent: published !== null,
+          wechatIdentity: config.wechatLoginEnabled ? 'configured' : 'disabled',
+        };
+      } catch {
+        return {
+          ready: false,
+          persistence: 'unavailable' as const,
+          publishedContent: false,
+          wechatIdentity: config.wechatLoginEnabled ? 'configured' : 'disabled',
+        };
+      }
+    },
     reset() {
       if ('reset' in repositories) repositories.reset();
       mockAuth?.reset();

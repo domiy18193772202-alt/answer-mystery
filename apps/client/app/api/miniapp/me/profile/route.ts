@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
     return miniappJson(
       stageProfileResponseSchema.parse({
         profile: await authority.runtime.growth.profiles.get(authority.owner),
-        authenticated: false,
+        authenticated: authority.owner.kind === 'user',
       }),
     );
   } catch (error) {

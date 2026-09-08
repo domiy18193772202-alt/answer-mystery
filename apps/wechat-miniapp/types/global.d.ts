@@ -1,7 +1,9 @@
 /// <reference types="@tarojs/taro" />
 
-declare const __ANSWER_MYSTERY_MINIAPP_ENV__: 'LOCAL_REVIEW' | 'WECHAT_DEV' | 'PRODUCTION_FUTURE';
+declare const __ANSWER_MYSTERY_MINIAPP_ENV__:
+  'LOCAL_REVIEW' | 'WECHAT_DEV' | 'STAGING_FUTURE' | 'PRODUCTION_FUTURE';
 declare const __ANSWER_MYSTERY_API_BASE_URL__: string;
+declare const __ANSWER_MYSTERY_ASSET_BASE_URL__: string;
 declare const __ANSWER_MYSTERY_EXPLICIT_DEBUG__: boolean;
 
 declare module '*.css';

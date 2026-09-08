@@ -20,6 +20,7 @@
     "db:test:reset": "pnpm --dir packages/database db:test:reset",
     "gate9:fixtures": "node scripts/gate-9/generate-miniapp-local-review.mjs",
     "gate9:package-size": "node scripts/gate-9/analyze-weapp-package.mjs",
+    "gate10:production-readiness": "node scripts/gate-10/check-production-readiness.mjs",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit -p tsconfig.json && pnpm --filter \"./apps/*\" typecheck",
     "test": "vitest run",

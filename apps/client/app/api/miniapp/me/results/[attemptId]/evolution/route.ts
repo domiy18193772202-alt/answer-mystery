@@ -3,7 +3,7 @@ import { GrowthApplicationError } from '@answer-mystery/domain/growth';
 import { resultProfileEvolutionSchema } from '@answer-mystery/schemas';
 import { readOwnedAttempt } from '../../../../../../_server/attempt-record';
 import { routeErrorResponse } from '../../../../../../_server/route-support';
-import { miniappJson, resolveMiniappAuthority } from '../../../../_server';
+import { miniappAttemptOwner, miniappJson, resolveMiniappAuthority } from '../../../../_server';
 
 export async function GET(
   request: NextRequest,
@@ -14,7 +14,7 @@ export async function GET(
     const attemptId = (await context.params).attemptId;
     const record = await readOwnedAttempt(
       authority.runtime,
-      { kind: 'guest', id: authority.owner.id },
+      miniappAttemptOwner(authority),
       attemptId,
     );
     if (!record) throw new GrowthApplicationError('NOT_FOUND');

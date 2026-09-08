@@ -17,6 +17,7 @@ import {
   MOCK_AUTH_SESSION_COOKIE,
 } from './http';
 import type { ServerRuntime } from './runtime';
+import { WeChatIdentityError } from './wechat-identity';
 
 export function jsonNoStore(body: unknown, init?: ResponseInit): NextResponse {
   const response = NextResponse.json(body, init);
@@ -87,6 +88,18 @@ const IDENTITY_CLAIM_ERROR_CODES: ReadonlySet<string> = new Set([
   'IDEMPOTENCY_KEY_REUSED',
   'CLAIM_CONFLICT',
   'TRANSIENT_FAILURE',
+]);
+
+const WECHAT_IDENTITY_ERROR_CODES: ReadonlySet<string> = new Set([
+  'NOT_CONFIGURED',
+  'INVALID_CODE',
+  'EXCHANGE_TIMEOUT',
+  'UPSTREAM_UNAVAILABLE',
+  'UPSTREAM_REJECTED',
+  'INVALID_RESPONSE',
+  'MISSING_OPENID',
+  'IDENTITY_UNAVAILABLE',
+  'PERSISTENCE_UNAVAILABLE',
 ]);
 
 interface CrossBundleErrorLike {
@@ -221,6 +234,14 @@ function isIdentityClaimApplicationError(error: unknown): error is IdentityClaim
   );
 }
 
+function isWeChatIdentityError(error: unknown): error is WeChatIdentityError {
+  return isCrossBundleErrorWithBooleanRetryable(
+    error,
+    'WeChatIdentityError',
+    WECHAT_IDENTITY_ERROR_CODES,
+  );
+}
+
 export function routeErrorResponse(error: unknown): NextResponse {
   if (isCrossBundleErrorWithCode(error, 'GrowthApplicationError', new Set(GROWTH_ERROR_CODES))) {
     const code = (error as GrowthApplicationError).code;
@@ -317,6 +338,30 @@ export function routeErrorResponse(error: unknown): NextResponse {
       return jsonNoStore({ error: 'guest_session_unavailable' }, { status: 401 });
     }
     return jsonNoStore({ error: 'claim_retryable', retryable: true }, { status: 503 });
+  }
+  if (isWeChatIdentityError(error)) {
+    if (error.code === 'INVALID_CODE') {
+      return jsonNoStore({ error: 'invalid_wechat_code' }, { status: 400 });
+    }
+    if (error.code === 'UPSTREAM_REJECTED' || error.code === 'IDENTITY_UNAVAILABLE') {
+      return jsonNoStore({ error: 'wechat_identity_rejected', retryable: false }, { status: 401 });
+    }
+    if (error.code === 'NOT_CONFIGURED') {
+      return jsonNoStore(
+        { error: 'wechat_identity_not_configured', retryable: false },
+        { status: 503 },
+      );
+    }
+    return jsonNoStore(
+      {
+        error:
+          error.code === 'INVALID_RESPONSE' || error.code === 'MISSING_OPENID'
+            ? 'wechat_provider_invalid_response'
+            : 'wechat_identity_unavailable',
+        retryable: error.retryable,
+      },
+      { status: error.code === 'INVALID_RESPONSE' || error.code === 'MISSING_OPENID' ? 502 : 503 },
+    );
   }
   return jsonNoStore({ error: 'server_error' }, { status: 500 });
 }

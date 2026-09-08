@@ -1,11 +1,11 @@
 {
   "miniprogramRoot": "dist/",
   "projectname": "answer-mystery-wechat-miniapp",
-  "description": "答案秘境 Gate 9 微信小程序本地审查项目",
+  "description": "答案秘境 Gate 10 微信小程序发行基础项目",
   "appid": "wx4ebd6305946ade3c",
   "compileType": "miniprogram",
   "setting": {
-    "urlCheck": false,
+    "urlCheck": true,
     "es6": true,
     "enhance": true,
     "compileHotReLoad": false,

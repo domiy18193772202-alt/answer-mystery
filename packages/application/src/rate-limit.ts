@@ -2,8 +2,12 @@ import { NO_OP_SECURITY_EVENT_SINK, type SecurityEventSink } from './security-ev
 
 export type RateLimitedOperation =
   | 'guest_session_issuance'
+  | 'attempt_start'
   | 'answer_mutation'
+  | 'attempt_complete'
   | 'claim_attempt'
+  | 'wechat_exchange'
+  | 'share_create'
   | 'local_auth_register'
   | 'local_auth_login';
 
@@ -40,8 +44,12 @@ export function createInMemoryApplicationRateLimiter(
   const windowMs = options.windowMs ?? 60_000;
   const limits: Readonly<Record<RateLimitedOperation, number>> = {
     guest_session_issuance: 20,
+    attempt_start: 30,
     answer_mutation: 120,
+    attempt_complete: 30,
     claim_attempt: 20,
+    wechat_exchange: 10,
+    share_create: 20,
     local_auth_register: 5,
     local_auth_login: 10,
     ...options.limits,

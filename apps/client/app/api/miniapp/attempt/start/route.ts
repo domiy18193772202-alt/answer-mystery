@@ -4,7 +4,12 @@ import { genderPreferenceSchema } from '@answer-mystery/schemas';
 import { attemptRecordDto, readOwnedAttempt } from '../../../../_server/attempt-record';
 import { HttpBoundaryError, parseExactJsonObject } from '../../../../_server/http';
 import { routeErrorResponse } from '../../../../_server/route-support';
-import { miniappJson, requireMiniappClient, resolveMiniappAuthority } from '../../_server';
+import {
+  miniappAttemptOwner,
+  miniappJson,
+  requireMiniappClient,
+  resolveMiniappAuthority,
+} from '../../_server';
 
 export async function POST(request: NextRequest) {
   try {
@@ -23,6 +28,7 @@ export async function POST(request: NextRequest) {
     }
     const authority = await resolveMiniappAuthority(request);
     const { runtime } = authority;
+    runtime.rateLimiter.consume('attempt_start', authority.rateSubject);
     if (runtime.growth && runtime.published) {
       const current = body.retake
         ? null
@@ -53,11 +59,7 @@ export async function POST(request: NextRequest) {
           principal: authority.principal,
           testSlug: body.testSlug,
         });
-    const record = await readOwnedAttempt(
-      runtime,
-      { kind: 'guest', id: authority.owner.id },
-      attempt.id,
-    );
+    const record = await readOwnedAttempt(runtime, miniappAttemptOwner(authority), attempt.id);
     if (!record) throw new Error('Started miniapp attempt was not readable');
     await runtime.growth?.lifecycle.recordAttempt(authority.owner, attempt.id);
     return miniappJson({ attempt: attemptRecordDto(record) });
