@@ -1,0 +1,104 @@
+# Gate 9 F1 — Final Technical Receipt
+
+```text
+ANSWER_MYSTERY_RESULT=READY_FOR_GATE9_F1_FINAL_HUMAN_REVIEW
+
+GATE9_BRANCH=codex/v1-gate9-wechat-miniapp
+GATE9_HEAD=50d78cd5b3091fc3ca31584e6618a65730f2e2ef
+
+VCONSOLE_VISIBLE_WECHAT_DEV=NO
+VCONSOLE_PRODUCTION_GUARD=PASS
+
+CANONICAL_RESULT_DEV_PLACEHOLDER_COPY=0
+
+CROSS_GUEST_RESULT_ISOLATION=PASS
+CROSS_GUEST_ATTEMPT_ISOLATION=PASS
+CLIENT_SUBJECT_AUTHORITY=NO
+
+CURRENT_THREE_KINGDOMS_SERVER_QUESTION_COUNT=18
+CURRENT_THREE_KINGDOMS_SERVER_LIFECYCLE=PASS
+CURRENT_WORLD_COUNTS=18_15_16_16_20_15
+
+RESULT_CHARACTER_VISUAL=PASS
+RESULT_CHARACTER_ASSET_SOURCE=GATE7_REGISTERED_REVIEW_ASSET_asset.gate7.zhuge-liang_SHA256_6b61fdaf45725e65152945de8f516cce4d3ab99e6a22b8a1b624d33a1eeca77a
+RESULT_IMAGE_FAILURE_FALLBACK=PASS
+
+WECHAT_DEVTOOLS_AUTOMATION=PASS_REAL_WECHAT_DEVTOOLS_MINIPROGRAM_AUTOMATOR_0.12.1
+WECHAT_NATIVE_HOME=PASS_REAL_DEVTOOLS_390_AND_320
+WECHAT_NATIVE_QUESTION=PASS_NORMAL_18_QUESTION_FLOW_AND_EXIT_REENTRY
+WECHAT_NATIVE_RANKING=PASS_REAL_DEVTOOLS_390_AND_320
+WECHAT_NATIVE_ALLOCATION=PASS_REAL_DEVTOOLS_390_AND_320
+WECHAT_NATIVE_RESULT=PASS_CHARACTER_LED_TOP_WHY_DIFFERENCE_AND_CHARACTER
+WECHAT_NATIVE_MINE=PASS_REAL_DEVTOOLS_390_AND_320_TITLE_WRAP
+
+SMALL_SCREEN_NATIVE_REVIEW=PASS_IPHONE5_320x568_SAFE_AREA_AND_10_REQUIRED_SCREENS
+
+ROOT_BLOCKERS_CONFIRMED_IN_BASELINE=YES
+PONYTAIL_PLUGIN_AVAILABLE=NO
+
+DUPLICATED_PERSONALITY_LOGIC=0
+DUPLICATED_RESULT_CALCULATION=0
+DUPLICATED_PROFILE_AGGREGATION=0
+
+F3_CONTENT_CHANGED=NO
+ENGINE_CHANGED=NO
+CHARACTER_VECTORS_CHANGED=NO
+STAGE_PROFILE_SEMANTICS_CHANGED=NO
+PUBLISHED_HISTORY_SEMANTICS_CHANGED=NO
+
+TYPECHECK=PASS_ROOT_AND_MINIAPP
+LINT_GATE9_SCOPE=PASS
+TARGET_TESTS=PASS_40_OF_40
+WEAPP_BUILD=PASS_TARO_4.2.1_LOCAL_REVIEW
+GIT_DIFF_CHECK=PASS
+
+WEAPP_PAGE_COUNT=7
+WEAPP_TAB_COUNT=2
+WEAPP_WEBVIEW_COUNT=0
+WEAPP_MISSING_PAGE_OUTPUTS=0
+WEAPP_MAIN_PACKAGE_SIZE=1863660_BYTES_1819.98_KiB
+WEAPP_IMAGE_BYTES=1103084
+
+ROOT_TEST_GATE9=FAIL_INHERITED_3_SUITES_1_FAILED_TEST_428_PASSED_3_SKIPPED
+ROOT_TEST_BASELINE=FAIL_INHERITED_6_SUITES_1_FAILED_TEST_353_PASSED_3_SKIPPED
+ROOT_LINT_GATE9=FAIL_INHERITED_27_ERRORS_IN_3_GATE7_CAPTURE_SCRIPTS
+ROOT_LINT_BASELINE=FAIL_INHERITED_SAME_27_ERRORS_IN_SAME_3_GATE7_CAPTURE_SCRIPTS
+
+FORMAL_GATE8_WORKTREE_PRESERVED=YES
+PRODUCTION_DATA_WRITE_PERFORMED=NO
+GIT_COMMIT_PERFORMED=NO
+GIT_PUSH_PERFORMED=NO
+DEPLOY_PERFORMED=NO
+
+HUMAN_ACCEPT=PENDING
+REAL_DEVICE_REVIEW=PENDING
+COMMERCIAL_ASSET_APPROVAL=PENDING
+
+REVIEW_ZIP_PATH=D:\Projects2\answer-mystery-worktrees\gate9-wechat-miniapp\review\GATE9_WECHAT_MINIAPP_MEGA_F1.zip
+
+NEXT_SINGLE_SAFE_ACTION=将 Gate 9 F1 原生微信复审包交给 ChatGPT 做最终 HUMAN ACCEPT 审查。
+```
+
+## Root baseline comparison
+
+An isolated temporary worktree was created from the exact base HEAD and removed after the comparison. The formal Gate 8 worktree was only read and was never reset, cleaned, stashed, restored, or used as the comparison checkout.
+
+The Gate 9 root test run retains the same three causes seen at baseline, with three baseline `next/server` resolution suites now passing rather than becoming new failures:
+
+1. missing uncommitted Gate 8 F3 audit/review JSON in an intentionally independent checkout;
+2. legacy Gate 5 cross-bundle resolution of `@answer-mystery/application`;
+3. legacy Gate 1 expectation for `Preview Canvas` against the committed Chinese source.
+
+The lint comparison is exact: baseline and Gate 9 each report 27 errors in only these untouched files:
+
+```text
+scripts/gate-7/final-browser-capture-f2.mjs
+scripts/gate-7/final-browser-capture-f3.mjs
+scripts/gate-7/final-browser-capture.mjs
+```
+
+Therefore root aggregate failures are recorded, not hidden, while `ROOT_BLOCKERS_CONFIRMED_IN_BASELINE=YES` and the narrower Gate 9 checks remain valid.
+
+## Human-review boundary
+
+This receipt promotes the work only to final F1 human review. It does not promote DevTools evidence to a physical-device result, registered commercial asset approval, formal WeChat category/review approval, production deployment, or human acceptance. The current registered portrait metadata still says `pending-human-review` and `commercialUseApproved=false`.

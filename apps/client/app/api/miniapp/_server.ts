@@ -1,0 +1,47 @@
+import type { NextRequest } from 'next/server';
+import type { AttemptPrincipal } from '@answer-mystery/application';
+import type { GrowthOwner } from '@answer-mystery/domain/growth';
+import { HttpBoundaryError } from '../../_server/http';
+import { jsonNoStore } from '../../_server/route-support';
+import { getServerRuntime, type ServerRuntime } from '../../_server/runtime';
+
+const MINIAPP_CLIENT_HEADER = 'wechat-miniapp-v1';
+
+export function requireMiniappClient(request: NextRequest): void {
+  if (request.headers.get('x-answer-mystery-miniapp') !== MINIAPP_CLIENT_HEADER) {
+    throw new HttpBoundaryError(403, 'miniapp_client_required');
+  }
+}
+
+function guestToken(request: NextRequest): string | undefined {
+  const authorization = request.headers.get('authorization');
+  if (!authorization?.startsWith('Guest ')) return undefined;
+  const token = authorization.slice('Guest '.length);
+  return /^[A-Za-z0-9_-]{43,128}$/.test(token) ? token : undefined;
+}
+
+export interface MiniappAuthority {
+  readonly runtime: ServerRuntime;
+  readonly principal: AttemptPrincipal;
+  readonly owner: GrowthOwner;
+  readonly rateSubject: string;
+}
+
+export async function resolveMiniappAuthority(request: NextRequest): Promise<MiniappAuthority> {
+  requireMiniappClient(request);
+  const runtime = getServerRuntime();
+  const resolved = await runtime.guestSessions.resolve(guestToken(request));
+  return {
+    runtime,
+    principal: { kind: 'anonymous', anonymousIdentityId: resolved.anonymousIdentity.id },
+    owner: { kind: 'anonymous', id: resolved.anonymousIdentity.id },
+    rateSubject: `guest:${resolved.credential.id}`,
+  };
+}
+
+export function miniappJson(body: unknown, status = 200) {
+  const response = jsonNoStore(body, { status });
+  response.headers.set('Cache-Control', 'private, no-store, max-age=0');
+  response.headers.set('X-Content-Type-Options', 'nosniff');
+  return response;
+}

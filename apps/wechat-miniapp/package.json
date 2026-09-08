@@ -1,0 +1,44 @@
+{
+  "name": "@answer-mystery/wechat-miniapp",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "taro build --type weapp",
+    "build:weapp": "taro build --type weapp",
+    "build:h5": "taro build --type h5",
+    "dev:weapp": "taro build --type weapp --watch",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "pnpm --dir ../.. exec eslint \"apps/wechat-miniapp/src/**/*.{ts,tsx}\" \"apps/wechat-miniapp/config/**/*.ts\" --max-warnings=0",
+    "test": "pnpm --dir ../.. exec vitest run tests/gate-9-wechat-miniapp.test.ts tests/gate-8-f2-result-experience.test.ts tests/gate-8-profile-v2.test.ts"
+  },
+  "dependencies": {
+    "@answer-mystery/domain": "workspace:*",
+    "@answer-mystery/presentation": "workspace:*",
+    "@answer-mystery/schemas": "workspace:*",
+    "@babel/runtime": "^7.24.4",
+    "@tarojs/components": "4.2.1",
+    "@tarojs/helper": "4.2.1",
+    "@tarojs/plugin-framework-react": "4.2.1",
+    "@tarojs/plugin-platform-h5": "4.2.1",
+    "@tarojs/plugin-platform-weapp": "4.2.1",
+    "@tarojs/react": "4.2.1",
+    "@tarojs/runtime": "4.2.1",
+    "@tarojs/shared": "4.2.1",
+    "@tarojs/taro": "4.2.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.24.4",
+    "@babel/preset-react": "^7.24.1",
+    "@tarojs/cli": "4.2.1",
+    "@tarojs/taro-loader": "4.2.1",
+    "@tarojs/webpack5-runner": "4.2.1",
+    "@types/react": "^18.3.20",
+    "@types/webpack-env": "^1.13.6",
+    "babel-preset-taro": "4.2.1",
+    "tsconfig-paths-webpack-plugin": "^4.1.0",
+    "vite": "^4.5.14",
+    "webpack": "5.91.0"
+  }
+}

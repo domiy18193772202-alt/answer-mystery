@@ -12,6 +12,7 @@
       "@answer-mystery/domain/*": ["packages/domain/src/*"],
       "@answer-mystery/payments": ["packages/payments/src/index.ts"],
       "@answer-mystery/personality-engine": ["packages/personality-engine/src/index.ts"],
+      "@answer-mystery/presentation": ["packages/presentation/src/index.ts"],
       "@answer-mystery/referrals": ["packages/referrals/src/index.ts"],
       "@answer-mystery/schemas": ["packages/schemas/src/index.ts"]
     },

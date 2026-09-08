@@ -1,0 +1,146 @@
+{
+  "automation": "miniprogram-automator@0.12.1",
+  "cliPath": "D:\\Program Files (x86)\\Tencent\\微信web开发者工具\\cli.bat",
+  "projectPath": "D:\\Projects2\\answer-mystery-worktrees\\gate9-wechat-miniapp\\apps\\wechat-miniapp",
+  "wsEndpoint": "ws://127.0.0.1:9420",
+  "startedAt": "2026-09-08T01:04:28.282Z",
+  "systemInfo": {
+    "brand": "devtools",
+    "model": "iPhone 5",
+    "system": "iOS 10.0.1",
+    "platform": "devtools",
+    "benchmarkLevel": -1,
+    "pixelRatio": 2,
+    "screenWidth": 320,
+    "screenHeight": 568,
+    "windowWidth": 320,
+    "windowHeight": 456,
+    "statusBarHeight": 20,
+    "safeArea": {
+      "top": 20,
+      "left": 0,
+      "right": 320,
+      "bottom": 568,
+      "width": 320,
+      "height": 548
+    },
+    "language": "zh_CN",
+    "version": "8.0.5",
+    "fontSizeSetting": 16,
+    "SDKVersion": "3.17.2",
+    "host": {
+      "env": "WeChat"
+    },
+    "enableDebug": false,
+    "mode": "default",
+    "deviceOrientation": "portrait",
+    "bluetoothEnabled": true,
+    "locationEnabled": true,
+    "wifiEnabled": true,
+    "albumAuthorized": true,
+    "cameraAuthorized": true,
+    "locationAuthorized": true,
+    "microphoneAuthorized": true,
+    "notificationAuthorized": true,
+    "notificationAlertAuthorized": true,
+    "notificationBadgeAuthorized": true,
+    "notificationSoundAuthorized": true,
+    "phoneCalendarAuthorized": true,
+    "bluetoothAuthorized": true,
+    "locationReducedAccuracy": true,
+    "devicePixelRatio": 2
+  },
+  "exitProtection": {
+    "beforeBack": "先离开2 / 18入局",
+    "afterBackPath": "pages/world/index",
+    "afterResume": "先离开2 / 18入局"
+  },
+  "vConsoleSelectors": {
+    "HOME": false,
+    "WORLD": false,
+    "RESULT": false,
+    "MINE": false
+  },
+  "consoleMessages": [],
+  "exceptions": [],
+  "screenshots": [
+    {
+      "name": "SMALL_320_HOME",
+      "page": "pages/home/index",
+      "query": {},
+      "path": "D:\\Projects2\\answer-mystery-worktrees\\gate9-wechat-miniapp\\review\\GATE9_WECHAT_MINIAPP_MEGA\\f1-screenshots\\SMALL_320_HOME.png"
+    },
+    {
+      "name": "SMALL_320_WORLD",
+      "page": "pages/world/index",
+      "query": {
+        "slug": "three-kingdoms"
+      },
+      "path": "D:\\Projects2\\answer-mystery-worktrees\\gate9-wechat-miniapp\\review\\GATE9_WECHAT_MINIAPP_MEGA\\f1-screenshots\\SMALL_320_WORLD.png"
+    },
+    {
+      "name": "SMALL_320_QUESTION_NORMAL",
+      "page": "pages/test/index",
+      "query": {
+        "slug": "three-kingdoms-rebuild"
+      },
+      "path": "D:\\Projects2\\answer-mystery-worktrees\\gate9-wechat-miniapp\\review\\GATE9_WECHAT_MINIAPP_MEGA\\f1-screenshots\\SMALL_320_QUESTION_NORMAL.png"
+    },
+    {
+      "name": "SMALL_320_QUESTION_RANKING",
+      "page": "pages/test/index",
+      "query": {
+        "slug": "three-kingdoms-rebuild"
+      },
+      "path": "D:\\Projects2\\answer-mystery-worktrees\\gate9-wechat-miniapp\\review\\GATE9_WECHAT_MINIAPP_MEGA\\f1-screenshots\\SMALL_320_QUESTION_RANKING.png"
+    },
+    {
+      "name": "SMALL_320_QUESTION_ALLOCATION",
+      "page": "pages/test/index",
+      "query": {
+        "slug": "three-kingdoms-rebuild"
+      },
+      "path": "D:\\Projects2\\answer-mystery-worktrees\\gate9-wechat-miniapp\\review\\GATE9_WECHAT_MINIAPP_MEGA\\f1-screenshots\\SMALL_320_QUESTION_ALLOCATION.png"
+    },
+    {
+      "name": "SMALL_320_RESULT_TOP",
+      "page": "pages/result/index",
+      "query": {
+        "attemptId": "local-review-1"
+      },
+      "path": "D:\\Projects2\\answer-mystery-worktrees\\gate9-wechat-miniapp\\review\\GATE9_WECHAT_MINIAPP_MEGA\\f1-screenshots\\SMALL_320_RESULT_TOP.png"
+    },
+    {
+      "name": "SMALL_320_RESULT_WHY",
+      "page": "pages/result/index",
+      "query": {
+        "attemptId": "local-review-1"
+      },
+      "path": "D:\\Projects2\\answer-mystery-worktrees\\gate9-wechat-miniapp\\review\\GATE9_WECHAT_MINIAPP_MEGA\\f1-screenshots\\SMALL_320_RESULT_WHY.png"
+    },
+    {
+      "name": "SMALL_320_RESULT_DIFFERENCE",
+      "page": "pages/result/index",
+      "query": {
+        "attemptId": "local-review-1"
+      },
+      "path": "D:\\Projects2\\answer-mystery-worktrees\\gate9-wechat-miniapp\\review\\GATE9_WECHAT_MINIAPP_MEGA\\f1-screenshots\\SMALL_320_RESULT_DIFFERENCE.png"
+    },
+    {
+      "name": "SMALL_320_RESULT_CHARACTER",
+      "page": "pages/result/index",
+      "query": {
+        "attemptId": "local-review-1"
+      },
+      "path": "D:\\Projects2\\answer-mystery-worktrees\\gate9-wechat-miniapp\\review\\GATE9_WECHAT_MINIAPP_MEGA\\f1-screenshots\\SMALL_320_RESULT_CHARACTER.png"
+    },
+    {
+      "name": "SMALL_320_MINE",
+      "page": "pages/mine/index",
+      "query": {},
+      "path": "D:\\Projects2\\answer-mystery-worktrees\\gate9-wechat-miniapp\\review\\GATE9_WECHAT_MINIAPP_MEGA\\f1-screenshots\\SMALL_320_MINE.png"
+    }
+  ],
+  "completedAt": "2026-09-08T01:06:19.322Z",
+  "result": "PASS"
+}

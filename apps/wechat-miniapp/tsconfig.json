@@ -1,0 +1,21 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "target": "ES2021",
+    "lib": ["ES2021", "DOM"],
+    "noEmit": true,
+    "types": ["@tarojs/taro", "webpack-env"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@answer-mystery/domain": ["../../packages/domain/src/index.ts"],
+      "@answer-mystery/domain/*": ["../../packages/domain/src/*"],
+      "@answer-mystery/presentation": ["../../packages/presentation/src/index.ts"],
+      "@answer-mystery/schemas": ["../../packages/schemas/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "types/**/*.d.ts", "config/**/*.ts"]
+}

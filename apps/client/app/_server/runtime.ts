@@ -25,9 +25,15 @@ function afterDays(instant: string, days: number): string {
   return new Date(Date.parse(instant) + days * DAY_MS).toISOString();
 }
 
+interface ServerRuntimeOverrides {
+  readonly published?: PublishedContentService | null;
+  readonly growth?: ReturnType<typeof createGrowthServices> | null;
+}
+
 export function createServerRuntime(
   config: ServerRuntimeConfig = loadServerRuntimeConfig(),
   now: () => string = () => new Date().toISOString(),
+  overrides: ServerRuntimeOverrides = {},
 ) {
   const repositories =
     config.persistenceProvider === 'postgres'
@@ -50,30 +56,37 @@ export function createServerRuntime(
     nextId: (kind) => `${kind}-${randomUUID()}`,
   });
   const publishedPersistence =
-    config.persistenceProvider === 'postgres'
+    overrides.published === undefined && config.persistenceProvider === 'postgres'
       ? createPostgresStudioPersistence({
           databaseUrl: config.databaseUrl!,
           maximumConnections: 4,
           applicationName: 'answer-mystery-client-published-content',
         })
       : null;
-  const published = publishedPersistence ? new PublishedContentService(publishedPersistence) : null;
+  const published =
+    overrides.published === undefined
+      ? publishedPersistence
+        ? new PublishedContentService(publishedPersistence)
+        : null
+      : overrides.published;
   const growthPersistence =
-    config.persistenceProvider === 'postgres'
+    overrides.growth === undefined && config.persistenceProvider === 'postgres'
       ? createPostgresGrowthPersistence({ databaseUrl: config.databaseUrl!, maximumConnections: 6 })
       : null;
   const growth =
-    growthPersistence && published
-      ? createGrowthServices({
-          unitOfWork: growthPersistence.unitOfWork,
-          published,
-          environment: config.environment,
-          now,
-          paymentSecret: config.mockAuthTokenKey
-            ? createHmac('sha256', config.mockAuthTokenKey).update('gate6:mock-payment').digest()
-            : null,
-        })
-      : null;
+    overrides.growth === undefined
+      ? growthPersistence && published
+        ? createGrowthServices({
+            unitOfWork: growthPersistence.unitOfWork,
+            published,
+            environment: config.environment,
+            now,
+            paymentSecret: config.mockAuthTokenKey
+              ? createHmac('sha256', config.mockAuthTokenKey).update('gate6:mock-payment').digest()
+              : null,
+          })
+        : null
+      : overrides.growth;
   const attempts = createAnonymousAttemptService({
     unitOfWork: repositories.unitOfWork,
     now,
@@ -154,6 +167,18 @@ export function resetServerRuntimeForTests(): void {
   }
   runtime?.reset();
   delete runtimeGlobal.__answerMysteryGate3CMegaRuntime;
+}
+
+export function installServerRuntimeForTests(runtime: ServerRuntime): void {
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error(
+      'The server runtime cannot be replaced through the test boundary in production',
+    );
+  }
+  if (runtimeGlobal.__answerMysteryGate3CMegaRuntime) {
+    throw new Error('Reset the current server runtime before installing a test runtime');
+  }
+  runtimeGlobal.__answerMysteryGate3CMegaRuntime = runtime;
 }
 
 export async function closeServerRuntimeForTests(): Promise<void> {

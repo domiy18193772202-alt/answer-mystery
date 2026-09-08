@@ -13,6 +13,7 @@
     "@answer-mystery/auth": "workspace:*",
     "@answer-mystery/database": "workspace:*",
     "@answer-mystery/domain": "workspace:*",
+    "@answer-mystery/presentation": "workspace:*",
     "@answer-mystery/schemas": "workspace:*",
     "next": "16.3.1",
     "react": "19.2.8",

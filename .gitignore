@@ -1,7 +1,10 @@
 node_modules/
 .pnpm-store/
 .next/
+.swc/
 dist/
+dist-h5/
+apps/wechat-miniapp/project.private.config.json
 coverage/
 *.tsbuildinfo
 .env

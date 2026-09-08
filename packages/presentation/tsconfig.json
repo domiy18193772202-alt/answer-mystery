@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": "../..",
+    "paths": {
+      "@answer-mystery/domain": ["packages/domain/src/index.ts"],
+      "@answer-mystery/schemas": ["packages/schemas/src/index.ts"]
+    },
+    "types": []
+  },
+  "include": ["src/**/*.ts"]
+}

@@ -1,0 +1,4 @@
+{
+  "desc": "Gate 9 本地审查阶段暂不开放索引",
+  "rules": [{ "action": "disallow", "page": "*" }]
+}

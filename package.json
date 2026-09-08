@@ -18,6 +18,8 @@
     "db:check": "pnpm --dir packages/database db:check",
     "db:test": "vitest run tests/integration/gate-3c-postgres.integration.test.ts",
     "db:test:reset": "pnpm --dir packages/database db:test:reset",
+    "gate9:fixtures": "node scripts/gate-9/generate-miniapp-local-review.mjs",
+    "gate9:package-size": "node scripts/gate-9/analyze-weapp-package.mjs",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit -p tsconfig.json && pnpm --filter \"./apps/*\" typecheck",
     "test": "vitest run",
@@ -29,6 +31,7 @@
     "check": "pnpm check:foundation && pnpm lint && pnpm typecheck && pnpm test && pnpm format:check"
   },
   "devDependencies": {
+    "@answer-mystery/domain": "workspace:*",
     "@eslint/js": "10.0.1",
     "@next/eslint-plugin-next": "16.3.1",
     "@types/node": "26.2.0",
@@ -39,10 +42,14 @@
     "eslint": "10.8.1",
     "eslint-plugin-react-hooks": "7.1.1",
     "globals": "17.11.0",
+    "next": "16.3.1",
     "postgres": "3.4.9",
     "prettier": "3.9.6",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
     "typescript": "5.9.3",
     "typescript-eslint": "8.67.0",
-    "vitest": "4.1.11"
+    "vitest": "4.1.11",
+    "zod": "4.4.3"
   }
 }
