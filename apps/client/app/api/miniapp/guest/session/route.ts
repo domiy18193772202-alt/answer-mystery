@@ -9,7 +9,7 @@ export async function POST(request: NextRequest) {
   try {
     requireMiniappClient(request);
     await parseExactJsonObject(request, []);
-    runtime.rateLimiter.consume(
+    await runtime.rateLimiter.consume(
       'guest_session_issuance',
       requestRateSubject(request, runtime.config),
     );

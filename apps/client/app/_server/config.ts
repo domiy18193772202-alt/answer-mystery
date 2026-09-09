@@ -5,6 +5,7 @@ export type ServerEnvironment = 'development' | 'test' | 'production';
 export type AnswerMysteryEnvironment =
   'LOCAL_REVIEW' | 'WECHAT_DEV' | 'STAGING_FUTURE' | 'PRODUCTION_FUTURE';
 export type PersistenceProvider = 'memory' | 'postgres';
+export type RateLimitStoreProvider = 'memory' | 'shared';
 export type ServerLogLevel = 'debug' | 'info' | 'warn' | 'error';
 
 export interface ServerRuntimeConfig {
@@ -21,6 +22,9 @@ export interface ServerRuntimeConfig {
   readonly authTokenCurrentVersion: string;
   readonly mockAuthTokenKey: Uint8Array | null;
   readonly rateLimitSubjectHmacKey: Uint8Array;
+  readonly rateLimitStoreProvider: RateLimitStoreProvider;
+  readonly instanceCount: number;
+  readonly distributedMode: boolean;
   readonly trustedProxy: boolean;
   readonly wechatLoginEnabled: boolean;
   readonly wechatAppId: string | null;
@@ -46,6 +50,9 @@ export interface ServerEnvironmentValues {
   readonly MOCK_AUTH_SESSION_SECRET?: string;
   readonly AUTH_PROVIDER?: string;
   readonly ANSWER_MYSTERY_RATE_LIMIT_HMAC_KEY?: string;
+  readonly ANSWER_MYSTERY_RATE_LIMIT_STORE?: string;
+  readonly ANSWER_MYSTERY_INSTANCE_COUNT?: string;
+  readonly ANSWER_MYSTERY_DISTRIBUTED_MODE?: string;
   readonly ANSWER_MYSTERY_TRUST_PROXY?: string;
   /** Gate 3C-R1 compatibility; prefer GUEST_SESSION_HMAC_KEYS. */
   readonly ANSWER_MYSTERY_GUEST_TOKEN_HMAC_KEY?: string;
@@ -161,6 +168,23 @@ function parseBoolean(value: string | undefined, label: string, fallback: boolea
   if (value === 'true' || value === '1') return true;
   if (value === 'false' || value === '0') return false;
   throw new Error(`${label} must be true/false or 1/0`);
+}
+
+function parseInstanceCount(value: string | undefined): number {
+  if (value === undefined || value === '') return 1;
+  const parsed = Number(value);
+  if (!Number.isSafeInteger(parsed) || parsed < 1 || parsed > 1024) {
+    throw new Error('ANSWER_MYSTERY_INSTANCE_COUNT must be an integer between 1 and 1024');
+  }
+  return parsed;
+}
+
+function parseRateLimitStore(value: string | undefined): RateLimitStoreProvider {
+  const provider = value ?? 'memory';
+  if (provider !== 'memory' && provider !== 'shared') {
+    throw new Error('ANSWER_MYSTERY_RATE_LIMIT_STORE must be memory or shared');
+  }
+  return provider;
 }
 
 function parseLogLevel(value: string | undefined, environment: ServerEnvironment): ServerLogLevel {
@@ -342,6 +366,13 @@ export function loadServerRuntimeConfig(
   const rateLimitSubjectHmacKey = configuredRateLimitKey
     ? Buffer.from(configuredRateLimitKey, 'utf8')
     : randomKey(32);
+  const rateLimitStoreProvider = parseRateLimitStore(values.ANSWER_MYSTERY_RATE_LIMIT_STORE);
+  const instanceCount = parseInstanceCount(values.ANSWER_MYSTERY_INSTANCE_COUNT);
+  const distributedMode = parseBoolean(
+    values.ANSWER_MYSTERY_DISTRIBUTED_MODE,
+    'ANSWER_MYSTERY_DISTRIBUTED_MODE',
+    false,
+  );
   let mockAuthTokenKey: Uint8Array | null = null;
   if (!isReleaseEnvironment) {
     const configuredMockSecret = values.MOCK_AUTH_SESSION_SECRET;
@@ -376,6 +407,9 @@ export function loadServerRuntimeConfig(
     authTokenCurrentVersion,
     mockAuthTokenKey,
     rateLimitSubjectHmacKey,
+    rateLimitStoreProvider,
+    instanceCount,
+    distributedMode,
     trustedProxy,
     wechatLoginEnabled,
     wechatAppId,

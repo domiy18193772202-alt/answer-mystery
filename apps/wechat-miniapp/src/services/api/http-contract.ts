@@ -4,10 +4,16 @@ import { presentationForTheme } from '../../lib/world-presentation';
 import productionAssets from '../../../config/production-assets.json';
 
 interface ProductionAssetEntry {
+  readonly approvalId: string;
   readonly sourceReference: string;
   readonly remoteUrl: string;
   readonly reviewStatus: 'approved';
   readonly commercialUseApproved: true;
+  readonly approvedAt: string;
+  readonly approvedByReference: string;
+  readonly owner: string;
+  readonly licenseProofReference: string;
+  readonly contentHash: `sha256:${string}`;
 }
 
 const APPROVED_PRODUCTION_ASSETS = productionAssets as readonly ProductionAssetEntry[];
@@ -25,6 +31,8 @@ export const MINIAPP_API_PATHS = {
     `/api/miniapp/me/results/${encodeURIComponent(attemptId)}/evolution`,
   share: '/api/miniapp/share',
   wechatExchange: '/api/miniapp/identity/wechat/exchange',
+  accountDelete: '/api/miniapp/account/delete',
+  wechatUnlink: '/api/miniapp/account/wechat-unlink',
   publicCatalog: '/api/public/catalog',
   publicDefinition: (testSlug: string, version?: number) =>
     `/api/public/tests/${encodeURIComponent(testSlug)}${version ? `?version=${version}` : ''}`,

@@ -8,11 +8,7 @@ export async function GET() {
     {
       status: readiness.ready ? 'ready' : 'not_ready',
       environment: runtime.config.answerMysteryEnvironment,
-      checks: {
-        persistence: readiness.persistence,
-        publishedContent: readiness.publishedContent,
-        wechatIdentity: readiness.wechatIdentity,
-      },
+      checks: readiness.checks,
     },
     { status: readiness.ready ? 200 : 503 },
   );

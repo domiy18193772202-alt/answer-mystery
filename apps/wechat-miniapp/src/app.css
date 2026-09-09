@@ -339,6 +339,12 @@ button::after {
   color: var(--copper-deep) !important;
 }
 
+.button--danger {
+  border: 1px solid rgba(132, 52, 43, 0.28);
+  background: #8f3f32;
+  color: #fff9f3 !important;
+}
+
 .button--quiet,
 .text-button {
   min-height: 70px;
@@ -1030,6 +1036,36 @@ button::after {
 
 .mine-links {
   margin-top: 8px;
+}
+
+.account-intro {
+  padding-bottom: 38px;
+}
+
+.account-card {
+  margin-top: 22px;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-large);
+  background: rgba(255, 253, 248, 0.78);
+}
+
+.account-card--danger {
+  margin-top: 30px;
+  border-color: rgba(132, 52, 43, 0.24);
+}
+
+.account-card__title {
+  margin-bottom: 18px;
+  color: var(--ink);
+  font-family: 'Songti SC', 'STSong', serif;
+  font-size: 31px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.account-card .muted + .muted {
+  margin-top: 10px;
 }
 
 .feature-link {

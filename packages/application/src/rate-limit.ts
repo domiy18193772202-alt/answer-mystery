@@ -8,28 +8,49 @@ export type RateLimitedOperation =
   | 'claim_attempt'
   | 'wechat_exchange'
   | 'share_create'
+  | 'account_delete'
+  | 'identity_unlink'
   | 'local_auth_register'
   | 'local_auth_login';
 
-export interface ApplicationRateLimiter {
-  consume(operation: RateLimitedOperation, subject: string): void;
-  reset(): void;
+export type RateLimitStoreKind = 'memory' | 'test' | 'shared' | 'unavailable';
+
+export interface RateLimitStore {
+  readonly kind: RateLimitStoreKind;
+  readonly shared: boolean;
+  /** Must atomically increment the bucket and return whether this request is allowed. */
+  consume(key: string, limit: number, windowMs: number): boolean | Promise<boolean>;
+  ping(): void | Promise<void>;
+  reset(): void | Promise<void>;
+  close(): void | Promise<void>;
 }
+
+export interface RateLimitStoreReadiness {
+  readonly ready: boolean;
+  readonly kind: RateLimitStoreKind;
+  readonly shared: boolean;
+}
+
+export interface ApplicationRateLimiter {
+  consume(operation: RateLimitedOperation, subject: string): void | Promise<void>;
+  readiness(): Promise<RateLimitStoreReadiness>;
+  reset(): void | Promise<void>;
+  close(): void | Promise<void>;
+}
+
+export type ApplicationRateLimitErrorCode = 'RATE_LIMITED' | 'RATE_LIMIT_STORE_UNAVAILABLE';
 
 export class ApplicationRateLimitError extends Error {
-  readonly code = 'RATE_LIMITED' as const;
+  readonly retryable = true;
 
-  constructor() {
-    super('The operation is temporarily rate limited');
+  constructor(readonly code: ApplicationRateLimitErrorCode = 'RATE_LIMITED') {
+    super(
+      code === 'RATE_LIMITED'
+        ? 'The operation is temporarily rate limited'
+        : 'The rate-limit store is unavailable',
+    );
     this.name = 'ApplicationRateLimitError';
   }
-}
-
-export interface InMemoryRateLimiterOptions {
-  readonly nowMs?: () => number;
-  readonly windowMs?: number;
-  readonly limits?: Readonly<Partial<Record<RateLimitedOperation, number>>>;
-  readonly securityEvents?: SecurityEventSink;
 }
 
 interface Bucket {
@@ -37,10 +58,108 @@ interface Bucket {
   windowStartedAt: number;
 }
 
-export function createInMemoryApplicationRateLimiter(
-  options: InMemoryRateLimiterOptions = {},
+export interface InMemoryRateLimitStoreOptions {
+  readonly nowMs?: () => number;
+}
+
+export class InMemoryRateLimitStore implements RateLimitStore {
+  readonly kind: RateLimitStoreKind = 'memory';
+  readonly shared: boolean = false;
+  private readonly buckets = new Map<string, Bucket>();
+  private readonly nowMs: () => number;
+
+  constructor(options: InMemoryRateLimitStoreOptions = {}) {
+    this.nowMs = options.nowMs ?? Date.now;
+  }
+
+  consume(key: string, limit: number, windowMs: number): boolean {
+    const now = this.nowMs();
+    const current = this.buckets.get(key);
+    const bucket =
+      !current || now - current.windowStartedAt >= windowMs
+        ? { count: 0, windowStartedAt: now }
+        : current;
+    const allowed = bucket.count < limit;
+    if (allowed) bucket.count += 1;
+    this.buckets.set(key, bucket);
+    return allowed;
+  }
+
+  ping(): void {}
+
+  reset(): void {
+    this.buckets.clear();
+  }
+
+  close(): void {
+    this.buckets.clear();
+  }
+}
+
+export interface TestRateLimitStoreOptions extends InMemoryRateLimitStoreOptions {
+  readonly shared?: boolean;
+  readonly available?: boolean;
+}
+
+export class TestRateLimitStore extends InMemoryRateLimitStore {
+  override readonly kind = 'test' as const;
+  override readonly shared: boolean;
+  private available: boolean;
+
+  constructor(options: TestRateLimitStoreOptions = {}) {
+    super(options);
+    this.shared = options.shared ?? false;
+    this.available = options.available ?? true;
+  }
+
+  setAvailable(available: boolean): void {
+    this.available = available;
+  }
+
+  override consume(key: string, limit: number, windowMs: number): boolean {
+    this.assertAvailable();
+    return super.consume(key, limit, windowMs);
+  }
+
+  override ping(): void {
+    this.assertAvailable();
+  }
+
+  private assertAvailable(): void {
+    if (!this.available) throw new Error('Test rate-limit store unavailable');
+  }
+}
+
+export class UnavailableSharedRateLimitStore implements RateLimitStore {
+  readonly kind = 'unavailable' as const;
+  readonly shared = true;
+
+  consume(): never {
+    throw new Error('Shared rate-limit store is not configured');
+  }
+
+  ping(): never {
+    throw new Error('Shared rate-limit store is not configured');
+  }
+
+  reset(): void {}
+  close(): void {}
+}
+
+export interface ApplicationRateLimiterOptions {
+  readonly store: RateLimitStore;
+  readonly windowMs?: number;
+  readonly limits?: Readonly<Partial<Record<RateLimitedOperation, number>>>;
+  readonly securityEvents?: SecurityEventSink;
+}
+
+function promiseLike(value: unknown): value is PromiseLike<boolean> {
+  return Boolean(value && typeof value === 'object' && 'then' in value);
+}
+
+export function createApplicationRateLimiter(
+  options: ApplicationRateLimiterOptions,
 ): ApplicationRateLimiter {
-  const nowMs = options.nowMs ?? Date.now;
   const windowMs = options.windowMs ?? 60_000;
   const limits: Readonly<Record<RateLimitedOperation, number>> = {
     guest_session_issuance: 20,
@@ -50,32 +169,76 @@ export function createInMemoryApplicationRateLimiter(
     claim_attempt: 20,
     wechat_exchange: 10,
     share_create: 20,
+    account_delete: 3,
+    identity_unlink: 5,
     local_auth_register: 5,
     local_auth_login: 10,
     ...options.limits,
   };
-  const buckets = new Map<string, Bucket>();
   const securityEvents = options.securityEvents ?? NO_OP_SECURITY_EVENT_SINK;
+
+  const enforce = (operation: RateLimitedOperation, allowed: boolean): void => {
+    if (allowed) return;
+    securityEvents.record({ type: 'rate_limit', operation });
+    throw new ApplicationRateLimitError();
+  };
 
   return {
     consume(operation, subject) {
-      const key = `${operation}\u0000${subject}`;
-      const now = nowMs();
-      const current = buckets.get(key);
-      const bucket =
-        !current || now - current.windowStartedAt >= windowMs
-          ? { count: 0, windowStartedAt: now }
-          : current;
-      if (bucket.count >= limits[operation]) {
-        securityEvents.record({ type: 'rate_limit', operation });
-        throw new ApplicationRateLimitError();
+      let consumed: boolean | Promise<boolean>;
+      try {
+        consumed = options.store.consume(
+          `${operation}\u0000${subject}`,
+          limits[operation],
+          windowMs,
+        );
+      } catch {
+        throw new ApplicationRateLimitError('RATE_LIMIT_STORE_UNAVAILABLE');
       }
-      bucket.count += 1;
-      buckets.set(key, bucket);
+      if (promiseLike(consumed)) {
+        return Promise.resolve(consumed)
+          .then((allowed) => enforce(operation, allowed))
+          .catch((error: unknown) => {
+            if (error instanceof ApplicationRateLimitError) throw error;
+            throw new ApplicationRateLimitError('RATE_LIMIT_STORE_UNAVAILABLE');
+          });
+      }
+      enforce(operation, consumed);
+    },
+
+    async readiness() {
+      try {
+        await options.store.ping();
+        return { ready: true, kind: options.store.kind, shared: options.store.shared };
+      } catch {
+        return { ready: false, kind: options.store.kind, shared: options.store.shared };
+      }
     },
 
     reset() {
-      buckets.clear();
+      return options.store.reset();
+    },
+
+    close() {
+      return options.store.close();
     },
   };
+}
+
+export interface InMemoryRateLimiterOptions {
+  readonly nowMs?: () => number;
+  readonly windowMs?: number;
+  readonly limits?: Readonly<Partial<Record<RateLimitedOperation, number>>>;
+  readonly securityEvents?: SecurityEventSink;
+}
+
+export function createInMemoryApplicationRateLimiter(
+  options: InMemoryRateLimiterOptions = {},
+): ApplicationRateLimiter {
+  return createApplicationRateLimiter({
+    store: new InMemoryRateLimitStore({ nowMs: options.nowMs }),
+    windowMs: options.windowMs,
+    limits: options.limits,
+    securityEvents: options.securityEvents,
+  });
 }

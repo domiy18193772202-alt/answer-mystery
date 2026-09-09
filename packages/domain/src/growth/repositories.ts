@@ -182,5 +182,7 @@ export interface GrowthUnitOfWork {
 }
 export interface GrowthPersistence {
   readonly unitOfWork: GrowthUnitOfWork;
+  /** Read-only health probe. Implementations must not create or mutate application data. */
+  ping(): Promise<void>;
   close(): Promise<void>;
 }

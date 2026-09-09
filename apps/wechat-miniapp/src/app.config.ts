@@ -9,7 +9,7 @@ export default defineAppConfig({
   subPackages: [
     {
       root: 'package-profile',
-      pages: ['pages/timeline/index', 'pages/profile/index'],
+      pages: ['pages/timeline/index', 'pages/profile/index', 'pages/account/index'],
     },
   ],
   window: {

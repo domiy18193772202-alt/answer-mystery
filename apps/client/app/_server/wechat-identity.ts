@@ -2,6 +2,7 @@ import type { AuthPrincipal, OpaqueTokenCodec } from '@answer-mystery/auth';
 import {
   CloudIdentityContractError,
   CloudIdentityRepositoryError,
+  type AccountDeletionAuthority,
   type AuthSessionCredential,
   type CloudIdentityRepositories,
   type CloudIdentityUnitOfWork,
@@ -192,6 +193,10 @@ export interface WeChatIdentityService {
   readonly providerKind: WeChatIdentityProvider['kind'];
   authenticate(code: string): Promise<WeChatAuthentication>;
   resolveSession(rawSessionToken: string | undefined): Promise<AuthPrincipal | null>;
+  candidateAuthorityTokenHashes(rawSessionToken: string | undefined): readonly string[];
+  resolveAccountAuthority(
+    rawSessionToken: string | undefined,
+  ): Promise<AccountDeletionAuthority | null>;
   revokeSession(rawSessionToken: string): Promise<void>;
 }
 
@@ -227,6 +232,50 @@ export function createWeChatIdentityService(
       createdAt,
       expiresAt: dependencies.sessionExpiresAt(createdAt),
       revokedAt: null,
+    });
+  };
+
+  const resolveStoredSession = async (rawSessionToken: string | undefined) => {
+    if (!dependencies.tokenCodec.isWellFormed(rawSessionToken)) return null;
+    return dependencies.unitOfWork.run(async (repositories) => {
+      const matches = (
+        await Promise.all(
+          dependencies.tokenCodec
+            .candidateDigests(rawSessionToken)
+            .map(({ tokenHash }) => repositories.authSessionCredentials.findByTokenHash(tokenHash)),
+        )
+      ).filter((session): session is AuthSessionCredential => session !== undefined);
+      const session = matches.find((candidate) => {
+        const expected = dependencies.tokenCodec.digest(
+          rawSessionToken,
+          candidate.tokenHashKeyVersion,
+        );
+        return dependencies.tokenCodec.safelyMatches(candidate.tokenHash, expected.tokenHash);
+      });
+      if (
+        !session ||
+        session.revokedAt !== null ||
+        Date.parse(session.expiresAt) <= Date.parse(dependencies.now())
+      ) {
+        return null;
+      }
+      const [user, identity] = await Promise.all([
+        repositories.users.findById(session.userId),
+        repositories.authIdentities.findById(session.authIdentityId),
+      ]);
+      if (
+        user?.status !== 'active' ||
+        !identity ||
+        identity.userId !== user.id ||
+        identity.provider !== 'wechat' ||
+        identity.disabledAt !== null
+      ) {
+        return null;
+      }
+      return {
+        principal: { userId: user.id, authIdentityId: identity.id, provider: 'wechat' as const },
+        authorityTokenHash: session.tokenHash,
+      };
     });
   };
 
@@ -293,47 +342,30 @@ export function createWeChatIdentityService(
     },
 
     async resolveSession(rawSessionToken) {
-      if (!dependencies.tokenCodec.isWellFormed(rawSessionToken)) return null;
       try {
-        return await dependencies.unitOfWork.run(async (repositories) => {
-          const matches = (
-            await Promise.all(
-              dependencies.tokenCodec
-                .candidateDigests(rawSessionToken)
-                .map(({ tokenHash }) =>
-                  repositories.authSessionCredentials.findByTokenHash(tokenHash),
-                ),
-            )
-          ).filter((session): session is AuthSessionCredential => session !== undefined);
-          const session = matches.find((candidate) => {
-            const expected = dependencies.tokenCodec.digest(
-              rawSessionToken,
-              candidate.tokenHashKeyVersion,
-            );
-            return dependencies.tokenCodec.safelyMatches(candidate.tokenHash, expected.tokenHash);
-          });
-          if (
-            !session ||
-            session.revokedAt !== null ||
-            Date.parse(session.expiresAt) <= Date.parse(dependencies.now())
-          ) {
-            return null;
-          }
-          const [user, identity] = await Promise.all([
-            repositories.users.findById(session.userId),
-            repositories.authIdentities.findById(session.authIdentityId),
-          ]);
-          if (
-            user?.status !== 'active' ||
-            !identity ||
-            identity.userId !== user.id ||
-            identity.provider !== 'wechat' ||
-            identity.disabledAt !== null
-          ) {
-            return null;
-          }
-          return { userId: user.id, authIdentityId: identity.id, provider: 'wechat' };
-        });
+        return (await resolveStoredSession(rawSessionToken))?.principal ?? null;
+      } catch (error) {
+        return persistenceFailure(error);
+      }
+    },
+
+    candidateAuthorityTokenHashes(rawSessionToken) {
+      if (!dependencies.tokenCodec.isWellFormed(rawSessionToken)) return [];
+      return dependencies.tokenCodec
+        .candidateDigests(rawSessionToken)
+        .map(({ tokenHash }) => tokenHash);
+    },
+
+    async resolveAccountAuthority(rawSessionToken) {
+      try {
+        const resolved = await resolveStoredSession(rawSessionToken);
+        return resolved
+          ? {
+              userId: resolved.principal.userId,
+              authIdentityId: resolved.principal.authIdentityId,
+              authorityTokenHash: resolved.authorityTokenHash,
+            }
+          : null;
       } catch (error) {
         return persistenceFailure(error);
       }

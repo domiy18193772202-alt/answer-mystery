@@ -157,6 +157,18 @@ export type WeChatExchangeResult =
       readonly claimedAttemptCount: 0;
     };
 
+export interface MiniappAccountStatus {
+  readonly kind: 'LOCAL_REVIEW' | 'GUEST' | 'WECHAT';
+  readonly connected: boolean;
+  readonly label: string;
+}
+
+export interface MiniappAccountDeletionReceipt {
+  readonly state: 'ACCOUNT_DELETED';
+  readonly outcome: 'deleted' | 'already_deleted';
+  readonly completedAt: string;
+}
+
 export interface MiniappApiClient {
   readonly environment: MiniappEnvironment;
   getCatalog(): Promise<readonly MiniappWorld[]>;
@@ -173,6 +185,9 @@ export interface MiniappApiClient {
   saveGuestHistory(): Promise<{ readonly saved: boolean; readonly claimedAttemptCount: number }>;
   exchangeWeChatCode(code: string): Promise<WeChatExchangeResult>;
   createShare(attemptId: string): Promise<MiniappShareReceipt>;
+  getAccountStatus(): Promise<MiniappAccountStatus>;
+  clearLocalReviewData(): Promise<void>;
+  deleteAccount(): Promise<MiniappAccountDeletionReceipt>;
 }
 
 export interface LocalReviewAttempt extends AttemptRecordDto {
@@ -184,4 +199,5 @@ export interface LocalReviewAttempt extends AttemptRecordDto {
 export interface KeyValueStorage {
   get<T>(key: string): T | undefined;
   set<T>(key: string, value: T): void;
+  remove?(key: string): void;
 }

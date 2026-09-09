@@ -35,7 +35,8 @@ export class LocalReviewIdentityAdapter implements IdentityAdapter {
   constructor(private readonly api: MiniappApiClient) {}
 
   async getStatus(): Promise<IdentityStatus> {
-    return { kind: 'LOCAL_REVIEW', canSaveAcrossDevices: false, label: '本机审查记录' };
+    const status = await this.api.getAccountStatus();
+    return { kind: 'LOCAL_REVIEW', canSaveAcrossDevices: false, label: status.label };
   }
 
   async saveGuestHistory() {
@@ -53,7 +54,12 @@ export class WeChatIdentityAdapter implements IdentityAdapter {
   constructor(private readonly api: MiniappApiClient) {}
 
   async getStatus(): Promise<IdentityStatus> {
-    return { kind: 'WECHAT', canSaveAcrossDevices: true, label: '微信身份可连接' };
+    const status = await this.api.getAccountStatus();
+    return {
+      kind: status.connected ? 'WECHAT' : 'GUEST',
+      canSaveAcrossDevices: status.connected,
+      label: status.label,
+    };
   }
 
   async saveGuestHistory() {

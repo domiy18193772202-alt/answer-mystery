@@ -30,7 +30,7 @@ export async function PUT(request: NextRequest) {
       throw new HttpBoundaryError(400, 'invalid_body');
     }
     const authority = await resolveMiniappAuthority(request);
-    authority.runtime.rateLimiter.consume('answer_mutation', authority.rateSubject);
+    await authority.runtime.rateLimiter.consume('answer_mutation', authority.rateSubject);
     await authority.runtime.attempts.saveAnswer({
       ...(response?.success ? { response: response.data } : {}),
       principal: authority.principal,

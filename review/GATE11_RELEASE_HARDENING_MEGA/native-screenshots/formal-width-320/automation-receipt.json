@@ -1,0 +1,83 @@
+{
+  "evidenceClass": "WECHAT_DEVTOOLS_NATIVE_SIMULATOR",
+  "automation": "miniprogram-automator@0.12.1",
+  "launchMode": "CONNECT_EXISTING",
+  "cliPath": "D:\\Program Files (x86)\\Tencent\\微信web开发者工具\\cli.bat",
+  "projectPath": "D:\\Projects2\\answer-mystery-worktrees\\gate11-release-hardening\\apps\\wechat-miniapp",
+  "devtoolsProjectPath": "D:\\Projects2\\answer-mystery-worktrees\\gate11-release-hardening\\apps\\wechat-miniapp\\dist",
+  "wsEndpoint": "ws://127.0.0.1:9430",
+  "expectedWidth": 320,
+  "reviewPackage": "GATE11_RELEASE_HARDENING_MEGA",
+  "captureMode": "formal-account-only",
+  "startedAt": "2026-09-09T00:49:40.151Z",
+  "systemInfo": {
+    "brand": "devtools",
+    "model": "iPhone 5",
+    "system": "iOS 10.0.1",
+    "platform": "devtools",
+    "benchmarkLevel": -1,
+    "pixelRatio": 2,
+    "screenWidth": 320,
+    "screenHeight": 568,
+    "windowWidth": 320,
+    "windowHeight": 456,
+    "statusBarHeight": 20,
+    "safeArea": {
+      "top": 20,
+      "left": 0,
+      "right": 320,
+      "bottom": 568,
+      "width": 320,
+      "height": 548
+    },
+    "language": "zh_CN",
+    "version": "8.0.5",
+    "fontSizeSetting": 16,
+    "SDKVersion": "3.17.2",
+    "host": {
+      "env": "WeChat"
+    },
+    "enableDebug": false,
+    "mode": "default",
+    "deviceOrientation": "portrait",
+    "bluetoothEnabled": true,
+    "locationEnabled": true,
+    "wifiEnabled": true,
+    "albumAuthorized": true,
+    "cameraAuthorized": true,
+    "locationAuthorized": true,
+    "microphoneAuthorized": true,
+    "notificationAuthorized": true,
+    "notificationAlertAuthorized": true,
+    "notificationBadgeAuthorized": true,
+    "notificationSoundAuthorized": true,
+    "phoneCalendarAuthorized": true,
+    "bluetoothAuthorized": true,
+    "locationReducedAccuracy": true,
+    "devicePixelRatio": 2
+  },
+  "toolInfo": {
+    "version": "2.02.2607171"
+  },
+  "answeredQuestions": 0,
+  "vConsoleSelectors": {
+    "ACCOUNT_DELETE_ENTRY": false
+  },
+  "consoleMessages": [],
+  "exceptions": [],
+  "screenshots": [
+    {
+      "name": "ACCOUNT_DELETE_ENTRY",
+      "page": "package-profile/pages/account/index",
+      "query": {},
+      "path": "D:\\Projects2\\answer-mystery-worktrees\\gate11-release-hardening\\review\\GATE11_RELEASE_HARDENING_MEGA\\native-screenshots\\formal-width-320\\ACCOUNT_DELETE_ENTRY.png"
+    }
+  ],
+  "portraitState": null,
+  "accountSurface": {
+    "mode": "FORMAL_ACCOUNT_DELETE_ENTRY",
+    "actionText": "申请注销账号"
+  },
+  "completedAt": "2026-09-09T00:49:49.068Z",
+  "result": "PASS"
+}

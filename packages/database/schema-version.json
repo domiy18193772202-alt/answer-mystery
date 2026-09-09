@@ -1,0 +1,4 @@
+{
+  "requiredMigrationTag": "0012_gate_11_release_hardening",
+  "requiredMigrationTimestamp": 1788912000000
+}

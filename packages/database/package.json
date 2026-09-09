@@ -10,6 +10,9 @@
   "scripts": {
     "typecheck": "pnpm --dir ../.. exec tsc --noEmit -p packages/database/tsconfig.json",
     "db:migrate": "node scripts/migrate.mjs",
+    "db:migrate:status": "node scripts/migration-status.mjs",
+    "db:migrate:dry-run": "node scripts/migration-dry-run.mjs",
+    "db:migrate:production": "node scripts/migrate-production.mjs",
     "db:check": "node scripts/check.mjs",
     "db:test:reset": "node scripts/guarded-reset.mjs"
   },

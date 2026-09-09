@@ -10,6 +10,7 @@ const expectedTables = [
   'local_mock_credentials',
   'guest_session_credentials',
   'auth_session_credentials',
+  'account_deletion_requests',
   'identity_claims',
   'identity_claim_requests',
   'test_attempts',
@@ -57,6 +58,7 @@ const expectedTables = [
 const expectedTriggers = [
   'answers_completed_attempt_guard',
   'auth_session_credentials_identity_guard',
+  'account_deletion_requests_immutable',
   'guest_session_credentials_identity_guard',
   'identity_claim_requests_immutable',
   'identity_claims_immutable',

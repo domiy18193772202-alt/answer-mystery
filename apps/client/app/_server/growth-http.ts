@@ -31,7 +31,7 @@ export async function growthAuthority(request: NextRequest, mutation = false) {
     kind: authority.owner.kind === 'guest' ? ('anonymous' as const) : ('user' as const),
     id: authority.owner.id,
   };
-  runtime.rateLimiter.consume(
+  await runtime.rateLimiter.consume(
     'answer_mutation',
     `gate6:${request.nextUrl.pathname}:${authority.rateSubject}`,
   );

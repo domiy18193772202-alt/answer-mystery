@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
     }
     const authority = await resolveMiniappAuthority(request);
     const { runtime } = authority;
-    runtime.rateLimiter.consume('attempt_start', authority.rateSubject);
+    await runtime.rateLimiter.consume('attempt_start', authority.rateSubject);
     if (runtime.growth && runtime.published) {
       const current = body.retake
         ? null

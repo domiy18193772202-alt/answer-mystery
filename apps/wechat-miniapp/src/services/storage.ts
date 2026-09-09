@@ -13,4 +13,7 @@ export const taroStorage: KeyValueStorage = {
   set<T>(key: string, value: T): void {
     Taro.setStorageSync(key, value);
   },
+  remove(key: string): void {
+    Taro.removeStorageSync(key);
+  },
 };

@@ -21,6 +21,9 @@ export function createPostgresStudioPersistence(options: PostgresStudioOptions):
     connect_timeout: 5,
     connection: {
       application_name: options.applicationName ?? 'answer-mystery-gate4-studio',
+      statement_timeout: 15_000,
+      lock_timeout: 5_000,
+      idle_in_transaction_session_timeout: 15_000,
     },
   });
   const database = drizzle(client, { schema: answerMysterySchema });

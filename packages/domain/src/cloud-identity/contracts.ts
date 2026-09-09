@@ -6,7 +6,13 @@ import type {
 import type { ResultExperienceSnapshot } from '../character-profile';
 
 export const ANONYMOUS_IDENTITY_STATUSES = ['active', 'claimed', 'expired', 'revoked'] as const;
-export const USER_STATUSES = ['active', 'disabled', 'deletion_pending'] as const;
+export const USER_STATUSES = [
+  'active',
+  'disabled',
+  'deletion_requested',
+  'deletion_pending',
+  'deleted',
+] as const;
 export const AUTH_PROVIDERS = ['mock', 'wechat', 'phone'] as const;
 export const ATTEMPT_STATUSES = ['in_progress', 'completed', 'abandoned'] as const;
 export const RESULT_SNAPSHOT_SCHEMA_VERSION = 1 as const;

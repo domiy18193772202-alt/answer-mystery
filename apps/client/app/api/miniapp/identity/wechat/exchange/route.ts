@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
       throw new HttpBoundaryError(400, 'invalid_body');
     }
     const guest = await runtime.guestSessions.resolveForClaim(miniappGuestToken(request));
-    runtime.rateLimiter.consume('wechat_exchange', `guest:${guest.credential.id}`);
+    await runtime.rateLimiter.consume('wechat_exchange', `guest:${guest.credential.id}`);
     if (runtime.wechatIdentity.providerKind === 'disabled') {
       return miniappJson({ state: 'NOT_CONFIGURED', claimedAttemptCount: 0 });
     }

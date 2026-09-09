@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "gate7-athena",
+      "source": "openai-generation-record:exec-8d81346d-03a7-41a0-be9f-64ca0fb77424",
+      "sourcePath": "apps/wechat-miniapp/src/review-assets/gate-7/athena.webp",
+      "owner": "OWNER_STATUS_UNCONFIRMED",
+      "licenseProofReference": "LEGAL_CONFIRMATION_REQUIRED",
+      "sourceReference": "/assets/gate-7/athena.webp",
+      "reviewStatus": "pending",
+      "commercialUseApproved": false,
+      "approvedAt": null,
+      "approvedByReference": null,
+      "contentHash": "sha256:1b19652a2a2789233be0d5b846bc27a24b47f1b7e24b32b4067d25d1546339a8",
+      "remoteUrl": null
+    },
+    {
+      "id": "gate7-hok-131",
+      "source": "tencent-official-source:hok-131",
+      "sourcePath": "apps/wechat-miniapp/src/review-assets/gate-7/hok-131.webp",
+      "owner": "TENCENT_KING_OF_GLORY",
+      "licenseProofReference": "LEGAL_CONFIRMATION_REQUIRED",
+      "sourceReference": "/assets/gate-7/hok-131.webp",
+      "reviewStatus": "pending",
+      "commercialUseApproved": false,
+      "approvedAt": null,
+      "approvedByReference": null,
+      "contentHash": "sha256:37ed694a26907fcb87fc1427b294aa23cf11f4aba1b85f48cb0661ef50905391",
+      "remoteUrl": null
+    },
+    {
+      "id": "gate7-jingwei",
+      "source": "openai-generation-record:exec-94e120fc-2695-46bb-8228-66903242d1ff",
+      "sourcePath": "apps/wechat-miniapp/src/review-assets/gate-7/jingwei.webp",
+      "owner": "OWNER_STATUS_UNCONFIRMED",
+      "licenseProofReference": "LEGAL_CONFIRMATION_REQUIRED",
+      "sourceReference": "/assets/gate-7/jingwei.webp",
+      "reviewStatus": "pending",
+      "commercialUseApproved": false,
+      "approvedAt": null,
+      "approvedByReference": null,
+      "contentHash": "sha256:3fec5a4f6c9e6566545a8ae14b8d0962bdcacd19302c603ac048cbd97950daf0",
+      "remoteUrl": null
+    },
+    {
+      "id": "gate7-lin-ce",
+      "source": "openai-generation-record:exec-e091ed34-26d6-4f3a-ab69-b304b72e39e2",
+      "sourcePath": "apps/wechat-miniapp/src/review-assets/gate-7/lin-ce.webp",
+      "owner": "OWNER_STATUS_UNCONFIRMED",
+      "licenseProofReference": "LEGAL_CONFIRMATION_REQUIRED",
+      "sourceReference": "/assets/gate-7/lin-ce.webp",
+      "reviewStatus": "pending",
+      "commercialUseApproved": false,
+      "approvedAt": null,
+      "approvedByReference": null,
+      "contentHash": "sha256:0ca9106659d3282ec9587a90bb0edfa78b22e8ece33b153a0d0b7fab486ca13c",
+      "remoteUrl": null
+    },
+    {
+      "id": "gate7-sun-wukong",
+      "source": "openai-generation-record:exec-7d14924e-f831-471d-bf93-f8965e50d77c",
+      "sourcePath": "apps/wechat-miniapp/src/review-assets/gate-7/sun-wukong.webp",
+      "owner": "OWNER_STATUS_UNCONFIRMED",
+      "licenseProofReference": "LEGAL_CONFIRMATION_REQUIRED",
+      "sourceReference": "/assets/gate-7/sun-wukong.webp",
+      "reviewStatus": "pending",
+      "commercialUseApproved": false,
+      "approvedAt": null,
+      "approvedByReference": null,
+      "contentHash": "sha256:7918e5871287807b64df4822f4be6d9f419c55414e2dba00f9056b643d96b5d8",
+      "remoteUrl": null
+    },
+    {
+      "id": "gate7-zhuge-liang",
+      "source": "openai-generation-record:exec-83e7fc93-8c95-4b13-b1bf-ff268f8f579b",
+      "sourcePath": "apps/wechat-miniapp/src/review-assets/gate-7/zhuge-liang.webp",
+      "owner": "OWNER_STATUS_UNCONFIRMED",
+      "licenseProofReference": "LEGAL_CONFIRMATION_REQUIRED",
+      "sourceReference": "/assets/gate-7/zhuge-liang.webp",
+      "reviewStatus": "pending",
+      "commercialUseApproved": false,
+      "approvedAt": null,
+      "approvedByReference": null,
+      "contentHash": "sha256:6b61fdaf45725e65152945de8f516cce4d3ab99e6a22b8a1b624d33a1eeca77a",
+      "remoteUrl": null
+    }
+  ]
+}

@@ -11,6 +11,9 @@ const runtimeRoot = process.env.WECHAT_AUTOMATOR_RUNTIME;
 const label = process.env.WECHAT_CAPTURE_LABEL;
 const expectedWidth = Number(process.env.WECHAT_EXPECT_SCREEN_WIDTH);
 const wsEndpoint = process.env.WECHAT_AUTOMATION_ENDPOINT?.trim();
+const reviewPackage =
+  process.env.WECHAT_REVIEW_PACKAGE ?? 'GATE10_CHINA_PRODUCTION_FOUNDATION_MEGA';
+const captureMode = process.env.WECHAT_CAPTURE_MODE ?? 'legacy-full';
 const cliPath = 'D:\\Program Files (x86)\\Tencent\\微信web开发者工具\\cli.bat';
 if (!runtimeRoot || !existsSync(path.join(runtimeRoot, 'node_modules', 'miniprogram-automator'))) {
   throw new Error('WECHAT_AUTOMATOR_RUNTIME must name the isolated dependency runtime');
@@ -24,15 +27,15 @@ if (!Number.isInteger(expectedWidth) || expectedWidth < 300 || expectedWidth > 5
 if (!wsEndpoint) {
   throw new Error('WECHAT_AUTOMATION_ENDPOINT must name the already-open DevTools endpoint');
 }
+if (!/^[A-Z0-9_-]{8,80}$/.test(reviewPackage)) {
+  throw new Error('WECHAT_REVIEW_PACKAGE must be a safe uppercase review directory name');
+}
+if (!['legacy-full', 'full-local', 'formal-account-only'].includes(captureMode)) {
+  throw new Error('WECHAT_CAPTURE_MODE must be legacy-full, full-local, or formal-account-only');
+}
 const requireFromRuntime = createRequire(path.join(runtimeRoot, 'package.json'));
 const automator = requireFromRuntime('miniprogram-automator');
-const outputDirectory = path.join(
-  root,
-  'review',
-  'GATE10_CHINA_PRODUCTION_FOUNDATION_MEGA',
-  'native-screenshots',
-  label,
-);
+const outputDirectory = path.join(root, 'review', reviewPackage, 'native-screenshots', label);
 if (existsSync(outputDirectory)) {
   if (readdirSync(outputDirectory).length > 0) {
     throw new Error(`Native evidence directory already contains evidence: ${outputDirectory}`);
@@ -142,6 +145,8 @@ async function run() {
     devtoolsProjectPath,
     wsEndpoint,
     expectedWidth,
+    reviewPackage,
+    captureMode,
     startedAt: new Date().toISOString(),
     systemInfo: null,
     toolInfo: null,
@@ -151,6 +156,7 @@ async function run() {
     exceptions: [],
     screenshots: [],
     portraitState: null,
+    accountSurface: null,
   };
   const miniProgram = await connectToExistingWithRetry();
   EventEmitter.prototype.on.call(miniProgram, 'console', (message) =>
@@ -170,7 +176,44 @@ async function run() {
         `Expected screen width ${expectedWidth}, received ${evidence.systemInfo.screenWidth}`,
       );
     }
+    // A freshly opened project can expose Tool.getInfo before its first page
+    // metadata is registered. Wait for that page before sending a relaunch.
+    await waitForInitialized(miniProgram);
+    await wait(2_000);
     await miniProgram.callWxMethod('clearStorageSync');
+
+    if (captureMode === 'formal-account-only') {
+      await miniProgram.callWxMethod('reLaunch', {
+        url: '/package-profile/pages/account/index',
+      });
+      await wait(3_000);
+      const page = await waitForInitialized(miniProgram);
+      if (page.path !== 'package-profile/pages/account/index') {
+        throw new Error(`Expected account page, received ${page.path}`);
+      }
+      const action = await required(page, '.account-card--danger .button--danger');
+      const actionText = await action.text();
+      if (!actionText.includes('申请注销账号')) {
+        throw new Error(`Expected formal deletion entry, received ${actionText}`);
+      }
+      evidence.vConsoleSelectors.ACCOUNT_DELETE_ENTRY = Boolean(
+        (await page.$('.vc-switch')) || (await page.$('#__vconsole')),
+      );
+      evidence.accountSurface = {
+        mode: 'FORMAL_ACCOUNT_DELETE_ENTRY',
+        actionText,
+      };
+      await capture(miniProgram, page, 'ACCOUNT_DELETE_ENTRY', evidence);
+      evidence.completedAt = new Date().toISOString();
+      evidence.result =
+        evidence.exceptions.length === 0 &&
+        Object.values(evidence.vConsoleSelectors).every((value) => value === false)
+          ? 'PASS'
+          : 'FAIL';
+      if (evidence.result !== 'PASS') throw new Error('Native acceptance predicates did not pass');
+      return;
+    }
+
     await miniProgram.callWxMethod('reLaunch', { url: '/pages/home/index' });
     await wait(3_000);
 
@@ -230,12 +273,33 @@ async function run() {
     );
     await capture(miniProgram, page, 'MINE', evidence);
 
+    if (captureMode === 'full-local') {
+      page = await miniProgram.navigateTo('/package-profile/pages/account/index');
+      if (page.path !== 'package-profile/pages/account/index') {
+        throw new Error(`Expected account page, received ${page.path}`);
+      }
+      const action = await required(page, '.account-card--danger .button--danger');
+      const actionText = await action.text();
+      if (!actionText.includes('清除本机审查记录')) {
+        throw new Error(`Expected local-review clear entry, received ${actionText}`);
+      }
+      evidence.vConsoleSelectors.LOCAL_REVIEW_CLEAR_DATA = Boolean(
+        (await page.$('.vc-switch')) || (await page.$('#__vconsole')),
+      );
+      evidence.accountSurface = {
+        mode: 'LOCAL_REVIEW_CLEAR_DATA',
+        actionText,
+      };
+      await capture(miniProgram, page, 'LOCAL_REVIEW_CLEAR_DATA', evidence);
+    }
+
     evidence.completedAt = new Date().toISOString();
     evidence.result =
       evidence.answeredQuestions === 18 &&
       evidence.exceptions.length === 0 &&
       Object.values(evidence.vConsoleSelectors).every((value) => value === false) &&
-      evidence.portraitState !== 'unknown'
+      evidence.portraitState !== 'unknown' &&
+      (captureMode !== 'full-local' || evidence.accountSurface?.mode === 'LOCAL_REVIEW_CLEAR_DATA')
         ? 'PASS'
         : 'FAIL';
     if (evidence.result !== 'PASS') throw new Error('Native acceptance predicates did not pass');

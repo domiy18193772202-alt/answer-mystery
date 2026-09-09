@@ -21,7 +21,7 @@ export function miniappGuestToken(request: NextRequest): string | undefined {
   return /^[A-Za-z0-9_-]{43,128}$/.test(token) ? token : undefined;
 }
 
-function miniappWeChatToken(request: NextRequest): string | undefined {
+export function miniappWeChatToken(request: NextRequest): string | undefined {
   const authorization = request.headers.get('authorization');
   if (!authorization?.startsWith('WeChat ')) return undefined;
   const token = authorization.slice('WeChat '.length);

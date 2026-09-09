@@ -45,6 +45,8 @@ export function requestCorrelationId(request: NextRequest): string {
 
 export interface ProductionLogger {
   record(level: ServerLogLevel, event: string, fields?: Readonly<Record<string, unknown>>): void;
+  /** Flush boundary for process owners whose log transport buffers writes. */
+  flush(): Promise<void>;
 }
 
 export function createProductionLogger(
@@ -64,6 +66,7 @@ export function createProductionLogger(
         }),
       );
     },
+    async flush() {},
   };
 }
 

@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
     const body = await parseExactJsonObject(request, ['attemptId']);
     if (typeof body.attemptId !== 'string') throw new HttpBoundaryError(400, 'invalid_body');
     const authority = await resolveMiniappAuthority(request);
-    authority.runtime.rateLimiter.consume('attempt_complete', authority.rateSubject);
+    await authority.runtime.rateLimiter.consume('attempt_complete', authority.rateSubject);
     await authority.runtime.attempts.completeAttempt({
       principal: authority.principal,
       attemptId: body.attemptId,

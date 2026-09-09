@@ -1,4 +1,5 @@
 import {
+  AccountLifecycleApplicationError,
   AnonymousAttemptApplicationError,
   ApplicationRateLimitError,
   GuestSessionError,
@@ -49,7 +50,10 @@ const GUEST_SESSION_ERROR_CODES: ReadonlySet<string> = new Set([
   'GUEST_SESSION_REPOSITORY_FAILURE',
 ]);
 
-const APPLICATION_RATE_LIMIT_ERROR_CODES: ReadonlySet<string> = new Set(['RATE_LIMITED']);
+const APPLICATION_RATE_LIMIT_ERROR_CODES: ReadonlySet<string> = new Set([
+  'RATE_LIMITED',
+  'RATE_LIMIT_STORE_UNAVAILABLE',
+]);
 
 const ANONYMOUS_ATTEMPT_ERROR_CODES: ReadonlySet<string> = new Set([
   'ANONYMOUS_IDENTITY_NOT_FOUND',
@@ -87,6 +91,14 @@ const IDENTITY_CLAIM_ERROR_CODES: ReadonlySet<string> = new Set([
   'IDEMPOTENCY_KEY_INVALID',
   'IDEMPOTENCY_KEY_REUSED',
   'CLAIM_CONFLICT',
+  'TRANSIENT_FAILURE',
+]);
+
+const ACCOUNT_LIFECYCLE_ERROR_CODES: ReadonlySet<string> = new Set([
+  'AUTH_REQUIRED',
+  'IDEMPOTENCY_KEY_INVALID',
+  'IDEMPOTENCY_KEY_REUSED',
+  'UNLINK_REQUIRES_ACCOUNT_DELETION',
   'TRANSIENT_FAILURE',
 ]);
 
@@ -234,6 +246,16 @@ function isIdentityClaimApplicationError(error: unknown): error is IdentityClaim
   );
 }
 
+function isAccountLifecycleApplicationError(
+  error: unknown,
+): error is AccountLifecycleApplicationError {
+  return isCrossBundleErrorWithBooleanRetryable(
+    error,
+    'AccountLifecycleApplicationError',
+    ACCOUNT_LIFECYCLE_ERROR_CODES,
+  );
+}
+
 function isWeChatIdentityError(error: unknown): error is WeChatIdentityError {
   return isCrossBundleErrorWithBooleanRetryable(
     error,
@@ -275,6 +297,12 @@ export function routeErrorResponse(error: unknown): NextResponse {
     return jsonNoStore({ error: error.code }, { status: error.status });
   }
   if (isApplicationRateLimitError(error)) {
+    if (error.code === 'RATE_LIMIT_STORE_UNAVAILABLE') {
+      return jsonNoStore(
+        { error: 'rate_limit_store_unavailable', retryable: true },
+        { status: 503 },
+      );
+    }
     return jsonNoStore({ error: 'rate_limited', retryable: true }, { status: 429 });
   }
   if (isGuestSessionError(error)) {
@@ -338,6 +366,24 @@ export function routeErrorResponse(error: unknown): NextResponse {
       return jsonNoStore({ error: 'guest_session_unavailable' }, { status: 401 });
     }
     return jsonNoStore({ error: 'claim_retryable', retryable: true }, { status: 503 });
+  }
+  if (isAccountLifecycleApplicationError(error)) {
+    if (error.code === 'AUTH_REQUIRED') {
+      return jsonNoStore({ error: 'authentication_required', retryable: false }, { status: 401 });
+    }
+    if (error.code === 'IDEMPOTENCY_KEY_INVALID') {
+      return jsonNoStore({ error: 'invalid_account_request', retryable: false }, { status: 400 });
+    }
+    if (error.code === 'IDEMPOTENCY_KEY_REUSED') {
+      return jsonNoStore({ error: 'account_request_conflict', retryable: false }, { status: 409 });
+    }
+    if (error.code === 'UNLINK_REQUIRES_ACCOUNT_DELETION') {
+      return jsonNoStore(
+        { error: 'wechat_unlink_requires_account_deletion', retryable: false },
+        { status: 409 },
+      );
+    }
+    return jsonNoStore({ error: 'account_operation_retryable', retryable: true }, { status: 503 });
   }
   if (isWeChatIdentityError(error)) {
     if (error.code === 'INVALID_CODE') {

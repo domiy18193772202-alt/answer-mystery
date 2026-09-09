@@ -1,5 +1,9 @@
+import { createHash } from 'node:crypto';
 import {
+  AccountLifecyclePersistenceError,
   CloudIdentityContractError,
+  type AccountDeletionReceipt,
+  type AccountLifecyclePersistence,
   type AnonymousIdentity,
   type AnonymousIdentityId,
   type Answer,
@@ -30,6 +34,7 @@ import {
 } from '@answer-mystery/schemas';
 
 export interface InMemoryCloudIdentityRepositories extends CloudIdentityRepositories {
+  readonly accountLifecycle: AccountLifecyclePersistence;
   readonly unitOfWork: CloudIdentityUnitOfWork;
   reset(): void;
 }
@@ -56,7 +61,8 @@ export type InMemoryCloudIdentityMutation =
   | 'answers.create'
   | 'answers.replaceInProgress'
   | 'resultSnapshots.append'
-  | 'identityClaims.createCanonical';
+  | 'identityClaims.createCanonical'
+  | 'accountLifecycle.deleteAccount';
 
 export interface InMemoryCloudIdentityOptions {
   readonly beforeMutation?: (operation: InMemoryCloudIdentityMutation) => void;
@@ -90,6 +96,23 @@ function answerQuestionKey(attemptId: string, questionId: string): string {
 
 function claimRequestKey(targetUserId: string, idempotencyKey: string): string {
   return `${targetUserId}\u0000${idempotencyKey}`;
+}
+
+function deletionAuthorityKey(authorityTokenHash: string, idempotencyKey: string): string {
+  return `${authorityTokenHash}\u0000${idempotencyKey}`;
+}
+
+interface StoredAccountDeletion {
+  readonly userId: string;
+  readonly authIdentityId: string;
+  readonly authorityTokenHash: string;
+  readonly idempotencyKey: string;
+  readonly requestFingerprint: string;
+  readonly receipt: AccountDeletionReceipt;
+}
+
+function deletionIdentifier(prefix: string, value: string): string {
+  return `${prefix}-${createHash('sha256').update(value).digest('hex')}`;
 }
 
 const ATTEMPT_UPDATE_IMMUTABLE_FIELDS = [
@@ -138,6 +161,8 @@ export function createInMemoryCloudIdentityRepositories(
       readonly requestFingerprint: string;
     }
   >();
+  const accountDeletionsByAuthority = new Map<string, StoredAccountDeletion>();
+  const accountDeletionAuthorityByUserRequest = new Map<string, string>();
   let transactionTail = Promise.resolve();
 
   function beforeMutation(operation: InMemoryCloudIdentityMutation): void {
@@ -183,6 +208,10 @@ export function createInMemoryCloudIdentityRepositories(
       identityClaims: snapshotMap(identityClaims),
       identityClaimIdsByAnonymousIdentity: snapshotStringMap(identityClaimIdsByAnonymousIdentity),
       identityClaimRequests: snapshotMap(identityClaimRequests),
+      accountDeletionsByAuthority: snapshotMap(accountDeletionsByAuthority),
+      accountDeletionAuthorityByUserRequest: snapshotStringMap(
+        accountDeletionAuthorityByUserRequest,
+      ),
     };
   }
 
@@ -212,6 +241,11 @@ export function createInMemoryCloudIdentityRepositories(
       snapshot.identityClaimIdsByAnonymousIdentity,
     );
     replaceMap(identityClaimRequests, snapshot.identityClaimRequests);
+    replaceMap(accountDeletionsByAuthority, snapshot.accountDeletionsByAuthority);
+    replaceStringMap(
+      accountDeletionAuthorityByUserRequest,
+      snapshot.accountDeletionAuthorityByUserRequest,
+    );
   }
 
   function requireAnonymousIdentity(id: string): AnonymousIdentity {
@@ -906,6 +940,170 @@ export function createInMemoryCloudIdentityRepositories(
       },
     },
 
+    accountLifecycle: {
+      async findCompletedDeletion({ authorityTokenHashes, idempotencyKey }) {
+        for (const authorityTokenHash of authorityTokenHashes) {
+          const stored = accountDeletionsByAuthority.get(
+            deletionAuthorityKey(authorityTokenHash, idempotencyKey),
+          );
+          if (stored) return { ...clone(stored.receipt), outcome: 'already_deleted' };
+        }
+        return undefined;
+      },
+
+      async deleteAccount(command) {
+        const authorityKey = deletionAuthorityKey(
+          command.authorityTokenHash,
+          command.idempotencyKey,
+        );
+        const completed = accountDeletionsByAuthority.get(authorityKey);
+        if (completed) return { ...clone(completed.receipt), outcome: 'already_deleted' };
+
+        return repositories.unitOfWork.run(async () => {
+          const raced = accountDeletionsByAuthority.get(authorityKey);
+          if (raced) return { ...clone(raced.receipt), outcome: 'already_deleted' };
+
+          const userRequestKey = claimRequestKey(command.userId, command.idempotencyKey);
+          const priorAuthorityKey = accountDeletionAuthorityByUserRequest.get(userRequestKey);
+          if (priorAuthorityKey && priorAuthorityKey !== authorityKey) {
+            throw new AccountLifecyclePersistenceError('IDEMPOTENCY_CONFLICT');
+          }
+
+          const sessionId = authSessionIdsByTokenHash.get(command.authorityTokenHash);
+          const session = sessionId ? authSessionCredentials.get(sessionId) : undefined;
+          const user = users.get(command.userId);
+          const authorityIdentity = authIdentities.get(command.authIdentityId);
+          if (
+            !session ||
+            !user ||
+            !authorityIdentity ||
+            session.userId !== command.userId ||
+            session.authIdentityId !== command.authIdentityId ||
+            session.revokedAt !== null ||
+            session.expiresAt <= command.requestedAt ||
+            user.status !== 'active' ||
+            authorityIdentity.userId !== command.userId ||
+            authorityIdentity.provider !== 'wechat' ||
+            authorityIdentity.disabledAt !== null
+          ) {
+            throw new AccountLifecyclePersistenceError('AUTHORITY_INVALID');
+          }
+
+          beforeMutation('accountLifecycle.deleteAccount');
+          users.set(user.id, userSchema.parse({ ...user, status: 'deletion_requested' }));
+          users.set(user.id, userSchema.parse({ ...user, status: 'deletion_pending' }));
+
+          const claimedAnonymousIds = new Set(
+            [...identityClaims.values()]
+              .filter((claim) => claim.targetUserId === user.id)
+              .map((claim) => claim.anonymousIdentityId),
+          );
+          const attemptIds = new Set(
+            [...testAttempts.values()]
+              .filter((attempt) => attempt.userId === user.id)
+              .map((attempt) => attempt.id),
+          );
+          const resultIds = [...resultSnapshots.values()]
+            .filter((snapshot) => attemptIds.has(snapshot.attemptId))
+            .map((snapshot) => snapshot.id);
+
+          for (const [answerId, answer] of answers) {
+            if (!attemptIds.has(answer.attemptId)) continue;
+            answers.delete(answerId);
+            answerIdsByQuestion.delete(answerQuestionKey(answer.attemptId, answer.questionId));
+          }
+          for (const attemptId of attemptIds) attemptPublicationBindings.delete(attemptId);
+          for (const resultId of resultIds) resultSnapshots.delete(resultId);
+          for (const attemptId of attemptIds) testAttempts.delete(attemptId);
+
+          for (const [requestKey, request] of identityClaimRequests) {
+            const claim = identityClaims.get(request.claimId);
+            if (claim?.targetUserId === user.id) identityClaimRequests.delete(requestKey);
+          }
+          for (const [claimId, claim] of identityClaims) {
+            if (claim.targetUserId !== user.id) continue;
+            identityClaims.delete(claimId);
+            identityClaimIdsByAnonymousIdentity.delete(claim.anonymousIdentityId);
+          }
+
+          for (const [credentialId, credential] of guestSessionCredentials) {
+            if (!claimedAnonymousIds.has(credential.anonymousIdentityId)) continue;
+            guestSessionCredentials.delete(credentialId);
+            guestSessionIdsByTokenHash.delete(credential.tokenHash);
+          }
+          for (const anonymousIdentityId of claimedAnonymousIds) {
+            const stillReferenced =
+              [...testAttempts.values()].some(
+                (attempt) =>
+                  attempt.anonymousIdentityId === anonymousIdentityId ||
+                  attempt.originAnonymousIdentityId === anonymousIdentityId,
+              ) || identityClaimIdsByAnonymousIdentity.has(anonymousIdentityId);
+            if (!stillReferenced) anonymousIdentities.delete(anonymousIdentityId);
+          }
+
+          let revokedSessionCount = 0;
+          for (const [credentialId, credential] of authSessionCredentials) {
+            if (credential.userId !== user.id) continue;
+            if (credential.revokedAt === null) revokedSessionCount += 1;
+            authSessionCredentials.delete(credentialId);
+            authSessionIdsByTokenHash.delete(credential.tokenHash);
+          }
+
+          for (const [identityId, identity] of authIdentities) {
+            if (identity.userId !== user.id) continue;
+            const mockCredentialId = localMockCredentialIdsByAuthIdentity.get(identityId);
+            if (mockCredentialId) {
+              const mockCredential = localMockCredentials.get(mockCredentialId);
+              if (mockCredential) {
+                localMockCredentialIdsByLogin.delete(mockCredential.loginNameNormalized);
+              }
+              localMockCredentialIdsByAuthIdentity.delete(identityId);
+              localMockCredentials.delete(mockCredentialId);
+            }
+            authIdentityIdsBySubject.delete(
+              providerSubjectKey(identity.provider, identity.providerSubject),
+            );
+            const providerSubject = deletionIdentifier('deleted', identity.id);
+            const detached = authIdentitySchema.parse({
+              ...identity,
+              providerSubject,
+              disabledAt: command.requestedAt,
+            });
+            authIdentities.set(identityId, detached);
+            authIdentityIdsBySubject.set(
+              providerSubjectKey(detached.provider, detached.providerSubject),
+              detached.id,
+            );
+          }
+
+          users.set(user.id, userSchema.parse({ ...user, status: 'deleted' }));
+          const receipt: AccountDeletionReceipt = {
+            requestId: deletionIdentifier(
+              'accountDeletion',
+              `${user.id}\u0000${command.idempotencyKey}`,
+            ),
+            state: 'ACCOUNT_DELETED',
+            outcome: 'deleted',
+            completedAt: command.requestedAt,
+            deletedAttemptCount: attemptIds.size,
+            deletedResultSnapshotCount: resultIds.length,
+            revokedSessionCount,
+          };
+          const stored: StoredAccountDeletion = {
+            userId: command.userId,
+            authIdentityId: command.authIdentityId,
+            authorityTokenHash: command.authorityTokenHash,
+            idempotencyKey: command.idempotencyKey,
+            requestFingerprint: command.requestFingerprint,
+            receipt,
+          };
+          accountDeletionsByAuthority.set(authorityKey, stored);
+          accountDeletionAuthorityByUserRequest.set(userRequestKey, authorityKey);
+          return clone(receipt);
+        });
+      },
+    },
+
     unitOfWork: {
       async run<T>(work: (transactionRepositories: CloudIdentityRepositories) => Promise<T>) {
         let release!: () => void;
@@ -947,6 +1145,8 @@ export function createInMemoryCloudIdentityRepositories(
       identityClaims.clear();
       identityClaimIdsByAnonymousIdentity.clear();
       identityClaimRequests.clear();
+      accountDeletionsByAuthority.clear();
+      accountDeletionAuthorityByUserRequest.clear();
     },
   };
 

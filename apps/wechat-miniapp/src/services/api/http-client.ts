@@ -10,6 +10,7 @@ import { buildResultExperienceProjection } from '@answer-mystery/presentation';
 import type {
   KeyValueStorage,
   MiniappApiClient,
+  MiniappAccountDeletionReceipt,
   MiniappEnvironment,
   MiniappHistoryItem,
   MiniappResultView,
@@ -30,6 +31,7 @@ const TOKEN_KEY = 'answer-mystery.miniapp.guest-session.v1';
 const AUTH_TOKEN_KEY = 'answer-mystery.miniapp.auth-session.v1';
 const CLAIM_IDEMPOTENCY_KEY = 'answer-mystery.miniapp.claim-idempotency.v1';
 const SUBJECT_KEY = 'answer-mystery.miniapp.client-subject.v1';
+const ACCOUNT_DELETION_IDEMPOTENCY_KEY = 'answer-mystery.miniapp.account-deletion.v1';
 
 interface RequestOptions {
   readonly method?: 'GET' | 'POST' | 'PUT';
@@ -326,6 +328,60 @@ export class HttpMiniappApiClient implements MiniappApiClient {
     return {
       available: typeof response.path === 'string',
       path: typeof response.path === 'string' ? response.path : null,
+    };
+  }
+
+  async getAccountStatus() {
+    const connected = Boolean(this.storage.get<string>(AUTH_TOKEN_KEY));
+    return {
+      kind: connected ? ('WECHAT' as const) : ('GUEST' as const),
+      connected,
+      label: connected ? '已连接微信' : '当前为访客',
+    };
+  }
+
+  async clearLocalReviewData(): Promise<void> {
+    throw new MiniappError(
+      'identity',
+      '当前不是本地审查模式；清除本机记录不会替代正式账号注销。',
+      false,
+    );
+  }
+
+  async deleteAccount(): Promise<MiniappAccountDeletionReceipt> {
+    if (!this.storage.get<string>(AUTH_TOKEN_KEY)) {
+      throw new MiniappError('identity', '请先连接微信，再管理正式账号。', false);
+    }
+    const idempotencyKey =
+      this.storage.get<string>(ACCOUNT_DELETION_IDEMPOTENCY_KEY) ??
+      localIdentifier('account-delete');
+    this.storage.set(ACCOUNT_DELETION_IDEMPOTENCY_KEY, idempotencyKey);
+    const response = (await this.rawRequest(MINIAPP_API_PATHS.accountDelete, {
+      method: 'POST',
+      protected: true,
+      data: { idempotencyKey },
+    })) as Record<string, unknown>;
+    if (
+      response.state !== 'ACCOUNT_DELETED' ||
+      (response.outcome !== 'deleted' && response.outcome !== 'already_deleted') ||
+      typeof response.completedAt !== 'string' ||
+      Number.isNaN(Date.parse(response.completedAt))
+    ) {
+      throw new MiniappError('identity', '账号注销回执无法确认，请使用原操作重试。');
+    }
+    for (const key of [
+      AUTH_TOKEN_KEY,
+      TOKEN_KEY,
+      CLAIM_IDEMPOTENCY_KEY,
+      ACCOUNT_DELETION_IDEMPOTENCY_KEY,
+    ]) {
+      if (this.storage.remove) this.storage.remove(key);
+      else this.storage.set(key, '');
+    }
+    return {
+      state: response.state,
+      outcome: response.outcome,
+      completedAt: response.completedAt,
     };
   }
 }

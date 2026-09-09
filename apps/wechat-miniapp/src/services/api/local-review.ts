@@ -10,6 +10,7 @@ import type {
   LocalReviewAttempt,
   LocalReviewFixture,
   MiniappApiClient,
+  MiniappAccountDeletionReceipt,
   MiniappHistoryItem,
   MiniappResultView,
   MiniappShareReceipt,
@@ -300,5 +301,26 @@ export class LocalReviewApiClient implements MiniappApiClient {
 
   async createShare(): Promise<MiniappShareReceipt> {
     return { available: false, path: null };
+  }
+
+  async getAccountStatus() {
+    return {
+      kind: 'LOCAL_REVIEW' as const,
+      connected: false,
+      label: '本机审查记录',
+    };
+  }
+
+  async clearLocalReviewData(): Promise<void> {
+    if (this.storage.remove) this.storage.remove(STATE_KEY);
+    else this.storage.set(STATE_KEY, '');
+  }
+
+  async deleteAccount(): Promise<MiniappAccountDeletionReceipt> {
+    throw new MiniappError(
+      'identity',
+      '本地审查模式没有正式账号；这里只能清除当前设备的本机记录。',
+      false,
+    );
   }
 }

@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    runtime.rateLimiter.consume(
+    await runtime.rateLimiter.consume(
       'guest_session_issuance',
       requestRateSubject(request, runtime.config),
     );

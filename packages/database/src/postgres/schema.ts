@@ -55,7 +55,10 @@ export const users = pgTable(
     createdAt: utcTimestamp('created_at').notNull(),
   },
   (table) => [
-    check('users_status_check', sql`${table.status} in ('active', 'disabled', 'deletion_pending')`),
+    check(
+      'users_status_check',
+      sql`${table.status} in ('active', 'disabled', 'deletion_requested', 'deletion_pending', 'deleted')`,
+    ),
   ],
 );
 
@@ -163,6 +166,45 @@ export const authSessionCredentials = pgTable(
     check(
       'auth_session_credentials_time_order_check',
       sql`${table.expiresAt} > ${table.createdAt}`,
+    ),
+  ],
+);
+
+export const accountDeletionRequests = pgTable(
+  'account_deletion_requests',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    idempotencyKey: text('idempotency_key').notNull(),
+    authorityTokenHash: text('authority_token_hash').notNull(),
+    requestFingerprint: text('request_fingerprint').notNull(),
+    status: text('status').notNull(),
+    requestedAt: utcTimestamp('requested_at').notNull(),
+    completedAt: utcTimestamp('completed_at'),
+    deletedAttemptCount: integer('deleted_attempt_count').notNull(),
+    deletedResultSnapshotCount: integer('deleted_result_snapshot_count').notNull(),
+    revokedSessionCount: integer('revoked_session_count').notNull(),
+  },
+  (table) => [
+    uniqueIndex('account_deletion_authority_request_uidx').on(
+      table.authorityTokenHash,
+      table.idempotencyKey,
+    ),
+    uniqueIndex('account_deletion_user_request_uidx').on(table.userId, table.idempotencyKey),
+    index('account_deletion_status_idx').on(table.status, table.requestedAt),
+    check(
+      'account_deletion_status_check',
+      sql`${table.status} in ('requested', 'pending', 'completed')`,
+    ),
+    check(
+      'account_deletion_completion_check',
+      sql`(${table.status} = 'completed') = (${table.completedAt} is not null)`,
+    ),
+    check(
+      'account_deletion_counts_check',
+      sql`${table.deletedAttemptCount} >= 0 and ${table.deletedResultSnapshotCount} >= 0 and ${table.revokedSessionCount} >= 0`,
     ),
   ],
 );
@@ -1052,6 +1094,7 @@ export const gate3cSchema = {
   localMockCredentials,
   guestSessionCredentials,
   authSessionCredentials,
+  accountDeletionRequests,
   identityClaims,
   identityClaimRequests,
   testAttempts,

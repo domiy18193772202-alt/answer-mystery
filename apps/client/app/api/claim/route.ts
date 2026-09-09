@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
       throw new HttpBoundaryError(400, 'invalid_body');
     }
     const principal = await resolveMockPrincipal(request, runtime);
-    runtime.rateLimiter.consume(
+    await runtime.rateLimiter.consume(
       'claim_attempt',
       principal?.userId ?? requestRateSubject(request, runtime.config),
     );

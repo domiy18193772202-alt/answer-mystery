@@ -85,6 +85,13 @@
       "when": 1788113822359,
       "tag": "0011_mysterious_gamora",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1788912000000,
+      "tag": "0012_gate_11_release_hardening",
+      "breakpoints": true
     }
   ]
 }

@@ -7,6 +7,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./anonymous-attempt": "./src/anonymous-attempt-service.ts",
+    "./account-lifecycle": "./src/account-lifecycle-service.ts",
     "./anonymous-retention": "./src/anonymous-retention-service.ts",
     "./guest-session": "./src/guest-session-service.ts",
     "./identity-claim": "./src/identity-claim-service.ts",

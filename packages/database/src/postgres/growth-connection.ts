@@ -15,7 +15,12 @@ export function createPostgresGrowthPersistence(
     max: options.maximumConnections ?? 6,
     idle_timeout: 20,
     connect_timeout: 5,
-    connection: { application_name: options.applicationName ?? 'answer-mystery-gate6' },
+    connection: {
+      application_name: options.applicationName ?? 'answer-mystery-gate6',
+      statement_timeout: 15_000,
+      lock_timeout: 5_000,
+      idle_in_transaction_session_timeout: 15_000,
+    },
   });
   const database = drizzle(client, { schema: growthDatabaseSchema });
   return {
@@ -42,6 +47,19 @@ export function createPostgresGrowthPersistence(
           }
         }
       },
+    },
+    async ping() {
+      try {
+        await client`select 1`;
+      } catch (error) {
+        const cause = error instanceof Error && error.cause ? error.cause : error;
+        const code =
+          cause && typeof cause === 'object' && 'code' in cause ? String(cause.code) : '';
+        if (/^(08|53|57|58)/.test(code) || code === 'ECONNREFUSED' || code === 'CONNECT_TIMEOUT') {
+          throw new GrowthApplicationError('PERSISTENCE_UNAVAILABLE');
+        }
+        throw error;
+      }
     },
     async close() {
       await client.end({ timeout: 5 });

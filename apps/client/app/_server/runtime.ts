@@ -3,19 +3,24 @@ import { createMockAuthAdapter, createOpaqueTokenCodec } from '@answer-mystery/a
 import {
   createAnonymousAttemptService,
   createAnonymousRetentionService,
+  createAccountLifecycleService,
   createGuestSessionService,
   createGrowthServices,
   createIdentityClaimService,
-  createInMemoryApplicationRateLimiter,
+  createApplicationRateLimiter,
+  InMemoryRateLimitStore,
   PublishedContentService,
   createUserArchiveService,
   NON_PRODUCTION_ANONYMOUS_RETENTION_POLICY,
+  type RateLimitStore,
+  UnavailableSharedRateLimitStore,
 } from '@answer-mystery/application';
 import {
   createInMemoryCloudIdentityRepositories,
   createPostgresCloudIdentityPersistence,
   createPostgresStudioPersistence,
   createPostgresGrowthPersistence,
+  REQUIRED_SCHEMA_MIGRATION,
 } from '@answer-mystery/database';
 import { loadServerRuntimeConfig, type ServerRuntimeConfig } from './config';
 import { createProductionLogger } from './production-logging';
@@ -25,6 +30,7 @@ import {
   RealWeChatIdentityProvider,
   type WeChatIdentityProvider,
 } from './wechat-identity';
+import productionAssets from '../../../wechat-miniapp/config/production-assets.json';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -32,10 +38,55 @@ function afterDays(instant: string, days: number): string {
   return new Date(Date.parse(instant) + days * DAY_MS).toISOString();
 }
 
-interface ServerRuntimeOverrides {
+async function probe(work: () => void | Promise<void>): Promise<boolean> {
+  try {
+    await work();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function productionAssetConfiguration(assetBaseUrl: string) {
+  const entries = productionAssets as readonly unknown[];
+  let expectedOrigin: string;
+  try {
+    expectedOrigin = new URL(assetBaseUrl).origin;
+  } catch {
+    return { ready: false, approvedAssetCount: 0 };
+  }
+  const ready = entries.every((candidate) => {
+    if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) return false;
+    const entry = candidate as Record<string, unknown>;
+    if (
+      entry.reviewStatus !== 'approved' ||
+      entry.commercialUseApproved !== true ||
+      typeof entry.approvalId !== 'string' ||
+      typeof entry.sourceReference !== 'string' ||
+      typeof entry.approvedAt !== 'string' ||
+      typeof entry.approvedByReference !== 'string' ||
+      typeof entry.licenseProofReference !== 'string' ||
+      typeof entry.contentHash !== 'string' ||
+      !/^sha256:[a-f0-9]{64}$/.test(entry.contentHash) ||
+      typeof entry.remoteUrl !== 'string'
+    ) {
+      return false;
+    }
+    try {
+      const remote = new URL(entry.remoteUrl);
+      return remote.protocol === 'https:' && remote.origin === expectedOrigin;
+    } catch {
+      return false;
+    }
+  });
+  return { ready, approvedAssetCount: ready ? entries.length : 0 };
+}
+
+export interface ServerRuntimeOverrides {
   readonly published?: PublishedContentService | null;
   readonly growth?: ReturnType<typeof createGrowthServices> | null;
   readonly wechatIdentityProvider?: WeChatIdentityProvider;
+  readonly rateLimitStore?: RateLimitStore;
 }
 
 export function createServerRuntime(
@@ -146,13 +197,23 @@ export function createServerRuntime(
     sessionExpiresAt: (createdAt) => afterDays(createdAt, 30),
     nextId: (kind) => `${kind}-${randomUUID()}`,
   });
+  const accountLifecycle = createAccountLifecycleService({
+    persistence: repositories.accountLifecycle,
+    authority: wechatIdentity,
+    now,
+  });
   const retention = createAnonymousRetentionService({
     unitOfWork: repositories.unitOfWork,
     policy: NON_PRODUCTION_ANONYMOUS_RETENTION_POLICY,
     now,
   });
   const archive = createUserArchiveService(repositories.unitOfWork);
-  const rateLimiter = createInMemoryApplicationRateLimiter();
+  const rateLimitStore =
+    overrides.rateLimitStore ??
+    (config.rateLimitStoreProvider === 'shared'
+      ? new UnavailableSharedRateLimitStore()
+      : new InMemoryRateLimitStore());
+  const rateLimiter = createApplicationRateLimiter({ store: rateLimitStore });
   const logger = createProductionLogger(config.logLevel);
   return {
     config,
@@ -162,6 +223,7 @@ export function createServerRuntime(
     mockAuth,
     claims,
     wechatIdentity,
+    accountLifecycle,
     retention,
     archive,
     rateLimiter,
@@ -169,31 +231,102 @@ export function createServerRuntime(
     published,
     growth,
     async readiness() {
-      if (config.persistenceProvider !== 'postgres') {
-        return {
-          ready: config.answerMysteryEnvironment !== 'PRODUCTION_FUTURE',
-          persistence: 'memory' as const,
-          publishedContent: published !== null,
-          wechatIdentity: config.wechatLoginEnabled ? 'configured' : 'disabled',
-        };
-      }
-      try {
+      const releaseEnvironment =
+        config.answerMysteryEnvironment === 'STAGING_FUTURE' ||
+        config.answerMysteryEnvironment === 'PRODUCTION_FUTURE';
+      const corePersistenceReady = await probe(async () => {
         if ('ping' in repositories) await repositories.ping();
-        await publishedPersistence?.ping();
-        return {
-          ready: published !== null,
-          persistence: 'postgres' as const,
-          publishedContent: published !== null,
-          wechatIdentity: config.wechatLoginEnabled ? 'configured' : 'disabled',
-        };
-      } catch {
-        return {
-          ready: false,
-          persistence: 'unavailable' as const,
-          publishedContent: false,
-          wechatIdentity: config.wechatLoginEnabled ? 'configured' : 'disabled',
-        };
+      });
+      const schemaCompatibility =
+        'schemaCompatibility' in repositories
+          ? await repositories.schemaCompatibility().catch(() => ({
+              compatible: false,
+              requiredMigrationTag: REQUIRED_SCHEMA_MIGRATION.requiredMigrationTag,
+              requiredMigrationTimestamp: REQUIRED_SCHEMA_MIGRATION.requiredMigrationTimestamp,
+              currentMigrationTimestamp: null,
+              appliedMigrationCount: 0,
+            }))
+          : {
+              compatible: !releaseEnvironment,
+              requiredMigrationTag: REQUIRED_SCHEMA_MIGRATION.requiredMigrationTag,
+              requiredMigrationTimestamp: REQUIRED_SCHEMA_MIGRATION.requiredMigrationTimestamp,
+              currentMigrationTimestamp: null,
+              appliedMigrationCount: 0,
+            };
+      const publishedPersistenceReady =
+        published !== null &&
+        (publishedPersistence === null || (await probe(() => publishedPersistence.ping())));
+      const growthPersistenceReady =
+        growth !== null &&
+        (growthPersistence === null || (await probe(() => growthPersistence.ping())));
+      const rateLimitStore = await rateLimiter.readiness();
+      const sharedRateLimitRequired = config.instanceCount > 1 || config.distributedMode;
+      const multiInstanceRateLimitReady =
+        !sharedRateLimitRequired || (rateLimitStore.ready && rateLimitStore.shared);
+      const identityProviderReady =
+        !releaseEnvironment || wechatIdentity.providerKind !== 'disabled';
+      const assetConfiguration = productionAssetConfiguration(config.assetBaseUrl);
+      const requiredEnvironmentReady =
+        !releaseEnvironment || config.persistenceProvider === 'postgres';
+      const ready =
+        corePersistenceReady &&
+        rateLimitStore.ready &&
+        multiInstanceRateLimitReady &&
+        assetConfiguration.ready &&
+        requiredEnvironmentReady &&
+        (!releaseEnvironment ||
+          (schemaCompatibility.compatible &&
+            publishedPersistenceReady &&
+            growthPersistenceReady &&
+            identityProviderReady));
+      return {
+        ready,
+        persistence: corePersistenceReady ? config.persistenceProvider : ('unavailable' as const),
+        publishedContent: publishedPersistenceReady,
+        wechatIdentity: config.wechatLoginEnabled ? 'configured' : 'disabled',
+        checks: {
+          corePersistence: {
+            ready: corePersistenceReady,
+            provider: config.persistenceProvider,
+          },
+          schemaCompatibility,
+          publishedPersistence: { ready: publishedPersistenceReady },
+          growthPersistence: { ready: growthPersistenceReady },
+          identityProvider: {
+            ready: identityProviderReady,
+            kind: wechatIdentity.providerKind,
+            liveProbePerformed: false,
+          },
+          rateLimitStore,
+          multiInstanceRateLimit: {
+            ready: multiInstanceRateLimitReady,
+            required: sharedRateLimitRequired,
+            configuredInstanceCount: config.instanceCount,
+            distributedMode: config.distributedMode,
+          },
+          assetConfiguration,
+          requiredEnvironment: { ready: requiredEnvironmentReady },
+        },
+      };
+    },
+    async assertProductionStartupReady() {
+      if (config.answerMysteryEnvironment !== 'PRODUCTION_FUTURE') return;
+      const status = await this.readiness();
+      if (!status.ready) {
+        logger.record('error', 'production_startup_readiness_failed', {
+          failedChecks: Object.entries(status.checks)
+            .filter(
+              ([, value]) =>
+                ('ready' in value && value.ready === false) ||
+                ('compatible' in value && value.compatible === false),
+            )
+            .map(([name]) => name),
+        });
+        await logger.flush();
+        throw new Error('PRODUCTION_STARTUP_READINESS_FAILED');
       }
+      logger.record('info', 'production_startup_readiness_passed');
+      await logger.flush();
     },
     reset() {
       if ('reset' in repositories) repositories.reset();
@@ -201,9 +334,16 @@ export function createServerRuntime(
       rateLimiter.reset();
     },
     async close() {
-      if ('close' in repositories) await repositories.close();
-      await publishedPersistence?.close();
-      await growthPersistence?.close();
+      const closures: Promise<unknown>[] = [Promise.resolve(rateLimiter.close())];
+      if ('close' in repositories) closures.push(repositories.close());
+      if (publishedPersistence) closures.push(publishedPersistence.close());
+      if (growthPersistence) closures.push(growthPersistence.close());
+      const outcomes = await Promise.allSettled(closures);
+      await logger.flush();
+      const failures = outcomes
+        .filter((outcome): outcome is PromiseRejectedResult => outcome.status === 'rejected')
+        .map((outcome) => outcome.reason);
+      if (failures.length) throw new AggregateError(failures, 'Runtime resources failed to close');
     },
   };
 }
@@ -243,11 +383,20 @@ export function installServerRuntimeForTests(runtime: ServerRuntime): void {
   runtimeGlobal.__answerMysteryGate3CMegaRuntime = runtime;
 }
 
+/**
+ * Hosting adapters call this after they stop accepting new requests and drain
+ * in-flight work. Next.js owns the HTTP listener, so this boundary only closes
+ * Answer Mystery resources (database pools, rate-limit store, and log sink).
+ */
+export async function closeServerRuntime(): Promise<void> {
+  const runtime = runtimeGlobal.__answerMysteryGate3CMegaRuntime;
+  delete runtimeGlobal.__answerMysteryGate3CMegaRuntime;
+  await runtime?.close();
+}
+
 export async function closeServerRuntimeForTests(): Promise<void> {
   if (process.env.NODE_ENV === 'production') {
     throw new Error('The Gate 3C runtime cannot be closed through the test boundary in production');
   }
-  const runtime = runtimeGlobal.__answerMysteryGate3CMegaRuntime;
-  delete runtimeGlobal.__answerMysteryGate3CMegaRuntime;
-  await runtime?.close();
+  await closeServerRuntime();
 }

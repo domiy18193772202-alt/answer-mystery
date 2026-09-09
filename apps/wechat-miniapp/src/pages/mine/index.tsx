@@ -11,6 +11,7 @@ import { createIdentityAdapter, type IdentityStatus } from '../../services/ident
 
 const TIMELINE_PATH = '/package-profile/pages/timeline/index';
 const PROFILE_PATH = '/package-profile/pages/profile/index';
+const ACCOUNT_PATH = '/package-profile/pages/account/index';
 
 export default function MinePage() {
   const [history, setHistory] = useState<readonly MiniappHistoryItem[]>([]);
@@ -111,6 +112,23 @@ export default function MinePage() {
             <View>
               <Text className="feature-link__title">当前阶段画像</Text>
               <Text className="muted">看跨秘境反复出现的行动倾向</Text>
+            </View>
+            <Text>→</Text>
+          </Button>
+          <Button
+            className="feature-link"
+            onClick={() => void Taro.navigateTo({ url: ACCOUNT_PATH })}
+          >
+            <Text className="feature-link__mark">设</Text>
+            <View>
+              <Text className="feature-link__title">
+                {miniappEnvironment === 'LOCAL_REVIEW' ? '本机记录设置' : '账号与数据'}
+              </Text>
+              <Text className="muted">
+                {miniappEnvironment === 'LOCAL_REVIEW'
+                  ? '清除当前设备里的审查记录'
+                  : '查看账号状态或申请注销账号'}
+              </Text>
             </View>
             <Text>→</Text>
           </Button>

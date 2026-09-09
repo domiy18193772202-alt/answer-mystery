@@ -1,4 +1,5 @@
 import type {
+  AccountLifecyclePersistence,
   CloudIdentityRepositories,
   CloudIdentityUnitOfWork,
 } from '@answer-mystery/domain/cloud-identity';
@@ -10,6 +11,8 @@ import {
   type Gate3cPostgresDatabase,
 } from './repositories';
 import { gate3cSchema } from './schema';
+import { createPostgresAccountLifecyclePersistence } from './account-lifecycle-persistence';
+import { REQUIRED_SCHEMA_MIGRATION, type SchemaCompatibilityStatus } from './schema-version';
 
 export interface PostgresCloudIdentityOptions {
   readonly databaseUrl: string;
@@ -18,9 +21,11 @@ export interface PostgresCloudIdentityOptions {
 }
 
 export interface PostgresCloudIdentityPersistence extends CloudIdentityRepositories {
+  readonly accountLifecycle: AccountLifecyclePersistence;
   readonly provider: 'postgres';
   readonly unitOfWork: CloudIdentityUnitOfWork;
   ping(): Promise<void>;
+  schemaCompatibility(): Promise<SchemaCompatibilityStatus>;
   close(): Promise<void>;
 }
 
@@ -33,10 +38,14 @@ export function createPostgresCloudIdentityPersistence(
     connect_timeout: 5,
     connection: {
       application_name: options.applicationName ?? 'answer-mystery-gate3c',
+      statement_timeout: 15_000,
+      lock_timeout: 5_000,
+      idle_in_transaction_session_timeout: 15_000,
     },
   });
   const database = drizzle(client, { schema: gate3cSchema });
   const repositories = createPostgresCloudIdentityRepositories(database);
+  const accountLifecycle = createPostgresAccountLifecyclePersistence(client);
 
   const unitOfWork: CloudIdentityUnitOfWork = {
     async run(work) {
@@ -56,12 +65,50 @@ export function createPostgresCloudIdentityPersistence(
 
   return {
     ...repositories,
+    accountLifecycle,
     provider: 'postgres',
     unitOfWork,
 
     async ping() {
       try {
         await client`select 1`;
+      } catch (error) {
+        return throwPostgresPersistenceError(error);
+      }
+    },
+
+    async schemaCompatibility() {
+      try {
+        const relation = await client`
+          select to_regclass('drizzle.__drizzle_migrations')::text as relation
+        `;
+        if (!relation[0]?.relation) {
+          return {
+            compatible: false,
+            requiredMigrationTag: REQUIRED_SCHEMA_MIGRATION.requiredMigrationTag,
+            requiredMigrationTimestamp: REQUIRED_SCHEMA_MIGRATION.requiredMigrationTimestamp,
+            currentMigrationTimestamp: null,
+            appliedMigrationCount: 0,
+          };
+        }
+        const rows = await client`
+          select created_at as "createdAt"
+          from drizzle.__drizzle_migrations
+          order by created_at
+        `;
+        const timestamps = rows
+          .map((row) => Number(row.createdAt))
+          .filter((value) => Number.isSafeInteger(value));
+        const currentMigrationTimestamp = timestamps.length ? Math.max(...timestamps) : null;
+        return {
+          compatible:
+            currentMigrationTimestamp !== null &&
+            currentMigrationTimestamp >= REQUIRED_SCHEMA_MIGRATION.requiredMigrationTimestamp,
+          requiredMigrationTag: REQUIRED_SCHEMA_MIGRATION.requiredMigrationTag,
+          requiredMigrationTimestamp: REQUIRED_SCHEMA_MIGRATION.requiredMigrationTimestamp,
+          currentMigrationTimestamp,
+          appliedMigrationCount: timestamps.length,
+        };
       } catch (error) {
         return throwPostgresPersistenceError(error);
       }

@@ -1,0 +1,67 @@
+{
+  "status": "PASS_ISOLATED_LOCAL_POSTGRESQL",
+  "scope": "DISPOSABLE_LOOPBACK_TEST_DATABASES_ONLY",
+  "sourceDatabaseDestroyedBeforeRestore": true,
+  "migrationRerunNoOp": true,
+  "migrationConcurrencyGuard": true,
+  "schemaCompatibility": {
+    "before": {
+      "compatible": true,
+      "requiredMigrationTag": "0012_gate_11_release_hardening",
+      "requiredMigrationTimestamp": 1788912000000,
+      "currentMigrationTimestamp": 1788912000000,
+      "appliedMigrationCount": 13,
+      "pendingMigrations": []
+    },
+    "after": {
+      "compatible": true,
+      "requiredMigrationTag": "0012_gate_11_release_hardening",
+      "requiredMigrationTimestamp": 1788912000000,
+      "currentMigrationTimestamp": 1788912000000,
+      "appliedMigrationCount": 13,
+      "pendingMigrations": []
+    }
+  },
+  "backupTools": {
+    "pgDumpVersion": "pg_dump (PostgreSQL) 16.15",
+    "pgRestoreVersion": "pg_restore (PostgreSQL) 16.15"
+  },
+  "before": {
+    "counts": {
+      "resultSnapshotCount": 1,
+      "identityMappingCount": 1,
+      "profileCheckpointCount": 1,
+      "claimHistoryCount": 1
+    },
+    "fingerprint": "sha256:d4aefc9d7eec85f953447df550f81de563c3136d1c783eb5cc3f8b97394b7064",
+    "historyVersions": [
+      {
+        "testVersion": "test-version-7",
+        "modelVersion": "model-version-3",
+        "resultTemplateVersion": "template-version-5",
+        "profileVersion": "STAGE_PROFILE_V2"
+      }
+    ],
+    "orphanCount": 0
+  },
+  "after": {
+    "counts": {
+      "resultSnapshotCount": 1,
+      "identityMappingCount": 1,
+      "profileCheckpointCount": 1,
+      "claimHistoryCount": 1
+    },
+    "fingerprint": "sha256:d4aefc9d7eec85f953447df550f81de563c3136d1c783eb5cc3f8b97394b7064",
+    "historyVersions": [
+      {
+        "testVersion": "test-version-7",
+        "modelVersion": "model-version-3",
+        "resultTemplateVersion": "template-version-5",
+        "profileVersion": "STAGE_PROFILE_V2"
+      }
+    ],
+    "orphanCount": 0
+  },
+  "dumpRetained": false,
+  "productionDataAccessed": false
+}

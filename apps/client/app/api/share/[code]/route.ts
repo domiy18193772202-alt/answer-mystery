@@ -5,7 +5,7 @@ import { routeErrorResponse } from '../../../_server/route-support';
 export async function GET(request: NextRequest, context: { params: Promise<{ code: string }> }) {
   try {
     const { growth, runtime } = requireGrowthRuntime();
-    runtime.rateLimiter.consume(
+    await runtime.rateLimiter.consume(
       'answer_mutation',
       `share-read:${requestRateSubject(request, runtime.config)}`,
     );

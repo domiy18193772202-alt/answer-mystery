@@ -11,7 +11,7 @@ export async function POST(request: NextRequest) {
   try {
     const { growth, runtime } = requireGrowthRuntime();
     if (runtime.config.environment === 'production') throw new GrowthApplicationError('NOT_FOUND');
-    runtime.rateLimiter.consume(
+    await runtime.rateLimiter.consume(
       'answer_mutation',
       `payment-callback:${requestRateSubject(request, runtime.config)}`,
     );

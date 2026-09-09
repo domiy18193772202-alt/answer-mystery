@@ -33,3 +33,4 @@ export * from './sharing-service';
 export * from './reward-ledger-service';
 export * from './commerce-service';
 export * from './access-resolver';
+export * from './account-lifecycle-service';

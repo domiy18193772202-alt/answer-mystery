@@ -30,7 +30,10 @@ export async function POST(request: NextRequest) {
       throw new HttpBoundaryError(400, 'invalid_account_input');
     }
     if (!runtime.mockAuth) throw new HttpBoundaryError(404, 'local_account_unavailable');
-    runtime.rateLimiter.consume('local_auth_login', requestRateSubject(request, runtime.config));
+    await runtime.rateLimiter.consume(
+      'local_auth_login',
+      requestRateSubject(request, runtime.config),
+    );
 
     const registration = await runtime.mockAuth.loginLocal({
       loginName: body.loginName,

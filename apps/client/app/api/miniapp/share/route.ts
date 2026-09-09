@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
     );
     if (!input.success) throw new GrowthApplicationError('VALIDATION');
     const authority = await resolveMiniappAuthority(request);
-    authority.runtime.rateLimiter.consume('share_create', authority.rateSubject);
+    await authority.runtime.rateLimiter.consume('share_create', authority.rateSubject);
     if (!authority.runtime.growth) throw new GrowthApplicationError('PERSISTENCE_UNAVAILABLE');
     const result = await authority.runtime.growth.sharing.create(authority.owner, input.data);
     return miniappJson({ ...result, path: `/s/${result.code}` }, 201);

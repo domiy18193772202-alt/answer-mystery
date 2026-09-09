@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
         ? (await growthAuthority(request)).owner
         : null;
     if (!owner)
-      runtime.rateLimiter.consume(
+      await runtime.rateLimiter.consume(
         'answer_mutation',
         `world-access:${requestRateSubject(request, runtime.config)}`,
       );
