@@ -7,11 +7,13 @@ import {
   type GrowthDatabase,
 } from './growth-repositories';
 import type { PostgresCloudIdentityOptions } from './connection';
+import { postgresSslOption } from './connection';
 
 export function createPostgresGrowthPersistence(
   options: PostgresCloudIdentityOptions,
 ): GrowthPersistence {
   const client = postgres(options.databaseUrl, {
+    ssl: postgresSslOption(options.tlsMode),
     max: options.maximumConnections ?? 6,
     idle_timeout: 20,
     connect_timeout: 5,

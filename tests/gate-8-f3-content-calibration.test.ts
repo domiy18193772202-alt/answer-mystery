@@ -1,5 +1,4 @@
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { GATE8_F3_KEYS, readGate8F3Calibration } from '../scripts/gate-8-f3/content-fixtures';
 import { readGate7Pack } from '../scripts/gate-7/content-fixtures';
@@ -31,6 +30,26 @@ function weight(
 ) {
   return option.weights.find((candidate) => candidate.dimensionId === id)?.weight ?? 0;
 }
+
+interface AuthoredQuestionSource {
+  readonly testDirection: string;
+  readonly primaryDimensions: readonly string[];
+  readonly secondaryDimensions: readonly string[];
+}
+
+const authoredQuestions = new Map(
+  await Promise.all(
+    GATE8_F3_KEYS.map(async (key) => {
+      const sourceModule = (await import(
+        /* @vite-ignore */ new URL(`../scripts/gate-8-f3/questions-${key}.mjs`, import.meta.url)
+          .href
+      )) as { readonly default?: unknown };
+      if (!Array.isArray(sourceModule.default))
+        throw new Error(`Gate 8 F3 authored questions are missing for ${key}`);
+      return [key, sourceModule.default as readonly AuthoredQuestionSource[]] as const;
+    }),
+  ),
+);
 
 const humanF1Expected = {
   'question.gate7.three-kingdoms.q01': {
@@ -134,29 +153,47 @@ describe('Gate 8 F3 six-world content calibration', () => {
     bundle.worlds
       .flatMap((world) => world.questions)
       .find((question) => question.id === questionId)!;
-  const audit = JSON.parse(
-    readFileSync(
-      'review/gate-8-f3-six-world-content-calibration-mega/question-content-audit.json',
-      'utf8',
-    ),
-  ) as {
-    questionCount: number;
-    records: Array<{
-      world: string;
-      questionId: string;
-      testDirection: string;
-      primaryDimensions: string[];
-      secondaryDimensions: string[];
-      extremeLowAvailable: boolean;
-      extremeHighAvailable: boolean;
-      languageComplexity: string;
-      mobileLengthRisk: string;
-      choiceDistinctness: string;
-      rewriteStatus: string;
-      oldPrompt: string;
-      newPrompt: string;
-      newOptions: string[];
-    }>;
+  const audit = {
+    questionCount: bundle.worlds.reduce((total, world) => total + world.questions.length, 0),
+    records: bundle.worlds.flatMap((world) => {
+      const sources = authoredQuestions.get(world.key);
+      const baseline = readGate7Pack(world.key);
+      if (!sources || sources.length !== world.questions.length)
+        throw new Error(`Gate 8 F3 authored question count is invalid for ${world.key}`);
+      return world.questions.map((question, index) => {
+        const source = sources[index];
+        const dimensions = [...source.primaryDimensions, ...source.secondaryDimensions];
+        const hasRange = (dimensionId: string) => {
+          const values = question.options.map((option) => weight(option, dimensionId));
+          return Math.min(...values) < Math.max(...values);
+        };
+        const promptChars = [...question.prompt].length;
+        const contextChars = [...question.context].length;
+        const optionChars = question.options.map((option) => [...option.label].length);
+        const maximumOptionChars = Math.max(...optionChars);
+        const totalVisibleChars =
+          promptChars + contextChars + optionChars.reduce((sum, count) => sum + count, 0);
+        return {
+          world: world.key,
+          questionId: question.id,
+          testDirection: source.testDirection,
+          primaryDimensions: source.primaryDimensions,
+          secondaryDimensions: source.secondaryDimensions,
+          extremeLowAvailable: source.primaryDimensions.every(hasRange),
+          extremeHighAvailable: source.primaryDimensions.every(hasRange),
+          plainShort: promptChars <= 35 && contextChars <= 70 && maximumOptionChars <= 32,
+          lowMobileLengthRisk: totalVisibleChars <= 170 && maximumOptionChars <= 32,
+          distinctChoices:
+            new Set(question.options.map((option) => option.label)).size ===
+            question.options.length,
+          rewritten: baseline.questions[index].prompt !== question.prompt,
+          oldPrompt: baseline.questions[index].prompt,
+          newPrompt: question.prompt,
+          newOptions: question.options.map((option) => option.label),
+          dimensions,
+        };
+      });
+    }),
   };
 
   it('has a reproducible bundle hash and exactly 100 rewritten questions', () => {
@@ -176,7 +213,7 @@ describe('Gate 8 F3 six-world content calibration', () => {
     ).toBe(325);
     expect(audit.questionCount).toBe(100);
     expect(audit.records).toHaveLength(100);
-    expect(audit.records.every((record) => record.oldPrompt !== record.newPrompt)).toBe(true);
+    expect(audit.records.every((record) => record.rewritten)).toBe(true);
   });
 
   it('retains the published identity graph and scoring weights while changing presentation content', () => {
@@ -359,17 +396,12 @@ describe('Gate 8 F3 six-world content calibration', () => {
       audit.records.every(
         (record) =>
           record.primaryDimensions.length > 0 &&
-          [...record.primaryDimensions, ...record.secondaryDimensions].every((dimension) =>
+          record.dimensions.every((dimension) =>
             globalDimensions.includes(dimension as (typeof globalDimensions)[number]),
           ),
       ),
     ).toBe(true);
-    expect(audit.records.every((record) => record.rewriteStatus === 'REWRITTEN_GATE8_F3')).toBe(
-      true,
-    );
-    expect(
-      audit.records.every((record) => record.choiceDistinctness === 'REVIEWED_DISTINCT_BEHAVIORS'),
-    ).toBe(true);
+    expect(audit.records.every((record) => record.distinctChoices)).toBe(true);
   });
 
   it('measures all eight frozen dimensions repeatedly in every world', () => {
@@ -423,8 +455,8 @@ describe('Gate 8 F3 six-world content calibration', () => {
   });
 
   it('keeps language, option length, and mobile friction inside the authored review limits', () => {
-    expect(audit.records.every((record) => record.languageComplexity === 'PLAIN_SHORT')).toBe(true);
-    expect(audit.records.every((record) => record.mobileLengthRisk === 'LOW')).toBe(true);
+    expect(audit.records.every((record) => record.plainShort)).toBe(true);
+    expect(audit.records.every((record) => record.lowMobileLengthRisk)).toBe(true);
     const visibleText = bundle.worlds.flatMap((world) =>
       world.questions.flatMap((question) => [
         question.prompt,

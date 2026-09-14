@@ -43,6 +43,7 @@ const RATE_LIMIT_KEY = 'boundary-rate-limit-key-with-at-least-thirty-two-bytes';
 function productionValues(overrides: ServerEnvironmentValues = {}): ServerEnvironmentValues {
   return {
     NODE_ENV: 'production',
+    ANSWER_MYSTERY_ENV: 'PRODUCTION_FUTURE',
     ANSWER_MYSTERY_APP_ORIGIN: 'https://answer-mystery.example',
     ANSWER_MYSTERY_PERSISTENCE_PROVIDER: 'postgres',
     DATABASE_URL: 'postgresql://local-example:local-example@localhost:5432/answer_mystery',

@@ -2,11 +2,11 @@
 
 ## 三态资源策略
 
-| 环境 | 资源行为 |
-| --- | --- |
-| LOCAL_REVIEW | 允许登记过的本地 review asset，用于开发者工具与人工视觉复审；明确不是商业批准。 |
-| WECHAT_DEV | 可使用显式配置的 HTTPS/loopback dev asset origin，并保留失败 fallback。 |
-| STAGING_FUTURE / PRODUCTION_FUTURE | 只读取 production manifest 中双批准且 HTTPS 合法的 remote entry。 |
+| 环境                               | 资源行为                                                                        |
+| ---------------------------------- | ------------------------------------------------------------------------------- |
+| LOCAL_REVIEW                       | 允许登记过的本地 review asset，用于开发者工具与人工视觉复审；明确不是商业批准。 |
+| WECHAT_DEV                         | 可使用显式配置的 HTTPS/loopback dev asset origin，并保留失败 fallback。         |
+| STAGING_FUTURE / PRODUCTION_FUTURE | 只读取 production manifest 中双批准且 HTTPS 合法的 remote entry。               |
 
 `resolveMiniappAssetUrl` 是小程序唯一资源解析入口。production manifest schema 要求 `sourceReference`、`remoteUrl`、`reviewStatus` 和 `commercialUseApproved`；只有：
 

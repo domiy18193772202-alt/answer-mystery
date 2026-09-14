@@ -7,7 +7,9 @@ import {
   createGuestSessionService,
   createGrowthServices,
   createIdentityClaimService,
+  createUserDataExportService,
   createApplicationRateLimiter,
+  GATE12_PRODUCTION_ANONYMOUS_RETENTION_POLICY,
   InMemoryRateLimitStore,
   PublishedContentService,
   createUserArchiveService,
@@ -30,7 +32,7 @@ import {
   RealWeChatIdentityProvider,
   type WeChatIdentityProvider,
 } from './wechat-identity';
-import productionAssets from '../../../wechat-miniapp/config/production-assets.json';
+import productionAssets from '../../config/production-assets.json';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -98,6 +100,7 @@ export function createServerRuntime(
     config.persistenceProvider === 'postgres'
       ? createPostgresCloudIdentityPersistence({
           databaseUrl: config.databaseUrl!,
+          tlsMode: config.databaseTlsMode,
           maximumConnections: 10,
           applicationName: 'answer-mystery-client-identity',
         })
@@ -122,6 +125,7 @@ export function createServerRuntime(
     overrides.published === undefined && config.persistenceProvider === 'postgres'
       ? createPostgresStudioPersistence({
           databaseUrl: config.databaseUrl!,
+          tlsMode: config.databaseTlsMode,
           maximumConnections: 4,
           applicationName: 'answer-mystery-client-published-content',
         })
@@ -136,6 +140,7 @@ export function createServerRuntime(
     overrides.growth === undefined && config.persistenceProvider === 'postgres'
       ? createPostgresGrowthPersistence({
           databaseUrl: config.databaseUrl!,
+          tlsMode: config.databaseTlsMode,
           maximumConnections: 6,
           applicationName: 'answer-mystery-client-growth',
         })
@@ -148,9 +153,12 @@ export function createServerRuntime(
             published,
             environment: config.environment,
             now,
-            paymentSecret: config.mockAuthTokenKey
-              ? createHmac('sha256', config.mockAuthTokenKey).update('gate6:mock-payment').digest()
-              : null,
+            paymentSecret:
+              config.paymentProvider === 'mock' && config.mockAuthTokenKey
+                ? createHmac('sha256', config.mockAuthTokenKey)
+                    .update('gate6:mock-payment')
+                    .digest()
+                : null,
           })
         : null
       : overrides.growth;
@@ -202,17 +210,26 @@ export function createServerRuntime(
     authority: wechatIdentity,
     now,
   });
+  const retentionPolicy =
+    config.answerMysteryEnvironment === 'PRODUCTION'
+      ? GATE12_PRODUCTION_ANONYMOUS_RETENTION_POLICY
+      : NON_PRODUCTION_ANONYMOUS_RETENTION_POLICY;
   const retention = createAnonymousRetentionService({
     unitOfWork: repositories.unitOfWork,
-    policy: NON_PRODUCTION_ANONYMOUS_RETENTION_POLICY,
+    policy: retentionPolicy,
     now,
   });
   const archive = createUserArchiveService(repositories.unitOfWork);
+  const dataExport = createUserDataExportService({ reader: repositories.dataExport, now });
   const rateLimitStore =
     overrides.rateLimitStore ??
-    (config.rateLimitStoreProvider === 'shared'
-      ? new UnavailableSharedRateLimitStore()
-      : new InMemoryRateLimitStore());
+    (config.rateLimitStoreProvider === 'postgres'
+      ? 'rateLimitStore' in repositories
+        ? repositories.rateLimitStore
+        : new UnavailableSharedRateLimitStore()
+      : config.rateLimitStoreProvider === 'shared'
+        ? new UnavailableSharedRateLimitStore()
+        : new InMemoryRateLimitStore());
   const rateLimiter = createApplicationRateLimiter({ store: rateLimitStore });
   const logger = createProductionLogger(config.logLevel);
   return {
@@ -226,6 +243,7 @@ export function createServerRuntime(
     accountLifecycle,
     retention,
     archive,
+    dataExport,
     rateLimiter,
     logger,
     published,
@@ -233,7 +251,8 @@ export function createServerRuntime(
     async readiness() {
       const releaseEnvironment =
         config.answerMysteryEnvironment === 'STAGING_FUTURE' ||
-        config.answerMysteryEnvironment === 'PRODUCTION_FUTURE';
+        config.answerMysteryEnvironment === 'PRODUCTION_FUTURE' ||
+        config.answerMysteryEnvironment === 'PRODUCTION';
       const corePersistenceReady = await probe(async () => {
         if ('ping' in repositories) await repositories.ping();
       });
@@ -260,7 +279,10 @@ export function createServerRuntime(
         growth !== null &&
         (growthPersistence === null || (await probe(() => growthPersistence.ping())));
       const rateLimitStore = await rateLimiter.readiness();
-      const sharedRateLimitRequired = config.instanceCount > 1 || config.distributedMode;
+      const sharedRateLimitRequired =
+        config.answerMysteryEnvironment === 'PRODUCTION' ||
+        config.instanceCount > 1 ||
+        config.distributedMode;
       const multiInstanceRateLimitReady =
         !sharedRateLimitRequired || (rateLimitStore.ready && rateLimitStore.shared);
       const identityProviderReady =
@@ -268,12 +290,20 @@ export function createServerRuntime(
       const assetConfiguration = productionAssetConfiguration(config.assetBaseUrl);
       const requiredEnvironmentReady =
         !releaseEnvironment || config.persistenceProvider === 'postgres';
+      const buildMetadataReady =
+        config.answerMysteryEnvironment !== 'PRODUCTION' ||
+        Boolean(config.buildVersion && config.buildCommit && config.buildTime);
+      const retentionPolicyReady =
+        config.answerMysteryEnvironment !== 'PRODUCTION' ||
+        retentionPolicy.label === 'GATE 12 PRODUCTION';
       const ready =
         corePersistenceReady &&
         rateLimitStore.ready &&
         multiInstanceRateLimitReady &&
         assetConfiguration.ready &&
         requiredEnvironmentReady &&
+        retentionPolicyReady &&
+        buildMetadataReady &&
         (!releaseEnvironment ||
           (schemaCompatibility.compatible &&
             publishedPersistenceReady &&
@@ -306,11 +336,21 @@ export function createServerRuntime(
           },
           assetConfiguration,
           requiredEnvironment: { ready: requiredEnvironmentReady },
+          retentionPolicy: {
+            ready: retentionPolicyReady,
+            label: retentionPolicy.label,
+          },
+          buildMetadata: {
+            ready: buildMetadataReady,
+            version: config.buildVersion,
+            commit: config.buildCommit,
+            builtAt: config.buildTime,
+          },
         },
       };
     },
     async assertProductionStartupReady() {
-      if (config.answerMysteryEnvironment !== 'PRODUCTION_FUTURE') return;
+      if (config.answerMysteryEnvironment !== 'PRODUCTION') return;
       const status = await this.readiness();
       if (!status.ready) {
         logger.record('error', 'production_startup_readiness_failed', {

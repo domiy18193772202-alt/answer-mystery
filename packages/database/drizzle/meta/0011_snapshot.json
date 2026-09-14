@@ -168,12 +168,8 @@
           "name": "answers_attempt_id_test_attempts_id_fk",
           "tableFrom": "answers",
           "tableTo": "test_attempts",
-          "columnsFrom": [
-            "attempt_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["attempt_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "restrict"
         }
@@ -253,12 +249,8 @@
           "name": "attempt_publication_bindings_attempt_id_test_attempts_id_fk",
           "tableFrom": "attempt_publication_bindings",
           "tableTo": "test_attempts",
-          "columnsFrom": [
-            "attempt_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["attempt_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "restrict"
         },
@@ -266,12 +258,8 @@
           "name": "attempt_publication_bindings_publication_id_studio_publications_id_fk",
           "tableFrom": "attempt_publication_bindings",
           "tableTo": "studio_publications",
-          "columnsFrom": [
-            "publication_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["publication_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -279,12 +267,8 @@
           "name": "attempt_publication_bindings_test_version_id_published_test_versions_id_fk",
           "tableFrom": "attempt_publication_bindings",
           "tableTo": "published_test_versions",
-          "columnsFrom": [
-            "test_version_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["test_version_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -292,12 +276,8 @@
           "name": "attempt_publication_bindings_model_version_id_published_model_versions_id_fk",
           "tableFrom": "attempt_publication_bindings",
           "tableTo": "published_model_versions",
-          "columnsFrom": [
-            "model_version_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["model_version_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -305,12 +285,8 @@
           "name": "attempt_publication_bindings_result_template_version_id_published_result_template_versions_id_fk",
           "tableFrom": "attempt_publication_bindings",
           "tableTo": "published_result_template_versions",
-          "columnsFrom": [
-            "result_template_version_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["result_template_version_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -411,12 +387,8 @@
           "name": "auth_identities_user_id_users_id_fk",
           "tableFrom": "auth_identities",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -537,12 +509,8 @@
           "name": "auth_session_credentials_user_id_users_id_fk",
           "tableFrom": "auth_session_credentials",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -550,12 +518,8 @@
           "name": "auth_session_credentials_auth_identity_id_auth_identities_id_fk",
           "tableFrom": "auth_session_credentials",
           "tableTo": "auth_identities",
-          "columnsFrom": [
-            "auth_identity_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["auth_identity_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -676,12 +640,8 @@
           "name": "guest_session_credentials_anonymous_identity_id_anonymous_identities_id_fk",
           "tableFrom": "guest_session_credentials",
           "tableTo": "anonymous_identities",
-          "columnsFrom": [
-            "anonymous_identity_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["anonymous_identity_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -760,12 +720,8 @@
           "name": "identity_claim_requests_target_user_id_users_id_fk",
           "tableFrom": "identity_claim_requests",
           "tableTo": "users",
-          "columnsFrom": [
-            "target_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["target_user_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -773,12 +729,8 @@
           "name": "identity_claim_requests_claim_id_identity_claims_id_fk",
           "tableFrom": "identity_claim_requests",
           "tableTo": "identity_claims",
-          "columnsFrom": [
-            "claim_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["claim_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -786,12 +738,8 @@
           "name": "identity_claim_requests_anonymous_identity_id_anonymous_identities_id_fk",
           "tableFrom": "identity_claim_requests",
           "tableTo": "anonymous_identities",
-          "columnsFrom": [
-            "anonymous_identity_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["anonymous_identity_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -799,10 +747,7 @@
       "compositePrimaryKeys": {
         "identity_claim_requests_pk": {
           "name": "identity_claim_requests_pk",
-          "columns": [
-            "target_user_id",
-            "idempotency_key"
-          ]
+          "columns": ["target_user_id", "idempotency_key"]
         }
       },
       "uniqueConstraints": {},
@@ -915,12 +860,8 @@
           "name": "identity_claims_anonymous_identity_id_anonymous_identities_id_fk",
           "tableFrom": "identity_claims",
           "tableTo": "anonymous_identities",
-          "columnsFrom": [
-            "anonymous_identity_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["anonymous_identity_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -928,12 +869,8 @@
           "name": "identity_claims_target_user_id_users_id_fk",
           "tableFrom": "identity_claims",
           "tableTo": "users",
-          "columnsFrom": [
-            "target_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["target_user_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -1039,12 +976,8 @@
           "name": "local_mock_credentials_auth_identity_id_auth_identities_id_fk",
           "tableFrom": "local_mock_credentials",
           "tableTo": "auth_identities",
-          "columnsFrom": [
-            "auth_identity_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["auth_identity_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -1141,12 +1074,8 @@
           "name": "published_model_versions_test_id_studio_tests_id_fk",
           "tableFrom": "published_model_versions",
           "tableTo": "studio_tests",
-          "columnsFrom": [
-            "test_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["test_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -1231,12 +1160,8 @@
           "name": "published_result_template_versions_test_id_studio_tests_id_fk",
           "tableFrom": "published_result_template_versions",
           "tableTo": "studio_tests",
-          "columnsFrom": [
-            "test_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["test_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -1321,12 +1246,8 @@
           "name": "published_test_versions_test_id_studio_tests_id_fk",
           "tableFrom": "published_test_versions",
           "tableTo": "studio_tests",
-          "columnsFrom": [
-            "test_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["test_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -1502,12 +1423,8 @@
           "name": "result_snapshots_attempt_id_test_attempts_id_fk",
           "tableFrom": "result_snapshots",
           "tableTo": "test_attempts",
-          "columnsFrom": [
-            "attempt_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["attempt_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -1515,12 +1432,8 @@
           "name": "result_snapshots_supersedes_result_snapshot_id_result_snapshots_id_fk",
           "tableFrom": "result_snapshots",
           "tableTo": "result_snapshots",
-          "columnsFrom": [
-            "supersedes_result_snapshot_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["supersedes_result_snapshot_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -1633,12 +1546,8 @@
           "name": "studio_admin_sessions_admin_user_id_studio_admin_users_id_fk",
           "tableFrom": "studio_admin_sessions",
           "tableTo": "studio_admin_users",
-          "columnsFrom": [
-            "admin_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["admin_user_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -1977,12 +1886,8 @@
           "name": "studio_audit_logs_actor_id_studio_admin_users_id_fk",
           "tableFrom": "studio_audit_logs",
           "tableTo": "studio_admin_users",
-          "columnsFrom": [
-            "actor_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["actor_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -2089,12 +1994,8 @@
           "name": "studio_canonical_imports_world_id_studio_worlds_id_fk",
           "tableFrom": "studio_canonical_imports",
           "tableTo": "studio_worlds",
-          "columnsFrom": [
-            "world_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["world_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -2102,12 +2003,8 @@
           "name": "studio_canonical_imports_test_id_studio_tests_id_fk",
           "tableFrom": "studio_canonical_imports",
           "tableTo": "studio_tests",
-          "columnsFrom": [
-            "test_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["test_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -2115,12 +2012,8 @@
           "name": "studio_canonical_imports_imported_by_studio_admin_users_id_fk",
           "tableFrom": "studio_canonical_imports",
           "tableTo": "studio_admin_users",
-          "columnsFrom": [
-            "imported_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["imported_by"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -2182,12 +2075,8 @@
           "name": "studio_character_vectors_character_id_studio_characters_id_fk",
           "tableFrom": "studio_character_vectors",
           "tableTo": "studio_characters",
-          "columnsFrom": [
-            "character_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["character_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -2195,12 +2084,8 @@
           "name": "studio_character_vectors_dimension_id_studio_global_dimensions_id_fk",
           "tableFrom": "studio_character_vectors",
           "tableTo": "studio_global_dimensions",
-          "columnsFrom": [
-            "dimension_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["dimension_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -2208,10 +2093,7 @@
       "compositePrimaryKeys": {
         "studio_character_vectors_pk": {
           "name": "studio_character_vectors_pk",
-          "columns": [
-            "character_id",
-            "dimension_id"
-          ]
+          "columns": ["character_id", "dimension_id"]
         }
       },
       "uniqueConstraints": {},
@@ -2368,12 +2250,8 @@
           "name": "studio_characters_world_id_studio_worlds_id_fk",
           "tableFrom": "studio_characters",
           "tableTo": "studio_worlds",
-          "columnsFrom": [
-            "world_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["world_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -2464,12 +2342,8 @@
           "name": "studio_commercial_configs_test_id_studio_tests_id_fk",
           "tableFrom": "studio_commercial_configs",
           "tableTo": "studio_tests",
-          "columnsFrom": [
-            "test_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["test_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -2601,12 +2475,8 @@
           "name": "studio_content_pack_imports_world_id_studio_worlds_id_fk",
           "tableFrom": "studio_content_pack_imports",
           "tableTo": "studio_worlds",
-          "columnsFrom": [
-            "world_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["world_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -2614,12 +2484,8 @@
           "name": "studio_content_pack_imports_test_id_studio_tests_id_fk",
           "tableFrom": "studio_content_pack_imports",
           "tableTo": "studio_tests",
-          "columnsFrom": [
-            "test_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["test_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -2627,12 +2493,8 @@
           "name": "studio_content_pack_imports_imported_by_studio_admin_users_id_fk",
           "tableFrom": "studio_content_pack_imports",
           "tableTo": "studio_admin_users",
-          "columnsFrom": [
-            "imported_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["imported_by"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -2681,12 +2543,8 @@
           "name": "studio_current_publications_test_id_studio_tests_id_fk",
           "tableFrom": "studio_current_publications",
           "tableTo": "studio_tests",
-          "columnsFrom": [
-            "test_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["test_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -2694,12 +2552,8 @@
           "name": "studio_current_publications_publication_id_studio_publications_id_fk",
           "tableFrom": "studio_current_publications",
           "tableTo": "studio_publications",
-          "columnsFrom": [
-            "publication_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["publication_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -2847,12 +2701,8 @@
           "name": "studio_local_character_vectors_character_id_studio_characters_id_fk",
           "tableFrom": "studio_local_character_vectors",
           "tableTo": "studio_characters",
-          "columnsFrom": [
-            "character_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["character_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -2860,12 +2710,8 @@
           "name": "studio_local_character_vectors_test_id_studio_tests_id_fk",
           "tableFrom": "studio_local_character_vectors",
           "tableTo": "studio_tests",
-          "columnsFrom": [
-            "test_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["test_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -2873,12 +2719,8 @@
           "name": "studio_local_character_vectors_dimension_id_studio_local_dimensions_id_fk",
           "tableFrom": "studio_local_character_vectors",
           "tableTo": "studio_local_dimensions",
-          "columnsFrom": [
-            "dimension_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["dimension_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -2886,11 +2728,7 @@
       "compositePrimaryKeys": {
         "studio_local_character_vectors_pk": {
           "name": "studio_local_character_vectors_pk",
-          "columns": [
-            "character_id",
-            "test_id",
-            "dimension_id"
-          ]
+          "columns": ["character_id", "test_id", "dimension_id"]
         }
       },
       "uniqueConstraints": {},
@@ -3023,12 +2861,8 @@
           "name": "studio_local_dimensions_test_id_studio_tests_id_fk",
           "tableFrom": "studio_local_dimensions",
           "tableTo": "studio_tests",
-          "columnsFrom": [
-            "test_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["test_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -3105,12 +2939,8 @@
           "name": "studio_option_weights_option_id_studio_options_id_fk",
           "tableFrom": "studio_option_weights",
           "tableTo": "studio_options",
-          "columnsFrom": [
-            "option_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["option_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -3118,10 +2948,7 @@
       "compositePrimaryKeys": {
         "studio_option_weights_pk": {
           "name": "studio_option_weights_pk",
-          "columns": [
-            "option_id",
-            "dimension_id"
-          ]
+          "columns": ["option_id", "dimension_id"]
         }
       },
       "uniqueConstraints": {},
@@ -3269,12 +3096,8 @@
           "name": "studio_options_question_id_studio_questions_id_fk",
           "tableFrom": "studio_options",
           "tableTo": "studio_questions",
-          "columnsFrom": [
-            "question_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["question_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -3437,12 +3260,8 @@
           "name": "studio_publications_test_id_studio_tests_id_fk",
           "tableFrom": "studio_publications",
           "tableTo": "studio_tests",
-          "columnsFrom": [
-            "test_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["test_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -3450,12 +3269,8 @@
           "name": "studio_publications_test_version_id_published_test_versions_id_fk",
           "tableFrom": "studio_publications",
           "tableTo": "published_test_versions",
-          "columnsFrom": [
-            "test_version_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["test_version_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -3463,12 +3278,8 @@
           "name": "studio_publications_model_version_id_published_model_versions_id_fk",
           "tableFrom": "studio_publications",
           "tableTo": "published_model_versions",
-          "columnsFrom": [
-            "model_version_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["model_version_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -3476,12 +3287,8 @@
           "name": "studio_publications_result_template_version_id_published_result_template_versions_id_fk",
           "tableFrom": "studio_publications",
           "tableTo": "published_result_template_versions",
-          "columnsFrom": [
-            "result_template_version_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["result_template_version_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -3489,12 +3296,8 @@
           "name": "studio_publications_published_by_studio_admin_users_id_fk",
           "tableFrom": "studio_publications",
           "tableTo": "studio_admin_users",
-          "columnsFrom": [
-            "published_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["published_by"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -3677,12 +3480,8 @@
           "name": "studio_questions_test_id_studio_tests_id_fk",
           "tableFrom": "studio_questions",
           "tableTo": "studio_tests",
-          "columnsFrom": [
-            "test_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["test_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -3817,12 +3616,8 @@
           "name": "studio_result_templates_character_id_studio_characters_id_fk",
           "tableFrom": "studio_result_templates",
           "tableTo": "studio_characters",
-          "columnsFrom": [
-            "character_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["character_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -3889,12 +3684,8 @@
           "name": "studio_test_characters_test_id_studio_tests_id_fk",
           "tableFrom": "studio_test_characters",
           "tableTo": "studio_tests",
-          "columnsFrom": [
-            "test_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["test_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -3902,12 +3693,8 @@
           "name": "studio_test_characters_character_id_studio_characters_id_fk",
           "tableFrom": "studio_test_characters",
           "tableTo": "studio_characters",
-          "columnsFrom": [
-            "character_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["character_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -3915,10 +3702,7 @@
       "compositePrimaryKeys": {
         "studio_test_characters_pk": {
           "name": "studio_test_characters_pk",
-          "columns": [
-            "test_id",
-            "character_id"
-          ]
+          "columns": ["test_id", "character_id"]
         }
       },
       "uniqueConstraints": {},
@@ -3994,12 +3778,8 @@
           "name": "studio_test_dimension_weights_test_id_studio_tests_id_fk",
           "tableFrom": "studio_test_dimension_weights",
           "tableTo": "studio_tests",
-          "columnsFrom": [
-            "test_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["test_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -4007,10 +3787,7 @@
       "compositePrimaryKeys": {
         "studio_test_dimension_weights_test_id_dimension_id_pk": {
           "name": "studio_test_dimension_weights_test_id_dimension_id_pk",
-          "columns": [
-            "test_id",
-            "dimension_id"
-          ]
+          "columns": ["test_id", "dimension_id"]
         }
       },
       "uniqueConstraints": {},
@@ -4194,12 +3971,8 @@
           "name": "studio_tests_world_id_studio_worlds_id_fk",
           "tableFrom": "studio_tests",
           "tableTo": "studio_worlds",
-          "columnsFrom": [
-            "world_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["world_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -4648,12 +4421,8 @@
           "name": "test_attempts_anonymous_identity_id_anonymous_identities_id_fk",
           "tableFrom": "test_attempts",
           "tableTo": "anonymous_identities",
-          "columnsFrom": [
-            "anonymous_identity_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["anonymous_identity_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -4661,12 +4430,8 @@
           "name": "test_attempts_user_id_users_id_fk",
           "tableFrom": "test_attempts",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -4674,12 +4439,8 @@
           "name": "test_attempts_origin_anonymous_identity_id_anonymous_identities_id_fk",
           "tableFrom": "test_attempts",
           "tableTo": "anonymous_identities",
-          "columnsFrom": [
-            "origin_anonymous_identity_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["origin_anonymous_identity_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         },
@@ -4687,12 +4448,8 @@
           "name": "test_attempts_ownership_claim_id_identity_claims_id_fk",
           "tableFrom": "test_attempts",
           "tableTo": "identity_claims",
-          "columnsFrom": [
-            "ownership_claim_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["ownership_claim_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "restrict"
         }
@@ -4912,12 +4669,8 @@
           "name": "analytics_events_user_id_users_id_fk",
           "tableFrom": "analytics_events",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         },
@@ -4925,12 +4678,8 @@
           "name": "analytics_events_anonymous_id_anonymous_identities_id_fk",
           "tableFrom": "analytics_events",
           "tableTo": "anonymous_identities",
-          "columnsFrom": [
-            "anonymous_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["anonymous_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         },
@@ -4938,12 +4687,8 @@
           "name": "analytics_events_share_id_share_links_id_fk",
           "tableFrom": "analytics_events",
           "tableTo": "share_links",
-          "columnsFrom": [
-            "share_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["share_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -5098,12 +4843,8 @@
           "name": "entitlements_owner_id_users_id_fk",
           "tableFrom": "entitlements",
           "tableTo": "users",
-          "columnsFrom": [
-            "owner_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["owner_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -5111,12 +4852,8 @@
           "name": "entitlements_product_id_products_id_fk",
           "tableFrom": "entitlements",
           "tableTo": "products",
-          "columnsFrom": [
-            "product_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["product_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -5205,12 +4942,8 @@
           "name": "offers_product_id_products_id_fk",
           "tableFrom": "offers",
           "tableTo": "products",
-          "columnsFrom": [
-            "product_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["product_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -5356,12 +5089,8 @@
           "name": "orders_buyer_id_users_id_fk",
           "tableFrom": "orders",
           "tableTo": "users",
-          "columnsFrom": [
-            "buyer_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["buyer_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -5369,12 +5098,8 @@
           "name": "orders_product_id_products_id_fk",
           "tableFrom": "orders",
           "tableTo": "products",
-          "columnsFrom": [
-            "product_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["product_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -5382,12 +5107,8 @@
           "name": "orders_offer_id_offers_id_fk",
           "tableFrom": "orders",
           "tableTo": "offers",
-          "columnsFrom": [
-            "offer_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["offer_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -5505,12 +5226,8 @@
           "name": "payment_attempts_order_id_orders_id_fk",
           "tableFrom": "payment_attempts",
           "tableTo": "orders",
-          "columnsFrom": [
-            "order_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["order_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -5820,12 +5537,8 @@
           "name": "profile_snapshots_owner_id_users_id_fk",
           "tableFrom": "profile_snapshots",
           "tableTo": "users",
-          "columnsFrom": [
-            "owner_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["owner_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -5833,12 +5546,8 @@
           "name": "profile_snapshots_anonymous_owner_id_anonymous_identities_id_fk",
           "tableFrom": "profile_snapshots",
           "tableTo": "anonymous_identities",
-          "columnsFrom": [
-            "anonymous_owner_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["anonymous_owner_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -5885,12 +5594,8 @@
           "name": "profile_sources_profile_id_profile_snapshots_id_fk",
           "tableFrom": "profile_sources",
           "tableTo": "profile_snapshots",
-          "columnsFrom": [
-            "profile_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["profile_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -5898,12 +5603,8 @@
           "name": "profile_sources_result_id_result_snapshots_id_fk",
           "tableFrom": "profile_sources",
           "tableTo": "result_snapshots",
-          "columnsFrom": [
-            "result_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["result_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -5911,10 +5612,7 @@
       "compositePrimaryKeys": {
         "profile_sources_profile_id_result_id_pk": {
           "name": "profile_sources_profile_id_result_id_pk",
-          "columns": [
-            "profile_id",
-            "result_id"
-          ]
+          "columns": ["profile_id", "result_id"]
         }
       },
       "uniqueConstraints": {},
@@ -6039,12 +5737,8 @@
           "name": "referral_attributions_source_share_id_share_links_id_fk",
           "tableFrom": "referral_attributions",
           "tableTo": "share_links",
-          "columnsFrom": [
-            "source_share_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["source_share_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -6052,12 +5746,8 @@
           "name": "referral_attributions_inviter_id_users_id_fk",
           "tableFrom": "referral_attributions",
           "tableTo": "users",
-          "columnsFrom": [
-            "inviter_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["inviter_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -6065,12 +5755,8 @@
           "name": "referral_attributions_invitee_anonymous_id_anonymous_identities_id_fk",
           "tableFrom": "referral_attributions",
           "tableTo": "anonymous_identities",
-          "columnsFrom": [
-            "invitee_anonymous_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["invitee_anonymous_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -6078,12 +5764,8 @@
           "name": "referral_attributions_invitee_id_users_id_fk",
           "tableFrom": "referral_attributions",
           "tableTo": "users",
-          "columnsFrom": [
-            "invitee_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["invitee_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -6091,12 +5773,8 @@
           "name": "referral_attributions_qualifying_attempt_id_test_attempts_id_fk",
           "tableFrom": "referral_attributions",
           "tableTo": "test_attempts",
-          "columnsFrom": [
-            "qualifying_attempt_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["qualifying_attempt_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -6280,12 +5958,8 @@
           "name": "reward_ledger_owner_id_users_id_fk",
           "tableFrom": "reward_ledger",
           "tableTo": "users",
-          "columnsFrom": [
-            "owner_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["owner_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -6293,12 +5967,8 @@
           "name": "reward_ledger_reverses_entry_id_reward_ledger_id_fk",
           "tableFrom": "reward_ledger",
           "tableTo": "reward_ledger",
-          "columnsFrom": [
-            "reverses_entry_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["reverses_entry_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -6569,12 +6239,8 @@
           "name": "share_links_owner_id_users_id_fk",
           "tableFrom": "share_links",
           "tableTo": "users",
-          "columnsFrom": [
-            "owner_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["owner_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -6582,12 +6248,8 @@
           "name": "share_links_anonymous_owner_id_anonymous_identities_id_fk",
           "tableFrom": "share_links",
           "tableTo": "anonymous_identities",
-          "columnsFrom": [
-            "anonymous_owner_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["anonymous_owner_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -6595,12 +6257,8 @@
           "name": "share_links_source_result_id_result_snapshots_id_fk",
           "tableFrom": "share_links",
           "tableTo": "result_snapshots",
-          "columnsFrom": [
-            "source_result_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["source_result_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -6608,12 +6266,8 @@
           "name": "share_links_source_profile_id_profile_snapshots_id_fk",
           "tableFrom": "share_links",
           "tableTo": "profile_snapshots",
-          "columnsFrom": [
-            "source_profile_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["source_profile_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }

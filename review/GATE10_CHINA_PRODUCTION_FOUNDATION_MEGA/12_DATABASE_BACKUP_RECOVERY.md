@@ -4,11 +4,11 @@
 
 ### Connections
 
-| Persistence | Runtime max connections | idle timeout | connect timeout |
-| --- | ---: | ---: | ---: |
-| Cloud identity | 10 | 20 s | 5 s |
-| Published/studio | 4 | 20 s | 5 s |
-| Growth | 6 | 20 s | 5 s |
+| Persistence      | Runtime max connections | idle timeout | connect timeout |
+| ---------------- | ----------------------: | -----------: | --------------: |
+| Cloud identity   |                      10 |         20 s |             5 s |
+| Published/studio |                       4 |         20 s |             5 s |
+| Growth           |                       6 |         20 s |             5 s |
 
 单进程总理论上限约 20。正式上线必须按实例数计算连接预算，并与托管 Postgres 的 reserved/admin connections、migration connection、监控和突发扩容一起验证。需要时使用兼容 transaction/session 语义的外部 pooler。
 

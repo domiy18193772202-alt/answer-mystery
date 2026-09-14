@@ -44,6 +44,26 @@ function safeOrigin(value, allowLoopback = false) {
   }
 }
 
+function safeProductionPostgres(value) {
+  if (!value) return false;
+  try {
+    const url = new URL(value);
+    const hostname = url.hostname.replace(/^\[|\]$/g, '').toLowerCase();
+    return (
+      ['postgres:', 'postgresql:'].includes(url.protocol) &&
+      !['localhost', '127.0.0.1', '::1'].includes(hostname) &&
+      Boolean(url.username && url.password && url.pathname && url.pathname !== '/') &&
+      url.searchParams.getAll('sslmode').length === 1 &&
+      url.searchParams.get('sslmode') === 'verify-full' &&
+      !/replace|example|placeholder|changeme|\.invalid$/i.test(
+        `${hostname}\u0000${url.username}\u0000${url.password}`,
+      )
+    );
+  } catch {
+    return false;
+  }
+}
+
 const codeChecks = [];
 const operationsChecks = [];
 const externalChecks = [];
@@ -56,6 +76,7 @@ const miniappConfig = read('apps/wechat-miniapp/config/index.ts');
 const projectConfig = JSON.parse(read('apps/wechat-miniapp/project.config.json'));
 const appConfig = read('apps/wechat-miniapp/src/app.config.ts');
 const assetManifest = JSON.parse(read('apps/wechat-miniapp/config/production-assets.json'));
+const webAssetManifest = JSON.parse(read('apps/client/config/production-assets.json'));
 const assetWorkflow = inspectCommercialAssetWorkflow(ROOT);
 const migration = migrationPlan();
 const lifecycleService = read('packages/application/src/account-lifecycle-service.ts');
@@ -63,25 +84,47 @@ const lifecyclePersistence = read(
   'packages/database/src/postgres/account-lifecycle-persistence.ts',
 );
 const rateLimit = read('packages/application/src/rate-limit.ts');
+const retention = read('packages/application/src/anonymous-retention-service.ts');
+const postgresRateLimit = read('packages/database/src/postgres/rate-limit-store.ts');
+const coreConnection = read('packages/database/src/postgres/connection.ts');
 const runtime = read('apps/client/app/_server/runtime.ts');
 const growthConnection = read('packages/database/src/postgres/growth-connection.ts');
+const studioConnection = read('packages/database/src/postgres/studio-connection.ts');
+const migrationSupport = read('packages/database/scripts/migration-support.mjs');
+const productionMigration = read('packages/database/scripts/migrate-production.mjs');
+const productionAssetFallback = read('apps/client/app/_lib/production-character-assets.ts');
+const webProductionBuilder = read('scripts/gate-12/build-web-production-rc.mjs');
 const accountPage = read('apps/wechat-miniapp/src/package-profile/pages/account/index.tsx');
 const accountDeleteRoute = read('apps/client/app/api/miniapp/account/delete/route.ts');
 const accountUnlinkRoute = read('apps/client/app/api/miniapp/account/wechat-unlink/route.ts');
 
 code(
   'environment_contract',
-  ['LOCAL_REVIEW', 'WECHAT_DEV', 'STAGING_FUTURE', 'PRODUCTION_FUTURE'].every(
-    (entry) => serverConfig.includes(entry) && miniappConfig.includes(entry),
-  ),
-  'All four environments must be explicit in server and Mini Program configuration.',
+  ['LOCAL_REVIEW', 'TEST', 'WECHAT_DEV', 'STAGING_FUTURE', 'PRODUCTION_FUTURE', 'PRODUCTION'].every(
+    (entry) => serverConfig.includes(entry),
+  ) &&
+    ['LOCAL_REVIEW', 'WECHAT_DEV', 'STAGING_FUTURE', 'PRODUCTION_FUTURE'].every((entry) =>
+      miniappConfig.includes(entry),
+    ),
+  'Server configuration must include exact Gate 12 PRODUCTION while the Mini Program keeps its explicit build environments.',
 );
 code(
   'server_fail_closed',
   serverConfig.includes('Auth session HMAC keys are required when WeChat login is enabled') &&
-    serverConfig.includes('must use non-loopback HTTPS in future release environments') &&
-    serverConfig.includes("environment === 'production' && provider !== 'postgres'"),
-  'Production must reject memory persistence, insecure origins, and missing identity signing keys.',
+    serverConfig.includes('must use non-loopback HTTPS in release environments') &&
+    serverConfig.includes('PRODUCTION requires the PostgreSQL shared rate-limit store'),
+  'Gate 12 PRODUCTION must reject insecure origins, non-PostgreSQL limiting, and missing identity signing keys.',
+);
+code(
+  'production_postgres_tls',
+  serverConfig.includes('PRODUCTION DATABASE_URL must set sslmode=verify-full') &&
+    [coreConnection, growthConnection, studioConnection].every((source) =>
+      source.includes('postgresSslOption(options.tlsMode)'),
+    ) &&
+    migrationSupport.includes('ANSWER_MYSTERY_ENV=PRODUCTION') &&
+    migrationSupport.includes('sslmode=verify-full') &&
+    productionMigration.includes("ssl: 'verify-full'"),
+  'Core, growth, Studio, and migration connections must all verify the production PostgreSQL server certificate and hostname.',
 );
 code(
   'identity_provider_contract',
@@ -126,12 +169,16 @@ code(
     'InMemoryRateLimitStore',
     'TestRateLimitStore',
     'UnavailableSharedRateLimitStore',
-  ].every((entry) => rateLimit.includes(entry)),
-  'One rate-limit abstraction must support memory, controlled tests, and a fail-closed future shared adapter boundary.',
+  ].every((entry) => rateLimit.includes(entry)) &&
+    postgresRateLimit.includes('export class PostgresRateLimitStore') &&
+    postgresRateLimit.includes('update rate_limit_buckets') &&
+    runtime.includes("config.rateLimitStoreProvider === 'postgres'"),
+  'Gate 12 must wire the PostgreSQL shared limiter while retaining memory and fail-closed test boundaries.',
 );
 code(
   'multi_instance_rate_limit_guard',
-  runtime.includes('config.instanceCount > 1 || config.distributedMode') &&
+  runtime.includes('config.instanceCount > 1') &&
+    runtime.includes('config.distributedMode') &&
     runtime.includes('rateLimitStore.ready && rateLimitStore.shared'),
   'Multiple/distributed instances must reject an unavailable or process-local limiter.',
 );
@@ -146,12 +193,13 @@ code(
     'share_create',
     'account_delete',
     'identity_unlink',
+    'data_export',
   ].every((entry) => rateLimit.includes(entry)),
   'Security-sensitive operations must keep distinct, non-global buckets.',
 );
 code(
   'migration_runner',
-  migration.entries.at(-1)?.tag === '0012_gate_11_release_hardening' &&
+  migration.entries.at(-1)?.tag === '0013_gate_12_production_release_candidate' &&
     existsSync(path.join(ROOT, 'packages/database/scripts/migrate-production.mjs')) &&
     existsSync(path.join(ROOT, 'packages/database/scripts/migration-status.mjs')) &&
     existsSync(path.join(ROOT, 'packages/database/scripts/migration-dry-run.mjs')),
@@ -173,7 +221,14 @@ code(
   existsSync(path.join(ROOT, 'apps/client/instrumentation.ts')) &&
     runtime.includes('assertProductionStartupReady') &&
     runtime.includes('PRODUCTION_STARTUP_READINESS_FAILED'),
-  'PRODUCTION_FUTURE startup must stop before serving when a required readiness dependency fails.',
+  'Gate 12 PRODUCTION startup must stop before serving when a required readiness dependency fails.',
+);
+code(
+  'production_retention_policy',
+  retention.includes("label: 'GATE 12 PRODUCTION'") &&
+    runtime.includes('GATE12_PRODUCTION_ANONYMOUS_RETENTION_POLICY') &&
+    runtime.includes("retentionPolicy.label === 'GATE 12 PRODUCTION'"),
+  'PRODUCTION must use an explicitly named Gate 12 retention policy rather than the non-production label.',
 );
 code(
   'runtime_resource_close_boundary',
@@ -269,6 +324,8 @@ const unapprovedProductionAssetCount = assetWorkflow.status.unapprovedProduction
 const manifestValid =
   assetWorkflow.status.ready &&
   Array.isArray(assetManifest) &&
+  Array.isArray(webAssetManifest) &&
+  JSON.stringify(webAssetManifest) === JSON.stringify(assetManifest) &&
   approvedAssetEntries.length === assetEntries.length &&
   new Set(approvedAssetEntries.map((entry) => entry.sourceReference)).size ===
     approvedAssetEntries.length;
@@ -283,6 +340,15 @@ code(
   'Approval metadata, source bytes, hash pin, production derivation, and revocation state must agree.',
 );
 code(
+  'web_production_asset_fallback',
+  productionAssetFallback.includes("asset.startsWith('/assets/gate-7/')") &&
+    productionAssetFallback.includes("process.env.NODE_ENV !== 'production'") &&
+    productionAssetFallback.includes('approvedCharacterAssets.get(asset) ?? null') &&
+    webProductionBuilder.includes("relative !== 'assets/gate-7'") &&
+    webProductionBuilder.includes('forbiddenHashes'),
+  'Unapproved Gate 7 character art must resolve to a non-character fallback and be omitted by path and content hash from Web production packaging.',
+);
+code(
   'local_review_assets_excluded',
   !filesBelow('apps/wechat-miniapp/dist').some((candidate) =>
     candidate.replaceAll('\\', '/').includes('/assets/gate-7/'),
@@ -290,15 +356,35 @@ code(
   'A currently present production bundle must not contain Gate 9 local-review assets.',
 );
 
+const webArtifactRoot = 'review/gate-12-production-release-candidate/generated/web-production-rc';
+let webArtifactReceipt = null;
+try {
+  webArtifactReceipt = JSON.parse(read(`${webArtifactRoot}/gate12-web-production-rc.json`));
+} catch {
+  // A missing artifact remains a failed code-readiness check until the RC build runs.
+}
+const webArtifactGate7Hits = filesBelow(webArtifactRoot).filter((candidate) =>
+  candidate.replaceAll('\\', '/').includes('/assets/gate-7/'),
+);
+code(
+  'web_production_rc_artifact',
+  webArtifactReceipt?.status === 'PASS_WEB_PRODUCTION_ART_EXCLUSION' &&
+    webArtifactReceipt?.unapprovedGate7PathHitCount === 0 &&
+    webArtifactReceipt?.unapprovedGate7HashHitCount === 0 &&
+    webArtifactGate7Hits.length === 0,
+  'The generated standalone Web RC must carry an auditable zero-hit receipt for every unapproved Gate 7 character image.',
+);
+
 external(
   'production_environment_selected',
-  process.env.ANSWER_MYSTERY_ENV === 'PRODUCTION_FUTURE',
-  'Set ANSWER_MYSTERY_ENV=PRODUCTION_FUTURE only in the future production runtime.',
+  process.env.ANSWER_MYSTERY_ENV === 'PRODUCTION',
+  'Set ANSWER_MYSTERY_ENV=PRODUCTION only in the actual Gate 12 production runtime.',
 );
 external(
   'shared_rate_limit_infrastructure',
-  process.env.ANSWER_MYSTERY_REAL_SHARED_RATE_STORE_CONFIRMED === 'YES',
-  'A real shared store adapter and secret/configuration remain external infrastructure.',
+  process.env.ANSWER_MYSTERY_RATE_LIMIT_STORE === 'postgres' &&
+    process.env.ANSWER_MYSTERY_PERSISTENCE_PROVIDER === 'postgres',
+  'The runtime must select the implemented PostgreSQL shared limiter; managed database provisioning remains external.',
 );
 external(
   'application_origin',
@@ -318,9 +404,8 @@ external(
 external(
   'postgres_runtime',
   process.env.ANSWER_MYSTERY_PERSISTENCE_PROVIDER === 'postgres' &&
-    /^postgres(?:ql)?:\/\//.test(process.env.DATABASE_URL ?? '') &&
-    !/localhost|127\.0\.0\.1|replace|example/i.test(process.env.DATABASE_URL ?? ''),
-  'A real PostgreSQL secret must be injected by the server secret manager.',
+    safeProductionPostgres(process.env.DATABASE_URL),
+  'A real non-loopback PostgreSQL secret with sslmode=verify-full must be injected by the server secret manager.',
 );
 external(
   'wechat_identity_configuration',
@@ -351,20 +436,28 @@ external(
 let restoreEvidence = null;
 try {
   restoreEvidence = JSON.parse(
-    read('review/gate-11-release-hardening/evidence/restore-drill.json'),
+    read('review/GATE12_PRODUCTION_RELEASE_CANDIDATE_MEGA/evidence/restore-drill.json'),
   );
 } catch {
   // Missing or malformed evidence is represented by the initial null value.
 }
 operations(
   'backup_policy',
-  existsSync(path.join(ROOT, 'review/GATE11_RELEASE_HARDENING_MEGA/10_BACKUP_POLICY.md')),
+  existsSync(
+    path.join(ROOT, 'review/GATE12_PRODUCTION_RELEASE_CANDIDATE_MEGA/10_BACKUP_RESTORE.md'),
+  ),
   'The review package must carry a scoped PostgreSQL/configuration backup policy without claiming a production backup.',
 );
 operations(
   'restore_drill',
   restoreEvidence?.status === 'PASS_ISOLATED_LOCAL_POSTGRESQL' &&
     restoreEvidence?.before?.fingerprint === restoreEvidence?.after?.fingerprint &&
+    restoreEvidence?.schemaCompatibility?.before?.requiredMigrationTag ===
+      '0013_gate_12_production_release_candidate' &&
+    restoreEvidence?.schemaCompatibility?.after?.requiredMigrationTag ===
+      '0013_gate_12_production_release_candidate' &&
+    restoreEvidence?.before?.counts?.referralAttributionCount === 1 &&
+    restoreEvidence?.before?.counts?.rateLimitBucketCount === 1 &&
     restoreEvidence?.before?.orphanCount === 0 &&
     restoreEvidence?.after?.orphanCount === 0 &&
     restoreEvidence?.dumpRetained === false &&
@@ -382,6 +475,7 @@ const codeReady = codeChecks.every((check) => check.pass);
 const operationsReady = operationsChecks.every((check) => check.pass);
 const externalReady = externalChecks.every((check) => check.pass);
 const receipt = {
+  GATE: 'GATE12_PRODUCTION_RELEASE_CANDIDATE',
   CODE_READINESS: codeReady ? 'PASS' : 'FAIL',
   OPERATIONS_READINESS: operationsReady ? 'PASS' : 'FAIL',
   EXTERNAL_CONFIGURATION_READINESS: externalReady ? 'PASS' : 'BLOCKED_EXTERNAL_CONFIGURATION',
@@ -395,7 +489,7 @@ const receipt = {
   SHARED_RATE_LIMIT_READY: codeChecks.find(
     (entry) => entry.name === 'shared_rate_limit_abstraction',
   )?.pass
-    ? 'PASS_CODE_CONTRACT'
+    ? 'PASS_POSTGRES_SHARED_STORE'
     : 'FAIL',
   MIGRATION_RUNNER_READY: codeChecks.find((entry) => entry.name === 'migration_runner')?.pass
     ? 'PASS'
@@ -414,7 +508,12 @@ const receipt = {
     ? 'PASS'
     : 'FAIL',
   COMMERCIAL_ASSET_APPROVAL_WORKFLOW: assetWorkflow.status.ready ? 'PASS' : 'FAIL',
-  UNAPPROVED_PRODUCTION_ASSET_COUNT: unapprovedProductionAssetCount,
+  REGISTERED_UNAPPROVED_ASSET_COUNT: unapprovedProductionAssetCount,
+  UNAPPROVED_WEB_ARTIFACT_ASSET_COUNT:
+    webArtifactReceipt?.unapprovedGate7PathHitCount === 0 &&
+    webArtifactReceipt?.unapprovedGate7HashHitCount === 0
+      ? 0
+      : null,
   APPROVED_PRODUCTION_ASSET_COUNT: approvedAssetEntries.length,
   codeChecks,
   operationsChecks,

@@ -32,6 +32,7 @@ export const MINIAPP_API_PATHS = {
   share: '/api/miniapp/share',
   wechatExchange: '/api/miniapp/identity/wechat/exchange',
   accountDelete: '/api/miniapp/account/delete',
+  dataExport: '/api/miniapp/account/data-export',
   wechatUnlink: '/api/miniapp/account/wechat-unlink',
   publicCatalog: '/api/public/catalog',
   publicDefinition: (testSlug: string, version?: number) =>

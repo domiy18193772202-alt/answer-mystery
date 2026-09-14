@@ -1,6 +1,9 @@
+import { notFound } from 'next/navigation';
+import { isReviewSurfaceEnabled } from '../_server/config';
 import { StudioPreviewFrame } from './preview-frame';
 
 export default function StudioPreviewPage() {
+  if (!isReviewSurfaceEnabled()) notFound();
   const studioOrigin = process.env.ANSWER_MYSTERY_STUDIO_ORIGIN ?? 'http://localhost:3001';
   const url = new URL(studioOrigin);
   if (

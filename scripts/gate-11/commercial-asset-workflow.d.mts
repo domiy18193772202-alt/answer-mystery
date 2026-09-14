@@ -18,6 +18,8 @@ export interface CommercialAssetWorkflowStatus {
 export function inspectCommercialAssetWorkflow(root: string): {
   readonly registryPath: string;
   readonly productionManifestPath: string;
+  readonly webProductionManifestPath: string;
+  readonly productionManifestPaths: readonly string[];
   readonly expectedManifest: string;
   readonly status: CommercialAssetWorkflowStatus;
 };

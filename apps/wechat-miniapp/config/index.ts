@@ -1,6 +1,7 @@
 import { defineConfig, type UserConfigExport } from '@tarojs/cli';
 import path from 'node:path';
 import TsconfigPathsPlugin from 'tsconfig-paths-webpack-plugin';
+import { NormalModuleReplacementPlugin } from 'webpack';
 import devConfig from './dev';
 import prodConfig from './prod';
 
@@ -109,6 +110,14 @@ export default defineConfig<'webpack5'>(async (merge) => {
       },
       webpackChain(chain) {
         chain.resolve.plugin('tsconfig-paths').use(TsconfigPathsPlugin);
+        if (miniappEnvironment !== 'LOCAL_REVIEW') {
+          chain
+            .plugin('gate12-release-local-review-fixtures')
+            .use(NormalModuleReplacementPlugin, [
+              /local-review-fixtures\.generated$/,
+              path.resolve(__dirname, '../src/generated/release-local-review-fixtures.ts'),
+            ]);
+        }
       },
     },
     h5: {

@@ -403,6 +403,24 @@ export const resultSnapshots = pgTable(
   ],
 );
 
+export const rateLimitBuckets = pgTable(
+  'rate_limit_buckets',
+  {
+    namespace: text('namespace').notNull(),
+    keyHash: text('key_hash').notNull(),
+    windowStartedAt: utcTimestamp('window_started_at').notNull(),
+    expiresAt: utcTimestamp('expires_at').notNull(),
+    requestCount: integer('request_count').notNull(),
+  },
+  (table) => [
+    primaryKey({ name: 'rate_limit_buckets_pk', columns: [table.namespace, table.keyHash] }),
+    check('rate_limit_key_hash_check', sql`${table.keyHash} ~ '^[a-f0-9]{64}$'`),
+    check('rate_limit_time_check', sql`${table.expiresAt} > ${table.windowStartedAt}`),
+    check('rate_limit_count_check', sql`${table.requestCount} > 0`),
+    index('rate_limit_buckets_expiry_idx').on(table.namespace, table.expiresAt),
+  ],
+);
+
 export const studioAdminUsers = pgTable(
   'studio_admin_users',
   {
@@ -1101,6 +1119,7 @@ export const gate3cSchema = {
   attemptPublicationBindings,
   answers,
   resultSnapshots,
+  rateLimitBuckets,
   publishedTestVersions,
   publishedModelVersions,
   publishedResultTemplateVersions,

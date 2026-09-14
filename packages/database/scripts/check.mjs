@@ -54,6 +54,7 @@ const expectedTables = [
   'payment_attempts',
   'entitlements',
   'analytics_events',
+  'rate_limit_buckets',
 ];
 const expectedTriggers = [
   'answers_completed_attempt_guard',

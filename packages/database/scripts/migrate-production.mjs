@@ -10,7 +10,12 @@ import {
 
 const databaseUrl = requireProductionMigrationUrl();
 const plan = migrationPlan();
-const client = postgres(databaseUrl, { max: 1, connect_timeout: 5, idle_timeout: 5 });
+const client = postgres(databaseUrl, {
+  ssl: 'verify-full',
+  max: 1,
+  connect_timeout: 5,
+  idle_timeout: 5,
+});
 try {
   await withMigrationLock(client, async () => {
     const before = await readMigrationStatus(client);

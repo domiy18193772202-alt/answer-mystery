@@ -1,5 +1,7 @@
 export * from './connection';
 export * from './account-lifecycle-persistence';
+export * from './data-export-persistence';
+export * from './rate-limit-store';
 export * from './repositories';
 export * from './schema';
 export * from './schema-version';

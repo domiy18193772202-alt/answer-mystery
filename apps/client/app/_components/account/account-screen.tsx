@@ -5,6 +5,7 @@ import { clientApiRequest } from '../../_lib/use-published-guest-attempt';
 import {
   accountErrorMessage,
   claimPendingGuestHistory,
+  downloadMyData,
   hasPendingAccountClaim,
   type IdentityStatus,
 } from '../../_lib/account-client';
@@ -291,7 +292,9 @@ function AccountOverview({
   readonly onIdentityChange: () => Promise<void>;
 }) {
   const [loggingOut, setLoggingOut] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const account = identity.account;
   const logout = async () => {
     setLoggingOut(true);
@@ -304,6 +307,19 @@ function AccountOverview({
       setError(accountErrorMessage(reason));
     } finally {
       setLoggingOut(false);
+    }
+  };
+  const exportData = async () => {
+    setExporting(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const filename = await downloadMyData();
+      setNotice(`数据已导出：${filename}`);
+    } catch (reason) {
+      setError(accountErrorMessage(reason));
+    } finally {
+      setExporting(false);
     }
   };
   return (
@@ -329,10 +345,18 @@ function AccountOverview({
             <SecondaryCTA onClick={() => onNavigate('/my-mystery/timeline')}>
               查看探索历史
             </SecondaryCTA>
+            <SecondaryCTA disabled={exporting} onClick={() => void exportData()}>
+              {exporting ? '正在整理数据…' : '导出我的数据'}
+            </SecondaryCTA>
             <button disabled={loggingOut} onClick={() => void logout()} type="button">
               {loggingOut ? '正在退出…' : '退出账号'}
             </button>
           </div>
+          <div className="account-unavailable" role="note">
+            <strong>注销账号</strong>
+            <p>正式账号的注销入口会在已验证的身份渠道中显示；本地测试账号不会冒充正式账号。</p>
+          </div>
+          {notice ? <p role="status">{notice}</p> : null}
           {error ? <p role="alert">{error}</p> : null}
         </section>
       </main>

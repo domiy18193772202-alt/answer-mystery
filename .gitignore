@@ -7,6 +7,7 @@ dist-h5/
 apps/wechat-miniapp/project.private.config.json
 coverage/
 *.tsbuildinfo
+review/gate-12-production-release-candidate/generated/
 .env
 .env.local
 .env.*.local

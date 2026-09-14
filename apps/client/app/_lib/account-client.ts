@@ -73,6 +73,42 @@ export function consumeClaimSuccess(): boolean {
   return value;
 }
 
+export async function downloadMyData(): Promise<string> {
+  const response = await fetch('/api/account/data-export', {
+    method: 'POST',
+    cache: 'no-store',
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{}',
+  });
+  if (!response.ok) {
+    let code = 'server_error';
+    try {
+      const body = (await response.json()) as { readonly error?: unknown };
+      if (typeof body.error === 'string') code = body.error;
+    } catch {
+      // A non-JSON error response is still handled through the same safe client error.
+    }
+    throw new ClientApiError(response.status, code);
+  }
+  const disposition = response.headers.get('content-disposition') ?? '';
+  const suppliedName = /filename="([A-Za-z0-9._-]{1,128})"/.exec(disposition)?.[1];
+  const filename = suppliedName ?? 'answer-mystery-data.json';
+  const objectUrl = URL.createObjectURL(await response.blob());
+  try {
+    const link = document.createElement('a');
+    link.href = objectUrl;
+    link.download = filename;
+    link.rel = 'noopener';
+    document.body.append(link);
+    link.click();
+    link.remove();
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+  return filename;
+}
+
 async function readIdentity(): Promise<IdentityStatus> {
   try {
     return (await clientApiRequest('/api/identity/status')) as IdentityStatus;
@@ -123,6 +159,9 @@ export function accountErrorMessage(error: unknown): string {
       claim_unavailable: '账户已登录，但刚才的记录不能归档到这个账号。',
       claim_retryable: '账户已登录，保存刚才记录时遇到短暂问题。请重试保存。',
       persistence_unavailable: '账户服务暂时无法连接，请稍后再试。',
+      data_export_too_large: '你的记录较多，暂时无法生成单个导出文件。',
+      data_export_unavailable: '暂时无法导出数据，请稍后再试。',
+      authentication_required: '登录已经失效，请重新登录后再试。',
     };
     return messages[error.code] ?? '这次操作没有完成，请稍后再试。';
   }

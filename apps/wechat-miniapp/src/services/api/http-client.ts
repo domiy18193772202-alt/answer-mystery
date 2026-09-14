@@ -18,6 +18,7 @@ import type {
   StartAttemptInput,
   WeChatExchangeResult,
 } from '../../contracts';
+import type { UserDataExportDocument } from '@answer-mystery/domain/cloud-identity';
 import { MiniappError } from '../../lib/errors';
 import {
   MINIAPP_API_PATHS,
@@ -346,6 +347,28 @@ export class HttpMiniappApiClient implements MiniappApiClient {
       '当前不是本地审查模式；清除本机记录不会替代正式账号注销。',
       false,
     );
+  }
+
+  async exportMyData(): Promise<UserDataExportDocument> {
+    if (!this.storage.get<string>(AUTH_TOKEN_KEY)) {
+      throw new MiniappError('identity', '请先连接微信，再导出正式账号数据。', false);
+    }
+    const response = (await this.rawRequest(MINIAPP_API_PATHS.dataExport, {
+      method: 'POST',
+      protected: true,
+      data: {},
+    })) as Partial<UserDataExportDocument>;
+    if (
+      response.schemaVersion !== 1 ||
+      response.kind !== 'ANSWER_MYSTERY_USER_DATA' ||
+      typeof response.generatedAt !== 'string' ||
+      Number.isNaN(Date.parse(response.generatedAt)) ||
+      !response.data ||
+      typeof response.data !== 'object'
+    ) {
+      throw new MiniappError('identity', '导出的数据格式无法确认，请稍后再试。');
+    }
+    return response as UserDataExportDocument;
   }
 
   async deleteAccount(): Promise<MiniappAccountDeletionReceipt> {

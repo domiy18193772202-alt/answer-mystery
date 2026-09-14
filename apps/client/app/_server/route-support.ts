@@ -4,6 +4,7 @@ import {
   ApplicationRateLimitError,
   GuestSessionError,
   IdentityClaimApplicationError,
+  UserDataExportApplicationError,
   UserArchiveApplicationError,
   type AttemptPrincipal,
 } from '@answer-mystery/application';
@@ -100,6 +101,13 @@ const ACCOUNT_LIFECYCLE_ERROR_CODES: ReadonlySet<string> = new Set([
   'IDEMPOTENCY_KEY_REUSED',
   'UNLINK_REQUIRES_ACCOUNT_DELETION',
   'TRANSIENT_FAILURE',
+]);
+
+const USER_DATA_EXPORT_ERROR_CODES: ReadonlySet<string> = new Set([
+  'AUTH_REQUIRED',
+  'ACCOUNT_UNAVAILABLE',
+  'PAYLOAD_LIMIT_EXCEEDED',
+  'PERSISTENCE_UNAVAILABLE',
 ]);
 
 const WECHAT_IDENTITY_ERROR_CODES: ReadonlySet<string> = new Set([
@@ -256,6 +264,14 @@ function isAccountLifecycleApplicationError(
   );
 }
 
+function isUserDataExportApplicationError(error: unknown): error is UserDataExportApplicationError {
+  return isCrossBundleErrorWithBooleanRetryable(
+    error,
+    'UserDataExportApplicationError',
+    USER_DATA_EXPORT_ERROR_CODES,
+  );
+}
+
 function isWeChatIdentityError(error: unknown): error is WeChatIdentityError {
   return isCrossBundleErrorWithBooleanRetryable(
     error,
@@ -384,6 +400,15 @@ export function routeErrorResponse(error: unknown): NextResponse {
       );
     }
     return jsonNoStore({ error: 'account_operation_retryable', retryable: true }, { status: 503 });
+  }
+  if (isUserDataExportApplicationError(error)) {
+    if (error.code === 'AUTH_REQUIRED' || error.code === 'ACCOUNT_UNAVAILABLE') {
+      return jsonNoStore({ error: 'authentication_required', retryable: false }, { status: 401 });
+    }
+    if (error.code === 'PAYLOAD_LIMIT_EXCEEDED') {
+      return jsonNoStore({ error: 'data_export_too_large', retryable: false }, { status: 413 });
+    }
+    return jsonNoStore({ error: 'data_export_unavailable', retryable: true }, { status: 503 });
   }
   if (isWeChatIdentityError(error)) {
     if (error.code === 'INVALID_CODE') {

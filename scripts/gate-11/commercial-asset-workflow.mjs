@@ -91,6 +91,13 @@ export function inspectCommercialAssetWorkflow(root) {
     'config',
     'production-assets.json',
   );
+  const webProductionManifestPath = path.join(
+    root,
+    'apps',
+    'client',
+    'config',
+    'production-assets.json',
+  );
   const issues = [];
   let registry;
   try {
@@ -209,20 +216,27 @@ export function inspectCommercialAssetWorkflow(root) {
 
   eligible.sort((left, right) => left.sourceReference.localeCompare(right.sourceReference, 'en'));
   const expectedManifest = `${JSON.stringify(eligible, null, 2)}\n`;
-  let currentManifest = null;
-  try {
-    currentManifest = readFileSync(productionManifestPath, 'utf8').replaceAll('\r\n', '\n');
-  } catch {
-    issues.push(issue(-1, 'productionManifest', 'PRODUCTION_MANIFEST_UNREADABLE'));
-  }
-  const manifestCurrent = currentManifest === expectedManifest;
-  if (!manifestCurrent) {
-    issues.push(issue(-1, 'productionManifest', 'PRODUCTION_MANIFEST_OUT_OF_DATE'));
-  }
+  const manifestStates = [
+    ['miniappProductionManifest', productionManifestPath],
+    ['webProductionManifest', webProductionManifestPath],
+  ].map(([field, filename]) => {
+    let currentManifest = null;
+    try {
+      currentManifest = readFileSync(filename, 'utf8').replaceAll('\r\n', '\n');
+    } catch {
+      issues.push(issue(-1, field, 'PRODUCTION_MANIFEST_UNREADABLE'));
+    }
+    const current = currentManifest === expectedManifest;
+    if (!current) issues.push(issue(-1, field, 'PRODUCTION_MANIFEST_OUT_OF_DATE'));
+    return current;
+  });
+  const manifestCurrent = manifestStates.every(Boolean);
 
   return {
     registryPath,
     productionManifestPath,
+    webProductionManifestPath,
+    productionManifestPaths: [productionManifestPath, webProductionManifestPath],
     expectedManifest,
     status: {
       ready: issues.length === 0,

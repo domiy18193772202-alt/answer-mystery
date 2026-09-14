@@ -12,17 +12,17 @@ PONYTAIL_PLUGIN_AVAILABLE=NO
 
 ## 唯一定义检查
 
-| 关注点 | 结果 | 说明 |
-| --- | --- | --- |
-| WeChat provider | PASS | Real/Disabled/Test 三个实现都在同一 `wechat-identity.ts` contract 内，没有平行 service。 |
-| Server env parser | PASS | 生产 server 配置仍由 `loadServerRuntimeConfig` 单点解析。 |
-| Miniapp build guard | PASS | Taro config 单点验证 public origins/mode；readiness script只做独立审计，不做另一套 runtime parser。 |
-| Asset resolver | PASS | `resolveMiniappAssetUrl` 是小程序人物资源的唯一环境解析入口。 |
-| Authority resolver | PASS | `resolveMiniappAuthority` 同时解析 Guest/WeChat，不复制每条 route。 |
-| Identity claim path | PASS | Web 与微信都调用既有 `claimGuestHistory`，没有第二套 history move。 |
-| Result/Profile algorithms | PASS | miniapp 只读 projection；没有 personality/result/profile 计算复制。 |
-| Temporary native tooling | PASS | capture/switch scripts只产生 review evidence；临时 automator runtime 已移出并删除，不在仓库。 |
-| Dependencies | PASS | 没有新增 dependency 或 lockfile diff；只增加 root readiness script。 |
+| 关注点                    | 结果 | 说明                                                                                                |
+| ------------------------- | ---- | --------------------------------------------------------------------------------------------------- |
+| WeChat provider           | PASS | Real/Disabled/Test 三个实现都在同一 `wechat-identity.ts` contract 内，没有平行 service。            |
+| Server env parser         | PASS | 生产 server 配置仍由 `loadServerRuntimeConfig` 单点解析。                                           |
+| Miniapp build guard       | PASS | Taro config 单点验证 public origins/mode；readiness script只做独立审计，不做另一套 runtime parser。 |
+| Asset resolver            | PASS | `resolveMiniappAssetUrl` 是小程序人物资源的唯一环境解析入口。                                       |
+| Authority resolver        | PASS | `resolveMiniappAuthority` 同时解析 Guest/WeChat，不复制每条 route。                                 |
+| Identity claim path       | PASS | Web 与微信都调用既有 `claimGuestHistory`，没有第二套 history move。                                 |
+| Result/Profile algorithms | PASS | miniapp 只读 projection；没有 personality/result/profile 计算复制。                                 |
+| Temporary native tooling  | PASS | capture/switch scripts只产生 review evidence；临时 automator runtime 已移出并删除，不在仓库。       |
+| Dependencies              | PASS | 没有新增 dependency 或 lockfile diff；只增加 root readiness script。                                |
 
 ## Frozen-zone path audit
 

@@ -92,6 +92,13 @@
       "when": 1788912000000,
       "tag": "0012_gate_11_release_hardening",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1788998400000,
+      "tag": "0013_gate_12_production_release_candidate",
+      "breakpoints": true
     }
   ]
 }

@@ -5,6 +5,7 @@ import {
   buildResultExperienceProjection,
   productizeResultSourceNote,
 } from './result-experience-projection';
+import { productionSafeCharacterAsset } from '../../_lib/production-character-assets';
 
 const lensLabels: Readonly<Record<string, string>> = {
   historical: '历史资料',
@@ -89,31 +90,36 @@ export function ResultRelatedCharacters({ experience }: ResultExperienceSectionP
       <p className="profile-kicker">同一份回答里的其他相近可能</p>
       <h2 id="related-characters-title">与你相近的另外几位</h2>
       <div className="related-character-grid">
-        {projection.relatedCharacters.map((character) => (
-          <article key={character.id}>
-            {character.portraitAsset?.startsWith('/assets/') ? (
-              <Image
-                src={character.portraitAsset}
-                alt={`${character.displayName}人物图`}
-                width={480}
-                height={600}
-                unoptimized
-              />
-            ) : (
-              <div
-                className="related-art-pending"
-                aria-label={`${character.displayName}人物图暂未展示`}
-              >
-                <span aria-hidden="true">◇</span>
+        {projection.relatedCharacters.map((character) => {
+          const portraitAsset = character.portraitAsset?.startsWith('/assets/')
+            ? productionSafeCharacterAsset(character.portraitAsset)
+            : null;
+          return (
+            <article key={character.id}>
+              {portraitAsset ? (
+                <Image
+                  src={portraitAsset}
+                  alt={`${character.displayName}人物图`}
+                  width={480}
+                  height={600}
+                  unoptimized
+                />
+              ) : (
+                <div
+                  className="related-art-pending"
+                  aria-label={`${character.displayName}人物图暂未展示`}
+                >
+                  <span aria-hidden="true">◇</span>
+                </div>
+              )}
+              <div className="related-character-copy">
+                <p>{character.similarity}% 相近</p>
+                <h3>{character.displayName}</h3>
+                <span>{character.reason}</span>
               </div>
-            )}
-            <div className="related-character-copy">
-              <p>{character.similarity}% 相近</p>
-              <h3>{character.displayName}</h3>
-              <span>{character.reason}</span>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </section>
   );

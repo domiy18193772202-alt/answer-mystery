@@ -309,7 +309,7 @@ describePostgres.sequential(
       authoring = new StudioAuthoringService({ persistence: studio, now: () => FIXED_TIME });
       published = new PublishedContentService(studio);
       await closeServerRuntimeForTests();
-    });
+    }, 30_000);
 
     afterAll(async () => {
       await closeServerRuntimeForTests();

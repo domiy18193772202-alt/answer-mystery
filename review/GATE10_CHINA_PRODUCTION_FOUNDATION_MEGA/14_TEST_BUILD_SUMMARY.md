@@ -4,22 +4,22 @@
 
 ## 通过项
 
-| 检查 | 结果 | 证据摘要 |
-| --- | --- | --- |
-| `pnpm check:foundation` | PASS | workspace foundation contract 通过。 |
-| `pnpm typecheck` | PASS | root、client、studio、wechat-miniapp 全部通过。 |
-| Gate 10 scoped ESLint | PASS | 所有 Gate 10 modified/new TS/MJS/test/config 路径，`--no-warn-ignored --max-warnings=0`。 |
-| Targeted Gate 8/9/10 | PASS | 4 files / 51 tests；其中 Gate 10 新增 11/11，相关 Gate 8/9 40/40。 |
-| Frozen engine/F3 regression | PASS | 7 files；54 pass、1 skipped；内容模拟仍验证 136/136 characters。 |
-| Accepted content counts | PASS | 6 worlds、100 questions、325 options；从既有 accepted calibration JSON 直接计数。 |
-| Weapp LOCAL_REVIEW build | PASS | 用于开发者工具原生 smoke；只有既有 size warning。 |
-| Weapp WECHAT_DEV HTTPS build | PASS | 显式 placeholder HTTPS origin 能构建。 |
-| Weapp PRODUCTION_FUTURE build | PASS | 显式非 loopback HTTPS placeholder origins 能构建。 |
-| Hostile WECHAT_DEV HTTP host | EXPECTED_REJECT | 非 loopback HTTP 被配置校验拒绝。 |
-| Hostile PRODUCTION missing API | EXPECTED_REJECT | 缺 API origin 被失败关闭。 |
-| Next production build | PASS | 使用非真实、非 loopback placeholder production config；health 与 WeChat route 均编译。 |
-| `pnpm gate10:production-readiness` | CODE PASS | 14 code checks PASS；9 external checks按现状 blocked。 |
-| `git diff --check` | PASS | 无 whitespace error；仅 Windows LF→CRLF 提示。 |
+| 检查                               | 结果            | 证据摘要                                                                                  |
+| ---------------------------------- | --------------- | ----------------------------------------------------------------------------------------- |
+| `pnpm check:foundation`            | PASS            | workspace foundation contract 通过。                                                      |
+| `pnpm typecheck`                   | PASS            | root、client、studio、wechat-miniapp 全部通过。                                           |
+| Gate 10 scoped ESLint              | PASS            | 所有 Gate 10 modified/new TS/MJS/test/config 路径，`--no-warn-ignored --max-warnings=0`。 |
+| Targeted Gate 8/9/10               | PASS            | 4 files / 51 tests；其中 Gate 10 新增 11/11，相关 Gate 8/9 40/40。                        |
+| Frozen engine/F3 regression        | PASS            | 7 files；54 pass、1 skipped；内容模拟仍验证 136/136 characters。                          |
+| Accepted content counts            | PASS            | 6 worlds、100 questions、325 options；从既有 accepted calibration JSON 直接计数。         |
+| Weapp LOCAL_REVIEW build           | PASS            | 用于开发者工具原生 smoke；只有既有 size warning。                                         |
+| Weapp WECHAT_DEV HTTPS build       | PASS            | 显式 placeholder HTTPS origin 能构建。                                                    |
+| Weapp PRODUCTION_FUTURE build      | PASS            | 显式非 loopback HTTPS placeholder origins 能构建。                                        |
+| Hostile WECHAT_DEV HTTP host       | EXPECTED_REJECT | 非 loopback HTTP 被配置校验拒绝。                                                         |
+| Hostile PRODUCTION missing API     | EXPECTED_REJECT | 缺 API origin 被失败关闭。                                                                |
+| Next production build              | PASS            | 使用非真实、非 loopback placeholder production config；health 与 WeChat route 均编译。    |
+| `pnpm gate10:production-readiness` | CODE PASS       | 14 code checks PASS；9 external checks按现状 blocked。                                    |
+| `git diff --check`                 | PASS            | 无 whitespace error；仅 Windows LF→CRLF 提示。                                            |
 
 ## Production miniapp artifact inspection
 

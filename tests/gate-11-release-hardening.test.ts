@@ -321,7 +321,7 @@ describe('Gate 11 rate limits and startup guard', () => {
     const unsafe = {
       ...localConfig(),
       environment: 'production' as const,
-      answerMysteryEnvironment: 'PRODUCTION_FUTURE' as const,
+      answerMysteryEnvironment: 'PRODUCTION' as const,
       mockAuthTokenKey: null,
     };
     const runtime = createServerRuntime(unsafe, () => FIXED_NOW, {
@@ -339,16 +339,16 @@ describe('Gate 11 migration and commercial asset contracts', () => {
   it('pins the ordered migration plan and keeps production execution explicitly guarded', () => {
     const plan = migrationPlan();
     expect(plan.entries.at(-1)).toMatchObject({
-      index: 12,
-      tag: '0012_gate_11_release_hardening',
-      timestamp: 1788912000000,
+      index: 13,
+      tag: '0013_gate_12_production_release_candidate',
+      timestamp: 1788998400000,
     });
-    expect(() => requireProductionMigrationUrl({})).toThrow(/PRODUCTION_FUTURE/);
+    expect(() => requireProductionMigrationUrl({})).toThrow(/PRODUCTION/);
     expect(() =>
       requireProductionMigrationUrl({
-        ANSWER_MYSTERY_ENV: 'PRODUCTION_FUTURE',
+        ANSWER_MYSTERY_ENV: 'PRODUCTION',
         ANSWER_MYSTERY_PRODUCTION_MIGRATION_CONFIRM: 'APPLY_ORDERED_MIGRATIONS',
-        DATABASE_URL: 'postgresql://test:test@127.0.0.1/test',
+        DATABASE_URL: 'postgresql://test:test@127.0.0.1/test?sslmode=verify-full',
       }),
     ).toThrow(/loopback/);
   });
@@ -357,8 +357,10 @@ describe('Gate 11 migration and commercial asset contracts', () => {
     const root = mkdtempSync(path.join(tmpdir(), 'answer-mystery-gate11-assets-'));
     temporaryDirectories.push(root);
     const config = path.join(root, 'apps', 'wechat-miniapp', 'config');
+    const webConfig = path.join(root, 'apps', 'client', 'config');
     const sourceFolder = path.join(root, 'apps', 'wechat-miniapp', 'src', 'review-assets');
     mkdirSync(config, { recursive: true });
+    mkdirSync(webConfig, { recursive: true });
     mkdirSync(sourceFolder, { recursive: true });
     const sourcePath = path.join(sourceFolder, 'candidate.webp');
     writeFileSync(sourcePath, 'approved-bytes', 'utf8');
@@ -383,7 +385,9 @@ describe('Gate 11 migration and commercial asset contracts', () => {
     );
     writeFileSync(path.join(config, 'production-assets.json'), '[]\n');
     const first = inspectCommercialAssetWorkflow(root);
-    writeFileSync(first.productionManifestPath, first.expectedManifest);
+    for (const manifestPath of first.productionManifestPaths) {
+      writeFileSync(manifestPath, first.expectedManifest);
+    }
     expect(inspectCommercialAssetWorkflow(root).status).toMatchObject({
       ready: true,
       approvedProductionAssetCount: 1,
@@ -400,6 +404,7 @@ describe('Gate 11 migration and commercial asset contracts', () => {
       JSON.stringify({ schemaVersion: 1, assets: [{ ...record, reviewStatus: 'revoked' }] }),
     );
     writeFileSync(path.join(config, 'production-assets.json'), '[]\n');
+    writeFileSync(path.join(webConfig, 'production-assets.json'), '[]\n');
     expect(inspectCommercialAssetWorkflow(root).status).toMatchObject({
       ready: true,
       approvedProductionAssetCount: 0,

@@ -27,6 +27,7 @@ const suite = GATE6_ROOT_DATABASE_URL ? describe : describe.skip;
 const reportRoot = resolve('review/gate-8-f3-six-world-content-calibration-mega/database');
 
 function writeReport(value: unknown) {
+  if (process.env.ANSWER_MYSTERY_WRITE_REVIEW_EVIDENCE !== 'true') return;
   mkdirSync(reportRoot, { recursive: true });
   writeFileSync(
     resolve(reportRoot, 'postgres-publication-history.json'),

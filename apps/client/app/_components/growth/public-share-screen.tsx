@@ -9,6 +9,7 @@ import {
   profileConfidenceLabel,
 } from '../../_lib/growth-client';
 import { type RuntimeWorld, testIntroPath } from '../../_lib/published-client';
+import { productionSafeCharacterAsset } from '../../_lib/production-character-assets';
 import { Topbar } from '../navigation/client-chrome';
 import { Eyebrow, PrimaryCTA, SecondaryCTA } from '../shared/client-ui';
 
@@ -55,7 +56,8 @@ export function PublicShareScreen({
     };
   }, [code]);
   const world = worlds.find((entry) => entry.slug === snapshot?.worldSlug);
-  const image = snapshot?.image ?? world?.image;
+  const image =
+    productionSafeCharacterAsset(snapshot?.image) ?? productionSafeCharacterAsset(world?.image);
   return (
     <div className="page-frame growth-public-share">
       <Topbar meta="ANSWER MYSTERY / AN INVITATION" onHome={() => onNavigate('/')} />

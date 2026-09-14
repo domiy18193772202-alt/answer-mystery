@@ -2,17 +2,17 @@
 
 ## 真实微信身份启用后的数据面
 
-| 数据 | 是否收集/处理 | 目的 | 保存位置/边界 |
-| --- | --- | --- | --- |
-| `wx.login` temporary code | 短暂处理 | server 向微信换取已验证身份 | 只在请求内存和 outbound request；不记录日志、不持久化。 |
-| WeChat `openid` | 是，server-only | provider-scoped identity mapping | `auth_identity.providerSubject`；不作为 UI ID，不发客户端。 |
-| Optional `unionid` | provider 可能返回 | 当前只校验，不用于合并 | 当前不持久化、不发客户端。 |
-| WeChat `session_key` | 不收进业务模型 | 本 Gate 不需要 | provider 解析后不返回，未持久化。 |
-| Canonical user/auth session | 是 | 登录、所有权、撤销 | server database；客户端只持 opaque token。 |
-| Guest credential/claim history | 是 | 未登录使用、登录后历史认领与幂等 | server database；token 只保存 hash。 |
-| 测试答案、attempt、result snapshot | 是 | 完成答题、展示历史与可审计结果 | server persistence；completed history 受 immutability 保护。 |
-| 时间线/Stage Profile | 是 | 复看与画像演进 | server persistence；基于固定历史 snapshot 语义。 |
-| Correlation/security events | 有限 | 运维与滥用分析 | 脱敏日志，不含 code/token/完整答案/完整画像。 |
+| 数据                               | 是否收集/处理     | 目的                             | 保存位置/边界                                                |
+| ---------------------------------- | ----------------- | -------------------------------- | ------------------------------------------------------------ |
+| `wx.login` temporary code          | 短暂处理          | server 向微信换取已验证身份      | 只在请求内存和 outbound request；不记录日志、不持久化。      |
+| WeChat `openid`                    | 是，server-only   | provider-scoped identity mapping | `auth_identity.providerSubject`；不作为 UI ID，不发客户端。  |
+| Optional `unionid`                 | provider 可能返回 | 当前只校验，不用于合并           | 当前不持久化、不发客户端。                                   |
+| WeChat `session_key`               | 不收进业务模型    | 本 Gate 不需要                   | provider 解析后不返回，未持久化。                            |
+| Canonical user/auth session        | 是                | 登录、所有权、撤销               | server database；客户端只持 opaque token。                   |
+| Guest credential/claim history     | 是                | 未登录使用、登录后历史认领与幂等 | server database；token 只保存 hash。                         |
+| 测试答案、attempt、result snapshot | 是                | 完成答题、展示历史与可审计结果   | server persistence；completed history 受 immutability 保护。 |
+| 时间线/Stage Profile               | 是                | 复看与画像演进                   | server persistence；基于固定历史 snapshot 语义。             |
+| Correlation/security events        | 有限              | 运维与滥用分析                   | 脱敏日志，不含 code/token/完整答案/完整画像。                |
 
 当前产品不需要并且 Gate 10 未增加：手机号、定位、通讯录、相册、摄像头、麦克风、运动信息。若未来功能请求其中任何权限，必须重新做最小必要性、微信隐私声明、授权 UI 与生命周期评审。
 

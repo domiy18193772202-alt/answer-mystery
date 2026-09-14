@@ -20,6 +20,7 @@ import {
   type TestAttempt,
   type TransferAttemptOwnershipInput,
   type User,
+  type UserDataExportReader,
 } from '@answer-mystery/domain/cloud-identity';
 import {
   anonymousIdentitySchema,
@@ -35,6 +36,7 @@ import {
 
 export interface InMemoryCloudIdentityRepositories extends CloudIdentityRepositories {
   readonly accountLifecycle: AccountLifecyclePersistence;
+  readonly dataExport: UserDataExportReader;
   readonly unitOfWork: CloudIdentityUnitOfWork;
   reset(): void;
 }
@@ -1101,6 +1103,120 @@ export function createInMemoryCloudIdentityRepositories(
           accountDeletionAuthorityByUserRequest.set(userRequestKey, authorityKey);
           return clone(receipt);
         });
+      },
+    },
+
+    dataExport: {
+      async readUserData(userId, { maximumRecordsPerCollection }) {
+        const user = users.get(userId);
+        if (user?.status !== 'active') return undefined;
+        const limit = maximumRecordsPerCollection + 1;
+        const ownedAttempts = [...testAttempts.values()]
+          .filter((attempt) => attempt.userId === userId)
+          .sort(
+            (left, right) =>
+              left.startedAt.localeCompare(right.startedAt) || left.id.localeCompare(right.id),
+          )
+          .slice(0, limit);
+        const ownedAttemptIds = new Set(ownedAttempts.map((attempt) => attempt.id));
+        return {
+          account: { status: user.status, createdAt: user.createdAt },
+          authIdentities: [...authIdentities.values()]
+            .filter((identity) => identity.userId === userId)
+            .sort(
+              (left, right) =>
+                left.createdAt.localeCompare(right.createdAt) || left.id.localeCompare(right.id),
+            )
+            .slice(0, limit)
+            .map(({ provider, verifiedAt, createdAt, disabledAt }) => ({
+              provider,
+              verifiedAt,
+              createdAt,
+              disabledAt,
+            })),
+          authSessions: [...authSessionCredentials.values()]
+            .filter((session) => session.userId === userId)
+            .sort(
+              (left, right) =>
+                left.createdAt.localeCompare(right.createdAt) || left.id.localeCompare(right.id),
+            )
+            .slice(0, limit)
+            .map(({ createdAt, expiresAt, revokedAt }) => ({ createdAt, expiresAt, revokedAt })),
+          claims: [...identityClaims.values()]
+            .filter((claim) => claim.targetUserId === userId)
+            .sort(
+              (left, right) =>
+                left.completedAt.localeCompare(right.completedAt) ||
+                left.id.localeCompare(right.id),
+            )
+            .slice(0, limit)
+            .map(({ claimedAttemptCount, completedAt }) => ({ claimedAttemptCount, completedAt })),
+          attempts: ownedAttempts.map((attempt) => ({
+            id: attempt.id,
+            worldId: attempt.worldId,
+            testId: attempt.testId,
+            testVersion: attempt.testVersion,
+            modelVersion: attempt.modelVersion,
+            resultTemplateVersion: attempt.resultTemplateVersion,
+            ...(attempt.genderPreference ? { genderPreference: attempt.genderPreference } : {}),
+            status: attempt.status,
+            locale: attempt.locale,
+            startedAt: attempt.startedAt,
+            completedAt: attempt.completedAt,
+          })),
+          answers: [...answers.values()]
+            .filter((answer) => ownedAttemptIds.has(answer.attemptId))
+            .sort(
+              (left, right) =>
+                left.answeredAt.localeCompare(right.answeredAt) || left.id.localeCompare(right.id),
+            )
+            .slice(0, limit)
+            .map((answer) => clone(answer)),
+          resultSnapshots: [...resultSnapshots.values()]
+            .filter((snapshot) => ownedAttemptIds.has(snapshot.attemptId))
+            .sort(
+              (left, right) =>
+                left.createdAt.localeCompare(right.createdAt) || left.id.localeCompare(right.id),
+            )
+            .slice(0, limit)
+            .map((snapshot) => ({
+              schemaVersion: snapshot.schemaVersion,
+              id: snapshot.id,
+              attemptId: snapshot.attemptId,
+              testVersion: snapshot.testVersion,
+              modelVersion: snapshot.modelVersion,
+              resultTemplateVersion: snapshot.resultTemplateVersion,
+              rawDimensionScores: clone(snapshot.rawDimensionScores),
+              normalizedDimensionScores: clone(snapshot.normalizedDimensionScores),
+              localDimensionScores: clone(snapshot.localDimensionScores),
+              topMatches: clone(snapshot.topMatches),
+              finalCharacterId: snapshot.finalCharacterId,
+              matchScore: snapshot.matchScore,
+              resultContentSnapshot: clone(snapshot.resultContentSnapshot),
+              supersedesResultSnapshotId: snapshot.supersedesResultSnapshotId,
+              createdAt: snapshot.createdAt,
+            })),
+          profileSnapshots: [],
+          profileSources: [],
+          shares: [],
+          referrals: [],
+          orders: [],
+          entitlements: [],
+          accountLifecycle: [...accountDeletionsByAuthority.values()]
+            .filter((deletion) => deletion.userId === userId)
+            .sort((left, right) =>
+              left.receipt.completedAt.localeCompare(right.receipt.completedAt),
+            )
+            .slice(0, limit)
+            .map(({ receipt }) => ({
+              status: 'completed',
+              requestedAt: receipt.completedAt,
+              completedAt: receipt.completedAt,
+              deletedAttemptCount: receipt.deletedAttemptCount,
+              deletedResultSnapshotCount: receipt.deletedResultSnapshotCount,
+              revokedSessionCount: receipt.revokedSessionCount,
+            })),
+        };
       },
     },
 

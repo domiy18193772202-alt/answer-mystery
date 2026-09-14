@@ -386,11 +386,7 @@
             "sceneKind": "民生、秩序与外部连接",
             "decisionStructure": "民生、秩序与外部连接",
             "ranking": {
-              "multipliers": [
-                4,
-                2,
-                1
-              ]
+              "multipliers": [4, 2, 1]
             }
           },
           "options": [
@@ -1152,11 +1148,7 @@
             "sceneKind": "关系、证据与可验证代价",
             "decisionStructure": "关系、证据与可验证代价",
             "ranking": {
-              "multipliers": [
-                4,
-                2,
-                1
-              ]
+              "multipliers": [4, 2, 1]
             }
           },
           "options": [
@@ -2067,11 +2059,7 @@
             "sceneKind": "权力交接的第一要务",
             "decisionStructure": "权力交接的第一要务",
             "ranking": {
-              "multipliers": [
-                4,
-                2,
-                1
-              ]
+              "multipliers": [4, 2, 1]
             }
           },
           "options": [
@@ -4465,11 +4453,7 @@
             "ranking": 2,
             "allocation": 1
           },
-          "localDimensions": [
-            "soloVsTeam",
-            "desireVsDiscipline",
-            "certaintyVsReflection"
-          ],
+          "localDimensions": ["soloVsTeam", "desireVsDiscipline", "certaintyVsReflection"],
           "scenarioGrammar": [
             "长途同行的角色分工",
             "诱惑与戒律之间的成本",
@@ -4972,11 +4956,7 @@
             "sceneKind": "长途坚持的动力来源",
             "decisionStructure": "长途坚持的动力来源",
             "ranking": {
-              "multipliers": [
-                4,
-                2,
-                1
-              ]
+              "multipliers": [4, 2, 1]
             }
           },
           "options": [
@@ -5703,11 +5683,7 @@
             "sceneKind": "安全后的收尾排序",
             "decisionStructure": "安全后的收尾排序",
             "ranking": {
-              "multipliers": [
-                4,
-                2,
-                1
-              ]
+              "multipliers": [4, 2, 1]
             }
           },
           "options": [
@@ -6702,11 +6678,7 @@
             "sceneKind": "行动前的信息优先级",
             "decisionStructure": "行动前的信息优先级",
             "ranking": {
-              "multipliers": [
-                4,
-                2,
-                1
-              ]
+              "multipliers": [4, 2, 1]
             }
           },
           "options": [
@@ -7587,11 +7559,7 @@
             "sceneKind": "失利后的恢复顺序",
             "decisionStructure": "失利后的恢复顺序",
             "ranking": {
-              "multipliers": [
-                4,
-                2,
-                1
-              ]
+              "multipliers": [4, 2, 1]
             }
           },
           "options": [
@@ -8204,11 +8172,7 @@
             "sceneKind": "继续推进前的检查重点",
             "decisionStructure": "继续推进前的检查重点",
             "ranking": {
-              "multipliers": [
-                4,
-                2,
-                1
-              ]
+              "multipliers": [4, 2, 1]
             }
           },
           "options": [
@@ -8492,11 +8456,7 @@
             "allocation": 2,
             "slider": 1
           },
-          "localDimensions": [
-            "controlVsTrust",
-            "flexibilityVsOrder",
-            "escapeVsRebuild"
-          ],
+          "localDimensions": ["controlVsTrust", "flexibilityVsOrder", "escapeVsRebuild"],
           "scenarioGrammar": [
             "前序选择改变后续事件文本",
             "水电资源不能凭空恢复",
@@ -8950,11 +8910,7 @@
             "sceneKind": "出行准备优先级",
             "decisionStructure": "出行准备优先级",
             "ranking": {
-              "multipliers": [
-                4,
-                2,
-                1
-              ]
+              "multipliers": [4, 2, 1]
             }
           },
           "options": [
@@ -10301,11 +10257,7 @@
             "sceneKind": "重建优先级",
             "decisionStructure": "重建优先级",
             "ranking": {
-              "multipliers": [
-                4,
-                2,
-                1
-              ]
+              "multipliers": [4, 2, 1]
             }
           },
           "options": [
@@ -11137,11 +11089,7 @@
             "slider": 1,
             "allocation": 1
           },
-          "localDimensions": [
-            "fateVsRebellion",
-            "homeVsGlory",
-            "desireVsResponsibility"
-          ],
+          "localDimensions": ["fateVsRebellion", "homeVsGlory", "desireVsResponsibility"],
           "scenarioGrammar": [
             "有代价的神谕解释",
             "荣誉如何分配给他人",
@@ -11159,14 +11107,7 @@
             "id": "reveal.gate7.greek-myth.v1",
             "motif": "oracle",
             "opening": "神谕退去，选择留在石上。",
-            "phases": [
-              "海风静止",
-              "星图连结",
-              "神谕分岔",
-              "代价显影",
-              "神话降临",
-              "读出你的选择"
-            ],
+            "phases": ["海风静止", "星图连结", "神谕分岔", "代价显影", "神话降临", "读出你的选择"],
             "durationMs": 3800,
             "accent": "#B8CDE0",
             "secondary": "#C7A56C",
@@ -11439,11 +11380,7 @@
             "sceneKind": "亲密关系、同险者与公共责任",
             "decisionStructure": "亲密关系、同险者与公共责任",
             "ranking": {
-              "multipliers": [
-                4,
-                2,
-                1
-              ]
+              "multipliers": [4, 2, 1]
             }
           },
           "options": [
@@ -12425,11 +12362,7 @@
             "sceneKind": "裁断从哪里开始",
             "decisionStructure": "裁断从哪里开始",
             "ranking": {
-              "multipliers": [
-                4,
-                2,
-                1
-              ]
+              "multipliers": [4, 2, 1]
             }
           },
           "options": [

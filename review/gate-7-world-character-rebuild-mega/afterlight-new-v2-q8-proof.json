@@ -29,11 +29,7 @@
     },
     {
       "question": "带回十份备用电量，你为明天怎样预留？",
-      "selected": [
-        4,
-        3,
-        3
-      ],
+      "selected": [4, 3, 3],
       "next": "http://localhost:3100/test/afterlight-rebuild/question/7"
     },
     {

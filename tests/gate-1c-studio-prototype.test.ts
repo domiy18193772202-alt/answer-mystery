@@ -43,15 +43,15 @@ describe('Gate 1C Studio prototype contract', () => {
 
     expect(studioUi).toContain('onInput={(event) => onChange(Number(event.currentTarget.value))}');
     expect(testEditor).toContain("setSelection({ kind: 'question', id: question.id })");
-    expect(testEditor).toContain('Preview Canvas');
+    expect(testEditor).toContain('页面预览');
     expect(testEditor).toContain('375 × 812');
     expect(testEditor).toContain("action: 'replaceOptionWeights'");
     expect(characterEditor).toContain('GLOBAL 8D / READ-ONLY REGISTRY');
     expect(characterEditor).toContain("action: 'replaceCharacterVectors'");
-    expect(characterEditor).toContain('正式 Personality Engine');
+    expect(characterEditor).toContain('最终结果仍由已确认的匹配规则计算');
     expect(simulator).toContain("action: 'simulate'");
     expect(simulator).toContain('运行正式模拟');
-    expect(simulator).toContain('正式引擎计算中');
+    expect(simulator).toContain('正在计算');
     expect(simulator).toContain('暂无真实行为数据');
   });
 

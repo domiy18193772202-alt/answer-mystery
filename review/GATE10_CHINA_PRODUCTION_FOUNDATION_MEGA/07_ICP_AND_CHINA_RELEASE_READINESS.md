@@ -42,16 +42,16 @@ ICP备案、APP/小程序备案、微信服务类目和微信审核是不同控�
 
 ## 来源台账
 
-| SOURCE | ACCESS_DATE | 类型 | CONFIDENCE | 用途与限制 |
-| --- | --- | --- | --- | --- |
-| [工信部：非经营性互联网信息服务备案管理办法（修订）](https://www.miit.gov.cn/gyhxxhb/jgsj/cyzcyfgs/bmgz/xxtxl/art/2024/art_84a0cfa0ebd049bbbe751dca9a008e56.html) | 2026-09-08 | OFFICIAL / 中国政府 | HIGH | 核对非经营性备案、不得无备案提供服务、编号展示及法定办理条款。 |
-| [工信部：关于开展移动互联网应用程序备案工作的通知](https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2023/art_920db564162e4312916a01bed6540ad8.html) | 2026-09-08 | OFFICIAL / 中国政府 | HIGH | 核对 APP/小程序备案范围、先备案后服务、真实身份与网络资源核验。 |
-| [市场监管总局公开：互联网信息服务管理办法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_483f0dd8eb1b4dc5961e4e008bd4a083.html) | 2026-09-08 | OFFICIAL / 中国政府 | HIGH | 核对经营性许可与非经营性备案的制度区分；不据此替项目自行定性。 |
-| [微信开放文档：小程序网络](https://developers.weixin.qq.com/miniprogram/dev/framework/ability/network.html) | 2026-09-08 | OFFICIAL / 微信 | HIGH | 合法域名与网络边界；具体后台可选项仍以届时控制台为准。 |
-| [腾讯云：域名与备案主体相关备案说明](https://cloud.tencent.com/document/product/243/18905) | 2026-09-08 | OFFICIAL_VENDOR / 云服务商 | MEDIUM_HIGH | 接入商实务、域名层级和主体核验示例；不可泛化为法律意见。 |
-| [腾讯云：个人备案说明](https://cloud.tencent.com/document/product/243/73180) | 2026-09-08 | OFFICIAL_VENDOR / 云服务商 | MEDIUM | 个人主体接入材料与限制示例；省份差异需确认。 |
-| [腾讯云：单位备案说明](https://cloud.tencent.com/document/product/243/18911) | 2026-09-08 | OFFICIAL_VENDOR / 云服务商 | MEDIUM | 企业/单位接入材料示例；以实际接入商为准。 |
-| [深圳市公安局：互联网网站安全服务平台网上办理流程](https://ga.sz.gov.cn/ZT/HLWSYSQ/WSBLLC/content/post_10206896.html) | 2026-09-08 | OFFICIAL_LOCAL / 地方政府 | MEDIUM | 仅证明深圳存在该本地流程和编号展示说明；项目适用性待属地确认。 |
+| SOURCE                                                                                                                                                            | ACCESS_DATE | 类型                       | CONFIDENCE  | 用途与限制                                                      |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | -------------------------- | ----------- | --------------------------------------------------------------- |
+| [工信部：非经营性互联网信息服务备案管理办法（修订）](https://www.miit.gov.cn/gyhxxhb/jgsj/cyzcyfgs/bmgz/xxtxl/art/2024/art_84a0cfa0ebd049bbbe751dca9a008e56.html) | 2026-09-08  | OFFICIAL / 中国政府        | HIGH        | 核对非经营性备案、不得无备案提供服务、编号展示及法定办理条款。  |
+| [工信部：关于开展移动互联网应用程序备案工作的通知](https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2023/art_920db564162e4312916a01bed6540ad8.html)                  | 2026-09-08  | OFFICIAL / 中国政府        | HIGH        | 核对 APP/小程序备案范围、先备案后服务、真实身份与网络资源核验。 |
+| [市场监管总局公开：互联网信息服务管理办法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_483f0dd8eb1b4dc5961e4e008bd4a083.html)                     | 2026-09-08  | OFFICIAL / 中国政府        | HIGH        | 核对经营性许可与非经营性备案的制度区分；不据此替项目自行定性。  |
+| [微信开放文档：小程序网络](https://developers.weixin.qq.com/miniprogram/dev/framework/ability/network.html)                                                       | 2026-09-08  | OFFICIAL / 微信            | HIGH        | 合法域名与网络边界；具体后台可选项仍以届时控制台为准。          |
+| [腾讯云：域名与备案主体相关备案说明](https://cloud.tencent.com/document/product/243/18905)                                                                        | 2026-09-08  | OFFICIAL_VENDOR / 云服务商 | MEDIUM_HIGH | 接入商实务、域名层级和主体核验示例；不可泛化为法律意见。        |
+| [腾讯云：个人备案说明](https://cloud.tencent.com/document/product/243/73180)                                                                                      | 2026-09-08  | OFFICIAL_VENDOR / 云服务商 | MEDIUM      | 个人主体接入材料与限制示例；省份差异需确认。                    |
+| [腾讯云：单位备案说明](https://cloud.tencent.com/document/product/243/18911)                                                                                      | 2026-09-08  | OFFICIAL_VENDOR / 云服务商 | MEDIUM      | 企业/单位接入材料示例；以实际接入商为准。                       |
+| [深圳市公安局：互联网网站安全服务平台网上办理流程](https://ga.sz.gov.cn/ZT/HLWSYSQ/WSBLLC/content/post_10206896.html)                                             | 2026-09-08  | OFFICIAL_LOCAL / 地方政府  | MEDIUM      | 仅证明深圳存在该本地流程和编号展示说明；项目适用性待属地确认。  |
 
 ## 当前回执
 

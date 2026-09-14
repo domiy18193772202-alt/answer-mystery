@@ -2,19 +2,19 @@
 
 ## Executed checks
 
-| Check                             | Result                                        | Evidence                        |
-| --------------------------------- | --------------------------------------------- | ------------------------------- |
-| Baseline unit tests               | 307 / 307                                     | `logs/baseline-unit.log`        |
-| Final full unit suite             | 368 / 368, 26 files                           | `logs/full-unit-final.log`      |
-| Full real PostgreSQL integration  | 126 / 126, 6 files                            | `logs/full-integration.log`     |
-| Gate 6 focused domain             | 61 / 61                                       | `logs/gate6-domain-final.log`   |
-| Gate 6 focused PostgreSQL / HTTP  | 56 / 56                                       | `logs/gate6-postgres-final.log` |
-| Foundation structure              | PASS                                          | `logs/foundation-final.log`     |
-| TypeScript root + both apps       | PASS                                          | `logs/typecheck-final.log`      |
-| Both production builds            | PASS                                          | `logs/build-final.log`          |
-| Studio build after dialog CSS fix | PASS                                          | `logs/studio-build-final.log`   |
-| Local database object check       | PASS, 48 tables / 37 triggers                 | `logs/database-check-final.log` |
-| Browser A–E and responsive matrix | PASS including final manual native-keyboard review | `browser-evidence.md` |
+| Check                             | Result                                             | Evidence                        |
+| --------------------------------- | -------------------------------------------------- | ------------------------------- |
+| Baseline unit tests               | 307 / 307                                          | `logs/baseline-unit.log`        |
+| Final full unit suite             | 368 / 368, 26 files                                | `logs/full-unit-final.log`      |
+| Full real PostgreSQL integration  | 126 / 126, 6 files                                 | `logs/full-integration.log`     |
+| Gate 6 focused domain             | 61 / 61                                            | `logs/gate6-domain-final.log`   |
+| Gate 6 focused PostgreSQL / HTTP  | 56 / 56                                            | `logs/gate6-postgres-final.log` |
+| Foundation structure              | PASS                                               | `logs/foundation-final.log`     |
+| TypeScript root + both apps       | PASS                                               | `logs/typecheck-final.log`      |
+| Both production builds            | PASS                                               | `logs/build-final.log`          |
+| Studio build after dialog CSS fix | PASS                                               | `logs/studio-build-final.log`   |
+| Local database object check       | PASS, 48 tables / 37 triggers                      | `logs/database-check-final.log` |
+| Browser A–E and responsive matrix | PASS including final manual native-keyboard review | `browser-evidence.md`           |
 
 Unique suite total: **494 tests = 368 unit + 126 integration**. New tests: **117 = 61 domain + 40 PostgreSQL + 16 HTTP**, compared with the baseline 377 total. Focused reruns are not added to the unique total. The explicit review-bootstrap fixture is not a product test and is excluded from these counts.
 
@@ -38,6 +38,7 @@ HUMAN_NATIVE_KEYBOARD_ACCEPTANCE=PASS
 HUMAN_VISUAL_ACCEPTANCE=PASS
 
 No Gate 6 business source change is required by this evidence normalization. Final archive identity and reverse-verification results are recorded by the external PowerShell receipt.
+
 ## Final F1 human closeout
 
 The previous native-keyboard blocker is closed by manual human review.

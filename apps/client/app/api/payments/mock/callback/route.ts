@@ -10,7 +10,7 @@ import { routeErrorResponse } from '../../../../_server/route-support';
 export async function POST(request: NextRequest) {
   try {
     const { growth, runtime } = requireGrowthRuntime();
-    if (runtime.config.environment === 'production') throw new GrowthApplicationError('NOT_FOUND');
+    if (runtime.config.paymentProvider !== 'mock') throw new GrowthApplicationError('NOT_FOUND');
     await runtime.rateLimiter.consume(
       'answer_mutation',
       `payment-callback:${requestRateSubject(request, runtime.config)}`,

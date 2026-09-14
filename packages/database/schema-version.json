@@ -1,4 +1,4 @@
 {
-  "requiredMigrationTag": "0012_gate_11_release_hardening",
-  "requiredMigrationTimestamp": 1788912000000
+  "requiredMigrationTag": "0013_gate_12_production_release_candidate",
+  "requiredMigrationTimestamp": 1788998400000
 }

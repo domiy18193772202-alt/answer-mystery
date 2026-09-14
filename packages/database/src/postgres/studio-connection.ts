@@ -7,15 +7,18 @@ import {
   type StudioPostgresDatabase,
 } from './studio-repositories';
 import { answerMysterySchema } from './schema';
+import { postgresSslOption, type PostgresConnectionTlsMode } from './connection';
 
 export interface PostgresStudioOptions {
   readonly databaseUrl: string;
   readonly maximumConnections?: number;
   readonly applicationName?: string;
+  readonly tlsMode?: PostgresConnectionTlsMode;
 }
 
 export function createPostgresStudioPersistence(options: PostgresStudioOptions): StudioPersistence {
   const client: Sql = postgres(options.databaseUrl, {
+    ssl: postgresSslOption(options.tlsMode),
     max: options.maximumConnections ?? 10,
     idle_timeout: 20,
     connect_timeout: 5,

@@ -32,12 +32,12 @@ existing claimGuestHistory transaction
 
 ## 四种环境
 
-| 模式 | 用途 | Origin | Persistence | Identity | Assets |
-| --- | --- | --- | --- | --- | --- |
-| LOCAL_REVIEW | 本地评审与固定 fixture | loopback HTTP 可用 | memory/Postgres 可选 | disabled/test/mock only | registered local review assets |
-| WECHAT_DEV | 开发者工具连接自有 server | loopback HTTP 或 HTTPS | 显式配置 | real contract 可启用 | 远程或显式 dev origin |
-| STAGING_FUTURE | 未来预发布 | 非 loopback HTTPS | Postgres only | 启用时需 server secret/auth HMAC | approved remote manifest only |
-| PRODUCTION_FUTURE | 未来正式环境 | 非 loopback HTTPS | Postgres only | 启用时完整 fail-closed | approved remote manifest only |
+| 模式              | 用途                      | Origin                 | Persistence          | Identity                         | Assets                         |
+| ----------------- | ------------------------- | ---------------------- | -------------------- | -------------------------------- | ------------------------------ |
+| LOCAL_REVIEW      | 本地评审与固定 fixture    | loopback HTTP 可用     | memory/Postgres 可选 | disabled/test/mock only          | registered local review assets |
+| WECHAT_DEV        | 开发者工具连接自有 server | loopback HTTP 或 HTTPS | 显式配置             | real contract 可启用             | 远程或显式 dev origin          |
+| STAGING_FUTURE    | 未来预发布                | 非 loopback HTTPS      | Postgres only        | 启用时需 server secret/auth HMAC | approved remote manifest only  |
+| PRODUCTION_FUTURE | 未来正式环境              | 非 loopback HTTPS      | Postgres only        | 启用时完整 fail-closed           | approved remote manifest only  |
 
 `NODE_ENV=production` 只能对应 `STAGING_FUTURE` 或 `PRODUCTION_FUTURE`。Future release 缺少 HMAC、rate-limit privacy key、trusted proxy、Postgres、origin 或启用身份所需 AppID/AppSecret 时直接拒绝启动；不会静默落回本地 fixture。
 

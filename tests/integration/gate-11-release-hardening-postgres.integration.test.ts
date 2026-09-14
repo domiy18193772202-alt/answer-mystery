@@ -24,10 +24,10 @@ postgresSuite.sequential('Gate 11 real PostgreSQL release hardening', () => {
     await expect(db.growth.ping()).resolves.toBeUndefined();
     await expect(db.cloud.schemaCompatibility()).resolves.toMatchObject({
       compatible: true,
-      requiredMigrationTag: '0012_gate_11_release_hardening',
-      requiredMigrationTimestamp: 1788912000000,
-      currentMigrationTimestamp: 1788912000000,
-      appliedMigrationCount: 13,
+      requiredMigrationTag: '0013_gate_12_production_release_candidate',
+      requiredMigrationTimestamp: 1788998400000,
+      currentMigrationTimestamp: 1788998400000,
+      appliedMigrationCount: 14,
     });
   });
 

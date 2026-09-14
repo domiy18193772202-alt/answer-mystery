@@ -43,11 +43,7 @@
     "at": "2026-08-29T03:18:33.737Z",
     "url": "http://localhost:3100/test/afterlight-rebuild/question/6",
     "heading": "带回十份备用电量，你为明天怎样预留？",
-    "selected": [
-      4,
-      3,
-      3
-    ],
+    "selected": [4, 3, 3],
     "before": "- link \"跳到主要内容\":\n  - /url: \"#main-content\"\n- banner:\n  - button \"退出\":\n    - generic: ‹\n    - text: 退出\n  - generic: 末日秘境\n  - generic: 探索进度\n  - generic: 06 / 20\n  - progressbar \"探索进度：6/20\"\n- main:\n  - region \"当前旅程\":\n    - text: 第一日·储水\n    - paragraph: 停水与断电之间，先建立能兑现的小约定。\n    - term: 秩序\n    - definition: \"2\"\n    - term: 电力\n    - definition: \"1\"\n    - term: 信任\n    - definition: \"6\"\n    - term: 净水\n    - definition: \"4\"\n  - paragraph: 备用电预算 / 06\n  - heading \"带回十份备用电量，你为明天怎样预留？\" [level=1]\n  - paragraph: 这题记录资源分配倾向；电量属于刚带回的独立充电包，不凭空增加楼内既有电网状态。\n  - group \"答案选项\":\n    - group \"分配有限资源\":\n      - generic: 分配有限资源\n      - status: 总共 10 份 · 已分配 0 · 剩余 10\n      - strong: 水泵与维修照明。\n      - spinbutton \"分配给水泵与维修照明。\": \"0\"\n      - generic: 份\n      - strong: 诊室与老人房间。\n      - spinbutton \"分配给诊室与老人房间。\": \"0\"\n      - generic: 份\n      - strong: 广播和跨楼联络。\n      - spinbutton \"分配给广播和跨楼联络。\": \"0\"\n      - generic: 份\n      - button \"保存这份分配\" [disabled]\n      - paragraph: 请按 1 份 的步长分完全部资源。\n  - button \"连续事件已记录\" [disabled]\n  - button \"确认这一选择\" [disabled]:\n    - generic: 确认这一选择\n    - generic: 继续\n- paragraph\n- alert",
     "after": "- link \"跳到主要内容\":\n  - /url: \"#main-content\"\n- banner:\n  - button \"退出\":\n    - generic: ‹\n    - text: 退出\n  - generic: 末日秘境\n  - generic: 探索进度\n  - generic: 07 / 20\n  - progressbar \"探索进度：7/20\"\n- main:\n  - region \"当前旅程\":\n    - text: 第二日·互信\n    - paragraph: 短缺、疲惫与违规让合作面对真实成本。\n    - term: 秩序\n    - definition: \"2\"\n    - term: 电力\n    - definition: \"1\"\n    - term: 信任\n    - definition: \"6\"\n    - term: 净水\n    - definition: \"4\"\n  - paragraph: 违规处置 / 07\n  - heading \"有人把公共储水藏进自己房间，你先敲门还是先公开账目？\" [level=1]\n  - paragraph: 水确实少了，但你还没听见那个人的解释。你的处置会影响今晚大家对配给的信任。\n  - radiogroup \"答案选项\":\n    - radio \"1 先私下核实是否有急用，再要求归还与说明。 选择\":\n      - generic: \"1\"\n      - strong: 先私下核实是否有急用，再要求归还与说明。\n      - generic: 选择\n    - radio \"2 先公布储水缺口与统一规则，再逐户核实。 选择\":\n      - generic: \"2\"\n      - strong: 先公布储水缺口与统一规则，再逐户核实。\n      - generic: 选择\n  - button \"连续事件已记录\" [disabled]\n  - button \"确认这一选择\" [disabled]:\n    - generic: 确认这一选择\n    - generic: 继续\n- paragraph\n- alert"
   },
@@ -135,11 +131,7 @@
     "at": "2026-08-29T03:23:45.822Z",
     "url": "http://localhost:3100/test/afterlight-rebuild/question/17",
     "heading": "十二份重建工时，要怎样分到下一周？",
-    "selected": [
-      4,
-      4,
-      4
-    ],
+    "selected": [4, 4, 4],
     "before": "- link \"跳到主要内容\":\n  - /url: \"#main-content\"\n- banner:\n  - button \"退出\":\n    - generic: ‹\n    - text: 退出\n  - generic: 末日秘境\n  - generic: 探索进度\n  - generic: 17 / 20\n  - progressbar \"探索进度：17/20\"\n- main:\n  - region \"当前旅程\":\n    - text: 第三日·重建\n    - paragraph: 把个人承担逐渐变成能够交接的共同生活。\n    - term: 秩序\n    - definition: \"3\"\n    - term: 电力\n    - definition: \"0\"\n    - term: 信任\n    - definition: \"9\"\n    - term: 净水\n    - definition: \"7\"\n  - paragraph: 下一周的投入 / 17\n  - heading \"十二份重建工时，要怎样分到下一周？\" [level=1]\n  - paragraph: 这些工时不会抹去之前的水电成本。它们代表楼里刚协调出来的新一轮劳动。\n  - group \"答案选项\":\n    - group \"分配有限资源\":\n      - generic: 分配有限资源\n      - status: 总共 12 工时 · 已分配 0 · 剩余 12\n      - strong: 巩固储水、线路与防雨设施。\n      - spinbutton \"分配给巩固储水、线路与防雨设施。\": \"0\"\n      - generic: 工时\n      - strong: 培训照护与维修接班人。\n      - spinbutton \"分配给培训照护与维修接班人。\": \"0\"\n      - generic: 工时\n      - strong: 探索外部交通与新的交换点。\n      - spinbutton \"分配给探索外部交通与新的交换点。\": \"0\"\n      - generic: 工时\n      - button \"保存这份分配\" [disabled]\n      - paragraph: 请按 1 工时 的步长分完全部资源。\n  - button \"连续事件已记录\" [disabled]\n  - button \"确认这一选择\" [disabled]:\n    - generic: 确认这一选择\n    - generic: 继续\n- paragraph\n- alert",
     "after": "- link \"跳到主要内容\":\n  - /url: \"#main-content\"\n- banner:\n  - button \"退出\":\n    - generic: ‹\n    - text: 退出\n  - generic: 末日秘境\n  - generic: 探索进度\n  - generic: 18 / 20\n  - progressbar \"探索进度：18/20\"\n- main:\n  - region \"当前旅程\":\n    - text: 第三日·重建\n    - paragraph: 把个人承担逐渐变成能够交接的共同生活。\n    - term: 秩序\n    - definition: \"3\"\n    - term: 电力\n    - definition: \"0\"\n    - term: 信任\n    - definition: \"9\"\n    - term: 净水\n    - definition: \"7\"\n  - paragraph: 去留与责任 / 18\n  - heading \"外部车队邀请你离开，名额只够一部分人。\" [level=1]\n  - paragraph: 留在这里并不必然危险，离开也不保证安全。你已经有责任，也仍然拥有为自己作选择的权利。\n  - radiogroup \"答案选项\":\n    - radio \"A 留下完成交接，再争取下一班车。 选择\":\n      - generic: A\n      - strong: 留下完成交接，再争取下一班车。\n      - generic: 选择\n    - radio \"B 向大家公开机会，按自愿与实际需要讨论名额。 选择\":\n      - generic: B\n      - strong: 向大家公开机会，按自愿与实际需要讨论名额。\n      - generic: 选择\n    - radio \"C 先去探明车队目的地，为留下的人带回可靠消息。 选择\":\n      - generic: C\n      - strong: 先去探明车队目的地，为留下的人带回可靠消息。\n      - generic: 选择\n    - radio \"D 选择离开，把已有方法与物资清单完整留下。 选择\":\n      - generic: D\n      - strong: 选择离开，把已有方法与物资清单完整留下。\n      - generic: 选择\n  - button \"连续事件已记录\" [disabled]\n  - button \"确认这一选择\" [disabled]:\n    - generic: 确认这一选择\n    - generic: 继续\n- paragraph\n- alert"
   },
@@ -211,11 +203,7 @@
     "at": "2026-08-29T03:26:27.089Z",
     "url": "http://localhost:3100/test/afterlight-rebuild/question/6",
     "heading": "带回十份备用电量，你为明天怎样预留？",
-    "selected": [
-      4,
-      3,
-      3
-    ],
+    "selected": [4, 3, 3],
     "before": "- link \"跳到主要内容\":\n  - /url: \"#main-content\"\n- banner:\n  - button \"退出\":\n    - generic: ‹\n    - text: 退出\n  - generic: 末日秘境\n  - generic: 探索进度\n  - generic: 06 / 20\n  - progressbar \"探索进度：6/20\"\n- main:\n  - region \"当前旅程\":\n    - text: 第一日·储水\n    - paragraph: 停水与断电之间，先建立能兑现的小约定。\n    - term: 秩序\n    - definition: \"2\"\n    - term: 电力\n    - definition: \"1\"\n    - term: 信任\n    - definition: \"6\"\n    - term: 净水\n    - definition: \"4\"\n  - paragraph: 备用电预算 / 06\n  - heading \"带回十份备用电量，你为明天怎样预留？\" [level=1]\n  - paragraph: 这题记录资源分配倾向；电量属于刚带回的独立充电包，不凭空增加楼内既有电网状态。\n  - group \"答案选项\":\n    - group \"分配有限资源\":\n      - generic: 分配有限资源\n      - status: 总共 10 份 · 已分配 0 · 剩余 10\n      - strong: 水泵与维修照明。\n      - spinbutton \"分配给水泵与维修照明。\": \"0\"\n      - generic: 份\n      - strong: 诊室与老人房间。\n      - spinbutton \"分配给诊室与老人房间。\": \"0\"\n      - generic: 份\n      - strong: 广播和跨楼联络。\n      - spinbutton \"分配给广播和跨楼联络。\": \"0\"\n      - generic: 份\n      - button \"保存这份分配\" [disabled]\n      - paragraph: 请按 1 份 的步长分完全部资源。\n  - button \"连续事件已记录\" [disabled]\n  - button \"确认这一选择\" [disabled]:\n    - generic: 确认这一选择\n    - generic: 继续\n- paragraph\n- alert",
     "after": "- link \"跳到主要内容\":\n  - /url: \"#main-content\"\n- banner:\n  - button \"退出\":\n    - generic: ‹\n    - text: 退出\n  - generic: 末日秘境\n  - generic: 探索进度\n  - generic: 07 / 20\n  - progressbar \"探索进度：7/20\"\n- main:\n  - region \"当前旅程\":\n    - text: 第二日·互信\n    - paragraph: 短缺、疲惫与违规让合作面对真实成本。\n    - term: 秩序\n    - definition: \"2\"\n    - term: 电力\n    - definition: \"1\"\n    - term: 信任\n    - definition: \"6\"\n    - term: 净水\n    - definition: \"4\"\n  - paragraph: 违规处置 / 07\n  - heading \"有人把公共储水藏进自己房间，你先敲门还是先公开账目？\" [level=1]\n  - paragraph: 水确实少了，但你还没听见那个人的解释。你的处置会影响今晚大家对配给的信任。\n  - radiogroup \"答案选项\":\n    - radio \"1 先私下核实是否有急用，再要求归还与说明。 选择\":\n      - generic: \"1\"\n      - strong: 先私下核实是否有急用，再要求归还与说明。\n      - generic: 选择\n    - radio \"2 先公布储水缺口与统一规则，再逐户核实。 选择\":\n      - generic: \"2\"\n      - strong: 先公布储水缺口与统一规则，再逐户核实。\n      - generic: 选择\n  - button \"连续事件已记录\" [disabled]\n  - button \"确认这一选择\" [disabled]:\n    - generic: 确认这一选择\n    - generic: 继续\n- paragraph\n- alert"
   },
@@ -303,11 +291,7 @@
     "at": "2026-08-29T03:27:32.361Z",
     "url": "http://localhost:3100/test/afterlight-rebuild/question/17",
     "heading": "十二份重建工时，要怎样分到下一周？",
-    "selected": [
-      4,
-      4,
-      4
-    ],
+    "selected": [4, 4, 4],
     "before": "- link \"跳到主要内容\":\n  - /url: \"#main-content\"\n- banner:\n  - button \"退出\":\n    - generic: ‹\n    - text: 退出\n  - generic: 末日秘境\n  - generic: 探索进度\n  - generic: 17 / 20\n  - progressbar \"探索进度：17/20\"\n- main:\n  - region \"当前旅程\":\n    - text: 第三日·重建\n    - paragraph: 把个人承担逐渐变成能够交接的共同生活。\n    - term: 秩序\n    - definition: \"0\"\n    - term: 电力\n    - definition: \"0\"\n    - term: 信任\n    - definition: \"11\"\n    - term: 净水\n    - definition: \"7\"\n  - paragraph: 下一周的投入 / 17\n  - heading \"十二份重建工时，要怎样分到下一周？\" [level=1]\n  - paragraph: 这些工时不会抹去之前的水电成本。它们代表楼里刚协调出来的新一轮劳动。\n  - group \"答案选项\":\n    - group \"分配有限资源\":\n      - generic: 分配有限资源\n      - status: 总共 12 工时 · 已分配 0 · 剩余 12\n      - strong: 巩固储水、线路与防雨设施。\n      - spinbutton \"分配给巩固储水、线路与防雨设施。\": \"0\"\n      - generic: 工时\n      - strong: 培训照护与维修接班人。\n      - spinbutton \"分配给培训照护与维修接班人。\": \"0\"\n      - generic: 工时\n      - strong: 探索外部交通与新的交换点。\n      - spinbutton \"分配给探索外部交通与新的交换点。\": \"0\"\n      - generic: 工时\n      - button \"保存这份分配\" [disabled]\n      - paragraph: 请按 1 工时 的步长分完全部资源。\n  - button \"连续事件已记录\" [disabled]\n  - button \"确认这一选择\" [disabled]:\n    - generic: 确认这一选择\n    - generic: 继续\n- paragraph\n- alert",
     "after": "- link \"跳到主要内容\":\n  - /url: \"#main-content\"\n- banner:\n  - button \"退出\":\n    - generic: ‹\n    - text: 退出\n  - generic: 末日秘境\n  - generic: 探索进度\n  - generic: 18 / 20\n  - progressbar \"探索进度：18/20\"\n- main:\n  - region \"当前旅程\":\n    - text: 第三日·重建\n    - paragraph: 把个人承担逐渐变成能够交接的共同生活。\n    - term: 秩序\n    - definition: \"0\"\n    - term: 电力\n    - definition: \"0\"\n    - term: 信任\n    - definition: \"11\"\n    - term: 净水\n    - definition: \"7\"\n  - paragraph: 去留与责任 / 18\n  - heading \"外部车队邀请你离开，名额只够一部分人。\" [level=1]\n  - paragraph: 留在这里并不必然危险，离开也不保证安全。你已经有责任，也仍然拥有为自己作选择的权利。\n  - radiogroup \"答案选项\":\n    - radio \"A 留下完成交接，再争取下一班车。 选择\":\n      - generic: A\n      - strong: 留下完成交接，再争取下一班车。\n      - generic: 选择\n    - radio \"B 向大家公开机会，按自愿与实际需要讨论名额。 选择\":\n      - generic: B\n      - strong: 向大家公开机会，按自愿与实际需要讨论名额。\n      - generic: 选择\n    - radio \"C 先去探明车队目的地，为留下的人带回可靠消息。 选择\":\n      - generic: C\n      - strong: 先去探明车队目的地，为留下的人带回可靠消息。\n      - generic: 选择\n    - radio \"D 选择离开，把已有方法与物资清单完整留下。 选择\":\n      - generic: D\n      - strong: 选择离开，把已有方法与物资清单完整留下。\n      - generic: 选择\n  - button \"连续事件已记录\" [disabled]\n  - button \"确认这一选择\" [disabled]:\n    - generic: 确认这一选择\n    - generic: 继续\n- paragraph\n- alert"
   },
@@ -371,11 +355,7 @@
     "at": "2026-08-29T03:36:50.075Z",
     "url": "http://127.0.0.1:3100/test/honor-of-kings-rebuild/question/5",
     "heading": "三处地图压力点，六份行动时间怎么分？",
-    "selected": [
-      2,
-      2,
-      2
-    ],
+    "selected": [2, 2, 2],
     "before": "- link \"跳到主要内容\":\n  - /url: \"#main-content\"\n- banner:\n  - button \"退出\":\n    - generic: ‹\n    - text: 退出\n  - generic: 王者荣耀秘境\n  - generic: 探索进度\n  - generic: 05 / 16\n  - progressbar \"探索进度：5/16\"\n- main:\n  - region \"当前旅程\":\n    - text: 开局\n    - paragraph: 先决定信息、资源与队友之间的节奏。\n  - paragraph: 地图时间预算 / 05\n  - heading \"三处地图压力点，六份行动时间怎么分？\" [level=1]\n  - paragraph: 每份代表一小段队伍注意力，不是实际游戏货币。总量固定；你可以集中投入，也可以分散维持。\n  - group \"答案选项\":\n    - group \"分配有限资源\":\n      - generic: 分配有限资源\n      - status: 总共 6 份时间 · 已分配 0 · 剩余 6\n      - strong: 边线清理与防御塔附近的稳定收益。\n      - spinbutton \"分配给边线清理与防御塔附近的稳定收益。\": \"0\"\n      - generic: 份时间\n      - strong: 河道入口与敌方转线通道的视野。\n      - spinbutton \"分配给河道入口与敌方转线通道的视野。\": \"0\"\n      - generic: 份时间\n      - strong: 队友所在一侧的主动包夹。\n      - spinbutton \"分配给队友所在一侧的主动包夹。\": \"0\"\n      - generic: 份时间\n      - button \"保存这份分配\" [disabled]\n      - paragraph: 请按 1 份时间 的步长分完全部资源。\n  - button \"上一题\"\n  - button \"确认这一选择\" [disabled]:\n    - generic: 确认这一选择\n    - generic: 继续\n- paragraph\n- alert",
     "after": "- link \"跳到主要内容\":\n  - /url: \"#main-content\"\n- banner:\n  - button \"退出\":\n    - generic: ‹\n    - text: 退出\n  - generic: 王者荣耀秘境\n  - generic: 探索进度\n  - generic: 06 / 16\n  - progressbar \"探索进度：6/16\"\n- main:\n  - region \"当前旅程\":\n    - text: 交锋\n    - paragraph: 窗口稍纵即逝，保护与执行需要取舍。\n  - paragraph: 开团同步 / 06\n  - heading \"前排已经靠近，后排却还没走到入口。\" [level=1]\n  - paragraph: 你的开团窗口可能很短。现在先手能抓住敌人站位，也可能让队友无法衔接。\n  - radiogroup \"答案选项\":\n    - radio \"A 先用走位施压，等队友进入可支援的距离。 选择\":\n      - generic: A\n      - strong: 先用走位施压，等队友进入可支援的距离。\n      - generic: 选择\n    - radio \"B 发出明确信号后果断进入，把机会交给队伍跟进。 选择\":\n      - generic: B\n      - strong: 发出明确信号后果断进入，把机会交给队伍跟进。\n      - generic: 选择\n    - radio \"C 让出一小段空间，引对方先交关键技能。 选择\":\n      - generic: C\n      - strong: 让出一小段空间，引对方先交关键技能。\n      - generic: 选择\n    - radio \"D 转而保护落后的队友，接受这次窗口过去。 选择\":\n      - generic: D\n      - strong: 转而保护落后的队友，接受这次窗口过去。\n      - generic: 选择\n  - button \"上一题\"\n  - button \"确认这一选择\" [disabled]:\n    - generic: 确认这一选择\n    - generic: 继续\n- paragraph\n- alert"
   },
@@ -391,11 +371,7 @@
     "at": "2026-08-29T03:36:58.102Z",
     "url": "http://127.0.0.1:3100/test/honor-of-kings-rebuild/question/7",
     "heading": "团战前十份保护能力，你准备留给哪里？",
-    "selected": [
-      4,
-      3,
-      3
-    ],
+    "selected": [4, 3, 3],
     "before": "- link \"跳到主要内容\":\n  - /url: \"#main-content\"\n- banner:\n  - button \"退出\":\n    - generic: ‹\n    - text: 退出\n  - generic: 王者荣耀秘境\n  - generic: 探索进度\n  - generic: 07 / 16\n  - progressbar \"探索进度：7/16\"\n- main:\n  - region \"当前旅程\":\n    - text: 交锋\n    - paragraph: 窗口稍纵即逝，保护与执行需要取舍。\n  - paragraph: 团战职责分配 / 07\n  - heading \"团战前十份保护能力，你准备留给哪里？\" [level=1]\n  - paragraph: “保护能力”表示走位、控制和技能的注意力安排，不预设具体英雄或装备。\n  - group \"答案选项\":\n    - group \"分配有限资源\":\n      - generic: 分配有限资源\n      - status: 总共 10 份 · 已分配 0 · 剩余 10\n      - strong: 贴近己方主要输出，阻止敌方切入。\n      - spinbutton \"分配给贴近己方主要输出，阻止敌方切入。\": \"0\"\n      - generic: 份\n      - strong: 封住狭窄入口，让敌人无法一起进入。\n      - spinbutton \"分配给封住狭窄入口，让敌人无法一起进入。\": \"0\"\n      - generic: 份\n      - strong: 压向落单对手，尽快形成减员。\n      - spinbutton \"分配给压向落单对手，尽快形成减员。\": \"0\"\n      - generic: 份\n      - button \"保存这份分配\" [disabled]\n      - paragraph: 请按 1 份 的步长分完全部资源。\n  - button \"上一题\"\n  - button \"确认这一选择\" [disabled]:\n    - generic: 确认这一选择\n    - generic: 继续\n- paragraph\n- alert",
     "after": "- link \"跳到主要内容\":\n  - /url: \"#main-content\"\n- banner:\n  - button \"退出\":\n    - generic: ‹\n    - text: 退出\n  - generic: 王者荣耀秘境\n  - generic: 探索进度\n  - generic: 08 / 16\n  - progressbar \"探索进度：8/16\"\n- main:\n  - region \"当前旅程\":\n    - text: 交锋\n    - paragraph: 窗口稍纵即逝，保护与执行需要取舍。\n  - paragraph: 机会目标 / 08\n  - heading \"对方关键控制刚落空，你更自然地盯住谁？\" [level=1]\n  - paragraph: 双方仍然完整。短暂机会只够做出一种明确行动，队友正在等待你的节奏。\n  - radiogroup \"答案选项\":\n    - radio \"A 对方能被迅速接近的核心输出。 选择\":\n      - generic: A\n      - strong: 对方能被迅速接近的核心输出。\n      - generic: 选择\n    - radio \"B 自己队伍里正被压退的伙伴。 选择\":\n      - generic: B\n      - strong: 自己队伍里正被压退的伙伴。\n      - generic: 选择\n    - radio \"C 能隔开对方前后排的地形入口。 选择\":\n      - generic: C\n      - strong: 能隔开对方前后排的地形入口。\n      - generic: 选择\n    - radio \"D 可维持输出又保留退路的位置。 选择\":\n      - generic: D\n      - strong: 可维持输出又保留退路的位置。\n      - generic: 选择\n  - button \"上一题\"\n  - button \"确认这一选择\" [disabled]:\n    - generic: 确认这一选择\n    - generic: 继续\n- paragraph\n- alert"
   },
@@ -435,11 +411,7 @@
     "at": "2026-08-29T03:37:17.961Z",
     "url": "http://127.0.0.1:3100/test/honor-of-kings-rebuild/question/12",
     "heading": "最后一次关键资源刷新前，九份准备时间如何使用？",
-    "selected": [
-      3,
-      3,
-      3
-    ],
+    "selected": [3, 3, 3],
     "before": "- link \"跳到主要内容\":\n  - /url: \"#main-content\"\n- banner:\n  - button \"退出\":\n    - generic: ‹\n    - text: 退出\n  - generic: 王者荣耀秘境\n  - generic: 探索进度\n  - generic: 12 / 16\n  - progressbar \"探索进度：12/16\"\n- main:\n  - region \"当前旅程\":\n    - text: 运营\n    - paragraph: 一次团战之后，怎样让优势继续有用？\n  - paragraph: 决胜准备预算 / 12\n  - heading \"最后一次关键资源刷新前，九份准备时间如何使用？\" [level=1]\n  - paragraph: 假设双方都知道刷新时机。投入的是准备工作，不代表一定能拿到资源。\n  - group \"答案选项\":\n    - group \"分配有限资源\":\n      - generic: 分配有限资源\n      - status: 总共 9 份时间 · 已分配 0 · 剩余 9\n      - strong: 修整兵线，避免争夺时先失去家门。\n      - spinbutton \"分配给修整兵线，避免争夺时先失去家门。\": \"0\"\n      - generic: 份时间\n      - strong: 提前占入口并建立多层视野。\n      - spinbutton \"分配给提前占入口并建立多层视野。\": \"0\"\n      - generic: 份时间\n      - strong: 集结找落单对手，提前创造人数差。\n      - spinbutton \"分配给集结找落单对手，提前创造人数差。\": \"0\"\n      - generic: 份时间\n      - button \"保存这份分配\" [disabled]\n      - paragraph: 请按 1 份时间 的步长分完全部资源。\n  - button \"上一题\"\n  - button \"确认这一选择\" [disabled]:\n    - generic: 确认这一选择\n    - generic: 继续\n- paragraph\n- alert",
     "after": "- link \"跳到主要内容\":\n  - /url: \"#main-content\"\n- banner:\n  - button \"退出\":\n    - generic: ‹\n    - text: 退出\n  - generic: 王者荣耀秘境\n  - generic: 探索进度\n  - generic: 13 / 16\n  - progressbar \"探索进度：13/16\"\n- main:\n  - region \"当前旅程\":\n    - text: 运营\n    - paragraph: 一次团战之后，怎样让优势继续有用？\n  - paragraph: 协同调整 / 13\n  - heading \"队友连续两次没跟上你的信号。\" [level=1]\n  - paragraph: 你们仍有一次完整防守机会。第三次重复同一个动作可能奏效，也可能重演刚才的断层。\n  - radiogroup \"答案选项\":\n    - radio \"A 缩短指令，只约一个容易同时完成的动作。 选择\":\n      - generic: A\n      - strong: 缩短指令，只约一个容易同时完成的动作。\n      - generic: 选择\n    - radio \"B 改由他发起，你承担后手补位。 选择\":\n      - generic: B\n      - strong: 改由他发起，你承担后手补位。\n      - generic: 选择\n    - radio \"C 明确倒数与撤退条件，再试一次原计划。 选择\":\n      - generic: C\n      - strong: 明确倒数与撤退条件，再试一次原计划。\n      - generic: 选择\n    - radio \"D 放弃复杂配合，靠兵线和资源维持可控局面。 选择\":\n      - generic: D\n      - strong: 放弃复杂配合，靠兵线和资源维持可控局面。\n      - generic: 选择\n  - button \"上一题\"\n  - button \"确认这一选择\" [disabled]:\n    - generic: 确认这一选择\n    - generic: 继续\n- paragraph\n- alert"
   },

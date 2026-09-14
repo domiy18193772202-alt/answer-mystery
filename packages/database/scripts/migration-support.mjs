@@ -106,8 +106,8 @@ export async function withMigrationLock(client, work) {
 }
 
 export function requireProductionMigrationUrl(values = process.env) {
-  if (values.ANSWER_MYSTERY_ENV !== 'PRODUCTION_FUTURE') {
-    throw new Error('Production migration requires ANSWER_MYSTERY_ENV=PRODUCTION_FUTURE');
+  if (values.ANSWER_MYSTERY_ENV !== 'PRODUCTION') {
+    throw new Error('Production migration requires ANSWER_MYSTERY_ENV=PRODUCTION');
   }
   if (values.ANSWER_MYSTERY_PRODUCTION_MIGRATION_CONFIRM !== 'APPLY_ORDERED_MIGRATIONS') {
     throw new Error(
@@ -127,5 +127,9 @@ export function requireProductionMigrationUrl(values = process.env) {
   }
   if (!url.pathname || url.pathname === '/')
     throw new Error('Production database name is required');
+  const sslModes = url.searchParams.getAll('sslmode');
+  if (sslModes.length !== 1 || sslModes[0] !== 'verify-full') {
+    throw new Error('Production migration requires DATABASE_URL sslmode=verify-full');
+  }
   return values.DATABASE_URL;
 }

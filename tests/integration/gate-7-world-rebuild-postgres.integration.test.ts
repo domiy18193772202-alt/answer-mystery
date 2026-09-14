@@ -36,6 +36,7 @@ import { gate6Harness, publishGate6Worlds } from '../fixtures/gate-6-harness';
 const suite = GATE6_ROOT_DATABASE_URL ? describe : describe.skip;
 const reportRoot = resolve('review/gate-7-world-character-rebuild-mega/database');
 function report(name: string, value: unknown) {
+  if (process.env.ANSWER_MYSTERY_WRITE_REVIEW_EVIDENCE !== 'true') return;
   mkdirSync(reportRoot, { recursive: true });
   writeFileSync(resolve(reportRoot, name + '.json'), JSON.stringify(value, null, 2) + '\n');
 }

@@ -248,9 +248,7 @@ describe('Gate 8 F2 result experience projection', () => {
     expect(dimensionChoiceContextFor('homeVsGlory')).toBe(
       '当守住身边的人与追求更远处的荣耀不能两全时',
     );
-    expect(dimensionBehaviorTitleFor('structure', 25)).toBe(
-      '计划可以有，但你会给临场变化留位置',
-    );
+    expect(dimensionBehaviorTitleFor('structure', 25)).toBe('计划可以有，但你会给临场变化留位置');
   });
 
   it('does not repeat a lead-in already carried by a published endpoint phrase', () => {
@@ -267,9 +265,7 @@ describe('Gate 8 F2 result experience projection', () => {
       matchEvidence: [fixture.matchEvidence[0]!, fixture.matchEvidence[1]!, decisionEvidence],
     });
 
-    expect(projection.why[2]?.explanation).toContain(
-      '更像是在说：「先做理性权衡」',
-    );
+    expect(projection.why[2]?.explanation).toContain('更像是在说：「先做理性权衡」');
     expect(projection.why[2]?.explanation).not.toContain('先「先做理性权衡」');
   });
 

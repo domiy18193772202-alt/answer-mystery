@@ -3,9 +3,12 @@ import type { OpaqueTokenKey } from '@answer-mystery/auth';
 
 export type ServerEnvironment = 'development' | 'test' | 'production';
 export type AnswerMysteryEnvironment =
-  'LOCAL_REVIEW' | 'WECHAT_DEV' | 'STAGING_FUTURE' | 'PRODUCTION_FUTURE';
+  'LOCAL_REVIEW' | 'TEST' | 'WECHAT_DEV' | 'STAGING_FUTURE' | 'PRODUCTION_FUTURE' | 'PRODUCTION';
 export type PersistenceProvider = 'memory' | 'postgres';
-export type RateLimitStoreProvider = 'memory' | 'shared';
+export type DatabaseTlsMode = 'disable' | 'verify-full';
+export type RateLimitStoreProvider = 'memory' | 'postgres' | 'shared';
+export type IdentityProvider = 'disabled' | 'mock' | 'wechat';
+export type PaymentProvider = 'disabled' | 'mock';
 export type ServerLogLevel = 'debug' | 'info' | 'warn' | 'error';
 
 export interface ServerRuntimeConfig {
@@ -16,6 +19,7 @@ export interface ServerRuntimeConfig {
   readonly assetBaseUrl: string;
   readonly persistenceProvider: PersistenceProvider;
   readonly databaseUrl: string | null;
+  readonly databaseTlsMode: DatabaseTlsMode;
   readonly guestTokenKeys: readonly OpaqueTokenKey[];
   readonly guestTokenCurrentVersion: string;
   readonly authTokenKeys: readonly OpaqueTokenKey[];
@@ -30,6 +34,13 @@ export interface ServerRuntimeConfig {
   readonly wechatAppId: string | null;
   readonly wechatAppSecret: string | null;
   readonly logLevel: ServerLogLevel;
+  readonly identityProvider: IdentityProvider;
+  readonly paymentProvider: PaymentProvider;
+  readonly reviewApisEnabled: boolean;
+  readonly testCredentialsEnabled: boolean;
+  readonly buildVersion: string | null;
+  readonly buildCommit: string | null;
+  readonly buildTime: string | null;
 }
 
 export interface ServerEnvironmentValues {
@@ -49,6 +60,7 @@ export interface ServerEnvironmentValues {
   readonly AUTH_SESSION_HMAC_CURRENT_VERSION?: string;
   readonly MOCK_AUTH_SESSION_SECRET?: string;
   readonly AUTH_PROVIDER?: string;
+  readonly PAYMENT_PROVIDER?: string;
   readonly ANSWER_MYSTERY_RATE_LIMIT_HMAC_KEY?: string;
   readonly ANSWER_MYSTERY_RATE_LIMIT_STORE?: string;
   readonly ANSWER_MYSTERY_INSTANCE_COUNT?: string;
@@ -61,6 +73,11 @@ export interface ServerEnvironmentValues {
   readonly WECHAT_APP_ID?: string;
   readonly WECHAT_APP_SECRET?: string;
   readonly LOG_LEVEL?: string;
+  readonly ANSWER_MYSTERY_REVIEW_APIS_ENABLED?: string;
+  readonly ANSWER_MYSTERY_TEST_CREDENTIALS_ENABLED?: string;
+  readonly ANSWER_MYSTERY_BUILD_VERSION?: string;
+  readonly ANSWER_MYSTERY_BUILD_COMMIT?: string;
+  readonly ANSWER_MYSTERY_BUILD_TIME?: string;
 }
 
 function environmentFrom(value: string | undefined): ServerEnvironment {
@@ -73,18 +90,20 @@ function answerMysteryEnvironmentFrom(
   environment: ServerEnvironment,
 ): AnswerMysteryEnvironment {
   if (value === undefined || value === '') {
-    return environment === 'production' ? 'PRODUCTION_FUTURE' : 'LOCAL_REVIEW';
+    return environment === 'production' ? 'PRODUCTION' : 'LOCAL_REVIEW';
   }
   if (
     value === 'LOCAL_REVIEW' ||
+    value === 'TEST' ||
     value === 'WECHAT_DEV' ||
     value === 'STAGING_FUTURE' ||
-    value === 'PRODUCTION_FUTURE'
+    value === 'PRODUCTION_FUTURE' ||
+    value === 'PRODUCTION'
   ) {
     return value;
   }
   throw new Error(
-    'ANSWER_MYSTERY_ENV must be LOCAL_REVIEW, WECHAT_DEV, STAGING_FUTURE, or PRODUCTION_FUTURE',
+    'ANSWER_MYSTERY_ENV must be LOCAL_REVIEW, TEST, WECHAT_DEV, STAGING_FUTURE, PRODUCTION_FUTURE, or PRODUCTION',
   );
 }
 
@@ -103,7 +122,8 @@ function parseOrigin(
     if (
       environment === 'production' ||
       answerMysteryEnvironment === 'STAGING_FUTURE' ||
-      answerMysteryEnvironment === 'PRODUCTION_FUTURE'
+      answerMysteryEnvironment === 'PRODUCTION_FUTURE' ||
+      answerMysteryEnvironment === 'PRODUCTION'
     ) {
       throw new Error(`${label} is required in production`);
     }
@@ -127,11 +147,18 @@ function parseOrigin(
   }
   if (
     answerMysteryEnvironment === 'STAGING_FUTURE' ||
-    answerMysteryEnvironment === 'PRODUCTION_FUTURE'
+    answerMysteryEnvironment === 'PRODUCTION_FUTURE' ||
+    answerMysteryEnvironment === 'PRODUCTION'
   ) {
     if (url.protocol !== 'https:' || isLoopback(url.hostname)) {
-      throw new Error(`${label} must use non-loopback HTTPS in future release environments`);
+      throw new Error(`${label} must use non-loopback HTTPS in release environments`);
     }
+  }
+  if (
+    answerMysteryEnvironment === 'PRODUCTION' &&
+    /(?:^|\.)(?:invalid|localhost|test|example)$|example|placeholder/i.test(url.hostname)
+  ) {
+    throw new Error(`${label} cannot use a placeholder domain in PRODUCTION`);
   }
   return url.origin;
 }
@@ -170,6 +197,23 @@ function parseBoolean(value: string | undefined, label: string, fallback: boolea
   throw new Error(`${label} must be true/false or 1/0`);
 }
 
+export function isReviewSurfaceEnabled(values: ServerEnvironmentValues = process.env): boolean {
+  const environment = environmentFrom(values.NODE_ENV);
+  const answerMysteryEnvironment = answerMysteryEnvironmentFrom(
+    values.ANSWER_MYSTERY_ENV,
+    environment,
+  );
+  if (answerMysteryEnvironment === 'PRODUCTION') return false;
+  const releaseEnvironment =
+    answerMysteryEnvironment === 'STAGING_FUTURE' ||
+    answerMysteryEnvironment === 'PRODUCTION_FUTURE';
+  return parseBoolean(
+    values.ANSWER_MYSTERY_REVIEW_APIS_ENABLED,
+    'ANSWER_MYSTERY_REVIEW_APIS_ENABLED',
+    !releaseEnvironment,
+  );
+}
+
 function parseInstanceCount(value: string | undefined): number {
   if (value === undefined || value === '') return 1;
   const parsed = Number(value);
@@ -179,10 +223,13 @@ function parseInstanceCount(value: string | undefined): number {
   return parsed;
 }
 
-function parseRateLimitStore(value: string | undefined): RateLimitStoreProvider {
-  const provider = value ?? 'memory';
-  if (provider !== 'memory' && provider !== 'shared') {
-    throw new Error('ANSWER_MYSTERY_RATE_LIMIT_STORE must be memory or shared');
+function parseRateLimitStore(
+  value: string | undefined,
+  answerMysteryEnvironment: AnswerMysteryEnvironment,
+): RateLimitStoreProvider {
+  const provider = value ?? (answerMysteryEnvironment === 'PRODUCTION' ? 'postgres' : 'memory');
+  if (provider !== 'memory' && provider !== 'postgres' && provider !== 'shared') {
+    throw new Error('ANSWER_MYSTERY_RATE_LIMIT_STORE must be memory, postgres, or shared');
   }
   return provider;
 }
@@ -191,6 +238,77 @@ function parseLogLevel(value: string | undefined, environment: ServerEnvironment
   const level = value ?? (environment === 'production' ? 'info' : 'debug');
   if (level === 'debug' || level === 'info' || level === 'warn' || level === 'error') return level;
   throw new Error('LOG_LEVEL must be debug, info, warn, or error');
+}
+
+function parseChoice<T extends string>(
+  value: string | undefined,
+  fallback: T,
+  allowed: readonly T[],
+  label: string,
+): T {
+  const selected = (value ?? fallback) as T;
+  if (!allowed.includes(selected)) {
+    throw new Error(`${label} must be one of: ${allowed.join(', ')}`);
+  }
+  return selected;
+}
+
+function databaseTlsModeFrom(value: string | null, production: boolean): DatabaseTlsMode {
+  if (!value) return 'disable';
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    if (production) throw new Error('DATABASE_URL must be a valid PostgreSQL URL in PRODUCTION');
+    return 'disable';
+  }
+  const sslModes = url.searchParams.getAll('sslmode');
+  if (production) {
+    if (
+      !['postgres:', 'postgresql:'].includes(url.protocol) ||
+      isLoopback(url.hostname) ||
+      !url.username ||
+      !url.password ||
+      !url.pathname ||
+      url.pathname === '/' ||
+      /example|placeholder|replace|changeme|localhost|\.invalid$/i.test(
+        `${url.hostname}\u0000${url.username}\u0000${url.password}`,
+      )
+    ) {
+      throw new Error(
+        'DATABASE_URL must be a non-placeholder, non-loopback PostgreSQL URL in PRODUCTION',
+      );
+    }
+    if (sslModes.length !== 1 || sslModes[0] !== 'verify-full') {
+      throw new Error('PRODUCTION DATABASE_URL must set sslmode=verify-full');
+    }
+  }
+  return sslModes.length === 1 && sslModes[0] === 'verify-full' ? 'verify-full' : 'disable';
+}
+
+function productionBuildMetadata(values: ServerEnvironmentValues): {
+  readonly buildVersion: string | null;
+  readonly buildCommit: string | null;
+  readonly buildTime: string | null;
+} {
+  const buildVersion = values.ANSWER_MYSTERY_BUILD_VERSION?.trim() || null;
+  const buildCommit = values.ANSWER_MYSTERY_BUILD_COMMIT?.trim() || null;
+  const rawBuildTime = values.ANSWER_MYSTERY_BUILD_TIME?.trim() || null;
+  const parsedBuildTime = rawBuildTime ? new Date(rawBuildTime) : null;
+  const buildTime =
+    parsedBuildTime && !Number.isNaN(parsedBuildTime.valueOf())
+      ? parsedBuildTime.toISOString()
+      : null;
+  if (!buildVersion || !/^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$/.test(buildVersion)) {
+    throw new Error('ANSWER_MYSTERY_BUILD_VERSION is required and invalid in PRODUCTION');
+  }
+  if (!buildCommit || !/^[a-f0-9]{7,64}$/i.test(buildCommit)) {
+    throw new Error('ANSWER_MYSTERY_BUILD_COMMIT is required and invalid in PRODUCTION');
+  }
+  if (!buildTime) {
+    throw new Error('ANSWER_MYSTERY_BUILD_TIME is required and invalid in PRODUCTION');
+  }
+  return { buildVersion, buildCommit, buildTime };
 }
 
 function configuredGuestKeys(values: ServerEnvironmentValues): {
@@ -267,13 +385,21 @@ export function loadServerRuntimeConfig(
   );
   const isReleaseEnvironment =
     answerMysteryEnvironment === 'STAGING_FUTURE' ||
-    answerMysteryEnvironment === 'PRODUCTION_FUTURE';
+    answerMysteryEnvironment === 'PRODUCTION_FUTURE' ||
+    answerMysteryEnvironment === 'PRODUCTION';
+  const isProduction = answerMysteryEnvironment === 'PRODUCTION';
+  if (answerMysteryEnvironment === 'TEST' && environment !== 'test') {
+    throw new Error('ANSWER_MYSTERY_ENV=TEST requires NODE_ENV=test');
+  }
   if (
     environment === 'production' &&
     answerMysteryEnvironment !== 'STAGING_FUTURE' &&
-    answerMysteryEnvironment !== 'PRODUCTION_FUTURE'
+    answerMysteryEnvironment !== 'PRODUCTION_FUTURE' &&
+    answerMysteryEnvironment !== 'PRODUCTION'
   ) {
-    throw new Error('NODE_ENV=production requires STAGING_FUTURE or PRODUCTION_FUTURE');
+    throw new Error(
+      'NODE_ENV=production requires STAGING_FUTURE, PRODUCTION_FUTURE, or PRODUCTION',
+    );
   }
   const configured = configuredGuestKeys(values);
   const trustedProxy = parseTrustedProxy(values.ANSWER_MYSTERY_TRUST_PROXY);
@@ -305,6 +431,7 @@ export function loadServerRuntimeConfig(
   if (persistenceProvider === 'postgres' && !databaseUrl) {
     throw new Error('DATABASE_URL is required when PostgreSQL persistence is selected');
   }
+  const databaseTlsMode = databaseTlsModeFrom(databaseUrl, isProduction);
 
   const ephemeralVersion = 'ephemeral-v1';
   const guestTokenKeys = configured?.keys ?? [{ version: ephemeralVersion, secret: randomKey(32) }];
@@ -350,8 +477,29 @@ export function loadServerRuntimeConfig(
     }
   }
 
-  if (isReleaseEnvironment && values.AUTH_PROVIDER === 'mock') {
+  const identityProvider = parseChoice<IdentityProvider>(
+    values.AUTH_PROVIDER,
+    isReleaseEnvironment ? 'disabled' : 'mock',
+    ['disabled', 'mock', 'wechat'],
+    'AUTH_PROVIDER',
+  );
+  if (isReleaseEnvironment && identityProvider === 'mock') {
     throw new Error('Mock Auth is unavailable in production');
+  }
+  if (isProduction && identityProvider !== 'wechat') {
+    throw new Error('PRODUCTION requires AUTH_PROVIDER=wechat');
+  }
+  if (isProduction && !wechatLoginEnabled) {
+    throw new Error('PRODUCTION requires WECHAT_LOGIN_ENABLED=true');
+  }
+  const paymentProvider = parseChoice<PaymentProvider>(
+    values.PAYMENT_PROVIDER,
+    isProduction ? 'disabled' : 'mock',
+    ['disabled', 'mock'],
+    'PAYMENT_PROVIDER',
+  );
+  if (isProduction && paymentProvider !== 'disabled') {
+    throw new Error('PRODUCTION cannot enable a mock payment callback');
   }
   const configuredRateLimitKey = values.ANSWER_MYSTERY_RATE_LIMIT_HMAC_KEY;
   if (configuredRateLimitKey && Buffer.byteLength(configuredRateLimitKey, 'utf8') < 32) {
@@ -366,15 +514,38 @@ export function loadServerRuntimeConfig(
   const rateLimitSubjectHmacKey = configuredRateLimitKey
     ? Buffer.from(configuredRateLimitKey, 'utf8')
     : randomKey(32);
-  const rateLimitStoreProvider = parseRateLimitStore(values.ANSWER_MYSTERY_RATE_LIMIT_STORE);
+  const rateLimitStoreProvider = parseRateLimitStore(
+    values.ANSWER_MYSTERY_RATE_LIMIT_STORE,
+    answerMysteryEnvironment,
+  );
+  if (isProduction && rateLimitStoreProvider !== 'postgres') {
+    throw new Error('PRODUCTION requires the PostgreSQL shared rate-limit store');
+  }
   const instanceCount = parseInstanceCount(values.ANSWER_MYSTERY_INSTANCE_COUNT);
   const distributedMode = parseBoolean(
     values.ANSWER_MYSTERY_DISTRIBUTED_MODE,
     'ANSWER_MYSTERY_DISTRIBUTED_MODE',
     false,
   );
+  const reviewApisRequested = parseBoolean(
+    values.ANSWER_MYSTERY_REVIEW_APIS_ENABLED,
+    'ANSWER_MYSTERY_REVIEW_APIS_ENABLED',
+    false,
+  );
+  const testCredentialsEnabled = parseBoolean(
+    values.ANSWER_MYSTERY_TEST_CREDENTIALS_ENABLED,
+    'ANSWER_MYSTERY_TEST_CREDENTIALS_ENABLED',
+    !isReleaseEnvironment,
+  );
+  if (isProduction && (reviewApisRequested || testCredentialsEnabled)) {
+    throw new Error('PRODUCTION cannot enable review APIs or test credentials');
+  }
+  if (isProduction && values.MOCK_AUTH_SESSION_SECRET) {
+    throw new Error('PRODUCTION cannot accept a mock authentication secret');
+  }
+  const reviewApisEnabled = isReviewSurfaceEnabled(values);
   let mockAuthTokenKey: Uint8Array | null = null;
-  if (!isReleaseEnvironment) {
+  if (testCredentialsEnabled && identityProvider === 'mock') {
     const configuredMockSecret = values.MOCK_AUTH_SESSION_SECRET;
     if (configuredMockSecret && Buffer.byteLength(configuredMockSecret, 'utf8') < 32) {
       throw new Error('MOCK_AUTH_SESSION_SECRET must contain at least 256 bits');
@@ -387,11 +558,26 @@ export function loadServerRuntimeConfig(
   const logLevel = parseLogLevel(values.LOG_LEVEL, environment);
   if (
     (answerMysteryEnvironment === 'STAGING_FUTURE' ||
-      answerMysteryEnvironment === 'PRODUCTION_FUTURE') &&
+      answerMysteryEnvironment === 'PRODUCTION_FUTURE' ||
+      answerMysteryEnvironment === 'PRODUCTION') &&
     logLevel === 'debug'
   ) {
     throw new Error('Future release environments cannot enable debug logging');
   }
+  if (
+    isProduction &&
+    (wechatAppId === 'wx0000000000000000' ||
+      /placeholder|replace|changeme|example|test-secret/i.test(wechatAppSecret ?? ''))
+  ) {
+    throw new Error('PRODUCTION WeChat credentials cannot be placeholders');
+  }
+  const buildMetadata = isProduction
+    ? productionBuildMetadata(values)
+    : {
+        buildVersion: values.ANSWER_MYSTERY_BUILD_VERSION?.trim() || null,
+        buildCommit: values.ANSWER_MYSTERY_BUILD_COMMIT?.trim() || null,
+        buildTime: values.ANSWER_MYSTERY_BUILD_TIME?.trim() || null,
+      };
 
   return {
     environment,
@@ -401,6 +587,7 @@ export function loadServerRuntimeConfig(
     assetBaseUrl,
     persistenceProvider,
     databaseUrl,
+    databaseTlsMode,
     guestTokenKeys,
     guestTokenCurrentVersion,
     authTokenKeys,
@@ -415,5 +602,10 @@ export function loadServerRuntimeConfig(
     wechatAppId,
     wechatAppSecret,
     logLevel,
+    identityProvider,
+    paymentProvider,
+    reviewApisEnabled,
+    testCredentialsEnabled,
+    ...buildMetadata,
   };
 }

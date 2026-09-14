@@ -156,7 +156,7 @@ describePostgres.sequential('Gate 4 Studio real PostgreSQL closure', () => {
     }
   });
 
-  it('migrates and repeat-migrates all 50 tables with 39 database protection triggers', async () => {
+  it('migrates and repeat-migrates all 51 tables with 39 database protection triggers', async () => {
     await migrate(drizzle(sql), { migrationsFolder: MIGRATIONS_FOLDER });
     const tables = await sql<{ count: number }[]>`
       select count(*)::int as count from information_schema.tables
@@ -166,7 +166,7 @@ describePostgres.sequential('Gate 4 Studio real PostgreSQL closure', () => {
       select count(distinct trigger_name)::int as count
       from information_schema.triggers where trigger_schema = 'public'
     `;
-    expect(tables[0]?.count).toBe(50);
+    expect(tables[0]?.count).toBe(51);
     // The original 37 guards plus Gate 7's explicit-preference guard and Gate 11's deletion-receipt guard.
     expect(triggers[0]?.count).toBe(39);
     await expect(persistence.ping()).resolves.toBeUndefined();

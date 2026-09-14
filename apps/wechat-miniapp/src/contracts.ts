@@ -11,6 +11,7 @@ import type {
   ResultProfileEvolutionResponse,
   StageProfileResponse,
 } from '@answer-mystery/schemas';
+import type { UserDataExportDocument } from '@answer-mystery/domain/cloud-identity';
 import type { ResultExperienceProjection } from '@answer-mystery/presentation';
 
 export type MiniappEnvironment =
@@ -187,6 +188,7 @@ export interface MiniappApiClient {
   createShare(attemptId: string): Promise<MiniappShareReceipt>;
   getAccountStatus(): Promise<MiniappAccountStatus>;
   clearLocalReviewData(): Promise<void>;
+  exportMyData(): Promise<UserDataExportDocument>;
   deleteAccount(): Promise<MiniappAccountDeletionReceipt>;
 }
 

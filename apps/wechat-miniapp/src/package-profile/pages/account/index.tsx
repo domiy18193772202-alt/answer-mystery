@@ -68,6 +68,38 @@ export default function AccountPage() {
     }
   };
 
+  const exportData = async () => {
+    if (working) return;
+    setWorking(true);
+    try {
+      const document = await getMiniappApi().exportMyData();
+      const userDataPath = Taro.env.USER_DATA_PATH;
+      if (!userDataPath || typeof Taro.shareFileMessage !== 'function') {
+        throw new Error('当前微信版本暂不支持安全导出文件');
+      }
+      const filePath = `${userDataPath}/answer-mystery-data.json`;
+      const fileSystem = Taro.getFileSystemManager();
+      fileSystem.writeFileSync(filePath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
+      try {
+        await Taro.shareFileMessage({
+          filePath,
+          fileName: `answer-mystery-data-${document.generatedAt.slice(0, 10)}.json`,
+        });
+      } finally {
+        try {
+          fileSystem.unlinkSync(filePath);
+        } catch {
+          // The next export overwrites the same bounded sandbox path if cleanup is interrupted.
+        }
+      }
+      setMessage('你的数据已整理为 JSON 文件。请只发送到你信任的位置保存。');
+    } catch (error) {
+      setMessage(userMessageFor(error, 'identity'));
+    } finally {
+      setWorking(false);
+    }
+  };
+
   const localReview = miniappEnvironment === 'LOCAL_REVIEW';
   return (
     <ScrollView className="page page--account" scrollY enhanced showScrollbar={false}>
@@ -91,6 +123,22 @@ export default function AccountPage() {
           <Text className="muted">注销账号：删除或去标识账号关联的数据，并让所有登录失效。</Text>
           <Text className="muted">清除本机记录：只清理当前设备里的本地审查数据。</Text>
         </View>
+
+        {!localReview ? (
+          <View className="account-card">
+            <Text className="account-card__title">导出我的数据</Text>
+            <Text className="muted">
+              只会整理当前登录账号的数据，不包含登录凭据、微信标识或其他人的资料。
+            </Text>
+            <Button
+              className={`button button--secondary${working ? ' control--disabled' : ''}`}
+              disabled={working}
+              onClick={() => void exportData()}
+            >
+              {working ? '正在整理…' : '导出我的数据'}
+            </Button>
+          </View>
+        ) : null}
 
         <View className="account-card account-card--danger">
           <Text className="account-card__title">

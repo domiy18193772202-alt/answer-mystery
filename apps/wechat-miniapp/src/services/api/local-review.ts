@@ -316,6 +316,14 @@ export class LocalReviewApiClient implements MiniappApiClient {
     else this.storage.set(STATE_KEY, '');
   }
 
+  async exportMyData(): Promise<never> {
+    throw new MiniappError(
+      'identity',
+      '本地审查模式没有正式账号数据；连接正式账号后才可导出。',
+      false,
+    );
+  }
+
   async deleteAccount(): Promise<MiniappAccountDeletionReceipt> {
     throw new MiniappError(
       'identity',

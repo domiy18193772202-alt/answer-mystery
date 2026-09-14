@@ -24,6 +24,12 @@ export const NON_PRODUCTION_ANONYMOUS_RETENTION_POLICY: AnonymousRetentionPolicy
   credentialTombstoneLifetimeMs: 30 * DAY_MS,
 };
 
+/** Gate 12 makes the production policy explicit without changing the accepted retention windows. */
+export const GATE12_PRODUCTION_ANONYMOUS_RETENTION_POLICY: AnonymousRetentionPolicy = {
+  ...NON_PRODUCTION_ANONYMOUS_RETENTION_POLICY,
+  label: 'GATE 12 PRODUCTION',
+};
+
 export interface AnonymousRetentionCleanupResult {
   readonly dryRun: boolean;
   readonly credentialsToRevoke: number;

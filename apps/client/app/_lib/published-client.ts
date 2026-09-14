@@ -6,6 +6,7 @@ import {
   type WorldExperienceSpec,
 } from '@answer-mystery/domain';
 import { FORMAL_THREE_KINGDOMS_CONTENT } from './three-kingdoms-integration';
+import { productionSafeCharacterAsset } from './production-character-assets';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ASSET_ROOT = '/assets/gate-1b';
@@ -350,12 +351,16 @@ function parseQuestions(value: unknown): readonly PublishedClientQuestion[] | nu
         return null;
       }
       optionIds.add(optionId);
+      const safeAsset =
+        typeof optionCandidate.asset === 'string'
+          ? productionSafeCharacterAsset(optionCandidate.asset)
+          : null;
       options.push({
         id: optionId,
         label,
         description,
         sortOrder: optionSortOrder,
-        ...(typeof optionCandidate.asset === 'string' ? { asset: optionCandidate.asset } : {}),
+        ...(safeAsset ? { asset: safeAsset } : {}),
       });
     }
     questions.push({
@@ -513,6 +518,7 @@ export function runtimeWorldFromCatalog(
   const publishedImage = [entry.test.heroAsset, entry.world.heroAsset].find((asset) =>
     asset?.startsWith('/assets/'),
   );
+  const safePublishedImage = productionSafeCharacterAsset(publishedImage);
   return {
     id: entry.world.id,
     slug: entry.world.slug,
@@ -525,8 +531,8 @@ export function runtimeWorldFromCatalog(
     question: entry.test.name,
     description: entry.world.shortDescription,
     longDescription: entry.world.longDescription,
-    image: publishedImage ?? presentation.image ?? xmlDataUri(presentation),
-    imageAlt: publishedImage
+    image: safePublishedImage ?? presentation.image ?? xmlDataUri(presentation),
+    imageAlt: safePublishedImage
       ? `${entry.world.name}已发布的世界主题画面`
       : (presentation.imageAlt ??
         `${entry.world.name}的主题视觉，以${presentation.symbol}字、层叠线条与纹理构成`),
@@ -606,8 +612,11 @@ export function resultVisualForWorld(
   world: RuntimeWorld,
   result: Pick<AttemptResultDto, 'characterId' | 'displayName' | 'portraitAsset'>,
 ): { readonly image: string; readonly imageAlt: string } {
-  if (result.portraitAsset?.startsWith('/assets/gate-7/'))
-    return { image: result.portraitAsset, imageAlt: `${result.displayName}的独立人物画面` };
+  if (result.portraitAsset?.startsWith('/assets/gate-7/')) {
+    const portraitAsset = productionSafeCharacterAsset(result.portraitAsset);
+    if (portraitAsset)
+      return { image: portraitAsset, imageAlt: `${result.displayName}的独立人物画面` };
+  }
   if (
     result.characterId === 'zhuge-liang' ||
     result.portraitAsset === 'gate-1b-zhuge-liang-luminous-relief'
@@ -639,8 +648,10 @@ export function archivedResultVisual(
   worldName: string,
   frozenPortraitAsset?: string | null,
 ): { readonly image: string; readonly imageAlt: string } {
-  if (frozenPortraitAsset?.startsWith('/assets/gate-7/'))
-    return { image: frozenPortraitAsset, imageAlt: `${displayName}的历史人物画面` };
+  if (frozenPortraitAsset?.startsWith('/assets/gate-7/')) {
+    const portraitAsset = productionSafeCharacterAsset(frozenPortraitAsset);
+    if (portraitAsset) return { image: portraitAsset, imageAlt: `${displayName}的历史人物画面` };
+  }
   if (characterId === 'zhuge-liang') {
     return {
       image: `${ASSET_ROOT}/zhuge-liang-luminous-relief.png`,

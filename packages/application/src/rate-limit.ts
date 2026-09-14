@@ -9,6 +9,7 @@ export type RateLimitedOperation =
   | 'wechat_exchange'
   | 'share_create'
   | 'account_delete'
+  | 'data_export'
   | 'identity_unlink'
   | 'local_auth_register'
   | 'local_auth_login';
@@ -170,6 +171,7 @@ export function createApplicationRateLimiter(
     wechat_exchange: 10,
     share_create: 20,
     account_delete: 3,
+    data_export: 3,
     identity_unlink: 5,
     local_auth_register: 5,
     local_auth_login: 10,
