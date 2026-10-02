@@ -24,7 +24,7 @@ function isInvalidCredentials(error: unknown): boolean {
 export async function POST(request: NextRequest) {
   const runtime = getServerRuntime();
   try {
-    requireSameOriginJsonMutation(request, runtime.config.applicationOrigin);
+    requireSameOriginJsonMutation(request, runtime.config);
     const body = await parseExactJsonObject(request, ['loginName', 'password']);
     if (typeof body.loginName !== 'string' || typeof body.password !== 'string') {
       throw new HttpBoundaryError(400, 'invalid_account_input');

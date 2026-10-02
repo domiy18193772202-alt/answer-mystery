@@ -21,6 +21,7 @@ import {
   type TransferAttemptOwnershipInput,
   type User,
   type UserDataExportReader,
+  type WebCredential,
 } from '@answer-mystery/domain/cloud-identity';
 import {
   anonymousIdentitySchema,
@@ -47,8 +48,11 @@ export type InMemoryCloudIdentityMutation =
   | 'users.create'
   | 'authIdentities.create'
   | 'localMockCredentials.create'
+  | 'webCredentials.create'
+  | 'webCredentials.rotateSecrets'
   | 'authSessionCredentials.create'
   | 'authSessionCredentials.revoke'
+  | 'authSessionCredentials.revokeByUser'
   | 'guestSessionCredentials.deleteRevoked'
   | 'testAttempts.deleteAnonymousInProgress'
   | 'guestSessionCredentials.create'
@@ -144,6 +148,9 @@ export function createInMemoryCloudIdentityRepositories(
   const localMockCredentials = new Map<string, LocalMockCredential>();
   const localMockCredentialIdsByLogin = new Map<string, string>();
   const localMockCredentialIdsByAuthIdentity = new Map<string, string>();
+  const webCredentials = new Map<string, WebCredential>();
+  const webCredentialIdsByLogin = new Map<string, string>();
+  const webCredentialIdsByAuthIdentity = new Map<string, string>();
   const guestSessionCredentials = new Map<string, GuestSessionCredential>();
   const guestSessionIdsByTokenHash = new Map<string, string>();
   const authSessionCredentials = new Map<string, AuthSessionCredential>();
@@ -198,6 +205,9 @@ export function createInMemoryCloudIdentityRepositories(
       localMockCredentials: snapshotMap(localMockCredentials),
       localMockCredentialIdsByLogin: snapshotStringMap(localMockCredentialIdsByLogin),
       localMockCredentialIdsByAuthIdentity: snapshotStringMap(localMockCredentialIdsByAuthIdentity),
+      webCredentials: snapshotMap(webCredentials),
+      webCredentialIdsByLogin: snapshotStringMap(webCredentialIdsByLogin),
+      webCredentialIdsByAuthIdentity: snapshotStringMap(webCredentialIdsByAuthIdentity),
       guestSessionCredentials: snapshotMap(guestSessionCredentials),
       guestSessionIdsByTokenHash: snapshotStringMap(guestSessionIdsByTokenHash),
       authSessionCredentials: snapshotMap(authSessionCredentials),
@@ -228,6 +238,9 @@ export function createInMemoryCloudIdentityRepositories(
       localMockCredentialIdsByAuthIdentity,
       snapshot.localMockCredentialIdsByAuthIdentity,
     );
+    replaceMap(webCredentials, snapshot.webCredentials);
+    replaceStringMap(webCredentialIdsByLogin, snapshot.webCredentialIdsByLogin);
+    replaceStringMap(webCredentialIdsByAuthIdentity, snapshot.webCredentialIdsByAuthIdentity);
     replaceMap(guestSessionCredentials, snapshot.guestSessionCredentials);
     replaceStringMap(guestSessionIdsByTokenHash, snapshot.guestSessionIdsByTokenHash);
     replaceMap(authSessionCredentials, snapshot.authSessionCredentials);
@@ -430,6 +443,69 @@ export function createInMemoryCloudIdentityRepositories(
       },
     },
 
+    webCredentials: {
+      async create(input) {
+        const identity = authIdentities.get(input.authIdentityId);
+        if (!identity || identity.provider !== 'web_credentials') {
+          missingReference('Web credential AuthIdentity', input.authIdentityId);
+        }
+        if (
+          webCredentials.has(input.id) ||
+          webCredentialIdsByLogin.has(input.loginNameNormalized) ||
+          webCredentialIdsByAuthIdentity.has(input.authIdentityId)
+        ) {
+          throw new CloudIdentityContractError(
+            'DUPLICATE_WEB_LOGIN',
+            'The Web credential login is unavailable',
+          );
+        }
+        if (
+          !/^[a-z0-9][a-z0-9._-]{2,31}$/.test(input.loginNameNormalized) ||
+          input.displayName.trim().length === 0 ||
+          input.displayName.length > 40 ||
+          input.passwordHashAlgorithm !== 'scrypt-v2-hmac-sha256' ||
+          input.recoveryHashAlgorithm !== 'scrypt-v2-hmac-sha256'
+        ) {
+          throw new CloudIdentityContractError(
+            'IMMUTABLE_ATTEMPT_FIELD',
+            'The Web credential is invalid',
+          );
+        }
+        const credential = clone(input);
+        beforeMutation('webCredentials.create');
+        webCredentials.set(credential.id, credential);
+        webCredentialIdsByLogin.set(credential.loginNameNormalized, credential.id);
+        webCredentialIdsByAuthIdentity.set(credential.authIdentityId, credential.id);
+        return clone(credential);
+      },
+
+      async findByLoginName(loginNameNormalized) {
+        const id = webCredentialIdsByLogin.get(loginNameNormalized);
+        return id ? clone(webCredentials.get(id)!) : undefined;
+      },
+
+      async findByAuthIdentityId(authIdentityId) {
+        const id = webCredentialIdsByAuthIdentity.get(authIdentityId);
+        return id ? clone(webCredentials.get(id)!) : undefined;
+      },
+
+      async rotateSecrets(input) {
+        const current = webCredentials.get(input.id);
+        if (!current || current.recoveryHash !== input.expectedRecoveryHash) return undefined;
+        const updated: WebCredential = {
+          ...current,
+          passwordHash: input.passwordHash,
+          passwordSalt: input.passwordSalt,
+          recoveryHash: input.recoveryHash,
+          recoverySalt: input.recoverySalt,
+          updatedAt: input.updatedAt,
+        };
+        beforeMutation('webCredentials.rotateSecrets');
+        webCredentials.set(updated.id, clone(updated));
+        return clone(updated);
+      },
+    },
+
     guestSessionCredentials: {
       async create(input) {
         const credential = guestSessionCredentialSchema.parse(input);
@@ -579,6 +655,18 @@ export function createInMemoryCloudIdentityRepositories(
         beforeMutation('authSessionCredentials.revoke');
         authSessionCredentials.set(id, clone(updated));
         return clone(updated);
+      },
+
+      async revokeByUser(userId, revokedAt) {
+        const revoked: AuthSessionCredential[] = [];
+        for (const [id, credential] of authSessionCredentials) {
+          if (credential.userId !== userId || credential.revokedAt !== null) continue;
+          const updated = authSessionCredentialSchema.parse({ ...credential, revokedAt });
+          beforeMutation('authSessionCredentials.revokeByUser');
+          authSessionCredentials.set(id, clone(updated));
+          revoked.push(clone(updated));
+        }
+        return revoked;
       },
     },
 
@@ -985,7 +1073,7 @@ export function createInMemoryCloudIdentityRepositories(
             session.expiresAt <= command.requestedAt ||
             user.status !== 'active' ||
             authorityIdentity.userId !== command.userId ||
-            authorityIdentity.provider !== 'wechat' ||
+            authorityIdentity.provider !== command.provider ||
             authorityIdentity.disabledAt !== null
           ) {
             throw new AccountLifecyclePersistenceError('AUTHORITY_INVALID');
@@ -1061,6 +1149,15 @@ export function createInMemoryCloudIdentityRepositories(
               }
               localMockCredentialIdsByAuthIdentity.delete(identityId);
               localMockCredentials.delete(mockCredentialId);
+            }
+            const webCredentialId = webCredentialIdsByAuthIdentity.get(identityId);
+            if (webCredentialId) {
+              const webCredential = webCredentials.get(webCredentialId);
+              if (webCredential) {
+                webCredentialIdsByLogin.delete(webCredential.loginNameNormalized);
+              }
+              webCredentialIdsByAuthIdentity.delete(identityId);
+              webCredentials.delete(webCredentialId);
             }
             authIdentityIdsBySubject.delete(
               providerSubjectKey(identity.provider, identity.providerSubject),
@@ -1142,6 +1239,22 @@ export function createInMemoryCloudIdentityRepositories(
             )
             .slice(0, limit)
             .map(({ createdAt, expiresAt, revokedAt }) => ({ createdAt, expiresAt, revokedAt })),
+          webCredentialProfiles: [...webCredentials.values()]
+            .filter((credential) => {
+              const identity = authIdentities.get(credential.authIdentityId);
+              return identity?.userId === userId;
+            })
+            .sort(
+              (left, right) =>
+                left.createdAt.localeCompare(right.createdAt) || left.id.localeCompare(right.id),
+            )
+            .slice(0, limit)
+            .map(({ loginNameNormalized, displayName, createdAt, updatedAt }) => ({
+              loginName: loginNameNormalized,
+              displayName,
+              createdAt,
+              updatedAt,
+            })),
           claims: [...identityClaims.values()]
             .filter((claim) => claim.targetUserId === userId)
             .sort(
@@ -1200,7 +1313,10 @@ export function createInMemoryCloudIdentityRepositories(
           profileSources: [],
           shares: [],
           referrals: [],
+          analyticsEvents: [],
           orders: [],
+          paymentMetadata: [],
+          rewardLedger: [],
           entitlements: [],
           accountLifecycle: [...accountDeletionsByAuthority.values()]
             .filter((deletion) => deletion.userId === userId)
@@ -1249,6 +1365,9 @@ export function createInMemoryCloudIdentityRepositories(
       localMockCredentials.clear();
       localMockCredentialIdsByLogin.clear();
       localMockCredentialIdsByAuthIdentity.clear();
+      webCredentials.clear();
+      webCredentialIdsByLogin.clear();
+      webCredentialIdsByAuthIdentity.clear();
       guestSessionCredentials.clear();
       guestSessionIdsByTokenHash.clear();
       authSessionCredentials.clear();

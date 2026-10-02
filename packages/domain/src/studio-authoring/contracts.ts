@@ -46,6 +46,7 @@ export interface StudioActor {
   readonly displayName: string;
   readonly role: StudioRole;
   readonly permissions: readonly StudioPermission[];
+  readonly requestId?: string;
 }
 
 export interface StudioAdminUser {
@@ -428,6 +429,9 @@ export interface CurrentPublicationPointer {
 }
 
 export type AuditAction =
+  | 'CREATE_ADMIN'
+  | 'ASSIGN_ADMIN_ROLE'
+  | 'DISABLE_ADMIN'
   | 'SAVE_PRODUCT'
   | 'SAVE_OFFER'
   | 'SAVE_REWARD_RULE'
@@ -460,6 +464,13 @@ export type AuditAction =
 export interface AuditLogRecord {
   readonly id: string;
   readonly actorId: string;
+  readonly actorAdminId?: string;
+  readonly roleSnapshot?: StudioRole | null;
+  readonly requestId?: string | null;
+  readonly resourceType?: string;
+  readonly resourceId?: string;
+  readonly oldValue?: unknown;
+  readonly newValue?: unknown;
   readonly action: AuditAction;
   readonly entityType: string;
   readonly entityId: string;

@@ -338,7 +338,7 @@ describe('Gate 11 rate limits and startup guard', () => {
 describe('Gate 11 migration and commercial asset contracts', () => {
   it('pins the ordered migration plan and keeps production execution explicitly guarded', () => {
     const plan = migrationPlan();
-    expect(plan.entries.at(-1)).toMatchObject({
+    expect(plan.entries[13]).toMatchObject({
       index: 13,
       tag: '0013_gate_12_production_release_candidate',
       timestamp: 1788998400000,
@@ -347,6 +347,7 @@ describe('Gate 11 migration and commercial asset contracts', () => {
     expect(() =>
       requireProductionMigrationUrl({
         ANSWER_MYSTERY_ENV: 'PRODUCTION',
+        ANSWER_MYSTERY_DATABASE_HOSTING: 'MANAGED_REMOTE',
         ANSWER_MYSTERY_PRODUCTION_MIGRATION_CONFIRM: 'APPLY_ORDERED_MIGRATIONS',
         DATABASE_URL: 'postgresql://test:test@127.0.0.1/test?sslmode=verify-full',
       }),

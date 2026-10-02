@@ -2,7 +2,7 @@ import { type NextRequest } from 'next/server';
 import { HttpBoundaryError } from '../../../_server/http';
 import {
   jsonNoStore,
-  resolveMockPrincipal,
+  resolveBrowserPrincipal,
   routeErrorResponse,
 } from '../../../_server/route-support';
 import { getServerRuntime } from '../../../_server/runtime';
@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
     if ([...request.nextUrl.searchParams].length > 0) {
       throw new HttpBoundaryError(400, 'unexpected_query_parameter');
     }
-    const principal = await resolveMockPrincipal(request, runtime);
+    const principal = await resolveBrowserPrincipal(request, runtime);
     return jsonNoStore(await runtime.archive.getCollection(principal));
   } catch (error) {
     return routeErrorResponse(error);

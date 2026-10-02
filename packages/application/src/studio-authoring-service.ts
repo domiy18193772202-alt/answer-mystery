@@ -1,3 +1,5 @@
+import { commandPermission, isEditableStudioWorld } from '@answer-mystery/domain/studio-authoring';
+import { authorizeStudio } from './studio-permission';
 import {
   sanitizeAuditText,
   sanitizeAuditValue,
@@ -50,6 +52,7 @@ export class StudioAuthoringService {
   async execute(actor: StudioActor, command: StudioCommandInput): Promise<unknown> {
     try {
       return await this.dependencies.persistence.unitOfWork.run(async (repositories) => {
+        await authorizeStudio(repositories, actor, commandPermission(command.action));
         const snapshot = await repositories.readSnapshot();
         const now = this.now();
         const appendAudit = async (
@@ -63,6 +66,8 @@ export class StudioAuthoringService {
           repositories.appendAudit({
             id: this.createId(),
             actorId: actor.id,
+            roleSnapshot: actor.role,
+            requestId: actor.requestId ?? crypto.randomUUID(),
             action,
             entityType,
             entityId,
@@ -96,6 +101,11 @@ export class StudioAuthoringService {
           case 'updateWorld': {
             const before =
               snapshot.worlds.find((world) => world.id === command.id) ?? notFound('世界');
+            if (
+              !isEditableStudioWorld(before) ||
+              !isEditableStudioWorld({ ...before, ...command.value })
+            )
+              throw new StudioApplicationError('VALIDATION_FAILED', '仅可编辑非冻结的草稿世界。');
             const updated = await repositories.updateWorld(
               {
                 ...before,

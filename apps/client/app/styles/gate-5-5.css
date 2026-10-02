@@ -257,6 +257,22 @@
     padding: clamp(4.5rem, 8vw, 8rem) 0;
   }
 
+  .home-icp-footer {
+    padding-top: 1rem;
+    text-align: center;
+  }
+
+  .home-icp-footer a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    max-width: 100%;
+    align-items: center;
+    color: var(--gate-5-5-paper);
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+    text-underline-offset: 0.2em;
+  }
+
   .home-worlds__heading {
     align-items: end;
     margin-bottom: 2rem;

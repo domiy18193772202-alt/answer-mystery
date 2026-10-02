@@ -34,7 +34,7 @@ function localAuthCode(error: unknown): LocalMockAuthErrorCode | null {
 export async function POST(request: NextRequest) {
   const runtime = getServerRuntime();
   try {
-    requireSameOriginJsonMutation(request, runtime.config.applicationOrigin);
+    requireSameOriginJsonMutation(request, runtime.config);
     const body = await parseExactJsonObject(request, ['displayName', 'loginName', 'password']);
     if (
       typeof body.displayName !== 'string' ||

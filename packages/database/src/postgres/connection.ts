@@ -111,16 +111,22 @@ export function createPostgresCloudIdentityPersistence(
         const rows = await client`
           select created_at as "createdAt"
           from drizzle.__drizzle_migrations
-          order by created_at
+          order by id
         `;
         const timestamps = rows
           .map((row) => Number(row.createdAt))
           .filter((value) => Number.isSafeInteger(value));
         const currentMigrationTimestamp = timestamps.length ? Math.max(...timestamps) : null;
+        const migrationSequenceValid =
+          timestamps.length === REQUIRED_SCHEMA_MIGRATION.requiredMigrationCount &&
+          timestamps.every(
+            (timestamp, index) =>
+              timestamp === REQUIRED_SCHEMA_MIGRATION.requiredMigrationTimestamps[index],
+          );
         return {
           compatible:
-            currentMigrationTimestamp !== null &&
-            currentMigrationTimestamp >= REQUIRED_SCHEMA_MIGRATION.requiredMigrationTimestamp,
+            migrationSequenceValid &&
+            currentMigrationTimestamp === REQUIRED_SCHEMA_MIGRATION.requiredMigrationTimestamp,
           requiredMigrationTag: REQUIRED_SCHEMA_MIGRATION.requiredMigrationTag,
           requiredMigrationTimestamp: REQUIRED_SCHEMA_MIGRATION.requiredMigrationTimestamp,
           currentMigrationTimestamp,

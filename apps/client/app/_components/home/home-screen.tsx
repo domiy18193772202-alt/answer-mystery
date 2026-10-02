@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+import type { PublicPolicyView } from '../client-contract';
 import type { RuntimeWorld } from '../../_lib/published-client';
 import { selectHeroWorlds } from '../../_lib/home-hero';
 import { Topbar } from '../navigation/client-chrome';
@@ -14,6 +16,33 @@ import {
 
 function worldType(world: RuntimeWorld): string {
   return world.slug === 'three-kingdoms' ? '推荐' : '可探索';
+}
+
+export function HomeIcpFooter() {
+  const [icpNumber, setIcpNumber] = useState<string | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetch('/api/public/policy', {
+      cache: 'no-store',
+      credentials: 'same-origin',
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        if (!response.ok) return;
+        const policy = (await response.json()) as PublicPolicyView;
+        setIcpNumber(typeof policy.icpNumber === 'string' ? policy.icpNumber.trim() || null : null);
+      })
+      .catch(() => undefined);
+    return () => controller.abort();
+  }, []);
+  if (!icpNumber) return null;
+  return (
+    <footer aria-label="备案信息" className="home-icp-footer">
+      <a href="https://beian.miit.gov.cn/" rel="noopener noreferrer" target="_blank">
+        {icpNumber}
+      </a>
+    </footer>
+  );
 }
 
 function HeroWorldFragment({ world, onEnter }: { world: RuntimeWorld; onEnter: () => void }) {
@@ -143,6 +172,7 @@ export function HomeScreen({
 
         <HomeProgress onNavigate={onNavigate} />
       </main>
+      <HomeIcpFooter />
     </div>
   );
 }

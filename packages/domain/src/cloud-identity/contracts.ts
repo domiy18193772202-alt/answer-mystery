@@ -13,7 +13,7 @@ export const USER_STATUSES = [
   'deletion_pending',
   'deleted',
 ] as const;
-export const AUTH_PROVIDERS = ['mock', 'wechat', 'phone'] as const;
+export const AUTH_PROVIDERS = ['mock', 'wechat', 'phone', 'web_credentials'] as const;
 export const ATTEMPT_STATUSES = ['in_progress', 'completed', 'abandoned'] as const;
 export const RESULT_SNAPSHOT_SCHEMA_VERSION = 1 as const;
 
@@ -71,6 +71,25 @@ export interface LocalMockCredential {
   readonly passwordSalt: string;
   readonly passwordHashAlgorithm: 'scrypt-v1';
   readonly createdAt: Instant;
+}
+
+/**
+ * Production Web username/password credential. Password and recovery secrets
+ * are represented only by salted, peppered memory-hard verifiers.
+ */
+export interface WebCredential {
+  readonly id: string;
+  readonly authIdentityId: AuthIdentityId;
+  readonly loginNameNormalized: string;
+  readonly displayName: string;
+  readonly passwordHash: string;
+  readonly passwordSalt: string;
+  readonly passwordHashAlgorithm: 'scrypt-v2-hmac-sha256';
+  readonly recoveryHash: string;
+  readonly recoverySalt: string;
+  readonly recoveryHashAlgorithm: 'scrypt-v2-hmac-sha256';
+  readonly createdAt: Instant;
+  readonly updatedAt: Instant;
 }
 
 export interface GuestSessionCredential {
@@ -265,6 +284,7 @@ export type CloudIdentityContractErrorCode =
   | 'DUPLICATE_ENTITY_ID'
   | 'DUPLICATE_AUTH_SUBJECT'
   | 'DUPLICATE_LOCAL_LOGIN'
+  | 'DUPLICATE_WEB_LOGIN'
   | 'DUPLICATE_TOKEN_HASH'
   | 'DUPLICATE_AUTH_SESSION_TOKEN_HASH'
   | 'REFERENCE_NOT_FOUND'

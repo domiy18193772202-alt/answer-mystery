@@ -3,6 +3,7 @@
 import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import { useMemo, useState } from 'react';
+import { hasPermission } from '@answer-mystery/domain/studio-authoring';
 import type {
   OptionDraft,
   QuestionDraft,
@@ -607,12 +608,16 @@ function CommercialInspector({ testId }: { readonly testId: string }) {
 }
 
 export function TestEditorView({ routeSlug }: { readonly routeSlug: string }) {
+  const search = useSearchParams();
+  return <TestEditorBody key={`${routeSlug}:${search.toString()}`} routeSlug={routeSlug} />;
+}
+
+function TestEditorBody({ routeSlug }: { readonly routeSlug: string }) {
   const { data, command, status } = useStudioLive();
   const search = useSearchParams();
-  const test =
-    data?.snapshot.tests.find(
-      (candidate) => candidate.slug === routeSlug || candidate.id === routeSlug,
-    ) ?? data?.snapshot.tests[0];
+  const test = data?.snapshot.tests.find(
+    (candidate) => candidate.slug === routeSlug || candidate.id === routeSlug,
+  );
   const questions = useMemo(
     () =>
       data && test
@@ -623,14 +628,18 @@ export function TestEditorView({ routeSlug }: { readonly routeSlug: string }) {
     [data, test],
   );
   const initialQuestion = search.get('question');
+  const initialSection = search.get('section') === 'commercial' ? 'commercial' : 'test';
   const [selection, setSelection] = useState<Selection>({
-    kind: initialQuestion ? 'question' : 'test',
+    kind:
+      initialQuestion && questions.some((question) => question.id === initialQuestion)
+        ? 'question'
+        : initialSection,
     id: initialQuestion ?? undefined,
   });
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [previewWidth, setPreviewWidth] = useState<'375' | '1440'>('375');
   const [previewAnswer, setPreviewAnswer] = useState<string | null>(null);
-  const [inspectorOpen, setInspectorOpen] = useState(false);
+  const [inspectorOpen, setInspectorOpen] = useState(!!initialQuestion || search.has('section'));
   const [deleteQuestion, setDeleteQuestion] = useState<QuestionDraft | null>(null);
   if (!data || !test)
     return (
@@ -644,13 +653,59 @@ export function TestEditorView({ routeSlug }: { readonly routeSlug: string }) {
     );
   const selectedQuestion =
     selection.kind === 'question'
-      ? (questions.find((question) => question.id === selection.id) ?? questions[0])
+      ? questions.find((question) => question.id === selection.id)
       : null;
   const options = selectedQuestion
     ? data.snapshot.options
         .filter((option) => option.questionId === selectedQuestion.id)
         .sort((a, b) => a.sortOrder - b.sortOrder)
     : [];
+  if (!hasPermission(data.actor, 'TEST', 'UPDATE'))
+    return (
+      <div className="studio-page">
+        <PageHeader
+          eyebrow="内容 / 只读"
+          title={test.name}
+          description="当前角色只能查看内容，不能编辑。"
+        />
+        <p>{test.description}</p>
+        <p>草稿修订 R{test.revision}</p>
+        <section className="studio-panel">
+          <h2>
+            {selectedQuestion
+              ? '当前定位题目'
+              : initialSection === 'commercial'
+                ? '商业展示配置'
+                : '测试内容'}
+          </h2>
+          {selectedQuestion ? (
+            <>
+              <p>{selectedQuestion.prompt}</p>
+              <ul>
+                {options.map((option) => (
+                  <li key={option.id}>{option.label}</li>
+                ))}
+              </ul>
+            </>
+          ) : initialSection === 'commercial' ? (
+            <pre>
+              {JSON.stringify(
+                data.snapshot.commercialConfigs.find((entry) => entry.testId === test.id) ?? null,
+                null,
+                2,
+              )}
+            </pre>
+          ) : (
+            <ul>
+              {questions.map((question) => (
+                <li key={question.id}>{question.prompt}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
+    );
+  const canPublish = hasPermission(data.actor, 'PUBLICATION', 'PUBLISH');
   const firstCharacterLink = data.snapshot.testCharacters
     .filter((link) => link.testId === test.id)
     .sort((a, b) => a.sortOrder - b.sortOrder)[0];
@@ -713,8 +768,13 @@ export function TestEditorView({ routeSlug }: { readonly routeSlug: string }) {
             >
               打开属性
             </button>
-            <a className="studio-button" href="/validation">
-              发布验证
+            <a
+              className="studio-button"
+              href={
+                canPublish ? '/validation' : `/content/${encodeURIComponent(test.slug)}/publish`
+              }
+            >
+              {canPublish ? '发布验证' : '发布准备'}
             </a>
           </>
         }

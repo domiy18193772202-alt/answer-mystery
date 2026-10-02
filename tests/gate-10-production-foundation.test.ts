@@ -282,6 +282,43 @@ describe('Gate 10 real WeChat provider parsing and redaction', () => {
     expect(calls).toBe(1);
   });
 
+  it('bounds chunked responses and keeps the timeout active while reading the body', async () => {
+    const oversized = new RealWeChatIdentityProvider({
+      appId: 'wx0000000000000000',
+      appSecret: 'server-only-test-secret-32-bytes',
+      fetchImplementation: (async () =>
+        new Response(
+          new ReadableStream<Uint8Array>({
+            start(controller) {
+              controller.enqueue(new Uint8Array(8 * 1024 + 1));
+              controller.close();
+            },
+          }),
+        )) as typeof fetch,
+    });
+    await expect(oversized.exchangeCode('valid-code-006')).rejects.toMatchObject({
+      code: 'INVALID_RESPONSE',
+    });
+
+    const stalled = new RealWeChatIdentityProvider({
+      appId: 'wx0000000000000000',
+      appSecret: 'server-only-test-secret-32-bytes',
+      timeoutMs: 100,
+      fetchImplementation: (async (_, init) =>
+        new Response(
+          new ReadableStream<Uint8Array>({
+            start(controller) {
+              init?.signal?.addEventListener('abort', () => controller.error(new Error('aborted')));
+            },
+          }),
+        )) as typeof fetch,
+    });
+    await expect(stalled.exchangeCode('valid-code-007')).rejects.toMatchObject({
+      code: 'EXCHANGE_TIMEOUT',
+      retryable: true,
+    });
+  });
+
   it('redacts codes, credentials, tokens, answers, and full profiles from structured logs', () => {
     const lines: string[] = [];
     const logger = createProductionLogger('debug', (line) => lines.push(line));
@@ -385,6 +422,17 @@ describe.sequential('Gate 10 guest to WeChat continuity', () => {
       claimOutcome: 'already_claimed',
       claimedAttemptCount: 2,
     });
+    const returning = await runtime.wechatIdentity.authenticate('controlled-code-returning');
+    expect(returning.principal.userId).toBe(userId);
+    const returningAuthority = await resolveMiniappAuthority(
+      exchangeRequest({}, undefined, `WeChat ${returning.rawSessionToken}`),
+    );
+    expect(returningAuthority.owner.id).toBe(userId);
+    expect(
+      (await runtime.repositories.testAttempts.findByUserOwner(returningAuthority.owner.id))
+        .map((attempt) => attempt.id)
+        .sort(),
+    ).toEqual([...before.attemptIds].sort());
     expect(reconciliations).toEqual([
       { userId, reason: 'CLAIM_RECONCILIATION' },
       { userId, reason: 'CLAIM_RECONCILIATION' },

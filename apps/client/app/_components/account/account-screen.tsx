@@ -9,10 +9,11 @@ import {
   hasPendingAccountClaim,
   type IdentityStatus,
 } from '../../_lib/account-client';
+import { recordPageEvent } from '../../_lib/growth-client';
 import { BackButton, Topbar } from '../navigation/client-chrome';
 import { PrimaryCTA, SecondaryCTA } from '../shared/client-ui';
 
-type AccountMode = 'overview' | 'register' | 'login';
+type AccountMode = 'overview' | 'register' | 'login' | 'recover' | 'cancellation';
 
 interface AccountScreenProps {
   readonly mode: AccountMode;
@@ -32,6 +33,27 @@ function AccountBenefits() {
   );
 }
 
+function recordAccountEvent(
+  name:
+    | 'registration_succeeded'
+    | 'registration_failed'
+    | 'login_succeeded'
+    | 'login_failed'
+    | 'guest_claim_succeeded'
+    | 'guest_claim_failed'
+    | 'return_visit'
+    | 'recovery_started'
+    | 'recovery_succeeded'
+    | 'recovery_failed'
+    | 'account_export_started'
+    | 'account_export_succeeded'
+    | 'account_export_failed'
+    | 'account_delete_started'
+    | 'account_delete_failed',
+): void {
+  void recordPageEvent(name, crypto.randomUUID()).catch(() => undefined);
+}
+
 export function AccountScreen({
   mode,
   identity,
@@ -41,6 +63,15 @@ export function AccountScreen({
 }: AccountScreenProps) {
   const pendingClaim = hasPendingAccountClaim();
   if (identity?.state === 'AUTHENTICATED') {
+    if (mode === 'cancellation') {
+      return (
+        <AccountCancellation
+          identity={identity}
+          onIdentityChange={onIdentityChange}
+          onNavigate={onNavigate}
+        />
+      );
+    }
     return (
       <AccountOverview
         identity={identity}
@@ -56,11 +87,22 @@ export function AccountScreen({
       </main>
     );
   }
+  if (mode === 'recover') {
+    return (
+      <AccountRecovery
+        credentialAuthKind={identity?.credentialAuthKind ?? null}
+        onNavigate={onNavigate}
+      />
+    );
+  }
   return (
     <AccountForm
-      mode={mode === 'overview' ? 'login' : mode}
+      mode={mode === 'register' ? 'register' : 'login'}
       pendingClaim={pendingClaim}
-      localAuthAvailable={identity?.localAuthAvailable ?? false}
+      credentialAuthAvailable={
+        identity?.credentialAuthAvailable ?? identity?.localAuthAvailable ?? false
+      }
+      credentialAuthKind={identity?.credentialAuthKind ?? 'local_review'}
       onIdentityChange={onIdentityChange}
       onNavigate={onNavigate}
     />
@@ -70,19 +112,24 @@ export function AccountScreen({
 function AccountForm({
   mode,
   pendingClaim,
-  localAuthAvailable,
+  credentialAuthAvailable,
+  credentialAuthKind,
   onNavigate,
   onIdentityChange,
 }: {
   readonly mode: 'register' | 'login';
   readonly pendingClaim: boolean;
-  readonly localAuthAvailable: boolean;
+  readonly credentialAuthAvailable: boolean;
+  readonly credentialAuthKind: 'web' | 'local_review' | null;
   readonly onNavigate: (path: string) => void;
   readonly onIdentityChange: () => Promise<void>;
 }) {
   const [displayName, setDisplayName] = useState('');
   const [loginName, setLoginName] = useState('');
   const [password, setPassword] = useState('');
+  const [passwordConfirmation, setPasswordConfirmation] = useState('');
+  const [issuedRecoveryKey, setIssuedRecoveryKey] = useState<string | null>(null);
+  const [recoverySaved, setRecoverySaved] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [claimRetry, setClaimRetry] = useState(false);
@@ -98,7 +145,9 @@ function AccountForm({
     if (pendingClaim) {
       try {
         await claimPendingGuestHistory();
+        recordAccountEvent('guest_claim_succeeded');
       } catch (reason) {
+        recordAccountEvent('guest_claim_failed');
         setClaimRetry(true);
         setError(accountErrorMessage(reason));
         return;
@@ -120,35 +169,71 @@ function AccountForm({
       setError('密码需为 10–72 个字符。');
       return;
     }
+    if (mode === 'register' && password !== passwordConfirmation) {
+      setError('两次输入的密码不一致。');
+      return;
+    }
     if (mode === 'register' && (displayName.trim().length < 1 || displayName.trim().length > 24)) {
       setError('昵称需为 1–24 个字符。');
       return;
     }
     setSubmitting(true);
     try {
-      await clientApiRequest(`/api/local-account/${mode}`, {
-        method: 'POST',
-        body: JSON.stringify(
-          mode === 'register'
-            ? { displayName: displayName.trim(), loginName: normalizedLogin, password }
-            : { loginName: normalizedLogin, password },
-        ),
-      });
+      const response = (await clientApiRequest(
+        credentialAuthKind === 'web' ? `/api/web-account/${mode}` : `/api/local-account/${mode}`,
+        {
+          method: 'POST',
+          body: JSON.stringify(
+            mode === 'register'
+              ? {
+                  displayName: displayName.trim(),
+                  loginName: normalizedLogin,
+                  password,
+                  ...(credentialAuthKind === 'web' ? { passwordConfirmation } : {}),
+                }
+              : { loginName: normalizedLogin, password },
+          ),
+        },
+      )) as { readonly recoveryKey?: unknown };
+      recordAccountEvent(mode === 'register' ? 'registration_succeeded' : 'login_succeeded');
+      if (mode === 'login') recordAccountEvent('return_visit');
+      if (mode === 'register' && credentialAuthKind === 'web') {
+        if (typeof response.recoveryKey !== 'string') {
+          throw new Error('Missing one-time recovery key');
+        }
+        setIssuedRecoveryKey(response.recoveryKey);
+        return;
+      }
       await finish();
     } catch (reason) {
+      recordAccountEvent(mode === 'register' ? 'registration_failed' : 'login_failed');
       setError(accountErrorMessage(reason));
     } finally {
       setSubmitting(false);
     }
   };
 
+  if (issuedRecoveryKey) {
+    return (
+      <RecoveryKeyPanel
+        recoveryKey={issuedRecoveryKey}
+        saved={recoverySaved}
+        title="请保存你的账号恢复密钥"
+        onSavedChange={setRecoverySaved}
+        onContinue={() => void finish()}
+      />
+    );
+  }
+
   const retryClaim = async () => {
     setSubmitting(true);
     setError(null);
     try {
       await claimPendingGuestHistory();
+      recordAccountEvent('guest_claim_succeeded');
       onNavigate('/my-mystery/profile');
     } catch (reason) {
+      recordAccountEvent('guest_claim_failed');
       setError(accountErrorMessage(reason));
     } finally {
       setSubmitting(false);
@@ -183,10 +268,10 @@ function AccountForm({
             <span>{mode === 'register' ? '新账号' : '已有账号'}</span>
             <h2 id="account-form-title">{mode === 'register' ? '创建账号' : '登录'}</h2>
           </div>
-          {!localAuthAvailable ? (
+          {!credentialAuthAvailable ? (
             <div className="account-unavailable" role="status">
-              <strong>当前环境没有开放本地账号</strong>
-              <p>请返回首页继续浏览；正式身份提供方接入前不会伪装短信或第三方登录。</p>
+              <strong>当前环境没有开放账号服务</strong>
+              <p>请返回首页继续浏览；系统不会伪装短信、邮箱或第三方登录。</p>
             </div>
           ) : (
             <form aria-describedby={descriptionId} noValidate onSubmit={submit}>
@@ -230,10 +315,24 @@ function AccountForm({
                 />
                 <small>
                   {mode === 'register'
-                    ? '至少 10 个字符；不会明文保存。'
+                    ? '至少 10 个字符，请使用不容易猜到的密码。'
                     : '请输入你注册时设置的密码。'}
                 </small>
               </label>
+              {mode === 'register' ? (
+                <label>
+                  <span>再次输入密码</span>
+                  <input
+                    autoComplete="new-password"
+                    maxLength={72}
+                    minLength={10}
+                    onChange={(event) => setPasswordConfirmation(event.target.value)}
+                    required
+                    type="password"
+                    value={passwordConfirmation}
+                  />
+                </label>
+              ) : null}
               {error ? (
                 <p className="account-form-error" ref={errorRef} role="alert" tabIndex={-1}>
                   {error}
@@ -275,7 +374,287 @@ function AccountForm({
               {mode === 'register' ? '直接登录' : '创建账号'}
             </button>
           </div>
-          {localAuthAvailable ? <p className="account-local-note">本地测试环境</p> : null}
+          {mode === 'login' && credentialAuthKind === 'web' ? (
+            <div className="account-form-switch">
+              <span>忘记密码？</span>
+              <button onClick={() => onNavigate('/account/recover')} type="button">
+                使用恢复密钥
+              </button>
+            </div>
+          ) : null}
+          {credentialAuthAvailable && credentialAuthKind === 'local_review' ? (
+            <p className="account-local-note">本地评审账号（非生产身份）</p>
+          ) : null}
+        </section>
+      </main>
+    </div>
+  );
+}
+
+function RecoveryKeyPanel({
+  recoveryKey,
+  saved,
+  title,
+  onSavedChange,
+  onContinue,
+}: {
+  readonly recoveryKey: string;
+  readonly saved: boolean;
+  readonly title: string;
+  readonly onSavedChange: (saved: boolean) => void;
+  readonly onContinue: () => void;
+}) {
+  return (
+    <div className="account-page-shell">
+      <main className="account-page" id="main-content">
+        <section
+          className="account-overview-card account-recovery-card"
+          aria-labelledby="recovery-key-title"
+        >
+          <p className="eyebrow">账号恢复 / 只显示一次</p>
+          <h1 id="recovery-key-title">{title}</h1>
+          <p>这是你的账号恢复密钥，只显示这一次。请把它保存到安全的地方。以后忘记密码时需要它。</p>
+          <p className="account-recovery-key" role="status">
+            <code>{recoveryKey}</code>
+          </p>
+          <p>如果密码和恢复密钥都丢失，我们将无法帮你恢复这个账号。</p>
+          <label className="account-confirmation">
+            <input
+              checked={saved}
+              onChange={(event) => onSavedChange(event.target.checked)}
+              type="checkbox"
+            />
+            我已把恢复密钥保存到安全的地方
+          </label>
+          <PrimaryCTA disabled={!saved} onClick={onContinue}>
+            我已安全保存，继续
+          </PrimaryCTA>
+        </section>
+      </main>
+    </div>
+  );
+}
+
+function AccountRecovery({
+  credentialAuthKind,
+  onNavigate,
+}: {
+  readonly credentialAuthKind: 'web' | 'local_review' | null;
+  readonly onNavigate: (path: string) => void;
+}) {
+  const [loginName, setLoginName] = useState('');
+  const [recoveryKey, setRecoveryKey] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [passwordConfirmation, setPasswordConfirmation] = useState('');
+  const [replacementKey, setReplacementKey] = useState<string | null>(null);
+  const [replacementSaved, setReplacementSaved] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  if (replacementKey) {
+    return (
+      <RecoveryKeyPanel
+        recoveryKey={replacementKey}
+        saved={replacementSaved}
+        title="请保存新的账号恢复密钥"
+        onSavedChange={setReplacementSaved}
+        onContinue={() => onNavigate('/account/login')}
+      />
+    );
+  }
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setError(null);
+    if (newPassword !== passwordConfirmation) {
+      setError('两次输入的新密码不一致。');
+      return;
+    }
+    setSubmitting(true);
+    recordAccountEvent('recovery_started');
+    try {
+      const response = (await clientApiRequest('/api/web-account/recover', {
+        method: 'POST',
+        body: JSON.stringify({
+          loginName: loginName.trim().toLowerCase(),
+          recoveryKey: recoveryKey.trim(),
+          newPassword,
+          passwordConfirmation,
+        }),
+      })) as { readonly recoveryKey?: unknown };
+      if (typeof response.recoveryKey !== 'string') {
+        throw new Error('Missing replacement recovery key');
+      }
+      setRecoveryKey('');
+      setNewPassword('');
+      setPasswordConfirmation('');
+      setReplacementKey(response.recoveryKey);
+      recordAccountEvent('recovery_succeeded');
+    } catch (reason) {
+      recordAccountEvent('recovery_failed');
+      setError(accountErrorMessage(reason));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="account-page-shell">
+      <Topbar meta="恢复账号" onHome={() => onNavigate('/')} />
+      <main className="account-page" id="main-content">
+        <section className="account-form-card">
+          <BackButton label="返回登录" onClick={() => onNavigate('/account/login')} />
+          <p className="eyebrow">账号恢复 / 设置新密码</p>
+          <h1>使用恢复密钥设置新密码</h1>
+          {credentialAuthKind !== 'web' ? (
+            <div className="account-unavailable" role="status">
+              当前无法使用账号恢复功能。
+            </div>
+          ) : (
+            <form noValidate onSubmit={submit}>
+              <label>
+                <span>登录名</span>
+                <input
+                  autoCapitalize="none"
+                  autoComplete="username"
+                  onChange={(event) => setLoginName(event.target.value)}
+                  required
+                  spellCheck={false}
+                  value={loginName}
+                />
+              </label>
+              <label>
+                <span>恢复密钥</span>
+                <input
+                  autoCapitalize="none"
+                  autoComplete="off"
+                  onChange={(event) => setRecoveryKey(event.target.value)}
+                  required
+                  spellCheck={false}
+                  value={recoveryKey}
+                />
+              </label>
+              <label>
+                <span>新密码</span>
+                <input
+                  autoComplete="new-password"
+                  minLength={10}
+                  onChange={(event) => setNewPassword(event.target.value)}
+                  required
+                  type="password"
+                  value={newPassword}
+                />
+              </label>
+              <label>
+                <span>再次输入新密码</span>
+                <input
+                  autoComplete="new-password"
+                  minLength={10}
+                  onChange={(event) => setPasswordConfirmation(event.target.value)}
+                  required
+                  type="password"
+                  value={passwordConfirmation}
+                />
+              </label>
+              {error ? <p role="alert">{error}</p> : null}
+              <PrimaryCTA disabled={submitting} type="submit">
+                {submitting ? '正在验证并更新…' : '更新密码'}
+              </PrimaryCTA>
+            </form>
+          )}
+        </section>
+      </main>
+    </div>
+  );
+}
+
+function AccountCancellation({
+  identity,
+  onNavigate,
+  onIdentityChange,
+}: {
+  readonly identity: IdentityStatus;
+  readonly onNavigate: (path: string) => void;
+  readonly onIdentityChange: () => Promise<void>;
+}) {
+  const [loginName, setLoginName] = useState('');
+  const [confirmed, setConfirmed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const idempotencyKey = useRef<string | null>(null);
+  const expectedLoginName = identity.account?.loginName ?? '';
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setError(null);
+    if (!confirmed || loginName.trim().toLowerCase() !== expectedLoginName) {
+      setError('请输入当前登录名，并勾选永久注销确认。');
+      return;
+    }
+    setSubmitting(true);
+    idempotencyKey.current ??= crypto.randomUUID();
+    recordAccountEvent('account_delete_started');
+    try {
+      await clientApiRequest('/api/account/delete', {
+        method: 'POST',
+        body: JSON.stringify({
+          idempotencyKey: idempotencyKey.current,
+          loginName: loginName.trim().toLowerCase(),
+          confirmation: 'DELETE',
+        }),
+      });
+      await onIdentityChange();
+      onNavigate('/');
+    } catch (reason) {
+      recordAccountEvent('account_delete_failed');
+      setError(accountErrorMessage(reason));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="account-page-shell">
+      <Topbar meta="注销账号" onHome={() => onNavigate('/')} />
+      <main className="account-page" id="main-content">
+        <section className="account-form-card">
+          <BackButton label="返回账号" onClick={() => onNavigate('/account')} />
+          <p className="eyebrow">注销账号 / 无法恢复</p>
+          <h1>注销账号</h1>
+          {identity.credentialAuthKind !== 'web' ? (
+            <div className="account-unavailable" role="status">
+              当前账号无法在这里注销。
+            </div>
+          ) : (
+            <form noValidate onSubmit={submit}>
+              <p>
+                注销后无法恢复。当前账号，以及账号内保存的测试结果和个人档案都会被删除；你的登录状态也会失效。因法律规定或保障账号与服务安全所必需，少量记录可能在有限期限内继续保留，并且只用于这些目的。历史备份不会在你点击注销的这一刻全部同步改写，相关副本会按照既定的备份周期逐步清除。
+              </p>
+              <label>
+                <span>输入当前登录名 {expectedLoginName}</span>
+                <input
+                  autoCapitalize="none"
+                  autoComplete="username"
+                  onChange={(event) => setLoginName(event.target.value)}
+                  required
+                  spellCheck={false}
+                  value={loginName}
+                />
+              </label>
+              <label className="account-confirmation">
+                <input
+                  checked={confirmed}
+                  onChange={(event) => setConfirmed(event.target.checked)}
+                  type="checkbox"
+                />
+                我已了解：注销后账号和相关数据无法恢复
+              </label>
+              {error ? <p role="alert">{error}</p> : null}
+              <PrimaryCTA disabled={submitting} type="submit">
+                {submitting ? '正在注销…' : '永久注销账号'}
+              </PrimaryCTA>
+            </form>
+          )}
         </section>
       </main>
     </div>
@@ -300,7 +679,12 @@ function AccountOverview({
     setLoggingOut(true);
     setError(null);
     try {
-      await clientApiRequest('/api/local-account/logout', { method: 'POST', body: '{}' });
+      await clientApiRequest(
+        identity.credentialAuthKind === 'web'
+          ? '/api/web-account/logout'
+          : '/api/local-account/logout',
+        { method: 'POST', body: '{}' },
+      );
       await onIdentityChange();
       onNavigate('/');
     } catch (reason) {
@@ -313,10 +697,13 @@ function AccountOverview({
     setExporting(true);
     setError(null);
     setNotice(null);
+    recordAccountEvent('account_export_started');
     try {
       const filename = await downloadMyData();
+      recordAccountEvent('account_export_succeeded');
       setNotice(`数据已导出：${filename}`);
     } catch (reason) {
+      recordAccountEvent('account_export_failed');
       setError(accountErrorMessage(reason));
     } finally {
       setExporting(false);
@@ -354,8 +741,30 @@ function AccountOverview({
           </div>
           <div className="account-unavailable" role="note">
             <strong>注销账号</strong>
-            <p>正式账号的注销入口会在已验证的身份渠道中显示；本地测试账号不会冒充正式账号。</p>
+            {identity.credentialAuthKind === 'web' ? (
+              <>
+                <p>注销后，当前账号和保存在账号里的测试及档案数据将无法恢复。</p>
+                <button onClick={() => onNavigate('/account/cancellation')} type="button">
+                  前往注销账号
+                </button>
+              </>
+            ) : (
+              <p>本地评审账号不会冒充正式账号，也不会显示生产注销入口。</p>
+            )}
           </div>
+          <p>
+            <button onClick={() => onNavigate('/legal/privacy')} type="button">
+              隐私政策
+            </button>
+            {' · '}
+            <button onClick={() => onNavigate('/legal/terms')} type="button">
+              用户协议
+            </button>
+            {' · '}
+            <button onClick={() => onNavigate('/support')} type="button">
+              联系支持
+            </button>
+          </p>
           {notice ? <p role="status">{notice}</p> : null}
           {error ? <p role="alert">{error}</p> : null}
         </section>

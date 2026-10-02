@@ -12,6 +12,7 @@ export default tseslint.config(
       '**/dist/**',
       '**/dist-h5/**',
       '**/node_modules/**',
+      'review/**/generated/**',
       '**/*.d.ts',
     ],
   },

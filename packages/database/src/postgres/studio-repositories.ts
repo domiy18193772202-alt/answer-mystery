@@ -89,6 +89,18 @@ function dated<T>(row: Record<string, unknown>): T {
   ) as T;
 }
 
+function auditRecord(row: Record<string, unknown>): AuditLogRecord {
+  const record = dated<AuditLogRecord>(row);
+  return {
+    ...record,
+    actorAdminId: record.actorId,
+    resourceType: record.entityType,
+    resourceId: record.entityId,
+    oldValue: record.before,
+    newValue: record.after,
+  };
+}
+
 const date = (value: string): Date => new Date(value);
 const nullableDate = (value: string | null): Date | null => (value === null ? null : date(value));
 
@@ -947,17 +959,23 @@ export function createPostgresStudioRepositories(
 
     async appendAudit(value) {
       return operation(async () => {
+        const [admin] = await database
+          .select({ role: studioAdminUsers.role })
+          .from(studioAdminUsers)
+          .where(eq(studioAdminUsers.id, value.actorId));
         const sanitized = {
           ...value,
+          roleSnapshot: value.roleSnapshot ?? admin?.role ?? null,
+          requestId: value.requestId ?? crypto.randomUUID(),
           before: sanitizeAuditValue(value.before),
           after: sanitizeAuditValue(value.after),
           reason: sanitizeAuditText(value.reason),
-        } satisfies AuditLogRecord;
+        };
         const [row] = await database
           .insert(studioAuditLogs)
           .values({ ...sanitized, createdAt: date(sanitized.createdAt) })
           .returning();
-        return dated<AuditLogRecord>(row);
+        return auditRecord(row);
       });
     },
 
@@ -972,26 +990,61 @@ export function createPostgresStudioRepositories(
           : await query
               .orderBy(desc(studioAuditLogs.createdAt), desc(studioAuditLogs.id))
               .limit(limit);
-        return rows.map((row) => dated<AuditLogRecord>(row));
+        return rows.map(auditRecord);
       });
     },
 
+    async lockAdminGovernance() {
+      await database.execute(
+        sql`select pg_advisory_xact_lock(hashtext('studio-admin-governance'))`,
+      );
+    },
+    async listAdmins() {
+      const rows = await database
+        .select()
+        .from(studioAdminUsers)
+        .orderBy(asc(studioAdminUsers.createdAt), asc(studioAdminUsers.id));
+      return rows.map((row) => dated<StudioAdminUser>(row));
+    },
+    async createAdmin(value) {
+      const [row] = await database
+        .insert(studioAdminUsers)
+        .values({ ...value, createdAt: date(value.createdAt), updatedAt: date(value.updatedAt) })
+        .returning();
+      return dated<StudioAdminUser>(row);
+    },
+    async updateAdmin(value) {
+      const [row] = await database
+        .update(studioAdminUsers)
+        .set({
+          displayName: value.displayName,
+          role: value.role,
+          status: value.status,
+          updatedAt: date(value.updatedAt),
+        })
+        .where(eq(studioAdminUsers.id, value.id))
+        .returning();
+      if (!row) throw new StudioRepositoryError('NOT_FOUND', '管理员不存在');
+      if (value.status === 'disabled')
+        await database
+          .update(studioAdminSessions)
+          .set({ revokedAt: date(value.updatedAt) })
+          .where(eq(studioAdminSessions.adminUserId, value.id));
+      return dated<StudioAdminUser>(row);
+    },
     async upsertDevelopmentAdmin(value) {
       return operation(async () => {
         const [row] = await database
           .insert(studioAdminUsers)
           .values({ ...value, createdAt: date(value.createdAt), updatedAt: date(value.updatedAt) })
-          .onConflictDoUpdate({
-            target: studioAdminUsers.id,
-            set: {
-              displayName: value.displayName,
-              role: value.role,
-              status: value.status,
-              updatedAt: date(value.updatedAt),
-            },
-          })
+          .onConflictDoNothing()
           .returning();
-        return dated<StudioAdminUser>(row);
+        if (row) return dated<StudioAdminUser>(row);
+        const [existing] = await database
+          .select()
+          .from(studioAdminUsers)
+          .where(eq(studioAdminUsers.id, value.id));
+        return dated<StudioAdminUser>(existing);
       });
     },
 

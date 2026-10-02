@@ -6,7 +6,12 @@ import type {
   StageProfileV2,
   StudioUserDirectoryEntry,
 } from '@answer-mystery/domain/growth';
-import type { StudioActor, StudioPermission } from '@answer-mystery/domain/studio-authoring';
+import {
+  hasPermission,
+  LEGACY_PERMISSION_TARGETS,
+  type StudioActor,
+  type StudioPermission,
+} from '@answer-mystery/domain/studio-authoring';
 import { StudioApplicationError } from './studio-errors';
 
 export interface StudioUserDirectoryQuery {
@@ -99,6 +104,41 @@ export interface StudioUserDetail {
   };
 }
 
+export type SupportUserSummaryDto = Pick<
+  StudioUserDirectoryEntry,
+  | 'ownerKind'
+  | 'ownerId'
+  | 'lifecycleStatus'
+  | 'accountStatus'
+  | 'displayName'
+  | 'loginName'
+  | 'firstSeenAt'
+  | 'registeredAt'
+  | 'lastActiveAt'
+>;
+export type StudioUserSummaryDto = SupportUserSummaryDto & Partial<StudioUserDirectoryEntry>;
+export type StudioUserDetailDto = Omit<StudioUserDetail, 'summary' | 'profile'> & {
+  readonly summary: StudioUserSummaryDto;
+  readonly profile: Omit<StudioUserProfileSummary, 'profileConfidence'> & {
+    readonly profileConfidence?: string | null;
+  };
+};
+
+/** Construct the Support DTO from an explicit whitelist; never copy the source object. */
+export function supportUserSummaryDto(entry: StudioUserDirectoryEntry): SupportUserSummaryDto {
+  return {
+    ownerKind: entry.ownerKind,
+    ownerId: entry.ownerId,
+    lifecycleStatus: entry.lifecycleStatus,
+    accountStatus: entry.accountStatus,
+    displayName: entry.displayName,
+    loginName: entry.loginName,
+    firstSeenAt: entry.firstSeenAt,
+    registeredAt: entry.registeredAt,
+    lastActiveAt: entry.lastActiveAt,
+  };
+}
+
 async function authorize(
   tx: GrowthRepositories,
   actor: StudioActor,
@@ -109,7 +149,12 @@ async function authorize(
     !admin ||
     admin.status !== 'active' ||
     admin.role !== actor.role ||
-    !actor.permissions.includes(permission)
+    !hasPermission(
+      admin,
+      LEGACY_PERMISSION_TARGETS[permission].resource,
+      LEGACY_PERMISSION_TARGETS[permission].action,
+      LEGACY_PERMISSION_TARGETS[permission].scope,
+    )
   ) {
     throw new StudioApplicationError('PERMISSION_DENIED', '当前管理员没有查看这些用户信息的权限。');
   }
@@ -188,7 +233,9 @@ export class StudioUserDirectoryService {
     const parsed = validatedQuery(input);
     return this.unitOfWork.run(async (tx) => {
       await authorize(tx, actor, 'VIEW_USERS');
-      return tx.userDirectory.list(parsed);
+      const page = await tx.userDirectory.list(parsed);
+      if (hasPermission(actor, 'USER', 'READ', 'ALL')) return page;
+      return { entries: page.entries.map(supportUserSummaryDto), total: page.total };
     });
   }
 
@@ -196,7 +243,7 @@ export class StudioUserDirectoryService {
     actor: StudioActor,
     ownerKind: 'anonymous' | 'user',
     ownerId: string,
-  ): Promise<StudioUserDetail> {
+  ): Promise<StudioUserDetailDto> {
     if (!['anonymous', 'user'].includes(ownerKind) || ownerId.length < 1 || ownerId.length > 200) {
       throw new StudioApplicationError('VALIDATION_FAILED', '用户标识不正确。');
     }
@@ -279,7 +326,7 @@ export class StudioUserDirectoryService {
           right.occurredAt.localeCompare(left.occurredAt) || right.id.localeCompare(left.id),
       );
 
-      return {
+      return scopeStudioUserDetail(actor, {
         summary,
         profile: profileSummary(latestProfile, profiles.length),
         lifecycle,
@@ -313,7 +360,55 @@ export class StudioUserDirectoryService {
           credentialsExposed: false,
           sessionSecretsExposed: false,
         },
-      };
+      });
     });
   }
+}
+
+export function scopeStudioUserDetail(
+  actor: StudioActor,
+  detail: StudioUserDetail,
+): StudioUserDetailDto {
+  if (hasPermission(actor, 'USER', 'READ', 'ALL')) return detail;
+  return {
+    summary: supportUserSummaryDto(detail.summary),
+    profile: {
+      available: false,
+      exploredWorldCount: 0,
+      completedTestFamilyCount: 0,
+      recentIdentities: [],
+      overallChange: null,
+      checkpointCount: 0,
+      generatedAt: null,
+    },
+    lifecycle: detail.lifecycle.flatMap((event): StudioUserLifecycleEvent[] => {
+      if (event.type === 'FIRST_SEEN' || event.type === 'REGISTERED')
+        return [{ type: event.type, id: event.id, occurredAt: event.occurredAt }];
+      if (event.type === 'CLAIM_CONTINUITY')
+        return [
+          {
+            type: event.type,
+            id: event.id,
+            occurredAt: event.occurredAt,
+            claimedAttemptCount: event.claimedAttemptCount,
+          },
+        ];
+      return [];
+    }),
+    rewards: [],
+    orders: [],
+    entitlements: detail.entitlements.map((entry) => ({
+      id: entry.id,
+      type: entry.type,
+      resourceId: entry.resourceId,
+      startsAt: entry.startsAt,
+      expiresAt: entry.expiresAt,
+      revokedAt: entry.revokedAt,
+    })),
+    privacy: {
+      answersExposed: false,
+      credentialsExposed: false,
+      sessionSecretsExposed: false,
+    },
+  };
 }

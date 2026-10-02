@@ -2,11 +2,12 @@ import { NextResponse, type NextRequest } from 'next/server';
 import {
   HttpBoundaryError,
   MOCK_AUTH_SESSION_COOKIE,
+  WEB_AUTH_SESSION_COOKIE,
   parseExactJsonObject,
   requireSameOriginJsonMutation,
 } from '../../../_server/http';
 import { requestCorrelationId, safeErrorCategory } from '../../../_server/production-logging';
-import { resolveMockPrincipal, routeErrorResponse } from '../../../_server/route-support';
+import { resolveBrowserPrincipal, routeErrorResponse } from '../../../_server/route-support';
 import { getServerRuntime } from '../../../_server/runtime';
 
 export async function POST(request: NextRequest) {
@@ -14,10 +15,14 @@ export async function POST(request: NextRequest) {
   const runtime = getServerRuntime();
   runtime.logger.record('info', 'user_data_export_requested', { correlationId, channel: 'web' });
   try {
-    requireSameOriginJsonMutation(request, runtime.config.applicationOrigin);
+    requireSameOriginJsonMutation(request, runtime.config);
     await parseExactJsonObject(request, [], 64);
-    const principal = await resolveMockPrincipal(request, runtime);
-    if (!principal || !request.cookies.has(MOCK_AUTH_SESSION_COOKIE)) {
+    const principal = await resolveBrowserPrincipal(request, runtime);
+    if (
+      !principal ||
+      (!request.cookies.has(WEB_AUTH_SESSION_COOKIE) &&
+        !request.cookies.has(MOCK_AUTH_SESSION_COOKIE))
+    ) {
       throw new HttpBoundaryError(401, 'authentication_required');
     }
     await runtime.rateLimiter.consume('data_export', `user:${principal.userId}`);

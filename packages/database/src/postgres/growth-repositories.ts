@@ -380,18 +380,30 @@ export function createGrowthRepositories(db: GrowthDatabase): GrowthRepositories
     },
     shares: {
       async findByCode(code) {
-        const [row] = await db.select().from(shareLinks).where(eq(shareLinks.publicCode, code));
+        const [row] = await db
+          .select()
+          .from(shareLinks)
+          .where(and(eq(shareLinks.publicCode, code), isNull(shareLinks.revokedAt)));
         return row ? shareModel(row) : undefined;
       },
       async findById(id) {
-        const [row] = await db.select().from(shareLinks).where(eq(shareLinks.id, id));
+        const [row] = await db
+          .select()
+          .from(shareLinks)
+          .where(and(eq(shareLinks.id, id), isNull(shareLinks.revokedAt)));
         return row ? shareModel(row) : undefined;
       },
       async findByRequest(owner, requestId) {
         const [row] = await db
           .select()
           .from(shareLinks)
-          .where(and(shareOwner(owner), eq(shareLinks.requestId, requestId)));
+          .where(
+            and(
+              shareOwner(owner),
+              eq(shareLinks.requestId, requestId),
+              isNull(shareLinks.revokedAt),
+            ),
+          );
         return row ? shareModel(row) : undefined;
       },
       async create(share) {
@@ -416,9 +428,12 @@ export function createGrowthRepositories(db: GrowthDatabase): GrowthRepositories
           .select()
           .from(referralAttributions)
           .where(
-            owner.kind === 'user'
-              ? eq(referralAttributions.inviteeId, owner.id)
-              : eq(referralAttributions.inviteeAnonymousId, owner.id),
+            and(
+              owner.kind === 'user'
+                ? eq(referralAttributions.inviteeId, owner.id)
+                : eq(referralAttributions.inviteeAnonymousId, owner.id),
+              isNull(referralAttributions.redactedAt),
+            ),
           );
         return row ? growthModel<ReferralAttribution>(row) : undefined;
       },
@@ -426,7 +441,9 @@ export function createGrowthRepositories(db: GrowthDatabase): GrowthRepositories
         const [row] = await db
           .select()
           .from(referralAttributions)
-          .where(eq(referralAttributions.inviteeId, id));
+          .where(
+            and(eq(referralAttributions.inviteeId, id), isNull(referralAttributions.redactedAt)),
+          );
         return row ? growthModel<ReferralAttribution>(row) : undefined;
       },
       async listForReconciliation(userId) {
@@ -443,11 +460,14 @@ export function createGrowthRepositories(db: GrowthDatabase): GrowthRepositories
             .select()
             .from(referralAttributions)
             .where(
-              or(
-                eq(referralAttributions.inviteeId, userId),
-                eq(referralAttributions.inviterId, userId),
-                inArray(referralAttributions.inviteeAnonymousId, guests),
-                inArray(referralAttributions.sourceShareId, ownShares),
+              and(
+                or(
+                  eq(referralAttributions.inviteeId, userId),
+                  eq(referralAttributions.inviterId, userId),
+                  inArray(referralAttributions.inviteeAnonymousId, guests),
+                  inArray(referralAttributions.sourceShareId, ownShares),
+                ),
+                isNull(referralAttributions.redactedAt),
               ),
             )
             .orderBy(referralAttributions.attributedAt, referralAttributions.id),

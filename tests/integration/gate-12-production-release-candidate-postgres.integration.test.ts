@@ -28,14 +28,17 @@ postgresSuite.sequential('Gate 12 real PostgreSQL production RC', () => {
     await db?.close();
   });
 
-  it('applies 0013 on a fresh database and keeps repeated migration runs idempotent', async () => {
+  it('keeps the Gate 12 schema compatible through the current additive migrations', async () => {
     const before = await db.sql`
       select created_at as "createdAt"
       from drizzle.__drizzle_migrations
       order by created_at
     `;
-    expect(before).toHaveLength(14);
-    expect(Number(before.at(-1)?.createdAt)).toBe(1788998400000);
+    expect(before).toHaveLength(18);
+    expect(before.map((row) => Number(row.createdAt))).toContain(1789874359958);
+    expect(before.map((row) => Number(row.createdAt))).toContain(1789910577185);
+    expect(before.map((row) => Number(row.createdAt))).toContain(1789953108335);
+    expect(Number(before.at(-1)?.createdAt)).toBe(1790899200000);
 
     await db.upgrade();
     await db.upgrade();
@@ -48,10 +51,10 @@ postgresSuite.sequential('Gate 12 real PostgreSQL production RC', () => {
     expect(after).toEqual(before);
     await expect(db.cloud.schemaCompatibility()).resolves.toMatchObject({
       compatible: true,
-      requiredMigrationTag: '0013_gate_12_production_release_candidate',
-      requiredMigrationTimestamp: 1788998400000,
-      currentMigrationTimestamp: 1788998400000,
-      appliedMigrationCount: 14,
+      requiredMigrationTag: '0017_gate14a_admin_governance',
+      requiredMigrationTimestamp: 1790899200000,
+      currentMigrationTimestamp: 1790899200000,
+      appliedMigrationCount: 18,
     });
   });
 
@@ -255,7 +258,7 @@ postgresSuite.sequential('Gate 12 real PostgreSQL production RC', () => {
       expect(readiness.ready).toBe(true);
       expect(readiness.checks.schemaCompatibility).toMatchObject({
         compatible: true,
-        requiredMigrationTag: '0013_gate_12_production_release_candidate',
+        requiredMigrationTag: '0017_gate14a_admin_governance',
       });
       expect(readiness.checks.rateLimitStore).toMatchObject({
         ready: true,

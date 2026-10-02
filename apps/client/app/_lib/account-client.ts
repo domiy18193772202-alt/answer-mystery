@@ -11,6 +11,8 @@ export interface AccountIdentity {
 export interface IdentityStatus {
   readonly state: 'EMPTY' | 'GUEST' | 'AUTHENTICATED';
   readonly localAuthAvailable: boolean;
+  readonly credentialAuthAvailable?: boolean;
+  readonly credentialAuthKind?: 'web' | 'local_review' | null;
   readonly account?: AccountIdentity | null;
 }
 
@@ -118,7 +120,12 @@ async function readIdentity(): Promise<IdentityStatus> {
       error.status === 401 &&
       error.code === 'authentication_required'
     ) {
-      return { state: 'EMPTY', localAuthAvailable: true };
+      return {
+        state: 'EMPTY',
+        localAuthAvailable: true,
+        credentialAuthAvailable: true,
+        credentialAuthKind: 'web',
+      };
     }
     throw error;
   }
@@ -152,9 +159,14 @@ export function accountErrorMessage(error: unknown): string {
     const messages: Record<string, string> = {
       invalid_account_input: '请检查登录名、昵称和密码后再试。',
       login_name_unavailable: '这个登录名暂时不能使用，请换一个再试。',
+      registration_unavailable: '暂时无法使用这个登录名创建账号，请换一个再试。',
       invalid_credentials: '登录名或密码不正确，请重新输入。',
+      invalid_recovery_input: '请检查登录名、恢复密钥和新密码后再试。',
+      invalid_recovery: '登录名或恢复密钥不正确，请重新输入。',
       rate_limited: '尝试次数有些多，请稍后再试。',
       local_account_unavailable: '当前环境没有开放账户登录。',
+      web_credential_auth_unavailable: '账号服务暂时不可用，请稍后再试。',
+      account_deletion_confirmation_required: '请完整填写账号名，并确认永久注销。',
       guest_session_unavailable: '账户已登录，但刚才的游客记录已失效。请返回档案查看已有记录。',
       claim_unavailable: '账户已登录，但刚才的记录不能归档到这个账号。',
       claim_retryable: '账户已登录，保存刚才记录时遇到短暂问题。请重试保存。',

@@ -8,7 +8,7 @@ import type {
 } from './contracts';
 import type { GenderPreference } from '../world-experience';
 
-export const USER_DATA_EXPORT_SCHEMA_VERSION = 1 as const;
+export const USER_DATA_EXPORT_SCHEMA_VERSION = 2 as const;
 
 export interface ExportedAccountMetadata {
   readonly status: UserStatus;
@@ -26,6 +26,13 @@ export interface ExportedAuthSessionMetadata {
   readonly createdAt: Instant;
   readonly expiresAt: Instant;
   readonly revokedAt: Instant | null;
+}
+
+export interface ExportedWebCredentialProfile {
+  readonly loginName: string;
+  readonly displayName: string;
+  readonly createdAt: Instant;
+  readonly updatedAt: Instant;
 }
 
 export interface ExportedClaimMetadata {
@@ -119,6 +126,34 @@ export interface ExportedEntitlement {
   readonly createdAt: Instant;
 }
 
+export interface ExportedAnalyticsEvent {
+  readonly id: string;
+  readonly name: string;
+  readonly worldId: string | null;
+  readonly testId: string | null;
+  readonly version: string | null;
+  readonly occurredAt: Instant;
+}
+
+export interface ExportedPaymentMetadata {
+  readonly orderId: string;
+  readonly provider: string;
+  readonly status: string;
+  readonly createdAt: Instant;
+  readonly completedAt: Instant | null;
+}
+
+export interface ExportedRewardLedgerEntry {
+  readonly id: string;
+  readonly kind: string;
+  readonly amount: number;
+  readonly reason: string;
+  readonly sourceType: string;
+  readonly sourceId: string;
+  readonly reversesEntryId: string | null;
+  readonly createdAt: Instant;
+}
+
 export interface ExportedAccountLifecycleMetadata {
   readonly status: string;
   readonly requestedAt: Instant;
@@ -132,6 +167,7 @@ export interface UserDataExportRecords {
   readonly account: ExportedAccountMetadata;
   readonly authIdentities: readonly ExportedAuthIdentityMetadata[];
   readonly authSessions: readonly ExportedAuthSessionMetadata[];
+  readonly webCredentialProfiles: readonly ExportedWebCredentialProfile[];
   readonly claims: readonly ExportedClaimMetadata[];
   readonly attempts: readonly ExportedAttempt[];
   readonly answers: readonly ExportedAnswer[];
@@ -140,7 +176,10 @@ export interface UserDataExportRecords {
   readonly profileSources: readonly ExportedProfileSource[];
   readonly shares: readonly ExportedShare[];
   readonly referrals: readonly ExportedReferral[];
+  readonly analyticsEvents: readonly ExportedAnalyticsEvent[];
   readonly orders: readonly ExportedOrder[];
+  readonly paymentMetadata: readonly ExportedPaymentMetadata[];
+  readonly rewardLedger: readonly ExportedRewardLedgerEntry[];
   readonly entitlements: readonly ExportedEntitlement[];
   readonly accountLifecycle: readonly ExportedAccountLifecycleMetadata[];
 }

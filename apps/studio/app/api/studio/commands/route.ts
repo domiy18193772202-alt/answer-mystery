@@ -1,3 +1,4 @@
+import { commandPermission } from '@answer-mystery/domain/studio-authoring';
 import { studioCommandSchema } from '@answer-mystery/schemas';
 import {
   assertExactOrigin,
@@ -24,17 +25,13 @@ export async function POST(request: Request) {
     const runtimeState = getStudioRuntime();
     const actor = await runtimeState.auth.authenticate(tokenFrom(request));
     const command = await parseStrictJson(request, studioCommandSchema);
-    const permission =
-      command.action === 'publishTest' || command.action === 'offlineTest'
-        ? 'PUBLISH_CONTENT'
-        : command.action === 'simulate' ||
-            command.action === 'validateTest' ||
-            command.action === 'validateContentPack' ||
-            command.action === 'dryRunContentPack' ||
-            command.action === 'exportContentPack'
-          ? 'VIEW_CONTENT'
-          : 'EDIT_CONTENT';
-    runtimeState.auth.require(actor, permission);
+    const permission = commandPermission(command.action);
+    runtimeState.auth.requirePermission(
+      actor,
+      permission.resource,
+      permission.action,
+      permission.scope,
+    );
 
     const result =
       command.action === 'importThreeKingdoms'

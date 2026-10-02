@@ -112,7 +112,7 @@ export function StudioPreviewFrame({ studioOrigin }: { studioOrigin: string }) {
           onRetake={() => undefined}
           saved={false}
           claimedFromGuest={false}
-          mockAuthEnabled={false}
+          accountSaveEnabled={false}
         />
       )}
     </div>

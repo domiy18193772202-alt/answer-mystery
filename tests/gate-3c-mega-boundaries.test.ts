@@ -228,11 +228,19 @@ describe('Gate 3C MEGA HTTP boundary matrix', () => {
       'content-type': contentType,
     });
     if (allowed) {
-      expect(() => requireSameOriginJsonMutation(request, ORIGIN)).not.toThrow();
+      expect(() =>
+        requireSameOriginJsonMutation(request, {
+          applicationOrigin: ORIGIN,
+          trustedProxy: false,
+        }),
+      ).not.toThrow();
     } else {
-      expect(() => requireSameOriginJsonMutation(request, ORIGIN)).toThrowError(
-        expect.objectContaining({ status: 415, code: 'json_required' }),
-      );
+      expect(() =>
+        requireSameOriginJsonMutation(request, {
+          applicationOrigin: ORIGIN,
+          trustedProxy: false,
+        }),
+      ).toThrowError(expect.objectContaining({ status: 415, code: 'json_required' }));
     }
   });
 
@@ -248,23 +256,29 @@ describe('Gate 3C MEGA HTTP boundary matrix', () => {
       headers: {
         ...(origin ? { origin } : {}),
         'content-type': 'application/json',
-        host: 'attacker.example',
-        'x-forwarded-host': 'attacker.example',
       },
       body: '{}',
     });
-    expect(() => requireSameOriginJsonMutation(request, ORIGIN)).toThrowError(
-      expect.objectContaining({ status: 403 }),
-    );
+    expect(() =>
+      requireSameOriginJsonMutation(request, {
+        applicationOrigin: ORIGIN,
+        trustedProxy: false,
+      }),
+    ).toThrowError(expect.objectContaining({ status: 403 }));
   });
 
-  it('uses only the configured origin even when Host and forwarded Host are attacker-controlled', () => {
+  it('rejects attacker-controlled Host and forwarded Host headers', () => {
     const request = mutationRequest('/api/example', '{}', undefined, {
       host: 'attacker.example',
       'x-forwarded-host': 'attacker.example',
       'x-forwarded-proto': 'https',
     });
-    expect(() => requireSameOriginJsonMutation(request, ORIGIN)).not.toThrow();
+    expect(() =>
+      requireSameOriginJsonMutation(request, {
+        applicationOrigin: ORIGIN,
+        trustedProxy: false,
+      }),
+    ).toThrowError(expect.objectContaining({ status: 400, code: 'host_rejected' }));
   });
 
   it('rejects declared and actual JSON bodies above the 4 KiB boundary', async () => {

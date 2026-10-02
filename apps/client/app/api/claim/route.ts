@@ -9,20 +9,22 @@ import {
 import {
   clearGuestCookie,
   jsonNoStore,
-  resolveMockPrincipal,
+  resolveBrowserPrincipal,
   routeErrorResponse,
 } from '../../_server/route-support';
 import { getServerRuntime } from '../../_server/runtime';
+import { requestCorrelationId, safeErrorCategory } from '../../_server/production-logging';
 
 export async function POST(request: NextRequest) {
   const runtime = getServerRuntime();
+  const correlationId = requestCorrelationId(request);
   try {
-    requireSameOriginJsonMutation(request, runtime.config.applicationOrigin);
+    requireSameOriginJsonMutation(request, runtime.config);
     const body = await parseExactJsonObject(request, ['idempotencyKey']);
     if (typeof body.idempotencyKey !== 'string') {
       throw new HttpBoundaryError(400, 'invalid_body');
     }
-    const principal = await resolveMockPrincipal(request, runtime);
+    const principal = await resolveBrowserPrincipal(request, runtime);
     await runtime.rateLimiter.consume(
       'claim_attempt',
       principal?.userId ?? requestRateSubject(request, runtime.config),
@@ -42,8 +44,19 @@ export async function POST(request: NextRequest) {
       claimedAttemptCount: claim.claimedAttemptCount,
     });
     clearGuestCookie(response, request, runtime);
+    runtime.logger.record('info', 'guest_claim_succeeded', {
+      correlationId,
+      channel: 'web',
+      outcome: claim.outcome,
+      claimedAttemptCount: claim.claimedAttemptCount,
+    });
     return response;
   } catch (error) {
+    runtime.logger.record('warn', 'guest_claim_failed', {
+      correlationId,
+      channel: 'web',
+      failureClass: safeErrorCategory(error),
+    });
     return routeErrorResponse(error);
   }
 }

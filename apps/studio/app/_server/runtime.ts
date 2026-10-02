@@ -4,6 +4,7 @@ import {
   GrowthOperationsService,
   PublishedContentService,
   StudioAuthService,
+  StudioAdminGovernanceService,
   StudioAuthoringService,
   StudioPublicationService,
   StudioSimulationService,
@@ -40,6 +41,7 @@ function createRuntime() {
     growth: new GrowthOperationsService(growthPersistence.unitOfWork),
     users: new StudioUserDirectoryService(growthPersistence.unitOfWork),
     persistence,
+    governance: new StudioAdminGovernanceService(persistence),
     auth: new StudioAuthService({
       persistence,
       environment: config.environment,

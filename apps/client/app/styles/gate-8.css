@@ -605,6 +605,25 @@
   box-shadow: 0 0 0 3px rgb(154 117 64 / 23%);
 }
 
+.account-form-card form .account-confirmation,
+.account-overview-card .account-confirmation {
+  display: flex;
+  min-height: 2.75rem;
+  gap: var(--space-2);
+  align-items: center;
+  cursor: pointer;
+}
+
+.account-form-card .account-confirmation input[type='checkbox'],
+.account-overview-card .account-confirmation input[type='checkbox'] {
+  flex: 0 0 1.125rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  min-height: 1.125rem;
+  padding: 0;
+  accent-color: #765625;
+}
+
 .account-form-card form label small,
 .account-local-note {
   color: var(--color-muted-on-light);
@@ -670,6 +689,34 @@
 
 .account-overview-card h1 {
   font-size: clamp(3rem, 6vw, 5.7rem);
+}
+
+.account-recovery-card h1 {
+  max-width: 12ch;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.account-recovery-key {
+  max-width: 100%;
+  padding: var(--space-4);
+  border: var(--border-hairline-light);
+  background: #fffdf8;
+}
+
+.account-recovery-key code {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.account-overview-card button:not(.primary-cta, .secondary-cta, .back-button) {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: 0.25rem;
 }
 
 .account-overview-card dl {
@@ -845,6 +892,9 @@
   .account-overview-card {
     padding: var(--space-5);
   }
+  .account-recovery-card h1 {
+    font-size: clamp(2.1rem, 10vw, 2.8rem);
+  }
   .account-form-switch,
   .growth-saved-note {
     align-items: stretch;
@@ -894,6 +944,12 @@
   }
   .gate8-public-profile dl {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 390px) {
+  .account-recovery-card h1 {
+    font-size: clamp(2rem, 9.5vw, 2.35rem);
   }
 }
 

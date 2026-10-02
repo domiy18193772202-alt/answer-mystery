@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { contentPackSchema, type ContentPack } from '@answer-mystery/schemas';
+import { hasPermission } from '@answer-mystery/domain/studio-authoring';
 import { useStudioLive } from './studio-live-context';
 import { EmptyState, FormField, PageHeader, StatusChip } from './studio-ui';
 
@@ -198,6 +199,7 @@ export function ContentPackView() {
   const runPackCommand = async (
     action: 'validateContentPack' | 'dryRunContentPack' | 'importContentPack',
   ) => {
+    if (action === 'importContentPack' && !hasPermission(data.actor, 'TEST', 'UPDATE')) return;
     const parsed = parsePackText(packText);
     setLocalMessage(parsed.message);
     if (!parsed.pack) return;
@@ -330,14 +332,16 @@ export function ContentPackView() {
             >
               预检查
             </button>
-            <button
-              className="studio-button studio-button--primary"
-              disabled={!packText || status.state === 'saving'}
-              onClick={() => swallow(runPackCommand('importContentPack'))}
-              type="button"
-            >
-              导入为草稿
-            </button>
+            {hasPermission(data.actor, 'TEST', 'UPDATE') && (
+              <button
+                className="studio-button studio-button--primary"
+                disabled={!packText || status.state === 'saving'}
+                onClick={() => swallow(runPackCommand('importContentPack'))}
+                type="button"
+              >
+                导入为草稿
+              </button>
+            )}
             <button className="studio-button" disabled={!packText} onClick={download} type="button">
               下载当前 JSON
             </button>

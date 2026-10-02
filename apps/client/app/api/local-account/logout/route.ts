@@ -15,7 +15,7 @@ import { getServerRuntime } from '../../../_server/runtime';
 export async function POST(request: NextRequest) {
   const runtime = getServerRuntime();
   try {
-    requireSameOriginJsonMutation(request, runtime.config.applicationOrigin);
+    requireSameOriginJsonMutation(request, runtime.config);
     await parseExactJsonObject(request, []);
     if (!runtime.mockAuth) throw new HttpBoundaryError(404, 'local_account_unavailable');
     await runtime.mockAuth.revoke(request.cookies.get(MOCK_AUTH_SESSION_COOKIE)?.value);

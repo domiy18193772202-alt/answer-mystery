@@ -1361,3 +1361,41 @@
     transform: none;
   }
 }
+.admin-governance-page {
+  margin: 28px;
+  overflow-x: auto;
+}
+
+.admin-governance-page form,
+.admin-governance-page label {
+  display: grid;
+  gap: 12px;
+  margin-block: 16px;
+}
+
+.admin-governance-page input,
+.admin-governance-page select,
+.admin-governance-page textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--studio-border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.admin-governance-page table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-governance-page th,
+.admin-governance-page td {
+  padding: 12px;
+  border-bottom: 1px solid var(--studio-border);
+  vertical-align: top;
+}
+
+.studio-navigation-group > a + a {
+  padding-left: 30px;
+  font-size: 13px;
+}

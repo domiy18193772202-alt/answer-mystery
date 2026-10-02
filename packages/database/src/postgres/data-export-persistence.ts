@@ -1,5 +1,6 @@
 import type {
   ExportedAccountLifecycleMetadata,
+  ExportedAnalyticsEvent,
   ExportedAnswer,
   ExportedAttempt,
   ExportedAuthIdentityMetadata,
@@ -7,11 +8,14 @@ import type {
   ExportedClaimMetadata,
   ExportedEntitlement,
   ExportedOrder,
+  ExportedPaymentMetadata,
   ExportedProfileSnapshot,
   ExportedProfileSource,
   ExportedReferral,
+  ExportedRewardLedgerEntry,
   ExportedResultSnapshot,
   ExportedShare,
+  ExportedWebCredentialProfile,
   UserDataExportReader,
 } from '@answer-mystery/domain/cloud-identity';
 import type { Sql, TransactionSql } from 'postgres';
@@ -56,6 +60,16 @@ async function readInTransaction(sql: Sql | TransactionSql, userId: string, limi
     from auth_session_credentials
     where user_id = ${userId}
     order by created_at, id
+    limit ${limit}
+  `;
+  const webCredentialRows = await sql<QueryRow[]>`
+    select credential.login_name_normalized as "loginName",
+      credential.display_name as "displayName", credential.created_at as "createdAt",
+      credential.updated_at as "updatedAt"
+    from web_credentials credential
+    join auth_identities identity on identity.id = credential.auth_identity_id
+    where identity.user_id = ${userId}
+    order by credential.created_at, credential.id
     limit ${limit}
   `;
   const claimRows = await sql<QueryRow[]>`
@@ -220,6 +234,23 @@ async function readInTransaction(sql: Sql | TransactionSql, userId: string, limi
     order by created_at, id
     limit ${limit}
   `;
+  const paymentRows = await sql<QueryRow[]>`
+    select payment.order_id as "orderId", payment.provider, payment.status,
+      payment.created_at as "createdAt", payment.completed_at as "completedAt"
+    from payment_attempts payment
+    join orders customer_order on customer_order.id = payment.order_id
+    where customer_order.buyer_id = ${userId}
+    order by payment.created_at, payment.id
+    limit ${limit}
+  `;
+  const rewardRows = await sql<QueryRow[]>`
+    select id, kind, amount, reason, source_type as "sourceType", source_id as "sourceId",
+      reverses_entry_id as "reversesEntryId", created_at as "createdAt"
+    from reward_ledger
+    where owner_id = ${userId}
+    order by created_at, id
+    limit ${limit}
+  `;
   const entitlementRows = await sql<QueryRow[]>`
     select id, product_id as "productId", type, resource_id as "resourceId",
       starts_at as "startsAt", expires_at as "expiresAt", source_type as "sourceType",
@@ -239,6 +270,31 @@ async function readInTransaction(sql: Sql | TransactionSql, userId: string, limi
     order by requested_at, id
     limit ${limit}
   `;
+  const analyticsRows = await sql<QueryRow[]>`
+    select event.id, event.name, event.world_id as "worldId", event.test_id as "testId",
+      event.version, event.occurred_at as "occurredAt"
+    from analytics_events event
+    where event.user_id = ${userId}
+      or exists (
+        select 1 from identity_claims claim
+        where claim.target_user_id = ${userId}
+          and claim.anonymous_identity_id = event.anonymous_id
+      )
+      or exists (
+        select 1 from share_links share
+        where share.id = event.share_id
+          and (
+            share.owner_id = ${userId}
+            or exists (
+              select 1 from identity_claims claim
+              where claim.target_user_id = ${userId}
+                and claim.anonymous_identity_id = share.anonymous_owner_id
+            )
+          )
+      )
+    order by event.occurred_at, event.id
+    limit ${limit}
+  `;
 
   const account = normalizeRows<{ readonly status: 'active'; readonly createdAt: string }>(
     accountRows,
@@ -256,6 +312,10 @@ async function readInTransaction(sql: Sql | TransactionSql, userId: string, limi
       'expiresAt',
       'revokedAt',
     ]),
+    webCredentialProfiles: normalizeRows<ExportedWebCredentialProfile>(webCredentialRows, [
+      'createdAt',
+      'updatedAt',
+    ]),
     claims: normalizeRows<ExportedClaimMetadata>(claimRows, ['completedAt']),
     attempts: normalizeRows<ExportedAttempt>(attemptRows, ['startedAt', 'completedAt']),
     answers: normalizeRows<ExportedAnswer>(answerRows, ['answeredAt']),
@@ -264,7 +324,13 @@ async function readInTransaction(sql: Sql | TransactionSql, userId: string, limi
     profileSources: normalizeRows<ExportedProfileSource>(profileSourceRows, []),
     shares: normalizeRows<ExportedShare>(shareRows, ['createdAt']),
     referrals: normalizeRows<ExportedReferral>(referralRows, ['attributedAt', 'qualifiedAt']),
+    analyticsEvents: normalizeRows<ExportedAnalyticsEvent>(analyticsRows, ['occurredAt']),
     orders: normalizeRows<ExportedOrder>(orderRows, ['createdAt', 'expiresAt', 'paidAt']),
+    paymentMetadata: normalizeRows<ExportedPaymentMetadata>(paymentRows, [
+      'createdAt',
+      'completedAt',
+    ]),
+    rewardLedger: normalizeRows<ExportedRewardLedgerEntry>(rewardRows, ['createdAt']),
     entitlements: normalizeRows<ExportedEntitlement>(entitlementRows, [
       'startsAt',
       'expiresAt',

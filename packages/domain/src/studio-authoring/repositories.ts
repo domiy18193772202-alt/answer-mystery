@@ -120,6 +120,10 @@ export interface StudioAuthoringRepository {
 }
 
 export interface StudioAdminRepository {
+  listAdmins(): Promise<readonly StudioAdminUser[]>;
+  createAdmin(value: StudioAdminUser): Promise<StudioAdminUser>;
+  updateAdmin(value: StudioAdminUser): Promise<StudioAdminUser>;
+  lockAdminGovernance(): Promise<void>;
   upsertDevelopmentAdmin(value: StudioAdminUser): Promise<StudioAdminUser>;
   findAdminById(id: string): Promise<StudioAdminUser | undefined>;
   createAdminSession(value: StudioAdminSession): Promise<StudioAdminSession>;

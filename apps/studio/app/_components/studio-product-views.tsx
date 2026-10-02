@@ -2,6 +2,13 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useState } from 'react';
+import { hasPermission, TEST_STATUSES } from '@answer-mystery/domain/studio-authoring';
+import {
+  filterStudioContent,
+  findingDestination,
+  type ContentFilters,
+} from './studio-content-operations';
 import type {
   PublicationValidationReport,
   StudioAuthoringSnapshot,
@@ -130,7 +137,15 @@ function workflowHealth(
 
 export function ContentCenterView() {
   const { data } = useStudioLive();
+  const [filters, setFilters] = useState<ContentFilters>({
+    query: '',
+    worldId: '',
+    status: '',
+    problem: 'ALL',
+  });
   if (!data) return null;
+  const canEdit = hasPermission(data.actor, 'TEST', 'UPDATE');
+  const tests = filterStudioContent(data.snapshot.tests, data.validations, filters);
   return (
     <div className="studio-page content-center-page">
       <PageHeader
@@ -138,24 +153,87 @@ export function ContentCenterView() {
         title="秘境内容中心"
         description="从一个秘境出发，连续完成题目、人物、结果、素材、预览和发布检查。日常编辑不需要理解底层数据表。"
         actions={
-          <Link className="studio-button" href="/system/content-import">
-            导入已有内容
-          </Link>
+          canEdit ? (
+            <Link className="studio-button" href="/system/content-import">
+              导入已有内容
+            </Link>
+          ) : null
         }
       />
+      <form
+        className="user-directory-filters"
+        role="search"
+        onSubmit={(event) => event.preventDefault()}
+      >
+        <label>
+          <span>名称搜索</span>
+          <input
+            value={filters.query}
+            onChange={(event) => setFilters({ ...filters, query: event.target.value })}
+          />
+        </label>
+        <label>
+          <span>世界</span>
+          <select
+            value={filters.worldId}
+            onChange={(event) => setFilters({ ...filters, worldId: event.target.value })}
+          >
+            <option value="">全部世界</option>
+            {data.snapshot.worlds.map((world) => (
+              <option key={world.id} value={world.id}>
+                {world.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <span>状态</span>
+          <select
+            value={filters.status}
+            onChange={(event) => setFilters({ ...filters, status: event.target.value })}
+          >
+            <option value="">全部状态</option>
+            {TEST_STATUSES.map((value) => (
+              <option key={value} value={value}>
+                {TEST_STATUS_LABELS[value]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <span>校验问题</span>
+          <select
+            value={filters.problem}
+            onChange={(event) =>
+              setFilters({ ...filters, problem: event.target.value as ContentFilters['problem'] })
+            }
+          >
+            <option value="ALL">全部内容</option>
+            <option value="BLOCKER">存在阻断项</option>
+            <option value="PROBLEM">存在阻断或质量提示</option>
+          </select>
+        </label>
+      </form>
+      <p role="status">
+        当前显示 {tests.length} / {data.snapshot.tests.length} 项内容。
+      </p>
       {data.snapshot.tests.length === 0 ? (
         <EmptyState
           title="还没有秘境内容"
           description="可以从高级工具导入经过验证的内容，或在基础信息页新建内容。导入后仍需人工检查，不会自动上线。"
           action={
-            <Link className="studio-button studio-button--primary" href="/system">
-              前往高级工具
-            </Link>
+            canEdit ? (
+              <Link className="studio-button studio-button--primary" href="/system/content-import">
+                前往高级工具
+              </Link>
+            ) : undefined
           }
         />
+      ) : tests.length === 0 ? (
+        <EmptyState title="没有匹配的内容" description="请调整名称、世界、状态或校验问题筛选。" />
       ) : (
         <div className="content-product-grid">
-          {data.snapshot.tests.map((test) => {
+          {tests.map((test) => {
             const context = testContext(data.snapshot, test.id)!;
             const validation = data.validations[test.id];
             const health = workflowHealth(
@@ -219,7 +297,7 @@ export function ContentCenterView() {
                       className="studio-button studio-button--primary"
                       href={`/content/${encodeURIComponent(test.slug)}/basics`}
                     >
-                      继续编辑
+                      {canEdit ? '继续编辑' : '查看内容'}
                     </Link>
                   </div>
                 </div>
@@ -572,6 +650,9 @@ function PublishStage({
   readonly testSlug: string;
   readonly version: number | null;
 }) {
+  const { data } = useStudioLive();
+  const test = data?.snapshot.tests.find((entry) => entry.slug === testSlug);
+  const canPublish = !!data && hasPermission(data.actor, 'PUBLICATION', 'PUBLISH');
   const findings = [...(validation?.blockers ?? []), ...(validation?.warnings ?? [])];
   return (
     <div className="publish-readiness">
@@ -596,6 +677,9 @@ function PublishStage({
               <StatusChip tone="warning">{VALIDATION_SEVERITY_LABELS[finding.severity]}</StatusChip>
               <strong>{finding.message}</strong>
               <small>{finding.path}</small>
+              {data && test ? (
+                <Link href={findingDestination(data.snapshot, test.id, finding)}>定位内容</Link>
+              ) : null}
             </article>
           ))
         )}
@@ -604,9 +688,11 @@ function PublishStage({
         <Link className="studio-button" href={`/tests/${testSlug}`}>
           返回修改内容
         </Link>
-        <Link className="studio-button studio-button--primary" href="/validation">
-          打开发布审阅
-        </Link>
+        {canPublish ? (
+          <Link className="studio-button studio-button--primary" href="/validation">
+            打开发布审阅
+          </Link>
+        ) : null}
       </div>
     </div>
   );
@@ -614,6 +700,15 @@ function PublishStage({
 
 export function SystemHubView() {
   const groups = [
+    {
+      title: '管理员与权限',
+      description: '查看后台账号、分配岗位角色，追溯每次权限和管理员变更。',
+      links: [
+        ['管理员', '/system/admins'],
+        ['权限管理', '/system/roles'],
+        ['操作日志', '/audit'],
+      ],
+    },
     {
       title: '内容配置工具',
       description: '适合内容规则维护与专项复核，日常运营无需进入。',
@@ -651,9 +746,9 @@ export function SystemHubView() {
   return (
     <div className="studio-page system-hub-page">
       <PageHeader
-        eyebrow="系统与高级设置"
-        title="高级工具"
-        description="这里集中放置发布记录、内容设置和问题排查工具。普通运营人员不需要每天操作。"
+        eyebrow="系统 / 治理"
+        title="系统治理"
+        description="管理后台访问权限与操作记录，内容配置工具按权限开放。"
       />
       <div className="system-hub-grid">
         {groups.map((group) => (

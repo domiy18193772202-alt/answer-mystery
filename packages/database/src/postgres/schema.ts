@@ -76,7 +76,10 @@ export const authIdentities = pgTable(
     disabledAt: utcTimestamp('disabled_at'),
   },
   (table) => [
-    check('auth_identities_provider_check', sql`${table.provider} in ('mock', 'wechat', 'phone')`),
+    check(
+      'auth_identities_provider_check',
+      sql`${table.provider} in ('mock', 'wechat', 'phone', 'web_credentials')`,
+    ),
     uniqueIndex('auth_identities_provider_subject_uidx').on(table.provider, table.providerSubject),
     index('auth_identities_user_idx').on(table.userId),
   ],
@@ -115,6 +118,47 @@ export const localMockCredentials = pgTable(
       'local_mock_credentials_secret_material_check',
       sql`char_length(${table.passwordHash}) >= 40 and char_length(${table.passwordSalt}) >= 20`,
     ),
+  ],
+);
+
+export const webCredentials = pgTable(
+  'web_credentials',
+  {
+    id: text('id').primaryKey(),
+    authIdentityId: text('auth_identity_id')
+      .notNull()
+      .references(() => authIdentities.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
+    loginNameNormalized: text('login_name_normalized').notNull(),
+    displayName: text('display_name').notNull(),
+    passwordHash: text('password_hash').notNull(),
+    passwordSalt: text('password_salt').notNull(),
+    passwordHashAlgorithm: text('password_hash_algorithm').notNull(),
+    recoveryHash: text('recovery_hash').notNull(),
+    recoverySalt: text('recovery_salt').notNull(),
+    recoveryHashAlgorithm: text('recovery_hash_algorithm').notNull(),
+    createdAt: utcTimestamp('created_at').notNull(),
+    updatedAt: utcTimestamp('updated_at').notNull(),
+  },
+  (table) => [
+    uniqueIndex('web_credentials_auth_identity_unique').on(table.authIdentityId),
+    uniqueIndex('web_credentials_login_name_unique').on(table.loginNameNormalized),
+    check(
+      'web_credentials_login_name_check',
+      sql`${table.loginNameNormalized} ~ '^[a-z0-9][a-z0-9._-]{2,31}$'`,
+    ),
+    check(
+      'web_credentials_display_name_check',
+      sql`char_length(${table.displayName}) between 1 and 40`,
+    ),
+    check(
+      'web_credentials_hash_algorithm_check',
+      sql`${table.passwordHashAlgorithm} = 'scrypt-v2-hmac-sha256' and ${table.recoveryHashAlgorithm} = 'scrypt-v2-hmac-sha256'`,
+    ),
+    check(
+      'web_credentials_secret_material_check',
+      sql`char_length(${table.passwordHash}) >= 40 and char_length(${table.passwordSalt}) >= 20 and char_length(${table.recoveryHash}) >= 40 and char_length(${table.recoverySalt}) >= 20`,
+    ),
+    check('web_credentials_time_order_check', sql`${table.updatedAt} >= ${table.createdAt}`),
   ],
 );
 
@@ -1063,6 +1107,8 @@ export const studioAuditLogs = pgTable(
       .notNull()
       .references(() => studioAdminUsers.id, { onDelete: 'restrict', onUpdate: 'restrict' }),
     action: text('action').notNull(),
+    roleSnapshot: text('role_snapshot'),
+    requestId: text('request_id'),
     entityType: text('entity_type').notNull(),
     entityId: text('entity_id').notNull(),
     before: jsonb('before').$type<unknown>(),
@@ -1110,6 +1156,7 @@ export const gate3cSchema = {
   users,
   authIdentities,
   localMockCredentials,
+  webCredentials,
   guestSessionCredentials,
   authSessionCredentials,
   accountDeletionRequests,

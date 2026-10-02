@@ -13,6 +13,7 @@
     "db:migrate:status": "node scripts/migration-status.mjs",
     "db:migrate:dry-run": "node scripts/migration-dry-run.mjs",
     "db:migrate:production": "node scripts/migrate-production.mjs",
+    "db:migrate:production:status": "node scripts/migration-status-production.mjs",
     "db:check": "node scripts/check.mjs",
     "db:test:reset": "node scripts/guarded-reset.mjs"
   },

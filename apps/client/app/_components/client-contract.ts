@@ -14,12 +14,24 @@ export type ScreenId =
   | 'account'
   | 'account-register'
   | 'account-login'
+  | 'account-recover'
+  | 'account-cancellation'
+  | 'privacy'
+  | 'terms'
+  | 'support'
   | 'mystery'
   | 'historical-result'
   | 'collection'
   | 'worlds';
 export type MotionMode = 'system' | 'full' | 'reduced';
 export type NavigationId = 'explore' | 'discover' | 'collection' | 'mine';
+
+export interface PublicPolicyView {
+  readonly operatorName: string | null;
+  readonly supportEmail: string | null;
+  readonly effectiveDate: string | null;
+  readonly icpNumber: string | null;
+}
 
 export type World = {
   id: WorldId;
@@ -113,7 +125,12 @@ export function resultVisualFor(characterId: string, displayName: string) {
 export function screenFromPath(path: string): ScreenId {
   if (path === '/account/register') return 'account-register';
   if (path === '/account/login') return 'account-login';
+  if (path === '/account/recover') return 'account-recover';
+  if (path === '/account/cancellation') return 'account-cancellation';
   if (path === '/account') return 'account';
+  if (path === '/legal/privacy') return 'privacy';
+  if (path === '/legal/terms') return 'terms';
+  if (path === '/support') return 'support';
   if (/^\/s\/[A-Za-z0-9_-]{43}$/.test(path)) return 'public-share';
   if (path === '/my-mystery/energy') return 'energy';
   if (path === '/my-mystery/benefits' || path.startsWith('/offer/')) return 'benefits';
@@ -150,6 +167,11 @@ export function isArchiveScreen(screen: ScreenId) {
     'account',
     'account-register',
     'account-login',
+    'account-recover',
+    'account-cancellation',
+    'privacy',
+    'terms',
+    'support',
   ].includes(screen);
 }
 
@@ -161,7 +183,19 @@ export const NAVIGATION_PATHS: Record<NavigationId, string> = {
 };
 
 export function activeNavigationForScreen(screen: ScreenId): NavigationId {
-  if (['account', 'account-register', 'account-login'].includes(screen)) return 'mine';
+  if (
+    [
+      'account',
+      'account-register',
+      'account-login',
+      'account-recover',
+      'account-cancellation',
+      'privacy',
+      'terms',
+      'support',
+    ].includes(screen)
+  )
+    return 'mine';
   if (['energy', 'benefits', 'checkout'].includes(screen)) return 'mine';
   if (screen === 'mystery' || screen === 'historical-result') return 'mine';
   if (screen === 'collection') return 'collection';
@@ -182,5 +216,10 @@ export function shouldShowBottomNavigation(screen: ScreenId) {
     'account',
     'account-register',
     'account-login',
+    'account-recover',
+    'account-cancellation',
+    'privacy',
+    'terms',
+    'support',
   ].includes(screen);
 }

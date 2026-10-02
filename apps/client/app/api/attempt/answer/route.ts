@@ -16,7 +16,7 @@ import { getServerRuntime } from '../../../_server/runtime';
 export async function PUT(request: NextRequest) {
   const runtime = getServerRuntime();
   try {
-    requireSameOriginJsonMutation(request, runtime.config.applicationOrigin);
+    requireSameOriginJsonMutation(request, runtime.config);
     const body = await parseExactJsonObject(request, [
       'attemptId',
       'questionId',

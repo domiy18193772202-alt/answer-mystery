@@ -1,3 +1,4 @@
+import { authorizeStudio } from './studio-permission';
 import { createHash } from 'node:crypto';
 import {
   ANSWER_MYSTERY_GLOBAL_DIMENSION_IDS,
@@ -389,6 +390,11 @@ export class ContentPackService {
     const pack = contentPackSchema.parse(input);
     const validation = this.validate(pack);
     return this.dependencies.persistence.unitOfWork.run(async (repositories) => {
+      await authorizeStudio(repositories, actor, {
+        resource: 'TEST',
+        action: 'UPDATE',
+        scope: 'ALL',
+      });
       const inspection = await this.inspect(repositories, pack);
       if (inspection.outcome === 'already_imported') {
         const record = await repositories.findContentPackImport(pack.packId, pack.packRevision);
@@ -568,6 +574,8 @@ export class ContentPackService {
       await repositories.appendAudit({
         id: this.createId(),
         actorId: actor.id,
+        roleSnapshot: actor.role,
+        requestId: actor.requestId ?? crypto.randomUUID(),
         action: 'IMPORT_CONTENT_PACK',
         entityType: 'Test',
         entityId: pack.test.id,

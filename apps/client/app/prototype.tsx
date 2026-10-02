@@ -37,6 +37,7 @@ import { GrowthPageEvents } from './_lib/growth-client';
 import { SessionRecovery } from './_components/growth/session-recovery';
 import { GrowthRoute, isGrowthScreen } from './_components/growth/growth-route';
 import { AccountScreen } from './_components/account/account-screen';
+import { PolicyScreen } from './_components/account/policy-screen';
 import { beginAccountSaveJourney, useAccountIdentity } from './_lib/account-client';
 
 export default function Prototype({
@@ -222,7 +223,13 @@ export default function Prototype({
 
   const readyDefinition = quiz.definition?.test.slug === selectedTestSlug ? quiz.definition : null;
   let content;
-  if (screen === 'account' || screen === 'account-register' || screen === 'account-login') {
+  if (
+    screen === 'account' ||
+    screen === 'account-register' ||
+    screen === 'account-login' ||
+    screen === 'account-recover' ||
+    screen === 'account-cancellation'
+  ) {
     content = (
       <AccountScreen
         identity={account.identity}
@@ -232,12 +239,18 @@ export default function Prototype({
             ? 'register'
             : screen === 'account-login'
               ? 'login'
-              : 'overview'
+              : screen === 'account-recover'
+                ? 'recover'
+                : screen === 'account-cancellation'
+                  ? 'cancellation'
+                  : 'overview'
         }
         onIdentityChange={account.refresh}
         onNavigate={navigate}
       />
     );
+  } else if (screen === 'privacy' || screen === 'terms' || screen === 'support') {
+    content = <PolicyScreen screen={screen} onNavigate={navigate} />;
   } else if (isGrowthScreen(screen)) {
     content = (
       <GrowthRoute
@@ -335,7 +348,7 @@ export default function Prototype({
         answers={quiz.attempt.answers}
         claimedFromGuest={quiz.claimedFromGuest}
         definition={readyDefinition}
-        mockAuthEnabled={process.env.NODE_ENV !== 'production'}
+        accountSaveEnabled={account.identity?.credentialAuthAvailable ?? false}
         onCollection={() => navigate('/collection')}
         onHome={() => navigate('/')}
         onMystery={() => navigate('/my-mystery')}

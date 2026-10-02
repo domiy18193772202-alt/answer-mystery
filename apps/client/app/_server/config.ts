@@ -1,4 +1,7 @@
-import { randomBytes } from 'node:crypto';
+import { randomBytes, X509Certificate } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { isIP } from 'node:net';
+import { isAbsolute } from 'node:path';
 import type { OpaqueTokenKey } from '@answer-mystery/auth';
 
 export type ServerEnvironment = 'development' | 'test' | 'production';
@@ -6,10 +9,18 @@ export type AnswerMysteryEnvironment =
   'LOCAL_REVIEW' | 'TEST' | 'WECHAT_DEV' | 'STAGING_FUTURE' | 'PRODUCTION_FUTURE' | 'PRODUCTION';
 export type PersistenceProvider = 'memory' | 'postgres';
 export type DatabaseTlsMode = 'disable' | 'verify-full';
+export type DatabaseHosting = 'SELF_HOSTED_SAME_HOST' | 'MANAGED_REMOTE';
 export type RateLimitStoreProvider = 'memory' | 'postgres' | 'shared';
 export type IdentityProvider = 'disabled' | 'mock' | 'wechat';
 export type PaymentProvider = 'disabled' | 'mock';
 export type ServerLogLevel = 'debug' | 'info' | 'warn' | 'error';
+
+export interface PublicPolicyConfig {
+  readonly operatorName: string | null;
+  readonly supportEmail: string | null;
+  readonly effectiveDate: string | null;
+  readonly icpNumber: string | null;
+}
 
 export interface ServerRuntimeConfig {
   readonly environment: ServerEnvironment;
@@ -19,11 +30,14 @@ export interface ServerRuntimeConfig {
   readonly assetBaseUrl: string;
   readonly persistenceProvider: PersistenceProvider;
   readonly databaseUrl: string | null;
+  readonly databaseHosting: DatabaseHosting | null;
   readonly databaseTlsMode: DatabaseTlsMode;
   readonly guestTokenKeys: readonly OpaqueTokenKey[];
   readonly guestTokenCurrentVersion: string;
   readonly authTokenKeys: readonly OpaqueTokenKey[];
   readonly authTokenCurrentVersion: string;
+  readonly webCredentialAuthEnabled: boolean;
+  readonly webCredentialPepper: Uint8Array | null;
   readonly mockAuthTokenKey: Uint8Array | null;
   readonly rateLimitSubjectHmacKey: Uint8Array;
   readonly rateLimitStoreProvider: RateLimitStoreProvider;
@@ -40,7 +54,11 @@ export interface ServerRuntimeConfig {
   readonly testCredentialsEnabled: boolean;
   readonly buildVersion: string | null;
   readonly buildCommit: string | null;
+  readonly buildSourceKind: 'COMMIT' | 'WORKTREE_SNAPSHOT' | null;
+  readonly baseCommit: string | null;
+  readonly sourceSnapshotSha256: string | null;
   readonly buildTime: string | null;
+  readonly publicPolicy: PublicPolicyConfig;
 }
 
 export interface ServerEnvironmentValues {
@@ -54,10 +72,15 @@ export interface ServerEnvironmentValues {
   readonly ANSWER_MYSTERY_PERSISTENCE_PROVIDER?: string;
   readonly PERSISTENCE?: string;
   readonly DATABASE_URL?: string;
+  readonly ANSWER_MYSTERY_DATABASE_HOSTING?: string;
+  readonly NODE_EXTRA_CA_CERTS?: string;
+  readonly NODE_TLS_REJECT_UNAUTHORIZED?: string;
   readonly GUEST_SESSION_HMAC_KEYS?: string;
   readonly GUEST_SESSION_HMAC_CURRENT_VERSION?: string;
   readonly AUTH_SESSION_HMAC_KEYS?: string;
   readonly AUTH_SESSION_HMAC_CURRENT_VERSION?: string;
+  readonly WEB_CREDENTIAL_AUTH_ENABLED?: string;
+  readonly WEB_CREDENTIAL_PEPPER?: string;
   readonly MOCK_AUTH_SESSION_SECRET?: string;
   readonly AUTH_PROVIDER?: string;
   readonly PAYMENT_PROVIDER?: string;
@@ -77,7 +100,14 @@ export interface ServerEnvironmentValues {
   readonly ANSWER_MYSTERY_TEST_CREDENTIALS_ENABLED?: string;
   readonly ANSWER_MYSTERY_BUILD_VERSION?: string;
   readonly ANSWER_MYSTERY_BUILD_COMMIT?: string;
+  readonly ANSWER_MYSTERY_BUILD_SOURCE_KIND?: string;
+  readonly ANSWER_MYSTERY_BASE_COMMIT?: string;
+  readonly ANSWER_MYSTERY_SOURCE_SNAPSHOT_SHA256?: string;
   readonly ANSWER_MYSTERY_BUILD_TIME?: string;
+  readonly ANSWER_MYSTERY_LEGAL_OPERATOR_NAME?: string;
+  readonly ANSWER_MYSTERY_SUPPORT_EMAIL?: string;
+  readonly ANSWER_MYSTERY_POLICY_EFFECTIVE_DATE?: string;
+  readonly ANSWER_MYSTERY_ICP_NUMBER?: string;
 }
 
 function environmentFrom(value: string | undefined): ServerEnvironment {
@@ -110,6 +140,19 @@ function answerMysteryEnvironmentFrom(
 function isLoopback(hostname: string): boolean {
   const normalized = hostname.replace(/^\[|\]$/g, '').toLowerCase();
   return normalized === 'localhost' || normalized === '127.0.0.1' || normalized === '::1';
+}
+
+function isPrivateDatabaseIp(hostname: string): boolean {
+  if (isIP(hostname) === 4) {
+    const [first, second] = hostname.split('.').map(Number);
+    return (
+      first === 10 ||
+      (first === 172 && second >= 16 && second <= 31) ||
+      (first === 192 && second === 168)
+    );
+  }
+  if (isIP(hostname) === 6) return /^(fc|fd)[0-9a-f:]+$/i.test(hostname);
+  return true; // DNS names require separate VPC/private-resolution evidence.
 }
 
 function parseOrigin(
@@ -253,7 +296,25 @@ function parseChoice<T extends string>(
   return selected;
 }
 
-function databaseTlsModeFrom(value: string | null, production: boolean): DatabaseTlsMode {
+function databaseHostingFrom(
+  value: string | undefined,
+  production: boolean,
+): DatabaseHosting | null {
+  if (value === 'SELF_HOSTED_SAME_HOST' || value === 'MANAGED_REMOTE') return value;
+  if (!value) {
+    if (production) throw new Error('PRODUCTION requires explicit ANSWER_MYSTERY_DATABASE_HOSTING');
+    return null;
+  }
+  throw new Error(
+    'ANSWER_MYSTERY_DATABASE_HOSTING must be SELF_HOSTED_SAME_HOST or MANAGED_REMOTE',
+  );
+}
+
+function databaseTlsModeFrom(
+  value: string | null,
+  production: boolean,
+  hosting: DatabaseHosting | null,
+): DatabaseTlsMode {
   if (!value) return 'disable';
   let url: URL;
   try {
@@ -264,35 +325,83 @@ function databaseTlsModeFrom(value: string | null, production: boolean): Databas
   }
   const sslModes = url.searchParams.getAll('sslmode');
   if (production) {
+    const hostname = url.hostname.replace(/^\[|\]$/g, '').toLowerCase();
+    const selfHosted = hosting === 'SELF_HOSTED_SAME_HOST';
     if (
       !['postgres:', 'postgresql:'].includes(url.protocol) ||
-      isLoopback(url.hostname) ||
-      !url.username ||
+      (selfHosted
+        ? hostname !== '127.0.0.1' || (url.port !== '' && url.port !== '5432')
+        : isLoopback(hostname) || /^127\./.test(hostname) || !isPrivateDatabaseIp(hostname)) ||
+      ['db', 'postgres', 'host.docker.internal', '0.0.0.0'].includes(hostname) ||
+      hostname.endsWith('.localhost') ||
+      hostname.includes(',') ||
+      url.username !== 'answer_mystery_app' ||
       !url.password ||
-      !url.pathname ||
-      url.pathname === '/' ||
-      /example|placeholder|replace|changeme|localhost|\.invalid$/i.test(
-        `${url.hostname}\u0000${url.username}\u0000${url.password}`,
+      decodeURIComponent(url.pathname.slice(1)) !== 'answer_mystery' ||
+      url.hash ||
+      /example|placeholder|replace|changeme|docker|\.invalid$|\.test$/i.test(hostname) ||
+      /example|placeholder|replace|changeme|test-secret|synthetic|password|^(?:secret|test|postgres)$/i.test(
+        decodeURIComponent(url.password),
       )
     ) {
       throw new Error(
-        'DATABASE_URL must be a non-placeholder, non-loopback PostgreSQL URL in PRODUCTION',
+        selfHosted
+          ? 'SELF_HOSTED_SAME_HOST DATABASE_URL requires 127.0.0.1:5432, production app role, and database'
+          : 'DATABASE_URL must use the production app role, database, and a non-local non-placeholder host',
       );
     }
-    if (sslModes.length !== 1 || sslModes[0] !== 'verify-full') {
-      throw new Error('PRODUCTION DATABASE_URL must set sslmode=verify-full');
+    const requiredSslMode = selfHosted ? 'disable' : 'verify-full';
+    if (sslModes.length !== 1 || sslModes[0] !== requiredSslMode) {
+      throw new Error(`PRODUCTION DATABASE_URL must set sslmode=${requiredSslMode}`);
+    }
+    if ([...url.searchParams.keys()].some((key) => key !== 'sslmode')) {
+      throw new Error(
+        `PRODUCTION DATABASE_URL permits only sslmode=${requiredSslMode} as a query parameter`,
+      );
     }
   }
   return sslModes.length === 1 && sslModes[0] === 'verify-full' ? 'verify-full' : 'disable';
 }
 
+function requireProductionCaFile(values: ServerEnvironmentValues): void {
+  if (values.NODE_TLS_REJECT_UNAUTHORIZED === '0') {
+    throw new Error('PRODUCTION must verify TLS certificates');
+  }
+  const path = values.NODE_EXTRA_CA_CERTS;
+  if (!path || !isAbsolute(path)) {
+    throw new Error('PRODUCTION requires an absolute NODE_EXTRA_CA_CERTS path');
+  }
+  try {
+    const pem = readFileSync(path, 'utf8');
+    const certificates = pem.match(/-----BEGIN CERTIFICATE-----[\s\S]+?-----END CERTIFICATE-----/g);
+    if (
+      !certificates?.length ||
+      pem.replaceAll(/-----BEGIN CERTIFICATE-----[\s\S]+?-----END CERTIFICATE-----/g, '').trim()
+    ) {
+      throw new Error('invalid PEM');
+    }
+    for (const certificate of certificates) {
+      const parsed = new X509Certificate(certificate);
+      if (!parsed.ca || Date.parse(parsed.validTo) <= Date.now()) throw new Error('invalid CA');
+    }
+  } catch {
+    throw new Error('PRODUCTION NODE_EXTRA_CA_CERTS must be a readable, valid CA PEM file');
+  }
+}
+
 function productionBuildMetadata(values: ServerEnvironmentValues): {
   readonly buildVersion: string | null;
   readonly buildCommit: string | null;
+  readonly buildSourceKind: 'COMMIT' | 'WORKTREE_SNAPSHOT';
+  readonly baseCommit: string | null;
+  readonly sourceSnapshotSha256: string | null;
   readonly buildTime: string | null;
 } {
   const buildVersion = values.ANSWER_MYSTERY_BUILD_VERSION?.trim() || null;
   const buildCommit = values.ANSWER_MYSTERY_BUILD_COMMIT?.trim() || null;
+  const buildSourceKind = values.ANSWER_MYSTERY_BUILD_SOURCE_KIND ?? 'COMMIT';
+  const baseCommit = values.ANSWER_MYSTERY_BASE_COMMIT?.trim() || null;
+  const sourceSnapshotSha256 = values.ANSWER_MYSTERY_SOURCE_SNAPSHOT_SHA256?.trim() || null;
   const rawBuildTime = values.ANSWER_MYSTERY_BUILD_TIME?.trim() || null;
   const parsedBuildTime = rawBuildTime ? new Date(rawBuildTime) : null;
   const buildTime =
@@ -302,13 +411,68 @@ function productionBuildMetadata(values: ServerEnvironmentValues): {
   if (!buildVersion || !/^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$/.test(buildVersion)) {
     throw new Error('ANSWER_MYSTERY_BUILD_VERSION is required and invalid in PRODUCTION');
   }
-  if (!buildCommit || !/^[a-f0-9]{7,64}$/i.test(buildCommit)) {
-    throw new Error('ANSWER_MYSTERY_BUILD_COMMIT is required and invalid in PRODUCTION');
+  if (buildSourceKind === 'COMMIT') {
+    if (baseCommit || sourceSnapshotSha256) {
+      throw new Error('COMMIT provenance cannot include worktree snapshot fields');
+    }
+    if (!buildCommit || !/^[a-f0-9]{40}$/i.test(buildCommit)) {
+      throw new Error('ANSWER_MYSTERY_BUILD_COMMIT is required and invalid in PRODUCTION');
+    }
+  } else if (buildSourceKind === 'WORKTREE_SNAPSHOT') {
+    if (
+      buildCommit ||
+      !baseCommit ||
+      !/^[a-f0-9]{40}$/i.test(baseCommit) ||
+      !sourceSnapshotSha256 ||
+      !/^[a-f0-9]{64}$/i.test(sourceSnapshotSha256)
+    ) {
+      throw new Error(
+        'WORKTREE_SNAPSHOT requires BASE_COMMIT and SOURCE_SNAPSHOT_SHA256 without BUILD_COMMIT',
+      );
+    }
+  } else {
+    throw new Error('ANSWER_MYSTERY_BUILD_SOURCE_KIND is invalid in PRODUCTION');
   }
   if (!buildTime) {
     throw new Error('ANSWER_MYSTERY_BUILD_TIME is required and invalid in PRODUCTION');
   }
-  return { buildVersion, buildCommit, buildTime };
+  return {
+    buildVersion,
+    buildCommit,
+    buildSourceKind,
+    baseCommit,
+    sourceSnapshotSha256,
+    buildTime,
+  };
+}
+
+function publicPolicyConfiguration(
+  values: ServerEnvironmentValues,
+  production: boolean,
+): PublicPolicyConfig {
+  const operatorName = values.ANSWER_MYSTERY_LEGAL_OPERATOR_NAME?.trim() || null;
+  const supportEmail = values.ANSWER_MYSTERY_SUPPORT_EMAIL?.trim().toLowerCase() || null;
+  const effectiveDate = values.ANSWER_MYSTERY_POLICY_EFFECTIVE_DATE?.trim() || null;
+  const icpNumber = values.ANSWER_MYSTERY_ICP_NUMBER?.trim() || null;
+  const supplied = [operatorName, supportEmail, effectiveDate, icpNumber].filter(
+    (value): value is string => value !== null,
+  );
+  if (supplied.some((value) => /placeholder|replace|changeme|example|待定|示例/i.test(value))) {
+    throw new Error('Public policy configuration cannot contain placeholder values');
+  }
+  if (operatorName && (operatorName.length < 2 || operatorName.length > 200)) {
+    throw new Error('ANSWER_MYSTERY_LEGAL_OPERATOR_NAME is invalid');
+  }
+  if (supportEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(supportEmail)) {
+    throw new Error('ANSWER_MYSTERY_SUPPORT_EMAIL is invalid');
+  }
+  if (effectiveDate && !/^\d{4}-\d{2}-\d{2}$/.test(effectiveDate)) {
+    throw new Error('ANSWER_MYSTERY_POLICY_EFFECTIVE_DATE must use YYYY-MM-DD');
+  }
+  if (production && (!operatorName || !supportEmail || !effectiveDate)) {
+    throw new Error('PRODUCTION requires validated operator, support, and policy metadata');
+  }
+  return { operatorName, supportEmail, effectiveDate, icpNumber };
 }
 
 function configuredGuestKeys(values: ServerEnvironmentValues): {
@@ -388,6 +552,9 @@ export function loadServerRuntimeConfig(
     answerMysteryEnvironment === 'PRODUCTION_FUTURE' ||
     answerMysteryEnvironment === 'PRODUCTION';
   const isProduction = answerMysteryEnvironment === 'PRODUCTION';
+  if (isProduction && environment !== 'production') {
+    throw new Error('ANSWER_MYSTERY_ENV=PRODUCTION requires NODE_ENV=production');
+  }
   if (answerMysteryEnvironment === 'TEST' && environment !== 'test') {
     throw new Error('ANSWER_MYSTERY_ENV=TEST requires NODE_ENV=test');
   }
@@ -417,6 +584,14 @@ export function loadServerRuntimeConfig(
     answerMysteryEnvironment,
     'ANSWER_MYSTERY_API_ORIGIN',
   );
+  if (
+    isProduction &&
+    (applicationOrigin !== 'https://daanmijing.cn' ||
+      apiOrigin !== applicationOrigin ||
+      (values.NEXT_PUBLIC_CLIENT_ORIGIN && values.NEXT_PUBLIC_CLIENT_ORIGIN !== applicationOrigin))
+  ) {
+    throw new Error('PRODUCTION Web and API origins must be https://daanmijing.cn');
+  }
   const assetBaseUrl = parseOrigin(
     values.ANSWER_MYSTERY_ASSET_BASE_URL ?? values.ASSET_BASE_URL ?? apiOrigin,
     environment,
@@ -431,7 +606,12 @@ export function loadServerRuntimeConfig(
   if (persistenceProvider === 'postgres' && !databaseUrl) {
     throw new Error('DATABASE_URL is required when PostgreSQL persistence is selected');
   }
-  const databaseTlsMode = databaseTlsModeFrom(databaseUrl, isProduction);
+  const databaseHosting = databaseHostingFrom(values.ANSWER_MYSTERY_DATABASE_HOSTING, isProduction);
+  const databaseTlsMode = databaseTlsModeFrom(databaseUrl, isProduction, databaseHosting);
+  if (isProduction && values.NODE_TLS_REJECT_UNAUTHORIZED === '0') {
+    throw new Error('PRODUCTION must verify TLS certificates');
+  }
+  if (isProduction && databaseHosting === 'MANAGED_REMOTE') requireProductionCaFile(values);
 
   const ephemeralVersion = 'ephemeral-v1';
   const guestTokenKeys = configured?.keys ?? [{ version: ephemeralVersion, secret: randomKey(32) }];
@@ -450,17 +630,44 @@ export function loadServerRuntimeConfig(
     'WECHAT_LOGIN_ENABLED',
     false,
   );
+  const webCredentialAuthEnabled = parseBoolean(
+    values.WEB_CREDENTIAL_AUTH_ENABLED,
+    'WEB_CREDENTIAL_AUTH_ENABLED',
+    false,
+  );
   if (isReleaseEnvironment && persistenceProvider !== 'postgres') {
     throw new Error('Future release environments require PostgreSQL persistence');
   }
   const configuredAuth = configuredAuthKeys(values);
-  if (isReleaseEnvironment && wechatLoginEnabled && !configuredAuth) {
-    throw new Error('Auth session HMAC keys are required when WeChat login is enabled');
+  if (isReleaseEnvironment && (webCredentialAuthEnabled || wechatLoginEnabled) && !configuredAuth) {
+    throw new Error('Auth session HMAC keys are required when production identity is enabled');
   }
   const authTokenKeys = configuredAuth?.keys ?? [
     { version: 'ephemeral-auth-v1', secret: randomKey(32) },
   ];
   const authTokenCurrentVersion = configuredAuth?.currentVersion ?? 'ephemeral-auth-v1';
+  const configuredWebCredentialPepper = values.WEB_CREDENTIAL_PEPPER;
+  if (
+    configuredWebCredentialPepper &&
+    Buffer.byteLength(configuredWebCredentialPepper, 'utf8') < 32
+  ) {
+    throw new Error('WEB_CREDENTIAL_PEPPER must contain at least 256 bits');
+  }
+  if (isReleaseEnvironment && webCredentialAuthEnabled && !configuredWebCredentialPepper) {
+    throw new Error('WEB_CREDENTIAL_PEPPER is required when Web credential auth is enabled');
+  }
+  if (
+    isReleaseEnvironment &&
+    webCredentialAuthEnabled &&
+    /placeholder|replace|changeme|example|test-secret/i.test(configuredWebCredentialPepper ?? '')
+  ) {
+    throw new Error('WEB_CREDENTIAL_PEPPER cannot be a placeholder in release environments');
+  }
+  const webCredentialPepper = webCredentialAuthEnabled
+    ? configuredWebCredentialPepper
+      ? Buffer.from(configuredWebCredentialPepper, 'utf8')
+      : randomKey(32)
+    : null;
 
   const wechatAppId = values.WECHAT_APP_ID?.trim() || null;
   const wechatAppSecret = values.WECHAT_APP_SECRET || null;
@@ -486,11 +693,14 @@ export function loadServerRuntimeConfig(
   if (isReleaseEnvironment && identityProvider === 'mock') {
     throw new Error('Mock Auth is unavailable in production');
   }
-  if (isProduction && identityProvider !== 'wechat') {
-    throw new Error('PRODUCTION requires AUTH_PROVIDER=wechat');
+  if (identityProvider === 'wechat' && !wechatLoginEnabled) {
+    throw new Error('AUTH_PROVIDER=wechat requires WECHAT_LOGIN_ENABLED=true');
   }
-  if (isProduction && !wechatLoginEnabled) {
-    throw new Error('PRODUCTION requires WECHAT_LOGIN_ENABLED=true');
+  if (isProduction && !webCredentialAuthEnabled && !wechatLoginEnabled) {
+    throw new Error('PRODUCTION requires at least one production identity provider');
+  }
+  if (isReleaseEnvironment && webCredentialAuthEnabled && apiOrigin !== applicationOrigin) {
+    throw new Error('Web credential auth requires a same-origin Web/API deployment');
   }
   const paymentProvider = parseChoice<PaymentProvider>(
     values.PAYMENT_PROVIDER,
@@ -576,8 +786,12 @@ export function loadServerRuntimeConfig(
     : {
         buildVersion: values.ANSWER_MYSTERY_BUILD_VERSION?.trim() || null,
         buildCommit: values.ANSWER_MYSTERY_BUILD_COMMIT?.trim() || null,
+        buildSourceKind: null,
+        baseCommit: values.ANSWER_MYSTERY_BASE_COMMIT?.trim() || null,
+        sourceSnapshotSha256: values.ANSWER_MYSTERY_SOURCE_SNAPSHOT_SHA256?.trim() || null,
         buildTime: values.ANSWER_MYSTERY_BUILD_TIME?.trim() || null,
       };
+  const publicPolicy = publicPolicyConfiguration(values, isProduction);
 
   return {
     environment,
@@ -587,11 +801,14 @@ export function loadServerRuntimeConfig(
     assetBaseUrl,
     persistenceProvider,
     databaseUrl,
+    databaseHosting,
     databaseTlsMode,
     guestTokenKeys,
     guestTokenCurrentVersion,
     authTokenKeys,
     authTokenCurrentVersion,
+    webCredentialAuthEnabled,
+    webCredentialPepper,
     mockAuthTokenKey,
     rateLimitSubjectHmacKey,
     rateLimitStoreProvider,
@@ -606,6 +823,7 @@ export function loadServerRuntimeConfig(
     paymentProvider,
     reviewApisEnabled,
     testCredentialsEnabled,
+    publicPolicy,
     ...buildMetadata,
   };
 }

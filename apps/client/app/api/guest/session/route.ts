@@ -17,7 +17,7 @@ import { getServerRuntime } from '../../../_server/runtime';
 export async function POST(request: NextRequest) {
   const runtime = getServerRuntime();
   try {
-    requireSameOriginJsonMutation(request, runtime.config.applicationOrigin);
+    requireSameOriginJsonMutation(request, runtime.config);
     await parseExactJsonObject(request, []);
     const currentToken = request.cookies.get(GUEST_SESSION_COOKIE)?.value;
     if (currentToken) {

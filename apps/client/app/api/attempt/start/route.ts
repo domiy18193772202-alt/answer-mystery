@@ -17,7 +17,7 @@ import { getServerRuntime } from '../../../_server/runtime';
 export async function POST(request: NextRequest) {
   const runtime = getServerRuntime();
   try {
-    requireSameOriginJsonMutation(request, runtime.config.applicationOrigin);
+    requireSameOriginJsonMutation(request, runtime.config);
     const body = await parseExactJsonObject(request, ['retake', 'testSlug', 'genderPreference']);
     const preference = genderPreferenceSchema.safeParse(body.genderPreference ?? 'unrestricted');
     if (!preference.success) throw new HttpBoundaryError(400, 'invalid_body');

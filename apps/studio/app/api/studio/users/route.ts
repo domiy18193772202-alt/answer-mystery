@@ -15,6 +15,7 @@ export async function GET(request: Request) {
   try {
     const state = getStudioRuntime();
     const actor = await state.auth.authenticate(tokenFrom(request));
+    state.auth.requirePermission(actor, 'USER', 'READ', 'SUPPORT');
     const params = new URL(request.url).searchParams;
     const allowed = new Set(['query', 'status', 'limit', 'offset']);
     if ([...params.keys()].some((key) => !allowed.has(key))) {

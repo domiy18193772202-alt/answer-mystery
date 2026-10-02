@@ -126,6 +126,7 @@ type ThemePresentation = {
   readonly background: string;
   readonly foreground: string;
   readonly symbol: string;
+  readonly composition?: 'tactical';
   readonly image?: string;
   readonly imageAlt?: string;
 };
@@ -154,6 +155,13 @@ const THEME_PRESENTATIONS: Readonly<Record<string, ThemePresentation>> = {
     symbol: '行',
     image: `${GATE_5_5_ASSET_ROOT}/world-journey-west-editorial.webp`,
     imageAlt: '赭金峡谷的云海石阶通向远方天门，几位旅人踏上西游远征',
+  },
+  'honor-tactical-cyan': {
+    accent: '#65c9e0',
+    background: '#081922',
+    foreground: '#e0c078',
+    symbol: '阵',
+    composition: 'tactical',
   },
   'jianghu-night-tea': {
     accent: '#6f563e',
@@ -483,7 +491,15 @@ export function parsePublishedCatalogResponse(
 }
 
 function xmlDataUri(presentation: ThemePresentation): string {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900"><defs><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="7"/><feColorMatrix values="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 .16 0"/></filter><radialGradient id="g" cx="72%" cy="18%" r="82%"><stop stop-color="${presentation.accent}" stop-opacity=".62"/><stop offset=".48" stop-color="${presentation.background}" stop-opacity=".76"/><stop offset="1" stop-color="${presentation.background}"/></radialGradient></defs><rect width="1200" height="900" fill="url(#g)"/><g fill="none" stroke="${presentation.foreground}" stroke-opacity=".19"><path d="M-90 170C210 40 330 280 600 145s430-70 700 100"/><path d="M-80 330C170 205 385 430 650 280s410-35 650 120"/><path d="M-70 520C235 350 420 625 720 455s390-45 620 125"/><path d="M-70 710C260 515 500 790 805 625s350-25 560 110"/></g><circle cx="855" cy="350" r="214" fill="none" stroke="${presentation.foreground}" stroke-opacity=".14" stroke-width="2"/><text x="855" y="455" fill="${presentation.foreground}" fill-opacity=".72" font-family="serif" font-size="330" text-anchor="middle">${presentation.symbol}</text><rect width="1200" height="900" filter="url(#n)" opacity=".32"/></svg>`;
+  const tacticalDefs =
+    presentation.composition === 'tactical'
+      ? `<pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="${presentation.accent}" stroke-opacity=".14"/></pattern><filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`
+      : '';
+  const tacticalComposition =
+    presentation.composition === 'tactical'
+      ? `<rect x="66" y="66" width="1068" height="768" rx="34" fill="url(#grid)" stroke="${presentation.foreground}" stroke-opacity=".28"/><g fill="none" stroke-linecap="round"><path d="M170 690L390 478L585 590L817 232L1040 386" stroke="${presentation.accent}" stroke-width="8" stroke-opacity=".62" filter="url(#glow)"/><path d="M196 258L404 360L624 214L832 466L1045 636" stroke="${presentation.foreground}" stroke-width="3" stroke-opacity=".42"/></g><g fill="${presentation.background}" stroke="${presentation.foreground}" stroke-width="5"><circle cx="170" cy="690" r="14"/><circle cx="390" cy="478" r="14"/><circle cx="585" cy="590" r="14"/><circle cx="817" cy="232" r="14"/><circle cx="1040" cy="386" r="14"/></g><g transform="translate(824 486)" fill="none" stroke="${presentation.accent}"><circle r="218" stroke-opacity=".26"/><circle r="166" stroke-opacity=".18"/><path d="M0-254V254M-254 0H254" stroke-opacity=".16"/><path d="M0-132L132 0L0 132L-132 0Z" stroke-width="3" stroke-opacity=".48"/></g>`
+      : '';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900"><defs><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="7"/><feColorMatrix values="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 .16 0"/></filter><radialGradient id="g" cx="72%" cy="18%" r="82%"><stop stop-color="${presentation.accent}" stop-opacity=".62"/><stop offset=".48" stop-color="${presentation.background}" stop-opacity=".76"/><stop offset="1" stop-color="${presentation.background}"/></radialGradient>${tacticalDefs}</defs><rect width="1200" height="900" fill="url(#g)"/><g fill="none" stroke="${presentation.foreground}" stroke-opacity=".19"><path d="M-90 170C210 40 330 280 600 145s430-70 700 100"/><path d="M-80 330C170 205 385 430 650 280s410-35 650 120"/><path d="M-70 520C235 350 420 625 720 455s390-45 620 125"/><path d="M-70 710C260 515 500 790 805 625s350-25 560 110"/></g>${tacticalComposition}<circle cx="855" cy="350" r="214" fill="none" stroke="${presentation.foreground}" stroke-opacity=".14" stroke-width="2"/><text x="855" y="455" fill="${presentation.foreground}" fill-opacity=".72" font-family="serif" font-size="330" text-anchor="middle">${presentation.symbol}</text><rect width="1200" height="900" filter="url(#n)" opacity=".22"/></svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 

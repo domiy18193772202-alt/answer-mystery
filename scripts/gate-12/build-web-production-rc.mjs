@@ -166,6 +166,8 @@ if (
 const receipt = {
   schemaVersion: 1,
   gate: 'Gate 12 Production Release Candidate',
+  releaseTarget: 'PUBLIC_CLIENT_API',
+  excludedTargets: ['INTERNAL_STUDIO'],
   status: 'PASS_WEB_PRODUCTION_ART_EXCLUSION',
   artifactRoot: normalizedRelative(ROOT, ARTIFACT_ROOT),
   serverEntry: normalizedRelative(ARTIFACT_ROOT, serverEntry),

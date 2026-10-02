@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { NextRequest } from 'next/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -34,6 +35,7 @@ function emptyRecords(): UserDataExportRecords {
     account: { status: 'active', createdAt: FIXED_NOW },
     authIdentities: [],
     authSessions: [],
+    webCredentialProfiles: [],
     claims: [],
     attempts: [],
     answers: [],
@@ -42,7 +44,10 @@ function emptyRecords(): UserDataExportRecords {
     profileSources: [],
     shares: [],
     referrals: [],
+    analyticsEvents: [],
     orders: [],
+    paymentMetadata: [],
+    rewardLedger: [],
     entitlements: [],
     accountLifecycle: [],
   };
@@ -86,12 +91,14 @@ function productionValues(overrides: ServerEnvironmentValues = {}): ServerEnviro
   return {
     NODE_ENV: 'production',
     ANSWER_MYSTERY_ENV: 'PRODUCTION',
-    ANSWER_MYSTERY_APP_ORIGIN: 'https://app.answer-mystery-rc.cn',
-    ANSWER_MYSTERY_API_ORIGIN: 'https://api.answer-mystery-rc.cn',
-    ANSWER_MYSTERY_ASSET_BASE_URL: 'https://assets.answer-mystery-rc.cn',
+    ANSWER_MYSTERY_APP_ORIGIN: 'https://daanmijing.cn',
+    ANSWER_MYSTERY_API_ORIGIN: 'https://daanmijing.cn',
+    ANSWER_MYSTERY_ASSET_BASE_URL: 'https://daanmijing.cn',
     ANSWER_MYSTERY_PERSISTENCE_PROVIDER: 'postgres',
+    ANSWER_MYSTERY_DATABASE_HOSTING: 'MANAGED_REMOTE',
     DATABASE_URL:
-      'postgresql://release_user:R4nd0m-Pass-2026@db.answer-mystery-rc.cn/app?sslmode=verify-full',
+      'postgresql://answer_mystery_app:R4nd0m-Pass-2026@db.internal/answer_mystery?sslmode=verify-full',
+    NODE_EXTRA_CA_CERTS: resolve('tests/fixtures/production-ca.pem'),
     GUEST_SESSION_HMAC_KEYS: `prod-v1:${'g'.repeat(40)}`,
     GUEST_SESSION_HMAC_CURRENT_VERSION: 'prod-v1',
     AUTH_SESSION_HMAC_KEYS: `auth-v1:${'a'.repeat(40)}`,
@@ -109,6 +116,9 @@ function productionValues(overrides: ServerEnvironmentValues = {}): ServerEnviro
     ANSWER_MYSTERY_BUILD_VERSION: 'gate12-rc.1',
     ANSWER_MYSTERY_BUILD_COMMIT: BASELINE_COMMIT,
     ANSWER_MYSTERY_BUILD_TIME: FIXED_NOW,
+    ANSWER_MYSTERY_LEGAL_OPERATOR_NAME: 'Gate 12 Test Operator',
+    ANSWER_MYSTERY_SUPPORT_EMAIL: 'support@answer-mystery-rc.cn',
+    ANSWER_MYSTERY_POLICY_EFFECTIVE_DATE: '2026-09-10',
     LOG_LEVEL: 'info',
     ...overrides,
   };
@@ -130,7 +140,7 @@ describe('Gate 12 deterministic user data export boundary', () => {
     const second = await service.exportFor({ userId: 'user-a' });
     expect(first.serialized).toBe(second.serialized);
     expect(first.document).toMatchObject({
-      schemaVersion: 1,
+      schemaVersion: 2,
       kind: 'ANSWER_MYSTERY_USER_DATA',
       generatedAt: FIXED_NOW,
     });
@@ -314,14 +324,14 @@ describe('Gate 12 PRODUCTION configuration', () => {
     [
       'missing database TLS verification',
       {
-        DATABASE_URL: 'postgresql://release_user:R4nd0m-Pass-2026@db.answer-mystery-rc.cn/app',
+        DATABASE_URL: 'postgresql://answer_mystery_app:R4nd0m-Pass-2026@db.internal/answer_mystery',
       },
     ],
     [
       'weak database TLS mode',
       {
         DATABASE_URL:
-          'postgresql://release_user:R4nd0m-Pass-2026@db.answer-mystery-rc.cn/app?sslmode=require',
+          'postgresql://answer_mystery_app:R4nd0m-Pass-2026@db.internal/answer_mystery?sslmode=require',
       },
     ],
     ['debug logging', { LOG_LEVEL: 'debug' }],
@@ -338,7 +348,8 @@ describe('Gate 12 PRODUCTION configuration', () => {
     const example = readFileSync('.env.production.example', 'utf8');
     expect(example).toContain('ANSWER_MYSTERY_ENV=PRODUCTION');
     expect(example).toContain('ANSWER_MYSTERY_RATE_LIMIT_STORE=postgres');
-    expect(example).toContain('SSLMODE_VERIFY_FULL');
+    expect(example).toContain('ANSWER_MYSTERY_DATABASE_HOSTING=SELF_HOSTED_SAME_HOST');
+    expect(example).toContain('SSLMODE_DISABLE');
     expect(example).not.toMatch(/APPSECRET|openid|postgresql:\/\/[^\s]*:[^\s]*@/i);
   });
 

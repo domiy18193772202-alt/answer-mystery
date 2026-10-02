@@ -20,7 +20,7 @@ export const isGrowthJsonContentType = (value: string | null) =>
 export async function growthAuthority(request: NextRequest, mutation = false) {
   const { runtime, growth } = requireGrowthRuntime();
   if (mutation) {
-    requireSameOriginJsonMutation(request, runtime.config.applicationOrigin);
+    requireSameOriginJsonMutation(request, runtime.config);
     if (request.headers.get('origin') !== runtime.config.applicationOrigin)
       throw new HttpBoundaryError(403, 'origin_rejected');
     if (!isGrowthJsonContentType(request.headers.get('content-type')))

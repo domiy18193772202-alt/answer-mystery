@@ -18,6 +18,7 @@ export async function GET(
   try {
     const state = getStudioRuntime();
     const actor = await state.auth.authenticate(tokenFrom(request));
+    state.auth.requirePermission(actor, 'USER', 'READ', 'SUPPORT');
     const { ownerKind, ownerId } = await context.params;
     if (ownerKind !== 'anonymous' && ownerKind !== 'user') {
       return privateJson(

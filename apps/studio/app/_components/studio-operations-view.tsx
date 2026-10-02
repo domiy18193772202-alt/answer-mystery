@@ -1,4 +1,5 @@
 'use client';
+import { hasPermission } from '@answer-mystery/domain/studio-authoring';
 
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import type { GrowthOperationsService } from '@answer-mystery/application';
@@ -109,7 +110,8 @@ export function OperationsView({ section }: { section: Section }) {
     action: OperationsCommand['action'];
     id: string | null;
   } | null>(null);
-  const canWrite = !!studio && ['owner', 'admin', 'finance'].includes(studio.actor.role);
+  const canWrite =
+    !!studio && hasPermission(studio.actor, section === 'growth' ? 'GROWTH' : 'PRODUCT', 'UPDATE');
   const refresh = useCallback(async () => {
     try {
       setData((await operationsRequest()) as OperationsSnapshot);

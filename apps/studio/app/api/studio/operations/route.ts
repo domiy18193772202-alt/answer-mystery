@@ -55,6 +55,7 @@ export async function GET(request: Request) {
   try {
     const state = getStudioRuntime();
     const actor = await state.auth.authenticate(tokenFrom(request));
+    state.auth.requirePermission(actor, 'GROWTH', 'READ');
     return privateJson({
       ...(await state.growth.snapshot(actor)),
       environment: state.config.environment,
@@ -69,6 +70,11 @@ export async function POST(request: Request) {
     const state = getStudioRuntime();
     const actor = await state.auth.authenticate(tokenFrom(request));
     const command = await parseStrictJson(request, operationsCommandSchema);
+    state.auth.requirePermission(
+      actor,
+      command.action === 'saveRewardRule' ? 'GROWTH' : 'PRODUCT',
+      'UPDATE',
+    );
     return privateJson(await state.growth.execute(actor, command));
   } catch (error) {
     return operationsError(error);

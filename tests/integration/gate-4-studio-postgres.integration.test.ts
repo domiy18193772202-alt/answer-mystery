@@ -1,3 +1,4 @@
+import { worldUpdateFields } from '../fixtures/gate14a-content-operations';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
@@ -156,7 +157,7 @@ describePostgres.sequential('Gate 4 Studio real PostgreSQL closure', () => {
     }
   });
 
-  it('migrates and repeat-migrates all 51 tables with 39 database protection triggers', async () => {
+  it('migrates and repeat-migrates all 52 tables with 39 database protection triggers', async () => {
     await migrate(drizzle(sql), { migrationsFolder: MIGRATIONS_FOLDER });
     const tables = await sql<{ count: number }[]>`
       select count(*)::int as count from information_schema.tables
@@ -166,7 +167,7 @@ describePostgres.sequential('Gate 4 Studio real PostgreSQL closure', () => {
       select count(distinct trigger_name)::int as count
       from information_schema.triggers where trigger_schema = 'public'
     `;
-    expect(tables[0]?.count).toBe(51);
+    expect(tables[0]?.count).toBe(52);
     // The original 37 guards plus Gate 7's explicit-preference guard and Gate 11's deletion-receipt guard.
     expect(triggers[0]?.count).toBe(39);
     await expect(persistence.ping()).resolves.toBeUndefined();
@@ -258,9 +259,33 @@ describePostgres.sequential('Gate 4 Studio real PostgreSQL closure', () => {
     }
   });
 
-  it('propagates world changes to every test revision and rejects stale publication atomically', async () => {
+  it('protects frozen worlds and propagates isolated draft world edits without touching canonical content', async () => {
     const before = await persistence.readSnapshot();
-    const world = before.worlds[0]!;
+    const frozenWorld = before.worlds[0]!;
+    const { id: frozenId, revision: frozenRevision } = frozenWorld;
+    const frozenValue = worldUpdateFields(frozenWorld);
+    await expect(
+      authoring.execute(actor, {
+        action: 'updateWorld',
+        id: frozenId,
+        expectedRevision: frozenRevision,
+        value: { ...frozenValue, name: 'must not change frozen content' },
+      }),
+    ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
+    const world = (await authoring.execute(actor, {
+      action: 'createWorld',
+      value: {
+        slug: 'draft-world-revision-probe',
+        name: 'Draft world revision probe',
+        shortDescription: '',
+        longDescription: '',
+        status: 'draft',
+        themeKey: 'fixture-theme',
+        coverAsset: null,
+        heroAsset: null,
+        sortOrder: 99,
+      },
+    })) as typeof frozenWorld;
     const sibling = (await authoring.execute(actor, {
       action: 'createTest',
       value: {
@@ -278,6 +303,13 @@ describePostgres.sequential('Gate 4 Studio real PostgreSQL closure', () => {
       },
     })) as { readonly id: string; readonly status: string; readonly revision: number };
     expect(sibling).toMatchObject({ status: 'draft', revision: 1 });
+    const second = (await authoring.execute(actor, {
+      action: 'duplicateTest',
+      id: sibling.id,
+      expectedRevision: 1,
+      newName: 'Second revision probe',
+      newSlug: 'second-world-revision-probe',
+    })) as { readonly id: string };
 
     await authoring.execute(actor, {
       action: 'updateWorld',
@@ -296,12 +328,14 @@ describePostgres.sequential('Gate 4 Studio real PostgreSQL closure', () => {
       },
     });
     const changed = await persistence.readSnapshot();
-    expect(changed.tests.find((test) => test.id === TEST_ID)?.revision).toBe(2);
+    expect(changed.tests.find((test) => test.id === second.id)?.revision).toBe(2);
     expect(changed.tests.find((test) => test.id === sibling.id)?.revision).toBe(2);
+    expect(changed.worlds.find((entry) => entry.id === frozenWorld.id)).toEqual(frozenWorld);
+    expect(changed.tests.find((test) => test.id === TEST_ID)?.revision).toBe(1);
 
     await expect(
       publication.publish(actor, {
-        testId: TEST_ID,
+        testId: sibling.id,
         expectedRevision: 1,
         idempotencyKey: 'stale-after-world-change',
         notes: 'must not create partial artifacts',
@@ -328,17 +362,17 @@ describePostgres.sequential('Gate 4 Studio real PostgreSQL closure', () => {
 
     const refreshed = await publication.publish(actor, {
       testId: TEST_ID,
-      expectedRevision: 2,
+      expectedRevision: 1,
       idempotencyKey: 'refreshed-after-world-change',
       notes: 'publish the refreshed graph',
       status: 'published',
     });
     expect(refreshed.publication.versionNumber).toBe(1);
     const definition = await new PublishedContentService(persistence).find(TEST_SLUG);
-    expect(definition?.testVersion.sourceDraftRevision).toBe(2);
+    expect(definition?.testVersion.sourceDraftRevision).toBe(1);
     expect(definition?.testVersion.snapshot.world).toMatchObject({
-      name: `${world.name} · F1`,
-      shortDescription: 'F1 world revision propagation',
+      name: frozenWorld.name,
+      shortDescription: frozenWorld.shortDescription,
     });
   });
 

@@ -17,6 +17,7 @@ import type {
   TestAttemptId,
   User,
   UserId,
+  WebCredential,
 } from './contracts';
 
 export interface AnonymousIdentityRepository {
@@ -48,6 +49,23 @@ export interface LocalMockCredentialRepository {
   findByAuthIdentityId(authIdentityId: string): Promise<LocalMockCredential | undefined>;
 }
 
+export interface RotateWebCredentialSecretsInput {
+  readonly id: string;
+  readonly expectedRecoveryHash: string;
+  readonly passwordHash: string;
+  readonly passwordSalt: string;
+  readonly recoveryHash: string;
+  readonly recoverySalt: string;
+  readonly updatedAt: Instant;
+}
+
+export interface WebCredentialRepository {
+  create(credential: WebCredential): Promise<WebCredential>;
+  findByLoginName(loginNameNormalized: string): Promise<WebCredential | undefined>;
+  findByAuthIdentityId(authIdentityId: string): Promise<WebCredential | undefined>;
+  rotateSecrets(input: RotateWebCredentialSecretsInput): Promise<WebCredential | undefined>;
+}
+
 export interface GuestSessionCredentialRepository {
   create(credential: GuestSessionCredential): Promise<GuestSessionCredential>;
   findById(id: string): Promise<GuestSessionCredential | undefined>;
@@ -72,6 +90,7 @@ export interface AuthSessionCredentialRepository {
   findById(id: string): Promise<AuthSessionCredential | undefined>;
   findByTokenHash(tokenHash: string): Promise<AuthSessionCredential | undefined>;
   revoke(id: string, revokedAt: Instant): Promise<AuthSessionCredential>;
+  revokeByUser(userId: UserId, revokedAt: Instant): Promise<readonly AuthSessionCredential[]>;
 }
 
 export interface TransferAttemptOwnershipInput {
@@ -140,6 +159,7 @@ export interface CloudIdentityRepositories {
   readonly users: UserRepository;
   readonly authIdentities: AuthIdentityRepository;
   readonly localMockCredentials: LocalMockCredentialRepository;
+  readonly webCredentials: WebCredentialRepository;
   readonly guestSessionCredentials: GuestSessionCredentialRepository;
   readonly authSessionCredentials: AuthSessionCredentialRepository;
   readonly testAttempts: TestAttemptRepository;

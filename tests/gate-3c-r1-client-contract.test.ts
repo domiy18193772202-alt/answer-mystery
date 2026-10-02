@@ -59,7 +59,9 @@ describe('Gate 3C-R1 Client server-record contract', () => {
     ].join('\n');
 
     expect(clientSources).not.toContain('@answer-mystery/database');
-    expect(prototype).toContain("process.env.NODE_ENV !== 'production'");
+    expect(prototype).toContain(
+      'accountSaveEnabled={account.identity?.credentialAuthAvailable ?? false}',
+    );
     expect(clientSources).toContain('保存到我的档案');
     expect(clientSources).toContain('建立账号后，这次结果会自动保存，不需要重新测试。');
     expect(clientSources).not.toMatch(

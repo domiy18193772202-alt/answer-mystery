@@ -1,3 +1,4 @@
+import { hasPermission, emptyStudioSnapshot } from '@answer-mystery/domain/studio-authoring';
 import { STUDIO_SESSION_COOKIE, privateJson, safeRouteError } from '../../../_server/http';
 import { getStudioRuntime } from '../../../_server/runtime';
 import { detectQuestionTemplates, testGraphFromSnapshot } from '@answer-mystery/application';
@@ -16,8 +17,9 @@ export async function GET(request: Request) {
   try {
     const runtimeState = getStudioRuntime();
     const actor = await runtimeState.auth.authenticate(tokenFrom(request));
-    runtimeState.auth.require(actor, 'VIEW_CONTENT');
-    const snapshot = await runtimeState.authoring.snapshot();
+    const snapshot = hasPermission(actor, 'TEST', 'READ')
+      ? await runtimeState.authoring.snapshot()
+      : emptyStudioSnapshot();
     const validations = await Promise.all(
       snapshot.tests.map(
         async (test) => [test.id, await runtimeState.publication.validate(test.id)] as const,
@@ -29,7 +31,7 @@ export async function GET(request: Request) {
     const latestPublication = [...snapshot.publications].sort((left, right) =>
       right.publishedAt.localeCompare(left.publishedAt),
     )[0];
-    const canViewOperations = ['owner', 'admin', 'finance', 'analyst'].includes(actor.role);
+    const canViewOperations = hasPermission(actor, 'GROWTH', 'READ');
     const canViewUsers = actor.permissions.includes('VIEW_USERS');
     const [operations, registeredUsers, guestUsers] = await Promise.all([
       canViewOperations ? runtimeState.growth.snapshot(actor) : Promise.resolve(null),

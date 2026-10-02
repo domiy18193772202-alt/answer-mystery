@@ -4,7 +4,12 @@ import {
   type GrowthRepositories,
   type GrowthUnitOfWork,
 } from '@answer-mystery/domain/growth';
-import type { AuditAction, StudioActor } from '@answer-mystery/domain/studio-authoring';
+import {
+  hasPermission,
+  type AdminResource,
+  type AuditAction,
+  type StudioActor,
+} from '@answer-mystery/domain/studio-authoring';
 import { operationsCommandSchema } from '@answer-mystery/schemas';
 import { growthId } from './growth-support';
 import { entitlementActive } from './access-resolver';
@@ -13,14 +18,14 @@ async function authorize(
   tx: GrowthRepositories,
   actor: StudioActor,
   write: boolean,
+  resource: AdminResource = 'GROWTH',
 ): Promise<void> {
   const admin = await tx.studio.findAdminById(actor.id);
-  const roles = write ? ['owner', 'admin', 'finance'] : ['owner', 'admin', 'finance', 'analyst'];
   if (
     !admin ||
     admin.status !== 'active' ||
     admin.role !== actor.role ||
-    !roles.includes(admin.role)
+    !hasPermission(admin, resource, write ? 'UPDATE' : 'READ')
   )
     throw new GrowthApplicationError('FORBIDDEN');
 }
@@ -85,7 +90,7 @@ export class GrowthOperationsService {
     if (!parsed.success) throw new GrowthApplicationError('VALIDATION');
     const command = parsed.data;
     return this.unitOfWork.run(async (tx) => {
-      await authorize(tx, actor, true);
+      await authorize(tx, actor, true, command.action === 'saveRewardRule' ? 'GROWTH' : 'PRODUCT');
       await tx.lock('gate6:configuration');
       const now = this.now();
       const before =
@@ -139,6 +144,8 @@ export class GrowthOperationsService {
       await tx.studio.appendAudit({
         id: growthId(),
         actorId: actor.id,
+        roleSnapshot: actor.role,
+        requestId: actor.requestId ?? crypto.randomUUID(),
         action,
         entityType: command.action,
         entityId: command.value.id,
@@ -154,7 +161,7 @@ export class GrowthOperationsService {
     if (!confirmed || reason.trim().length < 5 || reason.length > 300)
       throw new GrowthApplicationError('VALIDATION');
     return this.unitOfWork.run(async (tx) => {
-      await authorize(tx, actor, true);
+      await authorize(tx, actor, true, 'ORDER');
       const initial = await tx.commerce.findOrder(orderId);
       if (!initial) throw new GrowthApplicationError('NOT_FOUND');
       await tx.identity.users.findByIdForUpdate(initial.buyerId);
@@ -173,6 +180,8 @@ export class GrowthOperationsService {
       await tx.studio.appendAudit({
         id: growthId(),
         actorId: actor.id,
+        roleSnapshot: actor.role,
+        requestId: actor.requestId ?? crypto.randomUUID(),
         action: 'REFUND_ORDER',
         entityType: 'order',
         entityId: order.id,

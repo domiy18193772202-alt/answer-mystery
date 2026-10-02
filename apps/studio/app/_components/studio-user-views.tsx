@@ -1,9 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import { hasPermission } from '@answer-mystery/domain/studio-authoring';
+import { useStudioLive } from './studio-live-context';
 import { useEffect, useState, type FormEvent } from 'react';
-import type { StudioUserDetail } from '@answer-mystery/application';
-import type { StudioUserDirectoryEntry } from '@answer-mystery/domain/growth';
+import type {
+  StudioUserDetailDto as StudioUserDetail,
+  StudioUserSummaryDto,
+} from '@answer-mystery/application';
 import { EmptyState, PageHeader, StatusChip } from './studio-ui';
 import {
   LIFECYCLE_EVENT_LABELS,
@@ -17,7 +21,7 @@ import {
 
 interface DirectoryResponse {
   readonly ok: true;
-  readonly entries: readonly StudioUserDirectoryEntry[];
+  readonly entries: readonly StudioUserSummaryDto[];
   readonly total: number;
 }
 
@@ -33,12 +37,12 @@ async function studioJson<T>(response: Response | Promise<Response>): Promise<T>
   return value;
 }
 
-function profileConfidence(value: string | null): string {
+function profileConfidence(value: string | null | undefined): string {
   if (!value) return '还没有形成阶段画像';
   return PROFILE_CONFIDENCE_LABELS[value] ?? '画像正在丰富';
 }
 
-function userName(entry: StudioUserDirectoryEntry): string {
+function userName(entry: StudioUserSummaryDto): string {
   if (entry.displayName) return entry.displayName;
   return entry.lifecycleStatus === 'GUEST' ? '未注册游客' : '答案秘境用户';
 }
@@ -60,6 +64,8 @@ function accountStatusLabel(value: string): string {
 }
 
 export function UserDirectoryView() {
+  const { data: studio } = useStudioLive();
+  const fullAccess = !!studio && hasPermission(studio.actor, 'USER', 'READ', 'ALL');
   const [data, setData] = useState<DirectoryResponse | null>(null);
   const [query, setQuery] = useState('');
   const [submittedQuery, setSubmittedQuery] = useState('');
@@ -102,8 +108,17 @@ export function UserDirectoryView() {
       <PageHeader
         eyebrow="用户经营"
         title="用户"
-        description="查看当前本地测试数据中的游客、注册、探索、档案、奖励与订单。这里不会展示逐题回答、密码或登录信息；这些也不是正式环境中的用户。"
+        description={
+          fullAccess
+            ? '查看当前本地测试数据中的游客、注册、探索、档案、奖励与订单。这里不会展示逐题回答、密码或登录信息；这些也不是正式环境中的用户。'
+            : '查看当前本地用户的基础账号信息，支持按昵称、登录名和注册状态查找。'
+        }
       />
+      {!fullAccess ? (
+        <p className="privacy-boundary" role="note">
+          当前角色不可查看测评、画像、余额、奖励和订单信息；未展示不代表没有记录。
+        </p>
+      ) : null}
       <form className="user-directory-filters" onSubmit={submit} role="search">
         <label>
           <span>搜索用户</span>
@@ -186,10 +201,14 @@ export function UserDirectoryView() {
                   <th>状态</th>
                   <th>首次出现</th>
                   <th>最近活跃</th>
-                  <th>探索</th>
-                  <th>最近结果</th>
-                  <th>画像</th>
-                  <th>经营关系</th>
+                  {fullAccess ? (
+                    <>
+                      <th>探索</th>
+                      <th>最近结果</th>
+                      <th>画像</th>
+                      <th>经营关系</th>
+                    </>
+                  ) : null}
                 </tr>
               </thead>
               <tbody>
@@ -213,7 +232,7 @@ export function UserDirectoryView() {
                       >
                         {LIFECYCLE_STATUS_LABELS[entry.lifecycleStatus]}
                       </StatusChip>
-                      {entry.claimedGuestCount ? (
+                      {fullAccess && entry.claimedGuestCount ? (
                         <small>{entry.claimedGuestCount} 条游客记录已归档</small>
                       ) : null}
                     </td>
@@ -224,24 +243,28 @@ export function UserDirectoryView() {
                       ) : null}
                     </td>
                     <td>{formatStudioDate(entry.lastActiveAt)}</td>
-                    <td>
-                      {entry.completedWorldCount} 个秘境
-                      <small>{entry.completedTestCount} 次完成</small>
-                    </td>
-                    <td>
-                      {entry.recentWorldName ?? '尚无完成记录'}
-                      <small>{entry.recentIdentityName ?? entry.recentTestName ?? '—'}</small>
-                    </td>
-                    <td>{profileConfidence(entry.profileConfidence)}</td>
-                    <td>
-                      {entry.energyBalance} 能量
-                      <small>
-                        {entry.paidOrderCount
-                          ? `${entry.paidOrderCount} 笔已完成订单`
-                          : '暂无已完成订单'}{' '}
-                        · {entry.invitedCount} 位有效邀请
-                      </small>
-                    </td>
+                    {fullAccess ? (
+                      <>
+                        <td>
+                          {entry.completedWorldCount} 个秘境
+                          <small>{entry.completedTestCount} 次完成</small>
+                        </td>
+                        <td>
+                          {entry.recentWorldName ?? '尚无完成记录'}
+                          <small>{entry.recentIdentityName ?? entry.recentTestName ?? '—'}</small>
+                        </td>
+                        <td>{profileConfidence(entry.profileConfidence)}</td>
+                        <td>
+                          {entry.energyBalance} 能量
+                          <small>
+                            {entry.paidOrderCount
+                              ? `${entry.paidOrderCount} 笔已完成订单`
+                              : '暂无已完成订单'}{' '}
+                            · {entry.invitedCount} 位有效邀请
+                          </small>
+                        </td>
+                      </>
+                    ) : null}
                   </tr>
                 ))}
               </tbody>
@@ -260,6 +283,8 @@ export function UserDetailView({
   readonly ownerKind: string;
   readonly ownerId: string;
 }) {
+  const { data: studio } = useStudioLive();
+  const fullAccess = !!studio && hasPermission(studio.actor, 'USER', 'READ', 'ALL');
   const [data, setData] = useState<StudioUserDetail | null>(null);
   const invalidOwnerKind = ownerKind !== 'anonymous' && ownerKind !== 'user';
   const [error, setError] = useState(invalidOwnerKind ? '用户类型不正确。' : '');
@@ -328,144 +353,161 @@ export function UserDetailView({
           </Link>
         }
       />
+      {!fullAccess ? (
+        <p className="privacy-boundary" role="note">
+          当前角色不可查看测评、画像、余额、奖励和订单信息；未展示不代表没有记录。
+        </p>
+      ) : null}
       <nav className="user-detail-sections" aria-label="用户详情分区">
-        <a href="#overview">概览</a>
-        <a href="#history">探索历史</a>
-        <a href="#profile">人格档案</a>
-        <a href="#benefits">权益与奖励</a>
-        <a href="#orders">订单</a>
+        {fullAccess ? (
+          <>
+            <a href="#overview">概览</a>
+            <a href="#history">探索历史</a>
+            <a href="#profile">人格档案</a>
+            <a href="#benefits">权益与奖励</a>
+            <a href="#orders">订单</a>
+          </>
+        ) : (
+          <a href="#benefits">使用权益</a>
+        )}
         <a href="#account">账户信息</a>
         <a href="#timeline">生命周期</a>
       </nav>
-      <section className="user-detail-overview" id="overview">
-        <article>
-          <span>完成探索</span>
-          <strong>{summary.completedTestCount}</strong>
-          <p>{summary.completedWorldCount} 个不同秘境</p>
-        </article>
-        <article>
-          <span>画像丰富程度</span>
-          <strong>{profileConfidence(profile.profileConfidence)}</strong>
-          <p>{profile.checkpointCount} 条阶段记录</p>
-        </article>
-        <article>
-          <span>秘境能量</span>
-          <strong>{summary.energyBalance}</strong>
-          <p>{data.rewards.length} 条真实变动</p>
-        </article>
-        <article>
-          <span>订单</span>
-          <strong>{summary.orderCount}</strong>
-          <p>{summary.paidOrderCount} 笔已完成</p>
-        </article>
-      </section>
-
-      <section className="user-detail-panel" id="history">
-        <div className="user-detail-panel__heading">
-          <div>
-            <span className="section-kicker">探索历史</span>
-            <h2>完成过什么</h2>
-          </div>
-          <strong>{summary.completedTestCount} 次</strong>
-        </div>
-        {data.lifecycle.some(
-          (event) => event.type === 'TEST_COMPLETED' || event.type === 'RETAKE',
-        ) ? (
-          <div className="user-history-grid">
-            {data.lifecycle.flatMap((event) =>
-              event.type === 'TEST_COMPLETED' || event.type === 'RETAKE'
-                ? [
-                    <article key={event.id}>
-                      <StatusChip tone={event.type === 'RETAKE' ? 'warning' : 'success'}>
-                        {event.type === 'RETAKE' ? '再次测试' : '完成探索'}
-                      </StatusChip>
-                      <h3>{event.worldName}</h3>
-                      <p>当时得到：{event.identityName}</p>
-                      <time>{formatStudioDate(event.occurredAt)}</time>
-                    </article>,
-                  ]
-                : [],
-            )}
-          </div>
-        ) : (
-          <p className="human-empty">这位用户还没有完成任何秘境。</p>
-        )}
-      </section>
-
-      <section className="user-detail-panel" id="profile">
-        <div className="user-detail-panel__heading">
-          <div>
-            <span className="section-kicker">人格档案</span>
-            <h2>此刻看到的阶段倾向</h2>
-          </div>
-          <StatusChip tone={profile.available ? 'success' : 'neutral'}>
-            {profile.available ? '已有画像' : '样本不足'}
-          </StatusChip>
-        </div>
-        {profile.available ? (
-          <div className="user-profile-summary">
-            <div>
-              <span>探索范围</span>
-              <strong>
-                {profile.exploredWorldCount} 个世界 · {profile.completedTestFamilyCount} 个测试系列
-              </strong>
-            </div>
-            <div>
+      {fullAccess ? (
+        <>
+          <section className="user-detail-overview" id="overview">
+            <article>
+              <span>完成探索</span>
+              <strong>{summary.completedTestCount}</strong>
+              <p>{summary.completedWorldCount} 个不同秘境</p>
+            </article>
+            <article>
               <span>画像丰富程度</span>
               <strong>{profileConfidence(profile.profileConfidence)}</strong>
-            </div>
-            <div>
-              <span>最近变化</span>
-              <strong>
-                {profile.overallChange
-                  ? (PROFILE_CHANGE_LABELS[profile.overallChange] ?? '变化正在积累')
-                  : '还没有足够的前后记录'}
-              </strong>
-            </div>
-            <div>
-              <span>最近角色</span>
-              <strong>
-                {profile.recentIdentities.length
-                  ? profile.recentIdentities
-                      .map((entry) => `${entry.worldName} · ${entry.displayName}`)
-                      .join(' / ')
-                  : '尚无'}
-              </strong>
-            </div>
-            <p>这是一段时间内的阶段性观察，不是诊断、医学结论或永久人格判断。</p>
-          </div>
-        ) : (
-          <p className="human-empty">完成更多不同秘境后，系统才会逐步形成阶段画像。</p>
-        )}
-      </section>
+              <p>{profile.checkpointCount} 条阶段记录</p>
+            </article>
+            <article>
+              <span>秘境能量</span>
+              <strong>{summary.energyBalance}</strong>
+              <p>{data.rewards.length} 条真实变动</p>
+            </article>
+            <article>
+              <span>订单</span>
+              <strong>{summary.orderCount}</strong>
+              <p>{summary.paidOrderCount} 笔已完成</p>
+            </article>
+          </section>
 
+          <section className="user-detail-panel" id="history">
+            <div className="user-detail-panel__heading">
+              <div>
+                <span className="section-kicker">探索历史</span>
+                <h2>完成过什么</h2>
+              </div>
+              <strong>{summary.completedTestCount} 次</strong>
+            </div>
+            {data.lifecycle.some(
+              (event) => event.type === 'TEST_COMPLETED' || event.type === 'RETAKE',
+            ) ? (
+              <div className="user-history-grid">
+                {data.lifecycle.flatMap((event) =>
+                  event.type === 'TEST_COMPLETED' || event.type === 'RETAKE'
+                    ? [
+                        <article key={event.id}>
+                          <StatusChip tone={event.type === 'RETAKE' ? 'warning' : 'success'}>
+                            {event.type === 'RETAKE' ? '再次测试' : '完成探索'}
+                          </StatusChip>
+                          <h3>{event.worldName}</h3>
+                          <p>当时得到：{event.identityName}</p>
+                          <time>{formatStudioDate(event.occurredAt)}</time>
+                        </article>,
+                      ]
+                    : [],
+                )}
+              </div>
+            ) : (
+              <p className="human-empty">这位用户还没有完成任何秘境。</p>
+            )}
+          </section>
+
+          <section className="user-detail-panel" id="profile">
+            <div className="user-detail-panel__heading">
+              <div>
+                <span className="section-kicker">人格档案</span>
+                <h2>此刻看到的阶段倾向</h2>
+              </div>
+              <StatusChip tone={profile.available ? 'success' : 'neutral'}>
+                {profile.available ? '已有画像' : '样本不足'}
+              </StatusChip>
+            </div>
+            {profile.available ? (
+              <div className="user-profile-summary">
+                <div>
+                  <span>探索范围</span>
+                  <strong>
+                    {profile.exploredWorldCount} 个世界 · {profile.completedTestFamilyCount}{' '}
+                    个测试系列
+                  </strong>
+                </div>
+                <div>
+                  <span>画像丰富程度</span>
+                  <strong>{profileConfidence(profile.profileConfidence)}</strong>
+                </div>
+                <div>
+                  <span>最近变化</span>
+                  <strong>
+                    {profile.overallChange
+                      ? (PROFILE_CHANGE_LABELS[profile.overallChange] ?? '变化正在积累')
+                      : '还没有足够的前后记录'}
+                  </strong>
+                </div>
+                <div>
+                  <span>最近角色</span>
+                  <strong>
+                    {profile.recentIdentities.length
+                      ? profile.recentIdentities
+                          .map((entry) => `${entry.worldName} · ${entry.displayName}`)
+                          .join(' / ')
+                      : '尚无'}
+                  </strong>
+                </div>
+                <p>这是一段时间内的阶段性观察，不是诊断、医学结论或永久人格判断。</p>
+              </div>
+            ) : (
+              <p className="human-empty">完成更多不同秘境后，系统才会逐步形成阶段画像。</p>
+            )}
+          </section>
+        </>
+      ) : null}
       <section className="user-detail-panel" id="benefits">
         <div className="user-detail-panel__heading">
           <div>
-            <span className="section-kicker">权益与奖励</span>
-            <h2>能量与使用权益</h2>
+            <span className="section-kicker">{fullAccess ? '权益与奖励' : '使用权益'}</span>
+            <h2>{fullAccess ? '能量与使用权益' : '当前可查看的使用权益'}</h2>
           </div>
         </div>
         <div className="user-benefit-columns">
-          <div>
-            <h3>能量记录</h3>
-            {data.rewards.length ? (
-              <ol>
-                {data.rewards.map((reward) => (
-                  <li key={reward.id}>
-                    <span>{reward.reason}</span>
-                    <strong>
-                      {reward.amount > 0 ? '+' : ''}
-                      {reward.amount}
-                    </strong>
-                    <time>{formatStudioDate(reward.createdAt)}</time>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <p>暂无能量变动。</p>
-            )}
-          </div>
+          {fullAccess ? (
+            <div>
+              <h3>能量记录</h3>
+              {data.rewards.length ? (
+                <ol>
+                  {data.rewards.map((reward) => (
+                    <li key={reward.id}>
+                      <span>{reward.reason}</span>
+                      <strong>
+                        {reward.amount > 0 ? '+' : ''}
+                        {reward.amount}
+                      </strong>
+                      <time>{formatStudioDate(reward.createdAt)}</time>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p>暂无能量变动。</p>
+              )}
+            </div>
+          ) : null}
           <div>
             <h3>使用权益</h3>
             {data.entitlements.length ? (
@@ -487,34 +529,35 @@ export function UserDetailView({
         </div>
       </section>
 
-      <section className="user-detail-panel" id="orders">
-        <div className="user-detail-panel__heading">
-          <div>
-            <span className="section-kicker">订单</span>
-            <h2>购买记录</h2>
+      {fullAccess ? (
+        <section className="user-detail-panel" id="orders">
+          <div className="user-detail-panel__heading">
+            <div>
+              <span className="section-kicker">订单</span>
+              <h2>购买记录</h2>
+            </div>
           </div>
-        </div>
-        {data.orders.length ? (
-          <div className="user-orders-list">
-            {data.orders.map((order) => (
-              <article key={order.id}>
-                <div>
-                  <strong>{order.title}</strong>
-                  <span>{formatMoney(order.amountCents, order.currency)}</span>
-                </div>
-                <StatusChip tone={order.status === 'PAID' ? 'success' : 'neutral'}>
-                  {ORDER_STATUS_LABELS[order.status as keyof typeof ORDER_STATUS_LABELS] ??
-                    order.status}
-                </StatusChip>
-                <time>{formatStudioDate(order.createdAt)}</time>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <p className="human-empty">暂无订单。</p>
-        )}
-      </section>
-
+          {data.orders.length ? (
+            <div className="user-orders-list">
+              {data.orders.map((order) => (
+                <article key={order.id}>
+                  <div>
+                    <strong>{order.title}</strong>
+                    <span>{formatMoney(order.amountCents, order.currency)}</span>
+                  </div>
+                  <StatusChip tone={order.status === 'PAID' ? 'success' : 'neutral'}>
+                    {ORDER_STATUS_LABELS[order.status as keyof typeof ORDER_STATUS_LABELS] ??
+                      order.status}
+                  </StatusChip>
+                  <time>{formatStudioDate(order.createdAt)}</time>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p className="human-empty">暂无订单。</p>
+          )}
+        </section>
+      ) : null}
       <section className="user-detail-panel" id="account">
         <div className="user-detail-panel__heading">
           <div>
@@ -535,14 +578,16 @@ export function UserDetailView({
             <dt>本地登录名</dt>
             <dd>{summary.loginName ?? '未创建账号'}</dd>
           </div>
-          <div>
-            <dt>游客记录归档</dt>
-            <dd>
-              {summary.claimedGuestCount
-                ? `${summary.claimedGuestCount} 条已安全归档`
-                : '没有归档记录'}
-            </dd>
-          </div>
+          {fullAccess ? (
+            <div>
+              <dt>游客记录归档</dt>
+              <dd>
+                {summary.claimedGuestCount
+                  ? `${summary.claimedGuestCount} 条已安全归档`
+                  : '没有归档记录'}
+              </dd>
+            </div>
+          ) : null}
           <div>
             <dt>注册时间</dt>
             <dd>{formatStudioDate(summary.registeredAt)}</dd>

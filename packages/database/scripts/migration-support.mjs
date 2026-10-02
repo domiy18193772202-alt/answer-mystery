@@ -1,12 +1,40 @@
-import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { createHash, X509Certificate } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { isIP } from 'node:net';
+import { dirname, isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const MIGRATION_LOCK_NAME = 'answer-mystery-production-migrations-v1';
 
+function isPrivateDatabaseIp(hostname) {
+  if (isIP(hostname) === 4) {
+    const [first, second] = hostname.split('.').map(Number);
+    return (
+      first === 10 ||
+      (first === 172 && second >= 16 && second <= 31) ||
+      (first === 192 && second === 168)
+    );
+  }
+  if (isIP(hostname) === 6) return /^(fc|fd)[0-9a-f:]+$/i.test(hostname);
+  return true; // DNS names require separate VPC/private-resolution evidence.
+}
+
 const PACKAGE_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MIGRATIONS_FOLDER = join(PACKAGE_ROOT, 'drizzle');
+
+export function assertMigrationSqlFileSet(tags, files) {
+  const expected = tags.map((tag) => `${tag}.sql`).sort();
+  const actual = files.filter((file) => file.endsWith('.sql')).sort();
+  if (new Set(tags).size !== tags.length || JSON.stringify(actual) !== JSON.stringify(expected)) {
+    throw new Error('Migration journal/filesystem mismatch');
+  }
+}
+
+export function assertNoDestructiveMigrationSql(filename, sql) {
+  if (/\b(?:DROP\s+(?:TABLE|SCHEMA|DATABASE|COLUMN)|TRUNCATE|DELETE\s+FROM)\b/i.test(sql)) {
+    throw new Error(`Destructive SQL requires separate Human review: ${filename}`);
+  }
+}
 
 export function migrationPlan() {
   const journal = JSON.parse(
@@ -29,6 +57,7 @@ export function migrationPlan() {
     const absolutePath = join(MIGRATIONS_FOLDER, filename);
     if (!existsSync(absolutePath)) throw new Error(`Migration file is missing: ${filename}`);
     const bytes = readFileSync(absolutePath);
+    assertNoDestructiveMigrationSql(filename, bytes.toString('utf8'));
     return {
       index: entry.idx,
       tag: entry.tag,
@@ -36,6 +65,10 @@ export function migrationPlan() {
       sha256: createHash('sha256').update(bytes).digest('hex'),
     };
   });
+  assertMigrationSqlFileSet(
+    entries.map((entry) => entry.tag),
+    readdirSync(MIGRATIONS_FOLDER),
+  );
   for (let index = 1; index < entries.length; index += 1) {
     if (entries[index].timestamp <= entries[index - 1].timestamp) {
       throw new Error('Migration timestamps must be strictly increasing');
@@ -44,7 +77,11 @@ export function migrationPlan() {
   const latest = entries.at(-1);
   if (
     latest.tag !== required.requiredMigrationTag ||
-    latest.timestamp !== required.requiredMigrationTimestamp
+    latest.timestamp !== required.requiredMigrationTimestamp ||
+    required.requiredMigrationCount !== entries.length ||
+    !Array.isArray(required.requiredMigrationTimestamps) ||
+    required.requiredMigrationTimestamps.length !== entries.length ||
+    entries.some((entry, index) => required.requiredMigrationTimestamps[index] !== entry.timestamp)
   ) {
     throw new Error('Required schema version does not match the migration journal');
   }
@@ -64,28 +101,79 @@ export async function readMigrationStatus(client) {
       currentMigrationTimestamp: null,
       appliedMigrationCount: 0,
       pendingMigrations: plan.entries.map((entry) => entry.tag),
+      unexpectedMigrationTimestamps: [],
+      duplicateMigrationTimestamps: [],
+      hashMismatches: [],
+      invalidMigrationRowCount: 0,
+      appliedPrefixValid: true,
     };
   }
   const rows = await client`
-    select created_at as "createdAt"
+    select id, hash, created_at as "createdAt"
     from drizzle.__drizzle_migrations
-    order by created_at
+    order by id
   `;
-  const applied = new Set(rows.map((row) => Number(row.createdAt)));
-  const currentMigrationTimestamp = rows.length
-    ? Math.max(...rows.map((row) => Number(row.createdAt)))
+  const normalizedRows = rows.map((row) => ({
+    id: Number(row.id),
+    hash: typeof row.hash === 'string' ? row.hash : '',
+    timestamp: Number(row.createdAt),
+  }));
+  const validRows = normalizedRows.filter(
+    (row) => Number.isSafeInteger(row.id) && Number.isSafeInteger(row.timestamp) && row.hash !== '',
+  );
+  const invalidMigrationRowCount = normalizedRows.length - validRows.length;
+  const expectedByTimestamp = new Map(plan.entries.map((entry) => [entry.timestamp, entry]));
+  const timestampCounts = new Map();
+  for (const row of validRows) {
+    timestampCounts.set(row.timestamp, (timestampCounts.get(row.timestamp) ?? 0) + 1);
+  }
+  const appliedTimestamps = new Set(validRows.map((row) => row.timestamp));
+  const unexpectedMigrationTimestamps = [...appliedTimestamps]
+    .filter((timestamp) => !expectedByTimestamp.has(timestamp))
+    .sort((left, right) => left - right);
+  const duplicateMigrationTimestamps = [...timestampCounts.entries()]
+    .filter(([, count]) => count > 1)
+    .map(([timestamp]) => timestamp)
+    .sort((left, right) => left - right);
+  const hashMismatches = validRows
+    .map((row) => {
+      const expected = expectedByTimestamp.get(row.timestamp);
+      return expected && expected.sha256 !== row.hash
+        ? { tag: expected.tag, timestamp: row.timestamp }
+        : null;
+    })
+    .filter(Boolean);
+  const pendingMigrations = plan.entries
+    .filter((entry) => !appliedTimestamps.has(entry.timestamp))
+    .map((entry) => entry.tag);
+  const appliedPrefixValid = validRows.every((row, index) => {
+    const expected = plan.entries[index];
+    return expected?.timestamp === row.timestamp && expected.sha256 === row.hash;
+  });
+  const currentMigrationTimestamp = validRows.length
+    ? Math.max(...validRows.map((row) => row.timestamp))
     : null;
+  const compatible =
+    invalidMigrationRowCount === 0 &&
+    validRows.length === plan.entries.length &&
+    pendingMigrations.length === 0 &&
+    unexpectedMigrationTimestamps.length === 0 &&
+    duplicateMigrationTimestamps.length === 0 &&
+    hashMismatches.length === 0 &&
+    appliedPrefixValid &&
+    currentMigrationTimestamp === plan.required.requiredMigrationTimestamp;
   return {
-    compatible:
-      currentMigrationTimestamp !== null &&
-      currentMigrationTimestamp >= plan.required.requiredMigrationTimestamp,
+    compatible,
     requiredMigrationTag: plan.required.requiredMigrationTag,
     requiredMigrationTimestamp: plan.required.requiredMigrationTimestamp,
     currentMigrationTimestamp,
     appliedMigrationCount: rows.length,
-    pendingMigrations: plan.entries
-      .filter((entry) => !applied.has(entry.timestamp))
-      .map((entry) => entry.tag),
+    pendingMigrations,
+    unexpectedMigrationTimestamps,
+    duplicateMigrationTimestamps,
+    hashMismatches,
+    invalidMigrationRowCount,
+    appliedPrefixValid,
   };
 }
 
@@ -105,31 +193,120 @@ export async function withMigrationLock(client, work) {
   }
 }
 
-export function requireProductionMigrationUrl(values = process.env) {
+export function requireProductionStatusUrl(values = process.env) {
   if (values.ANSWER_MYSTERY_ENV !== 'PRODUCTION') {
-    throw new Error('Production migration requires ANSWER_MYSTERY_ENV=PRODUCTION');
+    throw new Error('Production database preflight requires ANSWER_MYSTERY_ENV=PRODUCTION');
   }
+  const hosting = values.ANSWER_MYSTERY_DATABASE_HOSTING;
+  if (hosting !== 'SELF_HOSTED_SAME_HOST' && hosting !== 'MANAGED_REMOTE') {
+    throw new Error(
+      'Production database preflight requires explicit ANSWER_MYSTERY_DATABASE_HOSTING',
+    );
+  }
+  if (!values.DATABASE_URL) throw new Error('Production migration requires DATABASE_URL');
+  let url;
+  try {
+    url = new URL(values.DATABASE_URL);
+  } catch {
+    throw new Error('Production DATABASE_URL must be a valid PostgreSQL URL');
+  }
+  if (url.protocol !== 'postgres:' && url.protocol !== 'postgresql:') {
+    throw new Error('Production migration accepts only PostgreSQL');
+  }
+  const hostname = url.hostname.replace(/^\[|\]$/g, '').toLowerCase();
+  const selfHosted = hosting === 'SELF_HOSTED_SAME_HOST';
+  if (
+    !selfHosted &&
+    (hostname === 'localhost' ||
+      hostname.endsWith('.localhost') ||
+      /^127\./.test(hostname) ||
+      hostname === '::1')
+  ) {
+    throw new Error(
+      'Production migration refuses loopback; use db:migrate for isolated local data',
+    );
+  }
+  if (
+    (selfHosted
+      ? hostname !== '127.0.0.1' || (url.port !== '' && url.port !== '5432')
+      : !isPrivateDatabaseIp(hostname)) ||
+    !hostname ||
+    hostname.includes(',') ||
+    ['db', 'postgres', 'host.docker.internal', '0.0.0.0'].includes(hostname) ||
+    /example|placeholder|replace|changeme|docker|\.invalid$|\.test$/i.test(hostname) ||
+    /example|placeholder|replace|changeme|test-secret|synthetic|password|^(?:secret|test|postgres)$/i.test(
+      decodeURIComponent(url.password),
+    ) ||
+    url.username !== 'answer_mystery_migrator' ||
+    !url.password ||
+    decodeURIComponent(url.pathname.slice(1)) !== 'answer_mystery' ||
+    url.hash
+  ) {
+    throw new Error(
+      selfHosted
+        ? 'SELF_HOSTED_SAME_HOST migration URL requires 127.0.0.1:5432, migrator role, and database'
+        : 'Production migration URL must use the migrator role, database, and a non-local host',
+    );
+  }
+  const sslModes = url.searchParams.getAll('sslmode');
+  const requiredSslMode = selfHosted ? 'disable' : 'verify-full';
+  if (sslModes.length !== 1 || sslModes[0] !== requiredSslMode) {
+    throw new Error(`Production migration requires DATABASE_URL sslmode=${requiredSslMode}`);
+  }
+  if ([...url.searchParams.keys()].some((key) => key !== 'sslmode')) {
+    throw new Error(
+      `Production migration URL permits only sslmode=${requiredSslMode} as a query parameter`,
+    );
+  }
+  if (values.NODE_TLS_REJECT_UNAUTHORIZED === '0') {
+    throw new Error('Production migration must verify TLS certificates');
+  }
+  if (!selfHosted && (!values.NODE_EXTRA_CA_CERTS || !isAbsolute(values.NODE_EXTRA_CA_CERTS))) {
+    throw new Error('Production migration requires an absolute NODE_EXTRA_CA_CERTS path');
+  }
+  if (!selfHosted) {
+    try {
+      const pem = readFileSync(values.NODE_EXTRA_CA_CERTS, 'utf8');
+      const certificates = pem.match(
+        /-----BEGIN CERTIFICATE-----[\s\S]+?-----END CERTIFICATE-----/g,
+      );
+      if (
+        !certificates?.length ||
+        pem.replaceAll(/-----BEGIN CERTIFICATE-----[\s\S]+?-----END CERTIFICATE-----/g, '').trim()
+      ) {
+        throw new Error('invalid PEM');
+      }
+      for (const certificate of certificates) {
+        const parsed = new X509Certificate(certificate);
+        if (!parsed.ca || Date.parse(parsed.validTo) <= Date.now()) throw new Error('invalid CA');
+      }
+    } catch {
+      throw new Error('Production NODE_EXTRA_CA_CERTS must be a readable, valid CA PEM file');
+    }
+  }
+  return values.DATABASE_URL;
+}
+
+export function productionDatabaseSslOption(values = process.env) {
+  requireProductionStatusUrl(values);
+  return values.ANSWER_MYSTERY_DATABASE_HOSTING === 'SELF_HOSTED_SAME_HOST' ? false : 'verify-full';
+}
+
+export function requireProductionMigrationUrl(values = process.env) {
+  const url = requireProductionStatusUrl(values);
   if (values.ANSWER_MYSTERY_PRODUCTION_MIGRATION_CONFIRM !== 'APPLY_ORDERED_MIGRATIONS') {
     throw new Error(
       'Production migration requires ANSWER_MYSTERY_PRODUCTION_MIGRATION_CONFIRM=APPLY_ORDERED_MIGRATIONS',
     );
   }
-  if (!values.DATABASE_URL) throw new Error('Production migration requires DATABASE_URL');
-  const url = new URL(values.DATABASE_URL);
-  if (url.protocol !== 'postgres:' && url.protocol !== 'postgresql:') {
-    throw new Error('Production migration accepts only PostgreSQL');
-  }
-  const hostname = url.hostname.replace(/^\[|\]$/g, '').toLowerCase();
-  if (['localhost', '127.0.0.1', '::1'].includes(hostname)) {
+  if (
+    !/^[A-Za-z0-9][A-Za-z0-9._-]{5,63}$/.test(
+      values.ANSWER_MYSTERY_PRODUCTION_MIGRATION_CHANGE_ID ?? '',
+    )
+  ) {
     throw new Error(
-      'Production migration refuses loopback; use db:migrate for isolated local data',
+      'Production migration requires an approved CHANGE_ID for this migration window',
     );
   }
-  if (!url.pathname || url.pathname === '/')
-    throw new Error('Production database name is required');
-  const sslModes = url.searchParams.getAll('sslmode');
-  if (sslModes.length !== 1 || sslModes[0] !== 'verify-full') {
-    throw new Error('Production migration requires DATABASE_URL sslmode=verify-full');
-  }
-  return values.DATABASE_URL;
+  return url;
 }

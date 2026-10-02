@@ -17,6 +17,7 @@ import {
   GUEST_SESSION_COOKIE,
   HttpBoundaryError,
   MOCK_AUTH_SESSION_COOKIE,
+  WEB_AUTH_SESSION_COOKIE,
 } from './http';
 import type { ServerRuntime } from './runtime';
 import { WeChatIdentityError } from './wechat-identity';
@@ -197,6 +198,17 @@ export function clearMockAuthCookie(
   runtime: ServerRuntime,
 ): void {
   response.cookies.set(MOCK_AUTH_SESSION_COOKIE, '', {
+    ...cookieSecurityOptions(runtime.config.environment, request.nextUrl.hostname),
+    expires: new Date(0),
+  });
+}
+
+export function clearWebAuthCookie(
+  response: NextResponse,
+  request: NextRequest,
+  runtime: ServerRuntime,
+): void {
+  response.cookies.set(WEB_AUTH_SESSION_COOKIE, '', {
     ...cookieSecurityOptions(runtime.config.environment, request.nextUrl.hostname),
     expires: new Date(0),
   });
@@ -447,7 +459,7 @@ export async function resolveAttemptAuthority(
   request: NextRequest,
   runtime: ServerRuntime,
 ): Promise<ResolvedAttemptAuthority> {
-  const auth = await resolveMockPrincipal(request, runtime);
+  const auth = await resolveBrowserPrincipal(request, runtime);
   if (auth) {
     return {
       principal: { kind: 'user', userId: auth.userId },
@@ -474,4 +486,19 @@ export async function resolveMockPrincipal(
 ): Promise<AuthPrincipal | null> {
   if (!runtime.mockAuth) return null;
   return runtime.mockAuth.resolve(request.cookies.get(MOCK_AUTH_SESSION_COOKIE)?.value);
+}
+
+export async function resolveWebPrincipal(
+  request: NextRequest,
+  runtime: ServerRuntime,
+): Promise<AuthPrincipal | null> {
+  if (!runtime.webCredentialAuth) return null;
+  return runtime.webCredentialAuth.resolve(request.cookies.get(WEB_AUTH_SESSION_COOKIE)?.value);
+}
+
+export async function resolveBrowserPrincipal(
+  request: NextRequest,
+  runtime: ServerRuntime,
+): Promise<AuthPrincipal | null> {
+  return (await resolveWebPrincipal(request, runtime)) ?? resolveMockPrincipal(request, runtime);
 }

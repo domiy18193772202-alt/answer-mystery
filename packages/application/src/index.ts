@@ -35,3 +35,5 @@ export * from './commerce-service';
 export * from './access-resolver';
 export * from './account-lifecycle-service';
 export * from './user-data-export-service';
+
+export * from './studio-admin-governance-service';

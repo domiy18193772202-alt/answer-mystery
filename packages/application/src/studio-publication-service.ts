@@ -1,3 +1,4 @@
+import { authorizeStudio } from './studio-permission';
 import {
   ANSWER_MYSTERY_GLOBAL_DIMENSION_IDS,
   sanitizeAuditText,
@@ -230,6 +231,11 @@ export class StudioPublicationService {
   async publish(actor: StudioActor, input: PublishTestInput): Promise<PublishTestResult> {
     try {
       return await this.dependencies.persistence.unitOfWork.run(async (repositories) => {
+        await authorizeStudio(repositories, actor, {
+          resource: 'PUBLICATION',
+          action: 'PUBLISH',
+          scope: 'ALL',
+        });
         await repositories.lockPublicationSequence(input.testId);
         const requestFingerprint = publicationRequestFingerprint(input);
         const prior = await repositories.findPublicationByIdempotency(
@@ -333,6 +339,8 @@ export class StudioPublicationService {
         await repositories.appendAudit({
           id: this.createId(),
           actorId: actor.id,
+          roleSnapshot: actor.role,
+          requestId: actor.requestId ?? crypto.randomUUID(),
           action: 'PUBLISH_TEST',
           entityType: 'Test',
           entityId: input.testId,
@@ -362,6 +370,11 @@ export class StudioPublicationService {
     input: { testId: string; expectedRevision: number; reason: string },
   ): Promise<void> {
     await this.dependencies.persistence.unitOfWork.run(async (repositories) => {
+      await authorizeStudio(repositories, actor, {
+        resource: 'PUBLICATION',
+        action: 'OFFLINE',
+        scope: 'ALL',
+      });
       await repositories.lockPublicationSequence(input.testId);
       const locked = await repositories.lockTest(input.testId);
       if (!locked) throw new StudioApplicationError('NOT_FOUND', '找不到这个测试。');
@@ -378,6 +391,8 @@ export class StudioPublicationService {
       await repositories.appendAudit({
         id: this.createId(),
         actorId: actor.id,
+        roleSnapshot: actor.role,
+        requestId: actor.requestId ?? crypto.randomUUID(),
         action: 'OFFLINE_TEST',
         entityType: 'Test',
         entityId: input.testId,

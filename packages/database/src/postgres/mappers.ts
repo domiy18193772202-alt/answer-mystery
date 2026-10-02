@@ -9,6 +9,7 @@ import type {
   ResultSnapshot,
   TestAttempt,
   User,
+  WebCredential,
 } from '@answer-mystery/domain/cloud-identity';
 import {
   anonymousIdentitySchema,
@@ -29,6 +30,7 @@ import {
   guestSessionCredentials,
   identityClaims,
   localMockCredentials,
+  webCredentials,
   resultSnapshots,
   testAttempts,
   users,
@@ -76,6 +78,22 @@ export function localMockCredentialFromRow(
     ...row,
     passwordHashAlgorithm: row.passwordHashAlgorithm,
     createdAt: instant(row.createdAt),
+  };
+}
+
+export function webCredentialFromRow(row: typeof webCredentials.$inferSelect): WebCredential {
+  if (
+    row.passwordHashAlgorithm !== 'scrypt-v2-hmac-sha256' ||
+    row.recoveryHashAlgorithm !== 'scrypt-v2-hmac-sha256'
+  ) {
+    throw new Error('Unsupported Web credential hash algorithm');
+  }
+  return {
+    ...row,
+    passwordHashAlgorithm: row.passwordHashAlgorithm,
+    recoveryHashAlgorithm: row.recoveryHashAlgorithm,
+    createdAt: instant(row.createdAt),
+    updatedAt: instant(row.updatedAt),
   };
 }
 

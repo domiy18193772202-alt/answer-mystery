@@ -1,5 +1,7 @@
 'use client';
 
+import { hasPermission, routePermission } from '@answer-mystery/domain/studio-authoring';
+import { AdminGovernanceView } from './studio-admin-governance-view';
 import { usePathname } from 'next/navigation';
 import {
   AssetsView,
@@ -37,7 +39,7 @@ export function StudioApplication() {
 
 function StudioApplicationState() {
   const pathname = usePathname();
-  const { loading, authenticated, login, status } = useStudioLive();
+  const { loading, authenticated, login, status, data } = useStudioLive();
   if (loading)
     return (
       <div className="studio-boot">
@@ -87,15 +89,28 @@ function StudioApplicationState() {
         </section>
       </main>
     );
+  const permission = routePermission(pathname);
+  const allowed =
+    !permission ||
+    (!!data && hasPermission(data.actor, permission.resource, permission.action, permission.scope));
   return (
     <StudioShell>
-      <RouteView pathname={pathname} />
+      {allowed ? (
+        <RouteView pathname={pathname} />
+      ) : (
+        <section className="studio-panel" role="alert">
+          <h1>无权限访问</h1>
+          <p>当前角色没有访问此模块的权限，请联系 Owner。</p>
+        </section>
+      )}
     </StudioShell>
   );
 }
 
 function RouteView({ pathname }: { readonly pathname: string }) {
   const parts = pathname.split('/').filter(Boolean);
+  if (pathname === '/system/admins' || pathname === '/system/roles')
+    return <AdminGovernanceView mode={pathname.endsWith('roles') ? 'roles' : 'admins'} />;
   if (pathname === '/') return <OverviewView />;
   if (pathname === '/content') return <ContentCenterView />;
   if (parts[0] === 'content' && parts[1])

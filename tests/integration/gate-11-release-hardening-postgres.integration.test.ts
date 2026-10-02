@@ -24,10 +24,10 @@ postgresSuite.sequential('Gate 11 real PostgreSQL release hardening', () => {
     await expect(db.growth.ping()).resolves.toBeUndefined();
     await expect(db.cloud.schemaCompatibility()).resolves.toMatchObject({
       compatible: true,
-      requiredMigrationTag: '0013_gate_12_production_release_candidate',
-      requiredMigrationTimestamp: 1788998400000,
-      currentMigrationTimestamp: 1788998400000,
-      appliedMigrationCount: 14,
+      requiredMigrationTag: '0017_gate14a_admin_governance',
+      requiredMigrationTimestamp: 1790899200000,
+      currentMigrationTimestamp: 1790899200000,
+      appliedMigrationCount: 18,
     });
   });
 
@@ -189,6 +189,7 @@ postgresSuite.sequential('Gate 11 real PostgreSQL release hardening', () => {
     const receipt = await db.cloud.accountLifecycle.deleteAccount({
       userId: 'gate11-user-a',
       authIdentityId: 'gate11-identity-a',
+      provider: 'wechat',
       authorityTokenHash: 'gate11-token-hash-a1',
       idempotencyKey: 'gate11-delete-request-a',
       requestFingerprint: 'sha256:gate11-delete-fingerprint-a',

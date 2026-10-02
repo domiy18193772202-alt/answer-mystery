@@ -113,12 +113,15 @@ describe('Gate 3C-R1 server configuration and cookie/origin policy', () => {
 
   it('accepts same-origin JSON mutations and rejects foreign Origin or non-JSON requests', () => {
     expect(() =>
-      requireSameOriginJsonMutation(mutationRequest('/api/attempt/start', {}), BASE_URL),
+      requireSameOriginJsonMutation(mutationRequest('/api/attempt/start', {}), {
+        applicationOrigin: BASE_URL,
+        trustedProxy: false,
+      }),
     ).not.toThrow();
     expect(() =>
       requireSameOriginJsonMutation(
         mutationRequest('/api/attempt/start', {}, undefined, 'https://foreign.example'),
-        BASE_URL,
+        { applicationOrigin: BASE_URL, trustedProxy: false },
       ),
     ).toThrowError(expect.objectContaining({ status: 403, code: 'origin_rejected' }));
     expect(() =>
@@ -128,7 +131,7 @@ describe('Gate 3C-R1 server configuration and cookie/origin policy', () => {
           headers: { origin: BASE_URL, 'content-type': 'text/plain' },
           body: '{}',
         }),
-        BASE_URL,
+        { applicationOrigin: BASE_URL, trustedProxy: false },
       ),
     ).toThrowError(expect.objectContaining({ status: 415, code: 'json_required' }));
   });

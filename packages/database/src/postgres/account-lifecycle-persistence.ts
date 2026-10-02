@@ -24,6 +24,16 @@ function deletedProviderSubject(identityId: string): string {
   return `deleted-${createHash('sha256').update(identityId).digest('hex')}`;
 }
 
+function deletedSharePublicCode(shareId: string): string {
+  return createHash('sha256').update(`deleted-share-code\u0000${shareId}`).digest('base64url');
+}
+
+function deletedShareMarker(kind: 'request' | 'fingerprint', shareId: string): string {
+  return `deleted-${kind}-${createHash('sha256')
+    .update(`deleted-share-${kind}\u0000${shareId}`)
+    .digest('hex')}`;
+}
+
 function receipt(row: DeletionReceiptRow, outcome: AccountDeletionReceipt['outcome']) {
   const completedAt =
     row.completedAt instanceof Date
@@ -118,7 +128,7 @@ export function createPostgresAccountLifecyclePersistence(
               and s.revoked_at is null
               and s.expires_at > ${command.requestedAt}
               and u.status = 'active'
-              and i.provider = 'wechat'
+              and i.provider = ${command.provider}
               and i.disabled_at is null
             for update of s, u, i
           `;
@@ -209,15 +219,38 @@ export function createPostgresAccountLifecyclePersistence(
               or share_id = any(${shareIds})
           `;
           await transaction`
-            delete from referral_attributions
+            update referral_attributions
+            set inviter_id = case when inviter_id = ${command.userId} then null else inviter_id end,
+                invitee_id = case when invitee_id = ${command.userId} then null else invitee_id end,
+                invitee_anonymous_id = case
+                  when invitee_anonymous_id = any(${claimedAnonymousIds}) then null
+                  else invitee_anonymous_id
+                end,
+                qualifying_attempt_id = case
+                  when qualifying_attempt_id = any(${attemptIds}) then null
+                  else qualifying_attempt_id
+                end,
+                redacted_at = ${command.requestedAt}
             where inviter_id = ${command.userId}
               or invitee_id = ${command.userId}
               or invitee_anonymous_id = any(${claimedAnonymousIds})
               or source_share_id = any(${shareIds})
               or qualifying_attempt_id = any(${attemptIds})
           `;
-          if (shareIds.length > 0) {
-            await transaction`delete from share_links where id = any(${shareIds})`;
+          for (const share of shareRows) {
+            await transaction`
+              update share_links
+              set public_code = ${deletedSharePublicCode(share.id)},
+                  owner_id = null,
+                  anonymous_owner_id = null,
+                  request_id = ${deletedShareMarker('request', share.id)},
+                  fingerprint = ${deletedShareMarker('fingerprint', share.id)},
+                  snapshot = ${JSON.stringify({ schemaVersion: 1, kind: 'RESULT' })}::jsonb,
+                  source_result_id = null,
+                  source_profile_id = null,
+                  revoked_at = ${command.requestedAt}
+              where id = ${share.id}
+            `;
           }
           if (profileIds.length > 0 || resultIds.length > 0) {
             await transaction`
@@ -248,9 +281,8 @@ export function createPostgresAccountLifecyclePersistence(
               throw new Error('Account deletion could not remove every ResultSnapshot');
             }
             await transaction`delete from answers where attempt_id = any(${attemptIds})`;
-            await transaction`
-              delete from attempt_publication_bindings where attempt_id = any(${attemptIds})
-            `;
+            // Publication bindings are immutable when addressed directly. Deleting the owning
+            // attempt removes its binding through the guarded ON DELETE CASCADE path instead.
             await transaction`delete from test_attempts where id = any(${attemptIds})`;
           }
 
@@ -284,6 +316,9 @@ export function createPostgresAccountLifecyclePersistence(
             const identityIds = identityRows.map((row) => row.id);
             await transaction`
               delete from local_mock_credentials where auth_identity_id = any(${identityIds})
+            `;
+            await transaction`
+              delete from web_credentials where auth_identity_id = any(${identityIds})
             `;
             for (const identity of identityRows) {
               await transaction`

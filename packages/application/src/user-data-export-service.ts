@@ -44,6 +44,7 @@ export interface UserDataExportServiceOptions {
 const EXPORT_COLLECTION_NAMES = [
   'authIdentities',
   'authSessions',
+  'webCredentialProfiles',
   'claims',
   'attempts',
   'answers',
@@ -52,7 +53,10 @@ const EXPORT_COLLECTION_NAMES = [
   'profileSources',
   'shares',
   'referrals',
+  'analyticsEvents',
   'orders',
+  'paymentMetadata',
+  'rewardLedger',
   'entitlements',
   'accountLifecycle',
 ] as const;

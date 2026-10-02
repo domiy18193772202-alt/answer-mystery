@@ -1,4 +1,4 @@
-import type { AuthIdentityId, Instant, UserId } from './contracts';
+import type { AuthIdentityId, AuthProvider, Instant, UserId } from './contracts';
 
 export const ACCOUNT_LIFECYCLE_STATES = [
   'ACCOUNT_ACTIVE',
@@ -12,6 +12,7 @@ export type AccountLifecycleState = (typeof ACCOUNT_LIFECYCLE_STATES)[number];
 export interface AccountDeletionAuthority {
   readonly userId: UserId;
   readonly authIdentityId: AuthIdentityId;
+  readonly provider: AuthProvider;
   /** Server-derived HMAC digest of the opaque session token. */
   readonly authorityTokenHash: string;
 }

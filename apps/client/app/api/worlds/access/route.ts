@@ -4,6 +4,7 @@ import {
   GUEST_SESSION_COOKIE,
   MOCK_AUTH_SESSION_COOKIE,
   requestRateSubject,
+  WEB_AUTH_SESSION_COOKIE,
 } from '../../../_server/http';
 import { routeErrorResponse } from '../../../_server/route-support';
 
@@ -11,7 +12,9 @@ export async function GET(request: NextRequest) {
   try {
     const { runtime, growth } = requireGrowthRuntime();
     const owner =
-      request.cookies.has(GUEST_SESSION_COOKIE) || request.cookies.has(MOCK_AUTH_SESSION_COOKIE)
+      request.cookies.has(GUEST_SESSION_COOKIE) ||
+      request.cookies.has(WEB_AUTH_SESSION_COOKIE) ||
+      request.cookies.has(MOCK_AUTH_SESSION_COOKIE)
         ? (await growthAuthority(request)).owner
         : null;
     if (!owner)

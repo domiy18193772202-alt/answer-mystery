@@ -12,7 +12,10 @@ export type RateLimitedOperation =
   | 'data_export'
   | 'identity_unlink'
   | 'local_auth_register'
-  | 'local_auth_login';
+  | 'local_auth_login'
+  | 'web_credential_register'
+  | 'web_credential_login'
+  | 'web_credential_recovery';
 
 export type RateLimitStoreKind = 'memory' | 'test' | 'shared' | 'unavailable';
 
@@ -175,6 +178,9 @@ export function createApplicationRateLimiter(
     identity_unlink: 5,
     local_auth_register: 5,
     local_auth_login: 10,
+    web_credential_register: 5,
+    web_credential_login: 10,
+    web_credential_recovery: 5,
     ...options.limits,
   };
   const securityEvents = options.securityEvents ?? NO_OP_SECURITY_EVENT_SINK;

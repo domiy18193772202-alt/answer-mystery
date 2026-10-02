@@ -131,17 +131,25 @@ export function GrowthPageEvents({
           ? 'world_list_view'
           : path.startsWith('/world/')
             ? 'world_view'
-            : path === '/my-mystery/timeline'
-              ? 'profile_timeline_viewed'
-              : screen === 'result' && resultReady
-                ? 'result_viewed'
-                : screen === 'benefits'
-                  ? 'offer_viewed'
-                  : screen === 'mystery'
-                    ? 'profile_viewed'
-                    : screen === 'collection'
-                      ? 'collection_viewed'
-                      : null;
+            : screen === 'question'
+              ? 'question_progressed'
+              : path === '/my-mystery/timeline'
+                ? 'history_opened'
+                : screen === 'historical-result'
+                  ? 'historical_result_opened'
+                  : screen === 'result' && resultReady
+                    ? 'result_viewed'
+                    : screen === 'benefits'
+                      ? 'offer_viewed'
+                      : screen === 'mystery'
+                        ? 'profile_viewed'
+                        : screen === 'collection'
+                          ? 'collection_viewed'
+                          : screen === 'account-register' ||
+                              screen === 'account-login' ||
+                              screen === 'account-recover'
+                            ? 'account_prompt_viewed'
+                            : null;
     if (!name) return;
     if (eventRef.current?.path !== path) eventRef.current = { path, id: crypto.randomUUID() };
     const requestId = eventRef.current.id;
@@ -158,6 +166,17 @@ export function GrowthPageEvents({
             name: 'save_archive_cta_viewed',
             requestId: `${requestId}-save`,
             ...(worldSlug ? { worldSlug } : {}),
+          });
+        if (name === 'result_viewed')
+          await growthRequest('/api/analytics/events', {
+            name: 'result_evidence_viewed',
+            requestId: `${requestId}-evidence`,
+            ...(worldSlug ? { worldSlug } : {}),
+          });
+        if (name === 'history_opened')
+          await growthRequest('/api/analytics/events', {
+            name: 'profile_timeline_viewed',
+            requestId: `${requestId}-timeline`,
           });
       })
       .catch(() => {

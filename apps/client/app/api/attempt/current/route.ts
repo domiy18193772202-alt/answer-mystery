@@ -3,7 +3,7 @@ import { attemptRecordDto, readCurrentAttempt } from '../../../_server/attempt-r
 import { GUEST_SESSION_COOKIE } from '../../../_server/http';
 import {
   jsonNoStore,
-  resolveMockPrincipal,
+  resolveBrowserPrincipal,
   routeErrorResponse,
 } from '../../../_server/route-support';
 import { getServerRuntime } from '../../../_server/runtime';
@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(testSlug) || testSlug.length > 128) {
       return jsonNoStore({ error: 'invalid_query' }, { status: 400 });
     }
-    const principal = await resolveMockPrincipal(request, runtime);
+    const principal = await resolveBrowserPrincipal(request, runtime);
     const rawGuestToken = request.cookies.get(GUEST_SESSION_COOKIE)?.value;
     if (rawGuestToken) {
       const guest = await runtime.guestSessions.resolve(rawGuestToken);

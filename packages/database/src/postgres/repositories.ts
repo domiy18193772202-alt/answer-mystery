@@ -16,6 +16,7 @@ import {
   guestSessionCredentialFromRow,
   identityClaimFromRow,
   localMockCredentialFromRow,
+  webCredentialFromRow,
   resultSnapshotFromRow,
   testAttemptFromRow,
   toDate,
@@ -33,6 +34,7 @@ import {
   identityClaimRequests,
   identityClaims,
   localMockCredentials,
+  webCredentials,
   resultSnapshots,
   testAttempts,
   users,
@@ -90,6 +92,12 @@ export function throwPostgresPersistenceError(error: unknown): never {
     );
   }
   if (code === '23505') {
+    if (constraint.includes('web_credentials')) {
+      throw new CloudIdentityContractError(
+        'DUPLICATE_WEB_LOGIN',
+        'The Web credential login is unavailable',
+      );
+    }
     if (constraint.includes('local_mock_credentials')) {
       throw new CloudIdentityContractError(
         'DUPLICATE_LOCAL_LOGIN',
@@ -364,6 +372,64 @@ export function createPostgresCloudIdentityRepositories(
       },
     },
 
+    webCredentials: {
+      async create(input) {
+        return databaseOperation(async () => {
+          const [row] = await database
+            .insert(webCredentials)
+            .values({
+              ...input,
+              createdAt: toDate(input.createdAt),
+              updatedAt: toDate(input.updatedAt),
+            })
+            .returning();
+          return webCredentialFromRow(row);
+        });
+      },
+
+      async findByLoginName(loginNameNormalized) {
+        return databaseOperation(async () => {
+          const [row] = await database
+            .select()
+            .from(webCredentials)
+            .where(eq(webCredentials.loginNameNormalized, loginNameNormalized));
+          return row ? webCredentialFromRow(row) : undefined;
+        });
+      },
+
+      async findByAuthIdentityId(authIdentityId) {
+        return databaseOperation(async () => {
+          const [row] = await database
+            .select()
+            .from(webCredentials)
+            .where(eq(webCredentials.authIdentityId, authIdentityId));
+          return row ? webCredentialFromRow(row) : undefined;
+        });
+      },
+
+      async rotateSecrets(input) {
+        return databaseOperation(async () => {
+          const [row] = await database
+            .update(webCredentials)
+            .set({
+              passwordHash: input.passwordHash,
+              passwordSalt: input.passwordSalt,
+              recoveryHash: input.recoveryHash,
+              recoverySalt: input.recoverySalt,
+              updatedAt: toDate(input.updatedAt),
+            })
+            .where(
+              and(
+                eq(webCredentials.id, input.id),
+                eq(webCredentials.recoveryHash, input.expectedRecoveryHash),
+              ),
+            )
+            .returning();
+          return row ? webCredentialFromRow(row) : undefined;
+        });
+      },
+    },
+
     guestSessionCredentials: {
       async create(input) {
         return databaseOperation(async () => {
@@ -548,6 +614,22 @@ export function createPostgresCloudIdentityRepositories(
             .where(eq(authSessionCredentials.id, id))
             .returning();
           return authSessionCredentialFromRow(row);
+        });
+      },
+
+      async revokeByUser(userId, revokedAt) {
+        return databaseOperation(async () => {
+          const rows = await database
+            .update(authSessionCredentials)
+            .set({ revokedAt: toDate(revokedAt) })
+            .where(
+              and(
+                eq(authSessionCredentials.userId, userId),
+                isNull(authSessionCredentials.revokedAt),
+              ),
+            )
+            .returning();
+          return rows.map(authSessionCredentialFromRow);
         });
       },
     },

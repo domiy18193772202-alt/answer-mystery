@@ -4,8 +4,9 @@ import Link from 'next/link';
 import { useState } from 'react';
 import type { SimulationResult } from '@answer-mystery/personality-engine';
 import type { StudioSimulationResult } from '@answer-mystery/application';
-import type { AuditLogRecord } from '@answer-mystery/domain/studio-authoring';
+import { hasPermission } from '@answer-mystery/domain/studio-authoring';
 import { useStudioLive } from './studio-live-context';
+import { findingDestination } from './studio-content-operations';
 import { EmptyState, FormField, PageHeader, StatusChip, StudioDialog } from './studio-ui';
 
 const swallow = (promise: Promise<unknown>) => void promise.catch(() => undefined);
@@ -384,7 +385,9 @@ export function ValidationView() {
   const [publishStatus, setPublishStatus] = useState<'internal' | 'published'>('published');
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [offlineOpen, setOfflineOpen] = useState(false);
+  const [offlineReason, setOfflineReason] = useState('');
   if (!data) return null;
+  if (!hasPermission(data.actor, 'PUBLICATION', 'READ')) return <p>当前角色不可查看发布检查。</p>;
   const test =
     data.snapshot.tests.find((candidate) => candidate.id === testId) ?? data.snapshot.tests[0];
   const report = test ? data.validations[test.id] : undefined;
@@ -394,7 +397,7 @@ export function ValidationView() {
         .sort((a, b) => b.versionNumber - a.versionNumber)
     : [];
   const publish = () => {
-    if (!test) return;
+    if (!test || !hasPermission(data.actor, 'PUBLICATION', 'PUBLISH')) return;
     const key = `studio-${test.id}-r${test.revision}-${Date.now()}`;
     swallow(
       command({
@@ -409,12 +412,14 @@ export function ValidationView() {
   };
   const offline = () =>
     test &&
+    offlineReason.trim() &&
+    hasPermission(data.actor, 'PUBLICATION', 'OFFLINE') &&
     swallow(
       command({
         action: 'offlineTest',
         testId: test.id,
         expectedRevision: test.revision,
-        reason: '管理员在发布面板确认下线当前版本。',
+        reason: offlineReason.trim(),
       }).then(() => setOfflineOpen(false)),
     );
   return (
@@ -470,12 +475,14 @@ export function ValidationView() {
               </div>
             </div>
             <FindingList
+              testId={test.id}
               title="必须修正"
               tone="blocker"
               findings={report.blockers}
               empty="没有发布阻断项。"
             />
             <FindingList
+              testId={test.id}
               title="质量提示"
               tone="warning"
               findings={report.warnings}
@@ -515,15 +522,18 @@ export function ValidationView() {
                 <strong>V{(publications[0]?.versionNumber ?? 0) + 1}</strong>
               </div>
             </div>
-            <button
-              className="studio-button studio-button--primary"
-              disabled={!report.valid || status.state === 'saving'}
-              onClick={() => setConfirmOpen(true)}
-              type="button"
-            >
-              {report.valid ? '发布新版本' : `仍有 ${report.blockers.length} 项阻断`}
-            </button>
-            {data.snapshot.currentPublications.some((pointer) => pointer.testId === test.id) ? (
+            {hasPermission(data.actor, 'PUBLICATION', 'PUBLISH') && (
+              <button
+                className="studio-button studio-button--primary"
+                disabled={!report.valid || status.state === 'saving'}
+                onClick={() => setConfirmOpen(true)}
+                type="button"
+              >
+                {report.valid ? '发布新版本' : `仍有 ${report.blockers.length} 项阻断`}
+              </button>
+            )}
+            {hasPermission(data.actor, 'PUBLICATION', 'OFFLINE') &&
+            data.snapshot.currentPublications.some((pointer) => pointer.testId === test.id) ? (
               <button
                 className="studio-button studio-button--danger"
                 onClick={() => setOfflineOpen(true)}
@@ -538,53 +548,78 @@ export function ValidationView() {
           </aside>
         </div>
       )}
-      <StudioDialog
-        open={confirmOpen}
-        onClose={() => setConfirmOpen(false)}
-        title="确认生成新版本"
-        description="将生成新的内容版本，并记录本次发布和操作人员。"
-      >
-        <div className="danger-dialog">
-          <p>草稿修订：R{test?.revision}。生成后会保留这次内容记录；如需修正，请再生成下一版本。</p>
+      {hasPermission(data.actor, 'PUBLICATION', 'PUBLISH') && (
+        <StudioDialog
+          open={confirmOpen}
+          onClose={() => setConfirmOpen(false)}
+          title="确认生成新版本"
+          description="将生成新的内容版本，并记录本次发布和操作人员。"
+        >
+          <div className="danger-dialog">
+            <p>
+              草稿修订：R{test?.revision}。生成后会保留这次内容记录；如需修正，请再生成下一版本。
+            </p>
+            <div className="dialog-actions">
+              <button className="studio-button" onClick={() => setConfirmOpen(false)} type="button">
+                返回检查
+              </button>
+              <button
+                className="studio-button studio-button--primary"
+                onClick={publish}
+                type="button"
+              >
+                确认发布
+              </button>
+            </div>
+          </div>
+        </StudioDialog>
+      )}
+      {hasPermission(data.actor, 'PUBLICATION', 'OFFLINE') && (
+        <StudioDialog
+          open={offlineOpen}
+          onClose={() => setOfflineOpen(false)}
+          title="下线当前发布"
+          description="下线只会阻止新用户进入；已有版本和历史结果仍可查看。"
+        >
+          <label>
+            下线原因（必填）
+            <textarea
+              value={offlineReason}
+              maxLength={512}
+              onChange={(event) => setOfflineReason(event.target.value)}
+            />
+          </label>
           <div className="dialog-actions">
-            <button className="studio-button" onClick={() => setConfirmOpen(false)} type="button">
-              返回检查
+            <button className="studio-button" onClick={() => setOfflineOpen(false)} type="button">
+              取消
             </button>
             <button
-              className="studio-button studio-button--primary"
-              onClick={publish}
+              className="studio-button studio-button--danger"
+              disabled={
+                !offlineReason.trim() ||
+                status.state === 'saving' ||
+                !hasPermission(data.actor, 'PUBLICATION', 'OFFLINE')
+              }
+              onClick={offline}
               type="button"
             >
-              确认发布
+              确认下线
             </button>
           </div>
-        </div>
-      </StudioDialog>
-      <StudioDialog
-        open={offlineOpen}
-        onClose={() => setOfflineOpen(false)}
-        title="下线当前发布"
-        description="下线只会阻止新用户进入；已有版本和历史结果仍可查看。"
-      >
-        <div className="dialog-actions">
-          <button className="studio-button" onClick={() => setOfflineOpen(false)} type="button">
-            取消
-          </button>
-          <button className="studio-button studio-button--danger" onClick={offline} type="button">
-            确认下线
-          </button>
-        </div>
-      </StudioDialog>
+        </StudioDialog>
+      )}
     </div>
   );
 }
 
 function FindingList({
+  testId,
   title,
   findings,
   tone,
   empty,
 }: {
+  readonly testId: string;
   readonly title: string;
   readonly findings: readonly {
     readonly code: string;
@@ -594,6 +629,7 @@ function FindingList({
   readonly tone: 'blocker' | 'warning';
   readonly empty: string;
 }) {
+  const { data } = useStudioLive();
   return (
     <section className={`finding-list finding-list--${tone}`}>
       <div className="inspector-section-title">
@@ -609,6 +645,9 @@ function FindingList({
               <span>{finding.code}</span>
               <strong>{finding.message}</strong>
               <code>{finding.path}</code>
+              {data ? (
+                <Link href={findingDestination(data.snapshot, testId, finding)}>定位内容</Link>
+              ) : null}
             </li>
           ))}
         </ol>
@@ -617,155 +656,7 @@ function FindingList({
   );
 }
 
-export function PublicationsView() {
-  const { data } = useStudioLive();
-  if (!data) return null;
-  return (
-    <div className="studio-page">
-      <PageHeader
-        eyebrow="系统 / 发布记录"
-        title="发布记录"
-        description="查看每次发布生成的内容版本、发布时间和操作人员。已有记录会持续保留。"
-      />
-      {data.snapshot.publications.length === 0 ? (
-        <EmptyState
-          title="还没有发布记录"
-          description="完成发布检查后，会在这里看到每次生成的内容版本。"
-        />
-      ) : (
-        <div className="history-table-wrap">
-          <table className="history-table">
-            <caption>内容发布记录</caption>
-            <thead>
-              <tr>
-                <th>版本</th>
-                <th>发布时间</th>
-                <th>操作人员</th>
-                <th>测试内容记录</th>
-                <th>人物匹配记录</th>
-                <th>结果文案记录</th>
-                <th>状态</th>
-                <th>说明</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[...data.snapshot.publications]
-                .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-                .map((publication) => (
-                  <tr key={publication.id}>
-                    <th scope="row">V{publication.versionNumber}</th>
-                    <td>{new Date(publication.publishedAt).toLocaleString('zh-CN')}</td>
-                    <td>{publication.publishedBy}</td>
-                    <td>
-                      <code>{publication.testVersionId}</code>
-                    </td>
-                    <td>
-                      <code>{publication.modelVersionId}</code>
-                    </td>
-                    <td>
-                      <code>{publication.resultTemplateVersionId}</code>
-                    </td>
-                    <td>
-                      <StatusChip tone={publication.status === 'published' ? 'success' : 'accent'}>
-                        {publication.status}
-                      </StatusChip>
-                    </td>
-                    <td>{publication.notes || '—'}</td>
-                  </tr>
-                ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </div>
-  );
-}
-
-export function AuditView() {
-  const { data } = useStudioLive();
-  const [action, setAction] = useState('ALL');
-  const [additionalRows, setAdditionalRows] = useState<readonly AuditLogRecord[]>([]);
-  const [hasMore, setHasMore] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
-  if (!data) return null;
-  const allRows = [...data.audit, ...additionalRows];
-  const rows = action === 'ALL' ? allRows : allRows.filter((entry) => entry.action === action);
-  const actions = [...new Set(allRows.map((entry) => entry.action))];
-  const loadMore = async () => {
-    const cursor = allRows.at(-1)?.createdAt;
-    if (!cursor || loadingMore) return;
-    setLoadingMore(true);
-    try {
-      const response = await fetch(
-        `/api/studio/audit?before=${encodeURIComponent(cursor)}&limit=50`,
-        { cache: 'no-store' },
-      );
-      const payload = (await response.json()) as {
-        readonly rows?: readonly AuditLogRecord[];
-        readonly nextCursor?: string | null;
-      };
-      if (!response.ok || !payload.rows) throw new Error('无法加载更多审计记录。');
-      setAdditionalRows((current) => [...current, ...payload.rows!]);
-      setHasMore(Boolean(payload.nextCursor));
-    } catch {
-      setHasMore(false);
-    } finally {
-      setLoadingMore(false);
-    }
-  };
-  return (
-    <div className="studio-page">
-      <PageHeader
-        eyebrow="系统 / 操作记录"
-        title="操作记录"
-        description="每次最多读取 50 条记录；登录信息和数据服务地址等敏感信息不会在这里显示。"
-      />
-      <div className="list-toolbar">
-        <label>
-          <span>动作筛选</span>
-          <select value={action} onChange={(event) => setAction(event.target.value)}>
-            <option value="ALL">全部动作</option>
-            {actions.map((value) => (
-              <option key={value}>{value}</option>
-            ))}
-          </select>
-        </label>
-        <span>已载入 {allRows.length} 条 · 每次最多 50 条</span>
-      </div>
-      <div className="audit-timeline">
-        {rows.map((entry) => (
-          <article key={entry.id}>
-            <div>
-              <span>{entry.action}</span>
-              <time>{new Date(entry.createdAt).toLocaleString('zh-CN')}</time>
-            </div>
-            <h2>
-              {entry.entityType} / {entry.entityId}
-            </h2>
-            <p>{entry.reason}</p>
-            <details>
-              <summary>查看变更前后</summary>
-              <pre>{JSON.stringify({ before: entry.before, after: entry.after }, null, 2)}</pre>
-            </details>
-            <small>操作人员 · {entry.actorId}</small>
-          </article>
-        ))}
-      </div>
-      {data.audit.length === 50 && hasMore ? (
-        <button
-          className="studio-button audit-load-more"
-          disabled={loadingMore}
-          onClick={() => void loadMore()}
-          type="button"
-        >
-          {loadingMore ? '正在加载…' : '加载更早记录'}
-        </button>
-      ) : (
-        <p className="clean-line">已到当前审计记录末尾。</p>
-      )}
-    </div>
-  );
-}
+export { PublicationsView, AuditView } from './studio-publication-tracking-views';
 
 export function CommercialView() {
   const { data } = useStudioLive();

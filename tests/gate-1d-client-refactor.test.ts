@@ -90,6 +90,11 @@ describe('Gate 1D Client refactor contract', () => {
       account: 'mine',
       'account-register': 'mine',
       'account-login': 'mine',
+      'account-recover': 'mine',
+      'account-cancellation': 'mine',
+      privacy: 'mine',
+      terms: 'mine',
+      support: 'mine',
     };
 
     for (const [screen, active] of Object.entries(activeByScreen)) {

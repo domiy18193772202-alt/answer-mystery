@@ -88,11 +88,19 @@ export const shareLinks = pgTable(
       onDelete: 'restrict',
     }),
     createdAt: instant('created_at').notNull(),
+    revokedAt: instant('revoked_at'),
   },
   (t) => [
     check(
       'share_owner_xor',
-      sql`(${t.ownerId} is not null) <> (${t.anonymousOwnerId} is not null)`,
+      sql`(
+        ${t.revokedAt} is null
+        and ((${t.ownerId} is not null) <> (${t.anonymousOwnerId} is not null))
+      ) or (
+        ${t.revokedAt} is not null
+        and ${t.ownerId} is null
+        and ${t.anonymousOwnerId} is null
+      )`,
     ),
     check('share_public_code_format', sql`${t.publicCode} ~ '^[A-Za-z0-9_-]{43}$'`),
     check(
@@ -123,13 +131,14 @@ export const referralAttributions = pgTable(
     qualifiedAt: instant('qualified_at'),
     qualifyingAttemptId: text('qualifying_attempt_id').references(() => testAttempts.id),
     status: text('status').notNull(),
+    redactedAt: instant('redacted_at'),
   },
   (t) => [
     uniqueIndex('referral_guest_unique').on(t.inviteeAnonymousId),
     uniqueIndex('referral_user_unique').on(t.inviteeId),
     check(
       'referral_visitor_present',
-      sql`${t.inviteeAnonymousId} is not null or ${t.inviteeId} is not null`,
+      sql`${t.redactedAt} is not null or ${t.inviteeAnonymousId} is not null or ${t.inviteeId} is not null`,
     ),
     check(
       'referral_not_self',
@@ -138,7 +147,13 @@ export const referralAttributions = pgTable(
     check('referral_status_check', sql`${t.status} in ('ATTRIBUTED','QUALIFIED','REJECTED')`),
     check(
       'referral_qualification_check',
-      sql`(${t.status} = 'QUALIFIED') = (${t.qualifiedAt} is not null and ${t.inviterId} is not null and ${t.inviteeId} is not null and ${t.qualifyingAttemptId} is not null)`,
+      sql`(${t.status} = 'QUALIFIED') = (
+        ${t.qualifiedAt} is not null
+        and (
+          ${t.redactedAt} is not null
+          or (${t.inviterId} is not null and ${t.inviteeId} is not null and ${t.qualifyingAttemptId} is not null)
+        )
+      )`,
     ),
     index('referral_inviter_idx').on(t.inviterId, t.status),
   ],

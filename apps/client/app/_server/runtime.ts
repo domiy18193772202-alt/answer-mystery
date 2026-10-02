@@ -1,5 +1,9 @@
 import { createHmac, randomBytes, randomUUID } from 'node:crypto';
-import { createMockAuthAdapter, createOpaqueTokenCodec } from '@answer-mystery/auth';
+import {
+  createMockAuthAdapter,
+  createOpaqueTokenCodec,
+  createWebCredentialAuthAdapter,
+} from '@answer-mystery/auth';
 import {
   createAnonymousAttemptService,
   createAnonymousRetentionService,
@@ -183,6 +187,17 @@ export function createServerRuntime(
         nextId: (kind) => `${kind}-${randomUUID()}`,
       })
     : null;
+  const webCredentialAuth =
+    config.webCredentialAuthEnabled && config.webCredentialPepper
+      ? createWebCredentialAuthAdapter({
+          unitOfWork: repositories.unitOfWork,
+          tokenCodec: authTokenCodec,
+          credentialPepper: config.webCredentialPepper,
+          now,
+          sessionExpiresAt: (createdAt) => afterDays(createdAt, 30),
+          nextId: (kind) => `${kind}-${randomUUID()}`,
+        })
+      : null;
   const claims = createIdentityClaimService({
     unitOfWork: repositories.unitOfWork,
     guestSessions,
@@ -210,6 +225,13 @@ export function createServerRuntime(
     authority: wechatIdentity,
     now,
   });
+  const webAccountLifecycle = webCredentialAuth
+    ? createAccountLifecycleService({
+        persistence: repositories.accountLifecycle,
+        authority: webCredentialAuth,
+        now,
+      })
+    : null;
   const retentionPolicy =
     config.answerMysteryEnvironment === 'PRODUCTION'
       ? GATE12_PRODUCTION_ANONYMOUS_RETENTION_POLICY
@@ -238,9 +260,11 @@ export function createServerRuntime(
     guestSessions,
     attempts,
     mockAuth,
+    webCredentialAuth,
     claims,
     wechatIdentity,
     accountLifecycle,
+    webAccountLifecycle,
     retention,
     archive,
     dataExport,
@@ -285,14 +309,22 @@ export function createServerRuntime(
         config.distributedMode;
       const multiInstanceRateLimitReady =
         !sharedRateLimitRequired || (rateLimitStore.ready && rateLimitStore.shared);
+      const webCredentialIdentityReady =
+        config.webCredentialAuthEnabled && webCredentialAuth !== null;
+      const wechatIdentityReady =
+        config.wechatLoginEnabled && wechatIdentity.providerKind !== 'disabled';
       const identityProviderReady =
-        !releaseEnvironment || wechatIdentity.providerKind !== 'disabled';
+        !releaseEnvironment || webCredentialIdentityReady || wechatIdentityReady;
       const assetConfiguration = productionAssetConfiguration(config.assetBaseUrl);
       const requiredEnvironmentReady =
         !releaseEnvironment || config.persistenceProvider === 'postgres';
       const buildMetadataReady =
         config.answerMysteryEnvironment !== 'PRODUCTION' ||
-        Boolean(config.buildVersion && config.buildCommit && config.buildTime);
+        Boolean(
+          config.buildVersion &&
+          config.buildTime &&
+          (config.buildCommit || (config.baseCommit && config.sourceSnapshotSha256)),
+        );
       const retentionPolicyReady =
         config.answerMysteryEnvironment !== 'PRODUCTION' ||
         retentionPolicy.label === 'GATE 12 PRODUCTION';
@@ -313,6 +345,7 @@ export function createServerRuntime(
         ready,
         persistence: corePersistenceReady ? config.persistenceProvider : ('unavailable' as const),
         publishedContent: publishedPersistenceReady,
+        webCredentialIdentity: webCredentialIdentityReady ? 'configured' : 'disabled',
         wechatIdentity: config.wechatLoginEnabled ? 'configured' : 'disabled',
         checks: {
           corePersistence: {
@@ -324,8 +357,19 @@ export function createServerRuntime(
           growthPersistence: { ready: growthPersistenceReady },
           identityProvider: {
             ready: identityProviderReady,
-            kind: wechatIdentity.providerKind,
+            kind: webCredentialIdentityReady
+              ? ('web_credentials' as const)
+              : wechatIdentity.providerKind,
             liveProbePerformed: false,
+          },
+          webCredentialIdentity: {
+            ready: webCredentialIdentityReady,
+            enabled: config.webCredentialAuthEnabled,
+          },
+          wechatIdentity: {
+            ready: wechatIdentityReady,
+            enabled: config.wechatLoginEnabled,
+            kind: wechatIdentity.providerKind,
           },
           rateLimitStore,
           multiInstanceRateLimit: {

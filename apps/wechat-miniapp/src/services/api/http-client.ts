@@ -18,7 +18,10 @@ import type {
   StartAttemptInput,
   WeChatExchangeResult,
 } from '../../contracts';
-import type { UserDataExportDocument } from '@answer-mystery/domain/cloud-identity';
+import {
+  USER_DATA_EXPORT_SCHEMA_VERSION,
+  type UserDataExportDocument,
+} from '@answer-mystery/domain/cloud-identity';
 import { MiniappError } from '../../lib/errors';
 import {
   MINIAPP_API_PATHS,
@@ -359,7 +362,7 @@ export class HttpMiniappApiClient implements MiniappApiClient {
       data: {},
     })) as Partial<UserDataExportDocument>;
     if (
-      response.schemaVersion !== 1 ||
+      response.schemaVersion !== USER_DATA_EXPORT_SCHEMA_VERSION ||
       response.kind !== 'ANSWER_MYSTERY_USER_DATA' ||
       typeof response.generatedAt !== 'string' ||
       Number.isNaN(Date.parse(response.generatedAt)) ||

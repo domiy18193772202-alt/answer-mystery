@@ -3,32 +3,16 @@ import {
   type StudioActor,
   type StudioPermission,
   type StudioPersistence,
-  type StudioRole,
 } from '@answer-mystery/domain/studio-authoring';
 import { StudioApplicationError } from './studio-errors';
-
-const ROLE_PERMISSIONS: Readonly<Record<StudioRole, readonly StudioPermission[]>> = {
-  owner: [
-    'VIEW_CONTENT',
-    'EDIT_CONTENT',
-    'PUBLISH_CONTENT',
-    'VIEW_USERS',
-    'VIEW_USER_LIFECYCLE',
-    'VIEW_AUDIT',
-  ],
-  admin: [
-    'VIEW_CONTENT',
-    'EDIT_CONTENT',
-    'PUBLISH_CONTENT',
-    'VIEW_USERS',
-    'VIEW_USER_LIFECYCLE',
-    'VIEW_AUDIT',
-  ],
-  editor: ['VIEW_CONTENT', 'EDIT_CONTENT'],
-  analyst: ['VIEW_CONTENT', 'VIEW_USERS'],
-  finance: ['VIEW_CONTENT', 'VIEW_USERS'],
-  support: ['VIEW_CONTENT', 'VIEW_USERS', 'VIEW_USER_LIFECYCLE'],
-};
+import {
+  legacyPermissions,
+  hasPermission,
+  LEGACY_PERMISSION_TARGETS,
+  type AdminResource,
+  type AdminAction,
+  type AdminScope,
+} from '@answer-mystery/domain/studio-authoring';
 
 function tokenHash(token: string): string {
   return createHash('sha256').update(token).digest('hex');
@@ -59,14 +43,35 @@ export class StudioAuthService {
       );
     }
     const now = this.now();
-    const actor = await this.dependencies.persistence.upsertDevelopmentAdmin({
-      id: 'studio-development-owner',
-      displayName: 'Studio 开发管理员',
-      role: 'owner',
-      status: 'active',
-      createdAt: now.toISOString(),
-      updatedAt: now.toISOString(),
+    const actor = await this.dependencies.persistence.unitOfWork.run(async (tx) => {
+      await tx.lockAdminGovernance();
+      const existing = await tx.findAdminById('studio-development-owner');
+      if (existing) return existing;
+      const admin = await tx.upsertDevelopmentAdmin({
+        id: 'studio-development-owner',
+        displayName: 'Studio 开发管理员',
+        role: 'owner',
+        status: 'active',
+        createdAt: now.toISOString(),
+        updatedAt: now.toISOString(),
+      });
+      await tx.appendAudit({
+        id: randomUUID(),
+        actorId: admin.id,
+        roleSnapshot: admin.role,
+        requestId: randomUUID(),
+        action: 'CREATE_ADMIN',
+        entityType: 'ADMIN',
+        entityId: admin.id,
+        before: null,
+        after: admin,
+        reason: '开发环境首次初始化 Owner 管理员身份。',
+        createdAt: now.toISOString(),
+      });
+      return admin;
     });
+    if (actor.status !== 'active')
+      throw new StudioApplicationError('AUTH_REQUIRED', 'Studio 管理员已停用。');
     const token = randomBytes(32).toString('base64url');
     await this.dependencies.persistence.createAdminSession({
       id: randomUUID(),
@@ -82,7 +87,7 @@ export class StudioAuthService {
         id: actor.id,
         displayName: actor.displayName,
         role: actor.role,
-        permissions: ROLE_PERMISSIONS[actor.role],
+        permissions: legacyPermissions(actor.role),
       },
     };
   }
@@ -104,15 +109,26 @@ export class StudioAuthService {
       throw new StudioApplicationError('AUTH_REQUIRED', 'Studio 管理员不可用。');
     }
     return {
+      requestId: randomUUID(),
       id: admin.id,
       displayName: admin.displayName,
       role: admin.role,
-      permissions: ROLE_PERMISSIONS[admin.role],
+      permissions: legacyPermissions(admin.role),
     };
   }
 
   require(actor: StudioActor, permission: StudioPermission): void {
-    if (!actor.permissions.includes(permission)) {
+    const target = LEGACY_PERMISSION_TARGETS[permission];
+    this.requirePermission(actor, target.resource, target.action, target.scope);
+  }
+
+  requirePermission(
+    actor: StudioActor,
+    resource: AdminResource,
+    action: AdminAction,
+    scope: AdminScope = 'ALL',
+  ): void {
+    if (!hasPermission(actor, resource, action, scope)) {
       throw new StudioApplicationError('PERMISSION_DENIED', '当前管理员没有执行这项操作的权限。');
     }
   }

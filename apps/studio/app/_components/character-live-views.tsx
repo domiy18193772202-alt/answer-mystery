@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import { hasPermission } from '@answer-mystery/domain/studio-authoring';
 import { useState, type CSSProperties } from 'react';
 import type { CharacterDraft, ResultTemplateDraft } from '@answer-mystery/domain/studio-authoring';
 import { useStudioLive } from './studio-live-context';
@@ -18,6 +20,7 @@ const swallow = (promise: Promise<unknown>) => void promise.catch(() => undefine
 
 export function CharactersView({ selectedId }: { readonly selectedId?: string }) {
   const { data, command, status } = useStudioLive();
+  const search = useSearchParams();
   const [query, setQuery] = useState('');
   const [createOpen, setCreateOpen] = useState(false);
   const [name, setName] = useState('新角色');
@@ -31,6 +34,13 @@ export function CharactersView({ selectedId }: { readonly selectedId?: string })
   )?.testId;
   const test =
     data.snapshot.tests.find((candidate) => candidate.id === testId) ??
+    data.snapshot.tests.find(
+      (candidate) =>
+        candidate.id === search.get('test') &&
+        data.snapshot.testCharacters.some(
+          (link) => link.testId === candidate.id && link.characterId === routeCharacter?.id,
+        ),
+    ) ??
     data.snapshot.tests.find((candidate) => candidate.id === routeTestId) ??
     data.snapshot.tests[0];
   const world = data.snapshot.worlds.find((candidate) => candidate.id === test?.worldId);
@@ -50,6 +60,26 @@ export function CharactersView({ selectedId }: { readonly selectedId?: string })
     filtered.find(
       (character) => character.id === selectedId || character.stableKey === selectedId,
     ) ?? filtered[0];
+  if (selectedId && !routeCharacter)
+    return <EmptyState title="找不到指定角色" description="请返回角色库选择当前测试的角色。" />;
+  if (!hasPermission(data.actor, 'CHARACTER', 'UPDATE'))
+    return (
+      <div className="studio-page">
+        <PageHeader
+          eyebrow="内容 / 只读"
+          title="角色库"
+          description="当前角色只能查看角色，不能编辑。"
+        />
+        {filtered.map((character) => (
+          <section className="studio-panel" key={character.id}>
+            <h2>{character.name}</h2>
+            <p>{character.summary}</p>
+            <p>{character.freeExplanation}</p>
+            <p>{character.keywords.join(' / ')}</p>
+          </section>
+        ))}
+      </div>
+    );
   const create = () => {
     if (!test || !world) return;
     swallow(
@@ -145,7 +175,13 @@ export function CharactersView({ selectedId }: { readonly selectedId?: string })
               ))}
             </div>
           </aside>
-          {selected ? <CharacterEditor character={selected} testId={test?.id ?? ''} /> : null}
+          {selected ? (
+            <CharacterEditor
+              key={`${selected.id}:${test?.id}:${search.get('tab')}`}
+              character={selected}
+              testId={test?.id ?? ''}
+            />
+          ) : null}
         </section>
       )}
       <div className="save-floating" aria-live="polite" data-state={status.state}>
@@ -193,7 +229,11 @@ function CharacterEditor({
   readonly testId: string;
 }) {
   const { data } = useStudioLive();
-  const [tab, setTab] = useState<'identity' | 'vector' | 'result'>('vector');
+  const search = useSearchParams();
+  const initialTab = search.get('tab');
+  const [tab, setTab] = useState<'identity' | 'vector' | 'result'>(
+    initialTab === 'identity' || initialTab === 'result' ? initialTab : 'vector',
+  );
   if (!data) return null;
   const global = data.snapshot.globalDimensions;
   const local = data.snapshot.localDimensions.filter((dimension) => dimension.testId === testId);

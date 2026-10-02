@@ -218,7 +218,7 @@ export function ResultRevealScreen({
 
 function ResultActions({
   attemptId,
-  mockAuthEnabled,
+  accountSaveEnabled,
   onCollection,
   onHome,
   onMystery,
@@ -231,7 +231,7 @@ function ResultActions({
   showRecordToggle = false,
 }: {
   attemptId?: string;
-  mockAuthEnabled: boolean;
+  accountSaveEnabled: boolean;
   onCollection: () => void;
   onHome: () => void;
   onMystery: () => void;
@@ -245,7 +245,7 @@ function ResultActions({
 }) {
   return (
     <div className="result-actions">
-      {mockAuthEnabled ? (
+      {accountSaveEnabled ? (
         <>
           <PrimaryCTA
             ariaLabel={saved ? '已保存到我的档案' : '保存到我的档案'}
@@ -303,7 +303,7 @@ export function ResultScreen({
   onRetake,
   saved,
   claimedFromGuest,
-  mockAuthEnabled,
+  accountSaveEnabled,
   definition,
   world,
 }: {
@@ -320,7 +320,7 @@ export function ResultScreen({
   onRetake: () => void;
   saved: boolean;
   claimedFromGuest: boolean;
-  mockAuthEnabled: boolean;
+  accountSaveEnabled: boolean;
   definition: PublishedClientDefinition;
   world: RuntimeWorld;
 }) {
@@ -380,7 +380,7 @@ export function ResultScreen({
                 </div>
                 <ResultActions
                   attemptId={attemptId}
-                  mockAuthEnabled={mockAuthEnabled}
+                  accountSaveEnabled={accountSaveEnabled}
                   onCollection={onCollection}
                   onHome={onHome}
                   onMystery={onMystery}
@@ -467,7 +467,7 @@ export function ResultScreen({
                   </div>
                   <ResultActions
                     attemptId={attemptId}
-                    mockAuthEnabled={mockAuthEnabled}
+                    accountSaveEnabled={accountSaveEnabled}
                     onCollection={onCollection}
                     onHome={onHome}
                     onMystery={onMystery}

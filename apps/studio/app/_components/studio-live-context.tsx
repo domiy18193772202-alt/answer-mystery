@@ -161,7 +161,9 @@ export function StudioLiveProvider({ children }: { readonly children: ReactNode 
           message:
             conflict && error instanceof Error
               ? error.message
-              : '这项保存暂时没有完成。请重新加载后重试。',
+              : diagnostic.code === 'PERMISSION_DENIED'
+                ? '无权限访问：当前角色不能执行此操作。'
+                : '这项保存暂时没有完成。请重新加载后重试。',
           diagnostic,
         });
         throw error;

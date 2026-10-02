@@ -79,6 +79,41 @@ function providerText(value: unknown, maximum: number): string | null {
   return value;
 }
 
+async function readBoundedProviderBody(response: Response, signal: AbortSignal): Promise<string> {
+  const reader = response.body?.getReader();
+  if (!reader) return '';
+  const chunks: Uint8Array[] = [];
+  let byteLength = 0;
+  try {
+    while (true) {
+      let next: ReadableStreamReadResult<Uint8Array>;
+      try {
+        next = await reader.read();
+      } catch {
+        throw new WeChatIdentityError(
+          signal.aborted ? 'EXCHANGE_TIMEOUT' : 'UPSTREAM_UNAVAILABLE',
+          true,
+        );
+      }
+      if (next.done) break;
+      byteLength += next.value.byteLength;
+      if (byteLength > MAX_WECHAT_RESPONSE_BYTES) {
+        void reader.cancel().catch(() => {});
+        throw new WeChatIdentityError('INVALID_RESPONSE');
+      }
+      chunks.push(next.value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  if (signal.aborted) throw new WeChatIdentityError('EXCHANGE_TIMEOUT', true);
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks));
+  } catch {
+    throw new WeChatIdentityError('INVALID_RESPONSE');
+  }
+}
+
 export class RealWeChatIdentityProvider implements WeChatIdentityProvider {
   readonly kind = 'real' as const;
   private readonly fetchImplementation: typeof fetch;
@@ -112,66 +147,60 @@ export class RealWeChatIdentityProvider implements WeChatIdentityProvider {
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), this.timeoutMs);
-    let response: Response;
     try {
-      // A wx.login code is single-use. This boundary deliberately performs no automatic retry.
-      response = await this.fetchImplementation(endpoint, {
-        method: 'GET',
-        headers: { Accept: 'application/json' },
-        signal: controller.signal,
-      });
-    } catch {
-      throw new WeChatIdentityError(
-        controller.signal.aborted ? 'EXCHANGE_TIMEOUT' : 'UPSTREAM_UNAVAILABLE',
-        true,
-      );
+      let response: Response;
+      try {
+        // A wx.login code is single-use. This boundary deliberately performs no automatic retry.
+        response = await this.fetchImplementation(endpoint, {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+          signal: controller.signal,
+        });
+      } catch {
+        throw new WeChatIdentityError(
+          controller.signal.aborted ? 'EXCHANGE_TIMEOUT' : 'UPSTREAM_UNAVAILABLE',
+          true,
+        );
+      }
+
+      if (!response.ok) throw new WeChatIdentityError('UPSTREAM_UNAVAILABLE', true);
+      const declaredLength = response.headers.get('content-length');
+      if (declaredLength !== null) {
+        const parsedLength = Number(declaredLength);
+        if (!Number.isSafeInteger(parsedLength) || parsedLength < 0) {
+          throw new WeChatIdentityError('INVALID_RESPONSE');
+        }
+        if (parsedLength > MAX_WECHAT_RESPONSE_BYTES) {
+          throw new WeChatIdentityError('INVALID_RESPONSE');
+        }
+      }
+      const raw = await readBoundedProviderBody(response, controller.signal);
+
+      let body: unknown;
+      try {
+        body = JSON.parse(raw) as unknown;
+      } catch {
+        throw new WeChatIdentityError('INVALID_RESPONSE');
+      }
+      if (!body || typeof body !== 'object' || Array.isArray(body)) {
+        throw new WeChatIdentityError('INVALID_RESPONSE');
+      }
+      const record = body as Record<string, unknown>;
+      if (typeof record.errcode === 'number' && record.errcode !== 0) {
+        throw new WeChatIdentityError('UPSTREAM_REJECTED');
+      }
+      const openId = providerText(record.openid, 128);
+      if (!openId) throw new WeChatIdentityError('MISSING_OPENID');
+      const unionId = record.unionid === undefined ? null : providerText(record.unionid, 128);
+      if (record.unionid !== undefined && !unionId) {
+        throw new WeChatIdentityError('INVALID_RESPONSE');
+      }
+
+      // session_key is intentionally consumed by neither this result nor any client response.
+      return { openId, unionId };
     } finally {
       clearTimeout(timeout);
     }
-
-    if (!response.ok) throw new WeChatIdentityError('UPSTREAM_UNAVAILABLE', true);
-    const declaredLength = response.headers.get('content-length');
-    if (declaredLength !== null) {
-      const parsedLength = Number(declaredLength);
-      if (!Number.isSafeInteger(parsedLength) || parsedLength < 0) {
-        throw new WeChatIdentityError('INVALID_RESPONSE');
-      }
-      if (parsedLength > MAX_WECHAT_RESPONSE_BYTES) {
-        throw new WeChatIdentityError('INVALID_RESPONSE');
-      }
-    }
-    let raw: string;
-    try {
-      raw = await response.text();
-    } catch {
-      throw new WeChatIdentityError('UPSTREAM_UNAVAILABLE', true);
-    }
-    if (Buffer.byteLength(raw, 'utf8') > MAX_WECHAT_RESPONSE_BYTES) {
-      throw new WeChatIdentityError('INVALID_RESPONSE');
-    }
-
-    let body: unknown;
-    try {
-      body = JSON.parse(raw) as unknown;
-    } catch {
-      throw new WeChatIdentityError('INVALID_RESPONSE');
-    }
-    if (!body || typeof body !== 'object' || Array.isArray(body)) {
-      throw new WeChatIdentityError('INVALID_RESPONSE');
-    }
-    const record = body as Record<string, unknown>;
-    if (typeof record.errcode === 'number' && record.errcode !== 0) {
-      throw new WeChatIdentityError('UPSTREAM_REJECTED');
-    }
-    const openId = providerText(record.openid, 128);
-    if (!openId) throw new WeChatIdentityError('MISSING_OPENID');
-    const unionId = record.unionid === undefined ? null : providerText(record.unionid, 128);
-    if (record.unionid !== undefined && !unionId) {
-      throw new WeChatIdentityError('INVALID_RESPONSE');
-    }
-
-    // session_key is intentionally consumed by neither this result nor any client response.
-    return { openId, unionId };
   }
 }
 
@@ -363,6 +392,7 @@ export function createWeChatIdentityService(
           ? {
               userId: resolved.principal.userId,
               authIdentityId: resolved.principal.authIdentityId,
+              provider: 'wechat',
               authorityTokenHash: resolved.authorityTokenHash,
             }
           : null;

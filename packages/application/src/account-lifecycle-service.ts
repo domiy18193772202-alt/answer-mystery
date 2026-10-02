@@ -68,6 +68,7 @@ function fingerprint(authority: AccountDeletionAuthority): string {
         operation: 'account-deletion-v1',
         userId: authority.userId,
         authIdentityId: authority.authIdentityId,
+        provider: authority.provider,
       }),
     )
     .digest('hex')}`;

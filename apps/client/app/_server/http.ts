@@ -5,6 +5,7 @@ import type { ServerRuntimeConfig } from './config';
 
 export const GUEST_SESSION_COOKIE = 'answer_mystery_guest';
 export const MOCK_AUTH_SESSION_COOKIE = 'answer_mystery_mock_auth';
+export const WEB_AUTH_SESSION_COOKIE = 'answer_mystery_web_auth';
 
 export class HttpBoundaryError extends Error {
   readonly status: number;
@@ -42,10 +43,39 @@ export function cookieSecurityOptions(
   };
 }
 
+export function requireCanonicalRequestHost(
+  request: NextRequest,
+  config: Pick<ServerRuntimeConfig, 'applicationOrigin' | 'trustedProxy'>,
+): void {
+  const expected = new URL(config.applicationOrigin);
+  const rawHost = (request.headers.get('host') ?? request.nextUrl.host).trim().toLowerCase();
+  const forwardedHost = request.headers.get('x-forwarded-host')?.trim().toLowerCase() ?? '';
+  const forwardedProto = request.headers.get('x-forwarded-proto')?.trim().toLowerCase() ?? '';
+
+  if (config.trustedProxy) {
+    if (
+      !forwardedHost ||
+      forwardedHost.includes(',') ||
+      forwardedHost !== expected.host.toLowerCase() ||
+      !forwardedProto ||
+      forwardedProto.includes(',') ||
+      `${forwardedProto}:` !== expected.protocol
+    ) {
+      throw new HttpBoundaryError(400, 'host_rejected');
+    }
+    return;
+  }
+
+  if (forwardedHost || forwardedProto || rawHost !== expected.host.toLowerCase()) {
+    throw new HttpBoundaryError(400, 'host_rejected');
+  }
+}
+
 export function requireSameOriginJsonMutation(
   request: NextRequest,
-  configuredOrigin: string,
+  config: Pick<ServerRuntimeConfig, 'applicationOrigin' | 'trustedProxy'>,
 ): void {
+  requireCanonicalRequestHost(request, config);
   const originHeader = request.headers.get('origin');
   if (!originHeader) throw new HttpBoundaryError(403, 'origin_required');
 
@@ -55,7 +85,7 @@ export function requireSameOriginJsonMutation(
   } catch {
     throw new HttpBoundaryError(403, 'origin_rejected');
   }
-  if (suppliedOrigin !== configuredOrigin) {
+  if (originHeader !== suppliedOrigin || suppliedOrigin !== config.applicationOrigin) {
     throw new HttpBoundaryError(403, 'origin_rejected');
   }
 

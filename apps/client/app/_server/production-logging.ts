@@ -11,7 +11,7 @@ const LEVEL_ORDER: Readonly<Record<ServerLogLevel, number>> = {
 
 const REDACTED = '[REDACTED]';
 const SENSITIVE_KEY =
-  /(?:authorization|appsecret|secret|sessionkey|sessiontoken|guesttoken|databaseurl|password|privatekey|answers|profile)/i;
+  /(?:authorization|appsecret|secret|sessionkey|sessiontoken|guesttoken|recoverykey|token|databaseurl|password|privatekey|answers|profile)/i;
 
 function normalizedKey(key: string): string {
   return key.replace(/[^a-z0-9]/gi, '').toLowerCase();

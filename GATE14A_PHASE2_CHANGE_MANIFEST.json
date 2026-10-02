@@ -1,0 +1,286 @@
+{
+  "date": "2026-10-02",
+  "worktree": "D:\\Projects2\\answer-mystery-worktrees\\gate14a-studio-operations-foundation",
+  "branch": "codex/v1-gate14a-studio-operations-foundation",
+  "head": "d5fca1b5ac4ca9e0302207c1c9b425585bf8c61e",
+  "baselineHashedFileCount": 1991,
+  "modifiedCount": 31,
+  "addedCountExcludingManifest": 14,
+  "protectedCheckedCount": 1063,
+  "protectedChangedCount": 0,
+  "unexpectedDeltaCount": 0,
+  "deletedCount": 0,
+  "stagedCount": 0,
+  "changes": [
+    {
+      "path": "GATE14A_PHASE2_RBAC_CURRENT_ANALYSIS.md",
+      "change": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "3EEA8F72803088277B2204F392969035B5026F16D8892BB7484F5087FAC23C59"
+    },
+    {
+      "path": "GATE14A_PHASE2_RBAC_VERIFICATION.md",
+      "change": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "417541AC9D65BF468CDF792F8FA925171A38CAA82D99568FC66592F4F41BFE03"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-admin-governance-view.tsx",
+      "change": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "415371BC8C11815A17295C7DC3AA0D020BE2C497FC6EF2588B6AA9928333A33B"
+    },
+    {
+      "path": "apps/studio/app/api/studio/admins/route.ts",
+      "change": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "9D506A8E123842240645CB4A1558728ABCC146181C9823063EA14959ECDDB569"
+    },
+    {
+      "path": "packages/application/src/studio-admin-governance-service.ts",
+      "change": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "1DC819DAA29219D52F762928B7FFE2F65CF325C20F57ED253B1E82E0A3986CDC"
+    },
+    {
+      "path": "packages/application/src/studio-permission.ts",
+      "change": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "120B533B956619CA4AD953F595678DCB96DD2F52997D39E1D0879B6361B590F2"
+    },
+    {
+      "path": "packages/database/drizzle/0017_gate14a_admin_governance.sql",
+      "change": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "8C87E17F25A3AB79C39E2D5C581010FFF298AD707BC8B46943C0230A0F5B5CA2"
+    },
+    {
+      "path": "packages/domain/src/studio-authoring/rbac.ts",
+      "change": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "CBE3DA4A641E3BF66DF72F07572EE9C4A632E494C8796CDA6013D10C9D193AEE"
+    },
+    {
+      "path": "tests/fixtures/gate14a-rbac-harness.ts",
+      "change": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "64296544C5DF6D8AF86BCD7F6C41D1A06099B529B077417BDE28A5B10682BD00"
+    },
+    {
+      "path": "tests/gate-13-f2-data-lifecycle.test.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "CC0F7F68D02D00BB1BE62104312A28B3DD749F62E0EC44114606A0C2DFD5C617",
+      "afterSha256": "6044A03C22BB38E0D1C3DBA73C2217DF9A83546AD3F7FBE750E34E1A6DBE9E3E"
+    },
+    {
+      "path": "tests/gate14a-rbac-menu.test.ts",
+      "change": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "A177E2A90798EE25CE606BF07D51E76D368DCB22F9A80EAE615EBD302E1558AB"
+    },
+    {
+      "path": "tests/gate14a-rbac.test.ts",
+      "change": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "FC7027424C81A89D78D69715925C42A6E2E49CEFF3203134FC3424365373EB7B"
+    },
+    {
+      "path": "tests/gate14a.integration.config.ts",
+      "change": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "1BA1A7FCD36D493573477B995F6DD0A14B59BDEC8E9888FC5410F31855B54CDF"
+    },
+    {
+      "path": "tests/integration/gate14a-rbac-http.integration.test.ts",
+      "change": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "9C3E8E34ED5D9E662D5BE11790013E1955CAEB75DB28FFE4FDCA3706A3AEE50F"
+    },
+    {
+      "path": "tests/integration/gate14a-rbac-postgres.integration.test.ts",
+      "change": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "CD1DF7CEFAE9EA0A6FC62B7CA9139472E983C76646BEF01248C8D02A615933EE"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-application.tsx",
+      "change": "MODIFIED",
+      "beforeSha256": "42FD782AF1F2E413EE9893B362683A166CFC88DD97B2DB31B225DEDCCF65C020",
+      "afterSha256": "91313C8482125DBB73244578A26B5748719AD8E6683A8CD3B9D00AC0455A0103"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-engine-system-views.tsx",
+      "change": "MODIFIED",
+      "beforeSha256": "D10783345B09B598ACC04A414AEFB3BED5C077E9EEC2A54E5B1EF8361A793DA3",
+      "afterSha256": "058298EF1C25F10E768D8D971C1E6E8C7D9252D9834EC9DDCCC065ABA132E5EE"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-live-context.tsx",
+      "change": "MODIFIED",
+      "beforeSha256": "53BED24E202157AD5A07FF049EAFED9A8A96388AE7A20408BA16A20EC9C354B8",
+      "afterSha256": "BAF720666F17109CA80FF8722225BE89F6A4A55CD434397341417E1BFEE0EB9E"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-operations-view.tsx",
+      "change": "MODIFIED",
+      "beforeSha256": "BEC3C7CFF6E7A41F3984E3EE7F55B3F29BECE92E49544F178F0209C8CCF04920",
+      "afterSha256": "592B62F9F24DE189E1BDE8AFA62EBA91DFDFDD2512E0433BDA022EFE4C669673"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-product-views.tsx",
+      "change": "MODIFIED",
+      "beforeSha256": "20E37AC6EC04CEA58AD16CFECB04EE5F116BBE4CDDC066EF01285313E0F871E3",
+      "afterSha256": "011E39460CBEE04712BC30542E0ABA5C9A3EDD2BCA0EBA07081F8C9D646378EF"
+    },
+    {
+      "path": "apps/studio/app/_components/studio-shell.tsx",
+      "change": "MODIFIED",
+      "beforeSha256": "9A290A67D13FF2CCD1D868B293D89426CF19EF27625E9A8FDE21B6E95E403A26",
+      "afterSha256": "0DE3C9D045EE4BB670905E14349F20C233B1A93CD08EBF2D9B8A7CFAC65160E0"
+    },
+    {
+      "path": "apps/studio/app/_server/runtime.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "14C366B8E97B101089E05F4A617096F7434E4519D5C12268231D3213086D0648",
+      "afterSha256": "A2F3714ADB51D3DB4748F43D3A4AD471F080BA5E737B260BE8576D7F91B07E4F"
+    },
+    {
+      "path": "apps/studio/app/api/studio/commands/route.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "B0022504DA2418BC945E02A935751475CF43ADC4E77D35B718D6D16727FA52D7",
+      "afterSha256": "34D560CFEBF69EDFE76B8EBF814B9592D1A34AEFA3EC3254F060304FD939361F"
+    },
+    {
+      "path": "apps/studio/app/api/studio/operations/route.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "03EC0A5C9615A0C8DD813D246A99850F5E03A858DB661947E05E054EF0660A08",
+      "afterSha256": "4B970F83096992285AEA2275CD96E060C404D7BEAE9962BF554F58C530E55E29"
+    },
+    {
+      "path": "apps/studio/app/api/studio/state/route.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "D3B360E336EB4A011F51AA5A01A9421D6F4BD16EE79BA227C9B41786FA06FE32",
+      "afterSha256": "E8ABDBBFD22864E2D5BB2F25156A950B3965BFDAECE85679EDB62119602E0A7B"
+    },
+    {
+      "path": "apps/studio/app/api/studio/users/[ownerKind]/[ownerId]/route.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "841E3EF9F7D6A73303C773F6E996C69ADA67B57F660968651A93CC255E73BF7E",
+      "afterSha256": "B6E1653E054C4D04B682F8839F0AA925EEF22C55A8E5325CBA3DD0A1C687E908"
+    },
+    {
+      "path": "apps/studio/app/api/studio/users/route.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "83177C63DA37B090B4EFC65A903D1FBF1A75CE64A171E2B038046B217BD8D7FA",
+      "afterSha256": "73C7FB77DCCDEEE16CC7F3C647862C445717D9105AECC7AD2502A202235D10D1"
+    },
+    {
+      "path": "apps/studio/app/productization.css",
+      "change": "MODIFIED",
+      "beforeSha256": "2F4AFFB7434F8BF1A510E59C0A0C571B2C625C9085F2F5E8757367CF91BE66A2",
+      "afterSha256": "41BFFDF67F2E3E91B3E162F3133BC12852971D32B55FD4D48F10EBFB5FB80CD0"
+    },
+    {
+      "path": "packages/application/src/content-pack-service.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "462DDD3D74FEFD56DF9F0CE0503A2A21AF213A0D09412DD23EA0FA16004D9F58",
+      "afterSha256": "E019C698489DEA2EE1CA39B95EB840E7999B8B2C481F7260E31655EA343C680B"
+    },
+    {
+      "path": "packages/application/src/growth-operations-service.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "5A0BD4D173ABD652FE22C5127DF1ABDFFB5C400D7E9E1C4342053660785AC0D0",
+      "afterSha256": "C6C655AC8733ABF029B5E1D12D406DF541C91EBFE5C8D48F7DC3EAF1DBB74ABA"
+    },
+    {
+      "path": "packages/application/src/index.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "8871998BCDB69638A9C9ABC54159A80F2F368242B54C468797DF12FBEB55E8FE",
+      "afterSha256": "6AD4C9121F6EDD1CB6824A2D763EF7FF6B5D9D471EE3B8A61A3EF6C684506224"
+    },
+    {
+      "path": "packages/application/src/studio-auth-service.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "4FDD16D67B34C4C822D5904EA48A744B95056E42FD795B16BFB69C403BC196B1",
+      "afterSha256": "4121745F94888BEE5F2D4F09B0230110ED40E37F6AACE37783C5A1A00EDC4F44"
+    },
+    {
+      "path": "packages/application/src/studio-authoring-service.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "499AB465A92BFD2D6544AB07EB1E9E2CBACFEDE2DD7D3003693CEF2C75374EFC",
+      "afterSha256": "2AA04697426F5AF6CE98D1A75AA63AC1AFCF4066800505D9EEA481316E682460"
+    },
+    {
+      "path": "packages/application/src/studio-publication-service.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "4F0CD4C24C35DE5979785E989AE743E5926CB8DBFF52ED0CBA1D3D860CF11BE3",
+      "afterSha256": "781D4993EFA30FFB6B6A4E79E13C547E81CF22CDB3710552516A6F563022076A"
+    },
+    {
+      "path": "packages/application/src/studio-user-directory-service.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "058175CCC422ADB5FE203227EAD8FF0D4AE77BF70954E7949F43A5437E6C1364",
+      "afterSha256": "0F48679102518507F2EA4E94C24D1D9F6C9B487F520436F88E360C68E783AE90"
+    },
+    {
+      "path": "packages/application/src/three-kingdoms-canonical-importer.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "BB7F3208F4A2711405B07E33DD8EB14486739319718C1A3FB974FCCF6672606D",
+      "afterSha256": "C5F8EF7D74F891292BC68342A0AF7C30B51D5F1E7F9AAFA4824F2BBC1D35AF14"
+    },
+    {
+      "path": "packages/database/drizzle/meta/_journal.json",
+      "change": "MODIFIED",
+      "beforeSha256": "D03E48E879C9D7AF0E8FA29530798384D8A7661B430824AD9193FCC990D45F59",
+      "afterSha256": "8DF5379DD679DACDD50370C685D2DB0ADBBFE50BE1DDDCDC5FAE252869D5985A"
+    },
+    {
+      "path": "packages/database/schema-version.json",
+      "change": "MODIFIED",
+      "beforeSha256": "969C09B4C972E6335D9BF66A403BB2C72C339014ED07289102D360A927BCFCAB",
+      "afterSha256": "D3103C77CAF36E767CC3B30AECE5A0592EC9EB74860A35B6D1CB22FD6B78B170"
+    },
+    {
+      "path": "packages/database/src/postgres/schema.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "7D6795B88465E0E9397A8B628A2E07A0302607EAE8687960CEFF6CBB98CC0A06",
+      "afterSha256": "978959E9824EB71D90B9FB55E8D13EDCF14E25792D223A3A18618C7101EC47FF"
+    },
+    {
+      "path": "packages/database/src/postgres/studio-repositories.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "E87F20D81724BB329120B6798C5E634D301C398BD6AD8CBF5D7F4A8DE7752B45",
+      "afterSha256": "4D0EDBAED5D865373876F7BAF23D61A058569E8A26D88E0CE00024C122E74D98"
+    },
+    {
+      "path": "packages/domain/src/studio-authoring/contracts.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "95943410BAC9E9B9EC0D82F4C765A303A69A7A28A5A21127262AF39FEDC83848",
+      "afterSha256": "C32F9A7C7E46E779F3318DCAE36A053474D16C32D545BBBE8AB009B421018863"
+    },
+    {
+      "path": "packages/domain/src/studio-authoring/index.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "D62C7376714741567800A58694245931B135C257C0D8EAF581B478836D8481EA",
+      "afterSha256": "3F007341FEB939ECC0B54B55095EB25F3E6E341D44861EFDE2606F547B394C53"
+    },
+    {
+      "path": "packages/domain/src/studio-authoring/repositories.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "181271A17D57094C266683EF57C57CF8AF51E7EFE589D590D5852C6FFBB961B2",
+      "afterSha256": "4AE85C2B2073EDAD6A6DB097947BAB47C1FD87E4D31525C54A0A2691942ACB56"
+    },
+    {
+      "path": "tsconfig.json",
+      "change": "MODIFIED",
+      "beforeSha256": "08E672F7BD6FD72E4036342A0480380B98C18EE62D36CD6C7D7588ECC72EDF32",
+      "afterSha256": "B59138B354D6BA0A60828E83B3B708051744A1D2ACC7BE177285DB70EDE11F5E"
+    },
+    {
+      "path": "vitest.config.ts",
+      "change": "MODIFIED",
+      "beforeSha256": "495AC6D119D0CA745F928C842C5047B0BC717161A122C49CB99ABBB134A07C56",
+      "afterSha256": "78FDEDBBFAA6786D19DAFB414CA3FC9AAB52CF167A4A8C687E09C5C5CBA92D88"
+    }
+  ]
+}
