@@ -2,7 +2,15 @@ import type { AnswerMysteryGlobalDimensionId } from '../three-kingdoms/contracts
 import type { WorldExperienceSpec, QuestionPresentationConfig } from '../world-experience';
 import type { CharacterProfile, AssetSourceMetadata } from '../character-profile';
 
-export const STUDIO_ROLES = ['owner', 'admin', 'editor', 'analyst', 'finance', 'support'] as const;
+export const STUDIO_ROLES = [
+  'owner',
+  'admin',
+  'editor',
+  'analyst',
+  'finance',
+  'support',
+  'support_lead',
+] as const;
 
 export const STUDIO_PERMISSIONS = [
   'VIEW_CONTENT',
@@ -429,6 +437,9 @@ export interface CurrentPublicationPointer {
 }
 
 export type AuditAction =
+  | 'LOCAL_PREVIEW'
+  | 'ADMIN_LOGIN'
+  | 'ADMIN_LOGOUT'
   | 'CREATE_ADMIN'
   | 'ASSIGN_ADMIN_ROLE'
   | 'DISABLE_ADMIN'

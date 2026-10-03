@@ -1,3 +1,4 @@
+import { assertStudioRequest } from '../../../_server/http';
 import { privateJson, safeRouteError, STUDIO_SESSION_COOKIE } from '../../../_server/http';
 import { getStudioRuntime } from '../../../_server/runtime';
 
@@ -13,6 +14,7 @@ function tokenFrom(request: Request): string | undefined {
 
 export async function GET(request: Request) {
   try {
+    assertStudioRequest(request);
     const state = getStudioRuntime();
     const actor = await state.auth.authenticate(tokenFrom(request));
     state.auth.requirePermission(actor, 'USER', 'READ', 'SUPPORT');

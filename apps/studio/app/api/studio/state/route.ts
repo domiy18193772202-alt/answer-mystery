@@ -1,7 +1,9 @@
+import { assertStudioRequest } from '../../../_server/http';
 import { hasPermission, emptyStudioSnapshot } from '@answer-mystery/domain/studio-authoring';
 import { STUDIO_SESSION_COOKIE, privateJson, safeRouteError } from '../../../_server/http';
 import { getStudioRuntime } from '../../../_server/runtime';
 import { detectQuestionTemplates, testGraphFromSnapshot } from '@answer-mystery/application';
+import { localReviewLoginEnabled } from '../../../_server/operations-v2';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -15,6 +17,7 @@ function tokenFrom(request: Request): string | undefined {
 
 export async function GET(request: Request) {
   try {
+    assertStudioRequest(request);
     const runtimeState = getStudioRuntime();
     const actor = await runtimeState.auth.authenticate(tokenFrom(request));
     const snapshot = hasPermission(actor, 'TEST', 'READ')
@@ -64,6 +67,9 @@ export async function GET(request: Request) {
     };
     return privateJson({
       ok: true,
+      operationsV2Enabled: true,
+      localReviewLoginEnabled: localReviewLoginEnabled(),
+      environment: runtimeState.config.environment,
       clientOrigin: runtimeState.config.clientOrigin,
       templateFindings: detectQuestionTemplates(
         snapshot.tests

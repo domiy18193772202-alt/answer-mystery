@@ -8,6 +8,7 @@ import {
 } from './studio-repositories';
 import { answerMysterySchema } from './schema';
 import { postgresSslOption, type PostgresConnectionTlsMode } from './connection';
+import { REQUIRED_SCHEMA_MIGRATION } from './schema-version';
 
 export interface PostgresStudioOptions {
   readonly databaseUrl: string;
@@ -16,7 +17,11 @@ export interface PostgresStudioOptions {
   readonly tlsMode?: PostgresConnectionTlsMode;
 }
 
-export function createPostgresStudioPersistence(options: PostgresStudioOptions): StudioPersistence {
+export function createPostgresStudioPersistence(
+  options: PostgresStudioOptions,
+): StudioPersistence & {
+  assertProductionAdmission(): Promise<void>;
+} {
   const client: Sql = postgres(options.databaseUrl, {
     ssl: postgresSslOption(options.tlsMode),
     max: options.maximumConnections ?? 10,
@@ -48,6 +53,39 @@ export function createPostgresStudioPersistence(options: PostgresStudioOptions):
     ...repositories,
     provider: 'postgres',
     unitOfWork,
+
+    async assertProductionAdmission() {
+      try {
+        const roles = await client`
+          select current_user as name, current_database() as database,
+            exists(select 1 from pg_roles where pg_has_role(current_user, oid, 'MEMBER')
+              and (rolsuper or rolcreatedb or rolcreaterole or rolreplication or rolbypassrls
+                or rolname = 'answer_mystery_migrator')) as privileged
+        `;
+        if (
+          roles[0]?.name !== 'answer_mystery_app' ||
+          roles[0]?.database !== 'answer_mystery' ||
+          roles[0]?.privileged
+        )
+          throw new Error('Studio application role is not admitted');
+        const rows = await client`select created_at from drizzle.__drizzle_migrations order by id`;
+        if (
+          rows.length !== REQUIRED_SCHEMA_MIGRATION.requiredMigrationCount ||
+          !rows.every(
+            (row, index) =>
+              Number(row.created_at) ===
+              REQUIRED_SCHEMA_MIGRATION.requiredMigrationTimestamps[index],
+          )
+        )
+          throw new Error('Studio schema version is not admitted');
+        // Prove that the governance/audit/session fields are accessible before issuing any session.
+        await client`select id, role, status from studio_admin_users limit 0`;
+        await client`select id, token_hash, revoked_at from studio_admin_sessions limit 0`;
+        await client`select role_snapshot, request_id from studio_audit_logs limit 0`;
+      } catch (error) {
+        return throwStudioPostgresError(error);
+      }
+    },
 
     async ping() {
       try {

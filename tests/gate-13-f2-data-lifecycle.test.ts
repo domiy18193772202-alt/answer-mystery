@@ -110,7 +110,11 @@ describe('Gate 13 F2 lifecycle boundaries', () => {
 
   it('locks the migration manifest and distinguishes active deletion from backup retention', () => {
     const plan = migrationPlan();
-    expect(plan.entries).toHaveLength(18);
+    expect(plan.entries).toHaveLength(19);
+    expect(plan.entries.at(-1)).toMatchObject({
+      index: 18,
+      tag: '0018_gate14b_studio_operations_v2',
+    });
     expect(plan.entries).toContainEqual(
       expect.objectContaining({
         tag: '0015_gate_13_data_lifecycle',
@@ -121,7 +125,7 @@ describe('Gate 13 F2 lifecycle boundaries', () => {
       tag: '0016_gate_13_f3_web_funnel',
       timestamp: 1789953108335,
     });
-    expect(plan.entries.at(-1)).toMatchObject({
+    expect(plan.entries.at(17)).toMatchObject({
       tag: '0017_gate14a_admin_governance',
       timestamp: 1790899200000,
     });

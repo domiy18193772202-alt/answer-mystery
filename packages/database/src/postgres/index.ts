@@ -9,3 +9,6 @@ export * from './studio-connection';
 export * from './studio-repositories';
 export * from './growth-connection';
 export * from './growth-schema';
+export * from './business-user-number';
+export * from './studio-operations-v2';
+export * from './operations-schema';

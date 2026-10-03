@@ -11,6 +11,7 @@ import type {
 import { EmptyState, PageHeader, StatusChip } from './studio-ui';
 import {
   LIFECYCLE_EVENT_LABELS,
+  ENTITLEMENT_TYPE_LABELS,
   LIFECYCLE_STATUS_LABELS,
   ORDER_STATUS_LABELS,
   PROFILE_CHANGE_LABELS,
@@ -64,7 +65,7 @@ function accountStatusLabel(value: string): string {
 }
 
 export function UserDirectoryView() {
-  const { data: studio } = useStudioLive();
+  const { data: studio, operations } = useStudioLive();
   const fullAccess = !!studio && hasPermission(studio.actor, 'USER', 'READ', 'ALL');
   const [data, setData] = useState<DirectoryResponse | null>(null);
   const [query, setQuery] = useState('');
@@ -110,8 +111,8 @@ export function UserDirectoryView() {
         title="用户"
         description={
           fullAccess
-            ? '查看当前本地测试数据中的游客、注册、探索、档案、奖励与订单。这里不会展示逐题回答、密码或登录信息；这些也不是正式环境中的用户。'
-            : '查看当前本地用户的基础账号信息，支持按昵称、登录名和注册状态查找。'
+            ? '在同一工作台查看账户、测评结果、会员权益、积分与订单。这里不会展示逐题回答、密码或登录信息。'
+            : '查看授权范围内的基础账号信息，支持按昵称、登录名和注册状态查找。'
         }
       />
       {!fullAccess ? (
@@ -125,7 +126,7 @@ export function UserDirectoryView() {
           <input
             maxLength={80}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="昵称或本地登录名"
+            placeholder="昵称或登录名"
             type="search"
             value={query}
           />
@@ -166,7 +167,7 @@ export function UserDirectoryView() {
       ) : null}
       {loading ? (
         <p className="user-center-status" role="status">
-          正在读取本地用户记录…
+          正在读取用户记录…
         </p>
       ) : null}
       {!loading && data?.entries.length === 0 ? (
@@ -182,15 +183,15 @@ export function UserDirectoryView() {
             submittedQuery
               ? '可以换一个昵称或登录名再试。'
               : status === 'REGISTERED'
-                ? '当前本地环境暂无符合条件的注册测试用户。可以先在用户端完成一次本地注册。'
-                : '当前筛选条件下没有本地测试记录。可以调整筛选，或先在用户端完成一次本地测试流程。'
+                ? '当前筛选范围内没有注册账户，可以调整状态或搜索条件。'
+                : '当前筛选条件下没有用户记录，可以调整筛选或搜索条件。'
           }
         />
       ) : null}
       {data?.entries.length ? (
         <>
           <p className="user-directory-result" role="status">
-            共 {data.total} 条本地记录，当前显示 {data.entries.length} 条。
+            共 {data.total} 条记录，当前显示 {data.entries.length} 条。
           </p>
           <div className="user-directory-table-wrap">
             <table className="user-directory-table">
@@ -217,8 +218,14 @@ export function UserDirectoryView() {
                     <th scope="row">
                       <Link href={`/users/${entry.ownerKind}/${encodeURIComponent(entry.ownerId)}`}>
                         {userName(entry)}
+                        <span className="link-detail-hint">查看用户 →</span>
                       </Link>
                       <small>
+                        {operations?.users.find((u) => u.id === entry.ownerId)?.number
+                          ? '用户号 ' +
+                            operations.users.find((u) => u.id === entry.ownerId)?.number +
+                            ' · '
+                          : ''}
                         {entry.loginName
                           ? `登录名：${entry.loginName}`
                           : entry.lifecycleStatus === 'REGISTERED'
@@ -286,6 +293,7 @@ export function UserDetailView({
   const { data: studio } = useStudioLive();
   const fullAccess = !!studio && hasPermission(studio.actor, 'USER', 'READ', 'ALL');
   const [data, setData] = useState<StudioUserDetail | null>(null);
+  const [observedAt, setObservedAt] = useState(0);
   const invalidOwnerKind = ownerKind !== 'anonymous' && ownerKind !== 'user';
   const [error, setError] = useState(invalidOwnerKind ? '用户类型不正确。' : '');
   const [retry, setRetry] = useState(0);
@@ -299,7 +307,10 @@ export function UserDetailView({
         signal: controller.signal,
       }),
     )
-      .then((value) => setData(value.detail))
+      .then((value) => {
+        setData(value.detail);
+        setObservedAt(Date.now());
+      })
       .catch((reason: unknown) => {
         if (reason instanceof DOMException && reason.name === 'AbortError') return;
         setError(reason instanceof Error ? reason.message : '用户详情暂时无法读取。');
@@ -362,16 +373,19 @@ export function UserDetailView({
         {fullAccess ? (
           <>
             <a href="#overview">概览</a>
-            <a href="#history">探索历史</a>
+            <a href="#history">测评与结果</a>
             <a href="#profile">人格档案</a>
-            <a href="#benefits">权益与奖励</a>
+            <a href="#benefits">积分与权益</a>
             <a href="#orders">订单</a>
+            <a href="#payments">支付</a>
           </>
         ) : (
           <a href="#benefits">使用权益</a>
         )}
         <a href="#account">账户信息</a>
-        <a href="#timeline">生命周期</a>
+        <a href="#membership">会员状态</a>
+        <a href="#support-notes">客服备注</a>
+        <a href="#timeline">操作与事件记录</a>
       </nav>
       {fullAccess ? (
         <>
@@ -514,8 +528,17 @@ export function UserDetailView({
               <ol>
                 {data.entitlements.map((entry) => (
                   <li key={entry.id}>
-                    <span>{entry.type}</span>
-                    <strong>{entry.revokedAt ? '已结束' : '可使用'}</strong>
+                    <span>
+                      {ENTITLEMENT_TYPE_LABELS[
+                        entry.type as keyof typeof ENTITLEMENT_TYPE_LABELS
+                      ] ?? '使用权益'}
+                    </span>
+                    <strong>
+                      {entry.revokedAt ||
+                      (entry.expiresAt && Date.parse(entry.expiresAt) <= observedAt)
+                        ? '已结束'
+                        : '可使用'}
+                    </strong>
                     <time>
                       {entry.expiresAt ? `有效至 ${formatStudioDate(entry.expiresAt)}` : '长期有效'}
                     </time>
@@ -558,6 +581,39 @@ export function UserDetailView({
           )}
         </section>
       ) : null}
+      <section className="user-detail-panel" id="membership">
+        <h2>会员状态</h2>
+        <p>会员等级：尚未接入。当前状态依据已发放的会员使用权益判断。</p>
+        {data.entitlements.filter((entry) => entry.type === 'MEMBERSHIP').length ? (
+          <ul>
+            {data.entitlements
+              .filter((entry) => entry.type === 'MEMBERSHIP')
+              .map((entry) => (
+                <li key={entry.id}>
+                  会员使用权益 ·{' '}
+                  {entry.revokedAt || (entry.expiresAt && Date.parse(entry.expiresAt) <= observedAt)
+                    ? '已结束'
+                    : '有效'}{' '}
+                  · {entry.expiresAt ? `有效至 ${formatStudioDate(entry.expiresAt)}` : '长期有效'}
+                </li>
+              ))}
+          </ul>
+        ) : (
+          <p className="human-empty">当前可查看记录中暂无会员权益。</p>
+        )}
+      </section>
+      {fullAccess ? (
+        <section className="user-detail-panel" id="payments">
+          <h2>支付记录</h2>
+          <p className="human-empty">
+            正式渠道支付明细尚未接入。上方订单状态不能代替渠道付款或结算凭证。
+          </p>
+        </section>
+      ) : null}
+      <section className="user-detail-panel" id="support-notes">
+        <h2>客服备注</h2>
+        <p className="human-empty">客服备注存储与工单尚未接入。当前无法新增、修改或代用户操作。</p>
+      </section>
       <section className="user-detail-panel" id="account">
         <div className="user-detail-panel__heading">
           <div>
@@ -575,8 +631,12 @@ export function UserDetailView({
             <dd>{summary.displayName ?? '未设置'}</dd>
           </div>
           <div>
-            <dt>本地登录名</dt>
+            <dt>登录名</dt>
             <dd>{summary.loginName ?? '未创建账号'}</dd>
+          </div>
+          <div>
+            <dt>账户状态</dt>
+            <dd>{accountStatusLabel(summary.accountStatus)}</dd>
           </div>
           {fullAccess ? (
             <div>
@@ -618,11 +678,12 @@ export function UserDetailView({
       <section className="user-detail-panel" id="timeline">
         <div className="user-detail-panel__heading">
           <div>
-            <span className="section-kicker">生命周期</span>
+            <span className="section-kicker">操作与事件记录</span>
             <h2>真实发生过的事件</h2>
           </div>
           <strong>{data.lifecycle.length} 条</strong>
         </div>
+        <p>已接入账户与使用事件；客服人工操作记录尚未接入。</p>
         <ol className="user-lifecycle-timeline">
           {data.lifecycle.map((event) => (
             <li key={event.id}>
@@ -640,8 +701,8 @@ export function UserDetailView({
 }
 
 function lifecycleDescription(event: StudioUserDetail['lifecycle'][number]): string {
-  if (event.type === 'FIRST_SEEN') return '第一次留下本地身份活动记录。';
-  if (event.type === 'REGISTERED') return '创建了可再次登录的本地审阅账号。';
+  if (event.type === 'FIRST_SEEN') return '第一次留下账户活动记录。';
+  if (event.type === 'REGISTERED') return '创建了可再次登录的账号。';
   if (event.type === 'TEST_COMPLETED' || event.type === 'RETAKE')
     return `${event.worldName} · 得到“${event.identityName}”结果。`;
   if (event.type === 'PROFILE_CHECKPOINT')

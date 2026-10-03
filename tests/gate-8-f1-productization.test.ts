@@ -183,18 +183,20 @@ describe.sequential('Gate 8 F1 local account provider', () => {
 describe('Gate 8 F1 product information architecture', () => {
   const source = (path: string) => readFileSync(resolve(path), 'utf8');
 
-  it('keeps exactly seven business-first Studio primary destinations', () => {
-    const shell = source('apps/studio/app/_components/studio-shell.tsx');
-    const primary = shell.split('const navigation = [')[1]!.split('] as const;')[0]!;
+  it('keeps the seven Gate14B Studio V2 primary domains and secondary publication path', () => {
+    const shell = source('apps/studio/app/_components/studio-navigation.ts');
+    const primary = shell.split('export const studioNavigation = [')[1]!.split('] as const;')[0]!;
     expect([...primary.matchAll(/label: '([^']+)'/g)].map((match) => match[1])).toEqual([
-      '总览',
-      '内容',
-      '用户',
-      '运营增长',
-      '商业',
-      '数据',
-      '系统',
+      '首页',
+      '用户中心',
+      '内容运营',
+      '交易中心',
+      '营销中心',
+      '数据中心',
+      '系统管理',
     ]);
+    expect(shell).toContain("href: '/publications'");
+    expect(primary).not.toContain("href: '/support'");
     for (const engineeringLabel of [
       'Content Pack',
       '题库',
@@ -250,7 +252,7 @@ describe('Gate 8 F1 product information architecture', () => {
     expect(intro).toContain('秘境入口 / 02');
     expect(intro).not.toContain('THRESHOLD / 02');
     expect(application).toContain('答案秘境 / 运营后台');
-    expect(shell).toContain("owner: '本地管理员'");
+    expect(source('apps/studio/app/_components/product-language.ts')).toContain("owner: '负责人'");
     expect(shell).not.toContain('{data?.actor.displayName} / {data?.actor.role}');
     expect(operations).toContain('本地测试能量');
     expect(operations).toContain('仅用于本地功能验证');
@@ -268,16 +270,16 @@ describe('Gate 8 F1 product information architecture', () => {
     const live = source('apps/studio/app/_components/studio-live-context.tsx');
     const shell = source('apps/studio/app/_components/studio-shell.tsx');
 
-    expect(application).toContain('本地测试生命周期');
-    expect(users).toContain('这些也不是正式环境中的用户');
+    expect(application).toContain('统一用户工作台');
+    expect(users).toContain('在同一工作台查看账户、测评结果、会员权益、积分与订单');
     expect(users).not.toContain('登录凭据');
-    expect(users).toContain('当前本地环境暂无符合条件的注册测试用户');
+    expect(users).toContain('当前筛选范围内没有注册账户');
     expect(live).toContain("action = 'GET /api/studio/state'");
     expect(live).toContain("code: 'NETWORK_ERROR'");
     expect(live).not.toContain('details = value.details');
     expect(live).not.toContain('开发管理员会话');
     expect(shell).not.toContain('本地诊断：');
-    expect(shell).toContain('请确认本地数据服务已经启动');
+    expect(shell).toContain('请重新加载');
     expect(shell).toContain('重新加载');
   });
 });

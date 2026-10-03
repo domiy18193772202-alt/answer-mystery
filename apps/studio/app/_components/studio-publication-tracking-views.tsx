@@ -12,6 +12,12 @@ import {
   filterPublications,
 } from './studio-change-tracking';
 import { EmptyState, PageHeader } from './studio-ui';
+import {
+  ADMIN_ROLE_LABELS,
+  TEST_STATUS_LABELS,
+  entityLabel,
+  auditActionLabel,
+} from './product-language';
 
 export function PublicationsView() {
   const search = useSearchParams();
@@ -34,9 +40,9 @@ function PublicationRecords() {
   return (
     <div className="studio-page">
       <PageHeader
-        eyebrow="系统 / 发布记录"
+        eyebrow="发布 / 版本记录"
         title="发布记录"
-        description="草稿修订、发布快照和当前线上指针分别展示；历史记录不代表仍在线。"
+        description="核对草稿、每次发布的版本和当前上线版本；历史发布记录不代表仍在线。"
       />
       <div className="list-toolbar">
         <label>
@@ -67,8 +73,8 @@ function PublicationRecords() {
           发布状态
           <select value={status} onChange={(e) => setStatus(e.target.value)}>
             <option value="ALL">全部状态</option>
-            <option value="published">published</option>
-            <option value="internal">internal</option>
+            <option value="published">已上线</option>
+            <option value="internal">内部查看</option>
           </select>
         </label>
       </div>
@@ -117,7 +123,7 @@ function PublicationRecords() {
                       {new Date(p.publishedAt).toLocaleString('zh-CN')} / {p.publishedBy}
                     </td>
                     <td>
-                      {p.status} / {p.notes || '—'}
+                      {TEST_STATUS_LABELS[p.status]} / {p.notes || '—'}
                     </td>
                     <td>
                       <Link href={`/publications?publication=${encodeURIComponent(p.id)}`}>
@@ -282,12 +288,14 @@ export function ChangeHistory({
           <select value={entityType} onChange={(e) => setEntityType(e.target.value)}>
             <option value="ALL">全部对象类型</option>
             {[...new Set(rows.map((e) => e.entityType))].map((type) => (
-              <option key={type}>{type}</option>
+              <option key={type} value={type}>
+                {entityLabel(type)}
+              </option>
             ))}
           </select>
         </label>
         <label>
-          对象 ID（精确匹配）
+          记录编号（精确匹配）
           <input value={entityId} onChange={(e) => setEntityId(e.target.value)} />
         </label>
         <label>
@@ -295,7 +303,9 @@ export function ChangeHistory({
           <select value={action} onChange={(e) => setAction(e.target.value)}>
             <option value="ALL">全部动作</option>
             {[...new Set(rows.map((e) => e.action))].map((a) => (
-              <option key={a}>{a}</option>
+              <option key={a} value={a}>
+                {auditActionLabel(a)}
+              </option>
             ))}
           </select>
         </label>
@@ -310,12 +320,12 @@ export function ChangeHistory({
             <article key={e.id}>
               <div>
                 <span>
-                  {auditStage(e)} · {e.action}
+                  {auditStage(e)} · {auditActionLabel(e.action)}
                 </span>
                 <time>{new Date(e.createdAt).toLocaleString('zh-CN')}</time>
               </div>
               <h3>
-                {e.entityType} / {e.entityId}
+                {entityLabel(e.entityType)} · {e.entityId}
               </h3>
               {href && <Link href={href}>查看关联对象</Link>}
               {e.entityType === 'Test' && (
@@ -332,8 +342,9 @@ export function ChangeHistory({
                 <pre>{JSON.stringify({ before: e.before, after: e.after }, null, 2)}</pre>
               </details>
               <small>
-                操作人员 {e.actorAdminId ?? e.actorId} · 角色 {e.roleSnapshot ?? '历史未记录'} ·
-                请求 {e.requestId ?? '历史未记录'}
+                操作人员 {e.actorAdminId ?? e.actorId} · 岗位{' '}
+                {e.roleSnapshot ? ADMIN_ROLE_LABELS[e.roleSnapshot] : '历史未记录'} · 请求{' '}
+                {e.requestId ?? '历史未记录'}
               </small>
             </article>
           );

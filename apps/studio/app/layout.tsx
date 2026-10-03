@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
 import './productization.css';
+import './operations-shell.css';
 
 export const metadata: Metadata = {
   title: '答案秘境运营后台',

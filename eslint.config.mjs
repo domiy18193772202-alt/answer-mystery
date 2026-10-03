@@ -38,7 +38,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['**/scripts/**/*.mjs', '*.mjs'],
+    files: ['**/scripts/**/*.mjs', 'review/**/verify-boundaries.mjs', '*.mjs'],
     languageOptions: {
       globals: globals.node,
     },

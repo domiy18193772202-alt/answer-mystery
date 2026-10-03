@@ -1,3 +1,4 @@
+import { assertStudioRequest } from '../../../_server/http';
 import { z } from 'zod';
 import { isContentAudit } from '../../../../../../packages/application/src/studio-content-audit';
 import { STUDIO_SESSION_COOKIE, privateJson, safeRouteError } from '../../../_server/http';
@@ -23,6 +24,7 @@ function tokenFrom(request: Request): string | undefined {
 
 export async function GET(request: Request) {
   try {
+    assertStudioRequest(request);
     const runtimeState = getStudioRuntime();
     const actor = await runtimeState.auth.authenticate(tokenFrom(request));
     const query = auditQuerySchema.parse(Object.fromEntries(new URL(request.url).searchParams));

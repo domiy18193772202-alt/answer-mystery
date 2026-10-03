@@ -1,3 +1,4 @@
+import { assertStudioRequest } from '../../../_server/http';
 import { GROWTH_ERROR_CODES } from '@answer-mystery/domain/growth';
 import { operationsCommandSchema } from '@answer-mystery/schemas';
 import {
@@ -53,6 +54,7 @@ function operationsError(error: unknown) {
 }
 export async function GET(request: Request) {
   try {
+    assertStudioRequest(request);
     const state = getStudioRuntime();
     const actor = await state.auth.authenticate(tokenFrom(request));
     state.auth.requirePermission(actor, 'GROWTH', 'READ');

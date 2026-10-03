@@ -378,11 +378,16 @@ function Distribution({
   );
 }
 
-export function ValidationView() {
+export function ValidationView({
+  selectedTestId,
+  localPreview = false,
+}: { selectedTestId?: string; localPreview?: boolean } = {}) {
   const { data, command, status } = useStudioLive();
-  const [testId, setTestId] = useState(data?.snapshot.tests[0]?.id ?? '');
-  const [notes, setNotes] = useState('本地发布检查已通过。');
-  const [publishStatus, setPublishStatus] = useState<'internal' | 'published'>('published');
+  const [testId, setTestId] = useState(selectedTestId ?? data?.snapshot.tests[0]?.id ?? '');
+  const [notes, setNotes] = useState('');
+  const [publishStatus, setPublishStatus] = useState<'internal' | 'published'>(
+    localPreview ? 'internal' : 'published',
+  );
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [offlineOpen, setOfflineOpen] = useState(false);
   const [offlineReason, setOfflineReason] = useState('');
@@ -397,7 +402,7 @@ export function ValidationView() {
         .sort((a, b) => b.versionNumber - a.versionNumber)
     : [];
   const publish = () => {
-    if (!test || !hasPermission(data.actor, 'PUBLICATION', 'PUBLISH')) return;
+    if (!test || !notes.trim() || !hasPermission(data.actor, 'PUBLICATION', 'PUBLISH')) return;
     const key = `studio-${test.id}-r${test.revision}-${Date.now()}`;
     swallow(
       command({
@@ -505,7 +510,7 @@ export function ValidationView() {
                 <option value="internal">仅保存，不公开</option>
               </select>
             </FormField>
-            <FormField label="发布说明">
+            <FormField label="发布说明与理由（必填）">
               <textarea rows={5} value={notes} onChange={(event) => setNotes(event.target.value)} />
             </FormField>
             <div className="publish-tuple">
@@ -525,11 +530,17 @@ export function ValidationView() {
             {hasPermission(data.actor, 'PUBLICATION', 'PUBLISH') && (
               <button
                 className="studio-button studio-button--primary"
-                disabled={!report.valid || status.state === 'saving'}
+                disabled={
+                  (!localPreview && !report.valid) || !notes.trim() || status.state === 'saving'
+                }
                 onClick={() => setConfirmOpen(true)}
                 type="button"
               >
-                {report.valid ? '发布新版本' : `仍有 ${report.blockers.length} 项阻断`}
+                {localPreview
+                  ? '开始发布核对'
+                  : report.valid
+                    ? '发布新版本'
+                    : `仍有 ${report.blockers.length} 项阻断`}
               </button>
             )}
             {hasPermission(data.actor, 'PUBLICATION', 'OFFLINE') &&
@@ -556,6 +567,12 @@ export function ValidationView() {
           description="将生成新的内容版本，并记录本次发布和操作人员。"
         >
           <div className="danger-dialog">
+            {localPreview ? (
+              <p>
+                本地隔离发布核对 · 当前阻断 {report?.blockers.length ?? 0} 项。生产发布未执行。
+                {!report?.valid ? '必须先修正真实校验阻断，确认发布保持禁用。' : ''}
+              </p>
+            ) : null}
             <p>
               草稿修订：R{test?.revision}。生成后会保留这次内容记录；如需修正，请再生成下一版本。
             </p>
@@ -566,6 +583,7 @@ export function ValidationView() {
               <button
                 className="studio-button studio-button--primary"
                 onClick={publish}
+                disabled={!report?.valid || !notes.trim() || status.state === 'saving'}
                 type="button"
               >
                 确认发布
@@ -642,9 +660,13 @@ function FindingList({
         <ol>
           {findings.map((finding, index) => (
             <li key={`${finding.code}-${finding.path}-${index}`}>
-              <span>{finding.code}</span>
               <strong>{finding.message}</strong>
-              <code>{finding.path}</code>
+              <details>
+                <summary>排查信息</summary>
+                <code>
+                  {finding.code} · {finding.path}
+                </code>
+              </details>
               {data ? (
                 <Link href={findingDestination(data.snapshot, testId, finding)}>定位内容</Link>
               ) : null}

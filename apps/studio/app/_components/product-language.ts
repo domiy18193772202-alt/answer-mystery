@@ -6,10 +6,126 @@ import type {
   RewardEvent,
 } from '@answer-mystery/domain/growth';
 import type {
+  StudioRole,
+  AdminResource,
+  AdminAction,
   QuestionType,
   TestStatus,
   ValidationSeverity,
 } from '@answer-mystery/domain/studio-authoring';
+
+export const ADMIN_ROLE_LABELS: Record<StudioRole, string> = {
+  owner: '负责人',
+  admin: '运营管理员',
+  editor: '内容运营',
+  finance: '财务',
+  support: '客服',
+  support_lead: '客服主管',
+  analyst: '数据查看员',
+};
+export const ADMIN_RESOURCE_LABELS: Record<AdminResource, string> = {
+  WORLD: '世界',
+  TEST: '测评内容',
+  QUESTION: '题库',
+  CHARACTER: '角色',
+  MODEL: '匹配规则',
+  PUBLICATION: '发布版本',
+  USER: '用户',
+  MEMBER: '会员',
+  PRODUCT: '商品与权益',
+  ORDER: '订单与支付',
+  GROWTH: '营销与数据',
+  REWARD: '积分奖励',
+  WITHDRAWAL: '提现',
+  CREATOR_SUBMISSION: '投稿',
+  ADMIN: '管理员',
+  ROLE: '岗位权限',
+  AUDIT_LOG: '操作记录',
+  SYSTEM_SETTING: '系统设置',
+  SUPPORT: '客服会话',
+  SUPPORT_QUEUE: '客服队列分配',
+  REFUND: '退款',
+  RECONCILIATION: '对账',
+  PAYMENT_CHANNEL: '支付渠道运营',
+};
+export const ADMIN_ACTION_LABELS: Record<AdminAction, string> = {
+  READ: '查看',
+  CREATE: '新增',
+  UPDATE: '修改',
+  DELETE: '删除',
+  ARCHIVE: '归档',
+  PUBLISH: '发布',
+  OFFLINE: '下线',
+  ROLLBACK: '回退',
+  ASSIGN: '分配权限',
+  DISABLE: '停用',
+  APPROVE: '审批',
+  EXECUTE: '执行申请',
+};
+export function scopeLabel(scope: string) {
+  return scope === 'ALL' ? '授权业务范围' : scope === 'SUPPORT' ? '客服允许的信息' : '未知范围';
+}
+export function entityLabel(type: string) {
+  return (
+    (
+      {
+        World: '世界',
+        Test: '测评内容',
+        Question: '题目',
+        Option: '选项',
+        Character: '角色',
+        Asset: '素材',
+        ADMIN: '管理员',
+        Admin: '管理员',
+        Product: '商品',
+        Order: '订单',
+      } as Record<string, string>
+    )[type] ?? '业务记录'
+  );
+}
+export function auditActionLabel(action: string) {
+  const exact: Record<string, string> = {
+    ADMIN_LOGIN: '管理员登录',
+    ADMIN_LOGOUT: '管理员退出',
+    CREATE_ADMIN: '新增管理员',
+    ASSIGN_ADMIN_ROLE: '调整管理员岗位',
+    DISABLE_ADMIN: '停用管理员',
+    SAVE_PRODUCT: '保存商品',
+    SAVE_OFFER: '保存活动方案',
+    SAVE_REWARD_RULE: '保存积分规则',
+    REFUND_ORDER: '订单退款',
+    PUBLISH_TEST: '发布测评',
+    OFFLINE_TEST: '下线测评',
+  };
+  if (exact[action]) return exact[action];
+  const names: Record<string, string> = {
+    WORLD: '世界',
+    TEST: '测评',
+    QUESTION: '题目',
+    OPTION: '选项',
+    OPTION_WEIGHT: '选项倾向',
+    CHARACTER: '角色',
+    CHARACTER_VECTOR: '角色倾向',
+    RESULT_TEMPLATE: '结果文案',
+    COMMERCIAL_CONFIG: '商品展示',
+    ASSET: '素材',
+    CANONICAL: '正式内容',
+    CONTENT_PACK: '内容包',
+    QUESTIONS: '题目顺序',
+  };
+  const verbs: Record<string, string> = {
+    CREATE: '新增',
+    UPDATE: '修改',
+    DELETE: '删除',
+    DUPLICATE: '复制',
+    IMPORT: '导入',
+    REORDER: '调整',
+  };
+  const [verb, ...subject] = action.split('_');
+  return names[subject.join('_')] && verbs[verb]
+    ? `${verbs[verb]}${names[subject.join('_')]}`
+    : '业务操作';
+}
 
 export const TEST_STATUS_LABELS = {
   draft: '草稿',

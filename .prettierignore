@@ -35,3 +35,11 @@ tests/gate-1c-studio-prototype.test.ts
 design-qa.md
 review/gate-5-multi-world-runtime-content-mega/
 review/gate-5-5-f1-client-closeout/
+
+# Human review evidence and historical schema snapshots retain byte identity.
+GATE14A_STUDIO_INFORMATION_ARCHITECTURE.md
+packages/database/drizzle/meta/0016_snapshot.json
+review/GATE14B_PHASE1A/
+review/GATE14B_PHASE1A_UX_REWORK_20261003/
+review/GATE14B_PHASE1B/
+review/GATE14B_PHASE1C/BASELINE.json

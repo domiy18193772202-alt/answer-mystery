@@ -349,7 +349,7 @@ export const entitlements = pgTable(
       'entitlement_type',
       sql`${t.type} in ('TEST_ACCESS','REPORT_ACCESS','MEMBERSHIP','BUNDLE_ACCESS')`,
     ),
-    check('entitlement_source', sql`${t.sourceType} in ('ORDER','ENERGY','CAMPAIGN')`),
+    check('entitlement_source', sql`${t.sourceType} in ('ORDER','ENERGY','CAMPAIGN','MANUAL')`),
     check('entitlement_time', sql`${t.expiresAt} is null or ${t.expiresAt} > ${t.startsAt}`),
   ],
 );

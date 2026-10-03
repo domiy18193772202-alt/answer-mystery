@@ -24,6 +24,11 @@ export const ADMIN_RESOURCES = [
   'ROLE',
   'AUDIT_LOG',
   'SYSTEM_SETTING',
+  'SUPPORT',
+  'SUPPORT_QUEUE',
+  'REFUND',
+  'RECONCILIATION',
+  'PAYMENT_CHANNEL',
 ] as const;
 export const ADMIN_ACTIONS = [
   'READ',
@@ -36,6 +41,8 @@ export const ADMIN_ACTIONS = [
   'ROLLBACK',
   'ASSIGN',
   'DISABLE',
+  'APPROVE',
+  'EXECUTE',
 ] as const;
 export type AdminResource = (typeof ADMIN_RESOURCES)[number];
 export type AdminAction = (typeof ADMIN_ACTIONS)[number];
@@ -68,6 +75,11 @@ export const ADMIN_ROLES: Readonly<Record<StudioRole, AdminRole>> = {
       ...grants(['PUBLICATION'], ['READ', 'PUBLISH', 'OFFLINE', 'ROLLBACK']),
       ...grants(['USER', 'PRODUCT', 'ORDER', 'GROWTH'], ['READ', 'CREATE', 'UPDATE']),
       ...grants(['AUDIT_LOG'], ['READ']),
+      ...grants(['MEMBER'], ['READ', 'CREATE', 'UPDATE']),
+      ...grants(['SUPPORT'], ['READ', 'CREATE', 'UPDATE'], 'SUPPORT'),
+      ...grants(['SUPPORT_QUEUE'], ['READ', 'ASSIGN'], 'SUPPORT'),
+      ...grants(['REFUND'], ['READ', 'CREATE']),
+      ...grants(['RECONCILIATION', 'PAYMENT_CHANNEL'], ['READ']),
     ],
   },
   editor: {
@@ -81,14 +93,48 @@ export const ADMIN_ROLES: Readonly<Record<StudioRole, AdminRole>> = {
   finance: {
     id: 'finance',
     name: 'Finance',
-    permissions: grants(['PRODUCT', 'ORDER', 'GROWTH'], ['READ', 'CREATE', 'UPDATE']),
+    permissions: [
+      ...grants(['PRODUCT', 'ORDER', 'GROWTH'], ['READ', 'CREATE', 'UPDATE']),
+      ...grants(['REFUND'], ['READ', 'CREATE', 'UPDATE', 'EXECUTE']),
+      ...grants(['RECONCILIATION'], ['READ', 'CREATE']),
+      ...grants(['PAYMENT_CHANNEL', 'MEMBER'], ['READ']),
+    ],
   },
   analyst: {
     id: 'analyst',
     name: 'Analyst',
-    permissions: grants([...content, 'PUBLICATION', 'PRODUCT', 'ORDER', 'GROWTH'], ['READ']),
+    permissions: grants(
+      [
+        ...content,
+        'PUBLICATION',
+        'PRODUCT',
+        'ORDER',
+        'GROWTH',
+        'MEMBER',
+        'REFUND',
+        'RECONCILIATION',
+        'PAYMENT_CHANNEL',
+      ],
+      ['READ'],
+    ),
   },
-  support: { id: 'support', name: 'Support', permissions: grants(['USER'], ['READ'], 'SUPPORT') },
+  support: {
+    id: 'support',
+    name: 'Support',
+    permissions: [
+      ...grants(['USER'], ['READ'], 'SUPPORT'),
+      ...grants(['SUPPORT'], ['READ', 'CREATE', 'UPDATE'], 'SUPPORT'),
+    ],
+  },
+  support_lead: {
+    id: 'support_lead',
+    name: 'Support Lead',
+    permissions: [
+      ...grants(['USER'], ['READ'], 'SUPPORT'),
+      ...grants(['SUPPORT'], ['READ', 'CREATE', 'UPDATE'], 'SUPPORT'),
+      ...grants(['SUPPORT_QUEUE'], ['READ', 'ASSIGN'], 'SUPPORT'),
+    ],
+  },
 };
 
 /** The authenticated role is resolved from persistence, never from client input. */
@@ -152,7 +198,22 @@ export function commandPermission(action: string): AdminPermission {
 }
 
 export function routePermission(path: string): AdminPermission | undefined {
-  if (path === '/') return undefined;
+  if (path === '/' || path === '/login' || path === '/search') return undefined;
+  const business = path.split('/')[1];
+  const businessResource: Partial<Record<string, AdminResource>> = {
+    orders: 'ORDER',
+    payments: 'ORDER',
+    members: 'PRODUCT',
+    marketing: 'GROWTH',
+    support: 'USER',
+    finance: 'ORDER',
+  };
+  if (businessResource[business])
+    return {
+      resource: businessResource[business]!,
+      action: 'READ',
+      scope: business === 'support' ? 'SUPPORT' : 'ALL',
+    };
   const resource: AdminResource = path.startsWith('/system/admins')
     ? 'ADMIN'
     : path.startsWith('/system/roles')
@@ -180,10 +241,27 @@ export function routePermission(path: string): AdminPermission | undefined {
                           : 'TEST';
   return {
     resource,
-    action: path === '/validation' ? 'PUBLISH' : 'READ',
+    action: 'READ',
     scope: resource === 'USER' ? 'SUPPORT' : 'ALL',
   };
 }
+
+/** Capabilities use formal persisted roles and the same centralized permission matrix. */
+export function operationsCapabilities(actor: StudioActor) {
+  return {
+    support: hasPermission(actor, 'SUPPORT', 'UPDATE', 'SUPPORT'),
+    lead: hasPermission(actor, 'SUPPORT_QUEUE', 'ASSIGN', 'SUPPORT'),
+    membershipWrite:
+      hasPermission(actor, 'MEMBER', 'UPDATE') && hasPermission(actor, 'USER', 'READ', 'ALL'),
+    transactionWrite: hasPermission(actor, 'REFUND', 'CREATE'),
+    refundApprove: hasPermission(actor, 'REFUND', 'APPROVE'),
+    refundExecute: hasPermission(actor, 'REFUND', 'EXECUTE'),
+    contentSubmit: hasPermission(actor, 'TEST', 'UPDATE'),
+  };
+}
+
+/** Compatibility for prior evidence tooling; no file storage or ID based grants. */
+export const localPreviewCapabilities = operationsCapabilities;
 
 export function emptyStudioSnapshot(): StudioAuthoringSnapshot {
   return {

@@ -25,6 +25,9 @@ export interface StudioDashboardData {
 }
 
 export interface StudioLiveState {
+  readonly operationsV2Enabled?: boolean;
+  readonly localReviewLoginEnabled?: boolean;
+  readonly environment?: 'development' | 'test' | 'production';
   readonly clientOrigin: string;
   readonly templateFindings: readonly {
     code: string;

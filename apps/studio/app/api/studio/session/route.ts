@@ -1,6 +1,7 @@
 import { studioMockLoginSchema } from '@answer-mystery/schemas';
 import {
   assertExactOrigin,
+  assertStudioRequest,
   parseStrictJson,
   privateJson,
   safeRouteError,
@@ -13,6 +14,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request) {
   try {
+    assertStudioRequest(request);
     const token = request.headers
       .get('cookie')
       ?.match(new RegExp(`(?:^|; )${STUDIO_SESSION_COOKIE}=([^;]+)`))?.[1];
@@ -20,6 +22,25 @@ export async function GET(request: Request) {
       token ? decodeURIComponent(token) : undefined,
     );
     return privateJson({ ok: true, actor });
+  } catch (error) {
+    return safeRouteError(error);
+  }
+}
+
+export async function DELETE(request: Request) {
+  try {
+    assertExactOrigin(request);
+    const token = request.headers
+      .get('cookie')
+      ?.match(new RegExp(`(?:^|; )${STUDIO_SESSION_COOKIE}=([^;]+)`))?.[1];
+    const state = getStudioRuntime();
+    await state.auth.revokeSession(token ? decodeURIComponent(token) : undefined);
+    const response = privateJson({ ok: true });
+    response.headers.set(
+      'set-cookie',
+      `${STUDIO_SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0${state.config.environment === 'production' ? '; Secure' : ''}`,
+    );
+    return response;
   } catch (error) {
     return safeRouteError(error);
   }

@@ -1,3 +1,4 @@
+import { assertStudioRequest } from '../../../_server/http';
 import { z } from 'zod';
 import { buildStudioExperiencePreview, testGraphFromSnapshot } from '@answer-mystery/application';
 import { genderPreferenceSchema } from '@answer-mystery/schemas';
@@ -16,6 +17,7 @@ const requestSchema = z
 const cache = new Map<string, ReturnType<typeof buildStudioExperiencePreview>>();
 export async function GET(request: Request) {
   try {
+    assertStudioRequest(request);
     const state = getStudioRuntime();
     const token = request.headers
       .get('cookie')

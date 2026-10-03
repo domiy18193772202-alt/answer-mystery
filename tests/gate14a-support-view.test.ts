@@ -221,7 +221,7 @@ describe('Gate14A Phase3 Support views', () => {
     state.response = null;
     const html = render(React.createElement(StudioApplication));
     expect(html).toContain('无权限访问');
-    expect(html).toContain('当前角色没有访问此模块的权限');
+    expect(html).toContain('当前岗位没有访问此工作台的权限');
     expect(html).toContain('href="/users"');
     expect(html).not.toContain('导入正式三国内容');
     expect(html).not.toContain('发布新版本');

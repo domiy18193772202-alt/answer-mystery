@@ -27,10 +27,24 @@ export function publicJson(value: unknown, init?: ResponseInit): Response {
 }
 
 export function assertExactOrigin(request: Request): void {
+  assertStudioRequest(request);
   const runtime = getStudioRuntime();
   if (request.headers.get('origin') !== runtime.config.appOrigin) {
     throw new StudioApplicationError('INVALID_ORIGIN', '请求来源校验失败。');
   }
+}
+
+export function assertStudioRequest(request: Request): void {
+  const config = getStudioRuntime().config;
+  if (config.environment !== 'production') return;
+  const expected = new URL(config.appOrigin);
+  if (
+    request.headers.get('host') !== expected.host ||
+    request.headers.get('x-forwarded-proto') !== 'https' ||
+    (request.headers.has('x-forwarded-host') &&
+      request.headers.get('x-forwarded-host') !== expected.host)
+  )
+    throw new StudioApplicationError('INVALID_ORIGIN', '后台请求来源校验失败。');
 }
 
 export async function parseStrictJson<T>(request: Request, schema: ZodType<T>): Promise<T> {
@@ -154,6 +168,25 @@ function isStudioRepositoryError(error: unknown): error is StudioRepositoryError
 }
 
 export function safeRouteError(error: unknown): Response {
+  if (
+    isCrossBundleErrorWithCode(
+      error,
+      'StudioOperationsError',
+      new Set([...STUDIO_APPLICATION_ERROR_CODES, 'PAYMENT_CHANNEL_DISABLED']),
+    )
+  ) {
+    const status =
+      error.code === 'PERMISSION_DENIED'
+        ? 403
+        : error.code === 'NOT_FOUND'
+          ? 404
+          : error.code === 'EDIT_CONFLICT' || error.code === 'IDEMPOTENCY_CONFLICT'
+            ? 409
+            : error.code === 'PAYMENT_CHANNEL_DISABLED'
+              ? 503
+              : 422;
+    return privateJson({ ok: false, code: error.code, message: error.message }, { status });
+  }
   if (isZodErrorShape(error)) {
     return privateJson(
       {
@@ -190,7 +223,7 @@ export function safeRouteError(error: unknown): Response {
       { status: 503 },
     );
   }
-  console.error('Studio route failed', error);
+  console.error('Studio route failed');
   return privateJson(
     { ok: false, code: 'INTERNAL_ERROR', message: '后台暂时无法完成这项操作。' },
     { status: 500 },

@@ -29,7 +29,7 @@ describe('Gate 1C Studio prototype contract', () => {
     expect(existsSync(join(studioRoot, '[...studioPath]', 'page.tsx'))).toBe(true);
 
     const application = readStudioSource('_components/studio-application.tsx');
-    expect(application).toContain("if (pathname === '/') return <OverviewView />");
+    expect(application).toContain("if (pathname === '/' || pathname === '/login') return <OperationsCockpit />");
     expect(application).toContain("parts[0] === 'tests'");
     expect(application).toContain("parts[0] === 'characters'");
     expect(application).toContain("pathname === '/simulator'");

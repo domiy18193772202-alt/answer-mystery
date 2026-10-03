@@ -338,7 +338,7 @@ export const studioCommandSchema = z.discriminatedUnion('action', [
         .min(8)
         .max(128)
         .regex(/^[A-Za-z0-9._:-]+$/),
-      notes: z.string().max(1_024),
+      notes: z.string().trim().min(1, '请填写发布理由').max(1_024),
       status: z.enum(['internal', 'published']),
     })
     .strict(),

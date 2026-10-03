@@ -478,7 +478,7 @@ export const studioAdminUsers = pgTable(
   (table) => [
     check(
       'studio_admin_users_role_check',
-      sql`${table.role} in ('owner', 'admin', 'editor', 'analyst', 'finance', 'support')`,
+      sql`${table.role} in ('owner', 'admin', 'editor', 'analyst', 'finance', 'support', 'support_lead')`,
     ),
     check('studio_admin_users_status_check', sql`${table.status} in ('active', 'disabled')`),
     index('studio_admin_users_status_idx').on(table.status),

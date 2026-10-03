@@ -7,7 +7,6 @@ import {
   AssetsView,
   DataView,
   DimensionsView,
-  OverviewView,
   QuestionsView,
   TestsView,
   WorldsView,
@@ -28,6 +27,17 @@ import { OperationsView } from './studio-operations-view';
 import { WorldExperiencePreview } from './world-experience-preview';
 import { ContentCenterView, ContentWorkflowView, SystemHubView } from './studio-product-views';
 import { UserDetailView, UserDirectoryView } from './studio-user-views';
+import { OperationsCockpit, BusinessAreaView } from './studio-business-views';
+import {
+  ContentWorkbench,
+  MembershipWorkspace,
+  SalePlanWorkspace,
+  User360Workspace,
+  SearchResultsView,
+  PublicationReview,
+} from './studio-local-preview-views';
+import { SupportWorkspace } from './studio-support-workspace';
+import { TransactionWorkspace } from './studio-transaction-preview';
 
 export function StudioApplication() {
   return (
@@ -39,12 +49,12 @@ export function StudioApplication() {
 
 function StudioApplicationState() {
   const pathname = usePathname();
-  const { loading, authenticated, login, status, data } = useStudioLive();
+  const { loading, authenticated, login, loginMode, status, data } = useStudioLive();
   if (loading)
     return (
       <div className="studio-boot">
         <span>答案秘境 / 运营后台</span>
-        <strong>正在连接本地复审数据…</strong>
+        <strong>正在加载运营工作台…</strong>
       </div>
     );
   if (!authenticated)
@@ -54,10 +64,7 @@ function StudioApplicationState() {
         <section>
           <span>答案秘境 / 运营后台</span>
           <h1>内容与用户运营工作台</h1>
-          <p>
-            在这里管理秘境内容、了解用户探索过程并检查运营数据。当前入口仅用于本地人工审阅，
-            不连接真实支付或短信，也不会直接发布到正式环境。
-          </p>
+          <p>在这里处理内容、用户、订单和日常运营任务。请使用已获授权的管理员身份登录。</p>
           <dl>
             <div>
               <dt>内容</dt>
@@ -65,25 +72,31 @@ function StudioApplicationState() {
             </div>
             <div>
               <dt>用户</dt>
-              <dd>本地测试生命周期</dd>
+              <dd>统一用户工作台</dd>
             </div>
             <div>
               <dt>安全</dt>
-              <dd>本地审阅专用</dd>
+              <dd>按岗位授权并记录操作</dd>
             </div>
           </dl>
           <button
             className="studio-button studio-button--primary"
-            disabled={status.state === 'saving'}
+            disabled={status.state === 'saving' || loginMode === 'disabled'}
             onClick={() => void login()}
             type="button"
           >
-            {status.state === 'saving' ? '正在进入工作台…' : '进入本地审阅工作台'}
+            {status.state === 'saving'
+              ? '正在登录…'
+              : loginMode === 'identity'
+                ? '使用工作身份登录'
+                : loginMode === 'local'
+                  ? '进入本地审阅工作台'
+                  : '登录入口尚未配置'}
           </button>
           {status.state === 'error' ? (
             <div className="login-error" role="alert">
               <p>{status.message}</p>
-              <small>请确认本地数据服务已经启动，然后重新进入。</small>
+              <small>请刷新重试；持续无法进入时，请联系后台负责人。</small>
             </div>
           ) : null}
         </section>
@@ -100,7 +113,7 @@ function StudioApplicationState() {
       ) : (
         <section className="studio-panel" role="alert">
           <h1>无权限访问</h1>
-          <p>当前角色没有访问此模块的权限，请联系 Owner。</p>
+          <p>当前岗位没有访问此工作台的权限，请联系后台负责人。</p>
         </section>
       )}
     </StudioShell>
@@ -108,10 +121,36 @@ function StudioApplicationState() {
 }
 
 function RouteView({ pathname }: { readonly pathname: string }) {
+  const { data } = useStudioLive();
   const parts = pathname.split('/').filter(Boolean);
+  if (data?.operationsV2Enabled) {
+    if (pathname === '/search') return <SearchResultsView />;
+    if (pathname === '/support') return <SupportWorkspace />;
+    if (pathname === '/content') return <ContentWorkbench />;
+    if (pathname === '/members' || pathname === '/marketing') return <MembershipWorkspace />;
+    if (pathname === '/members/products') return <SalePlanWorkspace />;
+    if (pathname === '/publications' || pathname === '/validation')
+      return <PublicationReview validation={pathname === '/validation'} />;
+    if (parts[0] === 'users' && parts[1] && parts[2])
+      return (
+        <User360Workspace
+          key={`${parts[1]}:${parts[2]}`}
+          ownerKind={decodeURIComponent(parts[1])}
+          ownerId={decodeURIComponent(parts[2])}
+        />
+      );
+    if (parts[0] === 'orders' || parts[0] === 'payments' || parts[0] === 'finance')
+      return <TransactionWorkspace key={pathname} pathname={pathname} />;
+  }
   if (pathname === '/system/admins' || pathname === '/system/roles')
     return <AdminGovernanceView mode={pathname.endsWith('roles') ? 'roles' : 'admins'} />;
-  if (pathname === '/') return <OverviewView />;
+  if (pathname === '/' || pathname === '/login') return <OperationsCockpit />;
+  if (
+    ['/orders', '/payments', '/members', '/marketing', '/support', '/finance'].some(
+      (path) => pathname === path || pathname.startsWith(`${path}/`),
+    )
+  )
+    return <BusinessAreaView pathname={pathname} />;
   if (pathname === '/content') return <ContentCenterView />;
   if (parts[0] === 'content' && parts[1])
     return (
@@ -146,7 +185,7 @@ function RouteView({ pathname }: { readonly pathname: string }) {
   if (pathname === '/dimensions') return <DimensionsView />;
   if (pathname === '/matrix') return <CharacterMatrixView />;
   if (pathname === '/simulator') return <SimulatorView />;
-  if (pathname === '/experience-preview') return <WorldExperiencePreview />;
+  if (pathname === '/experience-operations') return <WorldExperiencePreview />;
   if (pathname === '/validation') return <ValidationView />;
   if (pathname === '/commercial') return <CommercialView />;
   if (pathname === '/data') return <OperationsView section="analytics" />;
@@ -166,7 +205,7 @@ function RouteView({ pathname }: { readonly pathname: string }) {
     );
   return (
     <div className="studio-page">
-      <span className="section-kicker">NOT FOUND</span>
+      <span className="section-kicker">页面未找到</span>
       <h1>这个运营后台页面不存在</h1>
     </div>
   );

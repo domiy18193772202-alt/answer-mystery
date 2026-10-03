@@ -23,6 +23,7 @@ import {
   toNullableDate,
   userFromRow,
 } from './mappers';
+import { assignBusinessUserNumber } from './business-user-number';
 import {
   anonymousIdentities,
   answers,
@@ -279,6 +280,7 @@ export function createPostgresCloudIdentityRepositories(
             .insert(users)
             .values({ ...input, createdAt: toDate(input.createdAt) })
             .returning();
+          await assignBusinessUserNumber(database, row.id, 'NEW_USER', `new-user:${row.id}`);
           return userFromRow(row);
         });
       },

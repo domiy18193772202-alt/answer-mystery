@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import {
   captureSourceProvenance,
   containsWindowsAbsolutePath,
@@ -20,11 +24,22 @@ describe('Gate 13 release source and platform contract', () => {
     expect(
       source.sourceFiles.some((entry) => entry.path === 'apps/client/app/[...slug]/page.tsx'),
     ).toBe(true);
+    const migrationPath = 'packages/database/drizzle/0016_gate_13_f3_web_funnel.sql';
+    const migrationBytes = readFileSync(join(ROOT, migrationPath));
+    expect(source.sourceFiles.find((entry) => entry.path === migrationPath)).toEqual({
+      path: migrationPath,
+      bytes: migrationBytes.length,
+      sha256: createHash('sha256').update(migrationBytes).digest('hex'),
+    });
+    const trackedPaths = new Set(
+      execFileSync('git', ['--no-optional-locks', 'ls-files', '-z'], {
+        cwd: ROOT,
+        encoding: 'utf8',
+      }).split('\0'),
+    );
     expect(
-      source.untrackedProductionSourceManifest.some(
-        (entry) => entry.path === 'packages/database/drizzle/0016_gate_13_f3_web_funnel.sql',
-      ),
-    ).toBe(true);
+      source.untrackedProductionSourceManifest.some((entry) => entry.path === migrationPath),
+    ).toBe(!trackedPaths.has(migrationPath));
     expect(source.sourceFiles.some((entry) => entry.path.startsWith('review/'))).toBe(false);
     expect(
       source.sourceFiles.some((entry) =>

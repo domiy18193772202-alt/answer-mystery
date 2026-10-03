@@ -88,7 +88,7 @@ export interface Entitlement {
   readonly resourceId: string;
   readonly startsAt: string;
   readonly expiresAt: string | null;
-  readonly sourceType: 'ORDER' | 'ENERGY' | 'CAMPAIGN';
+  readonly sourceType: 'ORDER' | 'ENERGY' | 'CAMPAIGN' | 'MANUAL';
   readonly sourceId: string;
   readonly revokedAt: string | null;
   readonly createdAt: string;

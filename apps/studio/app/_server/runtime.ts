@@ -14,6 +14,7 @@ import {
 import {
   createPostgresGrowthPersistence,
   createPostgresStudioPersistence,
+  PostgresStudioOperations,
 } from '@answer-mystery/database';
 import { readStudioServerConfig } from './config';
 
@@ -29,13 +30,16 @@ function createRuntime() {
   const config = readStudioServerConfig();
   const persistence = createPostgresStudioPersistence({
     databaseUrl: config.databaseUrl,
+    tlsMode: config.databaseTlsMode,
     applicationName: 'answer-mystery-studio-next',
   });
   const growthPersistence = createPostgresGrowthPersistence({
     databaseUrl: config.databaseUrl,
+    tlsMode: config.databaseTlsMode,
     maximumConnections: 4,
     applicationName: 'answer-mystery-studio-operations',
   });
+  const publication = new StudioPublicationService({ persistence });
   return {
     config,
     growth: new GrowthOperationsService(growthPersistence.unitOfWork),
@@ -46,11 +50,18 @@ function createRuntime() {
       persistence,
       environment: config.environment,
       mockAdminEnabled: config.mockAdminEnabled,
+      identity: config.identity ? { ...config.identity, audience: config.appOrigin } : null,
+      productionAdmission: () => persistence.assertProductionAdmission(),
     }),
     authoring: new StudioAuthoringService({ persistence }),
     contentPacks: new ContentPackService({ persistence }),
     importer: new ThreeKingdomsCanonicalImporter({ persistence }),
-    publication: new StudioPublicationService({ persistence }),
+    publication,
+    operationsV2: new PostgresStudioOperations({
+      databaseUrl: config.databaseUrl,
+      tlsMode: config.databaseTlsMode,
+      validateContent: (id) => publication.validate(id),
+    }),
     simulation: new StudioSimulationService(persistence),
     published: new PublishedContentService(persistence),
   };

@@ -72,15 +72,24 @@ describe('Gate14A unified RBAC', () => {
   ] as const)('%s %s %s=%s', (role, resource, action, allowed) => {
     expect(hasPermission({ role }, resource, action)).toBe(allowed);
   });
-  it('Analyst has no write grants and Support has only USER READ SUPPORT', () => {
+  it('Analyst has no write grants and Support retains minimum USER access with scoped service operations', () => {
     expect(
       ADMIN_ROLES.analyst.permissions.every((permission) => permission.action === 'READ'),
     ).toBe(true);
     expect(ADMIN_ROLES.support.permissions).toEqual([
       { resource: 'USER', action: 'READ', scope: 'SUPPORT' },
+      { resource: 'SUPPORT', action: 'READ', scope: 'SUPPORT' },
+      { resource: 'SUPPORT', action: 'CREATE', scope: 'SUPPORT' },
+      { resource: 'SUPPORT', action: 'UPDATE', scope: 'SUPPORT' },
     ]);
     expect(hasPermission({ role: 'support' }, 'USER', 'READ', 'ALL')).toBe(false);
     expect(hasPermission({ role: 'support' }, 'USER', 'READ', 'SUPPORT')).toBe(true);
+    for (const resource of ['REFUND', 'ORDER', 'MEMBER', 'PAYMENT_CHANNEL', 'AUDIT_LOG'] as const)
+      expect(hasPermission({ role: 'support' }, resource, 'READ')).toBe(false);
+    expect(hasPermission({ role: 'support' }, 'SUPPORT_QUEUE', 'ASSIGN')).toBe(false);
+    expect(hasPermission({ role: 'support_lead' }, 'SUPPORT_QUEUE', 'ASSIGN', 'SUPPORT')).toBe(
+      true,
+    );
     expect(hasPermission({ role: 'unknown' as StudioRole }, 'USER', 'READ')).toBe(false);
   });
   it('menus and deep links use the same permission map', () => {

@@ -100,7 +100,13 @@ function percent(value: number | null) {
   return value === null ? '样本不足' : `${(value * 100).toFixed(1)}%`;
 }
 
-export function OperationsView({ section }: { section: Section }) {
+export function OperationsView({
+  section,
+  focus,
+}: {
+  section: Section;
+  focus?: 'orders' | 'products' | 'offers';
+}) {
   const { data: studio } = useStudioLive();
   const [data, setData] = useState<OperationsSnapshot | null>(null);
   const [error, setError] = useState('');
@@ -143,7 +149,15 @@ export function OperationsView({ section }: { section: Section }) {
     <div className="studio-page operations-page">
       <PageHeader
         eyebrow="当前运营数据"
-        title={TITLES[section]}
+        title={
+          focus === 'orders'
+            ? '订单工作台'
+            : focus === 'offers'
+              ? '活动方案'
+              : focus === 'products'
+                ? '会员产品与权益'
+                : TITLES[section]
+        }
         description="只展示完成日常运营所需的信息，不读取完整答题内容、个人倾向明细或登录信息。"
         actions={
           <button className="studio-button" onClick={() => void refresh()} type="button">
@@ -252,166 +266,181 @@ export function OperationsView({ section }: { section: Section }) {
                   ['有效会员权益', data.entitlements.memberships],
                 ]}
               />
-              <Panel title="产品目录">
-                {canWrite ? (
-                  <button
-                    className="studio-button"
-                    onClick={() => setEditor({ action: 'saveProduct', id: null })}
-                    type="button"
-                  >
-                    新增产品
-                  </button>
-                ) : null}
-                <div className="operations-table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>产品</th>
-                        <th>售价</th>
-                        <th>开放方式</th>
-                        <th>权益</th>
-                        <th>状态</th>
-                        <th>操作</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {data.products.map((product) => (
-                        <tr key={product.id}>
-                          <td>
-                            {product.title}
-                            <small>
-                              {product.localTestOnly ? '仅本地审阅' : '正式配置'} ·{' '}
-                              {PRODUCT_TYPE_LABELS[product.type]}
-                            </small>
-                          </td>
-                          <td>
-                            {formatMoney(product.priceCents, product.currency)}
-                            <small>
-                              {product.energyCost === null
-                                ? '不可用能量兑换'
-                                : `${product.energyCost} 能量可兑换`}
-                            </small>
-                          </td>
-                          <td>
-                            {AVAILABILITY_LABELS[product.availability]}
-                            {product.membershipIncluded ? ' · 会员包含' : ''}
-                          </td>
-                          <td>
-                            {product.entitlements.map((entry) => (
-                              <small key={`${entry.type}:${entry.resourceId}`}>
-                                {ENTITLEMENT_TYPE_LABELS[entry.type]} ·{' '}
-                                {entry.durationDays ? `${entry.durationDays} 天` : '长期有效'}
+              {!focus || focus === 'products' ? (
+                <Panel title="产品目录">
+                  {canWrite ? (
+                    <button
+                      className="studio-button"
+                      onClick={() => setEditor({ action: 'saveProduct', id: null })}
+                      type="button"
+                    >
+                      新增产品
+                    </button>
+                  ) : null}
+                  <div className="operations-table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>产品</th>
+                          <th>售价</th>
+                          <th>开放方式</th>
+                          <th>权益</th>
+                          <th>状态</th>
+                          <th>操作</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {data.products
+                          .filter(
+                            (product) =>
+                              focus !== 'products' ||
+                              product.type === 'MEMBERSHIP' ||
+                              product.entitlements.some((entry) => entry.type === 'MEMBERSHIP'),
+                          )
+                          .map((product) => (
+                            <tr key={product.id}>
+                              <td>
+                                {product.title}
+                                <small>
+                                  {product.localTestOnly ? '仅本地审阅' : '正式配置'} ·{' '}
+                                  {PRODUCT_TYPE_LABELS[product.type]}
+                                </small>
+                              </td>
+                              <td>
+                                {formatMoney(product.priceCents, product.currency)}
+                                <small>
+                                  {product.energyCost === null
+                                    ? '不可用能量兑换'
+                                    : `${product.energyCost} 能量可兑换`}
+                                </small>
+                              </td>
+                              <td>
+                                {AVAILABILITY_LABELS[product.availability]}
+                                {product.membershipIncluded ? ' · 会员包含' : ''}
+                              </td>
+                              <td>
+                                {product.entitlements.map((entry) => (
+                                  <small key={`${entry.type}:${entry.resourceId}`}>
+                                    {ENTITLEMENT_TYPE_LABELS[entry.type]} ·{' '}
+                                    {entry.durationDays ? `${entry.durationDays} 天` : '长期有效'}
+                                  </small>
+                                ))}
+                              </td>
+                              <td>{PRODUCT_STATUS_LABELS[product.status]}</td>
+                              <td>
+                                {canWrite ? (
+                                  <button
+                                    className="studio-button"
+                                    onClick={() =>
+                                      setEditor({ action: 'saveProduct', id: product.id })
+                                    }
+                                    type="button"
+                                  >
+                                    编辑 {product.title}
+                                  </button>
+                                ) : (
+                                  '只读'
+                                )}
+                              </td>
+                            </tr>
+                          ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </Panel>
+              ) : null}
+              {!focus || focus === 'offers' ? (
+                <Panel title="活动方案">
+                  {canWrite ? (
+                    <button
+                      className="studio-button"
+                      disabled={!data.products.length}
+                      onClick={() => setEditor({ action: 'saveOffer', id: null })}
+                      type="button"
+                    >
+                      新增活动方案
+                    </button>
+                  ) : null}
+                  <div className="operations-table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>名称</th>
+                          <th>产品</th>
+                          <th>活动价</th>
+                          <th>有效时间</th>
+                          <th>状态</th>
+                          <th>操作</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {data.offers.map((offer) => (
+                          <tr key={offer.id}>
+                            <td>{offer.title}</td>
+                            <td>
+                              {data.products.find((p) => p.id === offer.productId)?.title ??
+                                offer.productId}
+                            </td>
+                            <td>{formatMoney(offer.priceCents)}</td>
+                            <td>
+                              {formatStudioDate(offer.startsAt)}
+                              <small>
+                                {offer.expiresAt
+                                  ? `至 ${formatStudioDate(offer.expiresAt)}`
+                                  : '长期有效'}
                               </small>
-                            ))}
-                          </td>
-                          <td>{PRODUCT_STATUS_LABELS[product.status]}</td>
-                          <td>
-                            {canWrite ? (
-                              <button
-                                className="studio-button"
-                                onClick={() => setEditor({ action: 'saveProduct', id: product.id })}
-                                type="button"
-                              >
-                                编辑 {product.title}
-                              </button>
-                            ) : (
-                              '只读'
-                            )}
-                          </td>
+                            </td>
+                            <td>{offer.active ? '启用' : '停用'}</td>
+                            <td>
+                              {canWrite ? (
+                                <button
+                                  className="studio-button"
+                                  onClick={() => setEditor({ action: 'saveOffer', id: offer.id })}
+                                  type="button"
+                                >
+                                  编辑 {offer.title}
+                                </button>
+                              ) : (
+                                '只读'
+                              )}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </Panel>
+              ) : null}
+              {!focus || focus === 'orders' ? (
+                <Panel title="订单摘要">
+                  <p>仅展示运营所需的订单编号、商品、金额与状态，不展示购买者私有档案。</p>
+                  <div className="operations-table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>订单</th>
+                          <th>商品</th>
+                          <th>金额</th>
+                          <th>状态</th>
+                          <th>创建时间</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </Panel>
-              <Panel title="活动方案">
-                {canWrite ? (
-                  <button
-                    className="studio-button"
-                    disabled={!data.products.length}
-                    onClick={() => setEditor({ action: 'saveOffer', id: null })}
-                    type="button"
-                  >
-                    新增活动方案
-                  </button>
-                ) : null}
-                <div className="operations-table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>名称</th>
-                        <th>产品</th>
-                        <th>活动价</th>
-                        <th>有效时间</th>
-                        <th>状态</th>
-                        <th>操作</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {data.offers.map((offer) => (
-                        <tr key={offer.id}>
-                          <td>{offer.title}</td>
-                          <td>
-                            {data.products.find((p) => p.id === offer.productId)?.title ??
-                              offer.productId}
-                          </td>
-                          <td>{formatMoney(offer.priceCents)}</td>
-                          <td>
-                            {formatStudioDate(offer.startsAt)}
-                            <small>
-                              {offer.expiresAt
-                                ? `至 ${formatStudioDate(offer.expiresAt)}`
-                                : '长期有效'}
-                            </small>
-                          </td>
-                          <td>{offer.active ? '启用' : '停用'}</td>
-                          <td>
-                            {canWrite ? (
-                              <button
-                                className="studio-button"
-                                onClick={() => setEditor({ action: 'saveOffer', id: offer.id })}
-                                type="button"
-                              >
-                                编辑 {offer.title}
-                              </button>
-                            ) : (
-                              '只读'
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </Panel>
-              <Panel title="订单摘要">
-                <p>仅展示运营所需的订单编号、商品、金额与状态，不展示购买者私有档案。</p>
-                <div className="operations-table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>订单</th>
-                        <th>商品</th>
-                        <th>金额</th>
-                        <th>状态</th>
-                        <th>创建时间</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {data.orders.map((order) => (
-                        <tr key={order.id}>
-                          <td>{order.id}</td>
-                          <td>{order.title}</td>
-                          <td>{formatMoney(order.amountCents, order.currency)}</td>
-                          <td>{ORDER_STATUS_LABELS[order.status]}</td>
-                          <td>{formatStudioDate(order.createdAt)}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                {!data.orders.length ? <p>暂无订单。</p> : null}
-              </Panel>
+                      </thead>
+                      <tbody>
+                        {data.orders.map((order) => (
+                          <tr key={order.id}>
+                            <td>{order.id}</td>
+                            <td>{order.title}</td>
+                            <td>{formatMoney(order.amountCents, order.currency)}</td>
+                            <td>{ORDER_STATUS_LABELS[order.status]}</td>
+                            <td>{formatStudioDate(order.createdAt)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {!data.orders.length ? <p>暂无订单。</p> : null}
+                </Panel>
+              ) : null}
             </>
           ) : null}
           {section === 'analytics' ? (

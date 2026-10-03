@@ -6,3 +6,4 @@ export * from './studio-authoring';
 export * from './user-archive';
 export * from './growth';
 export * from './world-experience';
+export * from './studio-operations';

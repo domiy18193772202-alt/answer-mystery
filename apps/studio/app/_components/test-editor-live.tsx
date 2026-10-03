@@ -15,6 +15,8 @@ import { FormField, PageHeader, StatusChip, StudioDialog } from './studio-ui';
 import { WorldExperienceEditor } from './world-experience-fields';
 import { PLAYABLE_QUESTION_TYPES } from '@answer-mystery/domain';
 import { questionPresentationSchema } from '@answer-mystery/schemas';
+import { QUESTION_TYPE_LABELS, TEST_STATUS_LABELS } from './product-language';
+import { useUnsavedWarning } from './studio-unsaved-warning';
 
 type Selection = {
   readonly kind: 'test' | 'question' | 'result' | 'commercial' | 'share';
@@ -31,10 +33,13 @@ function assetUrl(
 }
 
 function TestInspector({ test }: { readonly test: TestDraft }) {
-  const { command } = useStudioLive();
+  const { command, status } = useStudioLive();
   const [name, setName] = useState(test.name);
   const [subtitle, setSubtitle] = useState(test.subtitle);
   const [description, setDescription] = useState(test.description);
+  const dirty =
+    name !== test.name || subtitle !== test.subtitle || description !== test.description;
+  useUnsavedWarning(dirty);
   const save = () =>
     swallow(
       command({
@@ -58,7 +63,7 @@ function TestInspector({ test }: { readonly test: TestDraft }) {
   return (
     <div className="inspector-form">
       <div className="inspector-section-title">
-        <span>TEST METADATA</span>
+        <span>测评基本信息</span>
         <StatusChip>R{test.revision}</StatusChip>
       </div>
       <FormField label="测试名称">
@@ -74,20 +79,31 @@ function TestInspector({ test }: { readonly test: TestDraft }) {
           onChange={(event) => setDescription(event.target.value)}
         />
       </FormField>
-      <dl className="inspector-facts">
-        <div>
-          <dt>Slug</dt>
-          <dd>{test.slug}</dd>
-        </div>
-        <div>
-          <dt>算法</dt>
-          <dd>{test.algorithmVersion}</dd>
-        </div>
-      </dl>
-      <button className="studio-button studio-button--primary" onClick={save} type="button">
+      <details>
+        <summary>高级信息</summary>
+        <dl className="inspector-facts">
+          <div>
+            <dt>内容链接标识</dt>
+            <dd>{test.slug}</dd>
+          </div>
+          <div>
+            <dt>算法</dt>
+            <dd>{test.algorithmVersion}</dd>
+          </div>
+        </dl>
+      </details>
+      <button
+        className="studio-button studio-button--primary"
+        disabled={status.state === 'saving' || !dirty}
+        onClick={save}
+        type="button"
+      >
         保存测试信息
       </button>
-      <WorldExperienceEditor key={`${test.id}-${test.revision}`} test={test} />
+      <details>
+        <summary>高级世界体验配置</summary>
+        <WorldExperienceEditor key={`${test.id}-${test.revision}`} test={test} />
+      </details>
     </div>
   );
 }
@@ -153,7 +169,7 @@ function QuestionInspector({
   return (
     <div className="inspector-form">
       <div className="inspector-section-title">
-        <span>QUESTION INSPECTOR</span>
+        <span>题目设置</span>
         <StatusChip
           tone={
             status.state === 'conflict'
@@ -178,46 +194,49 @@ function QuestionInspector({
           <p>{status.message}</p>
         </div>
       ) : null}
-      <FormField label="Prompt">
+      <FormField label="题目正文">
         <textarea
           aria-describedby="prompt-hint"
           rows={3}
           value={prompt}
           onChange={(event) => setPrompt(event.target.value)}
         />
-        <small id="prompt-hint">结果会按 React 结构化文本安全渲染。</small>
+        <small id="prompt-hint">正文按纯文本展示，无需输入网页代码。</small>
       </FormField>
-      <FormField label="Context">
+      <FormField label="题目情境">
         <textarea rows={4} value={context} onChange={(event) => setContext(event.target.value)} />
       </FormField>
-      <FormField label="Helper text">
+      <FormField label="作答提示">
         <input value={helperText} onChange={(event) => setHelperText(event.target.value)} />
       </FormField>
-      <FormField label="Question type">
+      <FormField label="题型">
         <select
           value={type}
           onChange={(event) => setType(event.target.value as QuestionDraft['type'])}
         >
           {PLAYABLE_QUESTION_TYPES.map((kind) => (
             <option key={kind} value={kind}>
-              {kind}
+              {QUESTION_TYPE_LABELS[kind]}
             </option>
           ))}
         </select>
       </FormField>
-      <FormField
-        label="题型配置与分支条件"
-        hint="slider 的两个锚点、ranking 的 multipliers、allocation 的 total/step/unit、branch 的 conditions/effects 都是发布内容。"
-      >
-        <textarea
-          rows={16}
-          aria-label="题型配置与分支条件"
-          value={presentation}
-          onChange={(event) => setPresentation(event.target.value)}
-        />
-      </FormField>
+      <details>
+        <summary>高级题型配置</summary>
+        <FormField
+          label="题型配置与分支条件"
+          hint="滑动题的锚点、排序题的权重、分配题的总量和单位、分支条件均会进入发布版本；修改前请核对规则。"
+        >
+          <textarea
+            rows={16}
+            aria-label="题型配置与分支条件"
+            value={presentation}
+            onChange={(event) => setPresentation(event.target.value)}
+          />
+        </FormField>
+      </details>
       {configError ? <p role="alert">{configError}</p> : null}
-      <FormField label="Stable key">
+      <FormField label="题目固定编号">
         <input value={stableKey} onChange={(event) => setStableKey(event.target.value)} />
       </FormField>
       <label className="studio-checkbox">
@@ -226,7 +245,7 @@ function QuestionInspector({
           onChange={(event) => setRequired(event.target.checked)}
           type="checkbox"
         />
-        <span>Required question</span>
+        <span>本题必须作答</span>
       </label>
       <button
         className="studio-button studio-button--primary"
@@ -252,6 +271,7 @@ function QuestionInspector({
         {options.map((option) => (
           <button
             className={selected?.id === option.id ? 'is-selected' : ''}
+            aria-pressed={selected?.id === option.id}
             key={option.id}
             onClick={() => onSelectOption(option.id)}
             type="button"
@@ -356,7 +376,7 @@ function OptionInspector({
       </button>
       <div className="weight-editor">
         <div className="inspector-section-title">
-          <span>OPTION WEIGHTS</span>
+          <span>选项与匹配权重</span>
           <StatusChip>{weights.length}</StatusChip>
         </div>
         {weights.map((row, index) => (
@@ -446,7 +466,7 @@ function ResultInspector({ testId }: { readonly testId: string }) {
   return (
     <div className="inspector-form">
       <div className="inspector-section-title">
-        <span>RESULT TEMPLATE</span>
+        <span>结果文案</span>
         <StatusChip>{characters.length}</StatusChip>
       </div>
       <FormField label="角色">
@@ -506,27 +526,27 @@ function ResultTemplateFields({
     );
   return (
     <>
-      <FormField label="Headline">
+      <FormField label="结果标题">
         <input value={headline} onChange={(event) => setHeadline(event.target.value)} />
       </FormField>
-      <FormField label="Tagline">
+      <FormField label="结果短句">
         <textarea rows={3} value={tagline} onChange={(event) => setTagline(event.target.value)} />
       </FormField>
-      <FormField label="Free summary">
+      <FormField label="免费结果摘要">
         <textarea
           rows={4}
           value={freeSummary}
           onChange={(event) => setFreeSummary(event.target.value)}
         />
       </FormField>
-      <FormField label="Deep report preview">
+      <FormField label="深度报告预览">
         <textarea
           rows={5}
           value={deepReportPreview}
           onChange={(event) => setDeepReportPreview(event.target.value)}
         />
       </FormField>
-      <FormField label="Share line">
+      <FormField label="分享文案">
         <input value={shareLine} onChange={(event) => setShareLine(event.target.value)} />
       </FormField>
       <button className="studio-button studio-button--primary" onClick={save} type="button">
@@ -566,7 +586,7 @@ function CommercialInspector({ testId }: { readonly testId: string }) {
   return (
     <div className="inspector-form">
       <div className="inspector-section-title">
-        <span>COMMERCIAL DISPLAY</span>
+        <span>付费权益展示</span>
         <StatusChip tone="accent">非支付</StatusChip>
       </div>
       <label className="studio-checkbox">
@@ -587,10 +607,10 @@ function CommercialInspector({ testId }: { readonly testId: string }) {
           value={price}
         />
       </FormField>
-      <FormField label="Paywall 标题">
+      <FormField label="权益解锁标题">
         <input value={title} onChange={(event) => setTitle(event.target.value)} />
       </FormField>
-      <FormField label="Paywall 说明">
+      <FormField label="权益解锁说明">
         <textarea
           rows={5}
           value={description}
@@ -641,11 +661,12 @@ function TestEditorBody({ routeSlug }: { readonly routeSlug: string }) {
   const [previewAnswer, setPreviewAnswer] = useState<string | null>(null);
   const [inspectorOpen, setInspectorOpen] = useState(!!initialQuestion || search.has('section'));
   const [deleteQuestion, setDeleteQuestion] = useState<QuestionDraft | null>(null);
+  const [deleteReason, setDeleteReason] = useState('');
   if (!data || !test)
     return (
       <div className="studio-page">
         <PageHeader
-          eyebrow="CONTENT / TEST EDITOR"
+          eyebrow="内容 / 测评编辑"
           title="没有可编辑测试"
           description="请先创建或导入测试。"
         />
@@ -747,7 +768,7 @@ function TestEditorBody({ routeSlug }: { readonly routeSlug: string }) {
   return (
     <div className="studio-page test-editor-page">
       <PageHeader
-        eyebrow={`CONTENT / TEST / R${test.revision}`}
+        eyebrow={`内容 / 测评编辑 / 第 ${test.revision} 次修订`}
         title={test.name}
         description={`${questions.length} 道题 · ${data.snapshot.testCharacters.filter((link) => link.testId === test.id).length} 个角色 · 草稿与已发布内容分别保存`}
         actions={
@@ -759,7 +780,7 @@ function TestEditorBody({ routeSlug }: { readonly routeSlug: string }) {
                   : 'neutral'
               }
             >
-              {test.status}
+              {TEST_STATUS_LABELS[test.status]}
             </StatusChip>
             <button
               className="studio-button property-toggle-button"
@@ -780,7 +801,17 @@ function TestEditorBody({ routeSlug }: { readonly routeSlug: string }) {
         }
       />
       <div className="editor-save-strip" aria-live="polite" data-state={status.state}>
-        <span>{status.state.toUpperCase()}</span>
+        <span>
+          {
+            {
+              idle: '待编辑',
+              saving: '正在保存',
+              saved: '已保存',
+              error: '保存失败',
+              conflict: '内容已被更新',
+            }[status.state]
+          }
+        </span>
         <strong>{status.message || '选择内容开始编辑'}</strong>
         <small>草稿修订 R{test.revision}</small>
       </div>
@@ -788,19 +819,20 @@ function TestEditorBody({ routeSlug }: { readonly routeSlug: string }) {
         <aside className="editor-tree-panel">
           <div className="workbench-panel-heading">
             <div>
-              <span>STRUCTURE TREE</span>
+              <span>内容目录</span>
               <h2>测试结构</h2>
             </div>
-            <small>{questions.length} Q</small>
+            <small>{questions.length} 道题</small>
           </div>
           <div className="structure-tree">
             <button
               className={selection.kind === 'test' ? 'is-selected' : ''}
+              aria-pressed={selection.kind === 'test'}
               onClick={() => setSelection({ kind: 'test' })}
               type="button"
             >
               <span>00</span>
-              <strong>Cover / Intro</strong>
+              <strong>封面与介绍</strong>
             </button>
             {questions.map((question, index) => (
               <div className="structure-question" key={question.id}>
@@ -809,6 +841,9 @@ function TestEditorBody({ routeSlug }: { readonly routeSlug: string }) {
                     selection.kind === 'question' && selectedQuestion?.id === question.id
                       ? 'is-selected'
                       : ''
+                  }
+                  aria-pressed={
+                    selection.kind === 'question' && selectedQuestion?.id === question.id
                   }
                   onClick={() => {
                     setSelection({ kind: 'question', id: question.id });
@@ -860,7 +895,11 @@ function TestEditorBody({ routeSlug }: { readonly routeSlug: string }) {
                   </button>
                   <button
                     aria-label="删除题目"
-                    onClick={() => setDeleteQuestion(question)}
+                    className="studio-button studio-button--danger"
+                    onClick={() => {
+                      setDeleteReason('');
+                      setDeleteQuestion(question);
+                    }}
                     type="button"
                   >
                     删除
@@ -873,6 +912,7 @@ function TestEditorBody({ routeSlug }: { readonly routeSlug: string }) {
             </button>
             <button
               className={selection.kind === 'result' ? 'is-selected' : ''}
+              aria-pressed={selection.kind === 'result'}
               onClick={() => setSelection({ kind: 'result' })}
               type="button"
             >
@@ -881,6 +921,7 @@ function TestEditorBody({ routeSlug }: { readonly routeSlug: string }) {
             </button>
             <button
               className={selection.kind === 'commercial' ? 'is-selected' : ''}
+              aria-pressed={selection.kind === 'commercial'}
               onClick={() => setSelection({ kind: 'commercial' })}
               type="button"
             >
@@ -889,6 +930,7 @@ function TestEditorBody({ routeSlug }: { readonly routeSlug: string }) {
             </button>
             <button
               className={selection.kind === 'share' ? 'is-selected' : ''}
+              aria-pressed={selection.kind === 'share'}
               onClick={() => setSelection({ kind: 'share' })}
               type="button"
             >
@@ -906,6 +948,7 @@ function TestEditorBody({ routeSlug }: { readonly routeSlug: string }) {
             <div className="preview-size-control">
               <button
                 className={previewWidth === '375' ? 'is-selected' : ''}
+                aria-pressed={previewWidth === '375'}
                 onClick={() => setPreviewWidth('375')}
                 type="button"
               >
@@ -913,6 +956,7 @@ function TestEditorBody({ routeSlug }: { readonly routeSlug: string }) {
               </button>
               <button
                 className={previewWidth === '1440' ? 'is-selected' : ''}
+                aria-pressed={previewWidth === '1440'}
                 onClick={() => setPreviewWidth('1440')}
                 type="button"
               >
@@ -941,7 +985,9 @@ function TestEditorBody({ routeSlug }: { readonly routeSlug: string }) {
                   </small>
                   <h2>{test.name}</h2>
                   <p>{test.description}</p>
-                  <button type="button">进入秘境</button>
+                  <button type="button" disabled aria-describedby="draft-preview-disabled-reason">
+                    进入秘境
+                  </button>
                 </div>
               </div>
             ) : selectedQuestion ? (
@@ -983,7 +1029,9 @@ function TestEditorBody({ routeSlug }: { readonly routeSlug: string }) {
                 <strong>
                   {commercial ? `¥${(commercial.displayPrice / 100).toFixed(2)}` : '—'}
                 </strong>
-                <button type="button">仅展示 · 未接支付</button>
+                <button type="button" disabled aria-describedby="draft-preview-disabled-reason">
+                  仅展示 · 未接支付
+                </button>
               </div>
             ) : (
               <div className="draft-client-screen draft-client-result">
@@ -1012,6 +1060,9 @@ function TestEditorBody({ routeSlug }: { readonly routeSlug: string }) {
               </div>
             )}
           </div>
+          <p id="draft-preview-disabled-reason" className="disabled-reason">
+            这里仅展示当前草稿页面；进入秘境和支付动作暂不可执行。
+          </p>
         </div>
         <aside className={`property-panel ${inspectorOpen ? 'is-open' : ''}`}>
           <div className="workbench-panel-heading">
@@ -1068,12 +1119,20 @@ function TestEditorBody({ routeSlug }: { readonly routeSlug: string }) {
       >
         <div className="danger-dialog">
           <p>确认删除“{deleteQuestion?.prompt}”？该操作会写入审计日志。</p>
+          <FormField label="删除原因（必填）">
+            <textarea
+              value={deleteReason}
+              maxLength={512}
+              onChange={(event) => setDeleteReason(event.target.value)}
+            />
+          </FormField>
           <div className="dialog-actions">
             <button className="studio-button" onClick={() => setDeleteQuestion(null)} type="button">
               取消
             </button>
             <button
               className="studio-button studio-button--danger"
+              disabled={!deleteReason.trim() || status.state === 'saving'}
               onClick={() => {
                 if (deleteQuestion)
                   swallow(
@@ -1081,7 +1140,7 @@ function TestEditorBody({ routeSlug }: { readonly routeSlug: string }) {
                       action: 'deleteQuestion',
                       id: deleteQuestion.id,
                       expectedRevision: deleteQuestion.revision,
-                      reason: 'Delete draft question from Studio editor.',
+                      reason: deleteReason.trim(),
                     }).then(() => {
                       setDeleteQuestion(null);
                       setSelection({ kind: 'test' });

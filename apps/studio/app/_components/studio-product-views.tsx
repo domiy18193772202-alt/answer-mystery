@@ -699,6 +699,7 @@ function PublishStage({
 }
 
 export function SystemHubView() {
+  const { data } = useStudioLive();
   const groups = [
     {
       title: '管理员与权限',
@@ -767,8 +768,15 @@ export function SystemHubView() {
         ))}
       </div>
       <section className="system-runtime-note" role="note">
-        <strong>当前是本地人工审阅环境</strong>
-        <p>账号、支付与发布功能仅用于本地验证；这里不会把内容直接发布到正式环境。</p>
+        <strong>
+          {data?.environment === 'production' ? '生产运营空间' : '当前是隔离人工审阅环境'}
+        </strong>
+        <p>管理员访问已验证，工作台数据已读取。正式支付尚未开通，客户产品健康监测尚未接入。</p>
+        <p>
+          {data?.environment === 'production'
+            ? '生产配置与数据库准入在服务端验证；操作按岗位授权并记录。'
+            : '当前只连接本地隔离数据；审阅完成后仍需负责人确认正式配置与上线流程。'}
+        </p>
       </section>
     </div>
   );

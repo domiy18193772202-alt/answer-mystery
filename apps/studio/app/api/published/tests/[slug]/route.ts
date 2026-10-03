@@ -1,4 +1,10 @@
-import { publicJson, safeRouteError } from '../../../../_server/http';
+import {
+  publicJson,
+  privateJson,
+  assertStudioRequest,
+  STUDIO_SESSION_COOKIE,
+  safeRouteError,
+} from '../../../../_server/http';
 import { getStudioRuntime } from '../../../../_server/runtime';
 
 export const runtime = 'nodejs';
@@ -6,6 +12,15 @@ export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request, context: { params: Promise<{ slug: string }> }) {
   try {
+    assertStudioRequest(request);
+    const state = getStudioRuntime();
+    if (state.config.environment === 'production') {
+      const token = request.headers
+        .get('cookie')
+        ?.match(new RegExp(`(?:^|; )${STUDIO_SESSION_COOKIE}=([^;]+)`))?.[1];
+      const actor = await state.auth.authenticate(token ? decodeURIComponent(token) : undefined);
+      state.auth.requirePermission(actor, 'TEST', 'READ');
+    }
     const { slug } = await context.params;
     const versionText = new URL(request.url).searchParams.get('version');
     const version = versionText === null ? undefined : Number(versionText);
@@ -27,6 +42,8 @@ export async function GET(request: Request, context: { params: Promise<{ slug: s
       modelVersion: definition.modelVersion,
       resultTemplateVersion: definition.resultTemplateVersion,
     };
+    if (state.config.environment === 'production')
+      return privateJson({ ok: true, definition: publicDefinition });
     return publicJson(
       { ok: true, definition: publicDefinition },
       version === undefined

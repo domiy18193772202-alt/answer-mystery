@@ -27,6 +27,7 @@ import {
   createPostgresStudioPersistence,
   createPostgresGrowthPersistence,
   REQUIRED_SCHEMA_MIGRATION,
+  PostgresStudioOperations,
 } from '@answer-mystery/database';
 import { loadServerRuntimeConfig, type ServerRuntimeConfig } from './config';
 import { createProductionLogger } from './production-logging';
@@ -272,6 +273,13 @@ export function createServerRuntime(
     logger,
     published,
     growth,
+    operationsV2:
+      config.persistenceProvider === 'postgres'
+        ? new PostgresStudioOperations({
+            databaseUrl: config.databaseUrl!,
+            tlsMode: config.databaseTlsMode,
+          })
+        : null,
     async readiness() {
       const releaseEnvironment =
         config.answerMysteryEnvironment === 'STAGING_FUTURE' ||

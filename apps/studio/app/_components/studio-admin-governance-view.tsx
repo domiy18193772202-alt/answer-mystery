@@ -1,6 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { StudioDialog, PageHeader } from './studio-ui';
+import {
+  ADMIN_ROLE_LABELS,
+  ADMIN_RESOURCE_LABELS,
+  ADMIN_ACTION_LABELS,
+  scopeLabel,
+} from './product-language';
 import {
   ADMIN_ROLES,
   type AdminRole,
@@ -19,6 +26,7 @@ export function AdminGovernanceView({ mode }: { readonly mode: 'admins' | 'roles
   const [role, setRole] = useState<StudioRole>('editor');
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState<Record<string, unknown> | null>(null);
   async function load() {
     const response = await fetch('/api/studio/admins', { cache: 'no-store' });
     if (!response.ok)
@@ -61,6 +69,7 @@ export function AdminGovernanceView({ mode }: { readonly mode: 'admins' | 'roles
       if (!response.ok) throw new Error(result.error?.message ?? '操作失败，请检查权限与输入。');
       await load();
       setReason('');
+      setPending(null);
       setMessage('操作已保存并记录操作日志。');
     } catch (error) {
       setMessage(error instanceof Error ? error.message : '操作失败');
@@ -70,17 +79,17 @@ export function AdminGovernanceView({ mode }: { readonly mode: 'admins' | 'roles
   }
   return (
     <section className="studio-panel admin-governance-page">
-      <header>
-        <p>系统治理</p>
-        <h1>{mode === 'roles' ? '权限管理' : '管理员'}</h1>
-        <p>角色分配决定有效权限。每次修改都必须填写原因，操作日志保留修改前后状态。</p>
-      </header>
+      <PageHeader
+        eyebrow="系统 / 人员与权限"
+        title={mode === 'roles' ? '岗位权限' : '管理员管理'}
+        description="按岗位分配业务权限。修改前确认影响、填写原因，系统保留操作前后状态。"
+      />
       {message ? <p role="status">{message}</p> : null}
       {mode === 'roles' ? (
         <div>
           {data?.roles.map((entry) => (
             <article key={entry.id}>
-              <h2>{entry.name}</h2>
+              <h2>{ADMIN_ROLE_LABELS[entry.id]}</h2>
               <table>
                 <thead>
                   <tr>
@@ -92,9 +101,9 @@ export function AdminGovernanceView({ mode }: { readonly mode: 'admins' | 'roles
                 <tbody>
                   {entry.permissions.map((permission) => (
                     <tr key={`${permission.resource}:${permission.action}:${permission.scope}`}>
-                      <td>{permission.resource}</td>
-                      <td>{permission.action}</td>
-                      <td>{permission.scope}</td>
+                      <td>{ADMIN_RESOURCE_LABELS[permission.resource]}</td>
+                      <td>{ADMIN_ACTION_LABELS[permission.action]}</td>
+                      <td>{scopeLabel(permission.scope)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -115,7 +124,7 @@ export function AdminGovernanceView({ mode }: { readonly mode: 'admins' | 'roles
           <form
             onSubmit={(event) => {
               event.preventDefault();
-              void submit({ action: 'create', displayName, role });
+              setPending({ action: 'create', displayName, role });
             }}
           >
             <h2>创建管理员</h2>
@@ -133,12 +142,16 @@ export function AdminGovernanceView({ mode }: { readonly mode: 'admins' | 'roles
               <select value={role} onChange={(event) => setRole(event.target.value as StudioRole)}>
                 {Object.values(ADMIN_ROLES).map((entry) => (
                   <option key={entry.id} value={entry.id}>
-                    {entry.name}
+                    {ADMIN_ROLE_LABELS[entry.id]}
                   </option>
                 ))}
               </select>
             </label>
-            <button className="studio-button" disabled={busy || !data} type="submit">
+            <button
+              className="studio-button studio-button--primary"
+              disabled={busy || !data}
+              type="submit"
+            >
               创建管理员
             </button>
             <p>创建身份记录后，登录接入沿用既有身份提供方；本页面不设置或显示密码、令牌。</p>
@@ -164,7 +177,7 @@ export function AdminGovernanceView({ mode }: { readonly mode: 'admins' | 'roles
                       value={admin.role}
                       disabled={busy}
                       onChange={(event) =>
-                        void submit({
+                        setPending({
                           action: 'assignRole',
                           adminId: admin.id,
                           role: event.target.value,
@@ -173,7 +186,7 @@ export function AdminGovernanceView({ mode }: { readonly mode: 'admins' | 'roles
                     >
                       {Object.values(ADMIN_ROLES).map((entry) => (
                         <option key={entry.id} value={entry.id}>
-                          {entry.name}
+                          {ADMIN_ROLE_LABELS[entry.id]}
                         </option>
                       ))}
                     </select>
@@ -182,7 +195,9 @@ export function AdminGovernanceView({ mode }: { readonly mode: 'admins' | 'roles
                       <ul>
                         {ADMIN_ROLES[admin.role].permissions.map((permission) => (
                           <li key={`${permission.resource}:${permission.action}`}>
-                            {permission.resource} / {permission.action} / {permission.scope}
+                            {ADMIN_RESOURCE_LABELS[permission.resource]} /{' '}
+                            {ADMIN_ACTION_LABELS[permission.action]} /{' '}
+                            {scopeLabel(permission.scope)}
                           </li>
                         ))}
                       </ul>
@@ -190,9 +205,9 @@ export function AdminGovernanceView({ mode }: { readonly mode: 'admins' | 'roles
                   </td>
                   <td>
                     <button
-                      className="studio-button"
+                      className="studio-button studio-button--danger"
                       disabled={busy || admin.status === 'disabled'}
-                      onClick={() => void submit({ action: 'disable', adminId: admin.id })}
+                      onClick={() => setPending({ action: 'disable', adminId: admin.id })}
                       type="button"
                     >
                       停用
@@ -204,6 +219,47 @@ export function AdminGovernanceView({ mode }: { readonly mode: 'admins' | 'roles
           </table>
         </>
       )}
+      <StudioDialog
+        open={!!pending}
+        onClose={() => !busy && setPending(null)}
+        title="确认管理员变更"
+        description="此操作会改变管理员的业务权限；停用会立即撤销其会话。"
+      >
+        <p>
+          操作：
+          {pending?.action === 'disable'
+            ? '停用管理员'
+            : pending?.action === 'assignRole'
+              ? '调整岗位权限'
+              : '创建管理员'}
+        </p>
+        <p>
+          对象：
+          {pending?.adminId
+            ? data?.admins.find((admin) => admin.id === pending.adminId)?.displayName
+            : String(pending?.displayName ?? '')}
+        </p>
+        {pending?.role ? <p>岗位：{ADMIN_ROLE_LABELS[pending.role as StudioRole]}</p> : null}
+        <p>操作原因：{reason || '尚未填写，请返回填写至少五个字的原因。'}</p>
+        <div className="dialog-actions">
+          <button
+            className="studio-button"
+            disabled={busy}
+            onClick={() => setPending(null)}
+            type="button"
+          >
+            返回修改
+          </button>
+          <button
+            className="studio-button studio-button--danger"
+            disabled={busy || reason.trim().length < 5}
+            onClick={() => pending && void submit(pending)}
+            type="button"
+          >
+            {busy ? '正在保存…' : '确认变更并记录'}
+          </button>
+        </div>
+      </StudioDialog>
     </section>
   );
 }

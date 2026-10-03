@@ -247,7 +247,7 @@ export function EmptyState({
 }) {
   return (
     <div className="studio-empty">
-      <span>ZERO STATE</span>
+      <span>当前暂无记录</span>
       <h2>{title}</h2>
       <p>{description}</p>
       {action}

@@ -1,3 +1,4 @@
+import { assertStudioRequest } from '../../../_server/http';
 import { adminGovernanceCommandSchema } from '@answer-mystery/application';
 import {
   assertExactOrigin,
@@ -18,6 +19,7 @@ function tokenFrom(request: Request) {
 }
 export async function GET(request: Request) {
   try {
+    assertStudioRequest(request);
     const state = getStudioRuntime();
     const actor = await state.auth.authenticate(tokenFrom(request));
     state.auth.requirePermission(actor, 'ADMIN', 'READ');
