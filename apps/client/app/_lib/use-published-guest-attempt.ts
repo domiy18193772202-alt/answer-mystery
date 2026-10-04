@@ -108,11 +108,12 @@ async function publishedDefinition(
   testSlug: string,
   publicationVersion?: number,
 ): Promise<PublishedClientDefinition> {
-  const query = publicationVersion === undefined ? '' : `?version=${publicationVersion}`;
+  const path =
+    publicationVersion === undefined
+      ? `/api/public/tests/${encodeURIComponent(testSlug)}`
+      : `/api/attempt/current?testSlug=${encodeURIComponent(testSlug)}&definitionVersion=${publicationVersion}`;
   try {
-    const parsed = parsePublishedDefinitionResponse(
-      await apiRequest(`/api/public/tests/${encodeURIComponent(testSlug)}${query}`),
-    );
+    const parsed = parsePublishedDefinitionResponse(await apiRequest(path));
     if (!parsed || parsed.test.slug !== testSlug) throw new Error('Invalid publication response');
     return parsed;
   } catch (error) {

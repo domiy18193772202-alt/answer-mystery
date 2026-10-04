@@ -27,10 +27,10 @@ suite.sequential('Gate14B disposable PostgreSQL identity transactions', () => {
   let auth: StudioAuthService;
   let ownerToken: string;
   let created = false;
-  function ticket(sub = 'first-owner') {
+  function ticket(sub = 'first-owner', purpose = 'login') {
     const seconds = Math.floor(Date.now() / 1000);
     const header = Buffer.from(
-      JSON.stringify({ alg: 'EdDSA', typ: 'studio-login+jwt', kid: trust.keyId }),
+      JSON.stringify({ alg: 'EdDSA', typ: `studio-${purpose}+jwt`, kid: trust.keyId }),
     ).toString('base64url');
     const payload = Buffer.from(
       JSON.stringify({
@@ -70,6 +70,7 @@ suite.sequential('Gate14B disposable PostgreSQL identity transactions', () => {
       environment: 'test',
       mockAdminEnabled: false,
       identity: trust,
+      ownerBootstrapEnabled: true,
     });
   }, 30000);
   afterAll(async () => {
@@ -84,19 +85,26 @@ suite.sequential('Gate14B disposable PostgreSQL identity transactions', () => {
     }
   });
   it('serializes concurrent first-owner bootstrap and durable replay receipts', async () => {
-    const assertion = ticket();
+    const assertion = ticket('first-owner', 'bootstrap');
     const results = await Promise.allSettled([
-      auth.createIdentitySession(assertion, nonce),
-      auth.createIdentitySession(assertion, nonce),
+      auth.createOwnerBootstrap(assertion, nonce),
+      auth.createOwnerBootstrap(assertion, nonce),
     ]);
     const accepted = results.filter((result) => result.status === 'fulfilled');
     expect(accepted).toHaveLength(1);
     expect(results.filter((result) => result.status === 'rejected')).toHaveLength(1);
-    if (accepted[0].status === 'fulfilled') ownerToken = accepted[0].value.token;
+    const loginAssertion = ticket();
+    ownerToken = (await auth.createIdentitySession(loginAssertion, nonce)).token;
     expect(await persistence.listAdmins()).toHaveLength(1);
     const rows = await persistence.listAudit(undefined, 50);
-    expect(rows.map((row) => row.action).sort()).toEqual(['ADMIN_LOGIN', 'CREATE_ADMIN']);
-    expect(rows.every((row) => row.roleSnapshot === 'owner' && !!row.requestId)).toBe(true);
+    expect(rows.map((row) => row.action).sort()).toEqual([
+      'ADMIN_BOOTSTRAP',
+      'ADMIN_BOOTSTRAP',
+      'ADMIN_LOGIN',
+      'CREATE_ADMIN',
+    ]);
+    expect(rows.every((row) => !!row.requestId)).toBe(true);
+    expect(await persistence.hasCompletedOwnerBootstrap()).toBe(true);
     expect(
       (await database`select count(*)::int as count from studio_admin_sessions`)[0].count,
     ).toBe(2);
@@ -105,8 +113,12 @@ suite.sequential('Gate14B disposable PostgreSQL identity transactions', () => {
       environment: 'test',
       mockAdminEnabled: false,
       identity: trust,
+      ownerBootstrapEnabled: true,
     });
-    await expect(fresh.createIdentitySession(assertion, nonce)).rejects.toMatchObject({
+    await expect(fresh.createOwnerBootstrap(assertion, nonce)).rejects.toMatchObject({
+      code: 'AUTH_REQUIRED',
+    });
+    await expect(fresh.createIdentitySession(loginAssertion, nonce)).rejects.toMatchObject({
       code: 'AUTH_REQUIRED',
     });
   });

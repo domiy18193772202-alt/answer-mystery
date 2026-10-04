@@ -9,6 +9,7 @@ import type {
   StudioAdminSession,
   StudioPersistence,
 } from '../packages/domain/src/studio-authoring';
+import { ADMIN_RESOURCES, ADMIN_ACTIONS } from '../packages/domain/src/studio-authoring';
 import { rbacHarness } from './fixtures/gate14a-rbac-harness';
 import {
   GET as identityGET,
@@ -75,7 +76,7 @@ function configValues() {
     STUDIO_IDENTITY_KEY_ID: 'v1',
   };
 }
-function harness() {
+function harness(ownerBootstrapEnabled = false) {
   const h = rbacHarness();
   const sessions = new Map<string, StudioAdminSession>();
   const sessionMethods = {
@@ -114,6 +115,10 @@ function harness() {
     environment: 'production',
     mockAdminEnabled: false,
     identity: trust,
+    ownerBootstrapEnabled,
+    bootstrapRejectionAudit: async (entry) => {
+      await h.persistence.appendAudit(entry);
+    },
     productionAdmission: admission,
     now: () => now,
   });
@@ -175,6 +180,10 @@ describe('Gate14B production configuration contract (no network)', () => {
     { STUDIO_IDENTITY_PUBLIC_KEY: '' },
     { STUDIO_IDENTITY_KEY_ID: '' },
     { STUDIO_IDENTITY_LOGIN_URL: 'https://attacker.cn/login' },
+    { STUDIO_OWNER_BOOTSTRAP_ENABLED: 'yes' },
+    { STUDIO_OWNER_BOOTSTRAP_ENABLED: 'true' },
+    { STUDIO_IDENTITY_BOOTSTRAP_SUBJECT: 'studio-preview-owner' },
+    { STUDIO_IDENTITY_BOOTSTRAP_SUBJECT: 'Studio-Mock-owner' },
   ])('fails closed for unsafe configuration %j', (change) => {
     expect(() => readStudioServerConfig({ ...configValues(), ...change })).toThrow();
   });
@@ -257,19 +266,210 @@ describe('Gate14B administrator identity and existing session contract', () => {
     });
     expect(h.sessions.size).toBe(0);
   });
-  it('rolls back sessions and bootstrap together with audit failure', async () => {
+  it('requires explicit bootstrap, records every rejection and never bootstraps through login', async () => {
     const h = harness();
+    h.admins.clear();
+    const ticket = assertion({ sub: 'first-owner' }, { typ: 'studio-bootstrap+jwt' });
+    await expect(
+      h.auth.createIdentitySession(assertion({ sub: 'first-owner' }), nonce),
+    ).rejects.toMatchObject({ code: 'AUTH_REQUIRED' });
+    await expect(h.auth.createOwnerBootstrap(ticket, nonce)).rejects.toMatchObject({
+      code: 'AUTH_REQUIRED',
+    });
+    expect(h.admins.size).toBe(0);
+    expect(h.audit.at(-1)).toMatchObject({
+      action: 'ADMIN_BOOTSTRAP',
+      roleSnapshot: null,
+      requestId: expect.any(String),
+      createdAt: now.toISOString(),
+      after: { result: 'REJECTED', rejection: 'DISABLED' },
+    });
+    expect(readStudioServerConfig(configValues()).ownerBootstrapEnabled).toBe(false);
+    expect(
+      readStudioServerConfig({
+        ...configValues(),
+        STUDIO_OWNER_BOOTSTRAP_ENABLED: 'true',
+        STUDIO_IDENTITY_BOOTSTRAP_SUBJECT: 'first-owner',
+      }).ownerBootstrapEnabled,
+    ).toBe(true);
+  });
+  it('permanently seals successful bootstrap across service restart and account removal', async () => {
+    const h = harness(true);
+    h.admins.clear();
+    const ticket = assertion({ sub: 'first-owner' }, { typ: 'studio-bootstrap+jwt' });
+    const owner = await h.auth.createOwnerBootstrap(ticket, nonce);
+    expect(owner.role).toBe('owner');
+    expect(h.sessions.size).toBe(0);
+    expect(h.audit.at(-1)).toMatchObject({
+      roleSnapshot: 'owner',
+      after: { result: 'SUCCEEDED', permanentlyDisabled: true },
+    });
+    await expect(h.auth.createOwnerBootstrap(ticket, nonce)).rejects.toMatchObject({
+      code: 'AUTH_REQUIRED',
+    });
+    h.admins.clear();
+    const restarted = new StudioAuthService({
+      persistence: h.persistence,
+      environment: 'production',
+      mockAdminEnabled: false,
+      ownerBootstrapEnabled: true,
+      bootstrapRejectionAudit: async (entry) => {
+        await h.persistence.appendAudit(entry);
+      },
+      identity: trust,
+      productionAdmission: h.admission,
+      now: () => now,
+    });
+    await expect(restarted.createOwnerBootstrap(ticket, nonce)).rejects.toMatchObject({
+      code: 'AUTH_REQUIRED',
+    });
+    expect(h.admins.size).toBe(0);
+  });
+  it('emits an unenrolled bootstrap rejection to the security journal without fabricating an administrator', async () => {
+    const h = harness();
+    h.admins.clear();
+    const journal = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
+    const auth = new StudioAuthService({
+      persistence: h.persistence,
+      environment: 'production',
+      mockAdminEnabled: false,
+      identity: trust,
+      productionAdmission: h.admission,
+      now: () => now,
+    });
+    try {
+      const ticket = assertion({ sub: 'first-owner' }, { typ: 'studio-bootstrap+jwt' });
+      await expect(auth.createOwnerBootstrap(ticket, nonce)).rejects.toMatchObject({
+        code: 'AUTH_REQUIRED',
+      });
+      expect(h.admins.size).toBe(0);
+      const record = JSON.parse(String(journal.mock.calls[0][0]));
+      expect(record).toMatchObject({
+        event: 'studio_owner_bootstrap_rejected',
+        actorId: 'first-owner',
+        roleSnapshot: null,
+        requestId: expect.any(String),
+        createdAt: now.toISOString(),
+        after: { result: 'REJECTED', rejection: 'DISABLED' },
+      });
+      expect(String(journal.mock.calls[0][0])).not.toContain(ticket);
+      expect(String(journal.mock.calls[0][0])).not.toContain(nonce);
+    } finally {
+      journal.mockRestore();
+    }
+  });
+  it('rejects an existing Owner, wrong signature, wrong purpose and wrong bootstrap subject without secret output', async () => {
+    const h = harness(true);
+    const ticket = assertion({ sub: 'first-owner' }, { typ: 'studio-bootstrap+jwt' });
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      await expect(h.auth.createOwnerBootstrap(ticket, nonce)).rejects.toMatchObject({
+        code: 'AUTH_REQUIRED',
+      });
+      h.admins.clear();
+      for (const rejected of [
+        ticket.slice(0, -12) + 'x'.repeat(12),
+        assertion({ sub: 'first-owner' }),
+        assertion({ sub: 'unknown' }, { typ: 'studio-bootstrap+jwt' }),
+      ])
+        await expect(h.auth.createOwnerBootstrap(rejected, nonce)).rejects.toMatchObject({
+          code: 'AUTH_REQUIRED',
+        });
+      expect(h.audit).toHaveLength(4);
+      expect(
+        h.audit.every(
+          (row) => (row.after as { result: string }).result === 'REJECTED' && !!row.requestId,
+        ),
+      ).toBe(true);
+      expect(JSON.stringify(h.audit)).not.toContain(ticket);
+      expect(JSON.stringify(h.audit)).not.toContain(nonce);
+      expect(JSON.stringify(h.audit)).not.toContain(
+        keys.privateKey.export({ type: 'pkcs8', format: 'pem' }).toString(),
+      );
+      expect(log).not.toHaveBeenCalled();
+    } finally {
+      log.mockRestore();
+    }
+  });
+  it.each([
+    'studio-development-owner',
+    'studio-preview-owner',
+    'studio-mock-owner',
+    'Studio-Preview-owner',
+  ])('rejects reserved signed and persisted production identity %s', async (id) => {
+    const h = harness();
+    await expect(h.auth.createIdentitySession(assertion({ sub: id }), nonce)).rejects.toMatchObject(
+      { code: 'AUTH_REQUIRED' },
+    );
+    const token = 'a'.repeat(43);
+    h.admins.set(id, { ...h.admins.get('owner')!, id });
+    h.sessions.set(id, {
+      id,
+      adminUserId: id,
+      tokenHash: createHash('sha256').update(token).digest('hex'),
+      createdAt: now.toISOString(),
+      expiresAt: '2099-01-01T00:00:00Z',
+      revokedAt: null,
+    });
+    await expect(h.auth.authenticate(token)).rejects.toMatchObject({ code: 'AUTH_REQUIRED' });
+  });
+  it('reuses opaque sessions, checks expiry/tampering/revocation/deletion and authorizes the current role', async () => {
+    const h = harness();
+    const session = await h.auth.createIdentitySession(assertion(), nonce);
+    const actor = await h.auth.authenticate(session.token);
+    expect((await h.auth.authenticate(session.token)).id).toBe(actor.id);
+    for (const resource of ADMIN_RESOURCES)
+      for (const action of ADMIN_ACTIONS)
+        expect(() => h.auth.requirePermission(actor, resource, action)).not.toThrow();
+    h.admins.set('owner', { ...h.admins.get('owner')!, role: 'analyst' });
+    const current = await h.auth.authenticate(session.token);
+    expect(current.role).toBe('analyst');
+    expect(() => h.auth.requirePermission(current, 'ADMIN', 'CREATE')).toThrow();
+    expect(h.audit.find((row) => row.action === 'ADMIN_LOGIN')?.roleSnapshot).toBe('owner');
+    await expect(
+      h.auth.authenticate(session.token.slice(0, -1) + (session.token.endsWith('a') ? 'b' : 'a')),
+    ).rejects.toMatchObject({ code: 'AUTH_REQUIRED' });
+    const row = [...h.sessions.values()].find((row) => !row.revokedAt)!;
+    for (const expiresAt of [now.toISOString(), 'invalid']) {
+      h.sessions.set(row.id, { ...row, expiresAt });
+      await expect(h.auth.authenticate(session.token)).rejects.toMatchObject({
+        code: 'AUTH_REQUIRED',
+      });
+    }
+    h.sessions.set(row.id, row);
+    h.admins.set('owner', { ...h.admins.get('owner')!, status: 'disabled' });
+    await expect(h.auth.authenticate(session.token)).rejects.toMatchObject({
+      code: 'AUTH_REQUIRED',
+    });
+    h.admins.delete('owner');
+    await expect(h.auth.authenticate(session.token)).rejects.toMatchObject({
+      code: 'AUTH_REQUIRED',
+    });
+  });
+  it('rolls back sessions and bootstrap together with audit failure', async () => {
+    const h = harness(true);
     h.admins.clear();
     h.setAuditFailure(true);
     await expect(
-      h.auth.createIdentitySession(assertion({ sub: 'first-owner' }), nonce),
+      h.auth.createOwnerBootstrap(
+        assertion({ sub: 'first-owner' }, { typ: 'studio-bootstrap+jwt' }),
+        nonce,
+      ),
     ).rejects.toThrow('audit failure');
     expect(h.sessions.size).toBe(0);
     expect(h.admins.size).toBe(0);
     h.setAuditFailure(false);
+    await h.auth.createOwnerBootstrap(
+      assertion({ sub: 'first-owner' }, { typ: 'studio-bootstrap+jwt' }),
+      nonce,
+    );
     const session = await h.auth.createIdentitySession(assertion({ sub: 'first-owner' }), nonce);
     expect(session.actor.role).toBe('owner');
-    expect(h.audit.map((row) => row.action)).toEqual(['CREATE_ADMIN', 'ADMIN_LOGIN']);
+    expect(h.audit.map((row) => row.action)).toEqual([
+      'CREATE_ADMIN',
+      'ADMIN_BOOTSTRAP',
+      'ADMIN_LOGIN',
+    ]);
   });
   it('propagates persisted role changes and revokes logout; production admission is mandatory', async () => {
     const h = harness();
@@ -372,6 +572,41 @@ describe('Gate14B actual identity/session HTTP handlers (isolated)', () => {
     ).toBe(400);
     expect((await devPOST(request('/api/studio/session', {}))).status).toBe(401);
     expect(h.sessions.size).toBe(0);
+  });
+  it('uses a purpose-bound controlled JSON bootstrap request and issues no implicit session', async () => {
+    h = harness(true);
+    h.admins.clear();
+    holder.runtime = {
+      config: readStudioServerConfig({
+        ...configValues(),
+        STUDIO_OWNER_BOOTSTRAP_ENABLED: 'true',
+        STUDIO_IDENTITY_BOOTSTRAP_SUBJECT: 'first-owner',
+      }),
+      auth: h.auth,
+    };
+    const challenge = await identityPOST(
+      request('/api/studio/identity?start=true', { operation: 'BOOTSTRAP_OWNER' }),
+    );
+    const redirect = new URL((await challenge.json()).redirectUrl);
+    expect(redirect.searchParams.get('purpose')).toBe('bootstrap');
+    expect(redirect.searchParams.has('assertion')).toBe(false);
+    const response = await identityPOST(
+      request(
+        '/api/studio/identity',
+        {
+          operation: 'BOOTSTRAP_OWNER',
+          assertion: assertion(
+            { sub: 'first-owner', nonce: redirect.searchParams.get('nonce') },
+            { typ: 'studio-bootstrap+jwt' },
+          ),
+        },
+        challenge.headers.get('set-cookie')!.split(';')[0],
+      ),
+    );
+    expect(response.status).toBe(200);
+    expect(response.headers.get('set-cookie')).not.toContain('answer_mystery_studio_session=');
+    expect(h.sessions.size).toBe(0);
+    expect(h.admins.size).toBe(1);
   });
   it('denies poisoned host/proxy headers without issuing any session', async () => {
     const poisoned = request('/api/studio/identity?start=true', {});

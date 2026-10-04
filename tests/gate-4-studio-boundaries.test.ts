@@ -259,7 +259,7 @@ describe('Gate 4 Studio trust boundaries', () => {
     expect(publishedRoute).toContain("url.searchParams.has('draft')");
     expect(publishedRoute).toContain('draft_access_denied');
     expect(publishedRoute).toContain("'no-store, max-age=0'");
-    expect(publishedRoute).toContain("'public, max-age=31536000, immutable'");
+    expect(publishedRoute).not.toContain('public, max-age=31536000, immutable');
     expect(publishedRoute).toContain('published.find');
     expect(publishedRoute).not.toContain('readSnapshot');
     for (const path of [

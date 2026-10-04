@@ -3,9 +3,14 @@ import {
   type StudioActor,
   type StudioPermission,
   type StudioPersistence,
+  type AuditLogRecord,
 } from '@answer-mystery/domain/studio-authoring';
 import { StudioApplicationError } from './studio-errors';
-import { verifyStudioIdentity, type StudioIdentityTrust } from './studio-identity';
+import {
+  isNonProductionStudioIdentity,
+  verifyStudioIdentity,
+  type StudioIdentityTrust,
+} from './studio-identity';
 import {
   legacyPermissions,
   ADMIN_ROLES,
@@ -25,6 +30,8 @@ export interface StudioAuthDependencies {
   readonly environment: 'development' | 'test' | 'production';
   readonly mockAdminEnabled: boolean;
   readonly identity?: StudioIdentityTrust | null;
+  readonly ownerBootstrapEnabled?: boolean;
+  readonly bootstrapRejectionAudit?: (entry: AuditLogRecord) => Promise<void>;
   readonly productionAdmission?: () => Promise<void>;
   readonly now?: () => Date;
 }
@@ -111,13 +118,18 @@ export class StudioAuthService {
         throw new StudioApplicationError('AUTH_REQUIRED', '管理员生产入口未配置。');
       await this.dependencies.productionAdmission();
     }
-    if (!token) throw new StudioApplicationError('AUTH_REQUIRED', '请先登录 Studio。');
+    if (
+      !token ||
+      (this.dependencies.environment === 'production' && !/^[A-Za-z0-9_-]{43}$/.test(token))
+    )
+      throw new StudioApplicationError('AUTH_REQUIRED', '请先登录 Studio。');
     const session = await this.dependencies.persistence.findAdminSessionByTokenHash(
       tokenHash(token),
     );
     if (
       !session ||
       session.revokedAt ||
+      !Number.isFinite(new Date(session.expiresAt).getTime()) ||
       new Date(session.expiresAt).getTime() <= this.now().getTime()
     ) {
       throw new StudioApplicationError('AUTH_REQUIRED', 'Studio 会话已过期，请重新登录。');
@@ -127,7 +139,7 @@ export class StudioAuthService {
       !admin ||
       admin.status !== 'active' ||
       !Object.hasOwn(ADMIN_ROLES, admin.role) ||
-      (this.dependencies.environment === 'production' && admin.id.startsWith('studio-development'))
+      (this.dependencies.environment === 'production' && isNonProductionStudioIdentity(admin.id))
     ) {
       throw new StudioApplicationError('AUTH_REQUIRED', 'Studio 管理员不可用。');
     }
@@ -157,30 +169,7 @@ export class StudioAuthService {
       const replayHash = tokenHash(`studio-identity:${claims.iss}:${claims.jti}`);
       if (await tx.findAdminSessionByTokenHash(replayHash))
         throw new StudioApplicationError('AUTH_REQUIRED', '登录凭证已使用，请重新登录。');
-      let admin = await tx.findAdminById(claims.sub);
-      if (!admin && claims.sub === trust.bootstrapSubject && (await tx.listAdmins()).length === 0) {
-        admin = await tx.createAdmin({
-          id: claims.sub,
-          displayName: '首位后台负责人',
-          role: 'owner',
-          status: 'active',
-          createdAt: now.toISOString(),
-          updatedAt: now.toISOString(),
-        });
-        await tx.appendAudit({
-          id: randomUUID(),
-          actorId: admin.id,
-          roleSnapshot: admin.role,
-          requestId,
-          action: 'CREATE_ADMIN',
-          entityType: 'ADMIN',
-          entityId: admin.id,
-          before: null,
-          after: admin,
-          reason: '受信身份首次初始化后台负责人。',
-          createdAt: now.toISOString(),
-        });
-      }
+      const admin = await tx.findAdminById(claims.sub);
       if (!admin || admin.status !== 'active' || !Object.hasOwn(ADMIN_ROLES, admin.role))
         throw new StudioApplicationError('AUTH_REQUIRED', '此身份尚未获准访问后台，请联系负责人。');
       await tx.createAdminSession({
@@ -221,6 +210,106 @@ export class StudioAuthService {
       };
     });
     return { token, actor };
+  }
+
+  async createOwnerBootstrap(assertion: string, nonce: string): Promise<StudioActor> {
+    if (this.dependencies.environment === 'production') {
+      if (!this.dependencies.identity || !this.dependencies.productionAdmission)
+        throw new StudioApplicationError('AUTH_REQUIRED', '管理员生产入口未配置。');
+      await this.dependencies.productionAdmission();
+    }
+    const now = this.now();
+    const requestId = randomUUID();
+    const trust = this.dependencies.identity;
+    let claims: ReturnType<typeof verifyStudioIdentity> | undefined;
+    if (trust) {
+      try {
+        claims = verifyStudioIdentity(assertion, nonce, trust, now, 'bootstrap');
+      } catch {
+        // Rejected assertions are never copied into errors, audit payloads or logs.
+      }
+    }
+    const actor = await this.dependencies.persistence.unitOfWork.run(async (tx) => {
+      await tx.lockAdminGovernance();
+      const rejection = !this.dependencies.ownerBootstrapEnabled
+        ? 'DISABLED'
+        : !claims || !trust?.bootstrapSubject || claims.sub !== trust.bootstrapSubject
+          ? 'IDENTITY_REJECTED'
+          : (await tx.hasCompletedOwnerBootstrap()) || (await tx.listAdmins()).length > 0
+            ? 'PERMANENTLY_CLOSED'
+            : null;
+      if (rejection) {
+        const registered = claims ? await tx.findAdminById(claims.sub) : undefined;
+        const entry: AuditLogRecord = {
+          id: randomUUID(),
+          actorId: claims?.sub ?? 'studio-bootstrap-unverified',
+          roleSnapshot: registered?.role ?? null,
+          requestId,
+          action: 'ADMIN_BOOTSTRAP',
+          entityType: 'ADMIN_BOOTSTRAP',
+          entityId: 'production-owner-bootstrap',
+          before: null,
+          after: { result: 'REJECTED', rejection },
+          reason: '首位负责人初始化请求被拒绝。',
+          createdAt: now.toISOString(),
+        };
+        if (registered) await tx.appendAudit(entry);
+        else if (this.dependencies.bootstrapRejectionAudit)
+          await this.dependencies.bootstrapRejectionAudit(entry);
+        else {
+          // The administrator audit FK cannot represent an unenrolled actor.
+          // The candidate service's stderr is captured by its security journal.
+          process.stderr.write(
+            JSON.stringify({ event: 'studio_owner_bootstrap_rejected', ...entry }) + '\n',
+          );
+        }
+        return null;
+      }
+      const admin = await tx.createAdmin({
+        id: claims!.sub,
+        displayName: '首位后台负责人',
+        role: 'owner',
+        status: 'active',
+        createdAt: now.toISOString(),
+        updatedAt: now.toISOString(),
+      });
+      await tx.appendAudit({
+        id: randomUUID(),
+        actorId: admin.id,
+        roleSnapshot: admin.role,
+        requestId,
+        action: 'CREATE_ADMIN',
+        entityType: 'ADMIN',
+        entityId: admin.id,
+        before: null,
+        after: admin,
+        reason: '受信身份显式初始化首位后台负责人。',
+        createdAt: now.toISOString(),
+      });
+      await tx.appendAudit({
+        id: randomUUID(),
+        actorId: admin.id,
+        roleSnapshot: admin.role,
+        requestId,
+        action: 'ADMIN_BOOTSTRAP',
+        entityType: 'ADMIN_BOOTSTRAP',
+        entityId: 'production-owner-bootstrap',
+        before: null,
+        after: { result: 'SUCCEEDED', permanentlyDisabled: true },
+        reason: '首位负责人初始化完成，入口永久关闭。',
+        createdAt: now.toISOString(),
+      });
+      return {
+        id: admin.id,
+        displayName: admin.displayName,
+        role: admin.role,
+        requestId,
+        permissions: legacyPermissions(admin.role),
+      };
+    });
+    // Throw after committing the rejection receipt; throwing inside would erase it.
+    if (!actor) throw new StudioApplicationError('AUTH_REQUIRED', '负责人初始化请求未获准。');
+    return actor;
   }
 
   async revokeSession(token: string | undefined) {

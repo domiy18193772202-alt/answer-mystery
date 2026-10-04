@@ -1006,6 +1006,22 @@ export function createPostgresStudioRepositories(
         .orderBy(asc(studioAdminUsers.createdAt), asc(studioAdminUsers.id));
       return rows.map((row) => dated<StudioAdminUser>(row));
     },
+    async hasCompletedOwnerBootstrap() {
+      const rows = await database
+        .select({ id: studioAuditLogs.id })
+        .from(studioAuditLogs)
+        .where(
+          and(
+            eq(studioAuditLogs.action, 'ADMIN_BOOTSTRAP'),
+            eq(studioAuditLogs.entityType, 'ADMIN_BOOTSTRAP'),
+            eq(studioAuditLogs.entityId, 'production-owner-bootstrap'),
+            sql`${studioAuditLogs.after}->>'result' = 'SUCCEEDED'`,
+            sql`${studioAuditLogs.after}->>'permanentlyDisabled' = 'true'`,
+          ),
+        )
+        .limit(1);
+      return rows.length > 0;
+    },
     async createAdmin(value) {
       const [row] = await database
         .insert(studioAdminUsers)

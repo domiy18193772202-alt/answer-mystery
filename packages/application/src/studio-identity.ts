@@ -9,6 +9,9 @@ export interface StudioIdentityTrust {
   readonly keyId: string;
   readonly bootstrapSubject: string | null;
 }
+export function isNonProductionStudioIdentity(subject: string): boolean {
+  return /^studio-(development|preview|mock)/i.test(subject);
+}
 const claimsSchema = z
   .object({
     iss: z.string(),
@@ -25,6 +28,7 @@ export function verifyStudioIdentity(
   nonce: string,
   trust: StudioIdentityTrust,
   now: Date,
+  purpose: 'login' | 'bootstrap' = 'login',
 ) {
   try {
     if (
@@ -35,7 +39,7 @@ export function verifyStudioIdentity(
     const [header, payload, signature] = assertion.split('.');
     z.object({
       alg: z.literal('EdDSA'),
-      typ: z.literal('studio-login+jwt'),
+      typ: z.literal(purpose === 'bootstrap' ? 'studio-bootstrap+jwt' : 'studio-login+jwt'),
       kid: z.literal(trust.keyId),
     })
       .strict()
@@ -58,7 +62,7 @@ export function verifyStudioIdentity(
       claims.exp <= seconds ||
       claims.exp <= claims.iat ||
       claims.exp - claims.iat > 120 ||
-      claims.sub.startsWith('studio-development')
+      isNonProductionStudioIdentity(claims.sub)
     )
       throw new Error();
     return claims;

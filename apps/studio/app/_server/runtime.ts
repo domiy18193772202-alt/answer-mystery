@@ -51,6 +51,7 @@ function createRuntime() {
       environment: config.environment,
       mockAdminEnabled: config.mockAdminEnabled,
       identity: config.identity ? { ...config.identity, audience: config.appOrigin } : null,
+      ownerBootstrapEnabled: config.ownerBootstrapEnabled,
       productionAdmission: () => persistence.assertProductionAdmission(),
     }),
     authoring: new StudioAuthoringService({ persistence }),

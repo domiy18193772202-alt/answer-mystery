@@ -124,6 +124,7 @@ export interface StudioAdminRepository {
   createAdmin(value: StudioAdminUser): Promise<StudioAdminUser>;
   updateAdmin(value: StudioAdminUser): Promise<StudioAdminUser>;
   lockAdminGovernance(): Promise<void>;
+  hasCompletedOwnerBootstrap(): Promise<boolean>;
   upsertDevelopmentAdmin(value: StudioAdminUser): Promise<StudioAdminUser>;
   findAdminById(id: string): Promise<StudioAdminUser | undefined>;
   createAdminSession(value: StudioAdminSession): Promise<StudioAdminSession>;

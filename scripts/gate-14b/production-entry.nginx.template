@@ -1,0 +1,70 @@
+# Candidate only. Do not install or reload a production proxy during Phase2B-R2.
+# TLS files and approved operator CIDRs require a separate Human-authorized cutover.
+# Include within the nginx http context. Applications listen only on loopback.
+server {
+    listen 443 ssl default_server;
+    server_name _;
+    ssl_certificate /etc/answer-mystery/candidate-tls/fullchain.pem;
+    ssl_certificate_key /etc/answer-mystery/candidate-tls/private.key;
+    return 444;
+}
+
+server {
+    listen 443 ssl;
+    server_name daanmijing.cn;
+    ssl_certificate /etc/answer-mystery/candidate-tls/fullchain.pem;
+    ssl_certificate_key /etc/answer-mystery/candidate-tls/private.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    client_max_body_size 512k;
+
+    location ~* ^/(studio|admin|studio-preview)(/|$) { return 404; }
+    location ~* ^/api/(studio|published|review)(/|$) { return 404; }
+    location ~* ^/api/health(/|$) { return 404; }
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host daanmijing.cn;
+        proxy_set_header X-Forwarded-Host daanmijing.cn;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header Forwarded "";
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_cache off;
+    }
+}
+
+server {
+    listen 443 ssl;
+    server_name studio.daanmijing.cn;
+    ssl_certificate /etc/answer-mystery/candidate-tls/studio-fullchain.pem;
+    ssl_certificate_key /etc/answer-mystery/candidate-tls/studio-private.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    client_max_body_size 512k;
+    access_log off;
+
+    # Default controlled access: loopback only. Add approved gateway/operator CIDRs
+    # here during the independently authorized cutover; preserve the final deny.
+    allow 127.0.0.1;
+    deny all;
+    location = /api/studio/health {
+        allow 127.0.0.1;
+        deny all;
+        proxy_pass http://127.0.0.1:3001;
+        proxy_set_header Host studio.daanmijing.cn;
+        proxy_set_header X-Forwarded-Host studio.daanmijing.cn;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+    location / {
+        proxy_pass http://127.0.0.1:3001;
+        proxy_set_header Host studio.daanmijing.cn;
+        proxy_set_header X-Forwarded-Host studio.daanmijing.cn;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header Forwarded "";
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_cache off;
+    }
+}

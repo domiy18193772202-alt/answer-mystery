@@ -3,6 +3,7 @@ import { createPublicKey, X509Certificate } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { isIP } from 'node:net';
 import { isAbsolute } from 'node:path';
+import { isNonProductionStudioIdentity } from '@answer-mystery/application';
 
 export interface StudioIdentityConfig {
   readonly issuer: string;
@@ -19,6 +20,7 @@ export interface StudioServerConfig {
   readonly environment: 'development' | 'test' | 'production';
   readonly mockAdminEnabled: boolean;
   readonly identity: StudioIdentityConfig | null;
+  readonly ownerBootstrapEnabled: boolean;
 }
 type Values = Readonly<Record<string, string | undefined>>;
 const unsafe = /example|placeholder|replace|changeme|test-secret|synthetic|\.invalid$|\.test$/i;
@@ -173,6 +175,10 @@ export function readStudioServerConfig(values: Values = process.env): StudioServ
   )
     throw new Error('Studio mock-admin flag must be true or false');
   const databaseTlsMode = databaseContract(values, production);
+  const bootstrapFlag = values.STUDIO_OWNER_BOOTSTRAP_ENABLED;
+  if (bootstrapFlag && !['true', 'false'].includes(bootstrapFlag))
+    throw new Error('Studio Owner bootstrap flag must be true or false');
+  const ownerBootstrapEnabled = bootstrapFlag === 'true';
   let identity: StudioIdentityConfig | null = null;
   const provider = values.ANSWER_MYSTERY_STUDIO_IDENTITY_PROVIDER;
   if (provider && provider !== 'signed_gateway' && provider !== 'disabled')
@@ -204,13 +210,15 @@ export function readStudioServerConfig(values: Values = process.env): StudioServ
     if (
       bootstrapSubject &&
       (!/^[A-Za-z0-9._:@-]{1,200}$/.test(bootstrapSubject) ||
-        bootstrapSubject.startsWith('studio-development'))
+        isNonProductionStudioIdentity(bootstrapSubject))
     )
       throw new Error('Studio bootstrap subject is invalid');
     identity = { issuer, loginUrl: login.href, keyId, publicKey, bootstrapSubject };
   }
   if (production && !identity)
     throw new Error('Studio production requires a verified administrator identity provider');
+  if (ownerBootstrapEnabled && !identity?.bootstrapSubject)
+    throw new Error('Studio Owner bootstrap requires an explicit trusted bootstrap subject');
   return {
     databaseUrl: values.DATABASE_URL!,
     databaseTlsMode,
@@ -219,5 +227,6 @@ export function readStudioServerConfig(values: Values = process.env): StudioServ
     environment,
     mockAdminEnabled: !production && values.ANSWER_MYSTERY_STUDIO_MOCK_ADMIN !== 'false',
     identity,
+    ownerBootstrapEnabled,
   };
 }

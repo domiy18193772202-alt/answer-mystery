@@ -10,6 +10,7 @@ export * from './three-kingdoms';
 export * from './user-archive-service';
 export * from './published-content-service';
 export * from './studio-auth-service';
+export * from './studio-identity';
 export * from './studio-authoring-service';
 export * from './studio-errors';
 export * from './studio-graph';

@@ -439,6 +439,7 @@ export interface CurrentPublicationPointer {
 export type AuditAction =
   | 'LOCAL_PREVIEW'
   | 'ADMIN_LOGIN'
+  | 'ADMIN_BOOTSTRAP'
   | 'ADMIN_LOGOUT'
   | 'CREATE_ADMIN'
   | 'ASSIGN_ADMIN_ROLE'

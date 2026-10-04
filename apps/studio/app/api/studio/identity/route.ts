@@ -14,6 +14,7 @@ import { getStudioRuntime } from '../../../_server/runtime';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 const NONCE_COOKIE = 'answer_mystery_studio_login_nonce';
+const operationSchema = z.enum(['LOGIN', 'BOOTSTRAP_OWNER']).default('LOGIN');
 export async function GET(request: Request) {
   try {
     assertStudioRequest(request);
@@ -31,7 +32,10 @@ export async function POST(request: Request) {
     assertExactOrigin(request);
     const state = getStudioRuntime();
     if (new URL(request.url).searchParams.get('start') === 'true') {
-      await parseStrictJson(request, z.object({}).strict());
+      const { operation } = await parseStrictJson(
+        request,
+        z.object({ operation: operationSchema }).strict(),
+      );
       const config = state.config;
       if (!config.identity)
         throw new StudioApplicationError('AUTH_REQUIRED', '正式管理员身份入口尚未配置。');
@@ -40,6 +44,7 @@ export async function POST(request: Request) {
       redirect.searchParams.set('nonce', nonce);
       redirect.searchParams.set('audience', config.appOrigin);
       redirect.searchParams.set('return_uri', `${config.appOrigin}/login`);
+      redirect.searchParams.set('purpose', operation === 'BOOTSTRAP_OWNER' ? 'bootstrap' : 'login');
       const response = privateJson({ ok: true, redirectUrl: redirect.href });
       response.headers.set(
         'set-cookie',
@@ -51,20 +56,25 @@ export async function POST(request: Request) {
       .get('cookie')
       ?.match(new RegExp(`(?:^|; )${NONCE_COOKIE}=([A-Za-z0-9_-]{43})(?:;|$)`))?.[1];
     if (!nonce) throw new StudioApplicationError('AUTH_REQUIRED', '登录请求已过期，请重新登录。');
-    const { assertion } = await parseStrictJson(
+    const { assertion, operation } = await parseStrictJson(
       request,
-      z.object({ assertion: z.string().min(1).max(4096) }).strict(),
+      z.object({ assertion: z.string().min(1).max(4096), operation: operationSchema }).strict(),
     );
-    const session = await state.auth.createIdentitySession(assertion, nonce);
-    const response = privateJson({ ok: true, actor: session.actor });
+    const bootstrap = operation === 'BOOTSTRAP_OWNER';
+    const session = bootstrap ? null : await state.auth.createIdentitySession(assertion, nonce);
+    const actor = bootstrap
+      ? await state.auth.createOwnerBootstrap(assertion, nonce)
+      : session!.actor;
+    const response = privateJson({ ok: true, actor });
     response.headers.append(
       'set-cookie',
       `${NONCE_COOKIE}=; Path=/api/studio/identity; HttpOnly; SameSite=Strict; Max-Age=0${state.config.environment === 'production' ? '; Secure' : ''}`,
     );
-    response.headers.append(
-      'set-cookie',
-      `${STUDIO_SESSION_COOKIE}=${session.token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=28800${state.config.environment === 'production' ? '; Secure' : ''}`,
-    );
+    if (session)
+      response.headers.append(
+        'set-cookie',
+        `${STUDIO_SESSION_COOKIE}=${session.token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=28800${state.config.environment === 'production' ? '; Secure' : ''}`,
+      );
     return response;
   } catch (error) {
     return safeRouteError(error);

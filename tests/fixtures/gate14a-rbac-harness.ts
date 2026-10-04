@@ -41,6 +41,12 @@ export function rbacHarness() {
       return value;
     },
     lockAdminGovernance: async () => {},
+    hasCompletedOwnerBootstrap: async () =>
+      audit.some(
+        (row) =>
+          row.action === 'ADMIN_BOOTSTRAP' &&
+          (row.after as { result?: string } | null)?.result === 'SUCCEEDED',
+      ),
     appendAudit: async (value: AuditLogRecord) => {
       if (failAudit) throw new Error('audit failure');
       const next = {
