@@ -17,7 +17,7 @@ const toolingRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const contractPath = path.join(toolingRoot, 'scripts/gate-14b/packaging-source-contract.json');
 export const LOCKED_GIT_BASES = Object.freeze({
   schema17: 'f70c364b2d85ae12f360a1b92488e3829a85cf27',
-  schema18: 'b23f3814ff8f16b4baf5c1d686e290a8182183d5',
+  schema18: '6c2447bd1c70134dd101e8009c896a7e4810f598',
 });
 const overlayPaths = [
   'apps/client/next-env.d.ts',
@@ -54,6 +54,26 @@ const requiredPaths = [
   'packages/database/scripts/migration-status-production.mjs',
   'scripts/gate-13/release-support.mjs',
   ...overlayPaths,
+];
+const schema18RequiredPaths = [
+  'apps/client/app/[...slug]/page.tsx',
+  'apps/client/app/_lib/use-published-guest-attempt.ts',
+  'apps/client/app/_server/public-entry.ts',
+  'apps/client/app/api/attempt/current/route.ts',
+  'apps/client/app/api/public/catalog/route.ts',
+  'apps/client/app/api/public/tests/[slug]/route.ts',
+  'apps/client/app/closed-launch.tsx',
+  'apps/client/app/page.tsx',
+  'apps/studio/app/api/studio/health/route.ts',
+  'apps/studio/app/api/studio/identity/route.ts',
+  'packages/application/src/published-content-service.ts',
+  'packages/application/src/studio-auth-service.ts',
+  'packages/application/src/studio-identity.ts',
+  'packages/application/src/studio-admin-governance-service.ts',
+  'packages/database/src/postgres/studio-repositories.ts',
+  'packages/domain/src/studio-authoring/contracts.ts',
+  'packages/domain/src/studio-authoring/repositories.ts',
+  'packages/domain/src/studio-authoring/rbac.ts',
 ];
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const identity = (value) => hash(JSON.stringify(value));
@@ -145,10 +165,7 @@ export function loadSourceContract(filename = contractPath) {
     )
       fail('BASE_MANIFEST_IDENTITY_MISMATCH');
     const files = sourceFilesFor(contract, schema);
-    const required = [
-      ...requiredPaths,
-      ...(schema === 'schema18' ? ['apps/studio/app/api/studio/health/route.ts'] : []),
-    ];
+    const required = [...requiredPaths, ...(schema === 'schema18' ? schema18RequiredPaths : [])];
     const missing = required.find((name) => !files.some((file) => file.path === name));
     if (missing) fail('MISSING_REQUIRED_RUNTIME_SOURCE:' + missing);
     if (

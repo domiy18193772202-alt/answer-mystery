@@ -56,7 +56,7 @@ describe('Gate14B fixed Git source preparation', () => {
     (schema) => {
       const provenance = verifyPreparedSource({ root: prepared(schema), schema });
       expect(provenance.baselineCommit).toBe(LOCKED_GIT_BASES[schema]);
-      expect(provenance.sourceFileCount).toBe(schema === 'schema17' ? 595 : 617);
+      expect(provenance.sourceFileCount).toBe(schema === 'schema17' ? 595 : 619);
       expect(existsSync(join(prepared(schema), 'source-provenance.json'))).toBe(true);
       const manifest = JSON.parse(
         readFileSync(join(prepared(schema), 'source-manifest.json'), 'utf8'),
@@ -141,6 +141,58 @@ describe('Gate14B fixed Git source preparation', () => {
         .sourceSnapshotSha256,
     });
   }, 30000);
+  it('preserves the accepted schema17 target and every shared overlay', () => {
+    const prior = spawnSync(
+      'git',
+      ['show', LOCKED_GIT_BASES.schema18 + ':scripts/gate-14b/packaging-source-contract.json'],
+      { cwd: repository, encoding: 'utf8' },
+    );
+    expect(prior.status, prior.stderr).toBe(0);
+    const accepted = JSON.parse(prior.stdout);
+    const current = loadSourceContract();
+    expect(current.targets.schema17).toEqual(accepted.targets.schema17);
+    expect(current.overlays).toEqual(accepted.overlays);
+    expect(JSON.parse(readFileSync(contractFile, 'utf8')).overlayContractIdentity).toBe(
+      accepted.overlayContractIdentity,
+    );
+    expect(
+      verifyPreparedSource({ root: prepared('schema17'), schema: 'schema17' }).sourceSnapshotSha256,
+    ).toBe('9419ea229a15c9666eb044cca09ee7631d070addcba4c6345d1bd08e3312b4e0');
+  });
+  it('includes the exact accepted R2 bytes for all eighteen runtime changes', () => {
+    const paths = [
+      'apps/client/app/[...slug]/page.tsx',
+      'apps/client/app/_lib/use-published-guest-attempt.ts',
+      'apps/client/app/_server/public-entry.ts',
+      'apps/client/app/api/attempt/current/route.ts',
+      'apps/client/app/api/public/catalog/route.ts',
+      'apps/client/app/api/public/tests/[slug]/route.ts',
+      'apps/client/app/closed-launch.tsx',
+      'apps/client/app/page.tsx',
+      'apps/studio/app/_server/config.ts',
+      'apps/studio/app/_server/runtime.ts',
+      'apps/studio/app/api/studio/identity/route.ts',
+      'packages/application/src/index.ts',
+      'packages/application/src/published-content-service.ts',
+      'packages/application/src/studio-auth-service.ts',
+      'packages/application/src/studio-identity.ts',
+      'packages/database/src/postgres/studio-repositories.ts',
+      'packages/domain/src/studio-authoring/contracts.ts',
+      'packages/domain/src/studio-authoring/repositories.ts',
+    ];
+    const source = verifyPreparedSource({ root: prepared('schema18'), schema: 'schema18' });
+    expect(source.baselineCommit).toBe('6c2447bd1c70134dd101e8009c896a7e4810f598');
+    for (const filename of paths) {
+      const committed = spawnSync('git', ['show', source.baselineCommit + ':' + filename], {
+        cwd: repository,
+      });
+      expect(committed.status).toBe(0);
+      expect(readFileSync(join(prepared('schema18'), filename))).toEqual(committed.stdout);
+      expect(source.sourceFiles.find((file) => file.path === filename)?.sha256).toBe(
+        hash(committed.stdout),
+      );
+    }
+  });
 });
 
 describe('Gate14B source admission fails closed', () => {
@@ -167,6 +219,17 @@ describe('Gate14B source admission fails closed', () => {
         c.targets.schema17.gitBase = LOCKED_GIT_BASES.schema18;
       }),
     ).toThrow('WRONG_GIT_BASE');
+    for (const gitBase of [
+      'b23f3814ff8f16b4baf5c1d686e290a8182183d5',
+      'HEAD',
+      'codex/v1-gate14b-studio-production-productization',
+    ]) {
+      const output = prepared('old-schema18');
+      expect(() =>
+        preparePackagingSource({ repository, schema: 'schema18', output, gitBase }),
+      ).toThrow('WRONG_GIT_BASE');
+      expect(existsSync(output)).toBe(false);
+    }
   });
   it('rejects missing Git objects instead of falling back to local source', () => {
     const empty = prepared('empty.git');
@@ -233,6 +296,35 @@ describe('Gate14B source admission fails closed', () => {
         unlinkSync(filename),
       ),
     ).toThrow('MISSING_REQUIRED_RUNTIME_SOURCE');
+  });
+  it.each([
+    'apps/client/app/_server/public-entry.ts',
+    'apps/client/app/closed-launch.tsx',
+    'apps/studio/app/api/studio/identity/route.ts',
+    'packages/application/src/studio-auth-service.ts',
+    'packages/database/src/postgres/studio-repositories.ts',
+    'packages/domain/src/studio-authoring/rbac.ts',
+  ])('rejects a self-consistent schema18 manifest that omits %s', (filename) => {
+    expect(
+      changedContract((contract) => {
+        const target = contract.targets.schema18;
+        target.baseFiles = target.baseFiles.filter(
+          (file: { path: string }) => file.path !== filename,
+        );
+        target.baseManifestIdentity = hash(Buffer.from(JSON.stringify(target.baseFiles)));
+        const files = new Map<string, { path: string; bytes: number; sha256: string }>();
+        for (const file of [...target.baseFiles, ...contract.overlays])
+          files.set(file.path, { path: file.path, bytes: file.bytes, sha256: file.sha256 });
+        const records = [...files.values()].sort((a, b) =>
+          a.path < b.path ? -1 : a.path > b.path ? 1 : 0,
+        );
+        target.sourceFileCount = records.length;
+        target.sourceManifestIdentity = hash(Buffer.from(JSON.stringify(records)));
+        target.sourceSnapshotSha256 = hash(
+          Buffer.from(records.map((file) => file.sha256 + '  ' + file.path + '\n').join('')),
+        );
+      }),
+    ).toThrow('MISSING_REQUIRED_RUNTIME_SOURCE:' + filename);
   });
   it('rejects missing, wrong-schema or forged provenance', () => {
     expect(() =>
