@@ -20,7 +20,6 @@ function isPrivateDatabaseIp(hostname) {
 }
 
 const PACKAGE_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const MIGRATIONS_FOLDER = join(PACKAGE_ROOT, 'drizzle');
 
 export function assertMigrationSqlFileSet(tags, files) {
   const expected = tags.map((tag) => `${tag}.sql`).sort();
@@ -36,11 +35,70 @@ export function assertNoDestructiveMigrationSql(filename, sql) {
   }
 }
 
-export function migrationPlan() {
-  const journal = JSON.parse(
-    readFileSync(join(MIGRATIONS_FOLDER, 'meta', '_journal.json'), 'utf8'),
+export function normalizedSqlSha256(bytes) {
+  return createHash('sha256').update(bytes.toString('utf8').replaceAll('\r\n', '\n')).digest('hex');
+}
+
+export function validateHistoricalProvenance(manifest, entries) {
+  const hash = /^[a-f0-9]{64}$/;
+  if (
+    manifest?.schemaVersion !== 1 ||
+    manifest.policy !== 'EXPLICIT_APPLIED_HISTORY_ONLY' ||
+    manifest.historicalMaxIndex !== 16 ||
+    manifest.normalization !== 'CRLF_TO_LF_ONLY' ||
+    manifest.pendingPolicy !== 'EXACT_CURRENT_RELEASE_BYTES' ||
+    !Array.isArray(manifest.entries) ||
+    new Set(manifest.entries.map((entry) => entry.migrationId)).size !== manifest.entries.length
+  )
+    throw new Error('INVALID_HISTORICAL_PROVENANCE');
+  for (const historical of manifest.entries) {
+    const entry = entries.find((item) => item.tag === historical.migrationId);
+    if (
+      !entry ||
+      entry.index > 16 ||
+      entry.index !== historical.index ||
+      entry.timestamp !== historical.timestamp ||
+      historical.acceptanceStatus !== 'EVIDENCE_VERIFIED_CANDIDATE_REVIEW_PENDING' ||
+      ![
+        historical.productionHistoricalRawSha256,
+        historical.lockedSourceRawSha256,
+        historical.normalizedContentSha256,
+        historical.provenance?.retainedArtifactSha256,
+        historical.provenance?.savedEvidenceSha256,
+      ].every((value) => hash.test(value ?? '')) ||
+      !/^[a-f0-9]{40}$/.test(historical.provenance?.sourceCommit ?? '') ||
+      !historical.provenance?.retainedArtifact ||
+      !historical.reason ||
+      !Array.isArray(historical.acceptedSourceRawSha256) ||
+      historical.acceptedSourceRawSha256.length === 0 ||
+      historical.acceptedSourceRawSha256.some((value) => !hash.test(value))
+    )
+      throw new Error('INVALID_HISTORICAL_PROVENANCE');
+    if (entry.normalizedContentSha256 !== historical.normalizedContentSha256)
+      throw new Error('HISTORICAL_MIGRATION_CONTENT_DIVERGENCE');
+    if (!historical.acceptedSourceRawSha256.includes(entry.sha256))
+      throw new Error('UNREVIEWED_HISTORICAL_SOURCE_BYTES');
+  }
+  return manifest;
+}
+
+export function appliedMigrationHashAccepted(entry, rawHash, historicalProvenance) {
+  if (entry.sha256 === rawHash) return true;
+  const historical = historicalProvenance?.entries.find((item) => item.migrationId === entry.tag);
+  return (
+    !!historical &&
+    entry.index <= 16 &&
+    historical.timestamp === entry.timestamp &&
+    historical.normalizedContentSha256 === entry.normalizedContentSha256 &&
+    historical.acceptedSourceRawSha256.includes(entry.sha256) &&
+    [historical.productionHistoricalRawSha256, historical.lockedSourceRawSha256].includes(rawHash)
   );
-  const required = JSON.parse(readFileSync(join(PACKAGE_ROOT, 'schema-version.json'), 'utf8'));
+}
+
+export function migrationPlan(packageRoot = PACKAGE_ROOT) {
+  const migrationsFolder = join(packageRoot, 'drizzle');
+  const journal = JSON.parse(readFileSync(join(migrationsFolder, 'meta', '_journal.json'), 'utf8'));
+  const required = JSON.parse(readFileSync(join(packageRoot, 'schema-version.json'), 'utf8'));
   if (!Array.isArray(journal.entries) || journal.entries.length === 0) {
     throw new Error('Migration journal is empty');
   }
@@ -49,12 +107,13 @@ export function migrationPlan() {
       entry.idx !== position ||
       !Number.isSafeInteger(entry.when) ||
       typeof entry.tag !== 'string' ||
-      !/^[0-9]{4}_[a-z0-9_]+$/.test(entry.tag)
+      !/^[0-9]{4}_[a-z0-9_]+$/.test(entry.tag) ||
+      Number(entry.tag.slice(0, 4)) !== position
     ) {
       throw new Error(`Migration journal entry ${position} is invalid or out of order`);
     }
     const filename = `${entry.tag}.sql`;
-    const absolutePath = join(MIGRATIONS_FOLDER, filename);
+    const absolutePath = join(migrationsFolder, filename);
     if (!existsSync(absolutePath)) throw new Error(`Migration file is missing: ${filename}`);
     const bytes = readFileSync(absolutePath);
     assertNoDestructiveMigrationSql(filename, bytes.toString('utf8'));
@@ -63,11 +122,12 @@ export function migrationPlan() {
       tag: entry.tag,
       timestamp: entry.when,
       sha256: createHash('sha256').update(bytes).digest('hex'),
+      normalizedContentSha256: normalizedSqlSha256(bytes),
     };
   });
   assertMigrationSqlFileSet(
     entries.map((entry) => entry.tag),
-    readdirSync(MIGRATIONS_FOLDER),
+    readdirSync(migrationsFolder),
   );
   for (let index = 1; index < entries.length; index += 1) {
     if (entries[index].timestamp <= entries[index - 1].timestamp) {
@@ -85,11 +145,14 @@ export function migrationPlan() {
   ) {
     throw new Error('Required schema version does not match the migration journal');
   }
-  return { migrationsFolder: MIGRATIONS_FOLDER, required, entries };
+  const provenancePath = join(packageRoot, 'historical-migration-provenance.json');
+  const historicalProvenance = existsSync(provenancePath)
+    ? validateHistoricalProvenance(JSON.parse(readFileSync(provenancePath, 'utf8')), entries)
+    : null;
+  return { migrationsFolder, required, entries, historicalProvenance };
 }
 
-export async function readMigrationStatus(client) {
-  const plan = migrationPlan();
+export async function readMigrationStatus(client, plan = migrationPlan()) {
   const relation = await client`
     select to_regclass('drizzle.__drizzle_migrations')::text as relation
   `;
@@ -113,6 +176,10 @@ export async function readMigrationStatus(client) {
     from drizzle.__drizzle_migrations
     order by id
   `;
+  return evaluateMigrationRows(rows, plan);
+}
+
+export function evaluateMigrationRows(rows, plan) {
   const normalizedRows = rows.map((row) => ({
     id: Number(row.id),
     hash: typeof row.hash === 'string' ? row.hash : '',
@@ -138,7 +205,8 @@ export async function readMigrationStatus(client) {
   const hashMismatches = validRows
     .map((row) => {
       const expected = expectedByTimestamp.get(row.timestamp);
-      return expected && expected.sha256 !== row.hash
+      return expected &&
+        !appliedMigrationHashAccepted(expected, row.hash, plan.historicalProvenance)
         ? { tag: expected.tag, timestamp: row.timestamp }
         : null;
     })
@@ -148,7 +216,10 @@ export async function readMigrationStatus(client) {
     .map((entry) => entry.tag);
   const appliedPrefixValid = validRows.every((row, index) => {
     const expected = plan.entries[index];
-    return expected?.timestamp === row.timestamp && expected.sha256 === row.hash;
+    return (
+      expected?.timestamp === row.timestamp &&
+      appliedMigrationHashAccepted(expected, row.hash, plan.historicalProvenance)
+    );
   });
   const currentMigrationTimestamp = validRows.length
     ? Math.max(...validRows.map((row) => row.timestamp))

@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 1,
+  "policy": "EXPLICIT_APPLIED_HISTORY_ONLY",
+  "historicalMaxIndex": 16,
+  "normalization": "CRLF_TO_LF_ONLY",
+  "pendingPolicy": "EXACT_CURRENT_RELEASE_BYTES",
+  "entries": [
+    {
+      "migrationId": "0000_colossal_nebula",
+      "index": 0,
+      "timestamp": 1787478366461,
+      "productionHistoricalRawSha256": "7920b65e9090462613f85c18ab37b0d2ce3889192e0d227bd6b6bb0f2d31a702",
+      "lockedSourceRawSha256": "303f349d6f32d0bcfd9f6b0e9877f76d731117384857bebb7977bf6e41e4f89d",
+      "reviewedCheckoutRawSha256": "7920b65e9090462613f85c18ab37b0d2ce3889192e0d227bd6b6bb0f2d31a702",
+      "normalizedContentSha256": "303f349d6f32d0bcfd9f6b0e9877f76d731117384857bebb7977bf6e41e4f89d",
+      "acceptedSourceRawSha256": [
+        "303f349d6f32d0bcfd9f6b0e9877f76d731117384857bebb7977bf6e41e4f89d",
+        "7920b65e9090462613f85c18ab37b0d2ce3889192e0d227bd6b6bb0f2d31a702"
+      ],
+      "provenance": {
+        "sourceCommit": "b23f3814ff8f16b4baf5c1d686e290a8182183d5",
+        "retainedArtifact": "/srv/answer-mystery/releases/gate13-stage2b-4e8efcc26d98bf7e-linux9/migration-gate13-4e8efcc26d98bf7e-linux9.tar.gz",
+        "retainedArtifactSha256": "5106066c56bba8b2678f1442e81bed90c5e6111ffcb3e9e309ef75915f8a8210",
+        "savedEvidenceSha256": "eecd6ac069ef1aa8d13b3d205339755456a8551721a9134ce62ccd22c25ceafc"
+      },
+      "reason": "Only confirmed CRLF/LF byte equivalence; all other SQL bytes including comments remain exact.",
+      "acceptanceStatus": "EVIDENCE_VERIFIED_CANDIDATE_REVIEW_PENDING"
+    },
+    {
+      "migrationId": "0001_gate_3c_immutability",
+      "index": 1,
+      "timestamp": 1787478366462,
+      "productionHistoricalRawSha256": "2e0d5e665611314dd7ae3ef7f05b2a29b6ea7c5e2b1cc69ff7e6ca7280ea7b57",
+      "lockedSourceRawSha256": "88335e60ef54232ae8fa5aaf2f082af210ef95551a8b657521a37815e5d810a9",
+      "reviewedCheckoutRawSha256": "2e0d5e665611314dd7ae3ef7f05b2a29b6ea7c5e2b1cc69ff7e6ca7280ea7b57",
+      "normalizedContentSha256": "88335e60ef54232ae8fa5aaf2f082af210ef95551a8b657521a37815e5d810a9",
+      "acceptedSourceRawSha256": [
+        "2e0d5e665611314dd7ae3ef7f05b2a29b6ea7c5e2b1cc69ff7e6ca7280ea7b57",
+        "88335e60ef54232ae8fa5aaf2f082af210ef95551a8b657521a37815e5d810a9"
+      ],
+      "provenance": {
+        "sourceCommit": "b23f3814ff8f16b4baf5c1d686e290a8182183d5",
+        "retainedArtifact": "/srv/answer-mystery/releases/gate13-stage2b-4e8efcc26d98bf7e-linux9/migration-gate13-4e8efcc26d98bf7e-linux9.tar.gz",
+        "retainedArtifactSha256": "5106066c56bba8b2678f1442e81bed90c5e6111ffcb3e9e309ef75915f8a8210",
+        "savedEvidenceSha256": "eecd6ac069ef1aa8d13b3d205339755456a8551721a9134ce62ccd22c25ceafc"
+      },
+      "reason": "Only confirmed CRLF/LF byte equivalence; all other SQL bytes including comments remain exact.",
+      "acceptanceStatus": "EVIDENCE_VERIFIED_CANDIDATE_REVIEW_PENDING"
+    },
+    {
+      "migrationId": "0002_hesitant_imperial_guard",
+      "index": 2,
+      "timestamp": 1787548020236,
+      "productionHistoricalRawSha256": "1443b94ffcb943b1286edadf5f024b5887974359e1cc956f3e2f33efee3148c1",
+      "lockedSourceRawSha256": "196b972763224ea08dae35b5857cb2c34b2bd7a6c6c16ca432606e0ec110b61f",
+      "reviewedCheckoutRawSha256": "1443b94ffcb943b1286edadf5f024b5887974359e1cc956f3e2f33efee3148c1",
+      "normalizedContentSha256": "196b972763224ea08dae35b5857cb2c34b2bd7a6c6c16ca432606e0ec110b61f",
+      "acceptedSourceRawSha256": [
+        "1443b94ffcb943b1286edadf5f024b5887974359e1cc956f3e2f33efee3148c1",
+        "196b972763224ea08dae35b5857cb2c34b2bd7a6c6c16ca432606e0ec110b61f"
+      ],
+      "provenance": {
+        "sourceCommit": "b23f3814ff8f16b4baf5c1d686e290a8182183d5",
+        "retainedArtifact": "/srv/answer-mystery/releases/gate13-stage2b-4e8efcc26d98bf7e-linux9/migration-gate13-4e8efcc26d98bf7e-linux9.tar.gz",
+        "retainedArtifactSha256": "5106066c56bba8b2678f1442e81bed90c5e6111ffcb3e9e309ef75915f8a8210",
+        "savedEvidenceSha256": "eecd6ac069ef1aa8d13b3d205339755456a8551721a9134ce62ccd22c25ceafc"
+      },
+      "reason": "Only confirmed CRLF/LF byte equivalence; all other SQL bytes including comments remain exact.",
+      "acceptanceStatus": "EVIDENCE_VERIFIED_CANDIDATE_REVIEW_PENDING"
+    },
+    {
+      "migrationId": "0003_bumpy_scarecrow",
+      "index": 3,
+      "timestamp": 1787551550530,
+      "productionHistoricalRawSha256": "8a33025cd0c2ab2019e120c9d59fe36d02dc2c43b7db04a46b11ee8af4554052",
+      "lockedSourceRawSha256": "6d28499e1ecc1f717d7af3a91345e35f79a331587895388abc172f516333f66b",
+      "reviewedCheckoutRawSha256": "8a33025cd0c2ab2019e120c9d59fe36d02dc2c43b7db04a46b11ee8af4554052",
+      "normalizedContentSha256": "6d28499e1ecc1f717d7af3a91345e35f79a331587895388abc172f516333f66b",
+      "acceptedSourceRawSha256": [
+        "6d28499e1ecc1f717d7af3a91345e35f79a331587895388abc172f516333f66b",
+        "8a33025cd0c2ab2019e120c9d59fe36d02dc2c43b7db04a46b11ee8af4554052"
+      ],
+      "provenance": {
+        "sourceCommit": "b23f3814ff8f16b4baf5c1d686e290a8182183d5",
+        "retainedArtifact": "/srv/answer-mystery/releases/gate13-stage2b-4e8efcc26d98bf7e-linux9/migration-gate13-4e8efcc26d98bf7e-linux9.tar.gz",
+        "retainedArtifactSha256": "5106066c56bba8b2678f1442e81bed90c5e6111ffcb3e9e309ef75915f8a8210",
+        "savedEvidenceSha256": "eecd6ac069ef1aa8d13b3d205339755456a8551721a9134ce62ccd22c25ceafc"
+      },
+      "reason": "Only confirmed CRLF/LF byte equivalence; all other SQL bytes including comments remain exact.",
+      "acceptanceStatus": "EVIDENCE_VERIFIED_CANDIDATE_REVIEW_PENDING"
+    },
+    {
+      "migrationId": "0004_stiff_vapor",
+      "index": 4,
+      "timestamp": 1787562964943,
+      "productionHistoricalRawSha256": "27d9b6bc66d336ba9242b8bcc8c50e606ac9659319969413a6d0925e52fe6189",
+      "lockedSourceRawSha256": "d88acee546d660051c9e3b2ae7e4c2529a43a5daf604e6a2c26cfacb591efe02",
+      "reviewedCheckoutRawSha256": "27d9b6bc66d336ba9242b8bcc8c50e606ac9659319969413a6d0925e52fe6189",
+      "normalizedContentSha256": "d88acee546d660051c9e3b2ae7e4c2529a43a5daf604e6a2c26cfacb591efe02",
+      "acceptedSourceRawSha256": [
+        "27d9b6bc66d336ba9242b8bcc8c50e606ac9659319969413a6d0925e52fe6189",
+        "d88acee546d660051c9e3b2ae7e4c2529a43a5daf604e6a2c26cfacb591efe02"
+      ],
+      "provenance": {
+        "sourceCommit": "b23f3814ff8f16b4baf5c1d686e290a8182183d5",
+        "retainedArtifact": "/srv/answer-mystery/releases/gate13-stage2b-4e8efcc26d98bf7e-linux9/migration-gate13-4e8efcc26d98bf7e-linux9.tar.gz",
+        "retainedArtifactSha256": "5106066c56bba8b2678f1442e81bed90c5e6111ffcb3e9e309ef75915f8a8210",
+        "savedEvidenceSha256": "eecd6ac069ef1aa8d13b3d205339755456a8551721a9134ce62ccd22c25ceafc"
+      },
+      "reason": "Only confirmed CRLF/LF byte equivalence; all other SQL bytes including comments remain exact.",
+      "acceptanceStatus": "EVIDENCE_VERIFIED_CANDIDATE_REVIEW_PENDING"
+    },
+    {
+      "migrationId": "0005_abnormal_joystick",
+      "index": 5,
+      "timestamp": 1787568620731,
+      "productionHistoricalRawSha256": "bc9e7c522058e9b10c55ead41a94d3172b78d772e630bb5f99ce0654bf574c33",
+      "lockedSourceRawSha256": "3b95814c61d3baf5feb6f6ef5f4a2e9d7566e645c848c76bb3893a3adf621d44",
+      "reviewedCheckoutRawSha256": "bc9e7c522058e9b10c55ead41a94d3172b78d772e630bb5f99ce0654bf574c33",
+      "normalizedContentSha256": "3b95814c61d3baf5feb6f6ef5f4a2e9d7566e645c848c76bb3893a3adf621d44",
+      "acceptedSourceRawSha256": [
+        "3b95814c61d3baf5feb6f6ef5f4a2e9d7566e645c848c76bb3893a3adf621d44",
+        "bc9e7c522058e9b10c55ead41a94d3172b78d772e630bb5f99ce0654bf574c33"
+      ],
+      "provenance": {
+        "sourceCommit": "b23f3814ff8f16b4baf5c1d686e290a8182183d5",
+        "retainedArtifact": "/srv/answer-mystery/releases/gate13-stage2b-4e8efcc26d98bf7e-linux9/migration-gate13-4e8efcc26d98bf7e-linux9.tar.gz",
+        "retainedArtifactSha256": "5106066c56bba8b2678f1442e81bed90c5e6111ffcb3e9e309ef75915f8a8210",
+        "savedEvidenceSha256": "eecd6ac069ef1aa8d13b3d205339755456a8551721a9134ce62ccd22c25ceafc"
+      },
+      "reason": "Only confirmed CRLF/LF byte equivalence; all other SQL bytes including comments remain exact.",
+      "acceptanceStatus": "EVIDENCE_VERIFIED_CANDIDATE_REVIEW_PENDING"
+    },
+    {
+      "migrationId": "0006_low_nico_minoru",
+      "index": 6,
+      "timestamp": 1787569568016,
+      "productionHistoricalRawSha256": "1638d92d24497e8879b6f8571a87d492216ecfd0fa1df8d452760290fe98373f",
+      "lockedSourceRawSha256": "8b5c8bbf172ae93400562adeab2be993082a80fc4e25b858e5e8408e0e9137f7",
+      "reviewedCheckoutRawSha256": "1638d92d24497e8879b6f8571a87d492216ecfd0fa1df8d452760290fe98373f",
+      "normalizedContentSha256": "8b5c8bbf172ae93400562adeab2be993082a80fc4e25b858e5e8408e0e9137f7",
+      "acceptedSourceRawSha256": [
+        "1638d92d24497e8879b6f8571a87d492216ecfd0fa1df8d452760290fe98373f",
+        "8b5c8bbf172ae93400562adeab2be993082a80fc4e25b858e5e8408e0e9137f7"
+      ],
+      "provenance": {
+        "sourceCommit": "b23f3814ff8f16b4baf5c1d686e290a8182183d5",
+        "retainedArtifact": "/srv/answer-mystery/releases/gate13-stage2b-4e8efcc26d98bf7e-linux9/migration-gate13-4e8efcc26d98bf7e-linux9.tar.gz",
+        "retainedArtifactSha256": "5106066c56bba8b2678f1442e81bed90c5e6111ffcb3e9e309ef75915f8a8210",
+        "savedEvidenceSha256": "eecd6ac069ef1aa8d13b3d205339755456a8551721a9134ce62ccd22c25ceafc"
+      },
+      "reason": "Only confirmed CRLF/LF byte equivalence; all other SQL bytes including comments remain exact.",
+      "acceptanceStatus": "EVIDENCE_VERIFIED_CANDIDATE_REVIEW_PENDING"
+    },
+    {
+      "migrationId": "0007_burly_forgotten_one",
+      "index": 7,
+      "timestamp": 1787851366504,
+      "productionHistoricalRawSha256": "6f8dd7ae639eebaad0894c0c760ded3404a7153b557571c6848dec298194e22b",
+      "lockedSourceRawSha256": "5a22f3735d08838c2240531ab9a1678ab34f5abe06466dcef90ddedb03db15e0",
+      "reviewedCheckoutRawSha256": "6f8dd7ae639eebaad0894c0c760ded3404a7153b557571c6848dec298194e22b",
+      "normalizedContentSha256": "5a22f3735d08838c2240531ab9a1678ab34f5abe06466dcef90ddedb03db15e0",
+      "acceptedSourceRawSha256": [
+        "5a22f3735d08838c2240531ab9a1678ab34f5abe06466dcef90ddedb03db15e0",
+        "6f8dd7ae639eebaad0894c0c760ded3404a7153b557571c6848dec298194e22b"
+      ],
+      "provenance": {
+        "sourceCommit": "b23f3814ff8f16b4baf5c1d686e290a8182183d5",
+        "retainedArtifact": "/srv/answer-mystery/releases/gate13-stage2b-4e8efcc26d98bf7e-linux9/migration-gate13-4e8efcc26d98bf7e-linux9.tar.gz",
+        "retainedArtifactSha256": "5106066c56bba8b2678f1442e81bed90c5e6111ffcb3e9e309ef75915f8a8210",
+        "savedEvidenceSha256": "eecd6ac069ef1aa8d13b3d205339755456a8551721a9134ce62ccd22c25ceafc"
+      },
+      "reason": "Only confirmed CRLF/LF byte equivalence; all other SQL bytes including comments remain exact.",
+      "acceptanceStatus": "EVIDENCE_VERIFIED_CANDIDATE_REVIEW_PENDING"
+    },
+    {
+      "migrationId": "0008_curved_synch",
+      "index": 8,
+      "timestamp": 1787851759733,
+      "productionHistoricalRawSha256": "26c7ad29dbbb34c1659b6eb0a97bcd34dc5fea535548625643ed53c372e5d00c",
+      "lockedSourceRawSha256": "012dccfbf5a1cb5736cc9de4de512b8cc434186519b58ab155fc6fd0a598f79c",
+      "reviewedCheckoutRawSha256": "26c7ad29dbbb34c1659b6eb0a97bcd34dc5fea535548625643ed53c372e5d00c",
+      "normalizedContentSha256": "012dccfbf5a1cb5736cc9de4de512b8cc434186519b58ab155fc6fd0a598f79c",
+      "acceptedSourceRawSha256": [
+        "012dccfbf5a1cb5736cc9de4de512b8cc434186519b58ab155fc6fd0a598f79c",
+        "26c7ad29dbbb34c1659b6eb0a97bcd34dc5fea535548625643ed53c372e5d00c"
+      ],
+      "provenance": {
+        "sourceCommit": "b23f3814ff8f16b4baf5c1d686e290a8182183d5",
+        "retainedArtifact": "/srv/answer-mystery/releases/gate13-stage2b-4e8efcc26d98bf7e-linux9/migration-gate13-4e8efcc26d98bf7e-linux9.tar.gz",
+        "retainedArtifactSha256": "5106066c56bba8b2678f1442e81bed90c5e6111ffcb3e9e309ef75915f8a8210",
+        "savedEvidenceSha256": "eecd6ac069ef1aa8d13b3d205339755456a8551721a9134ce62ccd22c25ceafc"
+      },
+      "reason": "Only confirmed CRLF/LF byte equivalence; all other SQL bytes including comments remain exact.",
+      "acceptanceStatus": "EVIDENCE_VERIFIED_CANDIDATE_REVIEW_PENDING"
+    },
+    {
+      "migrationId": "0009_large_network",
+      "index": 9,
+      "timestamp": 1787910326857,
+      "productionHistoricalRawSha256": "4d975a739d6ece92edf80400c44b6228bfef2cc9b40e2df6e76da3022c24ac81",
+      "lockedSourceRawSha256": "dbcb049c7a13850e7b85e14d181f0e72bde6bcaa87f4384a0a391aec24016b47",
+      "reviewedCheckoutRawSha256": "4d975a739d6ece92edf80400c44b6228bfef2cc9b40e2df6e76da3022c24ac81",
+      "normalizedContentSha256": "dbcb049c7a13850e7b85e14d181f0e72bde6bcaa87f4384a0a391aec24016b47",
+      "acceptedSourceRawSha256": [
+        "4d975a739d6ece92edf80400c44b6228bfef2cc9b40e2df6e76da3022c24ac81",
+        "dbcb049c7a13850e7b85e14d181f0e72bde6bcaa87f4384a0a391aec24016b47"
+      ],
+      "provenance": {
+        "sourceCommit": "b23f3814ff8f16b4baf5c1d686e290a8182183d5",
+        "retainedArtifact": "/srv/answer-mystery/releases/gate13-stage2b-4e8efcc26d98bf7e-linux9/migration-gate13-4e8efcc26d98bf7e-linux9.tar.gz",
+        "retainedArtifactSha256": "5106066c56bba8b2678f1442e81bed90c5e6111ffcb3e9e309ef75915f8a8210",
+        "savedEvidenceSha256": "eecd6ac069ef1aa8d13b3d205339755456a8551721a9134ce62ccd22c25ceafc"
+      },
+      "reason": "Only confirmed CRLF/LF byte equivalence; all other SQL bytes including comments remain exact.",
+      "acceptanceStatus": "EVIDENCE_VERIFIED_CANDIDATE_REVIEW_PENDING"
+    },
+    {
+      "migrationId": "0010_curvy_molecule_man",
+      "index": 10,
+      "timestamp": 1788054286296,
+      "productionHistoricalRawSha256": "d6a5538649d399bbbea76a5360ce003c17d02e49f4d72247452fb4384f20cfef",
+      "lockedSourceRawSha256": "28ac2cc2c1693af75bfb27a3483b8e3ce81805e7cbbc8dad3e0a1ad111c32552",
+      "reviewedCheckoutRawSha256": "d6a5538649d399bbbea76a5360ce003c17d02e49f4d72247452fb4384f20cfef",
+      "normalizedContentSha256": "28ac2cc2c1693af75bfb27a3483b8e3ce81805e7cbbc8dad3e0a1ad111c32552",
+      "acceptedSourceRawSha256": [
+        "28ac2cc2c1693af75bfb27a3483b8e3ce81805e7cbbc8dad3e0a1ad111c32552",
+        "d6a5538649d399bbbea76a5360ce003c17d02e49f4d72247452fb4384f20cfef"
+      ],
+      "provenance": {
+        "sourceCommit": "b23f3814ff8f16b4baf5c1d686e290a8182183d5",
+        "retainedArtifact": "/srv/answer-mystery/releases/gate13-stage2b-4e8efcc26d98bf7e-linux9/migration-gate13-4e8efcc26d98bf7e-linux9.tar.gz",
+        "retainedArtifactSha256": "5106066c56bba8b2678f1442e81bed90c5e6111ffcb3e9e309ef75915f8a8210",
+        "savedEvidenceSha256": "eecd6ac069ef1aa8d13b3d205339755456a8551721a9134ce62ccd22c25ceafc"
+      },
+      "reason": "Only confirmed CRLF/LF byte equivalence; all other SQL bytes including comments remain exact.",
+      "acceptanceStatus": "EVIDENCE_VERIFIED_CANDIDATE_REVIEW_PENDING"
+    },
+    {
+      "migrationId": "0011_mysterious_gamora",
+      "index": 11,
+      "timestamp": 1788113822359,
+      "productionHistoricalRawSha256": "e4cee56bc867dca0b079fd7072c899d7a766ee4ededef09055cb7ce2c390325f",
+      "lockedSourceRawSha256": "2b0095aaa2efc66123e647f5e8830329a96cc0a4816b72da90b849386110e45a",
+      "reviewedCheckoutRawSha256": "e4cee56bc867dca0b079fd7072c899d7a766ee4ededef09055cb7ce2c390325f",
+      "normalizedContentSha256": "2b0095aaa2efc66123e647f5e8830329a96cc0a4816b72da90b849386110e45a",
+      "acceptedSourceRawSha256": [
+        "2b0095aaa2efc66123e647f5e8830329a96cc0a4816b72da90b849386110e45a",
+        "e4cee56bc867dca0b079fd7072c899d7a766ee4ededef09055cb7ce2c390325f"
+      ],
+      "provenance": {
+        "sourceCommit": "b23f3814ff8f16b4baf5c1d686e290a8182183d5",
+        "retainedArtifact": "/srv/answer-mystery/releases/gate13-stage2b-4e8efcc26d98bf7e-linux9/migration-gate13-4e8efcc26d98bf7e-linux9.tar.gz",
+        "retainedArtifactSha256": "5106066c56bba8b2678f1442e81bed90c5e6111ffcb3e9e309ef75915f8a8210",
+        "savedEvidenceSha256": "eecd6ac069ef1aa8d13b3d205339755456a8551721a9134ce62ccd22c25ceafc"
+      },
+      "reason": "Only confirmed CRLF/LF byte equivalence; all other SQL bytes including comments remain exact.",
+      "acceptanceStatus": "EVIDENCE_VERIFIED_CANDIDATE_REVIEW_PENDING"
+    },
+    {
+      "migrationId": "0012_gate_11_release_hardening",
+      "index": 12,
+      "timestamp": 1788912000000,
+      "productionHistoricalRawSha256": "5f22d85c773b62a31d09dcd73c0093334a4d7a62ed6974ac34cf140546722e60",
+      "lockedSourceRawSha256": "62b5b9b3b24bf5ecf2719f2b72a741b50014c8ed9b91e87f8ca7c563d9040423",
+      "reviewedCheckoutRawSha256": "5f22d85c773b62a31d09dcd73c0093334a4d7a62ed6974ac34cf140546722e60",
+      "normalizedContentSha256": "62b5b9b3b24bf5ecf2719f2b72a741b50014c8ed9b91e87f8ca7c563d9040423",
+      "acceptedSourceRawSha256": [
+        "5f22d85c773b62a31d09dcd73c0093334a4d7a62ed6974ac34cf140546722e60",
+        "62b5b9b3b24bf5ecf2719f2b72a741b50014c8ed9b91e87f8ca7c563d9040423"
+      ],
+      "provenance": {
+        "sourceCommit": "b23f3814ff8f16b4baf5c1d686e290a8182183d5",
+        "retainedArtifact": "/srv/answer-mystery/releases/gate13-stage2b-4e8efcc26d98bf7e-linux9/migration-gate13-4e8efcc26d98bf7e-linux9.tar.gz",
+        "retainedArtifactSha256": "5106066c56bba8b2678f1442e81bed90c5e6111ffcb3e9e309ef75915f8a8210",
+        "savedEvidenceSha256": "eecd6ac069ef1aa8d13b3d205339755456a8551721a9134ce62ccd22c25ceafc"
+      },
+      "reason": "Only confirmed CRLF/LF byte equivalence; all other SQL bytes including comments remain exact.",
+      "acceptanceStatus": "EVIDENCE_VERIFIED_CANDIDATE_REVIEW_PENDING"
+    },
+    {
+      "migrationId": "0013_gate_12_production_release_candidate",
+      "index": 13,
+      "timestamp": 1788998400000,
+      "productionHistoricalRawSha256": "0cc78975c733a0bf4a07eea71bf7cd0cbade4a322822718989dfdc61b0f88e1f",
+      "lockedSourceRawSha256": "5f11bff963e895d7abb064fec7d14e7a5fa00a353fcfd0044283ec3526df870a",
+      "reviewedCheckoutRawSha256": "0cc78975c733a0bf4a07eea71bf7cd0cbade4a322822718989dfdc61b0f88e1f",
+      "normalizedContentSha256": "5f11bff963e895d7abb064fec7d14e7a5fa00a353fcfd0044283ec3526df870a",
+      "acceptedSourceRawSha256": [
+        "0cc78975c733a0bf4a07eea71bf7cd0cbade4a322822718989dfdc61b0f88e1f",
+        "5f11bff963e895d7abb064fec7d14e7a5fa00a353fcfd0044283ec3526df870a"
+      ],
+      "provenance": {
+        "sourceCommit": "b23f3814ff8f16b4baf5c1d686e290a8182183d5",
+        "retainedArtifact": "/srv/answer-mystery/releases/gate13-stage2b-4e8efcc26d98bf7e-linux9/migration-gate13-4e8efcc26d98bf7e-linux9.tar.gz",
+        "retainedArtifactSha256": "5106066c56bba8b2678f1442e81bed90c5e6111ffcb3e9e309ef75915f8a8210",
+        "savedEvidenceSha256": "eecd6ac069ef1aa8d13b3d205339755456a8551721a9134ce62ccd22c25ceafc"
+      },
+      "reason": "Only confirmed CRLF/LF byte equivalence; all other SQL bytes including comments remain exact.",
+      "acceptanceStatus": "EVIDENCE_VERIFIED_CANDIDATE_REVIEW_PENDING"
+    },
+    {
+      "migrationId": "0014_gate_13_web_credentials",
+      "index": 14,
+      "timestamp": 1789874359958,
+      "productionHistoricalRawSha256": "76ecb2bd6c69886a741db6bedf5e135026d88b75dfa001349b714d1b6fe458f1",
+      "lockedSourceRawSha256": "76ecb2bd6c69886a741db6bedf5e135026d88b75dfa001349b714d1b6fe458f1",
+      "reviewedCheckoutRawSha256": "63ef433e2c31694145a56cc32846331165bd18b50cde07b415d456d186c1517d",
+      "normalizedContentSha256": "76ecb2bd6c69886a741db6bedf5e135026d88b75dfa001349b714d1b6fe458f1",
+      "acceptedSourceRawSha256": [
+        "63ef433e2c31694145a56cc32846331165bd18b50cde07b415d456d186c1517d",
+        "76ecb2bd6c69886a741db6bedf5e135026d88b75dfa001349b714d1b6fe458f1"
+      ],
+      "provenance": {
+        "sourceCommit": "b23f3814ff8f16b4baf5c1d686e290a8182183d5",
+        "retainedArtifact": "/srv/answer-mystery/releases/gate13-stage2b-4e8efcc26d98bf7e-linux9/migration-gate13-4e8efcc26d98bf7e-linux9.tar.gz",
+        "retainedArtifactSha256": "5106066c56bba8b2678f1442e81bed90c5e6111ffcb3e9e309ef75915f8a8210",
+        "savedEvidenceSha256": "eecd6ac069ef1aa8d13b3d205339755456a8551721a9134ce62ccd22c25ceafc"
+      },
+      "reason": "Only confirmed CRLF/LF byte equivalence; all other SQL bytes including comments remain exact.",
+      "acceptanceStatus": "EVIDENCE_VERIFIED_CANDIDATE_REVIEW_PENDING"
+    },
+    {
+      "migrationId": "0015_gate_13_data_lifecycle",
+      "index": 15,
+      "timestamp": 1789910577185,
+      "productionHistoricalRawSha256": "ae1ebac25b0ec03b12ec75b551d7671084291bb0b478305c7b99bbc4eabfdbb6",
+      "lockedSourceRawSha256": "ae1ebac25b0ec03b12ec75b551d7671084291bb0b478305c7b99bbc4eabfdbb6",
+      "reviewedCheckoutRawSha256": "ee122446beb2608afc28a18d2baddac66937ccae79d6538758d4810c2de2b338",
+      "normalizedContentSha256": "ae1ebac25b0ec03b12ec75b551d7671084291bb0b478305c7b99bbc4eabfdbb6",
+      "acceptedSourceRawSha256": [
+        "ae1ebac25b0ec03b12ec75b551d7671084291bb0b478305c7b99bbc4eabfdbb6",
+        "ee122446beb2608afc28a18d2baddac66937ccae79d6538758d4810c2de2b338"
+      ],
+      "provenance": {
+        "sourceCommit": "b23f3814ff8f16b4baf5c1d686e290a8182183d5",
+        "retainedArtifact": "/srv/answer-mystery/releases/gate13-stage2b-4e8efcc26d98bf7e-linux9/migration-gate13-4e8efcc26d98bf7e-linux9.tar.gz",
+        "retainedArtifactSha256": "5106066c56bba8b2678f1442e81bed90c5e6111ffcb3e9e309ef75915f8a8210",
+        "savedEvidenceSha256": "eecd6ac069ef1aa8d13b3d205339755456a8551721a9134ce62ccd22c25ceafc"
+      },
+      "reason": "Only confirmed CRLF/LF byte equivalence; all other SQL bytes including comments remain exact.",
+      "acceptanceStatus": "EVIDENCE_VERIFIED_CANDIDATE_REVIEW_PENDING"
+    },
+    {
+      "migrationId": "0016_gate_13_f3_web_funnel",
+      "index": 16,
+      "timestamp": 1789953108335,
+      "productionHistoricalRawSha256": "e2936a81be2596542a96a5078d387c0bf35b9e7ab2fee00011a10897f5af259a",
+      "lockedSourceRawSha256": "e2936a81be2596542a96a5078d387c0bf35b9e7ab2fee00011a10897f5af259a",
+      "reviewedCheckoutRawSha256": "96682e0628dde408bcceea3d826696196254a991df5c275b6aae19c6336a0a2c",
+      "normalizedContentSha256": "e2936a81be2596542a96a5078d387c0bf35b9e7ab2fee00011a10897f5af259a",
+      "acceptedSourceRawSha256": [
+        "96682e0628dde408bcceea3d826696196254a991df5c275b6aae19c6336a0a2c",
+        "e2936a81be2596542a96a5078d387c0bf35b9e7ab2fee00011a10897f5af259a"
+      ],
+      "provenance": {
+        "sourceCommit": "b23f3814ff8f16b4baf5c1d686e290a8182183d5",
+        "retainedArtifact": "/srv/answer-mystery/releases/gate13-stage2b-4e8efcc26d98bf7e-linux9/migration-gate13-4e8efcc26d98bf7e-linux9.tar.gz",
+        "retainedArtifactSha256": "5106066c56bba8b2678f1442e81bed90c5e6111ffcb3e9e309ef75915f8a8210",
+        "savedEvidenceSha256": "eecd6ac069ef1aa8d13b3d205339755456a8551721a9134ce62ccd22c25ceafc"
+      },
+      "reason": "Only confirmed CRLF/LF byte equivalence; all other SQL bytes including comments remain exact.",
+      "acceptanceStatus": "EVIDENCE_VERIFIED_CANDIDATE_REVIEW_PENDING"
+    }
+  ]
+}

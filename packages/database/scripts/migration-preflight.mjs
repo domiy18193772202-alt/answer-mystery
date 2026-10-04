@@ -32,6 +32,8 @@ export function evaluateProductionMigrationPreflight(status, plan) {
     appliedMigrationCount: status.appliedMigrationCount,
     pendingMigrations: status.pendingMigrations,
     current: status.compatible,
+    CURRENT: plan.entries[status.appliedMigrationCount - 1]?.tag.slice(0, 4) ?? null,
+    pendingCount: status.pendingMigrations.length,
   };
 }
 

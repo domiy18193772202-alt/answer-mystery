@@ -7,6 +7,8 @@ export interface ProductionMigrationPreflight {
   readonly appliedMigrationCount: number;
   readonly pendingMigrations: readonly string[];
   readonly current: boolean;
+  readonly CURRENT: string | null;
+  readonly pendingCount: number;
 }
 
 export function evaluateProductionMigrationPreflight(

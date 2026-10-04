@@ -1,0 +1,30 @@
+[Unit]
+Description=Answer Mystery Studio production candidate
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=answer_mystery_app
+Group=answer_mystery_app
+WorkingDirectory=/srv/answer-mystery/candidate-schema18
+EnvironmentFile=/etc/answer-mystery/studio.env
+Environment=NODE_ENV=production
+Environment=HOSTNAME=127.0.0.1
+Environment=PORT=3001
+ExecStart=/usr/local/bin/node scripts/gate-14b/start-production-runtime.mjs studio
+Restart=on-failure
+RestartSec=5s
+TimeoutStartSec=45s
+TimeoutStopSec=15s
+KillMode=control-group
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/answer-mystery/candidate-schema18/studio/apps/studio/.next/cache
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=answer-mystery-studio-candidate
+
+[Install]
+WantedBy=multi-user.target
