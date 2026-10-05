@@ -38,9 +38,12 @@ export function assertStudioRequest(request: Request): void {
   const config = getStudioRuntime().config;
   if (config.environment !== 'production') return;
   const expected = new URL(config.appOrigin);
+  const forwardedProtocol = request.headers.get('x-forwarded-proto');
   if (
     request.headers.get('host') !== expected.host ||
-    request.headers.get('x-forwarded-proto') !== 'https' ||
+    (expected.protocol === 'https:'
+      ? forwardedProtocol !== 'https'
+      : forwardedProtocol !== null && forwardedProtocol !== 'http') ||
     (request.headers.has('x-forwarded-host') &&
       request.headers.get('x-forwarded-host') !== expected.host)
   )

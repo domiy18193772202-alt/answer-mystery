@@ -56,7 +56,7 @@ describe('Gate14B fixed Git source preparation', () => {
     (schema) => {
       const provenance = verifyPreparedSource({ root: prepared(schema), schema });
       expect(provenance.baselineCommit).toBe(LOCKED_GIT_BASES[schema]);
-      expect(provenance.sourceFileCount).toBe(schema === 'schema17' ? 597 : 621);
+      expect(provenance.sourceFileCount).toBe(schema === 'schema17' ? 603 : 626);
       expect(existsSync(join(prepared(schema), 'source-provenance.json'))).toBe(true);
       const manifest = JSON.parse(
         readFileSync(join(prepared(schema), 'source-manifest.json'), 'utf8'),
@@ -141,12 +141,12 @@ describe('Gate14B fixed Git source preparation', () => {
         .sourceSnapshotSha256,
     });
   }, 30000);
-  it('preserves the accepted Git bases and schema semantics with only the authorized recovery overlay change', () => {
+  it('preserves accepted Git bases and database inputs with only the authorized Studio identity overlays', () => {
     const prior = spawnSync(
       'git',
       [
         'show',
-        '0d47f9c1794df287d04d18ba9cee9e62caa67fd6:scripts/gate-14b/packaging-source-contract.json',
+        '658bcbd7e1d2a486c1b522378019890d04ccd445:scripts/gate-14b/packaging-source-contract.json',
       ],
       { cwd: repository, encoding: 'utf8' },
     );
@@ -159,13 +159,21 @@ describe('Gate14B fixed Git source preparation', () => {
       expect(target.baseFiles).toEqual(accepted.targets[schema].baseFiles);
       expect(target.baseManifestIdentity).toBe(accepted.targets[schema].baseManifestIdentity);
       expect(target.builderSchema).toBe(accepted.targets[schema].builderSchema);
-      expect(target.sourceFileCount).toBe(accepted.targets[schema].sourceFileCount + 2);
+      expect(target.sourceFileCount).toBe(
+        accepted.targets[schema].sourceFileCount + (schema === 'schema17' ? 6 : 5),
+      );
     }
     const hotfixPaths = [
-      'apps/client/app/_server/config.ts',
+      'apps/studio/app/_server/config.ts',
+      'apps/studio/app/_server/http.ts',
+      'apps/studio/app/api/studio/identity/route.ts',
+      'apps/studio/app/api/studio/session/route.ts',
       'scripts/gate-14b/production-runtime-contract.mjs',
-      'scripts/gate-14b/recovery-database-port-contract.d.mts',
-      'scripts/gate-14b/recovery-database-port-contract.mjs',
+      'scripts/gate-14b/studio-operator-access.d.mts',
+      'scripts/gate-14b/studio-operator-access.mjs',
+      'scripts/gate-14b/studio-operator-gateway.d.mts',
+      'scripts/gate-14b/studio-operator-gateway.mjs',
+      'scripts/gate-14b/answer-mystery-studio-gateway.service.template',
     ];
     expect(current.overlays.filter((file) => !hotfixPaths.includes(file.path))).toEqual(
       accepted.overlays.filter((file: { path: string }) => !hotfixPaths.includes(file.path)),
@@ -178,7 +186,7 @@ describe('Gate14B fixed Git source preparation', () => {
     expect(source.sourceSnapshotSha256).toBe(current.targets.schema17.sourceSnapshotSha256);
     expect(source.sourceSnapshotSha256).not.toBe(accepted.targets.schema17.sourceSnapshotSha256);
   });
-  it('includes the exact accepted R2 bytes for all eighteen runtime changes', () => {
+  it('preserves accepted R2 inputs except the explicitly declared Studio identity overlays', () => {
     const paths = [
       'apps/client/app/[...slug]/page.tsx',
       'apps/client/app/_lib/use-published-guest-attempt.ts',
@@ -206,9 +214,16 @@ describe('Gate14B fixed Git source preparation', () => {
         cwd: repository,
       });
       expect(committed.status).toBe(0);
-      expect(readFileSync(join(prepared('schema18'), filename))).toEqual(committed.stdout);
+      const studioOverlay = [
+        'apps/studio/app/_server/config.ts',
+        'apps/studio/app/api/studio/identity/route.ts',
+      ].includes(filename)
+        ? loadSourceContract().overlays.find((file) => file.path === filename)
+        : undefined;
+      const expected = studioOverlay ? Buffer.from(studioOverlay.content) : committed.stdout;
+      expect(readFileSync(join(prepared('schema18'), filename))).toEqual(expected);
       expect(source.sourceFiles.find((file) => file.path === filename)?.sha256).toBe(
-        hash(committed.stdout),
+        hash(expected),
       );
     }
   });
@@ -319,7 +334,7 @@ describe('Gate14B source admission fails closed', () => {
   it.each([
     'apps/client/app/_server/public-entry.ts',
     'apps/client/app/closed-launch.tsx',
-    'apps/studio/app/api/studio/identity/route.ts',
+    'apps/studio/app/_server/runtime.ts',
     'packages/application/src/studio-auth-service.ts',
     'packages/database/src/postgres/studio-repositories.ts',
     'packages/domain/src/studio-authoring/rbac.ts',

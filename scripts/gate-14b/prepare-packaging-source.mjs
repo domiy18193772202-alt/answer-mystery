@@ -22,6 +22,10 @@ export const LOCKED_GIT_BASES = Object.freeze({
 const overlayPaths = [
   'apps/client/app/_server/config.ts',
   'apps/client/next-env.d.ts',
+  'apps/studio/app/_server/config.ts',
+  'apps/studio/app/_server/http.ts',
+  'apps/studio/app/api/studio/identity/route.ts',
+  'apps/studio/app/api/studio/session/route.ts',
   'apps/studio/next-env.d.ts',
   'apps/studio/next.config.ts',
   'packages/database/historical-migration-provenance.json',
@@ -32,12 +36,17 @@ const overlayPaths = [
   'packages/database/scripts/migration-support.mjs',
   'packages/database/scripts/target-migration.d.mts',
   'packages/database/scripts/target-migration.mjs',
+  'scripts/gate-14b/answer-mystery-studio-gateway.service.template',
   'scripts/gate-14b/answer-mystery-studio.service.template',
   'scripts/gate-14b/production-runtime-contract.d.mts',
   'scripts/gate-14b/production-runtime-contract.mjs',
   'scripts/gate-14b/recovery-database-port-contract.d.mts',
   'scripts/gate-14b/recovery-database-port-contract.mjs',
   'scripts/gate-14b/start-production-runtime.mjs',
+  'scripts/gate-14b/studio-operator-access.d.mts',
+  'scripts/gate-14b/studio-operator-access.mjs',
+  'scripts/gate-14b/studio-operator-gateway.d.mts',
+  'scripts/gate-14b/studio-operator-gateway.mjs',
 ];
 const requiredPaths = [
   'package.json',

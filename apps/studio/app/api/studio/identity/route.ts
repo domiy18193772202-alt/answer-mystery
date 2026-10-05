@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { StudioApplicationError } from '@answer-mystery/application';
 import {
@@ -28,6 +28,19 @@ export async function GET(request: Request) {
   }
 }
 export async function POST(request: Request) {
+  const requestId = randomUUID();
+  const log = (result: string, actor?: { id: string; role: string }) => {
+    process.stderr.write(
+      JSON.stringify({
+        event: 'studio_identity',
+        requestId,
+        result,
+        timestamp: new Date().toISOString(),
+        actorId: actor?.id ?? null,
+        roleSnapshot: actor?.role ?? null,
+      }) + '\n',
+    );
+  };
   try {
     assertExactOrigin(request);
     const state = getStudioRuntime();
@@ -48,8 +61,9 @@ export async function POST(request: Request) {
       const response = privateJson({ ok: true, redirectUrl: redirect.href });
       response.headers.set(
         'set-cookie',
-        `${NONCE_COOKIE}=${nonce}; Path=/api/studio/identity; HttpOnly; SameSite=Strict; Max-Age=300${config.environment === 'production' ? '; Secure' : ''}`,
+        `${NONCE_COOKIE}=${nonce}; Path=/api/studio/identity; HttpOnly; SameSite=Strict; Max-Age=300${config.environment === 'production' && config.appOrigin.startsWith('https:') ? '; Secure' : ''}`,
       );
+      log('CHALLENGE_CREATED');
       return response;
     }
     const nonce = request.headers
@@ -68,15 +82,17 @@ export async function POST(request: Request) {
     const response = privateJson({ ok: true, actor });
     response.headers.append(
       'set-cookie',
-      `${NONCE_COOKIE}=; Path=/api/studio/identity; HttpOnly; SameSite=Strict; Max-Age=0${state.config.environment === 'production' ? '; Secure' : ''}`,
+      `${NONCE_COOKIE}=; Path=/api/studio/identity; HttpOnly; SameSite=Strict; Max-Age=0${state.config.environment === 'production' && state.config.appOrigin.startsWith('https:') ? '; Secure' : ''}`,
     );
     if (session)
       response.headers.append(
         'set-cookie',
-        `${STUDIO_SESSION_COOKIE}=${session.token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=28800${state.config.environment === 'production' ? '; Secure' : ''}`,
+        `${STUDIO_SESSION_COOKIE}=${session.token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=28800${state.config.environment === 'production' && state.config.appOrigin.startsWith('https:') ? '; Secure' : ''}`,
       );
+    log(bootstrap ? 'BOOTSTRAP_SUCCEEDED' : 'LOGIN_SUCCEEDED', actor);
     return response;
   } catch (error) {
+    log('REJECTED');
     return safeRouteError(error);
   }
 }

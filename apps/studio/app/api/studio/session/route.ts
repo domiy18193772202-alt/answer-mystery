@@ -38,7 +38,7 @@ export async function DELETE(request: Request) {
     const response = privateJson({ ok: true });
     response.headers.set(
       'set-cookie',
-      `${STUDIO_SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0${state.config.environment === 'production' ? '; Secure' : ''}`,
+      `${STUDIO_SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0${state.config.environment === 'production' && state.config.appOrigin.startsWith('https:') ? '; Secure' : ''}`,
     );
     return response;
   } catch (error) {

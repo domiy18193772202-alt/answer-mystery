@@ -104,3 +104,10 @@ Runtime artifact SHA256 values may differ between rebuilds; the fixed source dig
 Run direct tests with `pnpm exec vitest run tests/gate14b-packaging-source.test.ts`.
 The Linux artifact and PostgreSQL rehearsals remain separate evidence requirements.
 Passing these checks does not authorize production access, publication, deployment, staging or commit.
+
+The directly authorized Studio identity enablement adds explicit Studio config/HTTP/cookie
+overlays plus the SSH operator gateway, access helper/declaration and service template.
+The resulting source counts are603 (schema17) and626 (schema18); the fixed Git bases and
+all database migration/schema inputs remain unchanged. The builder includes the gateway
+and shared access helper without any signing key. Deployment selects only the new Studio
+and gateway entry points; the accepted running Web artifact stays in place.

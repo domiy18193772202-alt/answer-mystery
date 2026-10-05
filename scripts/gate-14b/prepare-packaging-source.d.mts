@@ -16,7 +16,18 @@ export interface PackagingProvenance {
 export const LOCKED_GIT_BASES: Readonly<Record<PackagingSchema, string>>;
 export function loadSourceContract(filename?: string): {
   overlays: (PackagingFile & { content: string })[];
-  targets: Record<PackagingSchema, { gitBase: string; sourceManifestIdentity: string }>;
+  targets: Record<
+    PackagingSchema,
+    {
+      gitBase: string;
+      sourceManifestIdentity: string;
+      baseFiles: (PackagingFile & { gitBlob: string; mode: string })[];
+      baseManifestIdentity: string;
+      builderSchema: string;
+      sourceFileCount: number;
+      sourceSnapshotSha256: string;
+    }
+  >;
 };
 export function preparePackagingSource(options: {
   repository: string;

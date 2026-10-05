@@ -1,0 +1,29 @@
+[Unit]
+Description=Answer Mystery SSH operator signed identity gateway
+After=network.target
+
+[Service]
+Type=simple
+User=answer_mystery_gateway
+Group=answer_mystery_gateway
+WorkingDirectory=/srv/answer-mystery/studio-identity-current
+ExecStart=/usr/local/bin/node scripts/gate-14b/studio-operator-gateway.mjs serve
+RuntimeDirectory=answer-mystery-studio-gateway
+RuntimeDirectoryMode=0700
+StateDirectory=answer-mystery-studio-gateway
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+InaccessiblePaths=/etc/answer-mystery/studio.env /root/answer-mystery-db-secrets
+RestrictAddressFamilies=AF_UNIX AF_INET
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=answer-mystery-studio-gateway
+
+[Install]
+WantedBy=multi-user.target

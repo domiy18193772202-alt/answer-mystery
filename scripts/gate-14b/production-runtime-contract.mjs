@@ -6,6 +6,7 @@ import {
   productionDatabaseValidationUrl,
   SCHEMA17_RECOVERY_ENV_KEYS,
 } from './recovery-database-port-contract.mjs';
+import { operatorLoopbackAccess } from './studio-operator-access.mjs';
 
 export const CLIENT_REQUIRED_ENV_KEYS = [
   'ANSWER_MYSTERY_APP_ORIGIN',
@@ -42,6 +43,9 @@ export const STUDIO_REQUIRED_ENV_KEYS = [
 export function productionRuntimeContract(app, schema, values = process.env) {
   if (!['client', 'studio'].includes(app) || !['0017', '0018'].includes(schema))
     throw new Error('INVALID_RUNTIME_TARGET');
+  const operatorLoopback = operatorLoopbackAccess(values);
+  if (operatorLoopback && (app !== 'studio' || schema !== '0018'))
+    throw new Error('SSH_OPERATOR_ACCESS_REQUIRES_SCHEMA18_STUDIO');
   const common = [
     'NODE_ENV',
     'ANSWER_MYSTERY_ENV',
@@ -103,6 +107,7 @@ export function productionRuntimeContract(app, schema, values = process.env) {
       ? ['ANSWER_MYSTERY_API_ORIGIN', 'ANSWER_MYSTERY_ASSET_BASE_URL']
       : ['ANSWER_MYSTERY_STUDIO_ORIGIN']),
   ]) {
+    if (operatorLoopback && name === 'ANSWER_MYSTERY_STUDIO_ORIGIN') continue;
     const origin = new URL(values[name]);
     if (
       origin.protocol !== 'https:' ||

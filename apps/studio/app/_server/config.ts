@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { isIP } from 'node:net';
 import { isAbsolute } from 'node:path';
 import { isNonProductionStudioIdentity } from '@answer-mystery/application';
+import { operatorLoopbackAccess } from '../../../../scripts/gate-14b/studio-operator-access.mjs';
 
 export interface StudioIdentityConfig {
   readonly issuer: string;
@@ -125,6 +126,7 @@ export function readStudioServerConfig(values: Values = process.env): StudioServ
         ? 'test'
         : 'development';
   const production = environment === 'production';
+  const operatorLoopback = operatorLoopbackAccess(values);
   if (
     production &&
     (values.ANSWER_MYSTERY_STUDIO_INTERACTIVE_PREVIEW === 'true' ||
@@ -142,7 +144,7 @@ export function readStudioServerConfig(values: Values = process.env): StudioServ
   const appOrigin = origin(
     values.ANSWER_MYSTERY_STUDIO_ORIGIN,
     'http://localhost:3001',
-    production,
+    production && !operatorLoopback,
   );
   const clientOrigin = origin(
     values.ANSWER_MYSTERY_APP_ORIGIN,
@@ -184,14 +186,22 @@ export function readStudioServerConfig(values: Values = process.env): StudioServ
   if (provider && provider !== 'signed_gateway' && provider !== 'disabled')
     throw new Error('Unknown Studio identity provider');
   if (provider === 'signed_gateway') {
-    const issuer = origin(values.STUDIO_IDENTITY_ISSUER, '', production);
+    const issuer = operatorLoopback
+      ? values.STUDIO_IDENTITY_ISSUER!
+      : origin(values.STUDIO_IDENTITY_ISSUER, '', production);
     let login: URL;
     try {
       login = new URL(values.STUDIO_IDENTITY_LOGIN_URL ?? '');
     } catch {
       throw new Error('Studio identity login URL is required');
     }
-    if (login.origin !== issuer || login.username || login.password || login.hash || login.search)
+    if (
+      (!operatorLoopback && login.origin !== issuer) ||
+      login.username ||
+      login.password ||
+      login.hash ||
+      login.search
+    )
       throw new Error('Studio identity login URL must belong to the trusted issuer');
     const publicKey = values.STUDIO_IDENTITY_PUBLIC_KEY ?? '';
     const keyId = values.STUDIO_IDENTITY_KEY_ID ?? '';
