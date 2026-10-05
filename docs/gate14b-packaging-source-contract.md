@@ -26,6 +26,15 @@ Historical migration SQL is always taken directly from the locked Git base and i
 The overlay path set is identical for both targets. The schema17 base has its original schema17 catalog,
 application and Studio identity behavior; schema18 has its schema18 catalog and formal Studio health/identity implementation.
 The contract records each overlay's original base hash, or absence, in the generated provenance.
+Recovery Web requires `ANSWER_MYSTERY_RECOVERY_MODE=SCHEMA17` and
+`ANSWER_MYSTERY_RECOVERY_DATABASE_PORT=5433` to connect to the temporary recovery instance.
+This exception applies only to the schema0017 client wrapper using `SELF_HOSTED_SAME_HOST`,
+the app database role and the exact loopback host `127.0.0.1`. The actual URL must use
+the declared port 5433 or canonical port 5432 after the controlled rollback switch.
+The declaration cannot authorize another host or port, schema0018, Studio or migration tooling.
+All remaining production configuration and database checks still apply. Normal production
+runtime and the formal migration URL contract retain their canonical 5432 restriction.
+
 Recovery Studio requires `STUDIO_RECOVERY_MODE=READ_ONLY`; its locked identity capability remains explicitly not ready.
 Schema18 production requires the formal signed gateway identity configuration.
 
@@ -35,10 +44,16 @@ including public-entry admission, closed launch, bootstrap, its permanent seal a
 Schema18 admission also requires those production entrypoints and their governance/RBAC dependencies,
 even if a forged reduced manifest has internally consistent hashes.
 The three existing Next production overlays remain intentional; the other twelve overlays match the accepted Git bytes.
-The schema17 target, all fifteen overlay payloads and its 595-file source identity remain unchanged:
+At the R3 checkpoint, the schema17 target, all fifteen overlay payloads and its 595-file source identity remained unchanged:
 `9419ea229a15c9666eb044cca09ee7631d070addcba4c6345d1bd08e3312b4e0`.
 The shared contract file and preparer hashes in generated provenance change to record this reviewed tooling revision;
 that provenance change does not change schema17's source bytes or its recovery capability.
+
+The authorized schema17 recovery port hotfix changes only the runtime contract overlay.
+Both fixed Git bases, every base file and all migration/schema inputs remain unchanged;
+the shared overlay and source identities are regenerated to record the new contract bytes.
+Schema17 still contains 595 source files. Its new artifact must carry the new source identity
+and full archive manifest rather than claiming byte identity with the earlier recovery artifact.
 
 ```sh
 node scripts/gate-14b/prepare-packaging-source.mjs \

@@ -141,23 +141,36 @@ describe('Gate14B fixed Git source preparation', () => {
         .sourceSnapshotSha256,
     });
   }, 30000);
-  it('preserves the accepted schema17 target and every shared overlay', () => {
+  it('preserves the accepted Git bases and schema semantics with only the authorized recovery overlay change', () => {
     const prior = spawnSync(
       'git',
-      ['show', LOCKED_GIT_BASES.schema18 + ':scripts/gate-14b/packaging-source-contract.json'],
+      [
+        'show',
+        '74eb268beada0d61c6e09f491fadacf193410a26:scripts/gate-14b/packaging-source-contract.json',
+      ],
       { cwd: repository, encoding: 'utf8' },
     );
     expect(prior.status, prior.stderr).toBe(0);
     const accepted = JSON.parse(prior.stdout);
     const current = loadSourceContract();
-    expect(current.targets.schema17).toEqual(accepted.targets.schema17);
-    expect(current.overlays).toEqual(accepted.overlays);
-    expect(JSON.parse(readFileSync(contractFile, 'utf8')).overlayContractIdentity).toBe(
-      accepted.overlayContractIdentity,
+    for (const schema of ['schema17', 'schema18'] as PackagingSchema[]) {
+      const target = current.targets[schema];
+      expect(target.gitBase).toBe(accepted.targets[schema].gitBase);
+      expect(target.baseFiles).toEqual(accepted.targets[schema].baseFiles);
+      expect(target.baseManifestIdentity).toBe(accepted.targets[schema].baseManifestIdentity);
+      expect(target.builderSchema).toBe(accepted.targets[schema].builderSchema);
+      expect(target.sourceFileCount).toBe(accepted.targets[schema].sourceFileCount);
+    }
+    const hotfixPath = 'scripts/gate-14b/production-runtime-contract.mjs';
+    expect(current.overlays.filter((file) => file.path !== hotfixPath)).toEqual(
+      accepted.overlays.filter((file: { path: string }) => file.path !== hotfixPath),
     );
-    expect(
-      verifyPreparedSource({ root: prepared('schema17'), schema: 'schema17' }).sourceSnapshotSha256,
-    ).toBe('9419ea229a15c9666eb044cca09ee7631d070addcba4c6345d1bd08e3312b4e0');
+    expect(current.overlays.find((file) => file.path === hotfixPath)?.content).toBe(
+      readFileSync(join(repository, hotfixPath), 'utf8'),
+    );
+    const source = verifyPreparedSource({ root: prepared('schema17'), schema: 'schema17' });
+    expect(source.sourceSnapshotSha256).toBe(current.targets.schema17.sourceSnapshotSha256);
+    expect(source.sourceSnapshotSha256).not.toBe(accepted.targets.schema17.sourceSnapshotSha256);
   });
   it('includes the exact accepted R2 bytes for all eighteen runtime changes', () => {
     const paths = [
