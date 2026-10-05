@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import { isIP } from 'node:net';
 import { isAbsolute } from 'node:path';
 import type { OpaqueTokenKey } from '@answer-mystery/auth';
+import requiredSchema from '../../../../packages/database/schema-version.json';
+import { productionDatabaseValidationUrl } from '../../../../scripts/gate-14b/recovery-database-port-contract.mjs';
 
 export type ServerEnvironment = 'development' | 'test' | 'production';
 export type AnswerMysteryEnvironment =
@@ -73,6 +75,8 @@ export interface ServerEnvironmentValues {
   readonly PERSISTENCE?: string;
   readonly DATABASE_URL?: string;
   readonly ANSWER_MYSTERY_DATABASE_HOSTING?: string;
+  readonly ANSWER_MYSTERY_RECOVERY_MODE?: string;
+  readonly ANSWER_MYSTERY_RECOVERY_DATABASE_PORT?: string;
   readonly NODE_EXTRA_CA_CERTS?: string;
   readonly NODE_TLS_REJECT_UNAUTHORIZED?: string;
   readonly GUEST_SESSION_HMAC_KEYS?: string;
@@ -314,6 +318,7 @@ function databaseTlsModeFrom(
   value: string | null,
   production: boolean,
   hosting: DatabaseHosting | null,
+  values: ServerEnvironmentValues,
 ): DatabaseTlsMode {
   if (!value) return 'disable';
   let url: URL;
@@ -325,6 +330,11 @@ function databaseTlsModeFrom(
   }
   const sslModes = url.searchParams.getAll('sslmode');
   if (production) {
+    url = productionDatabaseValidationUrl(
+      'client',
+      requiredSchema.requiredMigrationTag.split('_')[0],
+      values,
+    );
     const hostname = url.hostname.replace(/^\[|\]$/g, '').toLowerCase();
     const selfHosted = hosting === 'SELF_HOSTED_SAME_HOST';
     if (
@@ -607,7 +617,7 @@ export function loadServerRuntimeConfig(
     throw new Error('DATABASE_URL is required when PostgreSQL persistence is selected');
   }
   const databaseHosting = databaseHostingFrom(values.ANSWER_MYSTERY_DATABASE_HOSTING, isProduction);
-  const databaseTlsMode = databaseTlsModeFrom(databaseUrl, isProduction, databaseHosting);
+  const databaseTlsMode = databaseTlsModeFrom(databaseUrl, isProduction, databaseHosting, values);
   if (isProduction && values.NODE_TLS_REJECT_UNAUTHORIZED === '0') {
     throw new Error('PRODUCTION must verify TLS certificates');
   }

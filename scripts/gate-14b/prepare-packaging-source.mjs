@@ -20,6 +20,7 @@ export const LOCKED_GIT_BASES = Object.freeze({
   schema18: '6c2447bd1c70134dd101e8009c896a7e4810f598',
 });
 const overlayPaths = [
+  'apps/client/app/_server/config.ts',
   'apps/client/next-env.d.ts',
   'apps/studio/next-env.d.ts',
   'apps/studio/next.config.ts',
@@ -34,6 +35,8 @@ const overlayPaths = [
   'scripts/gate-14b/answer-mystery-studio.service.template',
   'scripts/gate-14b/production-runtime-contract.d.mts',
   'scripts/gate-14b/production-runtime-contract.mjs',
+  'scripts/gate-14b/recovery-database-port-contract.d.mts',
+  'scripts/gate-14b/recovery-database-port-contract.mjs',
   'scripts/gate-14b/start-production-runtime.mjs',
 ];
 const requiredPaths = [

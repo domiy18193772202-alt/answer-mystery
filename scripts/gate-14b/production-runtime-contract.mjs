@@ -2,6 +2,10 @@ import {
   requireProductionStatusUrl,
   productionDatabaseSslOption,
 } from '../../packages/database/scripts/migration-support.mjs';
+import {
+  productionDatabaseValidationUrl,
+  SCHEMA17_RECOVERY_ENV_KEYS,
+} from './recovery-database-port-contract.mjs';
 
 export const CLIENT_REQUIRED_ENV_KEYS = [
   'ANSWER_MYSTERY_APP_ORIGIN',
@@ -57,9 +61,7 @@ export function productionRuntimeContract(app, schema, values = process.env) {
   const recoveryStudio = app === 'studio' && schema === '0017';
   const required = [
     ...common,
-    ...(recoveryWeb
-      ? ['ANSWER_MYSTERY_RECOVERY_MODE', 'ANSWER_MYSTERY_RECOVERY_DATABASE_PORT']
-      : []),
+    ...(recoveryWeb ? SCHEMA17_RECOVERY_ENV_KEYS : []),
     ...(app === 'client'
       ? CLIENT_REQUIRED_ENV_KEYS
       : recoveryStudio
@@ -128,23 +130,8 @@ export function productionRuntimeContract(app, schema, values = process.env) {
         : values.ANSWER_MYSTERY_STUDIO_IDENTITY_PROVIDER !== 'signed_gateway'))
   )
     throw new Error('STUDIO_ADMIN_IDENTITY_NOT_READY');
-  const database = new URL(values.DATABASE_URL);
+  const database = productionDatabaseValidationUrl(app, schema, values);
   if (database.username !== 'answer_mystery_app') throw new Error('INVALID_RUNTIME_DATABASE_ROLE');
-  if (recoveryWeb) {
-    if (
-      app !== 'client' ||
-      schema !== '0017' ||
-      recoveryMode !== 'SCHEMA17' ||
-      recoveryPort !== '5433' ||
-      values.ANSWER_MYSTERY_DATABASE_HOSTING !== 'SELF_HOSTED_SAME_HOST' ||
-      database.hostname !== '127.0.0.1' ||
-      !['', '5432', recoveryPort].includes(database.port)
-    )
-      throw new Error('INVALID_SCHEMA17_RECOVERY_DATABASE_CONFIGURATION');
-    // Validate a copy with the canonical port; the actual connection URL stays unchanged.
-    // Every other production database restriction still applies to recovery Web.
-    if (database.port === recoveryPort) database.port = '5432';
-  }
   database.username = 'answer_mystery_migrator';
   const migrationValues = { ...values, DATABASE_URL: database.href };
   requireProductionStatusUrl(migrationValues);

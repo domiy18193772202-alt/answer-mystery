@@ -56,7 +56,7 @@ describe('Gate14B fixed Git source preparation', () => {
     (schema) => {
       const provenance = verifyPreparedSource({ root: prepared(schema), schema });
       expect(provenance.baselineCommit).toBe(LOCKED_GIT_BASES[schema]);
-      expect(provenance.sourceFileCount).toBe(schema === 'schema17' ? 595 : 619);
+      expect(provenance.sourceFileCount).toBe(schema === 'schema17' ? 597 : 621);
       expect(existsSync(join(prepared(schema), 'source-provenance.json'))).toBe(true);
       const manifest = JSON.parse(
         readFileSync(join(prepared(schema), 'source-manifest.json'), 'utf8'),
@@ -146,7 +146,7 @@ describe('Gate14B fixed Git source preparation', () => {
       'git',
       [
         'show',
-        '74eb268beada0d61c6e09f491fadacf193410a26:scripts/gate-14b/packaging-source-contract.json',
+        '0d47f9c1794df287d04d18ba9cee9e62caa67fd6:scripts/gate-14b/packaging-source-contract.json',
       ],
       { cwd: repository, encoding: 'utf8' },
     );
@@ -159,15 +159,21 @@ describe('Gate14B fixed Git source preparation', () => {
       expect(target.baseFiles).toEqual(accepted.targets[schema].baseFiles);
       expect(target.baseManifestIdentity).toBe(accepted.targets[schema].baseManifestIdentity);
       expect(target.builderSchema).toBe(accepted.targets[schema].builderSchema);
-      expect(target.sourceFileCount).toBe(accepted.targets[schema].sourceFileCount);
+      expect(target.sourceFileCount).toBe(accepted.targets[schema].sourceFileCount + 2);
     }
-    const hotfixPath = 'scripts/gate-14b/production-runtime-contract.mjs';
-    expect(current.overlays.filter((file) => file.path !== hotfixPath)).toEqual(
-      accepted.overlays.filter((file: { path: string }) => file.path !== hotfixPath),
+    const hotfixPaths = [
+      'apps/client/app/_server/config.ts',
+      'scripts/gate-14b/production-runtime-contract.mjs',
+      'scripts/gate-14b/recovery-database-port-contract.d.mts',
+      'scripts/gate-14b/recovery-database-port-contract.mjs',
+    ];
+    expect(current.overlays.filter((file) => !hotfixPaths.includes(file.path))).toEqual(
+      accepted.overlays.filter((file: { path: string }) => !hotfixPaths.includes(file.path)),
     );
-    expect(current.overlays.find((file) => file.path === hotfixPath)?.content).toBe(
-      readFileSync(join(repository, hotfixPath), 'utf8'),
-    );
+    for (const hotfixPath of hotfixPaths)
+      expect(current.overlays.find((file) => file.path === hotfixPath)?.content).toBe(
+        readFileSync(join(repository, hotfixPath), 'utf8'),
+      );
     const source = verifyPreparedSource({ root: prepared('schema17'), schema: 'schema17' });
     expect(source.sourceSnapshotSha256).toBe(current.targets.schema17.sourceSnapshotSha256);
     expect(source.sourceSnapshotSha256).not.toBe(accepted.targets.schema17.sourceSnapshotSha256);

@@ -111,6 +111,7 @@ for (const name of [
 }
 for (const name of [
   'production-runtime-contract.mjs',
+  'recovery-database-port-contract.mjs',
   'start-production-runtime.mjs',
   'answer-mystery-studio.service.template',
 ]) {

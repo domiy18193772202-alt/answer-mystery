@@ -98,7 +98,7 @@ describe('schema17 recovery Web database port contract', () => {
         ...values,
         DATABASE_URL: recoveryValues.DATABASE_URL,
       }),
-    ).toThrow('127.0.0.1:5432');
+    ).toThrow('PRODUCTION_DATABASE_PORT_REQUIRES_5432');
   });
   it('admits explicitly declared recovery 5433 and canonical 5432 without changing the actual URL', () => {
     const originalUrl = recoveryValues.DATABASE_URL;

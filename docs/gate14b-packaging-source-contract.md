@@ -14,7 +14,7 @@ The JSON contract contains two complete, sorted base manifests with Git blob IDs
 It fixes every input path individually. Preparation requires Git and Node.js, and works with a relocated or bare Git repository.
 There are no path wildcards or machine paths in the contract.
 
-Fifteen shared overlay payloads are embedded as UTF-8 text with exact byte sizes and SHA256 values.
+Eighteen shared overlay payloads are embedded as UTF-8 text with exact byte sizes and SHA256 values.
 They provide the reviewed migration admission/tooling and declarations, historical migration provenance,
 the Gate14B production wrapper/configuration contract and service template, Studio standalone output,
 and production type paths in both apps' `next-env.d.ts`.
@@ -52,8 +52,18 @@ that provenance change does not change schema17's source bytes or its recovery c
 The authorized schema17 recovery port hotfix changes only the runtime contract overlay.
 Both fixed Git bases, every base file and all migration/schema inputs remain unchanged;
 the shared overlay and source identities are regenerated to record the new contract bytes.
-Schema17 still contains 595 source files. Its new artifact must carry the new source identity
+That first port hotfix retained 595 schema17 source files. Its artifact carries its new source identity
 and full archive manifest rather than claiming byte identity with the earlier recovery artifact.
+
+The recovery startup compatibility fix uses one shared port contract in the wrapper and
+client configuration. The client binds its schema argument to the compiled database
+`schema-version.json`; environment variables cannot assert a different catalog. The
+instrumentation hook, readiness and reconnect paths all reuse that client configuration.
+The shared migration validator receives only a canonical validation URL copy and keeps
+its original 5432 restriction; the actual recovery connection URL remains 5433.
+The client config overlay and shared contract/declaration are explicit versioned inputs.
+The two new helper files bring the source counts to 597 (schema17) and 621 (schema18),
+while all fixed Git base files and database semantics remain unchanged.
 
 ```sh
 node scripts/gate-14b/prepare-packaging-source.mjs \
