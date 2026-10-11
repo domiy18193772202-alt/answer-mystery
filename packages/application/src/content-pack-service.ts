@@ -386,7 +386,11 @@ export class ContentPackService {
     }));
   }
 
-  async import(actor: StudioActor, input: unknown): Promise<ContentPackImportResult> {
+  async import(
+    actor: StudioActor,
+    input: unknown,
+    options: { readonly createMissingWorld?: boolean } = {},
+  ): Promise<ContentPackImportResult> {
     const pack = contentPackSchema.parse(input);
     const validation = this.validate(pack);
     return this.dependencies.persistence.unitOfWork.run(async (repositories) => {
@@ -395,7 +399,7 @@ export class ContentPackService {
         action: 'UPDATE',
         scope: 'ALL',
       });
-      const inspection = await this.inspect(repositories, pack);
+      const inspection = await this.inspect(repositories, pack, options.createMissingWorld);
       if (inspection.outcome === 'already_imported') {
         const record = await repositories.findContentPackImport(pack.packId, pack.packRevision);
         if (!record)
@@ -424,7 +428,11 @@ export class ContentPackService {
           revision: 1,
         });
       }
-      if (!pack.reuseWorldRevision)
+      if (
+        !pack.reuseWorldRevision ||
+        (options.createMissingWorld &&
+          !(await repositories.readSnapshot()).worlds.some((world) => world.id === pack.world.id))
+      )
         await repositories.createWorld({
           ...pack.world,
           createdAt: now,
@@ -784,6 +792,7 @@ export class ContentPackService {
   private async inspect(
     repositories: StudioRepositories,
     pack: ContentPack,
+    createMissingWorld = false,
   ): Promise<Pick<ContentPackDryRunResult, 'outcome' | 'changes'>> {
     const sameRevision = await repositories.findContentPackImport(pack.packId, pack.packRevision);
     if (sameRevision) {
@@ -804,10 +813,11 @@ export class ContentPackService {
     const reusableWorld = snapshot.worlds.find((world) => world.id === pack.world.id);
     if (
       pack.reuseWorldRevision &&
-      (!reusableWorld ||
-        reusableWorld.slug !== pack.world.slug ||
-        reusableWorld.name !== pack.world.name ||
-        reusableWorld.revision !== pack.reuseWorldRevision)
+      (reusableWorld
+        ? reusableWorld.slug !== pack.world.slug ||
+          reusableWorld.name !== pack.world.name ||
+          reusableWorld.revision !== pack.reuseWorldRevision
+        : !createMissingWorld || pack.reuseWorldRevision !== 1)
     ) {
       throw new StudioApplicationError(
         'EDIT_CONFLICT',

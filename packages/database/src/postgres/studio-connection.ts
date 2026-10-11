@@ -1,6 +1,6 @@
 import type { StudioPersistence, StudioUnitOfWork } from '@answer-mystery/domain/studio-authoring';
 import { drizzle } from 'drizzle-orm/postgres-js';
-import postgres, { type Sql } from 'postgres';
+import postgres, { type Sql, type TransactionSql } from 'postgres';
 import {
   createPostgresStudioRepositories,
   throwStudioPostgresError,
@@ -21,6 +21,9 @@ export function createPostgresStudioPersistence(
   options: PostgresStudioOptions,
 ): StudioPersistence & {
   assertProductionAdmission(): Promise<void>;
+  withContentPublicationTransaction<T>(
+    work: (persistence: StudioPersistence, client: TransactionSql) => Promise<T>,
+  ): Promise<T>;
 } {
   const client: Sql = postgres(options.databaseUrl, {
     ssl: postgresSslOption(options.tlsMode),
@@ -53,6 +56,44 @@ export function createPostgresStudioPersistence(
     ...repositories,
     provider: 'postgres',
     unitOfWork,
+
+    async withContentPublicationTransaction(work) {
+      // Every nested formal service uses these same repositories and transaction.
+      // Existing Studio writers are blocked while the batch precheck and writes run.
+      return client.begin(async (transaction) => {
+        await transaction`select pg_advisory_xact_lock(hashtext('answer-mystery-production-migrations-v1')::bigint)`;
+        await transaction`lock table
+          studio_worlds, studio_tests, studio_questions, studio_options,
+          studio_global_dimensions, studio_local_dimensions, studio_option_weights,
+          studio_test_dimension_weights, studio_characters, studio_test_characters,
+          studio_character_vectors, studio_local_character_vectors, studio_result_templates,
+          studio_commercial_configs, studio_assets, studio_canonical_imports, studio_content_pack_imports,
+          published_test_versions, published_model_versions, published_result_template_versions,
+          studio_publications, studio_current_publications, studio_audit_logs
+          in share row exclusive mode`;
+        await transaction`lock table studio_admin_users, studio_admin_sessions in share mode`;
+        // Drizzle needs the parent's parser options; all queries still use this reserved transaction client.
+        const scoped = createPostgresStudioRepositories(
+          drizzle(Object.assign(transaction, { options: client.options }) as unknown as Sql, {
+            schema: answerMysterySchema,
+          }),
+        );
+        return work(
+          {
+            ...scoped,
+            provider: 'postgres',
+            unitOfWork: { run: (nested) => nested(scoped) },
+            ping: async () => {
+              await transaction`select 1`;
+            },
+            close: async () => {
+              throw new Error('CANNOT_CLOSE_BATCH_TRANSACTION');
+            },
+          },
+          transaction,
+        );
+      }) as Promise<Awaited<ReturnType<typeof work>>>;
+    },
 
     async assertProductionAdmission() {
       try {

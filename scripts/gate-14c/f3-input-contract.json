@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "baseHead": "3c1ceb1ced4ac6a4018cb1310b22c6ebfdb2418b",
+  "frozenSha256": "971292c62585ed5ea53265222ae6b3381f35542c16f45f51c001b911a39bcf62",
+  "inputs": [
+    {
+      "path": "content-calibrations/gate-8-f3/six-world-content-calibration.json",
+      "sha256": "9761fbc0198fcd15872c6f774a5b1579e089f7169a9e9720370b5d34e8e178b7"
+    },
+    {
+      "path": "content-packs/gate-7/three-kingdoms.content-pack.json",
+      "sha256": "22e15796ab268926d94b159424840427b25608b9b88611de10e0efac82a0f495"
+    },
+    {
+      "path": "content-packs/gate-7/shanhai.content-pack.json",
+      "sha256": "3ed5c304b1d0325705fa24614e306a7dcd2d8a0e2415bdeacfe2869aec143ba1"
+    },
+    {
+      "path": "content-packs/gate-7/journey-west.content-pack.json",
+      "sha256": "833fea17b930a2625f6f4d4cef142fa05826a7febc116f3fad9ea25f05d80c92"
+    },
+    {
+      "path": "content-packs/gate-7/honor-of-kings.content-pack.json",
+      "sha256": "602d237cbc7fb13bb5bd5b3777f8cdb72002f346a680d39af8d81d0a73c8a6c6"
+    },
+    {
+      "path": "content-packs/gate-7/afterlight.content-pack.json",
+      "sha256": "9c9bb2f81ab0dd34a50dbd8e0ab3c220dbf5db5cab91900f5f5f3f42a65520d5"
+    },
+    {
+      "path": "content-packs/gate-7/greek-myth.content-pack.json",
+      "sha256": "18217b9a7b2166432ac708abce3a1f6c82b5bed60a978fabebf1dfaf6a8f2f72"
+    }
+  ],
+  "publications": [
+    {
+      "worldKey": "three-kingdoms",
+      "testId": "test.gate7.three-kingdoms.main",
+      "testSlug": "three-kingdoms-rebuild",
+      "contentVersion": "gate8.f3.three-kingdoms.v1",
+      "payloadSha256": "5460bcb0c00c287dcab4dd0db42bf0c7671a29847cc9eecc5c6d005d46f42c36"
+    },
+    {
+      "worldKey": "shanhai",
+      "testId": "test.gate7.shanhai.main",
+      "testSlug": "shanhai-rebuild",
+      "contentVersion": "gate8.f3.shanhai.v1",
+      "payloadSha256": "38b30388d5e658ac72e39c4644c3999404d70d7e12eb0296c3522bcbdadd6ca9"
+    },
+    {
+      "worldKey": "journey-west",
+      "testId": "test.gate7.journey-west.main",
+      "testSlug": "journey-west-rebuild",
+      "contentVersion": "gate8.f3.journey-west.v1",
+      "payloadSha256": "9f783aafdc92cc8bfbcab428a7e49d2e5bff1e06af0a9ed96033804ddd2ac312"
+    },
+    {
+      "worldKey": "honor-of-kings",
+      "testId": "test.gate7.honor-of-kings.main",
+      "testSlug": "honor-of-kings-rebuild",
+      "contentVersion": "gate8.f3.honor-of-kings.v1",
+      "payloadSha256": "eb15300c7d906cdc3f5d78288acdedd9373a97137d58e59f48c8021b8a6df1a8"
+    },
+    {
+      "worldKey": "afterlight",
+      "testId": "test.gate7.afterlight.main",
+      "testSlug": "afterlight-rebuild",
+      "contentVersion": "gate8.f3.afterlight.v1",
+      "payloadSha256": "f60935e600c07f1b2a50661e1a9e600c125f28ecefbd3eaab99e6191cc2c8bd3"
+    },
+    {
+      "worldKey": "greek-myth",
+      "testId": "test.gate7.greek-myth.main",
+      "testSlug": "greek-myth-rebuild",
+      "contentVersion": "gate8.f3.greek-myth.v1",
+      "payloadSha256": "24404c4dba294ebc5edacb4abdd2c696037b1e5c6b4f2a198c259fafa30177a8"
+    }
+  ],
+  "counts": {
+    "worlds": 6,
+    "tests": 6,
+    "questions": 100,
+    "options": 325,
+    "characters": 136,
+    "resultTemplates": 136,
+    "globalDimensions": 8,
+    "publications": 6,
+    "testVersions": 6,
+    "modelVersions": 6,
+    "resultTemplateVersions": 6
+  }
+}

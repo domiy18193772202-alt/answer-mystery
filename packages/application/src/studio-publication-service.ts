@@ -31,6 +31,8 @@ export interface PublishTestInput {
   readonly idempotencyKey: string;
   readonly notes: string;
   readonly status: 'internal' | 'published';
+  /** Prepare immutable published versions without making them current. */
+  readonly deferActivation?: boolean;
   readonly failureCheckpoint?: PublicationFailureCheckpoint;
 }
 
@@ -58,11 +60,15 @@ function fingerprintPart(value: string): string {
 }
 
 export function publicationRequestFingerprint(
-  input: Pick<PublishTestInput, 'testId' | 'expectedRevision' | 'status' | 'notes'>,
+  input: Pick<
+    PublishTestInput,
+    'testId' | 'expectedRevision' | 'status' | 'notes' | 'deferActivation'
+  >,
 ): string {
-  return [input.testId, String(input.expectedRevision), input.status, input.notes]
-    .map(fingerprintPart)
-    .join('|');
+  const parts = [input.testId, String(input.expectedRevision), input.status, input.notes];
+  // Preserve the accepted fingerprint for ordinary Studio publication requests.
+  if (input.deferActivation) parts.push('DEFER_ACTIVATION');
+  return parts.map(fingerprintPart).join('|');
 }
 
 export function publishedSnapshots(graph: TestAuthoringGraph): {
@@ -324,7 +330,7 @@ export class StudioPublicationService {
           publishedBy: actor.id,
         });
         failAt(input.failureCheckpoint, 'beforePointerUpdate');
-        if (input.status === 'published') {
+        if (input.status === 'published' && !input.deferActivation) {
           await repositories.setCurrentPublication({
             testId: input.testId,
             publicationId: publication.id,
@@ -332,7 +338,12 @@ export class StudioPublicationService {
           });
         }
         const updated = await repositories.updateTest(
-          { ...locked, status: input.status, updatedAt: now, revision: locked.revision + 1 },
+          {
+            ...locked,
+            status: input.deferActivation ? 'internal' : input.status,
+            updatedAt: now,
+            revision: locked.revision + 1,
+          },
           locked.revision,
         );
         if (!updated) throw new StudioApplicationError('EDIT_CONFLICT', '发布时草稿版本发生冲突。');
@@ -363,6 +374,87 @@ export class StudioPublicationService {
       }
       throw error;
     }
+  }
+
+  /** Activate an unchanged, previously prepared immutable publication. */
+  async activatePrepared(
+    actor: StudioActor,
+    input: {
+      testId: string;
+      publicationId: string;
+      idempotencyKey: string;
+      expectedRevision: number;
+      reason: string;
+    },
+  ): Promise<void> {
+    await this.dependencies.persistence.unitOfWork.run(async (repositories) => {
+      await authorizeStudio(repositories, actor, {
+        resource: 'PUBLICATION',
+        action: 'PUBLISH',
+        scope: 'ALL',
+      });
+      await repositories.lockPublicationSequence(input.testId);
+      const locked = await repositories.lockTest(input.testId);
+      if (!locked || locked.revision !== input.expectedRevision || locked.status !== 'internal')
+        throw new StudioApplicationError('EDIT_CONFLICT', '待激活测试的状态或草稿版本已改变。');
+      const publication = await repositories.findPublicationByIdempotency(
+        input.testId,
+        input.idempotencyKey,
+      );
+      const snapshot = await repositories.readSnapshot();
+      const versions = [
+        snapshot.testVersions.find((version) => version.id === publication?.testVersionId),
+        snapshot.modelVersions.find((version) => version.id === publication?.modelVersionId),
+        snapshot.resultTemplateVersions.find(
+          (version) => version.id === publication?.resultTemplateVersionId,
+        ),
+      ];
+      if (
+        !publication ||
+        publication.id !== input.publicationId ||
+        publication.status !== 'published' ||
+        !publication.requestFingerprint?.endsWith(fingerprintPart('DEFER_ACTIVATION')) ||
+        versions.some(
+          (version) =>
+            !version ||
+            version.testId !== input.testId ||
+            version.sourceDraftRevision !== locked.revision - 1,
+        ) ||
+        snapshot.currentPublications.some((pointer) => pointer.testId === input.testId)
+      )
+        throw new StudioApplicationError(
+          'EDIT_CONFLICT',
+          '待激活 publication 或当前指针不符合准备合同。',
+        );
+      const now = this.now();
+      await repositories.setCurrentPublication({
+        testId: input.testId,
+        publicationId: publication.id,
+        updatedAt: now,
+      });
+      const updated = await repositories.updateTest(
+        { ...locked, status: 'published', revision: locked.revision + 1, updatedAt: now },
+        locked.revision,
+      );
+      if (!updated) throw new StudioApplicationError('EDIT_CONFLICT', '激活时草稿版本发生冲突。');
+      await repositories.appendAudit({
+        id: this.createId(),
+        actorId: actor.id,
+        roleSnapshot: actor.role,
+        requestId: actor.requestId ?? crypto.randomUUID(),
+        action: 'PUBLISH_TEST',
+        entityType: 'Test',
+        entityId: input.testId,
+        before: sanitizeAuditValue({ revision: locked.revision, currentPublication: null }),
+        after: sanitizeAuditValue({
+          revision: updated.revision,
+          publicationId: publication.id,
+          phase: 'ACTIVATE_PREPARED',
+        }),
+        reason: sanitizeAuditText(input.reason),
+        createdAt: now,
+      });
+    });
   }
 
   async offline(
